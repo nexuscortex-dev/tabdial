@@ -12,6 +12,7 @@
 <script src="paint.js"></script>
 <svg hidden>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 7 3 3v2H7v-2l3-3z"/><path d="M12 16v5"/></symbol>
   <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
@@ -104,6 +105,12 @@
   <button type="button" id="due-add-time"><span data-i18n="dueAddTime"></span></button>
   <label class="due-row" id="due-time-row" hidden><span data-i18n="dueTime"></span><input id="due-time" type="time"></label>
   <p id="due-hint" class="hint" data-i18n="dueHint" hidden></p>
+  <label class="due-row"><span data-i18n="dueRepeat"></span><select id="due-repeat">
+    <option value="" data-i18n="repeatNone"></option>
+    <option value="daily" data-i18n="repeatDaily"></option>
+    <option value="weekly" data-i18n="repeatWeekly"></option>
+    <option value="monthly" data-i18n="repeatMonthly"></option>
+  </select></label>
   <button type="button" id="due-remove" class="danger" data-i18n="removeDue"></button>
 </div>
 
@@ -155,6 +162,7 @@
     <h2 data-i18n="notes"></h2>
     <button type="button" id="note-new" class="icon-btn" data-i18n-title="newNote" data-i18n-aria="newNote"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
   </div>
+  <input id="note-search" type="search" data-i18n-placeholder="noteSearch" data-i18n-aria="noteSearch" autocomplete="off" spellcheck="false">
   <ul id="note-list" class="note-list"></ul>
   <div id="note-tools" class="note-tools" role="toolbar" data-i18n-aria="formatting">
     <button type="button" data-cmd="bold" data-i18n-title="bold"><b>B</b></button>
@@ -186,6 +194,7 @@
   <p id="notes-warning" class="notes-warning" role="status" hidden></p>
   <div class="notes-foot">
     <span id="note-status" class="hint"></span>
+    <button type="button" id="note-pin" class="icon-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></button>
     <button type="button" id="note-delete" class="icon-btn" data-i18n-title="deleteNote" data-i18n-aria="deleteNote"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
   </div>
 </dialog>
@@ -259,6 +268,10 @@
   <form method="dialog">
     <h2 id="sort-heading"></h2>
     <p id="sort-text" class="hint" aria-live="polite"></p>
+    <div id="sort-options" hidden>
+      <label class="check" id="sort-include-folders-row"><input id="sort-include-folders" type="checkbox"><span data-i18n="sortIncludeFolders"></span></label>
+      <label class="check" id="sort-allow-new-row"><input id="sort-allow-new" type="checkbox"><span data-i18n="sortAllowNew"></span></label>
+    </div>
     <ul id="sort-moves" class="moves"></ul>
     <div class="actions">
       <span class="spacer"></span>

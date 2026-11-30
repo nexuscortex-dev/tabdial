@@ -453,5 +453,18 @@
   "popupCantAdd": {"message": "Această pagină nu poate fi adăugată ca site. Deschide un site web, apoi dă clic din nou pe Tabdial."},
   "popupOpenTabdial": {"message": "Deschide Tabdial"},
   "popupAdded": {"message": "Adăugat în $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Fără deblocare, poți previzualiza ordonarea de două ori pe săptămână."}
+  "sortPreviewAllowance": {"message": "Fără deblocare, poți previzualiza ordonarea de două ori pe săptămână."},
+  "noteSearch": {"message": "Caută în notițe"},
+  "notesNoMatch": {"message": "Nu există notițe potrivite."},
+  "pinNote": {"message": "Fixează notița"},
+  "unpinNote": {"message": "Anulează fixarea"},
+  "dueRepeat": {"message": "Repetare"},
+  "repeatNone": {"message": "Niciodată"},
+  "repeatDaily": {"message": "Zilnic"},
+  "repeatWeekly": {"message": "Săptămânal"},
+  "repeatMonthly": {"message": "Lunar"},
+  "todoRepeated": {"message": "Mutat la următorul termen ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox permite Tabdial să schimbe doar teme aici. Pentru a activa, dezactiva sau elimina alte extensii, deschide about:addons."},
+  "sortIncludeFolders": {"message": "Include scurtăturile din foldere"},
+  "sortAllowNew": {"message": "Sugerează grupuri noi când niciunul nu se potrivește"}
 }

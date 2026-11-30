@@ -453,5 +453,18 @@
   "popupCantAdd": {"message": "Эту страницу нельзя добавить как сайт. Откройте веб-сайт и снова нажмите на Tabdial."},
   "popupOpenTabdial": {"message": "Открыть Tabdial"},
   "popupAdded": {"message": "Добавлено в $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Без разблокировки вы можете запускать предпросмотр сортировки два раза в неделю."}
+  "sortPreviewAllowance": {"message": "Без разблокировки вы можете запускать предпросмотр сортировки два раза в неделю."},
+  "noteSearch": {"message": "Поиск по заметкам"},
+  "notesNoMatch": {"message": "Подходящих заметок нет."},
+  "pinNote": {"message": "Закрепить заметку"},
+  "unpinNote": {"message": "Открепить заметку"},
+  "dueRepeat": {"message": "Повтор"},
+  "repeatNone": {"message": "Никогда"},
+  "repeatDaily": {"message": "Ежедневно"},
+  "repeatWeekly": {"message": "Еженедельно"},
+  "repeatMonthly": {"message": "Ежемесячно"},
+  "todoRepeated": {"message": "Перенесено на следующий срок ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox позволяет Tabdial переключать здесь только темы. Чтобы включать, отключать или удалять другие расширения, откройте about:addons."},
+  "sortIncludeFolders": {"message": "Включая закладки внутри папок"},
+  "sortAllowNew": {"message": "Предлагать новые группы, если подходящей нет"}
 }

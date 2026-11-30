@@ -466,5 +466,18 @@
   "popupCantAdd": {"message": "无法将此页面添加为网站。请先打开一个网页，再点击 Tabdial。"},
   "popupOpenTabdial": {"message": "打开 Tabdial"},
   "popupAdded": {"message": "已添加到 $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "未解锁时，每周可预览两次整理功能。"}
+  "sortPreviewAllowance": {"message": "未解锁时，每周可预览两次整理功能。"},
+  "noteSearch": {"message": "搜索笔记"},
+  "notesNoMatch": {"message": "没有匹配的笔记。"},
+  "pinNote": {"message": "置顶笔记"},
+  "unpinNote": {"message": "取消置顶"},
+  "dueRepeat": {"message": "重复"},
+  "repeatNone": {"message": "不重复"},
+  "repeatDaily": {"message": "每天"},
+  "repeatWeekly": {"message": "每周"},
+  "repeatMonthly": {"message": "每月"},
+  "todoRepeated": {"message": "已顺延至下次到期（$1）。"},
+  "extensionsFirefoxNote": {"message": "Firefox 仅允许 Tabdial 在此处切换主题。如需启停或移除其他扩展，请打开 about:addons。"},
+  "sortIncludeFolders": {"message": "同时整理文件夹中的拨号"},
+  "sortAllowNew": {"message": "无合适分组时建议新建分组"}
 }

@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "หน้านี้เพิ่มเป็นเว็บไซต์ไม่ได้ โปรดเปิดเว็บไซต์แล้วคลิก Tabdial อีกครั้ง"},
   "popupOpenTabdial": {"message": "เปิด Tabdial"},
   "popupAdded": {"message": "เพิ่มลงใน $1 แล้ว", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "หากยังไม่ปลดล็อก คุณสามารถดูตัวอย่างการจัดกลุ่มได้สัปดาห์ละสองครั้ง"}
+  "sortPreviewAllowance": {"message": "หากยังไม่ปลดล็อก คุณสามารถดูตัวอย่างการจัดกลุ่มได้สัปดาห์ละสองครั้ง"},
+  "noteSearch": {"message": "ค้นหาบันทึก"},
+  "notesNoMatch": {"message": "ไม่พบบันทึกที่ตรงกัน"},
+  "pinNote": {"message": "ปักหมุดบันทึก"},
+  "unpinNote": {"message": "เลิกปักหมุดบันทึก"},
+  "dueRepeat": {"message": "ทำซ้ำ"},
+  "repeatNone": {"message": "ไม่ทำซ้ำ"},
+  "repeatDaily": {"message": "ทุกวัน"},
+  "repeatWeekly": {"message": "ทุกสัปดาห์"},
+  "repeatMonthly": {"message": "ทุกเดือน"},
+  "todoRepeated": {"message": "เลื่อนไปยังกำหนดครั้งถัดไป ($1)"},
+  "extensionsFirefoxNote": {"message": "Firefox อนุญาตให้ Tabdial สลับเฉพาะธีมที่นี่ หากต้องการเปิด ปิด หรือลบส่วนขยายอื่น ให้เปิด about:addons"},
+  "sortIncludeFolders": {"message": "รวมเว็บไซต์ที่อยู่ในโฟลเดอร์ด้วย"},
+  "sortAllowNew": {"message": "แนะนำกลุ่มใหม่หากไม่มีกลุ่มที่เหมาะ"}
 }

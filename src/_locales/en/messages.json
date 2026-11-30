@@ -467,5 +467,18 @@
   "popupCantAdd": {"message": "This page can't be a dial. Open a website, then click Tabdial again."},
   "popupOpenTabdial": {"message": "Open Tabdial"},
   "popupAdded": {"message": "Added to $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Without the unlock, you can preview Sort twice a week."}
+  "sortPreviewAllowance": {"message": "Without the unlock, you can preview Sort twice a week."},
+  "noteSearch": {"message": "Search notes", "description": "Placeholder and label of the search field inside the Notes drawer."},
+  "notesNoMatch": {"message": "No matching notes.", "description": "Shown in the Notes list when no note matches the search query."},
+  "pinNote": {"message": "Pin note", "description": "Button tooltip and label to pin a note to the top of the Notes list."},
+  "unpinNote": {"message": "Unpin note", "description": "Button tooltip and label to unpin a pinned note."},
+  "dueRepeat": {"message": "Repeat", "description": "Label of the repeat selector in the to-do due date menu."},
+  "repeatNone": {"message": "Never", "description": "Repeat option: the to-do does not repeat."},
+  "repeatDaily": {"message": "Daily", "description": "Repeat option: repeats every day."},
+  "repeatWeekly": {"message": "Weekly", "description": "Repeat option: repeats every week."},
+  "repeatMonthly": {"message": "Monthly", "description": "Repeat option: repeats every month."},
+  "todoRepeated": {"message": "Moved to next due date ($1).", "description": "$1 = formatted next due date when a repeating to-do is checked off."},
+  "extensionsFirefoxNote": {"message": "Firefox only lets Tabdial switch themes here. To turn other extensions on or off, or remove them, open about:addons.", "description": "Note shown at the top of the Extensions tab in Firefox."},
+  "sortIncludeFolders": {"message": "Include dials inside folders", "description": "Checkbox in the Sort dialog to also sort dials that are inside folders."},
+  "sortAllowNew": {"message": "Suggest new groups when none fit", "description": "Checkbox in the Sort dialog allowing new category groups in addition to existing groups."}
 }

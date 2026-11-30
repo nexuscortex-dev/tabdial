@@ -466,5 +466,18 @@
   "popupCantAdd": {"message": "Questa pagina non può essere aggiunta come scorciatoia. Apri un sito web, poi fai di nuovo clic su Tabdial."},
   "popupOpenTabdial": {"message": "Apri Tabdial"},
   "popupAdded": {"message": "Aggiunto a $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Senza lo sblocco puoi vedere l’anteprima di Riordina due volte a settimana."}
+  "sortPreviewAllowance": {"message": "Senza lo sblocco puoi vedere l’anteprima di Riordina due volte a settimana."},
+  "noteSearch": {"message": "Cerca nelle note"},
+  "notesNoMatch": {"message": "Nessuna nota corrispondente."},
+  "pinNote": {"message": "Fissa nota"},
+  "unpinNote": {"message": "Rimuovi nota fissata"},
+  "dueRepeat": {"message": "Ripeti"},
+  "repeatNone": {"message": "Mai"},
+  "repeatDaily": {"message": "Ogni giorno"},
+  "repeatWeekly": {"message": "Ogni settimana"},
+  "repeatMonthly": {"message": "Ogni mese"},
+  "todoRepeated": {"message": "Spostato alla prossima scadenza ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox consente a Tabdial di cambiare solo i temi qui. Per attivare, disattivare o rimuovere altre estensioni, apri about:addons."},
+  "sortIncludeFolders": {"message": "Includi i collegamenti nelle cartelle"},
+  "sortAllowNew": {"message": "Suggerisci nuovi gruppi se nessuno è adatto"}
 }

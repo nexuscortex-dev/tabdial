@@ -471,5 +471,18 @@
   "popupCantAdd": {"message": "لا يمكن إضافة هذه الصفحة كموقع. افتح موقعًا إلكترونيًا، ثم انقر على Tabdial مجددًا."},
   "popupOpenTabdial": {"message": "فتح Tabdial"},
   "popupAdded": {"message": "تمت الإضافة إلى $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "بدون إلغاء القفل، يمكنك معاينة الترتيب مرتين في الأسبوع."}
+  "sortPreviewAllowance": {"message": "بدون إلغاء القفل، يمكنك معاينة الترتيب مرتين في الأسبوع."},
+  "noteSearch": {"message": "ابحث في الملاحظات"},
+  "notesNoMatch": {"message": "لا توجد ملاحظات مطابقة."},
+  "pinNote": {"message": "تثبيت الملاحظة"},
+  "unpinNote": {"message": "إلغاء تثبيت الملاحظة"},
+  "dueRepeat": {"message": "التكرار"},
+  "repeatNone": {"message": "أبدًا"},
+  "repeatDaily": {"message": "يوميًا"},
+  "repeatWeekly": {"message": "أسبوعيًا"},
+  "repeatMonthly": {"message": "شهريًا"},
+  "todoRepeated": {"message": "تم النقل إلى الموعد التالي ($1)."},
+  "extensionsFirefoxNote": {"message": "يتيح Firefox لـ Tabdial تبديل السمات فقط هنا. لتشغيل الإضافات الأخرى أو إيقافها أو إزالتها، افتح about:addons."},
+  "sortIncludeFolders": {"message": "تضمين المواقع داخل المجلدات"},
+  "sortAllowNew": {"message": "اقتراح مجموعات جديدة عند عدم ملاءمة أي مجموعة"}
 }

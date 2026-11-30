@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Bu sayfa site olarak eklenemez. Bir web sitesi açın ve Tabdial’a tekrar tıklayın."},
   "popupOpenTabdial": {"message": "Tabdial’ı aç"},
   "popupAdded": {"message": "$1 grubuna eklendi", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Kilidi açmadan haftada iki kez düzenleme önizlemesini görebilirsiniz."}
+  "sortPreviewAllowance": {"message": "Kilidi açmadan haftada iki kez düzenleme önizlemesini görebilirsiniz."},
+  "noteSearch": {"message": "Notlarda ara"},
+  "notesNoMatch": {"message": "Eşleşen not yok."},
+  "pinNote": {"message": "Notu sabitle"},
+  "unpinNote": {"message": "Sabitlemeyi kaldır"},
+  "dueRepeat": {"message": "Yinele"},
+  "repeatNone": {"message": "Asla"},
+  "repeatDaily": {"message": "Her gün"},
+  "repeatWeekly": {"message": "Her hafta"},
+  "repeatMonthly": {"message": "Her ay"},
+  "todoRepeated": {"message": "Bir sonraki tarihe taşındı ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox burada Tabdial’in yalnızca temaları değiştirmesine izin verir. Diğer uzantıları açıp kapatmak veya kaldırmak için about:addons sayfasını açın."},
+  "sortIncludeFolders": {"message": "Klasörlerdeki kısayolları da dahil et"},
+  "sortAllowNew": {"message": "Hiçbiri uymazsa yeni gruplar öner"}
 }

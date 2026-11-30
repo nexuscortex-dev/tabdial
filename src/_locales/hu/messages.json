@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Ez az oldal nem adható hozzá. Nyisson meg egy weboldalt, majd kattintson újra a Tabdialra."},
   "popupOpenTabdial": {"message": "Tabdial megnyitása"},
   "popupAdded": {"message": "Hozzáadva ide: $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Feloldás nélkül hetente kétszer megtekintheti a rendezés előnézetét."}
+  "sortPreviewAllowance": {"message": "Feloldás nélkül hetente kétszer megtekintheti a rendezés előnézetét."},
+  "noteSearch": {"message": "Keresés a jegyzetekben"},
+  "notesNoMatch": {"message": "Nincs találat."},
+  "pinNote": {"message": "Jegyzet rögzítése"},
+  "unpinNote": {"message": "Rögzítés feloldása"},
+  "dueRepeat": {"message": "Ismétlés"},
+  "repeatNone": {"message": "Soha"},
+  "repeatDaily": {"message": "Naponta"},
+  "repeatWeekly": {"message": "Hetente"},
+  "repeatMonthly": {"message": "Havonta"},
+  "todoRepeated": {"message": "Áthelyezve a következő határidőre ($1)."},
+  "extensionsFirefoxNote": {"message": "A Firefox itt csak témák váltását engedélyezi a Tabdial számára. Más kiegészítők kezeléséhez vagy eltávolításához nyisd meg az about:addons oldalt."},
+  "sortIncludeFolders": {"message": "Mappákban lévő hivatkozások bevonása"},
+  "sortAllowNew": {"message": "Új csoportok javaslása, ha egyik sem illik"}
 }

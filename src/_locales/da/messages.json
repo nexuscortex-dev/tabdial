@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Denne side kan ikke tilføjes som websted. Åbn et websted, og klik på Tabdial igen."},
   "popupOpenTabdial": {"message": "Åbn Tabdial"},
   "popupAdded": {"message": "Tilføjet til $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Uden at låse op kan du forhåndsvise sortering to gange om ugen."}
+  "sortPreviewAllowance": {"message": "Uden at låse op kan du forhåndsvise sortering to gange om ugen."},
+  "noteSearch": {"message": "Søg i noter"},
+  "notesNoMatch": {"message": "Ingen matchende noter."},
+  "pinNote": {"message": "Fastgør note"},
+  "unpinNote": {"message": "Frigør note"},
+  "dueRepeat": {"message": "Gentag"},
+  "repeatNone": {"message": "Aldrig"},
+  "repeatDaily": {"message": "Dagligt"},
+  "repeatWeekly": {"message": "Ugentligt"},
+  "repeatMonthly": {"message": "Månedligt"},
+  "todoRepeated": {"message": "Flyttet til næste forfaldsdato ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox tillader kun Tabdial at skifte temaer her. Åbn about:addons for at slå andre udvidelser til eller fra eller fjerne dem."},
+  "sortIncludeFolders": {"message": "Medtag genveje i mapper"},
+  "sortAllowNew": {"message": "Foreslå nye grupper, hvis ingen passer"}
 }

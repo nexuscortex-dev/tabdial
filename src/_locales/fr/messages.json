@@ -1071,5 +1071,18 @@
   "popupCantAdd": {"message": "Cette page ne peut pas devenir un raccourci. Ouvrez un site web, puis cliquez de nouveau sur Tabdial."},
   "popupOpenTabdial": {"message": "Ouvrir Tabdial"},
   "popupAdded": {"message": "Ajouté à $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Sans le déblocage, vous pouvez obtenir un aperçu du tri deux fois par semaine."}
+  "sortPreviewAllowance": {"message": "Sans le déblocage, vous pouvez obtenir un aperçu du tri deux fois par semaine."},
+  "noteSearch": {"message": "Rechercher dans les notes"},
+  "notesNoMatch": {"message": "Aucune note correspondante."},
+  "pinNote": {"message": "Épingler la note"},
+  "unpinNote": {"message": "Désépingler la note"},
+  "dueRepeat": {"message": "Répéter"},
+  "repeatNone": {"message": "Jamais"},
+  "repeatDaily": {"message": "Chaque jour"},
+  "repeatWeekly": {"message": "Chaque semaine"},
+  "repeatMonthly": {"message": "Chaque mois"},
+  "todoRepeated": {"message": "Déplacé à la prochaine échéance ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox permet uniquement à Tabdial de changer de thème ici. Pour activer, désactiver ou supprimer d’autres extensions, ouvrez about:addons."},
+  "sortIncludeFolders": {"message": "Inclure les raccourcis dans les dossiers"},
+  "sortAllowNew": {"message": "Proposer de nouveaux groupes si aucun ne convient"}
 }

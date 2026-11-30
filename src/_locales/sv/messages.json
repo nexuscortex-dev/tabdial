@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Den här sidan kan inte läggas till som webbplats. Öppna en webbplats och klicka på Tabdial igen."},
   "popupOpenTabdial": {"message": "Öppna Tabdial"},
   "popupAdded": {"message": "Tillagd i $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Utan att låsa upp kan du förhandsvisa sortering två gånger i veckan."}
+  "sortPreviewAllowance": {"message": "Utan att låsa upp kan du förhandsvisa sortering två gånger i veckan."},
+  "noteSearch": {"message": "Sök anteckningar"},
+  "notesNoMatch": {"message": "Inga matchande anteckningar."},
+  "pinNote": {"message": "Fäst anteckning"},
+  "unpinNote": {"message": "Lossa anteckning"},
+  "dueRepeat": {"message": "Upprepa"},
+  "repeatNone": {"message": "Aldrig"},
+  "repeatDaily": {"message": "Dagligen"},
+  "repeatWeekly": {"message": "Varje vecka"},
+  "repeatMonthly": {"message": "Varje månad"},
+  "todoRepeated": {"message": "Flyttad till nästa förfallodatum ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox låter bara Tabdial byta teman här. Öppna about:addons för att aktivera, inaktivera eller ta bort andra tillägg."},
+  "sortIncludeFolders": {"message": "Inkludera genvägar i mappar"},
+  "sortAllowNew": {"message": "Föreslå nya grupper när ingen passar"}
 }

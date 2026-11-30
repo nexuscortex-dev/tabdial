@@ -23,6 +23,22 @@ export function edit(note, html) {
 }
 export const newestFirst = (notes) => [...notes].sort((a, b) => b.at - a.at);
 
+// The pinned notes first, newest first inside each part.
+export function orderedNotes(notes, pinnedIds = []) {
+  const pinned = new Set(pinnedIds);
+  return [...notes].sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)) || b.at - a.at);
+}
+
+// Pin or unpin a note. `existingIds` (the notes there are now) lets the list drop ids of notes already deleted.
+export function togglePin(pinnedIds = [], id, existingIds = null) {
+  const existing = existingIds && new Set(existingIds);
+  const pinned = pinnedIds.filter((x) => !existing || existing.has(x));
+  const at = pinned.indexOf(id);
+  if (at >= 0) pinned.splice(at, 1);
+  else if (!existing || existing.has(id)) pinned.push(id);
+  return pinned;
+}
+
 // ---------- merging ----------
 // Take the synced notes (`theirs`, local form) into this computer's, knowing what both had when they last met (`seen`,
 // id → rev; null: never). A note changed on one side only takes that side's; one deleted on one side and unchanged on

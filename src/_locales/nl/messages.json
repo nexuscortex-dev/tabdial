@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Deze pagina kan niet als site worden toegevoegd. Open een website en klik opnieuw op Tabdial."},
   "popupOpenTabdial": {"message": "Tabdial openen"},
   "popupAdded": {"message": "Toegevoegd aan $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Zonder te ontgrendelen kun je twee keer per week een voorproefje van sorteren bekijken."}
+  "sortPreviewAllowance": {"message": "Zonder te ontgrendelen kun je twee keer per week een voorproefje van sorteren bekijken."},
+  "noteSearch": {"message": "Notities zoeken"},
+  "notesNoMatch": {"message": "Geen overeenkomende notities."},
+  "pinNote": {"message": "Notitie vastmaken"},
+  "unpinNote": {"message": "Notitie losmaken"},
+  "dueRepeat": {"message": "Herhalen"},
+  "repeatNone": {"message": "Nooit"},
+  "repeatDaily": {"message": "Dagelijks"},
+  "repeatWeekly": {"message": "Wekelijks"},
+  "repeatMonthly": {"message": "Maandelijks"},
+  "todoRepeated": {"message": "Verplaatst naar de volgende vervaldatum ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox staat Tabdial hier alleen toe om thema’s te wisselen. Open about:addons om andere extensies in of uit te schakelen of te verwijderen."},
+  "sortIncludeFolders": {"message": "Tegels in mappen meenemen"},
+  "sortAllowNew": {"message": "Nieuwe groepen voorstellen als geen enkele past"}
 }

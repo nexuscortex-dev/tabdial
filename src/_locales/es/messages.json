@@ -466,5 +466,18 @@
   "popupCantAdd": {"message": "Esta página no puede ser un acceso directo. Abre un sitio web y vuelve a hacer clic en Tabdial."},
   "popupOpenTabdial": {"message": "Abrir Tabdial"},
   "popupAdded": {"message": "Añadido a $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Sin el desbloqueo puedes ver una vista previa de Ordenar dos veces por semana."}
+  "sortPreviewAllowance": {"message": "Sin el desbloqueo puedes ver una vista previa de Ordenar dos veces por semana."},
+  "noteSearch": {"message": "Buscar notas"},
+  "notesNoMatch": {"message": "No hay notas que coincidan."},
+  "pinNote": {"message": "Fijar nota"},
+  "unpinNote": {"message": "Desfijar nota"},
+  "dueRepeat": {"message": "Repetir"},
+  "repeatNone": {"message": "Nunca"},
+  "repeatDaily": {"message": "Cada día"},
+  "repeatWeekly": {"message": "Cada semana"},
+  "repeatMonthly": {"message": "Cada mes"},
+  "todoRepeated": {"message": "Movido a la próxima fecha ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox solo permite que Tabdial cambie temas aquí. Para activar, desactivar o quitar otras extensiones, abre about:addons."},
+  "sortIncludeFolders": {"message": "Incluir accesos dentro de carpetas"},
+  "sortAllowNew": {"message": "Sugerir nuevos grupos cuando ninguno encaje"}
 }

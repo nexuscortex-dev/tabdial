@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "इस पेज को साइट के रूप में नहीं जोड़ा जा सकता। कोई वेबसाइट खोलें, फिर Tabdial पर दोबारा क्लिक करें।"},
   "popupOpenTabdial": {"message": "Tabdial खोलें"},
   "popupAdded": {"message": "$1 में जोड़ा गया", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "अनलॉक किए बिना आप सप्ताह में दो बार व्यवस्थित करने के सुझावों का पूर्वावलोकन देख सकते हैं।"}
+  "sortPreviewAllowance": {"message": "अनलॉक किए बिना आप सप्ताह में दो बार व्यवस्थित करने के सुझावों का पूर्वावलोकन देख सकते हैं।"},
+  "noteSearch": {"message": "नोट्स खोजें"},
+  "notesNoMatch": {"message": "कोई मेल खाता नोट नहीं मिला।"},
+  "pinNote": {"message": "नोट पिन करें"},
+  "unpinNote": {"message": "नोट अनपिन करें"},
+  "dueRepeat": {"message": "दोहराएँ"},
+  "repeatNone": {"message": "कभी नहीं"},
+  "repeatDaily": {"message": "दैनिक"},
+  "repeatWeekly": {"message": "साप्ताहिक"},
+  "repeatMonthly": {"message": "मासिक"},
+  "todoRepeated": {"message": "अगली नियत तिथि ($1) पर ले जाया गया।"},
+  "extensionsFirefoxNote": {"message": "Firefox यहाँ Tabdial को केवल थीम बदलने की अनुमति देता है। अन्य एक्सटेंशन चालू/बंद करने या हटाने के लिए about:addons खोलें।"},
+  "sortIncludeFolders": {"message": "फ़ोल्डर के अंदर के डायल भी शामिल करें"},
+  "sortAllowNew": {"message": "कोई समूह मेल न खाने पर नए समूह सुझाएँ"}
 }

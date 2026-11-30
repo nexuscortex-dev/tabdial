@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Tätä sivua ei voi lisätä sivustoksi. Avaa verkkosivusto ja napsauta Tabdialia uudelleen."},
   "popupOpenTabdial": {"message": "Avaa Tabdial"},
   "popupAdded": {"message": "Lisätty ryhmään $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Ilman lukituksen avaamista voit esikatsella lajittelua kaksi kertaa viikossa."}
+  "sortPreviewAllowance": {"message": "Ilman lukituksen avaamista voit esikatsella lajittelua kaksi kertaa viikossa."},
+  "noteSearch": {"message": "Etsi muistiinpanoista"},
+  "notesNoMatch": {"message": "Ei vastaavia muistiinpanoja."},
+  "pinNote": {"message": "Kiinnitä muistiinpano"},
+  "unpinNote": {"message": "Poista kiinnitys"},
+  "dueRepeat": {"message": "Toista"},
+  "repeatNone": {"message": "Ei koskaan"},
+  "repeatDaily": {"message": "Päivittäin"},
+  "repeatWeekly": {"message": "Viikoittain"},
+  "repeatMonthly": {"message": "Kuukausittain"},
+  "todoRepeated": {"message": "Siirretty seuraavaan määräpäivään ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox sallii Tabdialin vaihtaa täällä vain teemoja. Ota muita laajennuksia käyttöön, poista ne käytöstä tai poista ne osoitteessa about:addons."},
+  "sortIncludeFolders": {"message": "Sisällytä kansioiden sisällä olevat pikavalinnat"},
+  "sortAllowNew": {"message": "Ehdota uusia ryhmiä, jos mikään ei sovi"}
 }

@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Halaman ini tidak dapat ditambahkan sebagai situs. Buka sebuah situs web, lalu klik Tabdial lagi."},
   "popupOpenTabdial": {"message": "Buka Tabdial"},
   "popupAdded": {"message": "Ditambahkan ke $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Tanpa membuka kunci, Anda dapat melihat pratinjau fitur Rapikan dua kali seminggu."}
+  "sortPreviewAllowance": {"message": "Tanpa membuka kunci, Anda dapat melihat pratinjau fitur Rapikan dua kali seminggu."},
+  "noteSearch": {"message": "Cari catatan"},
+  "notesNoMatch": {"message": "Tidak ada catatan yang cocok."},
+  "pinNote": {"message": "Sematkan catatan"},
+  "unpinNote": {"message": "Lepas sematan catatan"},
+  "dueRepeat": {"message": "Ulangi"},
+  "repeatNone": {"message": "Tidak pernah"},
+  "repeatDaily": {"message": "Harian"},
+  "repeatWeekly": {"message": "Mingguan"},
+  "repeatMonthly": {"message": "Bulanan"},
+  "todoRepeated": {"message": "Dipindahkan ke tenggat berikutnya ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox hanya mengizinkan Tabdial mengganti tema di sini. Untuk mengaktifkan, menonaktifkan, atau menghapus ekstensi lain, buka about:addons."},
+  "sortIncludeFolders": {"message": "Sertakan pintasan di dalam folder"},
+  "sortAllowNew": {"message": "Sarankan grup baru jika tidak ada yang cocok"}
 }

@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "이 페이지는 추가할 수 없습니다. 웹사이트를 연 다음 Tabdial을 다시 클릭하세요."},
   "popupOpenTabdial": {"message": "Tabdial 열기"},
   "popupAdded": {"message": "$1에 추가됨", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "잠금을 해제하지 않아도 일주일에 두 번 정리 기능을 미리 볼 수 있습니다."}
+  "sortPreviewAllowance": {"message": "잠금을 해제하지 않아도 일주일에 두 번 정리 기능을 미리 볼 수 있습니다."},
+  "noteSearch": {"message": "메모 검색"},
+  "notesNoMatch": {"message": "일치하는 메모가 없습니다."},
+  "pinNote": {"message": "메모 고정"},
+  "unpinNote": {"message": "고정 해제"},
+  "dueRepeat": {"message": "반복"},
+  "repeatNone": {"message": "반복 안 함"},
+  "repeatDaily": {"message": "매일"},
+  "repeatWeekly": {"message": "매주"},
+  "repeatMonthly": {"message": "매월"},
+  "todoRepeated": {"message": "다음 기한($1)으로 이동했습니다."},
+  "extensionsFirefoxNote": {"message": "Firefox에서는 Tabdial이 테마만 전환할 수 있습니다. 다른 확장 프로그램을 켜거나 끄고 제거하려면 about:addons를 여세요."},
+  "sortIncludeFolders": {"message": "폴더 안의 다이얼도 포함"},
+  "sortAllowNew": {"message": "맞는 그룹이 없으면 새 그룹 제안"}
 }

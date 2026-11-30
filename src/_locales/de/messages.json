@@ -466,5 +466,18 @@
   "popupCantAdd": {"message": "Diese Seite kann keine Kachel sein. Öffnen Sie eine Website und klicken Sie erneut auf Tabdial."},
   "popupOpenTabdial": {"message": "Tabdial öffnen"},
   "popupAdded": {"message": "Zu $1 hinzugefügt", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Ohne die Freischaltung können Sie „Sortieren“ zweimal pro Woche in der Vorschau testen."}
+  "sortPreviewAllowance": {"message": "Ohne die Freischaltung können Sie „Sortieren“ zweimal pro Woche in der Vorschau testen."},
+  "noteSearch": {"message": "Notizen durchsuchen"},
+  "notesNoMatch": {"message": "Keine passenden Notizen."},
+  "pinNote": {"message": "Notiz anheften"},
+  "unpinNote": {"message": "Notiz lösen"},
+  "dueRepeat": {"message": "Wiederholen"},
+  "repeatNone": {"message": "Nie"},
+  "repeatDaily": {"message": "Täglich"},
+  "repeatWeekly": {"message": "Wöchentlich"},
+  "repeatMonthly": {"message": "Monatlich"},
+  "todoRepeated": {"message": "Auf nächsten Termin verschoben ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox erlaubt Tabdial hier nur den Wechsel von Themes. Öffne about:addons, um andere Erweiterungen zu aktivieren, deaktivieren oder entfernen."},
+  "sortIncludeFolders": {"message": "Kacheln in Ordnern einbeziehen"},
+  "sortAllowNew": {"message": "Neue Gruppen vorschlagen, wenn keine passt"}
 }

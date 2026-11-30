@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Αυτή η σελίδα δεν μπορεί να προστεθεί ως ιστότοπος. Ανοίξτε έναν ιστότοπο και κάντε ξανά κλικ στο Tabdial."},
   "popupOpenTabdial": {"message": "Άνοιγμα Tabdial"},
   "popupAdded": {"message": "Προστέθηκε στην $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Χωρίς το ξεκλείδωμα, μπορείτε να κάνετε προεπισκόπηση της Τακτοποίησης δύο φορές την εβδομάδα."}
+  "sortPreviewAllowance": {"message": "Χωρίς το ξεκλείδωμα, μπορείτε να κάνετε προεπισκόπηση της Τακτοποίησης δύο φορές την εβδομάδα."},
+  "noteSearch": {"message": "Αναζήτηση σημειώσεων"},
+  "notesNoMatch": {"message": "Δεν βρέθηκαν σημειώσεις."},
+  "pinNote": {"message": "Καρφίτσωμα σημείωσης"},
+  "unpinNote": {"message": "Ξεκαρφίτσωμα σημείωσης"},
+  "dueRepeat": {"message": "Επανάληψη"},
+  "repeatNone": {"message": "Ποτέ"},
+  "repeatDaily": {"message": "Καθημερινά"},
+  "repeatWeekly": {"message": "Εβδομαδιαία"},
+  "repeatMonthly": {"message": "Μηνιαία"},
+  "todoRepeated": {"message": "Μεταφέρθηκε στην επόμενη προθεσμία ($1)."},
+  "extensionsFirefoxNote": {"message": "Ο Firefox επιτρέπει στο Tabdial να αλλάζει μόνο θέματα εδώ. Για ενεργοποίηση, απενεργοποίηση ή αφαίρεση άλλων επεκτάσεων, ανοίξτε το about:addons."},
+  "sortIncludeFolders": {"message": "Συμπερίληψη συντομεύσεων μέσα σε φακέλους"},
+  "sortAllowNew": {"message": "Πρόταση νέων ομάδων όταν καμία δεν ταιριάζει"}
 }

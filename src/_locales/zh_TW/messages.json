@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "無法將這個頁面新增為網站。請先開啟一個網頁，再按一下 Tabdial。"},
   "popupOpenTabdial": {"message": "開啟 Tabdial"},
   "popupAdded": {"message": "已新增到 $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "未解鎖時，每週可預覽兩次整理功能。"}
+  "sortPreviewAllowance": {"message": "未解鎖時，每週可預覽兩次整理功能。"},
+  "noteSearch": {"message": "搜尋筆記"},
+  "notesNoMatch": {"message": "沒有相符的筆記。"},
+  "pinNote": {"message": "釘選筆記"},
+  "unpinNote": {"message": "取消釘選"},
+  "dueRepeat": {"message": "重複"},
+  "repeatNone": {"message": "不重複"},
+  "repeatDaily": {"message": "每天"},
+  "repeatWeekly": {"message": "每週"},
+  "repeatMonthly": {"message": "每月"},
+  "todoRepeated": {"message": "已順延至下次到期（$1）。"},
+  "extensionsFirefoxNote": {"message": "Firefox 僅允許 Tabdial 在此切換佈景主題。若要啟用、停用或移除其他擴充功能，請開啟 about:addons。"},
+  "sortIncludeFolders": {"message": "同時整理資料夾中的撥號"},
+  "sortAllowNew": {"message": "沒有合適群組時建議新增群組"}
 }

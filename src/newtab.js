@@ -2,19 +2,19 @@ import { load, save, loadSaved, sendLook, syncNow, syncSite, uid, normalizeUrl, 
 import { parseImport, exportState, mergeImport, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
 import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups } from './merge.js';
 import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
-import { newNote, edit, newestFirst, clean, mergeNotes, shown as readyNotes } from './notes.js';
-import { newTodo, change, pending, finished, posBefore, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT } from './todos.js';
+import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, togglePin } from './notes.js';
+import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
 import { readOnly, refreshTeams, fetchTeamPictures, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
 import { isPaid, checkPaid, recheckPaid, hasAskedToPay, openPaymentPage, unlockWithKey } from './pay.js';
-import { suggestMoves, loose } from './sort.js';
+import { suggestMoves, loose, sortableDials } from './sort.js';
 import { remove, moveTo, putInFolder, takeOutOfFolder, undo, prune, hasAddress } from './select.js';
-import { jumpList, jump, matching, searchBoxList } from './jump.js';
+import { jumpList, jump, matching, searchBoxList, open as openUrl } from './jump.js';
 import { getDrive, connectDrive, backUpToDrive, readDriveBackup, disconnectDrive, signInNeeded, identity } from './drive.js';
 import { t, plural, uiLanguage, direction } from './i18n.js';
 import { findPlaces, WEATHER_DATA, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
 import { keptPhoto, refreshPhoto } from './daily.js';
 import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, keepLivePoster, tidyVideos } from './live.js';
-import { iconStore } from './siteicons.js';
+import { iconStore, hostHue, hostTint } from './siteicons.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -178,6 +178,7 @@ function iconCover(url, rgb) {
   const cover = document.createElement('div');
   cover.className = 'site';
   if (rgb.length) cover.style.setProperty('--rgb', rgb.join(' '));
+  else if (!browserIcons) cover.style.setProperty('--rgb', hostTint(url).join(' '));
   const img = new Image();
   img.alt = '';
   img.src = faviconUrl(url, 64);
@@ -269,7 +270,8 @@ function render() {
   const group = activeGroup();
   const fixed = locked(group);
   const ownCount = ownGroups(state.groups).length;
-  const sortable = loose(group).length && ((ownCount >= 2) || (ownCount === 1 && loose(group).length >= 10));
+  const dialCount = dialsOf(group).length;
+  const sortable = dialCount > 0 && ((ownCount >= 2) || (ownCount === 1 && dialCount >= 10));
   $('#sort-group').hidden = Boolean(group.team) || !sortable; // never on team groups
   const team = state.teams[group.team];
   $('#team-note').hidden = !team || Boolean(query.trim());
@@ -284,12 +286,13 @@ function render() {
   $('#select').hidden = fixed || Boolean(found) || !group.dials.length;
   $('#select').setAttribute('aria-pressed', String(Boolean(picking && !picking.folder)));
 
-  // The board shows the group as it is: not search results, not while ticking, not an empty group's welcome.
-  const board = state.settings.layout === 'board' && !found && !picking && group.dials.length > 0;
+  // The board shows the group as it is, filtered in place while the Search box has words in it; not while ticking,
+  // and not an empty group's welcome.
+  const board = state.settings.layout === 'board' && !picking && group.dials.length > 0;
   $('#grid').hidden = board;
   $('#board').hidden = !board;
-  $('#board').replaceChildren(...(board ? boardCards(group, fixed) : []));
-  gridCount = dials.length ? dials.length + (found || fixed ? 0 : 1) : 0;
+  $('#board').replaceChildren(...(board ? (found ? boardSearchCards(group) : boardCards(group, fixed)) : []));
+  gridCount = board ? 0 : dials.length ? dials.length + (found || fixed ? 0 : 1) : 0;
   fitGrid();
   if (board) $('#grid').replaceChildren();
   else if (found) $('#grid').replaceChildren(...items, ...(found.length ? [] : [noMatch()]));
@@ -388,17 +391,40 @@ function folderTile(folder, movable) {
 // Settings › Layout › Board: the group's folders side by side as open cards, and its dials outside folders in a card
 // of their own, named after the group, with the add button. Each card shows its dials as icons or as a list
 // (`settings.lists`: the ids of the folders and groups shown as a list; it follows the user with the look, sync.js). A
-// folder in a folder is a line in its card that opens it. While the Search box has words in it, during Selection and
-// in an empty group, the page is the grid as usual. Dragging: a dial goes before the one it is dropped on, or at the
+// folder in a folder is a line in its card that opens in place or in the folder dialog. During Selection and in an
+// empty group, the page is the grid as usual. Dragging: a dial goes before the one it is dropped on, or at the
 // end of the card it is dropped on (into that folder, or out of folders); a card is dragged by its name, before
 // another card.
 const lists = () => state.settings.lists || [];
+const boardWords = (d) => `${d.url.replace(/^https?:\/\/(www\.)?/i, '')}\n${d.title || ''}`.toLowerCase();
+const matchingIds = (text) => new Set(matching(state.groups.flatMap(dialsOf).map((dial) => ({ dial, words: boardWords(dial) })), text).map((c) => c.dial.id));
+function matchingItems(items, ids) {
+  return items.flatMap((d) => {
+    if (!d.dials) return ids.has(d.id) ? [d] : [];
+    const inside = matchingItems(d.dials, ids);
+    return inside.length ? [{ ...d, dials: inside }] : [];
+  });
+}
+function boardSearchCards(group) {
+  const ids = matchingIds(query);
+  if (!ids.size) return [noMatch(t('searchNoMatch'), 'section')];
+  const cards = [];
+  const here = matchingItems(group.dials, ids);
+  const looseMatches = here.filter((d) => !d.dials);
+  if (looseMatches.length) cards.push(boardCard(group, looseMatches, locked(group), true, true));
+  cards.push(...here.filter((d) => d.dials).map((f) => boardCard(f, f.dials, locked(group), false, true)));
+  for (const other of state.groups.filter((g) => g !== group)) {
+    const items = matchingItems(other.dials, ids);
+    if (items.length) cards.push(boardCard(other, items, locked(other), true, true));
+  }
+  return cards;
+}
 function boardCards(group, fixed) {
   const loose = group.dials.filter((d) => !d.dials);
   return [...(loose.length || !fixed ? [boardCard(group, loose, fixed, true)] : []),
     ...group.dials.filter((d) => d.dials).map((f) => boardCard(f, f.dials, fixed))];
 }
-function boardCard(owner, items, fixed, ofGroup = false) {
+function boardCard(owner, items, fixed, ofGroup = false, partial = false) {
   const card = document.createElement('section');
   card.className = 'card';
   card.dataset.id = owner.id;
@@ -413,19 +439,27 @@ function boardCard(owner, items, fixed, ofGroup = false) {
     name.title = t('openFolder');
     name.addEventListener('click', () => openFolder(owner.id));
   }
+  const add = document.createElement('button');
+  add.type = 'button';
+  add.className = 'card-add';
+  add.append(icon('i-plus'));
+  add.title = t('addDial');
+  add.setAttribute('aria-label', add.title);
+  add.addEventListener('click', () => openDialDialog(null, false, owner.id));
   const more = document.createElement('button');
   more.type = 'button';
   more.className = 'card-more';
   more.textContent = '⋮';
   more.setAttribute('aria-label', t('cardOptions', owner.name));
   more.addEventListener('click', (e) => openCardMenu(e, owner.id, ofGroup));
-  head.append(name, more);
+  head.append(name, ...(!ofGroup && !fixed ? [add] : []), more);
+  const movable = !fixed && !partial;
   const list = document.createElement('ol');
   list.className = lists().includes(owner.id) ? 'card-list' : 'card-icons';
-  list.append(...items.map((d) => (d.dials ? boardFolder(d, !fixed) : boardDial(d, !fixed, fixed))));
-  if (ofGroup && !fixed) list.append(boardAdd());
+  list.append(...items.map((d) => (d.dials ? boardFolder(d, movable, fixed) : boardDial(d, movable, fixed))));
+  if (ofGroup && movable) list.append(boardAdd());
   card.append(head, list);
-  if (fixed) return card;
+  if (fixed || partial) return card;
   if (!ofGroup) { // a card is moved by its name
     head.draggable = true;
     head.addEventListener('dragstart', (e) => {
@@ -506,16 +540,21 @@ function boardDial(d, movable, copy) {
   if (movable) wireDrag(li);
   return li;
 }
-function boardFolder(folder, movable) {
+const openBoardFolders = new Set();
+function boardFolder(folder, movable, copy = false) {
   const li = document.createElement('li');
   li.dataset.id = folder.id;
   li.dataset.flat = '';
   li.draggable = movable;
+  const row = document.createElement('div');
+  row.className = 'sub-row';
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'item sub';
   b.draggable = false;
   b.title = `${folder.name} · ${plural(dialsOf(folder).length, 'nDials')}`;
+  const open = openBoardFolders.has(folder.id);
+  b.setAttribute('aria-expanded', String(open));
   // as a list, a folder sign before its name; as icons, its first four sites in small
   const ico = document.createElement('span');
   ico.className = 'ico sub';
@@ -527,8 +566,25 @@ function boardFolder(folder, movable) {
   label.className = 'label';
   label.textContent = folder.name;
   b.append(ico, label);
-  b.addEventListener('click', () => openFolder(folder.id));
-  li.append(b);
+  b.addEventListener('click', () => {
+    if (!openBoardFolders.delete(folder.id)) openBoardFolders.add(folder.id);
+    render();
+  });
+  const dialog = document.createElement('button');
+  dialog.type = 'button';
+  dialog.className = 'sub-open';
+  dialog.append(icon('i-folder'));
+  dialog.title = t('openFolder');
+  dialog.setAttribute('aria-label', `${dialog.title}: ${folder.name}`);
+  dialog.addEventListener('click', () => openFolder(folder.id));
+  row.append(b, dialog);
+  li.append(row);
+  if (open) {
+    const inside = document.createElement('ol');
+    inside.className = 'sub-list';
+    inside.append(...folder.dials.map((d) => (d.dials ? boardFolder(d, movable, copy) : boardDial(d, movable, copy))));
+    li.append(inside);
+  }
   if (movable) wireDrag(li);
   return li;
 }
@@ -805,11 +861,14 @@ $('#undo-bar button').addEventListener('click', () => {
   $('#undo-bar').hidden = true;
   undoRecord = null;
   clearTimeout(undoTimer);
-  if (record && undo(state, record)) saveAndRender();
+  if (record?.todoRepeat) {
+    const todo = todoById(record.todoRepeat);
+    if (todo) { change(todo, { due: record.prevDue }); saveAndRender(); }
+  } else if (record && undo(state, record)) saveAndRender();
 });
 
-function noMatch(message = t('searchNoMatch')) {
-  const li = document.createElement('li');
+function noMatch(message = t('searchNoMatch'), tag = 'li') {
+  const li = document.createElement(tag);
   li.className = 'empty';
   const text = document.createElement('p');
   text.textContent = message;
@@ -898,14 +957,60 @@ function welcome() {
 // ---------- Search box ----------
 // What's typed in it; the page can't put the cursor there on opening (the browser gives it to the address bar).
 let query = '';
-$('#search').addEventListener('input', (e) => { query = e.target.value; render(); });
-$('#search').addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && query) { e.target.value = query = ''; render(); }
+let searchHit = -1;
+const searchInput = $('#search');
+const searchHits = () => [...document.querySelectorAll('#grid a.tile, #board a.item')].filter((a) => a.getClientRects().length);
+function clearSearchHit() {
+  searchHit = -1;
+  searchInput.removeAttribute('aria-activedescendant');
+  for (const a of document.querySelectorAll('.search-active')) a.classList.remove('search-active');
+  for (const a of document.querySelectorAll('[id^="search-hit-"]')) a.removeAttribute('id');
+}
+function moveSearchHit(step) {
+  const hits = searchHits();
+  if (!query.trim() || !hits.length) { clearSearchHit(); return false; }
+  const prev = searchHit;
+  clearSearchHit();
+  searchHit = prev < 0 ? (step > 0 ? 0 : hits.length - 1) : (prev + step + hits.length) % hits.length;
+  hits.forEach((a, i) => { a.id = `search-hit-${i}`; });
+  const hit = hits[searchHit];
+  hit.classList.add('search-active');
+  hit.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  searchInput.setAttribute('aria-activedescendant', hit.id);
+  return true;
+}
+searchInput.addEventListener('input', (e) => {
+  query = e.target.value;
+  clearSearchHit();
+  render();
+});
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (moveSearchHit(e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    e.target.value = query = '';
+    clearSearchHit();
+    render();
+    e.target.blur();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (document.querySelector('dialog[open]')) return;
+  const box = $('#search-box');
+  if (box.hidden || !box.getClientRects().length) return;
+  e.preventDefault();
+  searchInput.focus();
+  searchInput.select();
 });
 $('#search-box').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
-    await jump(searchBoxList(state.groups, activeGroup().id), query);
+    const hit = document.querySelector('.search-active');
+    if (hit) await openUrl(hit.href, 'currentTab');
+    else await jump(searchBoxList(state.groups, activeGroup().id), query);
   } catch (err) {
     showError(err.message);
   }
@@ -1173,7 +1278,7 @@ function refreshPreview() {
 }
 
 // `copy`: a dial of a team group the user can't change, copied as a new dial into one of their own groups.
-function openDialDialog(dial, copy = false) {
+function openDialDialog(dial, copy = false, folderId = '') {
   editingId = copy ? null : dial?.id ?? null;
   pendingImage = copy ? '' : dial?.image || '';
   $('#dial-heading').textContent = t(copy ? 'copyToMyGroup' : dial ? 'editDial' : 'addDial');
@@ -1184,8 +1289,9 @@ function openDialDialog(dial, copy = false) {
   dialForm.title.value = dial?.title || '';
   // Only groups the user can change; a team group says whose it is (an own group may have the same name).
   dialForm.group.replaceChildren(...state.groups.filter((g) => !locked(g)).map((g) => new Option(g.team ? `${g.name} · ${teamName(g)}` : g.name, g.id)));
-  dialForm.group.value = editingId ? groupOf(dial.id).id : targetGroup(state, copy ? null : activeGroup().id).id;
-  listFolders(editingId && folderOf(dial.id)?.id);
+  const presetFolder = folderId && findFolder(folderId);
+  dialForm.group.value = editingId ? groupOf(dial.id).id : presetFolder ? groupOf(presetFolder.id).id : targetGroup(state, copy ? null : activeGroup().id).id;
+  listFolders(editingId ? folderOf(dial.id)?.id : presetFolder?.id);
   checkUrl();
   refreshPreview();
   dialDialog.returnValue = '';
@@ -1404,7 +1510,9 @@ async function showDrawer() {
   $('#drawer-off').textContent = t(list.off);
   const items = !allowed ? [] : tab === 'bookmarks' ? await bookmarkList(query) : tab === 'history' ? await historyItems(query) : await extensionItems(query);
   if (tab !== drawerTab() || query !== searchedFor(tab)) return; // changed meanwhile
-  $('#drawer-list').replaceChildren(...items, ...(allowed && !items.length ? [Object.assign(document.createElement('li'), { className: 'none', textContent: t('drawerEmpty') })] : []));
+  const firefoxNote = allowed && tab === 'extensions' && firefox
+    ? [Object.assign(document.createElement('li'), { className: 'firefox-note', textContent: t('extensionsFirefoxNote') })] : [];
+  $('#drawer-list').replaceChildren(...firefoxNote, ...items, ...(allowed && !items.length ? [Object.assign(document.createElement('li'), { className: 'none', textContent: t('drawerEmpty') })] : []));
 }
 
 $('#drawer-allow-button').addEventListener('click', async () => {
@@ -1536,9 +1644,16 @@ function pageItem(url, title) {
   const a = document.createElement('a');
   a.href = url;
   a.title = url;
-  if (browserIcons) { // Firefox would ask each site for its icon: there the titles stand alone
+  if (browserIcons) {
     const fav = Object.assign(new Image(), { alt: '', loading: 'lazy', src: faviconUrl(url, 32) });
     a.append(fav);
+  } else { // Firefox would ask each site for its icon: there a soft colored initial stands for it, without a request
+    const badge = document.createElement('span');
+    badge.className = 'host-badge';
+    badge.style.setProperty('--hue', hostHue(url));
+    badge.textContent = (title || hostOf(url)).charAt(0).toUpperCase();
+    badge.setAttribute('aria-hidden', 'true');
+    a.append(badge);
   }
   const label = document.createElement('span');
   label.textContent = title || hostOf(url);
@@ -1579,6 +1694,7 @@ let noteId = null; // the note in the editor
 let shownRev = null; // and which version of it
 let noteTimer = null;
 const currentNote = () => readyNotes(state.notes).find((n) => n.id === noteId); // a note waiting for its body isn't shown (notes.js)
+const notesInOrder = () => orderedNotes(readyNotes(state.notes), state.settings.pinnedNotes);
 const textOf = (html) => new DOMParser().parseFromString(clean(html).replace(/<\/(p|h\d|li|blockquote|pre|td|th)>|<br>/g, '\n'), 'text/html').body.textContent;
 const noteBlank = (html) => !textOf(html).trim() && !/<(img|table|hr)\b/.test(html);
 const markEmpty = () => editor.toggleAttribute('data-empty', noteBlank(editor.innerHTML));
@@ -1593,17 +1709,32 @@ async function warnNotes() {
 
 function showNotes() {
   warnNotes();
-  if (!currentNote()) pickNote(newestFirst(readyNotes(state.notes))[0]?.id, false);
-  $('#note-list').replaceChildren(...newestFirst(readyNotes(state.notes)).map((note) => {
+  if (!currentNote()) pickNote(notesInOrder()[0]?.id, false);
+  const pinned = new Set(state.settings.pinnedNotes || []);
+  const needle = $('#note-search').value.trim().toLowerCase();
+  const listed = notesInOrder().filter((note) => !needle || textOf(note.html).toLowerCase().includes(needle));
+  const rows = listed.map((note) => {
     const [title, second = ''] = textOf(note.html).split('\n').map((line) => line.trim()).filter(Boolean);
     const li = document.createElement('li');
     if (note.id === noteId) li.setAttribute('aria-current', 'true');
-    li.append(Object.assign(document.createElement('span'), { className: 'title', textContent: title || t('newNote') }),
+    const titleEl = document.createElement('span');
+    titleEl.className = 'title';
+    if (pinned.has(note.id)) titleEl.append(icon('i-pin'));
+    titleEl.append(Object.assign(document.createElement('span'), { textContent: title || t('newNote') }));
+    li.append(titleEl,
       Object.assign(document.createElement('span'), { className: 'more', textContent: [when(note.at), second].filter(Boolean).join(' · ') }));
     li.addEventListener('click', () => { pickNote(note.id); editor.focus(); });
     return li;
-  }));
+  });
+  if (needle && !rows.length) rows.push(Object.assign(document.createElement('li'), { className: 'none', textContent: t('notesNoMatch') }));
+  $('#note-list').replaceChildren(...rows);
   const note = currentNote();
+  const isPinned = note && pinned.has(note.id);
+  const pin = $('#note-pin');
+  pin.disabled = !note;
+  pin.setAttribute('aria-pressed', String(Boolean(isPinned)));
+  pin.title = t(isPinned ? 'unpinNote' : 'pinNote');
+  pin.setAttribute('aria-label', pin.title);
   if (note && note.rev !== shownRev && document.activeElement !== editor) { // changed elsewhere meanwhile
     editor.innerHTML = clean(note.html) || '<p><br></p>'; // a first line in a paragraph, as the rest
     shownRev = note.rev;
@@ -1647,15 +1778,22 @@ const changed = () => {
   markEmpty();
   $('#note-status').textContent = '';
   clearTimeout(noteTimer);
-  noteTimer = setTimeout(keepNote, 500);
+  noteTimer = setTimeout(keepNote, 250);
 };
 
 $('#open-notes').addEventListener('click', () => {
   notesDialog.showModal();
-  pickNote(currentNote()?.id || newestFirst(readyNotes(state.notes))[0]?.id);
+  pickNote(currentNote()?.id || notesInOrder()[0]?.id);
   editor.focus();
 });
 $('#note-new').addEventListener('click', () => { pickNote(null); editor.focus(); });
+$('#note-search').addEventListener('input', showNotes);
+$('#note-pin').addEventListener('click', () => {
+  const note = currentNote();
+  if (!note) return;
+  state.settings.pinnedNotes = togglePin(state.settings.pinnedNotes, note.id, state.notes.map((n) => n.id));
+  saveAndRender();
+});
 $('#note-delete').addEventListener('click', () => {
   const note = currentNote();
   if (!note || (!noteBlank(note.html) && !confirm(t('confirmDeleteNote')))) return;
@@ -1663,10 +1801,16 @@ $('#note-delete').addEventListener('click', () => {
   noteTimer = null;
   state.notes = state.notes.filter((n) => n !== note);
   saveAndRender();
-  pickNote(newestFirst(readyNotes(state.notes))[0]?.id);
+  pickNote(notesInOrder()[0]?.id);
 });
 notesDialog.addEventListener('close', () => { keepNote(); dropEmpty(); });
-addEventListener('pagehide', keepNote);
+addEventListener('pagehide', () => { keepNote(); flushTodoEdit(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  keepNote();
+  flushTodoEdit();
+});
+
 
 // The selection in the editor, kept for the toolbar's color and picture pickers, which take the focus.
 let noteRange = null;
@@ -1875,39 +2019,71 @@ function dueLabel(due, part) {
   const time = due.includes('T') ? at.toLocaleTimeString(uiLanguage(), { hour: 'numeric', minute: '2-digit' }) : '';
   return [day, time].filter(Boolean).join(' ');
 }
-function showDue(button, due, part) {
+function showDue(button, due, part, repeat = '') {
+  repeat = cleanRepeat(repeat);
   const label = due ? dueLabel(due, part) : '';
   button.querySelector('span').textContent = label;
-  button.setAttribute('aria-label', due ? `${t('dueDate')}: ${dueLabel(due)}` : t('dueDate'));
+  const rep = repeat ? ` · ${repeatName(repeat)}` : '';
+  button.setAttribute('aria-label', (due ? `${t('dueDate')}: ${dueLabel(due)}` : t('dueDate')) + rep);
   button.title = button.getAttribute('aria-label');
+  if (repeat) button.dataset.repeat = repeat;
+  else delete button.dataset.repeat;
 }
 
-function todoItem({ id, text: words, done, due: when }, part) {
+const repeatName = (r) => ({ daily: t('repeatDaily'), weekly: t('repeatWeekly'), monthly: t('repeatMonthly') })[r] || '';
+const cleanRepeat = (r) => (REPEATS.includes(r) ? r : '');
+
+// What is typed in a to-do is kept as it is typed: input waits a moment, blur or the tab going away keeps it at once.
+let todoEditTimer = null;
+let editingText = null;
+let editingOriginal = null; // what the to-do said when the writing started: Escape puts it back, whatever was kept meanwhile
+function commitTodoEdit(text, final = false) {
+  clearTimeout(todoEditTimer);
+  todoEditTimer = null;
+  const li = text.closest('li[data-id]');
+  const todo = li && todoById(li.dataset.id);
+  if (!todo) return;
+  const now = text.textContent.replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+  if (now === todo.text) return;
+  if (!now && !final) return; // empty in the middle of writing keeps the to-do; empty at the end removes it
+  if (now) {
+    change(todo, { text: now });
+    li.querySelector('input[type=checkbox]')?.setAttribute('aria-label', now);
+    if (todosDrawn) todosDrawn = todosNow(); // the list shows it already
+  } else state.todos = state.todos.filter((x) => x !== todo);
+  saveAndRender();
+}
+function flushTodoEdit() {
+  if (editingText?.isConnected) commitTodoEdit(editingText);
+}
+
+function todoItem({ id, text: words, done, due: when, repeat }, part) {
   const li = document.createElement('li');
   li.dataset.id = id;
   const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: done });
   box.setAttribute('aria-label', words);
   box.addEventListener('change', () => {
     const todo = todoById(id);
-    if (todo) change(todo, { done: box.checked }); // ticked off again, it goes back where it was
+    if (!todo) return;
+    const res = completeTodo(todo); // a repeating one opens again at its next due time rather than being done
     saveAndRender();
+    if (res.repeated) offerUndo(t('todoRepeated', dueLabel(res.nextDue)), { todoRepeat: id, prevDue: res.prevDue });
   });
   const text = Object.assign(document.createElement('span'), { className: 'text', textContent: words, spellcheck: false });
   text.contentEditable = 'plaintext-only';
   text.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); text.blur(); }
-    if (e.key === 'Escape') { text.textContent = todoById(id)?.text ?? words; text.blur(); }
+    if (e.key === 'Escape') { text.textContent = editingOriginal ?? todoById(id)?.text ?? words; text.blur(); }
+  });
+  text.addEventListener('focus', () => { editingText = text; editingOriginal = todoById(id)?.text ?? words; });
+  text.addEventListener('input', () => {
+    editingText = text;
+    clearTimeout(todoEditTimer);
+    todoEditTimer = setTimeout(() => commitTodoEdit(text), 300);
   });
   text.addEventListener('blur', () => {
-    const todo = todoById(id);
-    const now = text.textContent.replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
-    if (!todo || now === todo.text) return;
-    if (now) {
-      change(todo, { text: now });
-      box.setAttribute('aria-label', now);
-      if (todosDrawn) todosDrawn = todosNow(); // the list shows it already
-    } else state.todos = state.todos.filter((x) => x !== todo);
-    saveAndRender();
+    commitTodoEdit(text, true);
+    if (editingText === text) editingText = editingOriginal = null;
   });
   const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn', title: t('deleteTodo') });
   remove.setAttribute('aria-label', t('deleteTodo'));
@@ -1916,60 +2092,63 @@ function todoItem({ id, text: words, done, due: when }, part) {
     state.todos = state.todos.filter((x) => x.id !== id);
     saveAndRender();
   });
-  if (done) li.append(box, text, remove);
-  else if (when) {
-    const due = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn due' });
-    due.append(icon('i-calendar'), document.createElement('span'));
-    due.addEventListener('click', () => openDue(due, id));
-    showDue(due, when, part);
-    li.append(box, text, due, remove);
-  } else {
-    const grip = icon('i-grip');
-    grip.classList.add('grip');
-    grip.addEventListener('pointerdown', () => { li.draggable = true; }); // by its grip only: the text is for writing in
-    li.addEventListener('dragstart', (e) => {
-      draggedTodo = id;
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', words);
-      li.classList.add('dragging');
-    });
-    li.addEventListener('dragend', () => {
-      li.draggable = false;
-      draggedTodo = null;
-      li.classList.remove('dragging');
-      for (const x of $('#todo-list').querySelectorAll('[data-drop]')) delete x.dataset.drop;
-    });
-    const due = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn due' });
-    due.append(icon('i-calendar'), document.createElement('span'));
-    due.addEventListener('click', () => openDue(due, id));
-    showDue(due, '');
-    li.append(grip, box, text, due, remove);
-  }
+  if (done) { li.append(box, text, remove); return li; }
+  const grip = icon('i-grip');
+  grip.classList.add('grip');
+  grip.addEventListener('pointerdown', () => { li.draggable = true; }); // by its grip only: the text is for writing in
+  li.addEventListener('dragstart', (e) => {
+    draggedTodo = id;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', words);
+    li.classList.add('dragging');
+  });
+  li.addEventListener('dragend', () => {
+    li.draggable = false;
+    draggedTodo = null;
+    li.classList.remove('dragging');
+    for (const x of todoCard.querySelectorAll('[data-drop]')) delete x.dataset.drop;
+  });
+  const due = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn due' });
+  due.append(icon('i-calendar'), document.createElement('span'));
+  due.addEventListener('click', () => openDue(due, id));
+  showDue(due, when || '', part, repeat);
+  li.append(grip, box, text, due, remove);
   return li;
 }
 
-// Where a dragged to-do would go: before the item under the pointer, or after it past its middle.
+// Where a dragged to-do would go: before the item under the pointer, or after it past its middle. Only among the
+// items of the same due time ('' for those without one): the due times keep their order (todos.js byDue).
+const todoScroll = $('.todo-scroll');
+const sameDue = (a, b) => (a?.due || '') === (b?.due || '');
 function dropSpot(e) {
-  const over = e.target.closest?.('#todo-list > li');
-  if (!over) return { over: null, next: null };
+  const over = e.target.closest?.('.todo-scroll .todo-list > li');
+  if (!over) return { over: null, after: false };
   const after = e.clientY > over.getBoundingClientRect().top + over.offsetHeight / 2;
-  return { over, after, next: after ? over.nextElementSibling : over };
+  return { over, after };
 }
-$('#todo-list').addEventListener('dragover', (e) => {
-  if (!draggedTodo) return;
-  e.preventDefault();
-  const { over, after } = dropSpot(e);
-  for (const x of $('#todo-list').querySelectorAll('[data-drop]')) if (x !== over) delete x.dataset.drop;
-  if (over) over.dataset.drop = after ? 'after' : 'before';
-});
-$('#todo-list').addEventListener('drop', (e) => {
+todoScroll.addEventListener('dragover', (e) => {
   const moving = draggedTodo && todoById(draggedTodo);
   if (!moving) return;
+  const { over, after } = dropSpot(e);
+  const target = over && todoById(over.dataset.id);
+  const ok = target && target !== moving && !target.done && sameDue(target, moving);
+  for (const x of todoScroll.querySelectorAll('[data-drop]')) delete x.dataset.drop;
+  if (!ok) return;
   e.preventDefault();
-  const { over, next } = dropSpot(e);
-  const before = next && todoById(next.dataset.id);
-  if (!over || before === moving) return;
-  change(moving, { pos: posBefore(state.todos.filter((x) => x !== moving), before) });
+  over.dataset.drop = after ? 'after' : 'before';
+});
+todoScroll.addEventListener('drop', (e) => {
+  const moving = draggedTodo && todoById(draggedTodo);
+  if (!moving) return;
+  const { over, after } = dropSpot(e);
+  const target = over && todoById(over.dataset.id);
+  if (!target || target === moving || target.done || !sameDue(target, moving)) return;
+  e.preventDefault();
+  const rest = pending(state.todos).filter((x) => x !== moving && sameDue(x, moving));
+  const before = after ? rest[rest.indexOf(target) + 1] : target;
+  const pos = posBeforeIn(rest, before);
+  if (pos === moving.pos) return;
+  change(moving, { pos });
   saveAndRender();
 });
 
@@ -1979,16 +2158,21 @@ $('#todo-list').addEventListener('drop', (e) => {
 const dueMenu = $('#due-menu');
 let dueFor = null; // the to-do's id, or null for the one written next
 let nextDue = '';
+let nextRepeat = '';
 const dueNow = () => (dueFor ? todoById(dueFor)?.due || '' : nextDue);
-function setDue(due) {
+const repeatNow = () => cleanRepeat(dueFor ? todoById(dueFor)?.repeat || '' : nextRepeat);
+function setDue(due, repeat = repeatNow()) {
+  repeat = cleanRepeat(repeat);
+  if (!due) repeat = ''; // repeating only ever goes with a due time
   if (!dueFor) {
     nextDue = due;
-    showDue($('#todo-new-due'), due);
+    nextRepeat = repeat;
+    showDue($('#todo-new-due'), due, undefined, repeat);
     return;
   }
   const todo = todoById(dueFor);
-  if (!todo || due === (todo.due || '')) return;
-  change(todo, { due });
+  if (!todo || (due === (todo.due || '') && repeat === cleanRepeat(todo.repeat))) return;
+  change(todo, { due, repeat });
   saveAndRender();
 }
 function openDue(button, id = null) {
@@ -2004,6 +2188,7 @@ function openDue(button, id = null) {
   }
   $('#due-day').value = day;
   $('#due-time').value = time;
+  $('#due-repeat').value = repeatNow();
   $('#due-time-row').hidden = $('#due-hint').hidden = !time;
   $('#due-add-time').hidden = Boolean(time);
   $('#due-remove').hidden = !day;
@@ -2033,6 +2218,16 @@ $('#due-time').addEventListener('change', (e) => {
   $('#due-day').value = day;
   $('#due-remove').hidden = false;
 });
+$('#due-repeat').addEventListener('change', (e) => {
+  const repeat = cleanRepeat(e.target.value);
+  let due = dueNow();
+  if (repeat && !due) { // repeating needs a day: today until the user picks another
+    due = dayOf(new Date());
+    $('#due-day').value = due;
+    $('#due-remove').hidden = false;
+  }
+  setDue(due, repeat);
+});
 $('#due-remove').addEventListener('click', () => { setDue(''); dueMenu.hidePopover(); });
 $('#todo-new-due').addEventListener('click', (e) => openDue(e.currentTarget));
 showDue($('#todo-new-due'), '');
@@ -2057,8 +2252,9 @@ $('#todo-add').addEventListener('submit', (e) => {
   e.preventDefault();
   const words = $('#todo-new').value.replace(/\s+/g, ' ').trim();
   if (!words) return;
-  state.todos.push({ ...newTodo(words, posBefore(state.todos, pending(state.todos)[0])), due: nextDue });
+  state.todos.push({ ...newTodo(words, posBefore(state.todos, pending(state.todos)[0])), due: nextDue, repeat: nextRepeat });
   $('#todo-new').value = '';
+  nextRepeat = '';
   showDue($('#todo-new-due'), nextDue = '');
   saveAndRender();
 });
@@ -2115,19 +2311,52 @@ function sortStep(text, action = '') {
   $('#sort-cancel').textContent = t(action ? 'cancel' : 'close');
 }
 const singleOwnGroup = () => ownGroups(state.groups).length === 1;
-function sortAboutText(group) {
-  return [t('sortAbout', plural(loose(group).length, 'nDials'), group.name), singleOwnGroup() && t('sortSingleNote')].filter(Boolean).join(' ');
+function sortAboutText(group, includeFolders = false) {
+  return [t('sortAbout', plural(sortableDials(group, includeFolders).length, 'nDials'), group.name), singleOwnGroup() && t('sortSingleNote')].filter(Boolean).join(' ');
 }
-function moveRow({ dial, to }, disabled = false) {
+let sortPaid = false;
+const sortRows = () => [$('#sort-include-folders-row'), $('#sort-allow-new-row')];
+const sortOptionValues = () => ({
+  includeFolders: !$('#sort-include-folders-row').hidden && $('#sort-include-folders').checked,
+  allowNew: !$('#sort-allow-new-row').hidden && $('#sort-allow-new').checked,
+});
+function sortConsentText(group) {
+  const { includeFolders } = sortOptionValues();
+  const count = sortableDials(group, includeFolders).length;
+  const about = sortAboutText(group, includeFolders);
+  return sortPaid ? about : [about, t('sortPreviewAllowance'), count > 30 && t('sortPreviewNote')].filter(Boolean).join(' ');
+}
+function prepareSortOptions(group) {
+  const folders = group.dials.some((d) => d.dials);
+  $('#sort-include-folders-row').hidden = !folders;
+  $('#sort-include-folders').checked = folders && !loose(group).length;
+  $('#sort-allow-new-row').hidden = ownGroups(state.groups).length < 2;
+  $('#sort-allow-new').checked = false;
+  $('#sort-options').hidden = !sortRows().some((row) => !row.hidden);
+}
+const showSortOptions = (on) => { $('#sort-options').hidden = !on || !sortRows().some((row) => !row.hidden); };
+function updateSortConsent(group) {
+  const { includeFolders } = sortOptionValues();
+  const count = sortableDials(group, includeFolders).length;
+  $('#sort-text').textContent = sortConsentText(group);
+  $('#sort-go').disabled = count === 0;
+}
+$('#sort-include-folders').addEventListener('change', () => {
+  const group = state.groups.find((g) => g.id === sortingGroup);
+  if (group) updateSortConsent(group);
+});
+function moveRow({ dial, to, fromFolder }, disabled = false) {
   const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled });
-  Object.assign(box.dataset, { dial: dial.id, ...(to.create ? { category: to.name } : { group: to.id }) });
+  Object.assign(box.dataset, { dial: dial.id, ...(to.create ? { create: 'true', category: to.name } : { group: to.id }) });
   const name = document.createElement('span');
   name.textContent = dial.title || hostOf(dial.url);
   const target = document.createElement('b');
   target.textContent = `→ ${to.name}`;
   const label = document.createElement('label');
   label.className = 'check';
-  label.append(box, name, target);
+  label.append(box, name);
+  if (fromFolder) label.append(Object.assign(document.createElement('small'), { className: 'from-folder', textContent: fromFolder, title: fromFolder }));
+  label.append(target);
   const li = document.createElement('li');
   li.append(label);
   return li;
@@ -2157,10 +2386,11 @@ $('#sort-group').addEventListener('click', async () => {
   sortingGroup = group.id;
   $('#sort-heading').textContent = t('sortHeading', group.name);
   $('#sort-moves').replaceChildren();
-  const paid = await isPaid();
-  const about = sortAboutText(group);
+  sortPaid = await isPaid();
+  prepareSortOptions(group);
   // A free user gets the same consent text first; the preview then shows real suggestions but can't apply them.
-  sortStep(paid ? about : [about, t('sortPreviewAllowance'), loose(group).length > 30 && t('sortPreviewNote')].filter(Boolean).join(' '), paid ? 'sortContinue' : 'sortPreview');
+  sortStep(sortConsentText(group), sortPaid ? 'sortContinue' : 'sortPreview');
+  updateSortConsent(group);
   sortDialog.showModal();
 });
 
@@ -2183,15 +2413,20 @@ $('#sort-go').addEventListener('click', async (e) => {
   const allowed = askFirefox ? chrome.permissions.request(consent) : true; // first: within the click
   if (!(await allowed)) return;
   button.disabled = true;
+  const options = sortOptionValues();
+  showSortOptions(false);
   sortStep(t('sortWaiting'));
   try {
-    const moves = await suggestMoves(state, sortingGroup, { preview });
+    const moves = await suggestMoves(state, sortingGroup, { preview, ...options });
     $('#sort-moves').replaceChildren(...moves.map((m) => moveRow(m, preview)));
     if (preview) sortStep(t(moves.length ? 'sortPreviewReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), 'unlockFor');
     else sortStep(t(moves.length ? singleOwnGroup() ? 'sortReviewCategories' : 'sortReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), moves.length ? 'sortApply' : '');
   } catch (err) {
     if (preview && err.status === 403) sortStep(t('sortPreviewUsed'), 'unlockFor');
-    else sortStep(t('sortFailed'), preview ? 'sortPreview' : 'sortContinue');
+    else {
+      sortStep(t('sortFailed'), preview ? 'sortPreview' : 'sortContinue');
+      showSortOptions(true);
+    }
   } finally {
     button.disabled = false;
   }

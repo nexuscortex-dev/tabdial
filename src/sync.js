@@ -13,13 +13,13 @@
 //   1. Changes this computer hasn't sent yet are never replaced: a list from elsewhere is merged into them.
 //   2. A computer that has never synced sends nothing until it has merged what the others already have.
 //   3. While this computer's own write is on its way, lists read from sync are ignored.
-// ponytail: otherwise the last writer wins; a dial deleted on one computer while another had unsent changes comes back
-// (kept rather than lost). Per-dial merging would fix that if it matters.
+// ponytail: the browser's own sync has no versions, so two writes in the same moment still end in the last one;
+// the three-way merge when the other is next read is what keeps one side's deletions and the other's changes both true.
 //
 // The pure helpers are unit-tested in Node; pull() and push() are tested there against a fake chrome.storage.
 import { validPlace } from './weather.js';
 import { liveId } from './live.js';
-import { addMissing, dialsOf, fillImages, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
+import { addMissing, dialsOf, fillImages, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
 import * as todos from './todos.js';
@@ -80,12 +80,14 @@ function parseList(list) {
   return groups;
 }
 
+// The synced rows as groups in the shape the page keeps them.
+const groupsOf = (groups) => groups.map(([id, name, ds]) => ({ id, name, dials: itemsOf(ds) }));
+
 // Take the synced list as it is. From the browser's sync it has no pictures: each dial keeps its thumbnail from this
 // computer (matched by id, then address). The site's list says which pictures the dials have: `have` is those this
 // browser has, by id (picturesOf).
 export function applyList(state, list, have) {
-  const groups = parseList(list);
-  const own = groups.map(([id, name, ds]) => ({ id, name, dials: itemsOf(ds) }));
+  const own = groupsOf(parseList(list));
   if (have) own.flatMap(dialsOf).forEach((d) => withPictures(d, have));
   else fillImages(own, state.groups);
   state.groups = withTeamGroups(state.groups, own);
@@ -96,8 +98,21 @@ export function applyList(state, list, have) {
 // where it is, even if it sits in another group or folder there. A team group named like a synced group stays separate.
 // With the site's list (`have`, as in applyList), a dial that is here without a thumbnail or an icon takes the one the
 // list has for it: a browser that joins with the same sites and no pictures gets them, and doesn't take them away.
-export function mergeList(state, list, have) {
+// With `base` (the list as the two sides last met), the merge is a three-way one: a deletion made on one side isn't
+// undone by the other side's unchanged copy (merge.js mergeGroupLists).
+export function mergeList(state, list, have, base = null) {
   const groups = parseList(list);
+  if (base) {
+    let before = null;
+    try { before = groupsOf(parseList(base)); } catch {}
+    if (before) {
+      const merged = mergeGroupLists(before, ownGroups(state.groups), groupsOf(groups));
+      if (have) merged.flatMap(dialsOf).forEach((d) => withPictures(d, have));
+      state.groups = withTeamGroups(state.groups, merged);
+      if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
+      return;
+    }
+  }
   const here = new Set(ownGroups(state.groups).flatMap((g) => dialsOf(g).map((d) => d.id)));
   for (const [id, name, ds] of groups) {
     let group = ownGroups(state.groups).find((g) => g.id === id || g.name.toLowerCase() === name.toLowerCase());
@@ -134,7 +149,7 @@ export async function pull(state) {
   const syncSeen = viaBrowser((await chrome.storage.local.get('syncSeen')).syncSeen);
   if (!list || syncSeen?.rev === items.meta.rev || sending(syncSeen)) return null;
   const unsent = syncSeen?.list ? listJson(state) !== syncSeen.list : ownGroups(state.groups).some((g) => g.dials.length);
-  if (unsent) mergeList(state, list);
+  if (unsent) mergeList(state, list, null, syncSeen?.list);
   else applyList(state, list);
   // Chunks from writes that were interrupted or overtaken a while ago.
   const oldest = revTime(items.meta.rev) - STALE_MS;
@@ -190,6 +205,7 @@ const LOOK = {
   todoAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1), // where: 0 to 1 across the room the window leaves
   layout: (v) => ['grid', 'board'].includes(v), // the board: a group's folders as open cards (newtab.js)
   lists: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64), // the board's cards shown as a list, by id
+  pinnedNotes: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64), // the notes pinned to the top, by id
   weatherOn: (v) => typeof v === 'boolean', // the weather under the date (weather.js)
   weatherAt: validPlace, // its place: { name, where, lat, lon }
   tempUnit: (v) => ['c', 'f'].includes(v),
@@ -257,12 +273,13 @@ export async function pushLook(state) {
 // ponytail: two computers writing the browser's sync in the same moment: the last write wins there, and the other's
 // change comes back with its next write (it is still in its notes). The site has versions, so not there.
 const browserIds = (data) => pictureId('', data);
+const repeatList = (value) => todos.readRepeats(value) ?? undefined;
 const havePictures = async (notes, key) => new Map(await Promise.all(picturesIn(notes).map(async (data) => [await pictureId(key, data), data])));
 const KINDS = {
   notes: { prefix: 'n', seenKey: 'notesSeen', tooLong: 'notesTooLong', read: readSynced, out: (state) => synced(state.notes, browserIds),
     take: async (state, theirs, seen) => { state.notes = mergeNotes(state.notes, local(theirs, await havePictures(state.notes, '')), revsOf(seen)); } },
   todos: { prefix: 't', seenKey: 'todosSeen', tooLong: 'todosTooLong', read: todos.readSynced, out: (state) => todos.synced(state.todos),
-    take: (state, theirs, seen) => { state.todos = todos.mergeTodos(state.todos, theirs, seen); } },
+    take: (state, theirs, seen, repeats) => { state.todos = todos.mergeTodos(state.todos, theirs, seen, repeats?.theirs, repeats?.seen); } },
 };
 
 // Take in what changed in the notes (or the to-dos, `kind`) the browser's sync holds. Returns null if nothing did, else
@@ -276,8 +293,9 @@ export async function pullNotes(state, kind = 'notes') {
   let theirs;
   try { theirs = read(JSON.parse(unpack(items, prefix, kind))); } catch {}
   if (!theirs) return null; // not all there yet, or not as Tabdial writes it
-  await take(state, theirs, seen?.notes);
-  return { ...items[kind], notes: theirs };
+  const repeats = kind === 'todos' ? todos.readRepeats(items.todoRepeats) ?? undefined : undefined;
+  await take(state, theirs, seen?.notes, { theirs: repeats, seen: seen?.repeats });
+  return { ...items[kind], notes: theirs, ...(repeats && { repeats }) };
 }
 
 // Write the notes (or the to-dos) over what the browser's sync holds, if they changed. What another computer wrote there
@@ -289,17 +307,19 @@ export async function pushNotes(state, kind = 'notes') {
   const { [kind]: meta } = await chrome.storage.sync.get(kind);
   if (meta && meta.rev !== seen?.rev) return; // not taken in yet
   const notes = await out(state);
+  const repeats = kind === 'todos' ? todos.repeatsOf(state.todos) : undefined;
   const text = JSON.stringify(notes);
-  if (same(notes, seen?.notes || [])) return;
+  if (same(notes, seen?.notes || []) && (kind !== 'todos' || same(repeats, seen?.repeats))) return;
   const rev = newRev();
   const items = pack(text, rev, prefix, kind);
+  if (kind === 'todos') items.todoRepeats = repeats;
   try {
     await chrome.storage.sync.set(items);
     // what this one replaced, and what writes interrupted or overtaken a while ago left behind
     const mine = `${prefix}:`;
     const old = (k) => k.startsWith(mine) && !k.startsWith(`${mine}${rev}:`) && (k.startsWith(`${mine}${seen?.rev}:`) || revTime(k.slice(2)) < Date.now() - STALE_MS);
     await chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null)).filter(old));
-    await chrome.storage.local.set({ [seenKey]: { rev, n: items[kind].n, notes } });
+    await chrome.storage.local.set({ [seenKey]: { rev, n: items[kind].n, notes, ...(repeats && { repeats }) } });
   } catch (err) {
     await chrome.storage.local.set({ syncError: /quota/i.test(err.message) ? t(tooLong) : err.message });
   }
@@ -316,9 +336,9 @@ export async function pushNotes(state, kind = 'notes') {
 //
 // The three rules above hold here too. The site stores a write only if it is based on the version it has; told that
 // another browser wrote first, pushSite() merges that list into this one and sends the result, so here the last writer
-// doesn't win. What is encrypted is { v, list, look, notes, todos, dues }, v being the version the write makes: the site
+// doesn't win. What is encrypted is { v, list, look, notes, todos, dues, repeats }, v being the version the write makes: the site
 // can't pass an old list off as a newer one (team.js opened). `look` is the look as above, `notes` the notes, `todos`
-// the to-dos and `dues` their due dates (todos.js forSite); a list written by 0.4 has none of them, and then nothing is known of them (none is taken for deleted).
+// the to-dos, `dues` their due dates and `repeats` their repeat settings (todos.js forSite); a list written by 0.4 has none of them, and then nothing is known of them (none is taken for deleted).
 const SITE = 'https://nexuscortex.dev/api/tabdial/sync';
 // The join page hands the code to Tabdial in Chrome and Edge (background.js), as it does an invite link.
 export const codeLink = (code) => `https://nexuscortex.dev/tabdial/join/#${code}`;
@@ -353,7 +373,7 @@ async function keysOf(code) {
 
 // The list no longer travels in the browser's sync: left there, a later "Stop" would bring back what it held.
 const leaveBrowserSync = async () => chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null))
-  .filter((k) => ['meta', 'notes', 'todos'].includes(k) || /^[cnt]:/.test(k)));
+  .filter((k) => ['meta', 'notes', 'todos', 'todoRepeats'].includes(k) || /^[cnt]:/.test(k)));
 
 // "stopped": the list was deleted from another of the user's browsers ("Stop everywhere"). This browser keeps its dials
 // and goes back to the browser's own sync.
@@ -371,9 +391,10 @@ export async function startSync(state) {
   const look = lookOf(state.settings);
   const { index: notes, bodies } = await siteNotes(state, key);
   const todo = todos.synced(state.todos);
-  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look, notes, ...todos.forSite(todo) }), pictures: named(list, notes, bodies) }, SITE);
+  const repeats = todos.repeatsOf(state.todos);
+  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look, notes, ...todos.forSite(todo, repeats) }), pictures: named(list, notes, bodies) }, SITE);
   // The time too: this page hears of its own new code (newtab.js) and needn't ask the site for what it just sent.
-  await chrome.storage.local.set({ syncSeen: { space: credential, version, list, look: { theirs: look, mine: look }, notes, todos: todo }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing });
+  await chrome.storage.local.set({ syncSeen: { space: credential, version, list, look: { theirs: look, mine: look }, notes, todos: todo, todoRepeats: repeats }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing });
   await chrome.storage.sync.set({ syncCode: code });
   await leaveBrowserSync();
   return code;
@@ -419,18 +440,19 @@ export async function pullSite(state, now = false) {
     return {};
   });
   if (!answer.payload) return null;
-  const { list, look, notes, todos: rows, dues } = await opened(key, answer);
-  const todo = todos.fromSite(rows, dues);
+  const { list, look, notes, todos: rows, dues, repeats: payloadRepeats } = await opened(key, answer);
+  const repeats = repeatList(payloadRepeats);
+  const todo = todos.fromSite(rows, dues, repeats);
   // Read again: while the site was answering, a save may have sent this browser's list, or been given this very one.
   const seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
   if (seen?.version >= answer.version) return null;
   const unsent = seen ? await siteList(state, key) !== seen.list : ownGroups(state.groups).some((g) => g.dials.length);
   const have = await picturesOf(ownGroups(state.groups), key, state.notes);
-  if (unsent) mergeList(state, list, have);
+  if (unsent) mergeList(state, list, have, seen?.list);
   else applyList(state, list, have);
   if (!seen) await leaveBrowserSync();
   return { space: credential, version: answer.version, list, look: look ? takeLook(state, lookOf(look), seen?.look) : seen?.look,
-    notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos) };
+    notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos, repeats, seen?.todoRepeats), ...((repeats || seen?.todoRepeats) && { todoRepeats: repeats || seen.todoRepeats }) };
 }
 
 // Send the list to the site if it changed. A failure is kept for Settings to show, and the next save or new tab tries
@@ -452,25 +474,27 @@ async function pushSite(state, code, withLook = false) {
       const { index, bodies } = await siteNotes(state, key);
       const notes = withLook ? index : seen.notes; // as the site last had them, else
       const todo = withLook ? todos.synced(state.todos) : seen.todos;
-      if (list === seen.list && !Object.keys(changed).length && same(notes, seen.notes) && same(todo, seen.todos)) break;
+      const repeats = withLook ? todos.repeatsOf(state.todos) : seen.todoRepeats;
+      if (list === seen.list && !Object.keys(changed).length && same(notes, seen.notes) && same(todo, seen.todos) && same(repeats, seen.todoRepeats)) break;
       const look = lookOf({ ...seen.look?.theirs, ...changed });
       const pictures = named(list, notes, bodies); // this browser's bodies too, so the site keeps what a later write names
-      const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo)) }), pictures }, SITE).catch((err) => {
+      const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)) }), pictures }, SITE).catch((err) => {
         if (err.code === 'conflict') return err.answer;
         if (err.code === 'none') return { version: 0 }; // the site has lost the list: store it again
         return stopped(err);
       });
-      if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos };
+      if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats };
       else if (answer.payload) {
-        const { list: theirs, look: theirLook, notes: theirNotes, todos: theirRows, dues } = await opened(key, answer);
-        const theirTodos = todos.fromSite(theirRows, dues);
+        const { list: theirs, look: theirLook, notes: theirNotes, todos: theirRows, dues, repeats: theirPayloadRepeats } = await opened(key, answer);
+        const theirRepeats = repeatList(theirPayloadRepeats);
+        const theirTodos = todos.fromSite(theirRows, dues, theirRepeats);
         const have = await picturesOf(ownGroups(state.groups), key, state.notes);
-        mergeList(state, theirs, have);
+        mergeList(state, theirs, have, seen.list);
         merged = true;
         seen = { space: credential, version: answer.version, list: theirs, look: theirLook ? takeLook(state, lookOf(theirLook), seen.look) : seen.look,
-          notes: takeNotes(state, theirNotes, seen.notes, have), todos: takeTodos(state, theirTodos, seen.todos) };
+          notes: takeNotes(state, theirNotes, seen.notes, have), todos: takeTodos(state, theirTodos, seen.todos, theirRepeats, seen.todoRepeats), ...((theirRepeats || seen.todoRepeats) && { todoRepeats: theirRepeats || seen.todoRepeats }) };
       } else {
-        seen = { space: credential, version: answer.version, list, look: { theirs: look, mine: { ...seen.look?.mine, ...changed } }, notes, todos: todo };
+        seen = { space: credential, version: answer.version, list, look: { theirs: look, mine: { ...seen.look?.mine, ...changed } }, notes, todos: todo, ...(repeats && { todoRepeats: repeats }) };
         if (!merged) await chrome.storage.local.set({ syncSeen: seen });
         if (answer.missing?.length) await want(answer.missing);
       }
@@ -496,7 +520,7 @@ export async function usage(state) {
   const { index: notes, bodies } = await siteNotes(state, key);
   const have = await picturesOf(ownGroups(state.groups), key, state.notes);
   const pictures = named(list, notes, bodies).reduce((sum, id) => sum + (have.has(id) ? sealedLength(JSON.stringify(have.get(id)).length) : 0), 0);
-  const text = sealedLength(new TextEncoder().encode(JSON.stringify({ v: 1, list, look: lookOf(state.settings), notes, ...todos.forSite(todos.synced(state.todos)) })).length);
+  const text = sealedLength(new TextEncoder().encode(JSON.stringify({ v: 1, list, look: lookOf(state.settings), notes, ...todos.forSite(todos.synced(state.todos), state.todos) })).length);
   return { text, textMost: SITE_TEXT, pictures, picturesMost: SITE_PICTURES };
 }
 
@@ -545,10 +569,10 @@ function takeNotes(state, theirs, seen, have) {
 }
 
 // The same for the to-dos.
-function takeTodos(state, theirs, seen) {
+function takeTodos(state, theirs, seen, theirRepeats, seenRepeats) {
   const rows = todos.readSynced(theirs);
   if (!rows) return seen;
-  state.todos = todos.mergeTodos(state.todos, rows, seen);
+  state.todos = todos.mergeTodos(state.todos, rows, seen, theirRepeats, seenRepeats);
   return rows;
 }
 

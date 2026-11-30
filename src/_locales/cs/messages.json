@@ -453,5 +453,18 @@
   "popupCantAdd": {"message": "Tuto stránku nelze přidat jako web. Otevřete webovou stránku a klikněte na Tabdial znovu."},
   "popupOpenTabdial": {"message": "Otevřít Tabdial"},
   "popupAdded": {"message": "Přidáno do $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Bez odemčení si můžete třídění vyzkoušet v náhledu dvakrát týdně."}
+  "sortPreviewAllowance": {"message": "Bez odemčení si můžete třídění vyzkoušet v náhledu dvakrát týdně."},
+  "noteSearch": {"message": "Hledat v poznámkách"},
+  "notesNoMatch": {"message": "Žádné odpovídající poznámky."},
+  "pinNote": {"message": "Připnout poznámku"},
+  "unpinNote": {"message": "Odepnout poznámku"},
+  "dueRepeat": {"message": "Opakovat"},
+  "repeatNone": {"message": "Nikdy"},
+  "repeatDaily": {"message": "Denně"},
+  "repeatWeekly": {"message": "Týdně"},
+  "repeatMonthly": {"message": "Měsíčně"},
+  "todoRepeated": {"message": "Přesunuto na další termín ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox zde Tabdialu dovoluje přepínat jen motivy. Další rozšíření můžete zapnout, vypnout nebo odebrat na stránce about:addons."},
+  "sortIncludeFolders": {"message": "Zahrnout odkazy ve složkách"},
+  "sortAllowNew": {"message": "Navrhnout nové skupiny, když žádná nesedí"}
 }

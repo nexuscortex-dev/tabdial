@@ -453,5 +453,18 @@
   "popupCantAdd": {"message": "Tej strony nie można dodać. Otwórz stronę internetową, a następnie kliknij Tabdial ponownie."},
   "popupOpenTabdial": {"message": "Otwórz Tabdial"},
   "popupAdded": {"message": "Dodano do $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Bez odblokowania możesz skorzystać z podglądu porządkowania dwa razy w tygodniu."}
+  "sortPreviewAllowance": {"message": "Bez odblokowania możesz skorzystać z podglądu porządkowania dwa razy w tygodniu."},
+  "noteSearch": {"message": "Szukaj w notatkach"},
+  "notesNoMatch": {"message": "Brak pasujących notatek."},
+  "pinNote": {"message": "Przypnij notatkę"},
+  "unpinNote": {"message": "Odepnij notatkę"},
+  "dueRepeat": {"message": "Powtarzaj"},
+  "repeatNone": {"message": "Nigdy"},
+  "repeatDaily": {"message": "Codziennie"},
+  "repeatWeekly": {"message": "Co tydzień"},
+  "repeatMonthly": {"message": "Co miesiąc"},
+  "todoRepeated": {"message": "Przeniesiono na następny termin ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox pozwala Tabdialowi przełączać tutaj tylko motywy. Aby włączać, wyłączać lub usuwać inne rozszerzenia, otwórz about:addons."},
+  "sortIncludeFolders": {"message": "Uwzględnij skróty w folderach"},
+  "sortAllowNew": {"message": "Proponuj nowe grupy, gdy żadna nie pasuje"}
 }

@@ -453,5 +453,18 @@
   "popupCantAdd": {"message": "Túto stránku nemožno pridať ako web. Otvorte webovú stránku a kliknite na Tabdial znova."},
   "popupOpenTabdial": {"message": "Otvoriť Tabdial"},
   "popupAdded": {"message": "Pridané do $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Bez odomknutia si môžete triedenie pozrieť v ukážke dvakrát týždenne."}
+  "sortPreviewAllowance": {"message": "Bez odomknutia si môžete triedenie pozrieť v ukážke dvakrát týždenne."},
+  "noteSearch": {"message": "Hľadať v poznámkach"},
+  "notesNoMatch": {"message": "Žiadne zodpovedajúce poznámky."},
+  "pinNote": {"message": "Pripnúť poznámku"},
+  "unpinNote": {"message": "Odopnúť poznámku"},
+  "dueRepeat": {"message": "Opakovať"},
+  "repeatNone": {"message": "Nikdy"},
+  "repeatDaily": {"message": "Denne"},
+  "repeatWeekly": {"message": "Týždenne"},
+  "repeatMonthly": {"message": "Mesačne"},
+  "todoRepeated": {"message": "Presunuté na ďalší termín ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox tu Tabdialu umožňuje prepínať iba témy. Ostatné rozšírenia môžete zapnúť, vypnúť alebo odstrániť na stránke about:addons."},
+  "sortIncludeFolders": {"message": "Zahrnúť odkazy v priečinkoch"},
+  "sortAllowNew": {"message": "Navrhnúť nové skupiny, ak žiadna nesedí"}
 }

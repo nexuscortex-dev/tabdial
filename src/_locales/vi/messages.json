@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Không thể thêm trang này. Hãy mở một trang web rồi nhấp Tabdial lần nữa."},
   "popupOpenTabdial": {"message": "Mở Tabdial"},
   "popupAdded": {"message": "Đã thêm vào $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Khi chưa mở khóa, bạn có thể xem trước tính năng Sắp xếp hai lần mỗi tuần."}
+  "sortPreviewAllowance": {"message": "Khi chưa mở khóa, bạn có thể xem trước tính năng Sắp xếp hai lần mỗi tuần."},
+  "noteSearch": {"message": "Tìm ghi chú"},
+  "notesNoMatch": {"message": "Không có ghi chú phù hợp."},
+  "pinNote": {"message": "Ghim ghi chú"},
+  "unpinNote": {"message": "Bỏ ghim ghi chú"},
+  "dueRepeat": {"message": "Lặp lại"},
+  "repeatNone": {"message": "Không lặp lại"},
+  "repeatDaily": {"message": "Hàng ngày"},
+  "repeatWeekly": {"message": "Hàng tuần"},
+  "repeatMonthly": {"message": "Hàng tháng"},
+  "todoRepeated": {"message": "Đã chuyển sang hạn tiếp theo ($1)."},
+  "extensionsFirefoxNote": {"message": "Firefox chỉ cho phép Tabdial chuyển đổi giao diện tại đây. Để bật, tắt hoặc gỡ các tiện ích khác, hãy mở about:addons."},
+  "sortIncludeFolders": {"message": "Bao gồm cả trang trong thư mục"},
+  "sortAllowNew": {"message": "Gợi ý nhóm mới khi không nhóm nào phù hợp"}
 }

@@ -444,5 +444,18 @@
   "popupCantAdd": {"message": "Esta página não pode ser um atalho. Abra um site e clique novamente no Tabdial."},
   "popupOpenTabdial": {"message": "Abrir o Tabdial"},
   "popupAdded": {"message": "Adicionado a $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Sem o desbloqueio, pode ver uma visualização do Organizar duas vezes por semana."}
+  "sortPreviewAllowance": {"message": "Sem o desbloqueio, pode ver uma visualização do Organizar duas vezes por semana."},
+  "noteSearch": {"message": "Pesquisar notas"},
+  "notesNoMatch": {"message": "Nenhuma nota correspondente."},
+  "pinNote": {"message": "Afixar nota"},
+  "unpinNote": {"message": "Desafixar nota"},
+  "dueRepeat": {"message": "Repetir"},
+  "repeatNone": {"message": "Nunca"},
+  "repeatDaily": {"message": "Diariamente"},
+  "repeatWeekly": {"message": "Semanalmente"},
+  "repeatMonthly": {"message": "Mensalmente"},
+  "todoRepeated": {"message": "Movido para a próxima data ($1)."},
+  "extensionsFirefoxNote": {"message": "O Firefox só permite que o Tabdial mude temas aqui. Para ativar, desativar ou remover outras extensões, abra about:addons."},
+  "sortIncludeFolders": {"message": "Incluir atalhos dentro de pastas"},
+  "sortAllowNew": {"message": "Sugerir novos grupos quando nenhum servir"}
 }

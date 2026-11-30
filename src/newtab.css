@@ -141,6 +141,8 @@ body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .5
 }
 /* held over the middle of a tile: it will go into the folder there, or into a new folder with the dial there */
 .grid li.drop-into .tile { outline: 3px solid var(--accent); outline-offset: 3px; }
+.tile.search-active, #board .item.search-active { outline: 3px solid var(--accent); outline-offset: 3px; }
+#board .item.search-active { outline-offset: 1px; border-radius: 8px; }
 
 /* ---------- tiles ---------- */
 .tile {
@@ -187,7 +189,7 @@ body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .5
   opacity: 0; transition: opacity .15s, transform .18s ease;
 }
 .edit .i { width: 15px; height: 15px; }
-li:hover .edit { opacity: 1; transform: translateY(-3px); }
+li:hover > .edit { opacity: 1; transform: translateY(-3px); }
 .edit:focus-visible { opacity: 1; }
 
 /* a folder: its first four dials in small, in the place of a dial's thumbnail */
@@ -420,6 +422,12 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .moves li { padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
 .moves .check { font-size: 13px; }
 .moves .check span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moves .from-folder { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+#sort-options { display: grid; gap: 6px; margin: 2px 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+#sort-options[hidden] { display: none; }
+#sort-options .check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+#sort-options .check[hidden] { display: none; }
+#sort-options input { accent-color: var(--accent); }
 .backups .none { background: none; padding: 0; color: var(--ink-3); }
 /* Settings, Sync: what a sync code needs, without one and with one */
 .codes { display: grid; gap: 10px; }
@@ -483,11 +491,20 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .drawer-list details[open] summary { margin-bottom: 0; }
 .drawer-list .day { margin-top: 8px; font-weight: 600; color: var(--ink-2); }
 .drawer-list .none { color: var(--ink-3); }
+.firefox-note {
+  margin: 2px 4px 8px; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45;
+  color: var(--ink-2); background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
 .page { display: flex; align-items: center; border-radius: 8px; }
 .page:hover, .page:focus-within { background: var(--surface-2); }
 .page a { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 6px 8px; color: inherit; text-decoration: none; font-size: 13px; }
 .page a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .page img { width: 16px; height: 16px; flex: none; }
+.host-badge {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, hsl(var(--hue) 70% 58%), hsl(calc(var(--hue) + 30) 68% 46%));
+}
 .page .icon-btn { width: 28px; height: 28px; margin-inline-end: 2px; background: transparent; backdrop-filter: none; box-shadow: none; opacity: .4; }
 .page:hover .icon-btn, .page .icon-btn:focus-visible { opacity: 1; }
 .page .icon-btn:hover { background: rgb(127 127 127 / .12); }
@@ -511,11 +528,18 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .notes { width: min(520px, 100vw); padding: 18px 16px 12px; gap: 10px; }
 .notes-head { display: flex; align-items: center; justify-content: space-between; padding-inline: 4px; }
 .notes-head h2 { margin: 0; font-size: 17px; }
+#note-search { flex: none; width: auto; margin: 0 2px; }
 .note-list { list-style: none; margin: 0; padding: 0; max-height: 32vh; overflow: auto; overscroll-behavior: contain; flex: none; }
+.note-list .none { padding: 7px 10px; font-size: 13px; color: var(--ink-3); cursor: default; }
+.note-list .none:hover { background: none; }
 .note-list li { display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
 .note-list li:hover { background: var(--surface-2); }
 .note-list li[aria-current] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.note-list .title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-list .title { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; overflow: hidden; white-space: nowrap; }
+.note-list .title .i { flex: none; width: 12px; height: 12px; color: var(--accent); }
+.note-list .title span { overflow: hidden; text-overflow: ellipsis; }
+#note-pin[aria-pressed=true] { color: var(--accent); }
+#note-pin[aria-pressed=true] .i { fill: currentColor; }
 .note-list .more { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-tools {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px; flex: none;
@@ -565,8 +589,8 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .note-editor hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
 .notes-warning { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 13px; color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); flex: none; }
 .notes-warning[hidden] { display: none; }
-.notes-foot { display: flex; align-items: center; justify-content: space-between; padding-inline: 4px; flex: none; }
-.notes-foot .hint { font-size: 12px; color: var(--ink-3); }
+.notes-foot { display: flex; align-items: center; gap: 4px; padding-inline: 4px; flex: none; }
+.notes-foot .hint { font-size: 12px; color: var(--ink-3); margin-inline-end: auto; }
 #note-delete:hover { color: var(--danger); }
 @media (prefers-reduced-motion: reduce) {
   .drawer, .drawer[open], .drawer.right:not([open]), :root[dir=rtl] .drawer:not([open]), :root[dir=rtl] .drawer.right:not([open]) { transform: none; }
@@ -608,10 +632,10 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .todo-list li .icon-btn { width: 22px; height: 22px; opacity: 0; }
 .todo-list li:hover .icon-btn, .todo-list li .icon-btn:focus-visible { opacity: 1; }
 /* a to-do's due date: its button shows when once there is one, else the calendar only on hover, as delete does */
-.todo .due { display: flex; align-items: center; width: auto; min-width: 22px; padding: 0 5px; border-radius: 6px; font-size: 12px; white-space: nowrap; }
+.todo .due, .todo-list li .due { display: flex; align-items: center; flex: none; width: auto; min-width: 22px; padding: 0 5px; border-radius: 6px; font-size: 12px; white-space: nowrap; }
 .todo .due .i { width: 14px; height: 14px; }
-.todo .due:has(span:not(:empty)) .i { display: none; }
-.todo-list li .due:has(span:not(:empty)) { opacity: 1; }
+.todo .due:is(:has(span:not(:empty)), [data-repeat]) .i { display: none; }
+.todo-list li .due:is(:has(span:not(:empty)), [data-repeat]) { opacity: 1; }
 #todo-new-due { position: absolute; inset-inline-end: 16px; top: 50%; translate: 0 -50%; }
 #todo-new-due:has(span:not(:empty)) { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .todo-add:has(#todo-new-due span:not(:empty)) input { padding-inline-end: 104px; }
@@ -621,7 +645,11 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .todo-part .todo-list { padding: 0 0 2px; overflow: visible; }
 .todo-head { margin: 0; padding: 6px 10px 2px 24px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
 #todo-undated { padding: 4px 10px 2px 30px; }
-.todo-part .todo-list li { padding-inline-start: 24px; } /* in line with those that have a grip */
+.todo .due[data-repeat]::after {
+  content: "\21bb"; font-size: 12px; line-height: 1; margin-inline-start: 3px; color: var(--accent);
+}
+.todo .due[data-repeat]:has(span:empty)::after { margin-inline-start: 0; }
+.todo [data-part=over] .due[data-repeat]::after { color: inherit; }
 .todo-part[data-part=over] { background: color-mix(in srgb, var(--danger) 8%, transparent); }
 .todo-part[data-part=today] { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 [data-part=over] .todo-head, [data-part=over] .due { color: var(--danger); }
@@ -632,7 +660,7 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .due-menu button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .due-menu small { font-size: 12px; color: var(--ink-3); }
 .due-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 12px; font-size: 14px; }
-.due-row input { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 6px; }
+.due-row input, .due-row select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 6px; }
 #due-hint { max-width: 220px; margin: 0; padding: 0 12px 6px; font-size: 12px; }
 @media (hover: none) { .todo-list .grip, .todo-list li .icon-btn { opacity: 1; } }
 .todo-done { padding: 4px 6px 10px; border-top: 1px solid var(--rule); margin-top: 4px; }
@@ -708,6 +736,12 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
   background: transparent; color: var(--ink-3); font-size: 16px; line-height: 1;
 }
 .card-more:hover, .card-more:focus-visible { background: rgb(127 127 127 / .14); color: var(--ink); }
+.card-add {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 8px; padding: 0; cursor: pointer;
+  background: transparent; color: var(--ink-3);
+}
+.card-add .i { width: 15px; height: 15px; }
+.card-add:hover, .card-add:focus-visible { background: rgb(127 127 127 / .14); color: var(--ink); }
 .card ol { list-style: none; margin: 0; padding: 0; }
 .card li { position: relative; }
 .card li.dragging { opacity: .4; }
@@ -726,7 +760,7 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
 .card .label { font-size: var(--text); }
 .card .edit { top: 50%; inset-inline-end: 4px; width: 24px; height: 24px; translate: 0 -50%; }
 .card .edit .i { width: 12px; height: 12px; }
-.card li:hover .edit { transform: none; }
+.card li:hover > .edit { transform: none; }
 .card-list li.drop-before::before { content: ""; position: absolute; left: 4px; right: 4px; top: -2px; height: 3px; border-radius: 2px; background: var(--accent); }
 .card li.drop-into .item { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* as icons: a grid of the sites' icons on white tiles, the names left to the pointer */
@@ -738,6 +772,22 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
 .card-icons .ico .letter { font-size: calc(var(--ico) * .42); }
 .card-icons .ico-add { background: transparent; box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--ink-3) 45%, transparent); }
 .card-icons .ico-add .i { color: var(--ink-2); }
+/* a folder in a folder: a row of its own across the card, opening in place or in the folder dialog */
+.sub-row { display: flex; align-items: center; gap: 2px; }
+.sub-row .item { flex: 1; min-width: 0; width: auto; }
+.sub-open {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 7px; padding: 0; cursor: pointer;
+  background: transparent; color: var(--ink-3); opacity: 0;
+}
+.sub-open .i { width: 13px; height: 13px; }
+li:hover > .sub-row .sub-open, .sub-open:focus-visible { opacity: 1; }
+.sub-open:hover { background: rgb(127 127 127 / .14); color: var(--ink); }
+.sub-list { list-style: none; margin: 2px 0 4px; padding: 0; padding-inline-start: 26px; }
+.card-icons li:has(> .sub-row) { grid-column: 1 / -1; }
+.card-icons .sub-row .item { flex-direction: row; justify-content: start; padding: 5px 6px; }
+.card-icons .sub-row .ico { width: 20px; height: 20px; border-radius: 5px; background: rgb(127 127 127 / .22); box-shadow: none; }
+.card-icons .sub-row .label { position: static; width: auto; height: auto; clip-path: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-icons .sub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--ico) + 12px), 1fr)); gap: 6px; }
 /* a folder in a folder: as a list, its sign; as icons, its first four sites in small */
 .ico.sub .mini { display: none; }
 .card-icons .ico.sub { background: rgb(127 127 127 / .22); box-shadow: none; }

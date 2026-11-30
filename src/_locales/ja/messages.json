@@ -1071,5 +1071,18 @@
   "popupCantAdd": {"message": "このページは追加できません。ウェブサイトを開いてから、もう一度 Tabdial をクリックしてください。"},
   "popupOpenTabdial": {"message": "Tabdial を開く"},
   "popupAdded": {"message": "$1 に追加しました", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "アンロックしなくても、整理機能のプレビューを週に 2 回まで試せます。"}
+  "sortPreviewAllowance": {"message": "アンロックしなくても、整理機能のプレビューを週に 2 回まで試せます。"},
+  "noteSearch": {"message": "メモを検索"},
+  "notesNoMatch": {"message": "一致するメモはありません。"},
+  "pinNote": {"message": "メモを固定"},
+  "unpinNote": {"message": "固定を解除"},
+  "dueRepeat": {"message": "繰り返し"},
+  "repeatNone": {"message": "繰り返さない"},
+  "repeatDaily": {"message": "毎日"},
+  "repeatWeekly": {"message": "毎週"},
+  "repeatMonthly": {"message": "毎月"},
+  "todoRepeated": {"message": "次の期日（$1）に移動しました。"},
+  "extensionsFirefoxNote": {"message": "Firefox では Tabdial から切り替えられるのはテーマのみです。他の拡張機能のオン・オフや削除は about:addons で行ってください。"},
+  "sortIncludeFolders": {"message": "フォルダ内のダイヤルも対象にする"},
+  "sortAllowNew": {"message": "合うグループがない場合は新しいグループを提案"}
 }

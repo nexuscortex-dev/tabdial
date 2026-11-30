@@ -16,6 +16,40 @@ export function faviconSource(pageUrl, size = 64, browserIcons = true) {
   return u.toString();
 }
 
+// A deterministic hue for a host, for the soft color badge a dial gets when no icon color can be read (Firefox can
+// refuse cross-origin pixel reads). The leading www. makes no difference; an invalid address gets a quiet blue.
+export function hostHue(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    if (!host) return 210;
+    let hash = 2166136261; // FNV-1a: stable across browsers, and no network or storage is involved
+    for (let i = 0; i < host.length; i++) {
+      hash ^= host.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0) % 360;
+  } catch {
+    return 210;
+  }
+}
+
+// HSL h 58% 48% as integers: colorful enough to tell hosts apart, soft enough to sit behind a monogram.
+export function hostTint(url) {
+  const h = hostHue(url);
+  const s = 0.58;
+  const l = 0.48;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const [r, g, b] = h < 60 ? [c, x, 0]
+    : h < 120 ? [x, c, 0]
+      : h < 180 ? [0, c, x]
+        : h < 240 ? [0, x, c]
+          : h < 300 ? [x, 0, c]
+            : [c, 0, x];
+  const m = l - c / 2;
+  return [r, g, b].map((v) => Math.round((v + m) * 255));
+}
+
 export async function pixels(src) {
   const img = new Image();
   img.src = src;

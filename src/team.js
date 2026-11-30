@@ -10,7 +10,7 @@
 // marked with `team`, and state.teams[id] holds what this computer knows of the team: { name, version, admin, frozen,
 // list }, `list` being the team groups as the site last had them, so an admin's save can tell what changed.
 import { uid, normalizeUrl } from './store.js';
-import { dialsOf, pick } from './merge.js';
+import { dialsOf, mergeGroupLists, pick } from './merge.js';
 import { fetchInto, isPicture, picturesOf, refs, sendBatches, withPictures } from './sync.js';
 import { storedPurchaseId } from './pay.js';
 import { t } from './i18n.js';
@@ -189,25 +189,40 @@ export async function publishTeams(state) {
 }
 
 async function publish(state, id) {
-  const team = state.teams[id];
+  let team = state.teams[id];
   const { credential, key } = await credentials(id);
-  const groups = await teamGroups(state, id, key);
-  const pictures = [...new Set(groups.flatMap(dialsOf).flatMap((d) => [d.pic, d.ico]).filter(isPicture))];
-  try {
-    const { version, missing = [] } = await ask('save', { team: id, credential, version: team.version, payload: await seal(key, { v: team.version + 1, name: team.name, groups }), pictures });
-    Object.assign(team, { version, list: JSON.stringify(groups) });
-    if (missing.length) await want(id, [...(await wanted())[id] || [], ...missing]);
-  } catch (err) {
-    if (err.code === 'conflict') {
-      await applyTeam(state, id, key, await opened(key, err.answer, team.version), err.answer.version);
-      throw new TeamError(t('teamConflict', team.name), err.code);
+  let conflicts = 0;
+  for (;;) {
+    const groups = await teamGroups(state, id, key);
+    const pictures = [...new Set(groups.flatMap(dialsOf).flatMap((d) => [d.pic, d.ico]).filter(isPicture))];
+    try {
+      const { version, missing = [] } = await ask('save', { team: id, credential, version: team.version, payload: await seal(key, { v: team.version + 1, name: team.name, groups }), pictures });
+      Object.assign(team, { version, list: JSON.stringify(groups) });
+      if (missing.length) await want(id, [...(await wanted())[id] || [], ...missing]);
+      return;
+    } catch (err) {
+      if (err.code === 'conflict') {
+        const latest = await opened(key, err.answer, team.version);
+        if (conflicts === 2) {
+          await applyTeam(state, id, key, latest, err.answer.version);
+          throw new TeamError(t('teamConflict', team.name), err.code);
+        }
+        conflicts++;
+        // Both admins started from team.list. Put their two sets of changes together, make the site's version the
+        // new starting point, and try the same save again with the merged groups.
+        const merged = mergeGroupLists(JSON.parse(team.list), groups, latest.groups);
+        await applyTeam(state, id, key, { name: latest.name, groups: merged }, err.answer.version);
+        team = state.teams[id];
+        team.list = JSON.stringify(latest.groups);
+        continue;
+      }
+      if (err.code === 'not-member') await dropTeam(state, id);
+      if (err.code === 'frozen' || err.code === 'not-admin') {
+        Object.assign(team, err.code === 'frozen' ? { frozen: true } : { admin: false });
+        await applyTeam(state, id, key, { name: team.name, groups: JSON.parse(team.list) }, team.version);
+      }
+      throw err; // offline: the change is sent with the next save
     }
-    if (err.code === 'not-member') await dropTeam(state, id);
-    if (err.code === 'frozen' || err.code === 'not-admin') {
-      Object.assign(team, err.code === 'frozen' ? { frozen: true } : { admin: false });
-      await applyTeam(state, id, key, { name: team.name, groups: JSON.parse(team.list) }, team.version);
-    }
-    throw err; // offline: the change is sent with the next save
   }
 }
 
