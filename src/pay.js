@@ -20,7 +20,11 @@ async function purchaseId() {
 
 async function answer(res) {
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body.error || t('paymentServiceError', res.status));
+  if (!res.ok) {
+    const err = new Error(body.error || t('paymentServiceError', res.status));
+    err.status = res.status;
+    throw err;
+  }
   return body;
 }
 
@@ -47,7 +51,7 @@ export const hasAskedToPay = async () => Boolean(await storedPurchaseId());
 
 // Sort (sort.js): the site checks that this id is paid, then asks Jev. Plain text, not JSON, so no CORS preflight.
 export async function askSort(request) {
-  return answer(await fetch(`${API}/sort`, { method: 'POST', body: JSON.stringify({ id: await storedPurchaseId(), ...request }) }));
+  return answer(await fetch(`${API}/sort`, { method: 'POST', body: JSON.stringify({ id: await purchaseId(), ...request }) }));
 }
 
 export async function openPaymentPage() {

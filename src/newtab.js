@@ -14,6 +14,7 @@ import { t, plural, uiLanguage, direction } from './i18n.js';
 import { findPlaces, WEATHER_DATA, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
 import { keptPhoto, refreshPhoto } from './daily.js';
 import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, keepLivePoster, tidyVideos } from './live.js';
+import { iconStore } from './siteicons.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -115,21 +116,12 @@ function toneOf(bg) {
 // a browser that has the icon puts it in, keepIcons) shows that one everywhere, and no site is asked.
 const browserIcons = chrome.runtime.getManifest().permissions.includes('favicon');
 let iconOf = new Map(); // the icons dials came with, by address: render() keeps it
+const siteIcons = iconStore({ browserIcons, ownIcon: (url) => iconOf.get(url) });
+const cachedFaviconUrl = siteIcons.faviconUrl;
+const findIcon = siteIcons.findIcon;
 
 function faviconUrl(pageUrl, size = 64) {
-  if (iconOf.has(pageUrl)) return iconOf.get(pageUrl);
-  if (!browserIcons) {
-    try {
-      const { protocol, origin } = new URL(pageUrl);
-      return /^https?:$/.test(protocol) ? `${origin}/favicon.ico` : '';
-    } catch {
-      return '';
-    }
-  }
-  const u = new URL(chrome.runtime.getURL('/_favicon/'));
-  u.searchParams.set('pageUrl', pageUrl);
-  u.searchParams.set('size', String(size));
-  return u.toString();
+  return iconOf.has(pageUrl) ? iconOf.get(pageUrl) : cachedFaviconUrl(pageUrl, size);
 }
 
 function hueOf(text) {
@@ -162,8 +154,9 @@ function thumbEl(url, image, title = '') {
     // checked again in the background, in case the browser got (or lost) it since.
     const cover = (rgb) => (rgb ? iconCover(url, rgb) : letterCover(url, title));
     const shown = icons[url] || null;
+    const shownSrc = faviconUrl(url, 64);
     box.append(cover(shown));
-    findIcon(url).then((rgb) => { if (String(rgb) !== String(shown)) box.replaceChildren(cover(rgb)); });
+    findIcon(url).then((rgb) => { if (String(rgb) !== String(shown) || faviconUrl(url, 64) !== shownSrc) box.replaceChildren(cover(rgb)); });
   }
   return box;
 }
@@ -187,62 +180,17 @@ function iconCover(url, rgb) {
   if (rgb.length) cover.style.setProperty('--rgb', rgb.join(' '));
   const img = new Image();
   img.alt = '';
-  img.src = faviconUrl(url, 32);
+  img.src = faviconUrl(url, 64);
   cover.append(img);
   return cover;
 }
 
 // ---------- site icons ----------
-// Icons come from the browser's own favicon cache (no request leaves the computer), mostly at 32 px, or in Firefox from
-// the sites (faviconUrl). A cache of what was found, per address: [r, g, b] = the icon's main color, [] = a
-// black-and-white icon, or one whose colors can't be read. Losing it costs nothing.
-let icons = {};
-try { icons = JSON.parse(localStorage.getItem('icons')) || {}; } catch {}
-let blank; // the browser's stand-in globe for sites it has no icon for
-
-async function pixels(src) {
-  const img = new Image();
-  img.src = src;
-  await img.decode();
-  const ctx = new OffscreenCanvas(32, 32).getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(img, 0, 0, 32, 32);
-  return ctx.getImageData(0, 0, 32, 32).data;
-}
-
-// The most common strong color among the icon's opaque pixels (colors bucketed coarsely), or null if it has none.
-function mainColor(data) {
-  const buckets = new Map();
-  for (let i = 0; i < data.length; i += 4) {
-    const [r, g, b, a] = data.subarray(i, i + 4);
-    if (a < 160 || Math.max(r, g, b) - Math.min(r, g, b) < 60) continue;
-    const key = (r >> 5) << 6 | (g >> 5) << 3 | b >> 5;
-    const sum = buckets.get(key) || [0, 0, 0, 0];
-    buckets.set(key, [sum[0] + r, sum[1] + g, sum[2] + b, sum[3] + 1]);
-  }
-  const top = [...buckets.values()].sort((x, y) => y[3] - x[3])[0];
-  return top?.[3] >= 6 ? top.slice(0, 3).map((v) => Math.round(v / top[3])) : null;
-}
-
-// Resolves to the color as stored in `icons`, or null when the site has no icon (the browser has none, or in Firefox,
-// the site's /favicon.ico doesn't load).
-async function findIcon(url) {
-  let rgb = null;
-  try {
-    if (!browserIcons) {
-      // another site's picture: Firefox may not let its colors be read, and then it gets the plain wash
-      rgb = await pixels(faviconUrl(url)).then((data) => mainColor(data) || [], (e) => { if (e.name === 'SecurityError') return []; throw e; });
-    } else {
-      blank ??= pixels(faviconUrl('https://tabdial.invalid/', 32));
-      const [data, none] = await Promise.all([pixels(faviconUrl(url, 32)), blank]);
-      if (data.some((v, i) => v !== none[i])) rgb = mainColor(data) || [];
-    }
-  } catch {}
-  if (String(rgb) !== String(icons[url] || null)) {
-    if (rgb) icons[url] = rgb; else delete icons[url];
-    try { localStorage.setItem('icons', JSON.stringify(icons)); } catch {}
-  }
-  return rgb;
-}
+// Icons come from the browser's own favicon cache (no request leaves the computer), asked for at 64 px so they stay sharp on Retina screens, or in Firefox from
+// the sites (faviconSource). A cache of what was found, per address: [r, g, b] = the icon's main color, [] = a
+// black-and-white icon, or one whose colors can't be read. Losing it costs nothing. When the browser knows the icon
+// only under the www./non-www. address the site redirects to, `iconVia` remembers which one this address borrows.
+const icons = siteIcons.icons;
 
 // ---------- render ----------
 // The settings for how the page looks, with what those the user never touched stand at.
@@ -320,7 +268,9 @@ function render() {
 
   const group = activeGroup();
   const fixed = locked(group);
-  $('#sort-group').hidden = Boolean(group.team) || ownGroups(state.groups).length < 2 || !loose(group).length; // never on team groups
+  const ownCount = ownGroups(state.groups).length;
+  const sortable = loose(group).length && ((ownCount >= 2) || (ownCount === 1 && loose(group).length >= 10));
+  $('#sort-group').hidden = Boolean(group.team) || !sortable; // never on team groups
   const team = state.teams[group.team];
   $('#team-note').hidden = !team || Boolean(query.trim());
   if (team) $('#team-note').textContent = team.admin && team.frozen ? t('teamFrozen') : t(team.admin ? 'teamGroupAdmin' : 'teamGroupMember', team.name);
@@ -525,8 +475,9 @@ function siteIcon(url, title) {
     box.replaceChildren(Object.assign(document.createElement('span'), { className: 'letter', textContent: (title || host).charAt(0).toUpperCase() }));
   };
   const shown = icons[url] || null;
+  const shownSrc = faviconUrl(url, 64);
   fill(shown);
-  findIcon(url).then((rgb) => { if (String(rgb) !== String(shown)) fill(rgb); });
+  findIcon(url).then((rgb) => { if (String(rgb) !== String(shown) || faviconUrl(url, 64) !== shownSrc) fill(rgb); });
   return box;
 }
 function boardDial(d, movable, copy) {
@@ -881,6 +832,7 @@ function addTile() {
 }
 
 // An empty group: a welcome on first run, otherwise a word about this group.
+let topSitesCardNote = ''; // the last most-visited answer shown in the empty card, kept over the save's re-renders
 function welcome() {
   const li = document.createElement('li');
   li.className = 'empty';
@@ -907,7 +859,39 @@ function welcome() {
     $('#open-settings').click();
     showTab('data');
   });
-  li.append(heading, text, row, importLink);
+  if (!first) {
+    li.append(heading, text, row, importLink);
+    if (topSitesCardNote) {
+      const note = document.createElement('p');
+      note.className = 'status most-visited-status';
+      note.setAttribute('role', 'status');
+      note.textContent = topSitesCardNote;
+      li.append(note);
+    }
+    return li;
+  }
+  const tryRow = document.createElement('div');
+  tryRow.className = 'welcome-try';
+  const weather = document.createElement('button');
+  weather.className = 'link-btn';
+  weather.textContent = t('welcomeTryWeather');
+  weather.addEventListener('click', () => {
+    $('#open-settings').click();
+    showTab('look');
+    const box = $('#weather-on');
+    box.scrollIntoView({ block: 'center' });
+    if (!box.checked) box.click(); // turning it on expands the place settings (and asks Firefox's permission here)
+    else box.focus();
+  });
+  tryRow.append(weather, importLink);
+  li.append(heading, text, row, tryRow);
+  if (topSitesCardNote) {
+    const note = document.createElement('p');
+    note.className = 'status most-visited-status';
+    note.setAttribute('role', 'status');
+    note.textContent = topSitesCardNote;
+    li.append(note);
+  }
   return li;
 }
 
@@ -2109,16 +2093,17 @@ $('.todo-bar').addEventListener('pointerdown', (e) => {
   }, { once: true });
 });
 
-// ---------- sort (paid) ----------
-// Its button says, before it is clicked, that Sort needs the unlock.
+// ---------- sort ----------
+// Its button says, before it is clicked, that Sort's full one-click use needs the unlock; a free user can still try
+// the limited preview. Team groups never reach it (render).
 const labelSort = async () => $('#sort-group').setAttribute('aria-label', (await isPaid()) ? t('sortGroup') : `${t('sortGroup')} · ${t('unlockFor')}`);
 labelSort();
-// Suggests a better group for each dial of the group on screen, and moves the ones the user keeps checked.
+// Suggests a better group for each dial of the group on screen, and moves the ones the user keeps checked. With one
+// group of their own, the targets are new groups named for broad categories instead.
 const sortDialog = $('#sort-dialog');
 let sortingGroup = null;
 // Firefox asks before an extension sends browsing activity (manifest: data_collection_permissions.optional); Chrome
-// and Edge have no such permission, and there the Continue click is the consent. Kept once granted, so Firefox doesn't
-// ask on top of our own explanation every time; the user can take it back in about:addons.
+// and Edge have no such permission, and there the Continue or Free preview click is the consent. Kept once granted.
 let askFirefox = false;
 chrome.permissions.getAll().then((p) => { askFirefox = 'data_collection' in p; });
 
@@ -2129,15 +2114,53 @@ function sortStep(text, action = '') {
   if (action) $('#sort-go').textContent = t(action);
   $('#sort-cancel').textContent = t(action ? 'cancel' : 'close');
 }
+const singleOwnGroup = () => ownGroups(state.groups).length === 1;
+function sortAboutText(group) {
+  return [t('sortAbout', plural(loose(group).length, 'nDials'), group.name), singleOwnGroup() && t('sortSingleNote')].filter(Boolean).join(' ');
+}
+function moveRow({ dial, to }, disabled = false) {
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled });
+  Object.assign(box.dataset, { dial: dial.id, ...(to.create ? { category: to.name } : { group: to.id }) });
+  const name = document.createElement('span');
+  name.textContent = dial.title || hostOf(dial.url);
+  const target = document.createElement('b');
+  target.textContent = `→ ${to.name}`;
+  const label = document.createElement('label');
+  label.className = 'check';
+  label.append(box, name, target);
+  const li = document.createElement('li');
+  li.append(label);
+  return li;
+}
+function applySortMoves() {
+  let moved = false;
+  const made = new Map(); // one new group per category name in this batch
+  for (const box of $('#sort-moves').querySelectorAll('input:checked')) {
+    let groupId = box.dataset.group || '';
+    const category = box.dataset.category || '';
+    if (category) {
+      if (!made.has(category)) {
+        let group = ownGroups(state.groups).find((g) => !locked(g) && g.name.toLowerCase() === category.toLowerCase());
+        if (!group) state.groups.push(group = { id: uid(), name: category, dials: [] });
+        made.set(category, group);
+      }
+      groupId = made.get(category).id;
+    }
+    moved = moveDial(box.dataset.dial, groupId) || moved;
+  }
+  sortDialog.close();
+  if (moved) saveAndRender();
+}
 
 $('#sort-group').addEventListener('click', async () => {
   const group = activeGroup();
   sortingGroup = group.id;
   $('#sort-heading').textContent = t('sortHeading', group.name);
   $('#sort-moves').replaceChildren();
-  // A free user is first told what Sort does and what it costs; the button then leads to the unlock in Settings.
-  if (await isPaid()) sortStep(t('sortAbout', plural(loose(group).length, 'nDials'), group.name), 'sortContinue');
-  else sortStep(`${t('sortLocked', group.name)} ${t('unlockTerms')}`, 'unlockFor');
+  const paid = await isPaid();
+  const about = sortAboutText(group);
+  // A free user gets the same consent text first; the preview then shows real suggestions but can't apply them.
+  sortStep(paid ? about : [about, t('sortPreviewAllowance'), loose(group).length > 30 && t('sortPreviewNote')].filter(Boolean).join(' '), paid ? 'sortContinue' : 'sortPreview');
   sortDialog.showModal();
 });
 
@@ -2150,35 +2173,25 @@ $('#sort-go').addEventListener('click', async (e) => {
     return;
   }
   if (button.dataset.action === 'sortApply') {
-    let moved = false;
-    for (const box of $('#sort-moves').querySelectorAll('input:checked')) moved = moveDial(box.dataset.dial, box.dataset.group) || moved;
-    sortDialog.close();
-    if (moved) saveAndRender();
+    applySortMoves();
     return;
   }
-  const allowed = askFirefox ? chrome.permissions.request({ data_collection: ['browsingActivity'] }) : true; // first: within the click
+  const preview = button.dataset.action === 'sortPreview';
+  // The preview also makes the random purchase id the site counts previews by (pay.js), which Firefox's consent counts
+  // as authentication info, as the unlock does. A paid user gave that consent when unlocking.
+  const consent = { data_collection: preview ? ['browsingActivity', 'authenticationInfo'] : ['browsingActivity'] };
+  const allowed = askFirefox ? chrome.permissions.request(consent) : true; // first: within the click
   if (!(await allowed)) return;
   button.disabled = true;
   sortStep(t('sortWaiting'));
   try {
-    const moves = await suggestMoves(state, sortingGroup);
-    $('#sort-moves').replaceChildren(...moves.map(({ dial, to }) => {
-      const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true });
-      Object.assign(box.dataset, { dial: dial.id, group: to.id });
-      const name = document.createElement('span');
-      name.textContent = dial.title || hostOf(dial.url);
-      const target = document.createElement('b');
-      target.textContent = `→ ${to.name}`;
-      const label = document.createElement('label');
-      label.className = 'check';
-      label.append(box, name, target);
-      const li = document.createElement('li');
-      li.append(label);
-      return li;
-    }));
-    sortStep(t(moves.length ? 'sortReview' : 'sortNothing'), moves.length ? 'sortApply' : '');
-  } catch {
-    sortStep(t('sortFailed'), 'sortContinue');
+    const moves = await suggestMoves(state, sortingGroup, { preview });
+    $('#sort-moves').replaceChildren(...moves.map((m) => moveRow(m, preview)));
+    if (preview) sortStep(t(moves.length ? 'sortPreviewReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), 'unlockFor');
+    else sortStep(t(moves.length ? singleOwnGroup() ? 'sortReviewCategories' : 'sortReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), moves.length ? 'sortApply' : '');
+  } catch (err) {
+    if (preview && err.status === 403) sortStep(t('sortPreviewUsed'), 'unlockFor');
+    else sortStep(t('sortFailed'), preview ? 'sortPreview' : 'sortContinue');
   } finally {
     button.disabled = false;
   }
@@ -2394,6 +2407,7 @@ async function showBackups() {
         return;
       }
       await saveAndRender();
+      queueMomentRating();
       showBackups();
       backupStatus(says('restoredCopy', 'restoredBefore'));
     });
@@ -2407,7 +2421,8 @@ async function showBackups() {
 const when = (time) => new Date(time).toLocaleString(uiLanguage(), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const backupStatus = (text) => { $('#backup-status').textContent = text; };
 const unlockStatus = (text) => { $('#unlock-status').textContent = text; };
-let unlocked = false; // as showPlus last saw it, for click handlers that can't wait to ask
+let unlocked = false; // as isPaid last answered, for click handlers that can't wait to ask
+isPaid().then((paid) => { unlocked = paid; });
 
 async function showPlus() {
   const drive = await getDrive();
@@ -2688,12 +2703,34 @@ joinDialog.addEventListener('close', async () => {
   }
 });
 
-async function addTopSites() {
+async function addTopSites(e) {
+  const inCard = Boolean(e?.currentTarget?.closest('#grid .empty'));
+  const show = (text) => {
+    const card = inCard && $('#grid .empty');
+    if (!card) {
+      $('#import-status').textContent = text;
+      return;
+    }
+    let note = card.querySelector('.most-visited-status');
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'status most-visited-status';
+      note.setAttribute('role', 'status');
+      card.append(note);
+    }
+    note.textContent = text;
+    topSitesCardNote = text;
+  };
   try {
     const added = await addMostVisited(state, activeGroup().id); // first: it asks for a permission within this click
-    if (added === null) return;
+    if (added === null) return show(t('mostVisitedDenied'));
+    const group = targetGroup(state, activeGroup().id);
+    const message = added ? t('addedSites', plural(added, 'nSites'))
+      : dialsOf(group).length ? t('mostVisitedAlreadyHere')
+      : t('mostVisitedNone');
+    if (added) topSitesCardNote = '';
     await saveAndRender();
-    $('#import-status').textContent = added ? t('addedSites', plural(added, 'nSites')) : t('mostVisitedAlreadyHere');
+    show(message);
   } catch (err) {
     showError(t('mostVisitedFailed', err.message));
   }
@@ -2860,7 +2897,11 @@ async function importText(text) {
   try {
     const groups = parseImport(text);
     await fetchIcons(groups);
-    const { added, thumbnails } = mergeImport(state, groups);
+    const only = state.groups.length === 1 ? state.groups[0] : null;
+    const emptyHome = only && ownGroups(state.groups).length === 1 && !locked(only) && !dialsOf(only).length ? only : null;
+    const { added, thumbnails, groupIds } = mergeImport(state, groups);
+    if (emptyHome && groupIds.length && !groupIds.includes(emptyHome.id)) state.groups = state.groups.filter((g) => g !== emptyHome);
+    if (groupIds.length) state.activeGroup = groupIds[0];
     const notes = infinityNotes(text).map(clean).filter((html) => !noteBlank(html) && !state.notes.some((n) => n.html === html));
     state.notes.push(...notes.map(newNote));
     const todos = infinityTodos(text).filter((x) => !state.todos.some((y) => y.text === x.text));
@@ -2930,7 +2971,10 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     }
     return;
   }
-  if (area === 'local' && changes.paid) labelSort();
+  if (area === 'local' && changes.paid) {
+    unlocked = Boolean(changes.paid.newValue);
+    labelSort();
+  }
   if (area === 'local' && (changes.paid || changes.drive) && settingsDialog.open) showPlus(); // e.g. the daily backup ran
   if (area !== 'local' || !changes.tabdial) return;
   if (changes.tabdial.newValue?.rev === state.rev || loadSaved(changes.tabdial.newValue?.rev)) return; // our own save
@@ -2939,10 +2983,23 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 });
 
 // ---------- one-time prompts ----------
-// Asked once: after a week of use with 5+ dials. Rating or closing it means it never comes back. Returns whether it shows.
+// Asked once the page has been the new tab for a week and holds a few sites, and gently when a backup is restored.
+// "Later" gives one more chance a week later; a second later, closing, or rating ends it.
+let rateAfterSettings = false;
+function queueMomentRating() {
+  if (settingsDialog.open) rateAfterSettings = true;
+  else askForRating();
+}
+settingsDialog.addEventListener('close', () => {
+  if (!rateAfterSettings) return;
+  rateAfterSettings = false;
+  askForRating();
+});
 async function askForRating() {
-  const { installedAt, ratingPromptDone } = await chrome.storage.local.get(['installedAt', 'ratingPromptDone']);
-  if (ratingPromptDone || !installedAt || Date.now() - installedAt < 7 * 864e5 || countDials(state) < 5) return false;
+  const got = await chrome.storage.local.get(['installedAt', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount']);
+  const count = got.ratingPromptCount || 0;
+  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || countDials(state) < 5) return false;
+  if (!got.installedAt || Date.now() - got.installedAt < 7 * 864e5) return false;
   // Rate on the store Tabdial came from (Edge can also install from the Chrome Web Store); the store sets update_url.
   const fromEdgeStore = /edge\.microsoft\.com/.test(chrome.runtime.getManifest().update_url || '');
   // Firefox: the listing's slug is set to "tabdial" on addons.mozilla.org.
@@ -2952,8 +3009,22 @@ async function askForRating() {
   $('#rate').showPopover();
   return true;
 }
-$('#rate-link').addEventListener('click', () => $('#rate').hidePopover());
-$('#rate').addEventListener('toggle', (e) => { if (e.newState === 'closed') chrome.storage.local.set({ ratingPromptDone: true }); });
+$('#rate-link').addEventListener('click', async () => {
+  await chrome.storage.local.set({ ratingPromptDone: true });
+  $('#rate').hidePopover();
+});
+$('#rate-later').addEventListener('click', async () => {
+  const { ratingPromptCount = 0 } = await chrome.storage.local.get('ratingPromptCount');
+  const count = ratingPromptCount + 1;
+  $('#rate').dataset.snoozing = '1';
+  $('#rate').hidePopover();
+  await chrome.storage.local.set({ ratingSnoozeUntil: Date.now() + 7 * 864e5, ratingPromptCount: count, ...(count >= 2 && { ratingPromptDone: true }) });
+});
+$('#rate').addEventListener('toggle', async (e) => {
+  if (e.newState !== 'closed') return;
+  if (!$('#rate').dataset.snoozing) await chrome.storage.local.set({ ratingPromptDone: true });
+  delete $('#rate').dataset.snoozing;
+});
 
 // Once there are dials, a tip about Jump, never at the same time as the rating prompt. Closing it, or using Jump, ends it.
 async function showJumpTip() {

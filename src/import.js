@@ -264,11 +264,12 @@ export async function permissionNote(text) {
 // Merge imported groups into state: same-named groups are combined, and so are same-named folders in them, and dials
 // already there (same address) are skipped, except that an imported thumbnail or icon fills one the dial is missing
 // (e.g. after its list came back from sync without images). A folder with no dial in it, however deep, is left out.
-// Team groups are never merged into. Returns how many dials were added and how many got their
-// thumbnail back.
+// Team groups are never merged into. Returns how many dials were added, how many got their
+// thumbnail back, and the ids of the groups that received new dials, in import order.
 export function mergeImport(state, groups) {
   let added = 0;
   let thumbnails = 0;
+  const groupIds = [];
   // An icon is kept only as a picture: shown from a link, it would ask that server on every new tab.
   const dial = (d) => ({ id: uid(), url: normalizeUrl(d.url), title: d.title || '', image: d.image || '',
     ...(typeof d.icon === 'string' && d.icon.startsWith('data:image/') && { icon: d.icon }) });
@@ -282,7 +283,9 @@ export function mergeImport(state, groups) {
       if (have && !have.image && d.image) { have.image = d.image; thumbnails++; }
       if (have && !have.icon && !have.ico && d.icon) have.icon = d.icon;
     }
+    const before = added;
     added += addMissing(target, items);
+    if (added > before && !groupIds.includes(target.id)) groupIds.push(target.id);
   }
-  return { added, thumbnails };
+  return { added, thumbnails, groupIds };
 }

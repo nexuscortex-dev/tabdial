@@ -6,12 +6,13 @@ import { backUpIfDue, scheduleDrive } from './drive.js';
 import { jumpList, matching, jump, open } from './jump.js';
 import { t } from './i18n.js';
 import { pending, remindAt } from './todos.js';
+import { captureTab } from './thumbs.js';
 
 // Toolbar button: add the current page to the group picked in its popup (popup.js), with a screenshot of it as the
 // thumbnail. A page the group already has, in a folder too, gets a fresh screenshot instead of a second dial.
 async function addTab(tab, groupId) {
   if (!tab.url || !/^https?:/.test(tab.url)) return;
-  const image = await capture(tab).catch(() => '');
+  const image = await captureTab(tab).catch(() => '');
   const state = await load();
   const group = targetGroup(state, groupId ?? state.activeGroup);
   const known = dialsOf(group).find((d) => sameUrl(d.url, tab.url));
@@ -24,23 +25,6 @@ async function addTab(tab, groupId) {
   chrome.action.setBadgeText({ tabId: tab.id, text: '✓' }).catch(() => {});
   // Not chrome.alarms: they can't fire sooner than 30 s. If the worker stops first, the ✓ just stays on that tab.
   setTimeout(() => chrome.action.setBadgeText({ tabId: tab.id, text: '' }).catch(() => {}), 1500);
-}
-
-// activeTab lets us screenshot the visible tab; shrink it so storage stays small.
-async function capture(tab) {
-  const shot = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 80 });
-  const bitmap = await createImageBitmap(await (await fetch(shot)).blob());
-  const width = 640;
-  const height = Math.round(width * 10 / 16);
-  const canvas = new OffscreenCanvas(width, height);
-  // Crop to the top 16:10 of the page, scaled to the tile size.
-  const srcH = Math.min(bitmap.height, Math.round(bitmap.width * 10 / 16));
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, bitmap.width, srcH, 0, 0, width, height);
-  const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.8 });
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return `data:image/jpeg;base64,${btoa(bin)}`;
 }
 
 // Remember when Tabdial arrived (existing installs count from this update) for the one-time rating prompt,

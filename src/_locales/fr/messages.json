@@ -480,7 +480,7 @@
     "message": "Cette copie n'est plus disponible."
   },
   "unlockPitch": {
-    "message": "Triez les raccourcis d'un groupe dans vos autres groupes, et créez des équipes pour partager des groupes avec vos collègues.",
+    "message": "Utilisez l’IA pour trier les sites d’un groupe dans les bons groupes, créez des équipes pour partager des groupes avec vos collègues et soutenez le développement de Tabdial.",
     "description": "Bold first sentence of the paid unlock offer."
   },
   "unlockTerms": {
@@ -690,9 +690,6 @@
   },
   "sortAbout": {
     "message": "Tabdial peut suggérer un groupe plus adapté pour $1 de « $2 ». Pour cela, il envoie le nom de leurs sites (comme example.com) et leurs titres, ainsi que les noms de vos autres groupes avec quelques-uns de leurs sites, à nexuscortex.dev, qui interroge TypeSafe, un service d'IA situé aux États-Unis. Nous n'en conservons rien. Rien n'est déplacé avant votre confirmation."
-  },
-  "sortLocked": {
-    "message": "Le tri suggère un groupe plus adapté pour chaque raccourci de « $1 » et ne déplace que ceux que vous confirmez. Il faut débloquer Tabdial pour l'utiliser."
   },
   "sortContinue": {
     "message": "Continuer"
@@ -998,7 +995,21 @@
   "installedTitle": { "message": "Tabdial est installé" },
   "installedText": { "message": "Tabdial est maintenant votre page de nouvel onglet : appuyez sur $1 pour en ouvrir un. Votre page d’accueil ne change pas." },
   "installedAskTitle": { "message": "Si votre navigateur propose de revenir en arrière" },
-  "installedAskText": { "message": "Au premier nouvel onglet, votre navigateur vous demandera peut-être s’il faut rétablir l’ancienne page de nouvel onglet. Gardez Tabdial : rétablir l’ancienne page le désactive." },
+  "chromeAskTitle": { "message": "Revenir à Google ?", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
+  "chromeKeepBtn": { "message": "Conserver", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
+  "chromeRevertBtn": { "message": "Rétablir les anciens paramètres", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
+  "edgeKeepBtn": { "message": "Conserver les modifications", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
+  "edgeRevertBtn": { "message": "Restaurer les paramètres", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
+  "firefoxKeepBtn": { "message": "Conserver les modifications", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
+  "askText": { "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ». « $2 » désactive Tabdial.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
+  "askTextKeepOnly": { "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ».", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
+  "askEdgeTurnedOff": { "message": "Si Edge indique avoir désactivé Tabdial, cliquez sur « $1 ».", "description": "$1 is Edge's own button name for turning Tabdial back on." },
+  "edgeTurnOnBtn": { "message": "Activer", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
+  "askKeepThis": { "message": "Cliquez ici", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
+  "askTurnsOff": { "message": "Désactive Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
+  "welcomeFillText": { "message": "Commencez par les sites que vous visitez le plus afin qu’ils vous attendent dès votre premier nouvel onglet.", "description": "On the install page, before the note about the browser's question." },
+  "mostVisitedDenied": { "message": "Rien n’a été ajouté : Tabdial a besoin de votre accord pour lire vos sites les plus visités.", "description": "On the install page when the user refuses access to the most visited sites." },
+  "mostVisitedNone": { "message": "Votre navigateur n’a pas encore de sites les plus visités.", "description": "On the install page when the browser has no most visited sites to add." },
   "openNewTab": { "message": "Ouvrir un nouvel onglet" },
   "installedPrivateTitle": { "message": "Fenêtres privées" },
   "installedPrivateText": { "message": "Firefox n’exécute les extensions dans les fenêtres privées que si vous les autorisez : about:addons > Tabdial > « Exécution dans les fenêtres privées » > « Autoriser ». Si Firefox est réglé sur « Ne jamais conserver l’historique », chaque fenêtre est privée." },
@@ -1039,5 +1050,26 @@
   "extensionOff": { "message": "Désactivée" },
   "extensionSwitch": { "message": "Activer ou désactiver" },
   "extensionRemove": { "message": "Supprimer" },
-  "extensionTheme": { "message": "thème" }
+  "extensionTheme": { "message": "thème" },
+  "rateLater": {"message": "Plus tard", "description": "Button in the rating prompt: ask again later."},
+  "welcomeTryWeather": {"message": "Activer la météo"},
+  "catWork": {"message": "Travail", "description": "Preset category name for single-group Sort."},
+  "catDev": {"message": "Développement", "description": "Preset category name for single-group Sort."},
+  "catVideo": {"message": "Vidéo", "description": "Preset category name for single-group Sort."},
+  "catSocial": {"message": "Social", "description": "Preset category name for single-group Sort."},
+  "catNews": {"message": "Actualités", "description": "Preset category name for single-group Sort."},
+  "catShopping": {"message": "Achats", "description": "Preset category name for single-group Sort."},
+  "catFinance": {"message": "Finances", "description": "Preset category name for single-group Sort."},
+  "catReading": {"message": "Lecture", "description": "Preset category name for single-group Sort."},
+  "sortPreview": {"message": "Aperçu gratuit"},
+  "sortPreviewNote": {"message": "Lorsqu'un groupe compte plus de 30 sites, l'aperçu gratuit ne s'intéresse qu'aux 30 premiers."},
+  "sortSingleNote": {"message": "Si vous n’avez qu’un seul groupe, Tabdial propose à la place de nouveaux groupes autour de thèmes courants."},
+  "sortPreviewReview": {"message": "C’est ce que suggère Sort. Débloquez pour appliquer des suggestions comme celles-ci en un clic."},
+  "sortPreviewUsed": {"message": "Les aperçus gratuits de cette semaine sont épuisés. Débloquez pour trier quand vous le souhaitez."},
+  "sortReviewCategories": {"message": "Ces sites semblent correspondre à ces nouveaux groupes. Décochez ceux que vous souhaitez laisser ici."},
+  "sortNothingCategories": {"message": "Aucune suggestion : aucun de ces sites ne correspond clairement à l’un des groupes de catégories."},
+  "popupCantAdd": {"message": "Cette page ne peut pas devenir un raccourci. Ouvrez un site web, puis cliquez de nouveau sur Tabdial."},
+  "popupOpenTabdial": {"message": "Ouvrir Tabdial"},
+  "popupAdded": {"message": "Ajouté à $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
+  "sortPreviewAllowance": {"message": "Sans le déblocage, vous pouvez obtenir un aperçu du tri deux fois par semaine."}
 }

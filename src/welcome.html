@@ -8,9 +8,10 @@
   :root {
     color-scheme: light dark;
     --surface: light-dark(#ffffff, #161a22); --ink: light-dark(#111827, #eef1f4); --ink-2: light-dark(#4b5563, #a5aeb8);
-    --rule: light-dark(#e2e5ea, #2a303a); --accent: light-dark(#2563eb, #7aa7f7);
+    --rule: light-dark(#e2e5ea, #2a303a); --surface-2: light-dark(#eef0f4, #242a34); --accent: light-dark(#2563eb, #7aa7f7);
     --glass: light-dark(rgb(255 255 255 / .78), rgb(22 26 34 / .72));
     --note: light-dark(rgb(255 255 255 / .7), rgb(255 255 255 / .06));
+    --ok: light-dark(#137333, #63c189); --danger: light-dark(#b3261e, #f2b8b5);
     --shadow: 0 0 0 1px light-dark(rgb(17 24 39 / .06), rgb(255 255 255 / .12)), 0 2px 4px light-dark(rgb(17 24 39 / .05), transparent),
       0 24px 44px -18px light-dark(rgb(30 27 75 / .42), rgb(0 0 0 / .9));
   }
@@ -30,12 +31,45 @@
   section { width: 100%; padding: 14px 18px; border-radius: 14px; background: var(--note); border: 1px solid var(--rule); text-align: start; }
   section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; color: var(--ink); }
   section p { font-size: 14px; }
-  section[hidden] { display: none; }
+  #fill { text-align: center; }
+  #fill button { margin-block-start: 12px; }
+  #fill-status:not(:empty) { margin-block-start: 8px; font-size: 13px; }
+  .ask-figure { width: 100%; margin: 10px auto 4px; }
+  .chrome-dialog {
+    width: max-content; max-width: 100%; margin-inline: auto; padding: 14px 16px 10px; border: 1px solid #dadce0; border-radius: 12px;
+    background: #fff; box-shadow: 0 2px 5px rgb(60 64 67 / .18); color: #1f1f1f; text-align: start;
+  }
+  .chrome-dialog-title { margin-block-end: 14px; font-size: 13px; font-weight: 600; }
+  .chrome-dialog-title span { unicode-bidi: plaintext; }
+  .chrome-dialog-actions { display: flex; flex-wrap: wrap; direction: ltr; align-items: flex-start; justify-content: center; gap: 8px 18px; }
+  .ask-action { display: flex; min-width: 0; max-width: 100%; }
+  .keep-action { flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 6px; }
+  .keep-action.note-first .keep-note { order: -1; }
+  .revert-action { flex-direction: column; align-items: center; gap: 2px; }
+  .dialog-button {
+    display: inline-block; max-width: 100%; padding: 6px 13px; border: 1px solid; border-radius: 8px; overflow-wrap: anywhere;
+    font: 600 13px/18px system-ui, sans-serif; text-align: center; unicode-bidi: plaintext;
+  }
+  .revert-button { border-color: #0b57d0; background: #0b57d0; color: #fff; }
+  .keep-button { border-color: #747775; background: #fff; color: #0b57d0; }
+  .keep-note { display: inline-flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; color: var(--ok); font: italic 600 10.5px/1.3 system-ui, sans-serif; white-space: nowrap; unicode-bidi: plaintext; }
+  .keep-note::before { content: "✓"; display: inline-grid; place-items: center; width: 14px; height: 14px; flex: none; border-radius: 50%; background: #137333; color: #fff; font: 600 10px/1 system-ui, sans-serif; }
+  .revert-note { max-width: 100%; color: var(--danger); font: 10px/1.3 system-ui, sans-serif; text-align: center; unicode-bidi: plaintext; }
+  #ask-edge-text { margin-block-start: 4px; }
+  section[hidden], #ask-figure[hidden], #ask-edge-text[hidden] { display: none; }
+  @media (max-width: 520px) {
+    .keep-note { order: 2 !important; flex-basis: 100%; white-space: normal; }
+    .keep-action .dialog-button { order: 1; }
+  }
   button {
     font: inherit; font-size: 15px; font-weight: 600; padding: 11px 22px; border: 0; border-radius: 999px; cursor: pointer;
     background: var(--ink); color: var(--surface); transition: filter .15s;
   }
   button:hover { filter: brightness(1.25); }
+  button.secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--rule); }
+  button:disabled { cursor: default; opacity: .55; }
+  button.done, button.done:hover { background: #137333; color: #fff; filter: none; opacity: 1; }
+  button.done::before { content: "✓"; margin-inline-end: .45em; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (max-width: 480px) { main { padding: 28px 20px 24px; } h1 { font-size: 22px; } }
 </style>
@@ -45,15 +79,36 @@
   <img src="icons/128.png" alt="">
   <h1 data-i18n="installedTitle"></h1>
   <p id="installed-text"></p>
-  <section>
-    <h2 data-i18n="installedAskTitle"></h2>
-    <p data-i18n="installedAskText"></p>
+  <section id="fill">
+    <p data-i18n="welcomeFillText"></p>
+    <button id="fill-button" type="button" data-i18n="addYourMostVisited" disabled></button>
+    <p id="fill-status" role="status" aria-live="polite"></p>
   </section>
-  <button id="open" type="button" data-i18n="openNewTab"></button>
+  <section id="ask" hidden>
+    <h2 data-i18n="installedAskTitle"></h2>
+    <div id="ask-figure" class="ask-figure" aria-hidden="true">
+      <div class="chrome-dialog">
+        <div class="chrome-dialog-title"><span data-i18n="chromeAskTitle"></span></div>
+        <div class="chrome-dialog-actions">
+          <div id="ask-keep" class="ask-action keep-action">
+            <span class="dialog-button keep-button" data-i18n="chromeKeepBtn"></span>
+            <span class="keep-note" data-i18n="askKeepThis"></span>
+          </div>
+          <div id="ask-revert" class="ask-action revert-action">
+            <span class="dialog-button revert-button" data-i18n="chromeRevertBtn"></span>
+            <span class="revert-note" data-i18n="askTurnsOff"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="ask-text"></p>
+    <p id="ask-edge-text" hidden></p>
+  </section>
   <section id="private" hidden>
     <h2 data-i18n="installedPrivateTitle"></h2>
     <p data-i18n="installedPrivateText"></p>
   </section>
+  <button id="open" class="secondary" type="button" data-i18n="openNewTab"></button>
 </main>
 <script type="module" src="welcome.js"></script>
 </body>

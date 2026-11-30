@@ -304,7 +304,7 @@
     "message": "フォント"
   },
   "fontHint": {
-    "message": "このパソコンにインストールされているフォントを選ぶか、名前を入力します。空欄なら既定のフォントです。"
+    "message": "このパソコンにインストールされているフォントを選ぶか、名前を入力します。空欄ならデフォルトのフォントです。"
   },
   "theme": {
     "message": "テーマ"
@@ -359,7 +359,7 @@
     "message": "同期されたサイトの一覧は、Tabdial が読み取れない形式です。"
   },
   "syncCodeHint": {
-    "message": "ブラウザ自身の同期は、そのブラウザの中だけで働きます。Chrome の同期が Firefox に届くことはありません。同期コードを使うと、すべてのブラウザで同じサイトを使えます。一覧は同期コードで暗号化されて nexuscortex.dev に保存されるため、私たちには読めません。無料で、アカウントも不要です。"
+    "message": "ブラウザ標準の同期機能は同じブラウザ同士でしか使えません（Chrome と Firefox の間などでは同期できません）。同期コードを使えば、異なるブラウザ間でも同じサイト一覧を共有できます。データは同期コードで暗号化して nexuscortex.dev に保存されるため、運営側でも中身を読み取れません。無料で、アカウントも不要です。"
   },
   "syncCodeNew": {
     "message": "ブラウザ間で同期する"
@@ -374,7 +374,7 @@
     "message": "このコードを使う"
   },
   "syncCodeOnHint": {
-    "message": "サイトは、この同期コードでブラウザ間で同期されています。ほかのブラウザでは、Tabdial の「設定」の「同期」でこのコードを入力するか、そのブラウザでリンクを開いてください。このコードを持っている人は誰でも、あなたのサイトを見たり変更したりできます。また、私たちがコードを復元することはできません。控えを安全な場所に保管してください。"
+    "message": "この同期コードを使って、ブラウザ間でサイトを同期しています。別のブラウザで Tabdial の「設定」から「同期」を開いてこのコードを入力するか、共有リンクをそのブラウザで開いてください。コードを知る人は誰でもサイトの閲覧・編集ができ、紛失しても運営側では復元できません。安全な場所に控えておいてください。"
   },
   "copyCode": {
     "message": "コードをコピー"
@@ -448,7 +448,7 @@
     "description": "Label of the backup copy made just before a restore."
   },
   "dialsInGroups": {
-    "message": "$2 に $1",
+    "message": "$2・$1",
     "description": "What a backup copy holds. $1 = nDials, $2 = nGroups, e.g. \"12 dials in 3 groups\"."
   },
   "restore": {
@@ -480,7 +480,7 @@
     "message": "そのコピーはもう利用できません。"
   },
   "unlockPitch": {
-    "message": "グループ内のサイトをほかのグループに整理できます。チームを作成して、同僚とグループを共有することもできます。",
+    "message": "AI でグループ内のサイトを適切なグループへ整理でき、チームを作成して同僚とグループを共有できます。Tabdial の開発の支援にもつながります。",
     "description": "Bold first sentence of the paid unlock offer."
   },
   "unlockTerms": {
@@ -691,9 +691,6 @@
   "sortAbout": {
     "message": "Tabdial は「$2」の $1 について、より合うグループを提案できます。そのために、各サイトのドメイン（example.com など）とタイトル、ほかのグループの名前とそこに含まれる一部のサイトのドメインを nexuscortex.dev に送信し、米国の AI サービス TypeSafe に問い合わせます。送信した内容は保存しません。確認するまでサイトは移動しません。"
   },
-  "sortLocked": {
-    "message": "整理は「$1」の各サイトにより合うグループを提案し、確認したものだけを移動します。利用するには Tabdial のアンロックが必要です。"
-  },
   "sortContinue": {
     "message": "続ける"
   },
@@ -747,7 +744,7 @@
     "message": "チーム"
   },
   "teamsHint": {
-    "message": "チームで同じサイトを使えます。チームグループは全員の新しいタブで自分のグループの横に表示され、変更できるのはチームの管理者だけです。参加は無料で、アカウントも不要です。チームグループは、チームの招待リンクにだけ含まれる鍵で暗号化して nexuscortex.dev に保存されるため、私たちが読むことはできません。チームのサイトのサムネイルも共有されます。管理者が設定した画像は、ページのスクリーンショットも含めて、メンバー全員に表示されます。"
+    "message": "同じサイト一覧をチームで共有できます。チームグループはメンバー全員の新しいタブに各自のグループと並んで表示され、編集できるのは管理者だけです。参加は無料で、アカウントも不要です。データは招待リンクにのみ含まれる鍵で暗号化して nexuscortex.dev に保存されるため、運営側でも中身を読み取れません。サイトのサムネイルも共有され、管理者が設定した画像（ページのスクリーンショットを含む）が全員に表示されます。"
   },
   "inviteLink": {
     "message": "招待リンク"
@@ -783,10 +780,10 @@
     "message": "メンバー"
   },
   "nTeamGroups_one": {
-    "message": "$1 チームグループ"
+    "message": "チームグループ $1 件"
   },
   "nTeamGroups_other": {
-    "message": "$1 チームグループ"
+    "message": "チームグループ $1 件"
   },
   "membersAndLink": {
     "message": "招待リンクとメンバー"
@@ -997,8 +994,22 @@
   "tookOutOfFolder": { "message": "$1 を「$2」から出しました。" },
   "installedTitle": { "message": "Tabdial をインストールしました" },
   "installedText": { "message": "これからは新しいタブに Tabdial が表示されます（$1 で開けます）。ホームページはそのままです。" },
-  "installedAskTitle": { "message": "ブラウザに元に戻すか聞かれたら" },
-  "installedAskText": { "message": "最初に新しいタブを開いたとき、ブラウザが新しいタブのページを元に戻すか尋ねることがあります。そのままにしてください。元に戻すと Tabdial がオフになります。" },
+  "installedAskTitle": { "message": "ブラウザから元に戻すか確認されたら" },
+  "chromeAskTitle": { "message": "Google に戻しますか？", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
+  "chromeKeepBtn": { "message": "そのままにする", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
+  "chromeRevertBtn": { "message": "元に戻す", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
+  "edgeKeepBtn": { "message": "変更を維持する", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
+  "edgeRevertBtn": { "message": "設定の復元", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
+  "firefoxKeepBtn": { "message": "変更を維持", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
+  "askText": { "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。「$2」を選ぶと Tabdial がオフになります。", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
+  "askTextKeepOnly": { "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
+  "askEdgeTurnedOff": { "message": "Edge が Tabdial を無効にしたと表示されたら、「$1」をクリックしてください。", "description": "$1 is Edge's own button name for turning Tabdial back on." },
+  "edgeTurnOnBtn": { "message": "オンにする", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
+  "askKeepThis": { "message": "こちらをクリック", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
+  "askTurnsOff": { "message": "Tabdial がオフになります", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
+  "welcomeFillText": { "message": "よく見るサイトから始めましょう。最初の新しいタブですぐに使えます。", "description": "On the install page, before the note about the browser's question." },
+  "mostVisitedDenied": { "message": "追加されませんでした。よく見るサイトを読み取るには許可が必要です。", "description": "On the install page when the user refuses access to the most visited sites." },
+  "mostVisitedNone": { "message": "このブラウザにはまだよく見るサイトがありません。", "description": "On the install page when the browser has no most visited sites to add." },
   "openNewTab": { "message": "新しいタブを開く" },
   "installedPrivateTitle": { "message": "プライベートウィンドウ" },
   "installedPrivateText": { "message": "Firefox の拡張機能は、許可したときだけプライベートウィンドウで動きます：about:addons > Tabdial >「プライベートウィンドウでの実行」>「許可する」。Firefox が「履歴を一切記憶させない」設定のときは、すべてのウィンドウがプライベートになります。" },
@@ -1015,7 +1026,7 @@
   "placeFailed": { "message": "検索できませんでした。接続を確認してもう一度お試しください。" },
   "tempUnit": { "message": "温度" },
   "tempUnitAuto": { "message": "自動" },
-  "weatherHint": { "message": "入力した文字と、その後は場所の位置が nexuscortex.dev に送られ、そこから OpenStreetMap と MET Norway に問い合わせます。それ以外のあなたの情報は送られません。" },
+  "weatherHint": { "message": "入力した検索語と、選択した地域の位置情報は nexuscortex.dev を通じて OpenStreetMap と MET Norway に送信されます。それ以外の情報は送信されません。" },
   "weatherBy": { "message": "予報：MET Norway（yr.no）" },
   "photoBy": { "message": "撮影：$1" },
 
@@ -1025,12 +1036,12 @@
   "bgLiveBeach": { "message": "黒い砂浜の波" },
   "bgLiveFalls": { "message": "滝" },
   "bgLiveAurora": { "message": "オーロラ" },
-  "liveHint": { "message": "動く背景：一度ダウンロードすると、あとはこのパソコンから再生します。バッテリーを少し多く使います。" },
-  "bgLoading": { "message": "動く背景を読み込み中" },
+  "liveHint": { "message": "ライブ背景：一度ダウンロードすれば、以降はこのパソコン内で再生されます。バッテリー消費がやや増えます。" },
+  "bgLoading": { "message": "ライブ背景を読み込み中" },
   "uploadVideo": { "message": "自分の動画" },
   "videoTooBig": { "message": "動画が大きすぎます。60 MB 未満のものを選んでください。" },
   "videoUnreadable": { "message": "この動画はここでは再生できません。MP4 か WebM のファイルを試してください。" },
-  "liveFailed": { "message": "動く背景をダウンロードできませんでした。接続を確認して、もう一度選んでください。" },
+  "liveFailed": { "message": "ライブ背景をダウンロードできませんでした。接続を確認して、もう一度選んでください。" },
   "extensions": { "message": "拡張機能" },
   "extensionsAllow": { "message": "ほかの拡張機能をここに表示して、オン・オフの切り替え、オプションを開く、削除ができるようにするには、拡張機能の管理の許可が必要です。一覧はこのパソコンの中だけで使います。" },
   "extensionsOff": { "message": "拡張機能の管理をやめる" },
@@ -1039,5 +1050,26 @@
   "extensionOff": { "message": "オフ" },
   "extensionSwitch": { "message": "オン・オフ" },
   "extensionRemove": { "message": "削除" },
-  "extensionTheme": { "message": "テーマ" }
+  "extensionTheme": { "message": "テーマ" },
+  "rateLater": {"message": "後で", "description": "Button in the rating prompt: ask again later."},
+  "welcomeTryWeather": {"message": "天気をオンにする"},
+  "catWork": {"message": "仕事", "description": "Preset category name for single-group Sort."},
+  "catDev": {"message": "開発", "description": "Preset category name for single-group Sort."},
+  "catVideo": {"message": "ビデオ", "description": "Preset category name for single-group Sort."},
+  "catSocial": {"message": "ソーシャル", "description": "Preset category name for single-group Sort."},
+  "catNews": {"message": "ニュース", "description": "Preset category name for single-group Sort."},
+  "catShopping": {"message": "ショッピング", "description": "Preset category name for single-group Sort."},
+  "catFinance": {"message": "金融", "description": "Preset category name for single-group Sort."},
+  "catReading": {"message": "読書", "description": "Preset category name for single-group Sort."},
+  "sortPreview": {"message": "無料プレビュー"},
+  "sortPreviewNote": {"message": "グループ内のサイトが 30 件を超える場合、無料プレビューでは最初の 30 件のみを対象にします。"},
+  "sortSingleNote": {"message": "グループが 1 つだけの場合、Tabdial は代わりに一般的なテーマごとの新しいグループを提案します。"},
+  "sortPreviewReview": {"message": "こちらが整理機能の提案です。アンロックすると、こうした提案をワンクリックで反映できます。"},
+  "sortPreviewUsed": {"message": "今週の無料プレビューは使い切りました。アンロックすると、いつでもグループを整理できます。"},
+  "sortReviewCategories": {"message": "これらのサイトは次の新しいグループに合いそうです。ここに残したいサイトはチェックを外してください。"},
+  "sortNothingCategories": {"message": "提案はありません。いずれのテーマのグループにも明らかに合うサイトは見つかりませんでした。"},
+  "popupCantAdd": {"message": "このページは追加できません。ウェブサイトを開いてから、もう一度 Tabdial をクリックしてください。"},
+  "popupOpenTabdial": {"message": "Tabdial を開く"},
+  "popupAdded": {"message": "$1 に追加しました", "description": "Confirmation in the toolbar popup. $1 is the group name."},
+  "sortPreviewAllowance": {"message": "アンロックしなくても、整理機能のプレビューを週に 2 回まで試せます。"}
 }

@@ -329,7 +329,8 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
 /* a drawer down the right side (the page stays in view beside it), its tabs over the chosen tab's section */
 #settings-dialog { width: min(460px, 100vw); padding: 24px 20px 16px; font-family: var(--sys); } /* readable whatever font was picked there */
 #settings-dialog form { flex: 1; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto; }
-#settings-dialog .tabs { flex-wrap: wrap; padding-inline: 0; }
+#settings-dialog .tabs { display: flex; flex-wrap: wrap; gap: 1px; padding-inline: 0; }
+#settings-dialog .tabs label { flex: none; white-space: nowrap; padding: 7px 6px; font-size: 13px; }
 /* Appearance: no veil over the page, so each change is seen as it is made */
 #settings-dialog:has([value="look"]:checked)::backdrop { background-color: transparent; backdrop-filter: none; }
 .tabs { display: grid; align-content: start; gap: 2px; }
@@ -661,7 +662,7 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .selecting li.empty::after { display: none; }
 .select-bar {
   position: fixed; left: 50%; bottom: calc(24px + var(--foot, 0px)); z-index: 10; translate: -50% 0; max-width: calc(100vw - 32px); box-sizing: border-box;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 8px 8px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 8px 8px 12px;
   border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), var(--shadow-hover); font-size: 14px;
 }
 .select-bar[hidden] { display: none; }
@@ -754,3 +755,7 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
 .card-list .item { padding-inline-end: 32px; } /* room for the edit button */
 /* the card menu's choice ticked */
 .menu [role="menuitemradio"][aria-checked="true"]::after { content: " ✓"; color: var(--accent); }
+
+/* first run: light one-click ways to try the page's own touches */
+.welcome-try { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 2px; }
+.welcome-try .link-btn { font-size: 13px; margin-top: 0; }

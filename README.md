@@ -38,7 +38,7 @@ Without you turning anything on:
 | What | Where it goes | Code |
 |---|---|---|
 | Sync (on unless you turn it off) | The dial list (addresses, titles, groups, folders), the settings for how the page looks (not a background you uploaded), your notes (their text; pictures in them stay on the computer) and your to-dos go into the browser's own sync storage for extensions. None of it reaches nexuscortex.dev. | `sync.js`, `notes.js`, `todos.js` |
-| Site icons, in Firefox only | Firefox lends extensions no icon cache, so each dial's site is asked for its `/favicon.ico`. Chrome and Edge use the browser's cache and ask nobody. | `newtab.js` |
+| Site icons, in Firefox only | Firefox lends extensions no icon cache, so each dial's site is asked for its `/favicon.ico`. Chrome and Edge use the browser's own icon cache (checking both the saved host and its `www.` twin) and ask nobody. | `siteicons.js` |
 | Removing Tabdial | The browser opens a feedback page; its address carries the version number and nothing else. | `background.js` |
 
 Only if you use it:
@@ -48,20 +48,21 @@ Only if you use it:
 | Sync code (between browsers) | The dial list, the look, notes (with their pictures), to-dos, thumbnails and site icons go to nexuscortex.dev, encrypted with a key made from the code, which never leaves the browser. | `sync.js` |
 | Teams | A team's groups, their pictures, its name and its members' names go to nexuscortex.dev, encrypted with a key that travels in the invite link's `#` part, which browsers never send to a site. | `team.js` |
 | Google Drive backup | One file in your own Google Drive, between the browser and Google. The `drive.file` scope reaches only files Tabdial made. | `drive.js` |
-| Sort (comes with the unlock) | When you click Continue: the hostnames and titles of the dials in the group being sorted, and your other groups' names with a few of their hostnames, go to nexuscortex.dev, which passes them to an AI service (TypeSafe). | `sort.js` |
+| Sort (paid, with a free preview) | When you click Continue (paid) or Free preview (currently up to 30 loose dials, 2 previews a week): the hostnames and titles of the loose dials in the group being sorted, your other groups' names with up to 5 of their hostnames (up to 20 groups in a free preview; or preset category names when you have only one group), and a random purchase id (made then if there is none yet) go to nexuscortex.dev, which passes the site names, titles and group or category names (never the purchase id) to an AI service (TypeSafe). For free previews the site keeps only a 7-day count of previews for that id, and stores or logs no dial addresses or titles. In Firefox, Continue asks for `browsingActivity`, and Free preview asks for both `browsingActivity` and `authenticationInfo`. | `sort.js`, `pay.js` |
 | Weather (off until you turn it on) | The town name you type, then the picked place's coordinates, go to nexuscortex.dev, which asks OpenStreetMap (Nominatim) and MET Norway. In Firefox only after you allow location information. | `weather.js` |
 | Photo of the day (a background you can pick) | Once a day a request for Wikimedia Commons' Picture of the Day goes to nexuscortex.dev; nothing about you goes with it. | `daily.js` |
 | Moving backgrounds (a background you can pick) | Picking one of the six clips downloads it once from nexuscortex.dev (`/tabdial/live/<name>.webm`); nothing about you goes with the request, and the browser keeps it. A video of your own stays on the computer: it is not synced, backed up or exported. | `live.js` |
-| The unlock | A random purchase id, a license key or, if you unlock by signing in with Google, a Google ID token goes to nexuscortex.dev. The payment itself is on Stripe. | `pay.js` |
+| The unlock | A random purchase id (made the first time you open the payment page, enter a license key, sign in with Google to unlock, or try Sort's free preview; opening Settings once an id exists checks `/api/tabdial/paid`), a license key or, if you unlock by signing in with Google, a Google ID token goes to nexuscortex.dev. The payment itself is on Stripe. | `pay.js` |
+| Most visited sites | When you click Add your most visited sites (on the install page, on an empty group, or in Settings): asks for optional `topSites`, reads the list once in your browser to add them as dials, and gives the permission right back. Nothing is sent. | `store.js`, `welcome.js` |
 | Jump with browsing history | Read on your computer; it goes nowhere. | `jump.js` |
 | The bookmarks and history drawer | The browser's bookmarks and the last week's history, once you click Allow there: read on your computer; they go nowhere. | `newtab.js` |
+| Extensions tab (in the drawer) | Lists your other extensions and themes on your computer once you click Allow there (optional `management` permission), so you can switch them on or off, open their options or remove them (Firefox: themes only). Read on your computer; it goes nowhere, and "Stop managing extensions" gives the permission back. | `newtab.js` |
 | Importing an Infinity New Tab backup | Each site's icon is fetched once from Infinity's servers, from the links in the backup file, and kept in the dial. Nothing of yours is sent. | `newtab.js` (`fetchIcons`) |
 | To-do reminders | A to-do with a due time: at that time the browser shows a notification with its text, once you allowed notifications at "Add a time". Nothing is sent. | `background.js`, `todos.js` |
 
 The [privacy policy](https://nexuscortex.dev/tabdial/privacy/) says what the site keeps of each.
 
-**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search` and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks` and `notifications` are optional: requested when you click the feature that needs them, and given back when you turn it off.
-
+**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search` and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management` and `notifications` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. (Permissions in 0.9.0 are unchanged from 0.8.5.)
 ## What is not here
 
 The server side of nexuscortex.dev (sync codes, teams, Sort, purchases, weather, photo of the day, the moving background clips) is not in this repository. What it receives is what the code here sends.
@@ -101,26 +102,27 @@ Tabdial 是 Chrome、Edge、Firefox 的新标签页扩展：把常用网站排�
 
 - 不用你打开就会发生的：
   - 同步（默认开，可在设置里关）：网站列表、外观设置（你上传的背景图除外）、笔记（文字；里面的图片留在本机）和待办，存进浏览器自带的扩展同步存储，不经过 nexuscortex.dev。
-  - Firefox 里向每个网站要它的 `/favicon.ico`（Chrome、Edge 用浏览器的缓存，不发请求）。
+  - 网站图标（仅 Firefox）：Firefox 不向扩展提供图标缓存，所以会向每个网站请求它的 `/favicon.ico`（`siteicons.js`）；Chrome 和 Edge 直接用浏览器自己的图标缓存（同时查保存的域名和它的 `www.` 对应域名），不对外发请求。
   - 卸载时浏览器打开一个反馈页，地址里只带版本号。
 - 你用了才会发生的：
   - 同步码：列表、外观、笔记（含图片）、待办、缩略图和网站图标加密后存到 nexuscortex.dev，密钥由同步码在浏览器里算出，不离开浏览器。
   - 团队：团队的分组、图片、名称和成员名加密后存到 nexuscortex.dev，密钥在邀请链接的 `#` 后面，浏览器不会把这部分发给网站。
   - Google Drive 备份：存到你自己的 Drive，只在浏览器和 Google 之间。
-  - Sort（付费解锁）：点“继续”时，把要整理的那个分组里网站的域名和标题、其他分组的名称和几个域名，经 nexuscortex.dev 交给一个 AI 服务（TypeSafe）。
+  - 整理（付费解锁，含免费预览；`sort.js`、`pay.js`）：点“继续”（已解锁）或“免费预览”（目前最多前 30 个网站，每周 2 次）时，把要整理的分组里文件夹外网站的域名和标题、其他分组的名称和最多 5 个域名（只有一个分组时改为预设分类名），连同随机购买号（若还没有则此时生成），经 nexuscortex.dev 交给 AI 服务（TypeSafe，不传购买号）。网站不存也不记录域名和标题，免费预览只为该购买号保留 7 天的预览次数计数。Firefox 里点“继续”会先请求 `browsingActivity`，点“免费预览”会请求 `browsingActivity` 和 `authenticationInfo`。
   - 天气（默认关）：你输入的城市名、之后选定地点的坐标，发给 nexuscortex.dev，由它去问 OpenStreetMap（Nominatim）和 MET Norway。Firefox 里要你先允许分享位置信息。
   - 每日图片（可选的背景）：每天向 nexuscortex.dev 请求一次维基共享资源的每日图片，不带任何关于你的信息。
   - 动态背景（可选的背景）：选中六段视频之一时，从 nexuscortex.dev 下载一次（`/tabdial/live/<名称>.webm`），请求里不带任何关于你的信息，之后存在浏览器里。你自己的视频只留在本机，不同步、不备份、不导出。
-  - 解锁：一个随机的购买号、许可密钥，或用 Google 登录解锁时的 Google ID token，发给 nexuscortex.dev；付款在 Stripe 上完成。
+  - 解锁（`pay.js`）：第一次打开付款页、输入许可密钥、用 Google 登录解锁或试用整理免费预览时，会生成一个随机购买号（有购买号后打开设置会查 `/api/tabdial/paid`）；购买号、许可密钥，或用 Google 登录解锁时的 Google ID token 发给 nexuscortex.dev；付款在 Stripe 上完成。
+  - 最常访问的网站（`store.js`、`welcome.js`）：你在安装页、空分组或设置里点“添加最常访问的网站”时，申请可选的 `topSites` 权限，在浏览器里读一次并添加为网站，随即交还权限；什么也不发出去。
   - Jump 读浏览记录：只在本机读，不发出去。
   - 书签和浏览记录抽屉：你在抽屉里点“允许”后，读浏览器的书签和最近一周的浏览记录，只在本机读，不发出去。
+  - 抽屉里的“扩展”页签（`newtab.js`）：你在页签里点“允许”后申请可选的 `management` 权限，在本机列出你的其他扩展和主题，方便开关、打开选项或移除（Firefox 仅主题）；只在本机读，不发出去，点“停止管理扩展”即交还权限。
   - 待办提醒：给待办设了截止时间后，到时间浏览器弹出通知（在“加时间”时允许通知）；什么也不发出去。
   - 导入 Infinity 新标签页的备份：按备份文件里的链接，从 Infinity 的服务器取一次每个网站的图标，存进网站卡片；不发送你的任何东西。
 
 网站对每一项保留什么，见[隐私政策](https://nexuscortex.dev/tabdial/zh-cn/privacy/)。
 
-**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search` 和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`notifications` 是可选权限：点到需要它的功能时才申请，关掉功能就交还。
-
+**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search` 和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。（0.9.0 权限与 0.8.5 完全一致。）
 **这里没有什么。** nexuscortex.dev 的服务端（同步码、团队、Sort、购买、天气、每日图片、动态背景视频）不在这个仓库里。它能收到的，就是这里的代码发出去的。
 
 **许可。** 版权归 NEXUSCORTEX LLC 所有，代码以 [GPL-3.0](LICENSE) 发布。有两样不在其内：“Tabdial”这个名字和图标（改过的版本请换名字和图标再发布）；`src/photos/` 里的背景照片来自 Unsplash，适用 [Unsplash License](https://unsplash.com/license)；`src/live/` 里的动态背景缩略图截自维基共享资源的视频，各按原视频的许可（公有领域、CC0、CC BY 3.0、CC BY-SA 4.0）；作者见上面的英文部分。
