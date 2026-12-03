@@ -1,470 +1,1830 @@
 {
-  "appName": { "message": "Tabdial – rýchla voľba s náhľadmi pre novú kartu" },
-  "appDesc": { "message": "Rýchla voľba pre novú kartu: vaše weby v skupinách a priečinkoch, každý deň zálohované. Nič sponzorované, bez účtu a predplatného." },
-  "actionTitle": { "message": "Pridať túto stránku do Tabdial" },
-  "tabTitle": { "message": "Nová karta" },
-  "groups": { "message": "Skupiny" },
-  "newGroup": { "message": "Nová skupina" },
-  "renameGroup": { "message": "Premenovať skupinu" },
-  "renameHint": { "message": "Dvojklikom premenujete, pravým tlačidlom zobrazíte ďalšie možnosti" },
-  "settings": { "message": "Nastavenia" },
-  "speedDials": { "message": "Weby" },
-  "defaultGroup": { "message": "Domov" },
-  "importedGroup": { "message": "Importované" },
-  "importedPage": { "message": "Strana $1" },
-  "welcomeTitle": { "message": "Obľúbené weby na jedno kliknutie" },
-  "welcomeText": { "message": "Začnite webmi, ktoré navštevujete najčastejšie, pridajte vlastné alebo si preneste weby z inej rýchlej voľby." },
-  "emptyGroupTitle": { "message": "Táto skupina je prázdna" },
-  "emptyGroupText": { "message": "Pridajte do nej obľúbené weby alebo na jej kartu presuňte weby z inej skupiny." },
-  "addYourMostVisited": { "message": "Pridať najnavštevovanejšie weby" },
-  "addSite": { "message": "Pridať web" },
-  "importFromOther": { "message": "Importovať z inej rýchlej voľby" },
-  "addDial": { "message": "Pridať web" },
-  "editDial": { "message": "Upraviť web" },
-  "edit": { "message": "Upraviť" },
-  "editNamed": { "message": "Upraviť $1" },
-  "address": { "message": "Adresa" },
-  "addFromDrawer": { "message": "Alebo pridať zo záložiek a histórie" },
-  "title": { "message": "Názov" },
-  "optional": { "message": "Nepovinné" },
-  "thumbnail": { "message": "Náhľad" },
-  "uploadImage": { "message": "Nahrať obrázok" },
-  "pasteImageLink": { "message": "…alebo vložte odkaz na obrázok" },
-  "imageLink": { "message": "Odkaz na obrázok" },
-  "removeImage": { "message": "Odstrániť obrázok" },
-  "group": { "message": "Skupina" },
-  "folder": { "message": "Priečinok" },
-  "folderName": { "message": "Názov priečinka" },
-  "noFolder": { "message": "Žiadny" },
-  "newFolder": { "message": "Nový priečinok" },
-  "delete": { "message": "Odstrániť" },
-  "cancel": { "message": "Zrušiť" },
-  "save": { "message": "Uložiť" },
-  "name": { "message": "Názov" },
-  "deleteGroup": { "message": "Odstrániť skupinu" },
-  "confirmDeleteGroup": { "message": "Odstrániť „$1“ a $2 v nej?" },
-  "confirmDeleteEmptyGroup": { "message": "Odstrániť „$1“?" },
-  "invalidUrl": { "message": "Zadajte webovú adresu, napríklad example.com." },
-  "alreadyIn": { "message": "Už je v skupine „$1“." },
-  "imageUnreadable": { "message": "Obrázok sa nepodarilo načítať." },
-  "saveFailed": { "message": "Zmenu sa nepodarilo uložiť: $1" },
-  "nDials_one": { "message": "$1 web" },
-  "nDials_other": { "message": "$1 webov" },
-  "nDials_few": { "message": "$1 weby" },
-  "nGroups_one": { "message": "$1 skupina" },
-  "nGroups_other": { "message": "$1 skupín" },
-  "nGroups_few": { "message": "$1 skupiny" },
-  "nSites_one": { "message": "$1 web" },
-  "nSites_other": { "message": "$1 webov" },
-  "nSites_few": { "message": "$1 weby" },
-  "nThumbnails_one": { "message": "$1 náhľad" },
-  "nThumbnails_other": { "message": "$1 náhľadov" },
-  "nThumbnails_few": { "message": "$1 náhľady" },
-  "ratePrompt": { "message": "Páči sa vám Tabdial? Hodnotenie pomôže ostatným ho nájsť." },
-  "rateTabdial": { "message": "Ohodnotiť Tabdial" },
-  "close": { "message": "Zavrieť" },
-  "background": { "message": "Pozadie" },
-  "appearance": { "message": "Vzhľad" },
-  "bgDefault": { "message": "Predvolené pozadie" },
-  "bgLavender": { "message": "Levanduľové pozadie" },
-  "bgMint": { "message": "Mätové pozadie" },
-  "bgPeach": { "message": "Broskyňové pozadie" },
-  "bgOcean": { "message": "Oceánske pozadie" },
-  "bgNight": { "message": "Nočné pozadie" },
-  "bgLake": { "message": "Fotka horského jazera" },
-  "bgSea": { "message": "Fotka mora" },
-  "bgFog": { "message": "Fotka hmlistého lesa" },
-  "bgDunes": { "message": "Fotka púštnych dún" },
-  "bgAurora": { "message": "Fotka polárnej žiary" },
-  "bgStars": { "message": "Fotka hviezdnej oblohy" },
-  "bgSunset": { "message": "Fotka západu slnka v horách" },
-  "bgForest": { "message": "Fotka borovicového lesa" },
-  "pickColor": { "message": "Vybrať farbu" },
-  "backgroundColor": { "message": "Farba pozadia" },
-  "uploadBackground": { "message": "Nahrať obrázok na pozadie" },
-  "dialsPerRow": { "message": "Webov v riadku" },
-  "searchPlaceholder": { "message": "Hľadať vo vašich weboch alebo na internete" },
-  "searchNoMatch": { "message": "Žiadny web nezodpovedá. Stlačením Enter budete hľadať na internete." },
-  "showSearchBox": { "message": "Zobraziť vyhľadávacie pole" },
-  "dialSize": { "message": "Veľkosť dlaždíc" },
-  "dialSpacing": { "message": "Medzery" },
-  "roundCorners": { "message": "Zaoblené rohy" },
-  "titleSize": { "message": "Veľkosť názvov" },
-  "showTitles": { "message": "Zobraziť názvy webov" },
-  "font": { "message": "Písmo" },
-  "fontHint": { "message": "Písmo nainštalované v tomto počítači: vyberte ho alebo napíšte jeho názov. Prázdne pole znamená predvolené písmo." },
-  "theme": { "message": "Motív" },
-  "themeBrowser": { "message": "Podľa prehliadača" },
-  "themeLight": { "message": "Svetlý" },
-  "themeDark": { "message": "Tmavý" },
-  "layout": { "message": "Rozloženie" },
-  "layoutGrid": { "message": "Mriežka" },
-  "layoutBoard": { "message": "Nástenka" },
-  "layoutHint": { "message": "Nástenka: každý priečinok skupiny je otvorená karta a weby mimo priečinkov majú vlastnú kartu." },
-  "showAsIcons": { "message": "Ikony" },
-  "showAsList": { "message": "Zoznam" },
-  "openFolder": { "message": "Otvoriť priečinok" },
-  "cardOptions": { "message": "Možnosti: $1" },
-  "sync": { "message": "Synchronizácia" },
-  "syncLabel": { "message": "Rovnaké weby aj na mojich ďalších počítačoch" },
-  "syncHint": { "message": "Využíva synchronizáciu samotného prehliadača, takže funguje všade, kde ste prihlásení do rovnakého prehliadača so zapnutou synchronizáciou. Synchronizujú sa adresy, názvy, skupiny a vzhľad stránky; náhľady a nahrané pozadie zostávajú na každom počítači." },
-  "syncTooLong": { "message": "Vaše weby a poznámky sú na synchronizáciu príliš dlhé, preto sa nesynchronizujú. Odstráňte niektoré a synchronizácia sa obnoví." },
-  "syncUnreadable": { "message": "Synchronizovaný zoznam webov je vo formáte, ktorému Tabdial nerozumie." },
-  "syncCodeHint": { "message": "Synchronizácia prehliadača zostáva v tom prehliadači: synchronizácia Chromu sa nikdy nedostane do Firefoxu. Synchronizačný kód udrží rovnaké weby vo všetkých vašich prehliadačoch. Zoznam je uložený na nexuscortex.dev, zašifrovaný týmto kódom, takže ho nemôžeme prečítať. Zadarmo, bez účtu." },
-  "syncCodeNew": { "message": "Synchronizovať medzi prehliadačmi" },
-  "syncCodeHave": { "message": "Už máte synchronizačný kód z iného prehliadača? Zadajte ho sem." },
-  "syncCode": { "message": "Synchronizačný kód" },
-  "syncCodeUse": { "message": "Použiť tento kód" },
-  "syncCodeOnHint": { "message": "Vaše weby sa s týmto kódom synchronizujú medzi prehliadačmi. V inom prehliadači otvorte Nastavenia Tabdial, prejdite na Synchronizáciu a zadajte kód, alebo tam otvorte odkaz. Ktokoľvek, kto má kód, môže vidieť a meniť vaše weby, a my vám ho nedokážeme obnoviť: uložte si kópiu na bezpečné miesto." },
-  "copyCode": { "message": "Kopírovať kód" },
-  "copyLink": { "message": "Kopírovať odkaz" },
-  "syncCopied": { "message": "Skopírované. Nikomu ho nedávajte: ktokoľvek, kto ho má, môže vidieť a meniť vaše weby." },
-  "syncStopHere": { "message": "Zastaviť v tomto prehliadači" },
-  "syncStopAll": { "message": "Zastaviť všade a odstrániť" },
-  "confirmSyncStopAll": { "message": "Zastaviť synchronizáciu medzi prehliadačmi všade? Zoznam na nexuscortex.dev sa odstráni a ostatné prehliadače sa zastavia, keď nabudúce otvoria novú kartu. Každý prehliadač si ponechá svoje weby." },
-  "syncStopped": { "message": "Zastavené. Tento prehliadač si ponechá svoje weby." },
-  "syncCodeOn": { "message": "Tento prehliadač sa teraz synchronizuje s vaším kódom." },
-  "syncCodeInvalid": { "message": "To nie je synchronizačný kód. Synchronizačný kód má 25 písmen a číslic, napríklad XXXXX-XXXXX-XXXXX-XXXXX-XXXXX." },
-  "syncCodeUnknown": { "message": "S týmto kódom sa nesynchronizuje žiadny zoznam webov. Porovnajte ho s prehliadačom, z ktorého pochádza." },
-  "confirmSyncCode": { "message": "Synchronizovať tento prehliadač s kódom z tohto odkazu? Weby s ním synchronizované sa pridajú k vašim a každý, kto má kód, uvidí aj tie vaše. Pokračujte, len ak je kód váš." },
-  "jump": { "message": "Skok" },
-  "jumpHint": { "message": "Do panela s adresou napíšte z a medzeru, potom niekoľko slov z adresy alebo názvu webu a stlačením Enter naň rovno prejdete." },
-  "jumpHistory": { "message": "Hľadať aj v histórii prehliadania" },
-  "jumpHistoryHint": { "message": "Tabdial ju číta len v tomto počítači; nikam sa neodosiela." },
-  "jumpHistoryAgain": { "message": "Pri uložení bolo zapnuté „$1“. Prehliadač sa na to pýta na každom počítači, preto to v Nastaveniach zapnite znova." },
-  "jumpSearch": { "message": "Hľadať „$1“ na internete" },
-  "jumpType": { "message": "Napíšte niekoľko slov z adresy alebo názvu webu" },
-  "backups": { "message": "Zálohy" },
-  "backupsHint": { "message": "Pred prvou zmenou každého dňa uloží Tabdial kópiu vašich webov do tohto počítača." },
-  "backupsKept": { "message": "Uchováva sa posledných $1; kópie staršie ako najnovších $2 obsahujú weby, ale nie ich náhľady." },
-  "noCopies": { "message": "Zatiaľ žiadne kópie. Prvá vznikne pri vašej ďalšej zmene." },
-  "beforeRestore": { "message": "Pred posledným obnovením" },
-  "dialsInGroups": { "message": "$1 · $2" },
-  "restore": { "message": "Obnoviť" },
-  "restoreCopy": { "message": "Obnoviť kópiu z $1" },
-  "restoreBefore": { "message": "Obnoviť weby, ktoré ste mali pred posledným obnovením" },
-  "confirmRestoreCopy": { "message": "Nahradiť vaše weby kópiou z $1? Súčasné weby sa uchovajú, takže to tu môžete vrátiť späť." },
-  "confirmRestoreBefore": { "message": "Nahradiť vaše weby tými, ktoré ste mali pred posledným obnovením? Súčasné weby sa uchovajú, takže to tu môžete vrátiť späť." },
-  "restoredCopy": { "message": "Kópia z $1 bola obnovená." },
-  "restoredBefore": { "message": "Obnovili sa weby, ktoré ste mali pred posledným obnovením." },
-  "copyGone": { "message": "Táto kópia už nie je k dispozícii." },
-  "unlockPitch": { "message": "Roztrieďte weby v skupine pomocou AI do správnych skupín, vytvárajte tímy na zdieľanie skupín s kolegami a podporte vývoj Tabdialu." },
-  "unlockTerms": { "message": "Jednorazovo $$9, bez predplatného. Nie ste spokojní? Napíšte nám do 30 dní a vrátime vám celú sumu." },
-  "unlockFor": { "message": "Odomknúť za $$9" },
-  "terms": { "message": "Podmienky" },
-  "alreadyPaid": { "message": "Už som zaplatil(a)" },
-  "alreadyPaidHint": { "message": "Vaše ďalšie počítače so zapnutou synchronizáciou Chromu sa odomknú samy. Inde sa prihláste účtom Google, do ktorého zálohujete." },
-  "signInGoogle": { "message": "Prihlásiť sa cez Google" },
-  "licenseHint": { "message": "Alebo zadajte licenčný kľúč zobrazený po platbe:" },
-  "licenseKey": { "message": "Licenčný kľúč" },
-  "unlock": { "message": "Odomknúť" },
-  "unlocked": { "message": "Tabdial je odomknutý. Ďakujeme!" },
-  "paymentServiceError": { "message": "Platobná služba odpovedala $1. Skúste to prosím neskôr." },
-  "driveBackup": { "message": "Záloha na Disk Google" },
-  "driveIntro": { "message": "Raz denne sa všetko (vrátane náhľadov a nastavení) uloží do jedného súboru na vašom Disku Google. Tabdial tam vidí len súbory, ktoré sám vytvoril." },
-  "driveFound": { "message": "Na vašom Disku už je záloha Tabdial z $1. Obnovte ju, aby ste sem preniesli jej weby a náhľady, alebo zálohujte teraz a nahraďte ju údajmi z tohto počítača." },
-  "driveFailed": { "message": "Zálohuje sa do $1. Posledná záloha zlyhala: $2" },
-  "driveDaily": { "message": "Každý deň sa zálohuje do $1." },
-  "driveDailyLast": { "message": "Každý deň sa zálohuje do $1. Posledná záloha: $2." },
-  "driveConnect": { "message": "Pripojiť Disk Google" },
-  "driveReconnect": { "message": "Znova pripojiť Disk Google" },
-  "driveNow": { "message": "Zálohovať teraz" },
-  "driveRestore": { "message": "Obnoviť z Disku" },
-  "driveDisconnect": { "message": "Odpojiť" },
-  "driveConnected": { "message": "Disk Google je pripojený." },
-  "accountNotPaid": { "message": "Tento účet Google zatiaľ Tabdial neodomkol. Na počítači, kde ste platili, raz pripojte Disk Google s týmto účtom, alebo zadajte licenčný kľúč zobrazený po platbe." },
-  "driveBackedUp": { "message": "Zálohované na Disk Google." },
-  "driveDisconnected": { "message": "Disk Google je odpojený." },
-  "driveRestored": { "message": "Z Disku Google obnovené: $1 a $2." },
-  "confirmDriveRestore": { "message": "Pridať weby a náhľady zo zálohy na Disku Google, ktoré tu chýbajú, a použiť jej pozadie a rozloženie?" },
-  "confirmDriveDisconnect": { "message": "Prestať zálohovať na Disk Google? Súbor zálohy zostane na vašom Disku." },
-  "driveNotConnected": { "message": "Disk Google nie je pripojený." },
-  "noDriveBackup": { "message": "Na vašom Disku Google zatiaľ nie je žiadna záloha Tabdial." },
-  "driveSignInAgain": { "message": "Google vyžaduje nové prihlásenie." },
-  "driveAnswered": { "message": "Disk Google odpovedal $1. Skúste to prosím neskôr." },
-  "googleUnreachable": { "message": "Nepodarilo sa spojiť s Googlom ($1). Tabdial to skúsi znova." },
-  "signInUnfinished": { "message": "Prihlásenie cez Google nebolo dokončené: $1" },
-  "signInFailed": { "message": "Prihlásenie cez Google zlyhalo ($1)." },
-  "noAccess": { "message": "bez prístupu" },
-  "yourData": { "message": "Vaše údaje" },
-  "yourDataHint": { "message": "Exportujte súbor, aby ste mali vlastnú kópiu aj s náhľadmi, alebo aby ste prešli do iného prehliadača." },
-  "export": { "message": "Exportovať" },
-  "importFile": { "message": "Importovať súbor" },
-  "addMostVisited": { "message": "Pridať najnavštevovanejšie weby" },
-  "importFormatsHint": { "message": "Import prijíma súbory Tabdial a exportné súbory zo Speed Dial 2, Group Speed Dial, speed-dial.net a Yet Another Speed Dial, ďalej export JSON z Toby, záložný súbor Infinity New Tab a záložky exportované z prehliadača (súbor HTML)." },
-  "guides": { "message": "Návody krok za krokom:" },
-  "fvdPaste": { "message": "Prechádzate z FVD Speed Dial? Vložte text jeho exportu" },
-  "pastedText": { "message": "Vložte exportovaný text" },
-  "importPasted": { "message": "Importovať vložený text" },
-  "importedAndRestored": { "message": "Importované: $1, obnovené: $2." },
-  "imported": { "message": "Importované: $1." },
-  "restoredThumbnails": { "message": "Obnovené: $1." },
-  "nothingToImport": { "message": "Nič nové na import: tieto weby už tu sú." },
-  "importUnknown": { "message": "Tento súbor nie je vo formáte, ktorý Tabdial vie prečítať." },
-  "importEncrypted": { "message": "Táto záloha Group Speed Dial je zašifrovaná. Vypnite šifrovanie v Group Speed Dial, exportujte znova a potom importujte." },
-  "addedSites": { "message": "Pridané: $1." },
-  "mostVisitedAlreadyHere": { "message": "Vaše najnavštevovanejšie weby už tu sú." },
-  "mostVisitedFailed": { "message": "Najnavštevovanejšie weby sa nepodarilo pridať: $1" },
-  "done": { "message": "Hotovo" },
-  "howToUse": { "message": "Ako používať Tabdial" },
-  "webBase": { "message": "https://nexuscortex.dev/tabdial/" },
-  "sortGroup": { "message": "Roztriediť túto skupinu" },
-  "sortHeading": { "message": "Roztriediť „$1“" },
-  "sortAbout": { "message": "Tabdial môže navrhnúť lepšiu skupinu pre: $1 v skupine „$2“. Pošle na to názvy ich webov (napríklad example.com) a titulky a tiež názvy vašich ďalších skupín s niekoľkými ich webmi na nexuscortex.dev, ktorý sa opýta TypeSafe, služby AI v USA. Nič z toho neuchovávame. Nič sa nepresunie, kým to nepotvrdíte." },
-  "sortContinue": { "message": "Pokračovať" },
-  "sortWaiting": { "message": "Získavam návrhy…" },
-  "sortReview": { "message": "Tieto weby by sa zrejme hodili lepšie do inej skupiny. Zrušte začiarknutie pri tých, ktoré chcete nechať tu." },
-  "sortApply": { "message": "Presunúť" },
-  "sortNothing": { "message": "Žiadne návrhy: žiadny z týchto webov sa jasne nehodí lepšie do inej vašej skupiny." },
-  "sortFailed": { "message": "Triedenie sa tentoraz nepodarilo. Skontrolujte pripojenie a skúste to o minútu." },
-  "teamUnreachable": { "message": "Nepodarilo sa spojiť s nexuscortex.dev. Skontrolujte pripojenie a skúste to znova." },
-  "teamServiceError": { "message": "nexuscortex.dev odpovedal $1. Skúste to prosím o minútu." },
-  "teamLinkInvalid": { "message": "To nie je pozvánka do Tabdial. Začína sa https://nexuscortex.dev/tabdial/join/#" },
-  "teamLinkGone": { "message": "Táto pozvánka už nefunguje. Požiadajte správcu tímu o novú." },
-  "teamNotMember": { "message": "Už nie ste v tomto tíme." },
-  "teamNotAdmin": { "message": "To môžu robiť len správcovia tímu." },
-  "teamFrozen": { "message": "Tento tím je zmrazený: odomknutie, s ktorým bol vytvorený, bolo vrátené, takže nikto nemôže meniť jeho tímové skupiny. Nové zakúpenie odomknutia v prehliadači, ktorý tím vytvoril, ho rozmrazí." },
-  "teamLastAdmin": { "message": "Tím potrebuje správcu. Najprv urobte správcom niekoho iného, alebo tím odstráňte." },
-  "teamNeedsUnlock": { "message": "Vytvorenie tímu je súčasťou odomknutia. Pripojenie k tímu je zadarmo." },
-  "teamConflict": { "message": "Iný správca práve zmenil $1. Teraz platí jeho verzia; urobte svoju zmenu znova." },
-  "teams": { "message": "Tímy" },
-  "teamsHint": { "message": "Dajte tímu rovnaké weby. Tímové skupiny sa každému zobrazia na novej karte vedľa jeho vlastných skupín a meniť ich môžu len správcovia tímu. Pripojenie je zadarmo a bez účtu. Tímové skupiny sú uložené na nexuscortex.dev, zašifrované kľúčom, ktorý má len pozvánka vášho tímu, takže ich nemôžeme prečítať. Náhľad tímového webu sa tiež zdieľa: každý člen vidí obrázok, ktorý nastaví správca, vrátane snímky stránky." },
-  "inviteLink": { "message": "Pozvánka" },
-  "joinTeam": { "message": "Pripojiť sa" },
-  "createTeam": { "message": "Vytvoriť tím" },
-  "createTeamHint": { "message": "Stanete sa jeho prvým správcom. Potom pozvánku zdieľajte v chate tímu." },
-  "teamName": { "message": "Názov tímu" },
-  "yourName": { "message": "Vaše meno" },
-  "yourNameHint": { "message": "Pod týmto menom vás vidia správcovia tímu." },
-  "create": { "message": "Vytvoriť" },
-  "teamCreated": { "message": "Tím $1 je pripravený, s prvou tímovou skupinou. Zdieľajte s tímom pozvánku nižšie." },
-  "teamAdmin": { "message": "správca" },
-  "teamMember": { "message": "člen" },
-  "nTeamGroups_one": { "message": "$1 tímová skupina" },
-  "nTeamGroups_other": { "message": "$1 tímových skupín" },
-  "nTeamGroups_few": { "message": "$1 tímové skupiny" },
-  "membersAndLink": { "message": "Pozvánka a členovia" },
-  "dailyCopies": { "message": "Denné kópie" },
-  "leaveTeam": { "message": "Opustiť" },
-  "deleteTeam": { "message": "Odstrániť tím" },
-  "confirmLeaveTeam": { "message": "Opustiť $1? Jeho tímové skupiny zmiznú z vašej novej karty. Weby, ktoré ste skopírovali do svojich skupín, zostanú." },
-  "leftTeam": { "message": "Opustili ste $1." },
-  "confirmDeleteTeam": { "message": "Odstrániť $1 pre všetkých? Jeho tímové skupiny zmiznú z novej karty všetkých členov a nedá sa to vrátiť." },
-  "deletedTeam": { "message": "Tím $1 bol odstránený." },
-  "copyInviteLink": { "message": "Kopírovať" },
-  "inviteLinkCopied": { "message": "Pozvánka skopírovaná. Zdieľajte ju len s tímom: ktokoľvek, kto ju má, sa môže pripojiť a vidieť tímové skupiny." },
-  "replaceLink": { "message": "Vymeniť odkaz" },
-  "confirmReplaceLink": { "message": "Vymeniť pozvánku? Stará prestane fungovať. Ľudí, ktorí už v tíme sú, sa to netýka." },
-  "linkReplaced": { "message": "Pozvánka bola vymenená. Ak chcete niekoho pozvať, zdieľajte novú." },
-  "memberJoined": { "message": "v tíme od $1" },
-  "you": { "message": "vy" },
-  "makeAdmin": { "message": "Urobiť správcom" },
-  "makeMember": { "message": "Urobiť členom" },
-  "removeMember": { "message": "Odobrať" },
-  "confirmRemoveMember": { "message": "Odobrať $1 z tímu? Pozvánka sa tiež vymení, aby sa so starou nemohol(-la) vrátiť." },
-  "memberRemoved": { "message": "Odobraté: $1. Pozvánka bola vymenená: zdieľajte s tímom novú." },
-  "teamCopiesHint": { "message": "Tímové skupiny v stave pred prvou zmenou každého dňa, počas 30 dní. Návrat k jednej z nich ich zmení pre všetkých." },
-  "noTeamCopies": { "message": "Zatiaľ žiadne kópie: prvá zmena každého dňa jednu uloží." },
-  "confirmRestoreTeamCopy": { "message": "Vrátiť tímové skupiny tímu $2 pre všetkých do stavu z $1?" },
-  "teamCopyRestored": { "message": "Tímové skupiny sú späť v stave z $1. Členovia ich dostanú, keď nabudúce otvoria novú kartu." },
-  "joinHeading": { "message": "Pripojiť sa k $1?" },
-  "joinHint": { "message": "Jeho tímové skupiny uvidíte vedľa svojich skupín. Meniť ich môžu len jeho správcovia. Pripojenie je zadarmo a bez účtu." },
-  "alreadyInTeam": { "message": "Už ste v tíme $1." },
-  "joinedTeam": { "message": "Pripojili ste sa k $1. Jeho tímové skupiny sú za vašimi skupinami." },
-  "teamMark": { "message": "Tímová skupina $1" },
-  "teamGroupMember": { "message": "Tímová skupina $1. Meniť ju môžu len jej správcovia; web si do vlastných skupín skopírujte tlačidlom kopírovania." },
-  "teamGroupAdmin": { "message": "Tímová skupina $1. Čo tu zmeníte, dostane každý v tíme, keď otvorí novú kartu. Môže to trvať až 5 minút." },
-  "teamGroupEmpty": { "message": "V tejto tímovej skupine zatiaľ nie sú žiadne weby." },
-  "copyToMyGroup": { "message": "Kopírovať do mojej skupiny" },
-  "copyNamed": { "message": "Kopírovať $1 do mojej skupiny" },
-  "confirmDeleteTeamGroup": { "message": "Odstrániť tímovú skupinu „$1“ pre všetkých v $2?" },
-  "moveLeft": { "message": "Posunúť doľava" },
-  "moveRight": { "message": "Posunúť doprava" },
-  "copyToTeam": { "message": "Kopírovať do tímu $1" },
-  "groupFor": { "message": "Pre" },
-  "onlyMe": { "message": "Len pre mňa" },
-  "bookmarksAndHistory": { "message": "Záložky a história" },
-  "bookmarks": { "message": "Záložky" },
-  "history": { "message": "História" },
-  "bookmarksAllow": { "message": "Prezerajte si tu záložky prehliadača, otvárajte ich alebo ich pridávajte ako weby. Tabdial ich číta len v tomto počítači; nikam sa neodosielajú." },
-  "historyAllow": { "message": "Prezerajte si stránky, ktoré ste tento týždeň navštívili, otvárajte ich alebo ich pridávajte ako weby. Skok potom hľadá aj v histórii prehliadania. Tabdial ju číta len v tomto počítači; nikam sa neodosiela." },
-  "allow": { "message": "Povoliť" },
-  "bookmarksOff": { "message": "Prestať čítať záložky" },
-  "historyOff": { "message": "Prestať čítať históriu (aj pre Skok)" },
-  "addTo": { "message": "Pridať do „$1“" },
-  "drawerEmpty": { "message": "Nič tu nie je." },
-  "drawerSearch": { "message": "Hľadať v záložkách a histórii" },
-  "notes": { "message": "Poznámky" },
-  "newNote": { "message": "Nová poznámka" },
-  "notePlaceholder": { "message": "Napíšte sem čokoľvek. Ukladá sa to samo." },
-  "formatting": { "message": "Formátovanie" },
-  "bold": { "message": "Tučné" },
-  "italic": { "message": "Kurzíva" },
-  "underline": { "message": "Podčiarknuté" },
-  "strikethrough": { "message": "Prečiarknuté" },
-  "heading": { "message": "Nadpis" },
-  "subheading": { "message": "Podnadpis" },
-  "bulletList": { "message": "Zoznam s odrážkami" },
-  "numberedList": { "message": "Číslovaný zoznam" },
-  "checklist": { "message": "Kontrolný zoznam" },
-  "quote": { "message": "Citát" },
-  "textColor": { "message": "Farba textu" },
-  "highlight": { "message": "Zvýraznenie" },
-  "link": { "message": "Odkaz" },
-  "table": { "message": "Tabuľka" },
-  "picture": { "message": "Obrázok" },
-  "clearFormatting": { "message": "Vymazať formátovanie" },
-  "addRow": { "message": "+ Riadok" },
-  "addColumn": { "message": "+ Stĺpec" },
-  "deleteRow": { "message": "− Riadok" },
-  "deleteColumn": { "message": "− Stĺpec" },
-  "deleteNote": { "message": "Odstrániť poznámku" },
-  "dragToMove": { "message": "Presuňte potiahnutím" },
-  "todos": { "message": "Úlohy" },
-  "hideTodos": { "message": "Skryť úlohy" },
-  "addTodo": { "message": "Pridať úlohu" },
-  "doneTodos": { "message": "Hotové ($1)" },
-  "clearDone": { "message": "Vymazať hotové" },
-  "confirmClearDone": { "message": "Odstrániť všetky hotové úlohy?" },
-  "deleteTodo": { "message": "Odstrániť úlohu" },
-  "dueDate": { "message": "Termín" },
-  "dueTime": { "message": "Čas" },
-  "dueNextWeek": { "message": "Budúci týždeň" },
-  "duePick": { "message": "Vybrať deň" },
-  "dueAddTime": { "message": "Pridať čas" },
-  "todoOverdue": { "message": "Po termíne" },
-  "todoLater": { "message": "Neskôr" },
-  "todoNoDate": { "message": "Bez dátumu" },
-  "dueHint": { "message": "Tabdial vám to vtedy pripomenie upozornením, ak je prehliadač otvorený." },
-  "removeDue": { "message": "Odstrániť termín" },
-  "todosTooLong": { "message": "Vaše úlohy sú pre synchronizáciu prehliadača príliš dlhé. Synchronizačný kód pojme všetky." },
-  "importedTodos": { "message": "Prišli aj vaše úlohy: $1 (tlačidlo úloh vpravo hore)." },
-  "nTodos_one": { "message": "$1 úloha" },
-  "nTodos_other": { "message": "$1 úloh" },
-  "nTodos_few": { "message": "$1 úlohy" },
-  "confirmDeleteNote": { "message": "Odstrániť túto poznámku?" },
-  "linkAddress": { "message": "Adresa odkazu" },
-  "noteSaved": { "message": "Uložené" },
-  "notesTooLong": { "message": "Vaše poznámky sú pre synchronizáciu prehliadača príliš dlhé. Synchronizačný kód pojme všetky." },
-  "importedNotes": { "message": "Prišli aj vaše poznámky: $1 (vpravo hore)." },
-  "nNotes_one": { "message": "$1 poznámka" },
-  "nNotes_other": { "message": "$1 poznámok" },
-  "nNotes_few": { "message": "$1 poznámky" },
-  "picturesFull": { "message": "Miesto na poznámky a obrázky je plné: nové zostávajú v tomto počítači. Odstráňte niektoré poznámky, obrázky alebo náhľady a synchronizácia sa obnoví." },
-  "syncUsageBrowser": { "message": "Synchronizácia prehliadača: využité $1 z $2 (obrázky v poznámkach cez ňu nejdú)." },
-  "syncUsageCode": { "message": "Miesto synchronizačného kódu: zoznam využité $1, poznámky a obrázky $2 z $3." },
-  "select": { "message": "Vybrať" },
-  "selectHint": { "message": "Vyberte niekoľko, aby ste ich odstránili alebo presunuli" },
-  "selectAll": { "message": "Vybrať všetko" },
-  "selectNone": { "message": "Zrušiť výber" },
-  "nItems_one": { "message": "$1 položka" },
-  "nItems_other": { "message": "$1 položiek" },
-  "nItems_few": { "message": "$1 položky" },
-  "nSelected_one": { "message": "Vybrané: $1" },
-  "nSelected_other": { "message": "Vybrané: $1" },
-  "nSelected_few": { "message": "Vybrané: $1" },
-  "moveTo": { "message": "Presunúť do…" },
-  "newGroupDots": { "message": "Nová skupina…" },
-  "putInFolder": { "message": "Vložiť do priečinka…" },
-  "takeOutOfFolder": { "message": "Vybrať z priečinka" },
-  "undo": { "message": "Späť" },
-  "deletedItems": { "message": "Odstránené: $1." },
-  "deletedNamed": { "message": "Odstránené: „$1“." },
-  "movedItems": { "message": "Presunuté do „$2“: $1." },
-  "keptItems": { "message": "Už je v skupine „$2“, preto zostáva na mieste: $1." },
-  "putIntoFolder": { "message": "Vložené do „$2“: $1." },
-  "tookOutOfFolder": { "message": "Vybraté z „$2“: $1." },
-  "installedTitle": { "message": "Tabdial je nainštalovaný" },
-  "installedText": { "message": "Tabdial je teraz vaša nová karta: otvoríte ju stlačením $1. Domovská stránka zostáva bez zmeny." },
-  "installedAskTitle": { "message": "Ak sa prehliadač opýta na vrátenie" },
-  "chromeAskTitle": { "message": "Chcete prepnúť späť na Google?", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "Ponechať", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "Zmeniť na pôvodné", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "Zachovať zmeny", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "Obnoviť nastavenia", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "Ponechať zmeny", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "Keď otvoríte prvú novú kartu, prehliadač sa opýta, či túto stránku ponechať. Kliknite na „$1“. Tlačidlo „$2“ Tabdial vypne.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "Keď otvoríte prvú novú kartu, prehliadač sa opýta, či túto stránku ponechať. Kliknite na „$1“.", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "Ak Edge zobrazí, že Tabdial vypol, kliknite na „$1“.", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "Zapnúť", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "Kliknite sem", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "Vypne Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "Začnite webmi, ktoré navštevujete najčastejšie, aby vás čakali hneď na prvej novej karte.", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "Nič sa nepridalo: Tabdial potrebuje váš súhlas, aby mohol načítať najnavštevovanejšie weby.", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "Váš prehliadač zatiaľ nemá žiadne najnavštevovanejšie weby.", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "Otvoriť novú kartu" },
-  "installedPrivateTitle": { "message": "Súkromné okná" },
-  "installedPrivateText": { "message": "Firefox spúšťa doplnky v súkromných oknách, len keď to povolíte: about:addons > Tabdial > Spúšťať v súkromných oknách > Povoliť. Ak je Firefox nastavený na „Nikdy neukladať históriu prehliadania“, každé okno je súkromné." },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "Fotka dňa (Wikimedia Commons)" },
-  "showWeather": { "message": "Zobrazovať počasie" },
-  "placePlaceholder": { "message": "Mesto alebo obec" },
-  "placeFind": { "message": "Hľadať" },
-  "placeNow": { "message": "Počasie: $1" },
-  "placeNone": { "message": "Vyhľadajte svoje mesto a vyberte ho." },
-  "placeSearching": { "message": "Hľadám…" },
-  "placeNotFound": { "message": "Miesto s týmto názvom sa nenašlo." },
-  "placeFailed": { "message": "Hľadanie sa nepodarilo. Skontrolujte pripojenie a skúste to znova." },
-  "tempUnit": { "message": "Teplota" },
-  "tempUnitAuto": { "message": "Automaticky" },
-  "weatherHint": { "message": "Čo napíšete, a potom poloha miesta, ide na nexuscortex.dev, ktorý sa pýta OpenStreetMap a MET Norway. Nič iné o vás sa neposiela." },
-  "weatherBy": { "message": "Predpoveď MET Norway na yr.no" },
-  "photoBy": { "message": "autor: $1" },
-
-  "bgLiveClouds": { "message": "Oblaky nad púšťou" },
-  "bgLiveSky": { "message": "Plávajúce oblaky" },
-  "bgLiveOcean": { "message": "Rozbúrené more" },
-  "bgLiveBeach": { "message": "Vlny na čiernej pláži" },
-  "bgLiveFalls": { "message": "Vodopád" },
-  "bgLiveAurora": { "message": "Polárna žiara" },
-  "liveHint": { "message": "Pohyblivé pozadia: stiahnu sa raz a potom sa prehrávajú z tohto počítača. Spotrebujú trochu viac batérie." },
-  "bgLoading": { "message": "Načítava sa pohyblivé pozadie" },
-  "uploadVideo": { "message": "Vlastné video" },
-  "videoTooBig": { "message": "Video je príliš veľké. Vyberte súbor menší ako 60 MB." },
-  "videoUnreadable": { "message": "Toto video sa tu nedá prehrať. Skúste súbor MP4 alebo WebM." },
-  "liveFailed": { "message": "Pohyblivé pozadie sa nepodarilo stiahnuť. Skontrolujte pripojenie a vyberte ho znova." },
-  "extensions": { "message": "Rozšírenia" },
-  "extensionsAllow": { "message": "Aby sa tu zobrazili vaše ďalšie rozšírenia a dali sa zapínať a vypínať, otvárať ich možnosti alebo ich odstrániť, potrebuje Tabdial povolenie spravovať rozšírenia. Zoznam zostáva v tomto počítači." },
-  "extensionsOff": { "message": "Prestať spravovať rozšírenia" },
-  "extensionOptions": { "message": "Možnosti" },
-  "extensionOn": { "message": "Zapnuté" },
-  "extensionOff": { "message": "Vypnuté" },
-  "extensionSwitch": { "message": "Zapnúť alebo vypnúť" },
-  "extensionRemove": { "message": "Odstrániť" },
-  "extensionTheme": { "message": "motív" },
-  "rateLater": {"message": "Neskôr", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "Zapnite počasie"},
-  "catWork": {"message": "Práca", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "Vývoj", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "Video", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "Sociálne", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "Správy", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "Nakupovanie", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "Financie", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "Čítanie", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "Ukážka zadarmo"},
-  "sortPreviewNote": {"message": "Ak má skupina viac ako 30 lokalít, bezplatná ukážka sa pozrie len na prvých 30."},
-  "sortSingleNote": {"message": "Ak máte iba jednu skupinu, Tabdial namiesto toho navrhne nové skupiny pre bežné témy."},
-  "sortPreviewReview": {"message": "To je to, čo Sort navrhuje. Odomknite, ak chcete použiť podobné návrhy jediným kliknutím."},
-  "sortPreviewUsed": {"message": "Bezplatné ukážky na tento týždeň sú vyčerpané. Odomknite a zoraďte, kedykoľvek chcete."},
-  "sortReviewCategories": {"message": "Zdá sa, že tieto stránky sa hodia k týmto novým skupinám. Zrušte začiarknutie všetkých, ktoré tu chcete nechať."},
-  "sortNothingCategories": {"message": "Žiadne návrhy: žiadna z týchto lokalít jednoznačne nespadá do jednej zo skupín kategórií."},
-  "popupCantAdd": {"message": "Túto stránku nemožno pridať ako web. Otvorte webovú stránku a kliknite na Tabdial znova."},
-  "popupOpenTabdial": {"message": "Otvoriť Tabdial"},
-  "popupAdded": {"message": "Pridané do $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Bez odomknutia si môžete triedenie pozrieť v ukážke dvakrát týždenne."},
-  "noteSearch": {"message": "Hľadať v poznámkach"},
-  "notesNoMatch": {"message": "Žiadne zodpovedajúce poznámky."},
-  "pinNote": {"message": "Pripnúť poznámku"},
-  "unpinNote": {"message": "Odopnúť poznámku"},
-  "dueRepeat": {"message": "Opakovať"},
-  "repeatNone": {"message": "Nikdy"},
-  "repeatDaily": {"message": "Denne"},
-  "repeatWeekly": {"message": "Týždenne"},
-  "repeatMonthly": {"message": "Mesačne"},
-  "todoRepeated": {"message": "Presunuté na ďalší termín ($1)."},
-  "extensionsFirefoxNote": {"message": "Firefox tu Tabdialu umožňuje prepínať iba témy. Ostatné rozšírenia môžete zapnúť, vypnúť alebo odstrániť na stránke about:addons."},
-  "sortIncludeFolders": {"message": "Zahrnúť odkazy v priečinkoch"},
-  "sortAllowNew": {"message": "Navrhnúť nové skupiny, ak žiadna nesedí"}
+  "appName": {
+    "message": "Tabdial – rýchla voľba s náhľadmi pre novú kartu"
+  },
+  "appDesc": {
+    "message": "Rýchla voľba pre novú kartu: vaše weby v skupinách a priečinkoch, každý deň zálohované. Nič sponzorované, bez účtu a predplatného."
+  },
+  "actionTitle": {
+    "message": "Pridať túto stránku do Tabdial"
+  },
+  "tabTitle": {
+    "message": "Nová karta"
+  },
+  "groups": {
+    "message": "Skupiny"
+  },
+  "newGroup": {
+    "message": "Nová skupina"
+  },
+  "renameGroup": {
+    "message": "Premenovať skupinu"
+  },
+  "renameHint": {
+    "message": "Dvojklikom premenujete, pravým tlačidlom zobrazíte ďalšie možnosti"
+  },
+  "settings": {
+    "message": "Nastavenia"
+  },
+  "speedDials": {
+    "message": "Weby"
+  },
+  "defaultGroup": {
+    "message": "Domov"
+  },
+  "importedGroup": {
+    "message": "Importované"
+  },
+  "importedPage": {
+    "message": "Strana $1"
+  },
+  "welcomeTitle": {
+    "message": "Obľúbené weby na jedno kliknutie"
+  },
+  "welcomeText": {
+    "message": "Začnite webmi, ktoré navštevujete najčastejšie, pridajte vlastné alebo si preneste weby z inej rýchlej voľby."
+  },
+  "emptyGroupTitle": {
+    "message": "Táto skupina je prázdna"
+  },
+  "emptyGroupText": {
+    "message": "Pridajte do nej obľúbené weby alebo na jej kartu presuňte weby z inej skupiny."
+  },
+  "addYourMostVisited": {
+    "message": "Pridať najnavštevovanejšie weby"
+  },
+  "addSite": {
+    "message": "Pridať web"
+  },
+  "importFromOther": {
+    "message": "Importovať z inej rýchlej voľby"
+  },
+  "addDial": {
+    "message": "Pridať web"
+  },
+  "editDial": {
+    "message": "Upraviť web"
+  },
+  "edit": {
+    "message": "Upraviť"
+  },
+  "editNamed": {
+    "message": "Upraviť $1"
+  },
+  "address": {
+    "message": "Adresa"
+  },
+  "addFromDrawer": {
+    "message": "Alebo pridať zo záložiek a histórie"
+  },
+  "title": {
+    "message": "Názov"
+  },
+  "optional": {
+    "message": "Nepovinné"
+  },
+  "thumbnail": {
+    "message": "Náhľad"
+  },
+  "uploadImage": {
+    "message": "Nahrať obrázok"
+  },
+  "pasteImageLink": {
+    "message": "…alebo vložte odkaz na obrázok"
+  },
+  "imageLink": {
+    "message": "Odkaz na obrázok"
+  },
+  "removeImage": {
+    "message": "Odstrániť obrázok"
+  },
+  "group": {
+    "message": "Skupina"
+  },
+  "folder": {
+    "message": "Priečinok"
+  },
+  "folderName": {
+    "message": "Názov priečinka"
+  },
+  "noFolder": {
+    "message": "Žiadny"
+  },
+  "newFolder": {
+    "message": "Nový priečinok"
+  },
+  "moreOptions": {
+    "message": "Ďalšie možnosti",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
+  "delete": {
+    "message": "Odstrániť"
+  },
+  "cancel": {
+    "message": "Zrušiť"
+  },
+  "save": {
+    "message": "Uložiť"
+  },
+  "name": {
+    "message": "Názov"
+  },
+  "deleteGroup": {
+    "message": "Odstrániť skupinu"
+  },
+  "confirmDeleteGroup": {
+    "message": "Odstrániť „$1“ a $2 v nej?"
+  },
+  "confirmDeleteEmptyGroup": {
+    "message": "Odstrániť „$1“?"
+  },
+  "invalidUrl": {
+    "message": "Zadajte webovú adresu, napríklad example.com."
+  },
+  "alreadyIn": {
+    "message": "Už je v skupine „$1“."
+  },
+  "imageUnreadable": {
+    "message": "Obrázok sa nepodarilo načítať."
+  },
+  "saveFailed": {
+    "message": "Zmenu sa nepodarilo uložiť: $1"
+  },
+  "nDials_one": {
+    "message": "$1 web"
+  },
+  "nDials_other": {
+    "message": "$1 webov"
+  },
+  "nDials_few": {
+    "message": "$1 weby"
+  },
+  "nGroups_one": {
+    "message": "$1 skupina"
+  },
+  "nGroups_other": {
+    "message": "$1 skupín"
+  },
+  "nGroups_few": {
+    "message": "$1 skupiny"
+  },
+  "nSites_one": {
+    "message": "$1 web"
+  },
+  "nSites_other": {
+    "message": "$1 webov"
+  },
+  "nSites_few": {
+    "message": "$1 weby"
+  },
+  "nThumbnails_one": {
+    "message": "$1 náhľad"
+  },
+  "nThumbnails_other": {
+    "message": "$1 náhľadov"
+  },
+  "nThumbnails_few": {
+    "message": "$1 náhľady"
+  },
+  "ratePrompt": {
+    "message": "Páči sa vám Tabdial? Hodnotenie pomôže ostatným ho nájsť."
+  },
+  "rateTabdial": {
+    "message": "Ohodnotiť Tabdial"
+  },
+  "close": {
+    "message": "Zavrieť"
+  },
+  "background": {
+    "message": "Pozadie"
+  },
+  "appearance": {
+    "message": "Vzhľad"
+  },
+  "bgDefault": {
+    "message": "Predvolené pozadie"
+  },
+  "bgLake": {
+    "message": "Fotka horského jazera"
+  },
+  "bgSea": {
+    "message": "Fotka mora"
+  },
+  "bgFog": {
+    "message": "Fotka hmlistého lesa"
+  },
+  "bgDunes": {
+    "message": "Fotka púštnych dún"
+  },
+  "bgAurora": {
+    "message": "Fotka polárnej žiary"
+  },
+  "bgStars": {
+    "message": "Fotka hviezdnej oblohy"
+  },
+  "bgSunset": {
+    "message": "Fotka západu slnka v horách"
+  },
+  "bgForest": {
+    "message": "Fotka borovicového lesa"
+  },
+  "pickColor": {
+    "message": "Vybrať farbu"
+  },
+  "backgroundColor": {
+    "message": "Farba pozadia"
+  },
+  "uploadBackground": {
+    "message": "Nahrať obrázok na pozadie"
+  },
+  "dialsPerRow": {
+    "message": "Webov v riadku"
+  },
+  "searchPlaceholder": {
+    "message": "Hľadať vo vašich weboch alebo na internete"
+  },
+  "searchNoMatch": {
+    "message": "Žiadny web nezodpovedá. Stlačením Enter budete hľadať na internete."
+  },
+  "searchEngineChoose": {
+    "message": "Vybrať vyhľadávač"
+  },
+  "searchEngineDefault": {
+    "message": "Predvolený v prehliadači"
+  },
+  "searchWith": {
+    "message": "Hľadať cez $1"
+  },
+  "searchNoMatchEngine": {
+    "message": "Žiadny web nezodpovedá. Stlačením Enter budete hľadať cez $1."
+  },
+  "searchEngineAdd": {
+    "message": "Pridať vyhľadávač"
+  },
+  "searchEngineUrl": {
+    "message": "URL vyhľadávania (použite %s pre dopyt)"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "Zadajte adresu http:// alebo https:// obsahujúcu %s."
+  },
+  "searchEngineRemove": {
+    "message": "Odstrániť $1"
+  },
+  "showSearchBox": {
+    "message": "Zobraziť vyhľadávacie pole"
+  },
+  "openInNewTab": {
+    "message": "Otvoriť na novej karte"
+  },
+  "openDialsInNewTab": {
+    "message": "Otvárať weby na novej karte"
+  },
+  "showClock": {
+    "message": "Zobraziť hodiny"
+  },
+  "clockFormat": {
+    "message": "Formát hodín"
+  },
+  "clock12": {
+    "message": "12-hodinový"
+  },
+  "clock24": {
+    "message": "24-hodinový"
+  },
+  "linkCopied": {
+    "message": "Odkaz skopírovaný."
+  },
+  "moveToGroup": {
+    "message": "Presunúť do $1"
+  },
+  "openAll": {
+    "message": "Otvoriť všetko ($1)"
+  },
+  "confirmOpenAll": {
+    "message": "Otvoriť všetkých $1 na nových kartách?"
+  },
+  "renameFolder": {
+    "message": "Premenovať priečinok"
+  },
+  "deleteFolder": {
+    "message": "Odstrániť priečinok"
+  },
+  "dialSize": {
+    "message": "Veľkosť dlaždíc"
+  },
+  "dialSpacing": {
+    "message": "Medzery"
+  },
+  "roundCorners": {
+    "message": "Zaoblené rohy"
+  },
+  "titleSize": {
+    "message": "Veľkosť názvov"
+  },
+  "showTitles": {
+    "message": "Zobraziť názvy webov"
+  },
+  "font": {
+    "message": "Písmo"
+  },
+  "fontHint": {
+    "message": "Písmo nainštalované v tomto počítači: vyberte ho alebo napíšte jeho názov. Prázdne pole znamená predvolené písmo."
+  },
+  "theme": {
+    "message": "Motív"
+  },
+  "themeBrowser": {
+    "message": "Podľa prehliadača"
+  },
+  "themeLight": {
+    "message": "Svetlý"
+  },
+  "themeDark": {
+    "message": "Tmavý"
+  },
+  "layout": {
+    "message": "Rozloženie"
+  },
+  "layoutGrid": {
+    "message": "Mriežka"
+  },
+  "layoutBoard": {
+    "message": "Nástenka"
+  },
+  "layoutHint": {
+    "message": "Nástenka: každý priečinok skupiny je otvorená karta a weby mimo priečinkov majú vlastnú kartu."
+  },
+  "showAsIcons": {
+    "message": "Ikony"
+  },
+  "showAsList": {
+    "message": "Zoznam"
+  },
+  "openFolder": {
+    "message": "Otvoriť priečinok"
+  },
+  "cardOptions": {
+    "message": "Možnosti: $1"
+  },
+  "sync": {
+    "message": "Synchronizácia"
+  },
+  "syncLabel": {
+    "message": "Rovnaké weby aj na mojich ďalších počítačoch"
+  },
+  "syncHint": {
+    "message": "Využíva synchronizáciu samotného prehliadača, takže funguje všade, kde ste prihlásení do rovnakého prehliadača so zapnutou synchronizáciou. Synchronizujú sa adresy, názvy, skupiny a vzhľad stránky; náhľady a nahrané pozadie zostávajú na každom počítači."
+  },
+  "syncTooLong": {
+    "message": "Vaše weby a poznámky sú na synchronizáciu príliš dlhé, preto sa nesynchronizujú. Odstráňte niektoré a synchronizácia sa obnoví."
+  },
+  "syncUnreadable": {
+    "message": "Synchronizovaný zoznam webov je vo formáte, ktorému Tabdial nerozumie."
+  },
+  "syncCodeHint": {
+    "message": "Synchronizácia prehliadača zostáva v tom prehliadači: synchronizácia Chromu sa nikdy nedostane do Firefoxu. Synchronizačný kód udrží rovnaké weby vo všetkých vašich prehliadačoch. Zoznam je uložený na nexuscortex.dev, zašifrovaný týmto kódom, takže ho nemôžeme prečítať. Zadarmo, bez účtu."
+  },
+  "syncCodeNew": {
+    "message": "Synchronizovať medzi prehliadačmi"
+  },
+  "syncCodeHave": {
+    "message": "Už máte synchronizačný kód z iného prehliadača? Zadajte ho sem."
+  },
+  "syncCode": {
+    "message": "Synchronizačný kód"
+  },
+  "syncCodeUse": {
+    "message": "Použiť tento kód"
+  },
+  "syncCodeOnHint": {
+    "message": "Vaše weby sa s týmto kódom synchronizujú medzi prehliadačmi. V inom prehliadači otvorte Nastavenia Tabdial, prejdite na Synchronizáciu a zadajte kód, alebo tam otvorte odkaz. Ktokoľvek, kto má kód, môže vidieť a meniť vaše weby, a my vám ho nedokážeme obnoviť: uložte si kópiu na bezpečné miesto."
+  },
+  "copyCode": {
+    "message": "Kopírovať kód"
+  },
+  "copyLink": {
+    "message": "Kopírovať odkaz"
+  },
+  "syncCopied": {
+    "message": "Skopírované. Nikomu ho nedávajte: ktokoľvek, kto ho má, môže vidieť a meniť vaše weby."
+  },
+  "syncStopHere": {
+    "message": "Zastaviť v tomto prehliadači"
+  },
+  "syncStopAll": {
+    "message": "Zastaviť všade a odstrániť"
+  },
+  "confirmSyncStopAll": {
+    "message": "Zastaviť synchronizáciu medzi prehliadačmi všade? Zoznam na nexuscortex.dev sa odstráni a ostatné prehliadače sa zastavia, keď nabudúce otvoria novú kartu. Každý prehliadač si ponechá svoje weby."
+  },
+  "syncStopped": {
+    "message": "Zastavené. Tento prehliadač si ponechá svoje weby."
+  },
+  "syncCodeOn": {
+    "message": "Tento prehliadač sa teraz synchronizuje s vaším kódom."
+  },
+  "syncCodeInvalid": {
+    "message": "To nie je synchronizačný kód. Synchronizačný kód má 25 písmen a číslic, napríklad XXXXX-XXXXX-XXXXX-XXXXX-XXXXX."
+  },
+  "syncCodeUnknown": {
+    "message": "S týmto kódom sa nesynchronizuje žiadny zoznam webov. Porovnajte ho s prehliadačom, z ktorého pochádza."
+  },
+  "confirmSyncCode": {
+    "message": "Synchronizovať tento prehliadač s kódom z tohto odkazu? Weby s ním synchronizované sa pridajú k vašim a každý, kto má kód, uvidí aj tie vaše. Pokračujte, len ak je kód váš."
+  },
+  "jump": {
+    "message": "Skok"
+  },
+  "jumpHint": {
+    "message": "Do panela s adresou napíšte z a medzeru, potom niekoľko slov z adresy alebo názvu webu a stlačením Enter naň rovno prejdete."
+  },
+  "jumpHistory": {
+    "message": "Hľadať aj v histórii prehliadania"
+  },
+  "jumpHistoryHint": {
+    "message": "Tabdial ju číta len v tomto počítači; nikam sa neodosiela."
+  },
+  "jumpHistoryAgain": {
+    "message": "Pri uložení bolo zapnuté „$1“. Prehliadač sa na to pýta na každom počítači, preto to v Nastaveniach zapnite znova."
+  },
+  "jumpSearch": {
+    "message": "Hľadať „$1“ na internete"
+  },
+  "jumpType": {
+    "message": "Napíšte niekoľko slov z adresy alebo názvu webu"
+  },
+  "backups": {
+    "message": "Zálohy"
+  },
+  "backupsHint": {
+    "message": "Pred prvou zmenou každého dňa uloží Tabdial kópiu vašich webov do tohto počítača."
+  },
+  "backupsKept": {
+    "message": "Uchováva sa posledných $1; kópie staršie ako najnovších $2 obsahujú weby, ale nie ich náhľady."
+  },
+  "noCopies": {
+    "message": "Zatiaľ žiadne kópie. Prvá vznikne pri vašej ďalšej zmene."
+  },
+  "beforeRestore": {
+    "message": "Pred posledným obnovením"
+  },
+  "dialsInGroups": {
+    "message": "$1 · $2"
+  },
+  "restore": {
+    "message": "Obnoviť"
+  },
+  "restoreCopy": {
+    "message": "Obnoviť kópiu z $1"
+  },
+  "restoreBefore": {
+    "message": "Obnoviť weby, ktoré ste mali pred posledným obnovením"
+  },
+  "confirmRestoreCopy": {
+    "message": "Nahradiť vaše weby kópiou z $1? Súčasné weby sa uchovajú, takže to tu môžete vrátiť späť."
+  },
+  "confirmRestoreBefore": {
+    "message": "Nahradiť vaše weby tými, ktoré ste mali pred posledným obnovením? Súčasné weby sa uchovajú, takže to tu môžete vrátiť späť."
+  },
+  "restoredCopy": {
+    "message": "Kópia z $1 bola obnovená."
+  },
+  "restoredBefore": {
+    "message": "Obnovili sa weby, ktoré ste mali pred posledným obnovením."
+  },
+  "copyGone": {
+    "message": "Táto kópia už nie je k dispozícii."
+  },
+  "unlockPitch": {
+    "message": "Roztrieďte weby v skupine pomocou AI do správnych skupín, vytvárajte tímy na zdieľanie skupín s kolegami a podporte vývoj Tabdialu."
+  },
+  "unlockTerms": {
+    "message": "Jednorazovo $$9, bez predplatného. Nie ste spokojní? Napíšte nám do 30 dní a vrátime vám celú sumu."
+  },
+  "unlockFor": {
+    "message": "Odomknúť za $$9"
+  },
+  "terms": {
+    "message": "Podmienky"
+  },
+  "alreadyPaid": {
+    "message": "Už som zaplatil(a)"
+  },
+  "alreadyPaidHint": {
+    "message": "Vaše ďalšie počítače so zapnutou synchronizáciou Chromu sa odomknú samy. Inde sa prihláste účtom Google, do ktorého zálohujete."
+  },
+  "signInGoogle": {
+    "message": "Prihlásiť sa cez Google"
+  },
+  "licenseHint": {
+    "message": "Alebo zadajte licenčný kľúč zobrazený po platbe:"
+  },
+  "licenseKey": {
+    "message": "Licenčný kľúč"
+  },
+  "unlock": {
+    "message": "Odomknúť"
+  },
+  "unlocked": {
+    "message": "Tabdial je odomknutý. Ďakujeme!"
+  },
+  "paymentServiceError": {
+    "message": "Platobná služba odpovedala $1. Skúste to prosím neskôr."
+  },
+  "driveBackup": {
+    "message": "Záloha na Disk Google"
+  },
+  "driveIntro": {
+    "message": "Raz denne sa všetko (vrátane náhľadov a nastavení) uloží do jedného súboru na vašom Disku Google. Tabdial tam vidí len súbory, ktoré sám vytvoril."
+  },
+  "driveFound": {
+    "message": "Na vašom Disku už je záloha Tabdial z $1. Obnovte ju, aby ste sem preniesli jej weby a náhľady, alebo zálohujte teraz a nahraďte ju údajmi z tohto počítača."
+  },
+  "driveFailed": {
+    "message": "Zálohuje sa do $1. Posledná záloha zlyhala: $2"
+  },
+  "driveDaily": {
+    "message": "Každý deň sa zálohuje do $1."
+  },
+  "driveDailyLast": {
+    "message": "Každý deň sa zálohuje do $1. Posledná záloha: $2."
+  },
+  "driveConnect": {
+    "message": "Pripojiť Disk Google"
+  },
+  "driveReconnect": {
+    "message": "Znova pripojiť Disk Google"
+  },
+  "driveNow": {
+    "message": "Zálohovať teraz"
+  },
+  "driveRestore": {
+    "message": "Obnoviť z Disku"
+  },
+  "driveDisconnect": {
+    "message": "Odpojiť"
+  },
+  "driveConnected": {
+    "message": "Disk Google je pripojený."
+  },
+  "accountNotPaid": {
+    "message": "Tento účet Google zatiaľ Tabdial neodomkol. Na počítači, kde ste platili, raz pripojte Disk Google s týmto účtom, alebo zadajte licenčný kľúč zobrazený po platbe."
+  },
+  "driveBackedUp": {
+    "message": "Zálohované na Disk Google."
+  },
+  "driveDisconnected": {
+    "message": "Disk Google je odpojený."
+  },
+  "driveRestored": {
+    "message": "Z Disku Google obnovené: $1 a $2."
+  },
+  "confirmDriveRestore": {
+    "message": "Pridať weby a náhľady zo zálohy na Disku Google, ktoré tu chýbajú, a použiť jej pozadie a rozloženie?"
+  },
+  "confirmDriveDisconnect": {
+    "message": "Prestať zálohovať na Disk Google? Súbor zálohy zostane na vašom Disku."
+  },
+  "driveNotConnected": {
+    "message": "Disk Google nie je pripojený."
+  },
+  "noDriveBackup": {
+    "message": "Na vašom Disku Google zatiaľ nie je žiadna záloha Tabdial."
+  },
+  "driveSignInAgain": {
+    "message": "Google vyžaduje nové prihlásenie."
+  },
+  "driveAnswered": {
+    "message": "Disk Google odpovedal $1. Skúste to prosím neskôr."
+  },
+  "webdavBackup": {
+    "message": "Záloha cez WebDAV"
+  },
+  "webdavIntro": {
+    "message": "Raz denne sa všetko (vrátane náhľadov a nastavení) uloží na váš server WebDAV (Nextcloud, NAS a pod.). Prihlasovacie údaje ostávajú len v tomto počítači."
+  },
+  "webdavUrl": {
+    "message": "URL servera WebDAV"
+  },
+  "webdavUsername": {
+    "message": "Používateľské meno"
+  },
+  "webdavPassword": {
+    "message": "Heslo"
+  },
+  "webdavConnect": {
+    "message": "Pripojiť WebDAV"
+  },
+  "webdavRestore": {
+    "message": "Obnoviť z WebDAV"
+  },
+  "webdavFound": {
+    "message": "Vo vašom priečinku WebDAV už je záloha Tabdialu z $1. Obnovte ju, aby ste sem preniesli weby a náhľady, alebo zálohujte teraz a prepíšte ju údajmi z tohto počítača."
+  },
+  "webdavConnected": {
+    "message": "WebDAV je pripojený."
+  },
+  "webdavBackedUp": {
+    "message": "Zálohované na WebDAV."
+  },
+  "webdavRestored": {
+    "message": "Z WebDAV obnovené: $1 a $2."
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV je odpojený."
+  },
+  "confirmWebDavRestore": {
+    "message": "Pridať chýbajúce weby a náhľady zo zálohy WebDAV a použiť jej pozadie a rozloženie?"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "Prestať zálohovať na WebDAV? Prihlasovacie údaje sa z tohto počítača odstránia a súbor zálohy zostane na serveri."
+  },
+  "webdavUrlInvalid": {
+    "message": "Zadajte platnú adresu WebDAV začínajúcu na http:// alebo https://."
+  },
+  "webdavAuthFailed": {
+    "message": "Prihlásenie zlyhalo (skontrolujte používateľské meno a heslo aplikácie)."
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV nie je pripojený."
+  },
+  "noWebDavBackup": {
+    "message": "Na tejto adrese WebDAV zatiaľ nie je žiadna záloha Tabdialu."
+  },
+  "webdavAnswered": {
+    "message": "Server WebDAV odpovedal $1. Skúste to neskôr."
+  },
+  "webdavPermissionMissing": {
+    "message": "Povolenie pre tento server WebDAV bolo odobraté. Pripojte sa znova a udeľte ho."
+  },
+  "googleUnreachable": {
+    "message": "Nepodarilo sa spojiť s Googlom ($1). Tabdial to skúsi znova."
+  },
+  "signInUnfinished": {
+    "message": "Prihlásenie cez Google nebolo dokončené: $1"
+  },
+  "signInFailed": {
+    "message": "Prihlásenie cez Google zlyhalo ($1)."
+  },
+  "noAccess": {
+    "message": "bez prístupu"
+  },
+  "yourData": {
+    "message": "Vaše údaje"
+  },
+  "yourDataHint": {
+    "message": "Exportujte súbor, aby ste mali vlastnú kópiu aj s náhľadmi, alebo aby ste prešli do iného prehliadača."
+  },
+  "export": {
+    "message": "Exportovať"
+  },
+  "importFile": {
+    "message": "Importovať súbor"
+  },
+  "addMostVisited": {
+    "message": "Pridať najnavštevovanejšie weby"
+  },
+  "importFormatsHint": {
+    "message": "Import prijíma súbory Tabdial a exportné súbory zo Speed Dial 2, Group Speed Dial, speed-dial.net a Yet Another Speed Dial, ďalej export JSON z Toby, záložný súbor Infinity New Tab a záložky exportované z prehliadača (súbor HTML)."
+  },
+  "guides": {
+    "message": "Návody krok za krokom:"
+  },
+  "fvdPaste": {
+    "message": "Prechádzate z FVD Speed Dial? Vložte text jeho exportu"
+  },
+  "pastedText": {
+    "message": "Vložte exportovaný text"
+  },
+  "importPasted": {
+    "message": "Importovať vložený text"
+  },
+  "importedAndRestored": {
+    "message": "Importované: $1, obnovené: $2."
+  },
+  "imported": {
+    "message": "Importované: $1."
+  },
+  "restoredThumbnails": {
+    "message": "Obnovené: $1."
+  },
+  "nothingToImport": {
+    "message": "Nič nové na import: tieto weby už tu sú."
+  },
+  "importUnknown": {
+    "message": "Tento súbor nie je vo formáte, ktorý Tabdial vie prečítať."
+  },
+  "importEncrypted": {
+    "message": "Táto záloha Group Speed Dial je zašifrovaná. Vypnite šifrovanie v Group Speed Dial, exportujte znova a potom importujte."
+  },
+  "addedSites": {
+    "message": "Pridané: $1."
+  },
+  "mostVisitedAlreadyHere": {
+    "message": "Vaše najnavštevovanejšie weby už tu sú."
+  },
+  "mostVisitedFailed": {
+    "message": "Najnavštevovanejšie weby sa nepodarilo pridať: $1"
+  },
+  "done": {
+    "message": "Hotovo"
+  },
+  "howToUse": {
+    "message": "Ako používať Tabdial"
+  },
+  "webBase": {
+    "message": "https://nexuscortex.dev/tabdial/"
+  },
+  "sortGroup": {
+    "message": "Roztriediť túto skupinu"
+  },
+  "sortHeading": {
+    "message": "Roztriediť „$1“"
+  },
+  "sortAbout": {
+    "message": "Tabdial môže navrhnúť lepšiu skupinu pre: $1 v skupine „$2“. Pošle na to názvy ich webov (napríklad example.com) a titulky a tiež názvy vašich ďalších skupín s niekoľkými ich webmi na nexuscortex.dev, ktorý sa opýta TypeSafe, služby AI v USA. Nič z toho neuchovávame. Nič sa nepresunie, kým to nepotvrdíte."
+  },
+  "sortContinue": {
+    "message": "Pokračovať"
+  },
+  "sortWaiting": {
+    "message": "Získavam návrhy…"
+  },
+  "sortReview": {
+    "message": "Tieto weby by sa zrejme hodili lepšie do inej skupiny. Zrušte začiarknutie pri tých, ktoré chcete nechať tu."
+  },
+  "sortApply": {
+    "message": "Presunúť"
+  },
+  "sortNothing": {
+    "message": "Žiadne návrhy: žiadny z týchto webov sa jasne nehodí lepšie do inej vašej skupiny."
+  },
+  "sortFailed": {
+    "message": "Triedenie sa tentoraz nepodarilo. Skontrolujte pripojenie a skúste to o minútu."
+  },
+  "teamUnreachable": {
+    "message": "Nepodarilo sa spojiť s nexuscortex.dev. Skontrolujte pripojenie a skúste to znova."
+  },
+  "teamServiceError": {
+    "message": "nexuscortex.dev odpovedal $1. Skúste to prosím o minútu."
+  },
+  "teamLinkInvalid": {
+    "message": "To nie je pozvánka do Tabdial. Začína sa https://nexuscortex.dev/tabdial/join/#"
+  },
+  "teamLinkGone": {
+    "message": "Táto pozvánka už nefunguje. Požiadajte správcu tímu o novú."
+  },
+  "teamNotMember": {
+    "message": "Už nie ste v tomto tíme."
+  },
+  "teamNotAdmin": {
+    "message": "To môžu robiť len správcovia tímu."
+  },
+  "teamFrozen": {
+    "message": "Tento tím je zmrazený: odomknutie, s ktorým bol vytvorený, bolo vrátené, takže nikto nemôže meniť jeho tímové skupiny. Nové zakúpenie odomknutia v prehliadači, ktorý tím vytvoril, ho rozmrazí."
+  },
+  "teamLastAdmin": {
+    "message": "Tím potrebuje správcu. Najprv urobte správcom niekoho iného, alebo tím odstráňte."
+  },
+  "teamNeedsUnlock": {
+    "message": "Vytvorenie tímu je súčasťou odomknutia. Pripojenie k tímu je zadarmo."
+  },
+  "teamConflict": {
+    "message": "Iný správca práve zmenil $1. Teraz platí jeho verzia; urobte svoju zmenu znova."
+  },
+  "teams": {
+    "message": "Tímy"
+  },
+  "teamsHint": {
+    "message": "Dajte tímu rovnaké weby. Tímové skupiny sa každému zobrazia na novej karte vedľa jeho vlastných skupín a meniť ich môžu len správcovia tímu. Pripojenie je zadarmo a bez účtu. Tímové skupiny sú uložené na nexuscortex.dev, zašifrované kľúčom, ktorý má len pozvánka vášho tímu, takže ich nemôžeme prečítať. Náhľad tímového webu sa tiež zdieľa: každý člen vidí obrázok, ktorý nastaví správca, vrátane snímky stránky."
+  },
+  "inviteLink": {
+    "message": "Pozvánka"
+  },
+  "joinTeam": {
+    "message": "Pripojiť sa"
+  },
+  "createTeam": {
+    "message": "Vytvoriť tím"
+  },
+  "createTeamHint": {
+    "message": "Stanete sa jeho prvým správcom. Potom pozvánku zdieľajte v chate tímu."
+  },
+  "teamName": {
+    "message": "Názov tímu"
+  },
+  "yourName": {
+    "message": "Vaše meno"
+  },
+  "yourNameHint": {
+    "message": "Pod týmto menom vás vidia správcovia tímu."
+  },
+  "create": {
+    "message": "Vytvoriť"
+  },
+  "teamCreated": {
+    "message": "Tím $1 je pripravený, s prvou tímovou skupinou. Zdieľajte s tímom pozvánku nižšie."
+  },
+  "teamAdmin": {
+    "message": "správca"
+  },
+  "teamMember": {
+    "message": "člen"
+  },
+  "nTeamGroups_one": {
+    "message": "$1 tímová skupina"
+  },
+  "nTeamGroups_other": {
+    "message": "$1 tímových skupín"
+  },
+  "nTeamGroups_few": {
+    "message": "$1 tímové skupiny"
+  },
+  "membersAndLink": {
+    "message": "Pozvánka a členovia"
+  },
+  "dailyCopies": {
+    "message": "Denné kópie"
+  },
+  "leaveTeam": {
+    "message": "Opustiť"
+  },
+  "deleteTeam": {
+    "message": "Odstrániť tím"
+  },
+  "confirmLeaveTeam": {
+    "message": "Opustiť $1? Jeho tímové skupiny zmiznú z vašej novej karty. Weby, ktoré ste skopírovali do svojich skupín, zostanú."
+  },
+  "leftTeam": {
+    "message": "Opustili ste $1."
+  },
+  "confirmDeleteTeam": {
+    "message": "Odstrániť $1 pre všetkých? Jeho tímové skupiny zmiznú z novej karty všetkých členov a nedá sa to vrátiť."
+  },
+  "deletedTeam": {
+    "message": "Tím $1 bol odstránený."
+  },
+  "copyInviteLink": {
+    "message": "Kopírovať"
+  },
+  "inviteLinkCopied": {
+    "message": "Pozvánka skopírovaná. Zdieľajte ju len s tímom: ktokoľvek, kto ju má, sa môže pripojiť a vidieť tímové skupiny."
+  },
+  "replaceLink": {
+    "message": "Vymeniť odkaz"
+  },
+  "confirmReplaceLink": {
+    "message": "Vymeniť pozvánku? Stará prestane fungovať. Ľudí, ktorí už v tíme sú, sa to netýka."
+  },
+  "linkReplaced": {
+    "message": "Pozvánka bola vymenená. Ak chcete niekoho pozvať, zdieľajte novú."
+  },
+  "memberJoined": {
+    "message": "v tíme od $1"
+  },
+  "you": {
+    "message": "vy"
+  },
+  "makeAdmin": {
+    "message": "Urobiť správcom"
+  },
+  "makeMember": {
+    "message": "Urobiť členom"
+  },
+  "removeMember": {
+    "message": "Odobrať"
+  },
+  "confirmRemoveMember": {
+    "message": "Odobrať $1 z tímu? Pozvánka sa tiež vymení, aby sa so starou nemohol(-la) vrátiť."
+  },
+  "memberRemoved": {
+    "message": "Odobraté: $1. Pozvánka bola vymenená: zdieľajte s tímom novú."
+  },
+  "teamCopiesHint": {
+    "message": "Tímové skupiny v stave pred prvou zmenou každého dňa, počas 30 dní. Návrat k jednej z nich ich zmení pre všetkých."
+  },
+  "noTeamCopies": {
+    "message": "Zatiaľ žiadne kópie: prvá zmena každého dňa jednu uloží."
+  },
+  "confirmRestoreTeamCopy": {
+    "message": "Vrátiť tímové skupiny tímu $2 pre všetkých do stavu z $1?"
+  },
+  "teamCopyRestored": {
+    "message": "Tímové skupiny sú späť v stave z $1. Členovia ich dostanú, keď nabudúce otvoria novú kartu."
+  },
+  "joinHeading": {
+    "message": "Pripojiť sa k $1?"
+  },
+  "joinHint": {
+    "message": "Jeho tímové skupiny uvidíte vedľa svojich skupín. Meniť ich môžu len jeho správcovia. Pripojenie je zadarmo a bez účtu."
+  },
+  "alreadyInTeam": {
+    "message": "Už ste v tíme $1."
+  },
+  "joinedTeam": {
+    "message": "Pripojili ste sa k $1. Jeho tímové skupiny sú za vašimi skupinami."
+  },
+  "teamMark": {
+    "message": "Tímová skupina $1"
+  },
+  "teamGroupMember": {
+    "message": "Tímová skupina $1. Meniť ju môžu len jej správcovia; web si do vlastných skupín skopírujte tlačidlom kopírovania."
+  },
+  "teamGroupAdmin": {
+    "message": "Tímová skupina $1. Čo tu zmeníte, dostane každý v tíme, keď otvorí novú kartu. Môže to trvať až 5 minút."
+  },
+  "teamGroupEmpty": {
+    "message": "V tejto tímovej skupine zatiaľ nie sú žiadne weby."
+  },
+  "copyToMyGroup": {
+    "message": "Kopírovať do mojej skupiny"
+  },
+  "copyNamed": {
+    "message": "Kopírovať $1 do mojej skupiny"
+  },
+  "confirmDeleteTeamGroup": {
+    "message": "Odstrániť tímovú skupinu „$1“ pre všetkých v $2?"
+  },
+  "moveLeft": {
+    "message": "Posunúť doľava"
+  },
+  "moveRight": {
+    "message": "Posunúť doprava"
+  },
+  "copyToTeam": {
+    "message": "Kopírovať do tímu $1"
+  },
+  "groupFor": {
+    "message": "Pre"
+  },
+  "onlyMe": {
+    "message": "Len pre mňa"
+  },
+  "bookmarksAndHistory": {
+    "message": "Záložky a história"
+  },
+  "bookmarks": {
+    "message": "Záložky"
+  },
+  "history": {
+    "message": "História"
+  },
+  "bookmarksAllow": {
+    "message": "Prezerajte si tu záložky prehliadača, otvárajte ich alebo ich pridávajte ako weby. Tabdial ich číta len v tomto počítači; nikam sa neodosielajú."
+  },
+  "historyAllow": {
+    "message": "Prezerajte si stránky, ktoré ste tento týždeň navštívili, otvárajte ich alebo ich pridávajte ako weby. Skok potom hľadá aj v histórii prehliadania. Tabdial ju číta len v tomto počítači; nikam sa neodosiela."
+  },
+  "allow": {
+    "message": "Povoliť"
+  },
+  "bookmarksOff": {
+    "message": "Prestať čítať záložky"
+  },
+  "historyOff": {
+    "message": "Prestať čítať históriu (aj pre Skok)"
+  },
+  "addTo": {
+    "message": "Pridať do „$1“"
+  },
+  "drawerEmpty": {
+    "message": "Nič tu nie je."
+  },
+  "drawerSearch": {
+    "message": "Hľadať v záložkách a histórii"
+  },
+  "notes": {
+    "message": "Poznámky"
+  },
+  "newNote": {
+    "message": "Nová poznámka"
+  },
+  "notePlaceholder": {
+    "message": "Napíšte sem čokoľvek. Ukladá sa to samo."
+  },
+  "formatting": {
+    "message": "Formátovanie"
+  },
+  "bold": {
+    "message": "Tučné"
+  },
+  "italic": {
+    "message": "Kurzíva"
+  },
+  "underline": {
+    "message": "Podčiarknuté"
+  },
+  "strikethrough": {
+    "message": "Prečiarknuté"
+  },
+  "heading": {
+    "message": "Nadpis"
+  },
+  "subheading": {
+    "message": "Podnadpis"
+  },
+  "bulletList": {
+    "message": "Zoznam s odrážkami"
+  },
+  "numberedList": {
+    "message": "Číslovaný zoznam"
+  },
+  "checklist": {
+    "message": "Kontrolný zoznam"
+  },
+  "quote": {
+    "message": "Citát"
+  },
+  "textColor": {
+    "message": "Farba textu"
+  },
+  "highlight": {
+    "message": "Zvýraznenie"
+  },
+  "link": {
+    "message": "Odkaz"
+  },
+  "table": {
+    "message": "Tabuľka"
+  },
+  "picture": {
+    "message": "Obrázok"
+  },
+  "clearFormatting": {
+    "message": "Vymazať formátovanie"
+  },
+  "addRow": {
+    "message": "+ Riadok"
+  },
+  "addColumn": {
+    "message": "+ Stĺpec"
+  },
+  "deleteRow": {
+    "message": "− Riadok"
+  },
+  "deleteColumn": {
+    "message": "− Stĺpec"
+  },
+  "deleteNote": {
+    "message": "Odstrániť poznámku"
+  },
+  "dragToMove": {
+    "message": "Presuňte potiahnutím"
+  },
+  "todos": {
+    "message": "Úlohy"
+  },
+  "hideTodos": {
+    "message": "Skryť úlohy"
+  },
+  "addTodo": {
+    "message": "Pridať úlohu"
+  },
+  "doneTodos": {
+    "message": "Hotové ($1)"
+  },
+  "clearDone": {
+    "message": "Vymazať hotové"
+  },
+  "confirmClearDone": {
+    "message": "Odstrániť všetky hotové úlohy?"
+  },
+  "deleteTodo": {
+    "message": "Odstrániť úlohu"
+  },
+  "dueDate": {
+    "message": "Termín"
+  },
+  "dueTime": {
+    "message": "Čas"
+  },
+  "dueNextWeek": {
+    "message": "Budúci týždeň"
+  },
+  "duePick": {
+    "message": "Vybrať deň"
+  },
+  "dueAddTime": {
+    "message": "Pridať čas"
+  },
+  "todoOverdue": {
+    "message": "Po termíne"
+  },
+  "todoLater": {
+    "message": "Neskôr"
+  },
+  "todoNoDate": {
+    "message": "Bez dátumu"
+  },
+  "dueHint": {
+    "message": "Tabdial vám to vtedy pripomenie upozornením, ak je prehliadač otvorený."
+  },
+  "removeDue": {
+    "message": "Odstrániť termín"
+  },
+  "todosTooLong": {
+    "message": "Vaše úlohy sú pre synchronizáciu prehliadača príliš dlhé. Synchronizačný kód pojme všetky."
+  },
+  "importedTodos": {
+    "message": "Prišli aj vaše úlohy: $1 (tlačidlo úloh vpravo hore)."
+  },
+  "nTodos_one": {
+    "message": "$1 úloha"
+  },
+  "nTodos_other": {
+    "message": "$1 úloh"
+  },
+  "nTodos_few": {
+    "message": "$1 úlohy"
+  },
+  "confirmDeleteNote": {
+    "message": "Odstrániť túto poznámku?"
+  },
+  "linkAddress": {
+    "message": "Adresa odkazu"
+  },
+  "noteSaved": {
+    "message": "Uložené"
+  },
+  "notesTooLong": {
+    "message": "Vaše poznámky sú pre synchronizáciu prehliadača príliš dlhé. Synchronizačný kód pojme všetky."
+  },
+  "importedNotes": {
+    "message": "Prišli aj vaše poznámky: $1 (vpravo hore)."
+  },
+  "nNotes_one": {
+    "message": "$1 poznámka"
+  },
+  "nNotes_other": {
+    "message": "$1 poznámok"
+  },
+  "nNotes_few": {
+    "message": "$1 poznámky"
+  },
+  "picturesFull": {
+    "message": "Miesto na poznámky a obrázky je plné: nové zostávajú v tomto počítači. Odstráňte niektoré poznámky, obrázky alebo náhľady a synchronizácia sa obnoví."
+  },
+  "syncUsageBrowser": {
+    "message": "Synchronizácia prehliadača: využité $1 z $2 (obrázky v poznámkach cez ňu nejdú)."
+  },
+  "syncUsageCode": {
+    "message": "Miesto synchronizačného kódu: zoznam využité $1, poznámky a obrázky $2 z $3."
+  },
+  "select": {
+    "message": "Vybrať"
+  },
+  "selectHint": {
+    "message": "Vyberte niekoľko, aby ste ich odstránili alebo presunuli"
+  },
+  "selectAll": {
+    "message": "Vybrať všetko"
+  },
+  "selectNone": {
+    "message": "Zrušiť výber"
+  },
+  "nItems_one": {
+    "message": "$1 položka"
+  },
+  "nItems_other": {
+    "message": "$1 položiek"
+  },
+  "nItems_few": {
+    "message": "$1 položky"
+  },
+  "nSelected_one": {
+    "message": "Vybrané: $1"
+  },
+  "nSelected_other": {
+    "message": "Vybrané: $1"
+  },
+  "nSelected_few": {
+    "message": "Vybrané: $1"
+  },
+  "moveTo": {
+    "message": "Presunúť do…"
+  },
+  "newGroupDots": {
+    "message": "Nová skupina…"
+  },
+  "putInFolder": {
+    "message": "Vložiť do priečinka…"
+  },
+  "takeOutOfFolder": {
+    "message": "Vybrať z priečinka"
+  },
+  "undo": {
+    "message": "Späť"
+  },
+  "deletedItems": {
+    "message": "Odstránené: $1."
+  },
+  "deletedNamed": {
+    "message": "Odstránené: „$1“."
+  },
+  "movedItems": {
+    "message": "Presunuté do „$2“: $1."
+  },
+  "keptItems": {
+    "message": "Už je v skupine „$2“, preto zostáva na mieste: $1."
+  },
+  "putIntoFolder": {
+    "message": "Vložené do „$2“: $1."
+  },
+  "tookOutOfFolder": {
+    "message": "Vybraté z „$2“: $1."
+  },
+  "installedTitle": {
+    "message": "Tabdial je nainštalovaný"
+  },
+  "installedText": {
+    "message": "Tabdial je teraz vaša nová karta: otvoríte ju stlačením $1. Domovská stránka zostáva bez zmeny."
+  },
+  "installedAskTitle": {
+    "message": "Ak sa prehliadač opýta na vrátenie"
+  },
+  "chromeAskTitle": {
+    "message": "Chcete prepnúť späť na Google?",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "Ponechať",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "Zmeniť na pôvodné",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "Zachovať zmeny",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "Obnoviť nastavenia",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "Ponechať zmeny",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "Keď otvoríte prvú novú kartu, prehliadač sa opýta, či túto stránku ponechať. Kliknite na „$1“. Tlačidlo „$2“ Tabdial vypne.",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "Keď otvoríte prvú novú kartu, prehliadač sa opýta, či túto stránku ponechať. Kliknite na „$1“.",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "Ak Edge zobrazí, že Tabdial vypol, kliknite na „$1“.",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "Zapnúť",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "Kliknite sem",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "Vypne Tabdial",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "Začnite webmi, ktoré navštevujete najčastejšie, aby vás čakali hneď na prvej novej karte.",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "Nič sa nepridalo: Tabdial potrebuje váš súhlas, aby mohol načítať najnavštevovanejšie weby.",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "Váš prehliadač zatiaľ nemá žiadne najnavštevovanejšie weby.",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "Otvoriť novú kartu"
+  },
+  "installedPrivateTitle": {
+    "message": "Súkromné okná"
+  },
+  "installedPrivateText": {
+    "message": "Firefox spúšťa doplnky v súkromných oknách, len keď to povolíte: about:addons > Tabdial > Spúšťať v súkromných oknách > Povoliť. Ak je Firefox nastavený na „Nikdy neukladať históriu prehliadania“, každé okno je súkromné."
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "Fotka dňa (Wikimedia Commons)"
+  },
+  "showWeather": {
+    "message": "Zobrazovať počasie"
+  },
+  "placePlaceholder": {
+    "message": "Mesto alebo obec"
+  },
+  "placeFind": {
+    "message": "Hľadať"
+  },
+  "placeNow": {
+    "message": "Počasie: $1"
+  },
+  "placeNone": {
+    "message": "Vyhľadajte svoje mesto a vyberte ho."
+  },
+  "placeSearching": {
+    "message": "Hľadám…"
+  },
+  "placeNotFound": {
+    "message": "Miesto s týmto názvom sa nenašlo."
+  },
+  "placeFailed": {
+    "message": "Hľadanie sa nepodarilo. Skontrolujte pripojenie a skúste to znova."
+  },
+  "tempUnit": {
+    "message": "Teplota"
+  },
+  "tempUnitAuto": {
+    "message": "Automaticky"
+  },
+  "weatherHint": {
+    "message": "Čo napíšete, a potom poloha miesta, ide na nexuscortex.dev, ktorý sa pýta OpenStreetMap a MET Norway. Nič iné o vás sa neposiela."
+  },
+  "weatherBy": {
+    "message": "Predpoveď MET Norway na yr.no"
+  },
+  "photoBy": {
+    "message": "autor: $1"
+  },
+  "bgLiveClouds": {
+    "message": "Oblaky nad púšťou"
+  },
+  "bgLiveSky": {
+    "message": "Plávajúce oblaky"
+  },
+  "bgLiveOcean": {
+    "message": "Rozbúrené more"
+  },
+  "bgLiveBeach": {
+    "message": "Vlny na čiernej pláži"
+  },
+  "bgLiveFalls": {
+    "message": "Vodopád"
+  },
+  "bgLiveAurora": {
+    "message": "Polárna žiara"
+  },
+  "liveHint": {
+    "message": "Pohyblivé pozadia: stiahnu sa raz a potom sa prehrávajú z tohto počítača. Spotrebujú trochu viac batérie."
+  },
+  "bgLoading": {
+    "message": "Načítava sa pohyblivé pozadie"
+  },
+  "uploadVideo": {
+    "message": "Vlastné video"
+  },
+  "videoTooBig": {
+    "message": "Video je príliš veľké. Vyberte súbor menší ako 60 MB."
+  },
+  "videoUnreadable": {
+    "message": "Toto video sa tu nedá prehrať. Skúste súbor MP4 alebo WebM."
+  },
+  "liveFailed": {
+    "message": "Pohyblivé pozadie sa nepodarilo stiahnuť. Skontrolujte pripojenie a vyberte ho znova."
+  },
+  "extensions": {
+    "message": "Rozšírenia"
+  },
+  "extensionsAllow": {
+    "message": "Aby sa tu zobrazili vaše ďalšie rozšírenia a dali sa zapínať a vypínať, otvárať ich možnosti alebo ich odstrániť, potrebuje Tabdial povolenie spravovať rozšírenia. Zoznam zostáva v tomto počítači."
+  },
+  "extensionsOff": {
+    "message": "Prestať spravovať rozšírenia"
+  },
+  "extensionOptions": {
+    "message": "Možnosti"
+  },
+  "extensionOn": {
+    "message": "Zapnuté"
+  },
+  "extensionOff": {
+    "message": "Vypnuté"
+  },
+  "extensionSwitch": {
+    "message": "Zapnúť alebo vypnúť"
+  },
+  "extensionRemove": {
+    "message": "Odstrániť"
+  },
+  "extensionTheme": {
+    "message": "motív"
+  },
+  "rateLater": {
+    "message": "Neskôr",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "Zapnite počasie"
+  },
+  "catWork": {
+    "message": "Práca",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "Vývoj",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "Video",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "Sociálne",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "Správy",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "Nakupovanie",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "Financie",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "Čítanie",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "Ukážka zadarmo"
+  },
+  "sortPreviewNote": {
+    "message": "Ak má skupina viac ako 30 lokalít, bezplatná ukážka sa pozrie len na prvých 30."
+  },
+  "sortSingleNote": {
+    "message": "Ak máte iba jednu skupinu, Tabdial namiesto toho navrhne nové skupiny pre bežné témy."
+  },
+  "sortPreviewReview": {
+    "message": "To je to, čo Sort navrhuje. Odomknite, ak chcete použiť podobné návrhy jediným kliknutím."
+  },
+  "sortPreviewUsed": {
+    "message": "Bezplatné ukážky na tento týždeň sú vyčerpané. Odomknite a zoraďte, kedykoľvek chcete."
+  },
+  "sortReviewCategories": {
+    "message": "Zdá sa, že tieto stránky sa hodia k týmto novým skupinám. Zrušte začiarknutie všetkých, ktoré tu chcete nechať."
+  },
+  "sortNothingCategories": {
+    "message": "Žiadne návrhy: žiadna z týchto lokalít jednoznačne nespadá do jednej zo skupín kategórií."
+  },
+  "popupCantAdd": {
+    "message": "Túto stránku nemožno pridať ako web. Otvorte webovú stránku a kliknite na Tabdial znova."
+  },
+  "popupOpenTabdial": {
+    "message": "Otvoriť Tabdial"
+  },
+  "popupAdded": {
+    "message": "Pridané do $1",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "Bez odomknutia si môžete triedenie pozrieť v ukážke dvakrát týždenne."
+  },
+  "noteSearch": {
+    "message": "Hľadať v poznámkach"
+  },
+  "notesNoMatch": {
+    "message": "Žiadne zodpovedajúce poznámky."
+  },
+  "pinNote": {
+    "message": "Pripnúť poznámku"
+  },
+  "unpinNote": {
+    "message": "Odopnúť poznámku"
+  },
+  "dueRepeat": {
+    "message": "Opakovať"
+  },
+  "repeatNone": {
+    "message": "Nikdy"
+  },
+  "repeatDaily": {
+    "message": "Denne"
+  },
+  "repeatWeekly": {
+    "message": "Týždenne"
+  },
+  "repeatMonthly": {
+    "message": "Mesačne"
+  },
+  "todoRepeated": {
+    "message": "Presunuté na ďalší termín ($1)."
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox tu Tabdialu umožňuje prepínať iba témy. Ostatné rozšírenia môžete zapnúť, vypnúť alebo odstrániť na stránke about:addons."
+  },
+  "sortIncludeFolders": {
+    "message": "Zahrnúť odkazy v priečinkoch"
+  },
+  "sortAllowNew": {
+    "message": "Navrhnúť nové skupiny, ak žiadna nesedí"
+  },
+  "dialStyle": {
+    "message": "Štýl webov"
+  },
+  "dialStyleCard": {
+    "message": "Karty"
+  },
+  "dialStyleIcon": {
+    "message": "Ikony"
+  },
+  "bgDim": {
+    "message": "Zatmenie pozadia"
+  },
+  "bgBlur": {
+    "message": "Rozmazanie pozadia"
+  },
+  "cardOpacity": {
+    "message": "Nepriehľadnosť kariet"
+  },
+  "zenModeHint": {
+    "message": "Ukončiť zen režim (Esc)"
+  },
+  "customIcon": {
+    "message": "Textová alebo emoji ikona"
+  },
+  "customIconPlaceholder": {
+    "message": "2 znaky alebo emoji"
+  },
+  "customIconApply": {
+    "message": "Použiť ikonu"
+  },
+  "popupAdd": {
+    "message": "Pridať"
+  },
+  "popupUpdate": {
+    "message": "Aktualizovať"
+  },
+  "popupUpdated": {
+    "message": "Aktualizované v $1"
+  },
+  "popupAlreadyInGroup": {
+    "message": "Táto adresa už je v tejto skupine. Uložením sa aktualizuje."
+  },
+  "popupFolderName": {
+    "message": "Názov priečinka"
+  },
+  "popupCapture": {
+    "message": "Zachytiť náhľad stránky"
+  },
+  "ctxAddPage": {
+    "message": "Pridať stránku do Tabdial"
+  },
+  "ctxAddLink": {
+    "message": "Pridať odkaz do Tabdial"
+  },
+  "bookmarksImportButton": {
+    "message": "Importovať záložky prehliadača"
+  },
+  "bookmarksImportTitle": {
+    "message": "Importovať priečinky záložiek"
+  },
+  "bookmarksImportText": {
+    "message": "Vyberte priečinky záložiek, ktoré sa majú stať skupinami. Vnorené priečinky zostanú vnorené a weby, ktoré už v skupine sú, sa preskočia."
+  },
+  "bookmarksImportNoFolders": {
+    "message": "Nenašli sa žiadne priečinky záložiek s webmi."
+  },
+  "bookmarksImportAction": {
+    "message": "Importovať vybrané"
+  },
+  "bookmarksImportDenied": {
+    "message": "Import záložiek vyžaduje povolenie čítať záložky."
+  },
+  "bookmarksImportEmpty": {
+    "message": "Tento priečinok neobsahuje weby na import."
+  },
+  "bookmarksImportAsGroup": {
+    "message": "Importovať priečinok ako skupinu"
+  },
+  "bookmarksImportDone": {
+    "message": "Zo záložiek sa importovalo: $1."
+  },
+  "tabs": {
+    "message": "Karty"
+  },
+  "tabsAllow": {
+    "message": "Zobraziť karty otvorené v tomto prehliadači a nedávno zatvorené karty, aby ste na ne mohli prejsť alebo ich pridať ako dialy. Tabdial ich číta len v tomto počítači; nikam sa neodosielajú."
+  },
+  "tabsOff": {
+    "message": "Prestať čítať karty"
+  },
+  "tabsSaveWindow": {
+    "message": "Uložiť karty tohto okna ako skupinu"
+  },
+  "tabsOpen": {
+    "message": "Otvorené karty"
+  },
+  "tabsRecentlyClosed": {
+    "message": "Nedávno zatvorené"
+  },
+  "tabsClose": {
+    "message": "Zatvoriť kartu"
+  },
+  "tabsUntitled": {
+    "message": "Karta bez názvu"
+  },
+  "tabsSessionName": {
+    "message": "Uložené karty $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "V tomto okne nie sú otvorené žiadne weby."
+  },
+  "tabsSessionSaved": {
+    "message": "$1 uložené ako „$2“."
+  },
+  "webdavModeLabel": {
+    "message": "Režim WebDAV"
+  },
+  "webdavModeBackup": {
+    "message": "Denná záloha (uchovávať 7 kópií)"
+  },
+  "webdavModeSync": {
+    "message": "Automatická obojsmerná synchronizácia"
+  },
+  "webdavModeSaved": {
+    "message": "Režim WebDAV uložený."
+  },
+  "webdavBackups": {
+    "message": "Zálohy s dátumom"
+  },
+  "webdavNoBackups": {
+    "message": "Zatiaľ nie sú žiadne zálohy s dátumom."
+  },
+  "webdavSyncNow": {
+    "message": "Synchronizovať teraz"
+  },
+  "webdavSyncReady": {
+    "message": "Obojsmerná synchronizácia s $1."
+  },
+  "webdavSyncLast": {
+    "message": "Posledná synchronizácia: $1."
+  },
+  "webdavSyncNever": {
+    "message": "Zatiaľ nesynchronizované."
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV je aktuálny."
+  },
+  "webdavSyncChanged": {
+    "message": "Zmeny WebDAV boli zlúčené v tomto prehliadači."
+  },
+  "searchEngineKeyword": {
+    "message": "Rýchla predpona"
+  },
+  "searchEngineKeywordHint": {
+    "message": "Voliteľná skratka z písmen a číslic, napríklad gh."
+  },
+  "searchExtra": {
+    "message": "Ďalšie zhody"
+  },
+  "wheelGroups": {
+    "message": "Prepnúť skupinu kolieskom myši"
+  },
+  "shortcuts": {
+    "message": "Skratky"
+  },
+  "shortcutFocusSearch": {
+    "message": "Zamerať vyhľadávacie pole"
+  },
+  "shortcutEngine": {
+    "message": "Prepnúť vyhľadávač, keď pole obsahuje text"
+  },
+  "shortcutWebSearch": {
+    "message": "Hľadať na webe namiesto otvorenia dialu"
+  },
+  "shortcutGroups": {
+    "message": "Prepnúť skupinu"
+  },
+  "shortcutPanels": {
+    "message": "Otvoriť poznámky, úlohy alebo záložky a históriu"
+  },
+  "shortcutZen": {
+    "message": "Zapnúť alebo vypnúť režim Zen"
+  },
+  "shortcutHelp": {
+    "message": "Otvoriť tento panel skratiek"
+  },
+  "shortcutEscape": {
+    "message": "Zavrieť, vymazať alebo opustiť režim Zen"
+  },
+  "collapseCard": {
+    "message": "Zbaliť kartu"
+  },
+  "expandCard": {
+    "message": "Rozbaliť kartu"
+  },
+  "exportMarkdown": {
+    "message": "Exportovať Markdown"
+  },
+  "stickyNote": {
+    "message": "Pripnúť na domovskú stránku"
+  },
+  "unpinSticky": {
+    "message": "Odobrať z domovskej stránky"
+  },
+  "thumbsCapture": {
+    "message": "Zachyťte chýbajúce miniatúry",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "Otvorte každú lokalitu bez miniatúry v malom dočasnom okne a uložte si obrázok jej prvej obrazovky. Spustí sa iba v tomto prehliadači; adresy a obrázky ho nikdy neopustia."
+  },
+  "thumbsProgress": {
+    "message": "Snímanie miniatúr: $1 z $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "Zachytené $1.",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "Snímanie bolo zrušené."
+  },
+  "thumbsFailedCount": {
+    "message": "Niektoré miniatúry sa nepodarilo zachytiť.",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "Snímanie zlyhalo: $1"
+  },
+  "thumbsNone": {
+    "message": "Nechýbajú miniatúry."
+  },
+  "thumbsNoPermission": {
+    "message": "Tabdial nedostal povolenie na otvorenie týchto stránok na zachytenie."
+  },
+  "sharpIcons": {
+    "message": "Získať ostrejšie ikony",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "Požiada každú z vašich stránok raz o jej vlastnú veľkú ikonu a uloží ju v tomto prehliadači. Prehliadač vás požiada o povolenie prístupu k webovým stránkam; Tabdial ho použije len na tento účel a hneď potom ho vráti. Na nexuscortex.dev sa nič neodosiela."
+  },
+  "sharpIconsProgress": {
+    "message": "Získavanie ikon: $1 z $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "Ostrejšie ikony: $1 z $2.",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "Žiadne ďalšie ikony na zlepšenie."
+  },
+  "sharpIconsNoPermission": {
+    "message": "Tabdial nedostal povolenie požiadať tieto stránky o ich ikony."
+  },
+  "sharpIconsTip": {
+    "message": "Rozmazané ikony? Tabdial vie získať ostrú ikonu každej stránky.",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "Zatiaľ bez obrázka? Otvorte web a kliknite na tlačidlo Tabdial na paneli nástrojov, alebo zachyťte všetky chýbajúce v Nastavenia › Vaše údaje."
+  },
+  "lookPresets": {
+    "message": "Predvoľby štýlu"
+  },
+  "presetFrosted": {
+    "message": "Matné ikony"
+  },
+  "presetGlass": {
+    "message": "Sklenené karty"
+  },
+  "presetNight": {
+    "message": "Nočné sústredenie"
+  },
+  "presetBoard": {
+    "message": "Čistá nástenka"
+  },
+  "bgMeshDawn": {
+    "message": "Jemný úsvit"
+  },
+  "bgMeshMist": {
+    "message": "Chladná hmla"
+  },
+  "bgMeshDusk": {
+    "message": "Hlboký súmrak"
+  },
+  "bgMeshMidnight": {
+    "message": "Polnočná modrá"
+  },
+  "lookFineTune": {
+    "message": "Jemné doladenie rozloženia a pozadia"
+  },
+  "showAddTile": {
+    "message": "Zobraziť dlaždicu „Pridať web“"
+  }
 }

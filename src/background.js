@@ -1,25 +1,91 @@
-import { load, save, addDial, shortTitle, targetGroup } from './store.js';
+import { load, save, addDial, shortTitle, targetGroup, uid } from './store.js';
 import { parseInvite } from './team.js';
 import { parseCode } from './sync.js';
 import { dialsOf, sameUrl } from './merge.js';
 import { backUpIfDue, scheduleDrive } from './drive.js';
+import { backUpWebDavIfDue, scheduleWebDav } from './webdav.js';
 import { jumpList, matching, jump, open } from './jump.js';
 import { t } from './i18n.js';
 import { pending, remindAt } from './todos.js';
 import { captureTab } from './thumbs.js';
+import { siteIcon } from './hires.js';
 
-// Toolbar button: add the current page to the group picked in its popup (popup.js), with a screenshot of it as the
-// thumbnail. A page the group already has, in a folder too, gets a fresh screenshot instead of a second dial.
-async function addTab(tab, groupId) {
-  if (!tab.url || !/^https?:/.test(tab.url)) return;
-  const image = await captureTab(tab).catch(() => '');
+// Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
+// an empty folder behind, apart from the one a move is just about to fill.
+const isFolder = (item) => Array.isArray(item.dials);
+function folderPath(items, id, trail = []) {
+  for (const item of items) {
+    if (!isFolder(item)) continue;
+    const path = [...trail, item];
+    if (item.id === id) return path;
+    const found = folderPath(item.dials, id, path);
+    if (found) return found;
+  }
+  return null;
+}
+function placeOf(items, dial) {
+  for (let i = 0; i < items.length; i++) if (items[i] === dial || items[i].id === dial.id) return { list: items, index: i };
+  for (const item of items) {
+    if (!isFolder(item)) continue;
+    const found = placeOf(item.dials, dial);
+    if (found) return found;
+  }
+}
+function pruneEmptyFolders(items, keep = new Set()) {
+  for (let i = items.length; i--;) {
+    const item = items[i];
+    if (!isFolder(item)) continue;
+    pruneEmptyFolders(item.dials, keep);
+    if (!item.dials.length && !keep.has(item)) items.splice(i, 1);
+  }
+}
+
+const NEW_FOLDER = '+'; // the popup's "New folder" choice; '+' is nobody's id
+function moveDialInGroup(group, dial, folderId, newFolderName) {
+  const at = placeOf(group.dials, dial);
+  if (!at) return;
+  let list = group.dials;
+  let keep = new Set();
+  if (folderId === NEW_FOLDER) {
+    const folder = { id: uid(), name: String(newFolderName || '').trim() || t('folder'), dials: [] };
+    group.dials.push(folder);
+    list = folder.dials;
+    keep = new Set([folder]); // it is empty for the moment between taking the dial out and putting it in
+  } else if (folderId) {
+    const path = folderPath(group.dials, folderId) || [];
+    keep = new Set(path);
+    list = path.at(-1)?.dials || group.dials;
+  }
+  if (list === at.list) return;
+  at.list.splice(at.index, 1);
+  pruneEmptyFolders(group.dials, keep);
+  list.push(dial);
+}
+
+// Toolbar button or page context menu: add the current page to the chosen group, with a screenshot of it as the
+// thumbnail unless the caller turned that off. A page the group already has, in a folder too, is updated and can be
+// moved instead of getting a second dial. `groupId` as the second argument is the popup's original calling form.
+async function addTabOne(tab, options) {
+  if (typeof options === 'string') options = { groupId: options };
+  options ||= {};
+  if (!tab?.url || !/^https?:/.test(tab.url)) return;
+  const capture = options.capture !== false;
+  const image = capture ? await captureTab(tab).catch(() => '') : '';
   const state = await load();
-  const group = targetGroup(state, groupId ?? state.activeGroup);
+  const group = targetGroup(state, options.groupId ?? state.activeGroup);
+  const title = typeof options.title === 'string' ? options.title.trim() : shortTitle(tab.title);
   const known = dialsOf(group).find((d) => sameUrl(d.url, tab.url));
-  if (!known) addDial(state, group.id, { url: tab.url, title: shortTitle(tab.title), image });
-  else if (image) {
-    known.image = image;
-    delete known.pic; // the picture a synced list or a team still named for it (sync.js)
+  const hasFolder = options.folderId !== undefined;
+  if (!known) {
+    const dial = addDial(state, group.id, { url: tab.url, title, image });
+    if (hasFolder) moveDialInGroup(group, dial, options.folderId, options.newFolderName);
+  } else {
+    known.title = title;
+    if (image) {
+      known.image = image;
+      delete known.pic; // the picture a synced list or a team still named for it (sync.js)
+    }
+    if (hasFolder) moveDialInGroup(group, known, options.folderId, options.newFolderName);
   }
   await save(state);
   chrome.action.setBadgeText({ tabId: tab.id, text: '✓' }).catch(() => {});
@@ -27,11 +93,86 @@ async function addTab(tab, groupId) {
   setTimeout(() => chrome.action.setBadgeText({ tabId: tab.id, text: '' }).catch(() => {}), 1500);
 }
 
+// One add at a time: store.js keeps one `known` set per worker, so two adds that load before either saves would
+// otherwise make the second save treat the first dial as already known and overwrite it.
+let adding = Promise.resolve();
+function addTab(tab, options) {
+  const done = adding.then(() => addTabOne(tab, options));
+  adding = done.catch(() => {});
+  return done;
+}
+
+// Right-click on a page or link: add it to the active group the user can change. The rows are made afresh whenever
+// the service worker is told of an install or browser start; removeAll first keeps a restarted worker from doubling them.
+function contextMenuCall(method, ...args) {
+  return new Promise((resolve, reject) => {
+    let finished = false;
+    const finish = (fn, value) => {
+      if (finished) return;
+      finished = true;
+      fn(value);
+    };
+    try {
+      chrome.contextMenus[method](...args, () => {
+        const error = chrome.runtime.lastError;
+        if (error) finish(reject, new Error(error.message || String(error)));
+        else finish(resolve);
+      });
+    } catch (err) {
+      finish(reject, err);
+    }
+  });
+}
+async function createContextMenus() {
+  if (!chrome.contextMenus) return;
+  await contextMenuCall('removeAll');
+  await contextMenuCall('create', {
+    id: 'tabdial-add-page',
+    title: t('ctxAddPage'),
+    contexts: ['page'],
+    documentUrlPatterns: ['http://*/*', 'https://*/*'],
+  });
+  await contextMenuCall('create', {
+    id: 'tabdial-add-link',
+    title: t('ctxAddLink'),
+    contexts: ['link'],
+    targetUrlPatterns: ['http://*/*', 'https://*/*'],
+  });
+}
+// Install and startup can arrive together after a browser update. Queue the recreate so two workers of this event
+// pair can't interleave removeAll/create and either duplicate an id or remove rows the other just made.
+let contextMenuSetup = Promise.resolve();
+function setupContextMenus() {
+  contextMenuSetup = contextMenuSetup.then(() => createContextMenus().catch((err) => console.error('Context menu setup failed', err)));
+  return contextMenuSetup;
+}
+function linkTitle(url, selection) {
+  const picked = String(selection || '').trim();
+  if (picked) return picked;
+  try {
+    const link = new URL(url);
+    return `${link.hostname}${link.pathname === '/' ? '' : link.pathname}`;
+  } catch {
+    return url.replace(/^https?:\/\//, '');
+  }
+}
+chrome.contextMenus?.onClicked.addListener(async (info, tab) => {
+  try {
+    if (info.menuItemId === 'tabdial-add-page') await addTab(tab);
+    if (info.menuItemId !== 'tabdial-add-link' || !/^https?:/.test(info.linkUrl || '')) return;
+    await addTab({ id: tab?.id, windowId: tab?.windowId, url: info.linkUrl, title: linkTitle(info.linkUrl, info.selectionText) }, { capture: false });
+  } catch (err) {
+    console.error('Adding from the context menu failed', err);
+  }
+});
+
 // Remember when Tabdial arrived (existing installs count from this update) for the one-time rating prompt,
 // and point uninstalls at a short, optional feedback page. Chrome keeps the uninstall URL across restarts.
 // A new install also opens welcome.html, which says to keep the new tab page when the browser asks.
 chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
+  await setupContextMenus();
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' }).catch(() => {}); // fails in a Firefox where every window is private
+  scheduleWebDav().catch(() => {});
   try {
     const { installedAt } = await chrome.storage.local.get('installedAt');
     if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
@@ -42,13 +183,16 @@ chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
   }
 });
 
-// The daily Google Drive backup (drive.js). The alarm only exists while Drive is connected.
+// The daily Google Drive and WebDAV backups (drive.js, webdav.js). Each alarm only exists while its backup is connected.
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === 'drive') backUpIfDue().catch((err) => console.error('Drive backup failed', err));
+  if (alarm.name === 'webdav') backUpWebDavIfDue().catch((err) => console.error('WebDAV backup failed', err));
   if (alarm.name.startsWith(REMIND)) remind(alarm.name).catch((err) => console.error('To-do reminder failed', err));
 });
-chrome.runtime.onStartup.addListener(() => {
+chrome.runtime.onStartup.addListener(async () => {
+  await setupContextMenus();
   scheduleDrive().catch(() => {});
+  scheduleWebDav().catch(() => {});
   planReminders().catch(() => {});
 });
 
@@ -122,13 +266,22 @@ chrome.runtime.onMessageExternal?.addListener((message, sender, respond) => {
   respond({ ok: true });
 });
 
-chrome.runtime.onMessage.addListener(({ addTab: tab, groupId }, sender, respond) => {
+chrome.runtime.onMessage.addListener(({ addTab: tab, ...options }, sender, respond) => {
   if (!tab) return;
-  addTab(tab, groupId).catch((err) => {
+  addTab(tab, options).catch((err) => {
     console.error('Adding the page failed', err);
     chrome.action.setBadgeText({ tabId: tab.id, text: '!' }).catch(() => {});
   }).then(respond);
   return true; // the popup waits for the answer before it closes
+});
+
+// "Get sharper icons" (hires.js): the asks of a dial's site run here, not on the new tab page — a fetch a page
+// makes lets Chromium preload whatever the response's Link header names, with the site's cookies; a service
+// worker's fetch preloads nothing. The page rasterizes an SVG answer itself (a worker has no Image).
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (typeof message?.siteIcon !== 'string' || sender.id !== chrome.runtime.id) return;
+  siteIcon(message.siteIcon).then((icon) => respond({ icon }), () => respond({ icon: '' }));
+  return true; // the answer goes when the icon comes back (or doesn't)
 });
 // Unpacked builds only (store installs get an update_url): lets the e2e test drive the toolbar path.
 if (!chrome.runtime.getManifest().update_url) globalThis.addTab = addTab;

@@ -11,473 +11,1862 @@
     "message": "Diese Seite zu Tabdial hinzufügen",
     "description": "Tooltip of the toolbar button that adds the current page."
   },
-
-  "tabTitle": { "message": "Neuer Tab", "description": "Browser tab title of the new tab page. Use the browser's own name for a new tab." },
-  "groups": { "message": "Gruppen", "description": "Screen reader name of the group tabs at the top." },
-  "newGroup": { "message": "Neue Gruppe", "description": "Button and dialog title for creating a group of dials." },
-  "renameGroup": { "message": "Gruppe umbenennen", "description": "Dialog title." },
-  "renameHint": { "message": "Doppelklick zum Umbenennen, Rechtsklick für mehr", "description": "Tooltip on a group tab." },
-  "settings": { "message": "Einstellungen" },
-  "speedDials": { "message": "Schnellwahl", "description": "Screen reader name of the grid of sites." },
-  "defaultGroup": { "message": "Start", "description": "Name of the first group, made on install." },
-  "importedGroup": { "message": "Importiert", "description": "Name for an imported group that had no name." },
-  "importedPage": { "message": "Seite $1" },
-
-  "welcomeTitle": { "message": "Ihre Lieblingswebsites, nur einen Klick entfernt", "description": "Heading on the empty new tab page right after install." },
-  "welcomeText": { "message": "Beginnen Sie mit Ihren meistbesuchten Websites, fügen Sie eigene hinzu oder übernehmen Sie Ihre Kacheln aus einer anderen Speed-Dial-Erweiterung." },
-  "emptyGroupTitle": { "message": "Diese Gruppe ist leer" },
-  "emptyGroupText": { "message": "Fügen Sie Ihre Lieblingswebsites hinzu oder ziehen Sie Kacheln aus einer anderen Gruppe auf den Tab dieser Gruppe." },
-  "addYourMostVisited": { "message": "Ihre meistbesuchten Websites hinzufügen", "description": "Main button on the empty page." },
-  "addSite": { "message": "Website hinzufügen", "description": "Button and empty tile that open the dialog for adding a dial." },
-  "importFromOther": { "message": "Aus einer anderen Speed-Dial-Erweiterung importieren", "description": "Link on the empty page that opens the import settings." },
-
-  "addDial": { "message": "Kachel hinzufügen", "description": "Dialog title. A dial is one site tile on the page." },
-  "editDial": { "message": "Kachel bearbeiten", "description": "Dialog title." },
-  "edit": { "message": "Bearbeiten", "description": "Tooltip of the pencil button on a dial." },
-  "editNamed": { "message": "$1 bearbeiten", "description": "Screen reader name of the pencil button. $1 = the dial's title." },
-  "address": { "message": "Adresse", "description": "Field label: the web address of a dial." },
-  "addFromDrawer": { "message": "Oder aus Lesezeichen und Verlauf hinzufügen" },
-  "title": { "message": "Titel", "description": "Field label: the name shown under a dial." },
-  "optional": { "message": "Optional", "description": "Placeholder of the title field." },
-  "thumbnail": { "message": "Vorschaubild", "description": "The picture of a dial." },
-  "uploadImage": { "message": "Bild hochladen" },
-  "pasteImageLink": { "message": "…oder Bildlink einfügen", "description": "Placeholder of the image address field, under the Upload image button." },
-  "imageLink": { "message": "Bildlink" },
-  "removeImage": { "message": "Bild entfernen" },
-  "group": { "message": "Gruppe", "description": "Field label: which group the dial is in." },
-  "folder": { "message": "Ordner", "description": "Name of a new folder; also the label of the folder field when editing a dial and the screen reader name of an open folder." },
-  "folderName": { "message": "Ordnername", "description": "Screen reader label of the name at the top of an open folder, which can be changed there." },
-  "noFolder": { "message": "Keiner", "description": "Choice in the folder field: the dial is in no folder." },
-  "newFolder": { "message": "Neuer Ordner", "description": "Choice in the folder field: a new folder is made for the dial." },
-  "delete": { "message": "Löschen" },
-  "cancel": { "message": "Abbrechen" },
-  "save": { "message": "Speichern" },
-  "name": { "message": "Name", "description": "Field label: the group's name." },
-  "deleteGroup": { "message": "Gruppe löschen" },
-  "confirmDeleteGroup": { "message": "Gruppe „$1“ mit $2 löschen?", "description": "$1 = group name, $2 = a count like \"5 dials\" (nDials)." },
-  "confirmDeleteEmptyGroup": { "message": "Gruppe „$1“ löschen?", "description": "Asked before deleting a group with no dials. $1 = group name." },
-  "invalidUrl": { "message": "Geben Sie eine Webadresse ein, z. B. example.com.", "description": "Shown at the address field. Keep example.com." },
-  "alreadyIn": { "message": "Bereits in „$1“.", "description": "Shown at the address field when the group already has that site. $1 = group name." },
-  "imageUnreadable": { "message": "Dieses Bild konnte nicht gelesen werden." },
-  "saveFailed": { "message": "Ihre Änderung konnte nicht gespeichert werden: $1", "description": "$1 = the browser's error message." },
-
-  "nDials_one": { "message": "$1 Kachel", "description": "Count of dials when the language's plural rule says 'one'. $1 = the number." },
-  "nDials_other": { "message": "$1 Kacheln", "description": "Count of dials for every other number. $1 = the number." },
-  "nGroups_one": { "message": "$1 Gruppe" },
-  "nGroups_other": { "message": "$1 Gruppen" },
-  "nSites_one": { "message": "$1 Website" },
-  "nSites_other": { "message": "$1 Websites" },
-  "nThumbnails_one": { "message": "$1 Vorschaubild" },
-  "nThumbnails_other": { "message": "$1 Vorschaubilder" },
-
-  "ratePrompt": { "message": "Gefällt Ihnen Tabdial? Eine Bewertung hilft anderen, es zu finden." },
-  "rateTabdial": { "message": "Tabdial bewerten" },
-  "close": { "message": "Schließen" },
-
-  "background": { "message": "Hintergrund" },
-  "appearance": { "message": "Darstellung" },
-  "bgDefault": { "message": "Standardhintergrund" },
-  "bgLavender": { "message": "Lavendel-Hintergrund" },
-  "bgMint": { "message": "Mint-Hintergrund" },
-  "bgPeach": { "message": "Pfirsich-Hintergrund" },
-  "bgOcean": { "message": "Ozean-Hintergrund" },
-  "bgNight": { "message": "Nacht-Hintergrund" },
-  "bgLake": { "message": "Foto: Bergsee" },
-  "bgSea": { "message": "Foto: Meer" },
-  "bgFog": { "message": "Foto: Nebelwald" },
-  "bgDunes": { "message": "Foto: Wüstendünen" },
-  "bgAurora": { "message": "Foto: Polarlicht" },
-  "bgStars": { "message": "Foto: Sternenhimmel" },
-  "bgSunset": { "message": "Foto: Berge im Abendlicht" },
-  "bgForest": { "message": "Foto: Kiefernwald" },
-  "pickColor": { "message": "Farbe wählen" },
-  "backgroundColor": { "message": "Hintergrundfarbe" },
-  "uploadBackground": { "message": "Hintergrundbild hochladen" },
-  "dialsPerRow": { "message": "Kacheln pro Reihe" },
-  "searchPlaceholder": { "message": "Ihre Websites oder das Web durchsuchen" },
-  "searchNoMatch": { "message": "Keine Website passt. Drücken Sie Enter, um im Web zu suchen." },
-  "showSearchBox": { "message": "Suchfeld anzeigen" },
-  "dialSize": { "message": "Kachelgröße" },
-  "dialSpacing": { "message": "Abstand" },
-  "roundCorners": { "message": "Abgerundete Ecken" },
-  "titleSize": { "message": "Schriftgröße der Titel" },
-  "showTitles": { "message": "Titel der Kacheln anzeigen" },
-  "font": { "message": "Schriftart" },
-  "fontHint": { "message": "Eine auf diesem Computer installierte Schriftart: auswählen oder den Namen eingeben. Leer ist die Standardschrift." },
-  "theme": { "message": "Design" },
-  "themeBrowser": { "message": "Wie der Browser" },
-  "themeLight": { "message": "Hell" },
-  "themeDark": { "message": "Dunkel" },
-  "layout": { "message": "Layout" },
-  "layoutGrid": { "message": "Raster" },
-  "layoutBoard": { "message": "Board" },
-  "layoutHint": { "message": "Board: Jeder Ordner der Gruppe erscheint geöffnet als Karte, die Seiten außerhalb von Ordnern in einer eigenen Karte." },
-  "showAsIcons": { "message": "Symbole" },
-  "showAsList": { "message": "Liste" },
-  "openFolder": { "message": "Ordner öffnen" },
-  "cardOptions": { "message": "Optionen für $1" },
-
-  "sync": { "message": "Synchronisierung" },
-  "syncLabel": { "message": "Dieselben Kacheln auf meinen anderen Computern nutzen", "description": "Checkbox." },
-  "syncHint": { "message": "Nutzt die Synchronisierung Ihres Browsers und funktioniert daher überall, wo Sie im selben Browser angemeldet sind und die Synchronisierung aktiviert ist. Adressen, Titel, Gruppen und das Aussehen der Seite werden synchronisiert; Vorschaubilder und ein hochgeladener Hintergrund bleiben auf dem jeweiligen Computer." },
-  "syncTooLong": { "message": "Ihre Kacheln und Notizen sind zu lang zum Synchronisieren und werden daher nicht synchronisiert. Entfernen Sie einige, um wieder zu synchronisieren." },
-  "syncUnreadable": { "message": "Die synchronisierte Kachelliste hat ein Format, das Tabdial nicht versteht." },
-  "syncCodeHint": { "message": "Die Synchronisierung eines Browsers endet bei diesem Browser: Die von Chrome erreicht Firefox nie. Ein Synchronisierungscode hält dieselben Kacheln in all Ihren Browsern. Ihre Liste wird auf nexuscortex.dev gespeichert, mit dem Code verschlüsselt, sodass wir sie nicht lesen können. Kostenlos, ohne Konto." },
-  "syncCodeNew": { "message": "Zwischen Browsern synchronisieren" },
-  "syncCodeHave": { "message": "Sie haben schon einen Synchronisierungscode aus einem anderen Browser? Geben Sie ihn hier ein." },
-  "syncCode": { "message": "Synchronisierungscode" },
-  "syncCodeUse": { "message": "Diesen Code verwenden" },
-  "syncCodeOnHint": { "message": "Ihre Kacheln werden mit diesem Code zwischen Browsern synchronisiert. Öffnen Sie in einem anderen Browser die Einstellungen von Tabdial, gehen Sie zu „Synchronisierung“ und geben Sie ihn ein, oder öffnen Sie dort den Link. Wer den Code hat, kann Ihre Kacheln sehen und ändern, und wir können ihn nicht für Sie wiederherstellen: Bewahren Sie eine Kopie an einem sicheren Ort auf." },
-  "copyCode": { "message": "Code kopieren" },
-  "copyLink": { "message": "Link kopieren" },
-  "syncCopied": { "message": "Kopiert. Behalten Sie ihn für sich: Wer ihn hat, kann Ihre Kacheln sehen und ändern." },
-  "syncStopHere": { "message": "In diesem Browser beenden" },
-  "syncStopAll": { "message": "Überall beenden und löschen" },
-  "confirmSyncStopAll": { "message": "Die Synchronisierung zwischen Browsern überall beenden? Die Liste auf nexuscortex.dev wird gelöscht, und Ihre anderen Browser hören auf, sobald sie das nächste Mal einen neuen Tab öffnen. Jeder Browser behält seine Kacheln." },
-  "syncStopped": { "message": "Beendet. Dieser Browser behält seine Kacheln." },
-  "syncCodeOn": { "message": "Dieser Browser wird jetzt mit Ihrem Synchronisierungscode synchronisiert." },
-  "syncCodeInvalid": { "message": "Das ist kein Synchronisierungscode. Ein Synchronisierungscode hat 25 Buchstaben und Ziffern, etwa XXXXX-XXXXX-XXXXX-XXXXX-XXXXX." },
-  "syncCodeUnknown": { "message": "Mit diesem Code wird keine Kachelliste synchronisiert. Vergleichen Sie ihn mit dem Browser, aus dem er stammt." },
-  "confirmSyncCode": { "message": "Diesen Browser mit dem Synchronisierungscode aus diesem Link synchronisieren? Die damit synchronisierten Kacheln kommen zu Ihren hinzu, und wer den Code hat, sieht auch Ihre. Fahren Sie nur fort, wenn es Ihr eigener Code ist." },
-
-  "jump": { "message": "Springen" },
-  "jumpHint": { "message": "Geben Sie in der Adressleiste z und ein Leerzeichen ein, dann ein paar Wörter aus der Adresse oder dem Titel einer Website, und drücken Sie Enter, um direkt dorthin zu gelangen." },
-  "jumpHistory": { "message": "Auch im Browserverlauf suchen" },
-  "jumpHistoryHint": { "message": "Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet." },
-  "jumpHistoryAgain": { "message": "Beim Speichern war „$1“ eingeschaltet. Der Browser fragt auf jedem Computer eigens danach: Schalten Sie es in den Einstellungen wieder ein." },
-  "jumpSearch": { "message": "Im Web nach „$1“ suchen" },
-  "jumpType": { "message": "Geben Sie ein paar Wörter aus der Adresse oder dem Titel einer Website ein" },
-
-  "backups": { "message": "Backups" },
-  "backupsHint": { "message": "Vor der ersten Änderung jedes Tages bewahrt Tabdial eine Kopie Ihrer Kacheln auf diesem Computer auf." },
-  "backupsKept": { "message": "Die letzten $1 Kopien bleiben erhalten; Kopien, die älter als die neuesten $2 sind, enthalten Ihre Kacheln, aber nicht deren Vorschaubilder.", "description": "Follows backupsHint. $1 = 90, $2 = 7." },
-  "noCopies": { "message": "Noch keine Kopien. Die erste wird angelegt, wenn Sie das nächste Mal etwas ändern." },
-  "beforeRestore": { "message": "Vor Ihrer letzten Wiederherstellung", "description": "Label of the backup copy made just before a restore." },
-  "dialsInGroups": { "message": "$1 in $2", "description": "What a backup copy holds. $1 = nDials, $2 = nGroups, e.g. \"12 dials in 3 groups\"." },
-  "restore": { "message": "Wiederherstellen" },
-  "restoreCopy": { "message": "Kopie vom $1 wiederherstellen", "description": "Screen reader name of a Restore button. $1 = a date like \"Fri, Oct 2\"." },
-  "restoreBefore": { "message": "Die Kacheln wiederherstellen, die Sie vor Ihrer letzten Wiederherstellung hatten", "description": "Screen reader name of a Restore button." },
-  "confirmRestoreCopy": { "message": "Ihre Kacheln durch die Kopie vom $1 ersetzen? Ihre aktuellen Kacheln werden aufbewahrt, sodass Sie dies hier rückgängig machen können.", "description": "$1 = a date." },
-  "confirmRestoreBefore": { "message": "Ihre Kacheln durch die ersetzen, die Sie vor Ihrer letzten Wiederherstellung hatten? Ihre aktuellen Kacheln werden aufbewahrt, sodass Sie dies hier rückgängig machen können." },
-  "restoredCopy": { "message": "Kopie vom $1 wiederhergestellt.", "description": "$1 = a date." },
-  "restoredBefore": { "message": "Die Kacheln, die Sie vor Ihrer letzten Wiederherstellung hatten, wurden wiederhergestellt." },
-  "copyGone": { "message": "Diese Kopie ist nicht mehr verfügbar." },
-
-  "unlockPitch": { "message": "Sortieren Sie die Websites einer Gruppe mit KI in die passenden Gruppen, erstellen Sie Teams zum Teilen von Gruppen mit Kollegen und unterstützen Sie die Entwicklung von Tabdial.", "description": "Bold first sentence of the paid unlock offer." },
-  "unlockTerms": { "message": "Einmalig $$9, kein Abo. Nicht zufrieden? Schreiben Sie uns innerhalb von 30 Tagen eine E-Mail und Sie erhalten den vollen Betrag zurück.", "description": "Follows unlockPitch. The price is in US dollars in every language: keep $$9 exactly (it shows as $9)." },
-  "unlockFor": { "message": "Für $$9 freischalten", "description": "Button. Keep $$9 exactly (it shows as $9)." },
-  "terms": { "message": "Bedingungen", "description": "Link to the purchase terms." },
-  "alreadyPaid": { "message": "Ich habe bereits bezahlt" },
-  "alreadyPaidHint": { "message": "Ihre anderen Computer mit aktivierter Chrome-Synchronisierung werden automatisch freigeschaltet. Überall sonst melden Sie sich mit dem Google-Konto an, in dem Ihr Backup liegt." },
-  "signInGoogle": { "message": "Mit Google anmelden" },
-  "licenseHint": { "message": "Oder geben Sie den Lizenzschlüssel ein, der nach der Zahlung angezeigt wurde:" },
-  "licenseKey": { "message": "Lizenzschlüssel" },
-  "unlock": { "message": "Freischalten", "description": "Button next to the license key field." },
-  "unlocked": { "message": "Tabdial ist freigeschaltet. Vielen Dank!" },
-  "paymentServiceError": { "message": "Der Zahlungsdienst antwortete mit $1. Bitte versuchen Sie es später erneut.", "description": "$1 = an HTTP status number." },
-
-  "driveBackup": { "message": "Backup in Google Drive" },
-  "driveIntro": { "message": "Einmal am Tag wird alles (auch Vorschaubilder und Einstellungen) in einer Datei in Ihrem Google Drive gespeichert. Tabdial sieht dort nur die Dateien, die es selbst erstellt." },
-  "driveFound": { "message": "In Ihrem Drive gibt es bereits ein Tabdial-Backup vom $1. Stellen Sie es wieder her, um seine Kacheln und Vorschaubilder hierher zu holen, oder sichern Sie jetzt, um es durch das Backup dieses Computers zu ersetzen.", "description": "$1 = date and time." },
-  "driveFailed": { "message": "Backup in Google Drive ($1). Das letzte Backup ist fehlgeschlagen: $2", "description": "$1 = Google account email, $2 = error message." },
-  "driveDaily": { "message": "Tägliches Backup in Google Drive ($1).", "description": "$1 = Google account email." },
-  "driveDailyLast": { "message": "Tägliches Backup in Google Drive ($1). Letztes Backup: $2.", "description": "$1 = Google account email, $2 = date and time." },
-  "driveConnect": { "message": "Google Drive verbinden" },
-  "driveReconnect": { "message": "Google Drive neu verbinden" },
-  "driveNow": { "message": "Jetzt sichern" },
-  "driveRestore": { "message": "Aus Drive wiederherstellen" },
-  "driveDisconnect": { "message": "Trennen" },
-  "driveConnected": { "message": "Google Drive ist verbunden." },
-  "accountNotPaid": { "message": "Mit diesem Google-Konto ist Tabdial noch nicht freigeschaltet. Verbinden Sie auf dem Computer, auf dem Sie bezahlt haben, einmal Google Drive mit diesem Konto, oder geben Sie den Lizenzschlüssel ein, der nach der Zahlung angezeigt wurde." },
-  "driveBackedUp": { "message": "In Google Drive gesichert." },
-  "driveDisconnected": { "message": "Google Drive wurde getrennt." },
-  "driveRestored": { "message": "$1 und $2 aus Google Drive wiederhergestellt.", "description": "$1 = nDials, $2 = nThumbnails." },
-  "confirmDriveRestore": { "message": "Die hier fehlenden Kacheln und Vorschaubilder aus Ihrem Backup in Google Drive hinzufügen und dessen Hintergrund und Layout übernehmen?" },
-  "confirmDriveDisconnect": { "message": "Keine Backups mehr in Google Drive speichern? Die Backup-Datei bleibt in Ihrem Drive." },
-  "driveNotConnected": { "message": "Google Drive ist nicht verbunden." },
-  "noDriveBackup": { "message": "In Ihrem Google Drive gibt es noch kein Tabdial-Backup." },
-  "driveSignInAgain": { "message": "Google erfordert eine erneute Anmeldung." },
-  "driveAnswered": { "message": "Google Drive antwortete mit $1. Bitte versuchen Sie es später erneut.", "description": "$1 = an HTTP status number." },
-  "googleUnreachable": { "message": "Google war nicht erreichbar ($1). Tabdial versucht es erneut.", "description": "$1 = the browser's error message." },
-  "signInUnfinished": { "message": "Die Google-Anmeldung wurde nicht abgeschlossen: $1", "description": "$1 = the browser's error message." },
-  "signInFailed": { "message": "Die Google-Anmeldung ist fehlgeschlagen ($1).", "description": "$1 = Google's error code, or noAccess." },
-  "noAccess": { "message": "kein Zugriff" },
-
-  "yourData": { "message": "Ihre Daten" },
-  "yourDataHint": { "message": "Exportieren Sie eine Datei, um eine eigene Kopie samt Vorschaubildern zu behalten oder um zu einem anderen Browser umzuziehen." },
-  "export": { "message": "Exportieren" },
-  "importFile": { "message": "Datei importieren" },
-  "addMostVisited": { "message": "Meistbesuchte Websites hinzufügen" },
-  "importFormatsHint": { "message": "Importiert werden Tabdial-Dateien sowie Exportdateien von Speed Dial 2, Group Speed Dial, speed-dial.net und Yet Another Speed Dial sowie der JSON-Export von Toby, die Sicherungsdatei von Infinity New Tab und die Lesezeichen, die Ihr Browser exportiert (eine HTML-Datei).", "description": "Keep the product names as they are." },
-  "guides": { "message": "Schritt-für-Schritt-Anleitungen:", "description": "Followed by links named Speed Dial 2 and FVD Speed Dial." },
-  "fvdPaste": { "message": "Sie wechseln von FVD Speed Dial? Fügen Sie den exportierten Text ein" },
-  "pastedText": { "message": "Exportierten Text einfügen" },
-  "importPasted": { "message": "Eingefügten Text importieren" },
-  "importedAndRestored": { "message": "$1 importiert und $2 wiederhergestellt.", "description": "$1 = nDials, $2 = nThumbnails." },
-  "imported": { "message": "$1 importiert.", "description": "$1 = nDials." },
-  "restoredThumbnails": { "message": "$1 wiederhergestellt.", "description": "$1 = nThumbnails." },
-  "nothingToImport": { "message": "Nichts Neues zu importieren: Diese Kacheln sind bereits vorhanden." },
-  "importUnknown": { "message": "Diese Datei hat kein Format, das Tabdial lesen kann." },
-  "importEncrypted": { "message": "Dieses Backup von Group Speed Dial ist verschlüsselt. Deaktivieren Sie die Verschlüsselung in Group Speed Dial, exportieren Sie erneut und importieren Sie dann." },
-  "addedSites": { "message": "$1 hinzugefügt.", "description": "$1 = nSites." },
-  "mostVisitedAlreadyHere": { "message": "Ihre meistbesuchten Websites sind bereits vorhanden." },
-  "mostVisitedFailed": { "message": "Ihre meistbesuchten Websites konnten nicht hinzugefügt werden: $1", "description": "$1 = the browser's error message." },
-  "done": { "message": "Fertig", "description": "Button that closes Settings." },
-  "howToUse": { "message": "So nutzen Sie Tabdial" },
-  "webBase": { "message": "https://nexuscortex.dev/tabdial/de/" },
-  "sortGroup": { "message": "Diese Gruppe sortieren" },
-  "sortHeading": { "message": "„$1“ sortieren" },
-  "sortAbout": { "message": "Tabdial kann für $1 in „$2“ eine passendere Gruppe vorschlagen. Dazu sendet es deren Websitenamen (etwa example.com) und Titel sowie die Namen Ihrer anderen Gruppen mit einigen ihrer Websitenamen an nexuscortex.dev, das dafür TypeSafe fragt, einen KI-Dienst in den USA. Wir speichern nichts davon. Verschoben wird erst, wenn Sie bestätigen." },
-  "sortContinue": { "message": "Weiter" },
-  "sortWaiting": { "message": "Vorschläge werden abgerufen …" },
-  "sortReview": { "message": "Diese Kacheln passen wohl besser in eine andere Gruppe. Entfernen Sie das Häkchen bei allen, die hier bleiben sollen." },
-  "sortApply": { "message": "Verschieben" },
-  "sortNothing": { "message": "Keine Vorschläge: Keine dieser Kacheln passt eindeutig besser in eine Ihrer anderen Gruppen." },
-  "sortFailed": { "message": "Das Sortieren hat diesmal nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es in einer Minute erneut." },
-
-  "teamUnreachable": { "message": "nexuscortex.dev war nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut." },
-  "teamServiceError": { "message": "nexuscortex.dev antwortete mit $1. Bitte versuchen Sie es in einer Minute erneut." },
-  "teamLinkInvalid": { "message": "Das ist kein Tabdial-Einladungslink. Er beginnt mit https://nexuscortex.dev/tabdial/join/#" },
-  "teamLinkGone": { "message": "Dieser Einladungslink funktioniert nicht mehr. Bitten Sie einen Admin des Teams um den neuen." },
-  "teamNotMember": { "message": "Sie sind nicht mehr in diesem Team." },
-  "teamNotAdmin": { "message": "Das können nur die Admins des Teams." },
-  "teamFrozen": { "message": "Dieses Team ist eingefroren: Die Freischaltung, mit der es erstellt wurde, wurde zurückerstattet, daher kann niemand seine Teamgruppen ändern. Wird die Freischaltung in dem Browser, in dem das Team erstellt wurde, erneut gekauft, ist es nicht mehr eingefroren." },
-  "teamLastAdmin": { "message": "Ein Team braucht einen Admin. Machen Sie zuerst jemand anderen zum Admin oder löschen Sie das Team." },
-  "teamNeedsUnlock": { "message": "Teams erstellen ist in der Freischaltung enthalten. Einem Team beitreten ist kostenlos." },
-  "teamConflict": { "message": "Ein anderer Admin hat gerade $1 geändert. Sie sehen jetzt diese Version; nehmen Sie Ihre Änderung erneut vor." },
-  "teams": { "message": "Teams" },
-  "teamsHint": { "message": "Geben Sie Ihrem Team dieselben Kacheln. Teamgruppen erscheinen bei allen im neuen Tab neben den eigenen Gruppen, und nur die Admins des Teams können sie ändern. Beitreten ist kostenlos und braucht kein Konto. Teamgruppen werden auf nexuscortex.dev gespeichert, verschlüsselt mit einem Schlüssel, den nur der Einladungslink Ihres Teams enthält – wir können sie also nicht lesen. Auch das Vorschaubild einer Teamkachel wird geteilt: Alle Mitglieder sehen das Bild, das ein Admin festlegt, auch den Screenshot einer Seite." },
-  "inviteLink": { "message": "Einladungslink" },
-  "joinTeam": { "message": "Beitreten" },
-  "createTeam": { "message": "Team erstellen" },
-  "createTeamHint": { "message": "Sie werden sein erster Admin. Teilen Sie dann den Einladungslink im Chat Ihres Teams." },
-  "teamName": { "message": "Teamname" },
-  "yourName": { "message": "Ihr Name" },
-  "yourNameHint": { "message": "Die Admins des Teams sehen Sie unter diesem Namen." },
-  "create": { "message": "Erstellen" },
-  "teamCreated": { "message": "$1 ist startklar und hat schon eine erste Teamgruppe. Teilen Sie den Einladungslink unten mit Ihrem Team." },
-  "teamAdmin": { "message": "Admin" },
-  "teamMember": { "message": "Mitglied" },
-  "nTeamGroups_one": { "message": "$1 Teamgruppe" },
-  "nTeamGroups_other": { "message": "$1 Teamgruppen" },
-  "membersAndLink": { "message": "Einladungslink und Mitglieder" },
-  "dailyCopies": { "message": "Tägliche Kopien" },
-  "leaveTeam": { "message": "Verlassen" },
-  "deleteTeam": { "message": "Team löschen" },
-  "confirmLeaveTeam": { "message": "$1 verlassen? Die Teamgruppen verschwinden aus Ihrem neuen Tab. Websites, die Sie in Ihre eigenen Gruppen kopiert haben, bleiben." },
-  "leftTeam": { "message": "Sie haben $1 verlassen." },
-  "confirmDeleteTeam": { "message": "$1 für alle löschen? Die Teamgruppen verschwinden aus dem neuen Tab aller Mitglieder, und das lässt sich nicht rückgängig machen." },
-  "deletedTeam": { "message": "$1 wurde gelöscht." },
-  "copyInviteLink": { "message": "Kopieren" },
-  "inviteLinkCopied": { "message": "Einladungslink kopiert. Teilen Sie ihn nur mit Ihrem Team: Wer ihn hat, kann beitreten und die Teamgruppen sehen." },
-  "replaceLink": { "message": "Link ersetzen" },
-  "confirmReplaceLink": { "message": "Einladungslink ersetzen? Der alte funktioniert dann nicht mehr. Wer schon im Team ist, ist nicht betroffen." },
-  "linkReplaced": { "message": "Der Einladungslink wurde ersetzt. Teilen Sie den neuen, um Leute einzuladen." },
-  "memberJoined": { "message": "beigetreten am $1" },
-  "you": { "message": "Sie" },
-  "makeAdmin": { "message": "Zum Admin machen" },
-  "makeMember": { "message": "Zum Mitglied machen" },
-  "removeMember": { "message": "Entfernen" },
-  "confirmRemoveMember": { "message": "$1 aus dem Team entfernen? Der Einladungslink wird dabei ebenfalls ersetzt, sodass diese Person nicht mit dem alten zurückkommen kann." },
-  "memberRemoved": { "message": "$1 wurde entfernt und der Einladungslink ersetzt: Teilen Sie den neuen mit Ihrem Team." },
-  "teamCopiesHint": { "message": "Die Teamgruppen, wie sie vor der ersten Änderung jedes Tages waren, 30 Tage lang. Wer eine Kopie wiederherstellt, ändert sie für alle." },
-  "noTeamCopies": { "message": "Noch keine Kopien: Bei der ersten Änderung jedes Tages wird eine angelegt." },
-  "confirmRestoreTeamCopy": { "message": "Die Teamgruppen von $2 für alle auf den Stand vom $1 zurücksetzen?" },
-  "teamCopyRestored": { "message": "Die Teamgruppen sind wieder auf dem Stand vom $1. Die Mitglieder erhalten sie, wenn sie das nächste Mal einen neuen Tab öffnen." },
-  "joinHeading": { "message": "$1 beitreten?" },
-  "joinHint": { "message": "Sie sehen die Teamgruppen neben Ihren eigenen Gruppen. Nur die Admins des Teams können sie ändern. Beitreten ist kostenlos und braucht kein Konto." },
-  "alreadyInTeam": { "message": "Sie sind bereits in $1." },
-  "joinedTeam": { "message": "Sie sind $1 beigetreten. Die Teamgruppen stehen nach Ihren eigenen Gruppen." },
-  "teamMark": { "message": "Teamgruppe von $1" },
-  "teamGroupMember": { "message": "Eine Teamgruppe von $1. Nur die Admins des Teams können sie ändern; mit der Kopieren-Schaltfläche einer Website kopieren Sie diese in Ihre eigenen Gruppen." },
-  "teamGroupAdmin": { "message": "Eine Teamgruppe von $1. Was Sie hier ändern, erreicht alle im Team, wenn sie einen neuen Tab öffnen. Das kann bis zu 5 Minuten dauern." },
-  "teamGroupEmpty": { "message": "In dieser Teamgruppe sind noch keine Websites." },
-  "copyToMyGroup": { "message": "In meine Gruppe kopieren" },
-  "copyNamed": { "message": "$1 in meine Gruppe kopieren" },
-  "confirmDeleteTeamGroup": { "message": "Die Teamgruppe „$1“ für alle in $2 löschen?" },
-  "moveLeft": { "message": "Nach links verschieben" },
-  "moveRight": { "message": "Nach rechts verschieben" },
-  "copyToTeam": { "message": "In Team $1 kopieren" },
-  "groupFor": { "message": "Für" },
-  "onlyMe": { "message": "Nur ich" },
-  "bookmarksAndHistory": { "message": "Lesezeichen und Verlauf" },
-  "bookmarks": { "message": "Lesezeichen" },
-  "history": { "message": "Verlauf" },
-  "bookmarksAllow": { "message": "Hier sehen Sie die Lesezeichen Ihres Browsers, um sie zu öffnen oder als Kacheln hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet." },
-  "historyAllow": { "message": "Hier sehen Sie die Seiten, die Sie diese Woche besucht haben, um sie zu öffnen oder als Kacheln hinzuzufügen. Springen sucht dann auch im Browserverlauf. Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet." },
-  "allow": { "message": "Erlauben" },
-  "bookmarksOff": { "message": "Lesezeichen nicht mehr lesen" },
-  "historyOff": { "message": "Verlauf nicht mehr lesen (auch für Springen)" },
-  "addTo": { "message": "Zu „$1“ hinzufügen" },
-  "drawerEmpty": { "message": "Hier ist nichts." },
-  "drawerSearch": { "message": "Lesezeichen und Verlauf durchsuchen" },
-  "notes": { "message": "Notizen" },
-  "newNote": { "message": "Neue Notiz" },
-  "notePlaceholder": { "message": "Schreiben Sie hier, was Sie möchten. Es wird von selbst gespeichert." },
-  "formatting": { "message": "Formatierung" },
-  "bold": { "message": "Fett" },
-  "italic": { "message": "Kursiv" },
-  "underline": { "message": "Unterstrichen" },
-  "strikethrough": { "message": "Durchgestrichen" },
-  "heading": { "message": "Überschrift" },
-  "subheading": { "message": "Zwischenüberschrift" },
-  "bulletList": { "message": "Aufzählung" },
-  "numberedList": { "message": "Nummerierte Liste" },
-  "checklist": { "message": "Checkliste" },
-  "quote": { "message": "Zitat" },
-  "textColor": { "message": "Textfarbe" },
-  "highlight": { "message": "Hervorheben" },
-  "link": { "message": "Link" },
-  "table": { "message": "Tabelle" },
-  "picture": { "message": "Bild" },
-  "clearFormatting": { "message": "Formatierung entfernen" },
-  "addRow": { "message": "+ Zeile" },
-  "addColumn": { "message": "+ Spalte" },
-  "deleteRow": { "message": "− Zeile" },
-  "deleteColumn": { "message": "− Spalte" },
-  "deleteNote": { "message": "Notiz löschen" },
-  "dragToMove": { "message": "Zum Verschieben ziehen", "description": "Tooltip of the bar at the top of a note pinned to the page." },
-  "todos": { "message": "Aufgaben" },
-  "hideTodos": { "message": "Aufgaben ausblenden" },
-  "addTodo": { "message": "Aufgabe hinzufügen" },
-  "doneTodos": { "message": "Erledigt ($1)" },
-  "clearDone": { "message": "Erledigte entfernen" },
-  "confirmClearDone": { "message": "Alle erledigten Aufgaben löschen?" },
-  "deleteTodo": { "message": "Aufgabe löschen" },
-  "dueDate": { "message": "Fälligkeit" },
-  "dueTime": { "message": "Uhrzeit" },
-  "dueNextWeek": { "message": "Nächste Woche" },
-  "duePick": { "message": "Tag wählen" },
-  "dueAddTime": { "message": "Uhrzeit hinzufügen" },
-  "todoOverdue": { "message": "Überfällig" },
-  "todoLater": { "message": "Später" },
-  "todoNoDate": { "message": "Ohne Datum" },
-  "dueHint": { "message": "Tabdial erinnert Sie dann per Benachrichtigung, solange der Browser geöffnet ist." },
-  "removeDue": { "message": "Fälligkeit entfernen" },
-  "todosTooLong": { "message": "Ihre Aufgaben sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit." },
-  "importedTodos": { "message": "Ihre Aufgaben sind auch dabei: $1 (Aufgaben-Knopf oben rechts)." },
-  "nTodos_one": { "message": "$1 Aufgabe" },
-  "nTodos_other": { "message": "$1 Aufgaben" },
-  "confirmDeleteNote": { "message": "Diese Notiz löschen?" },
-  "linkAddress": { "message": "Linkadresse" },
-  "noteSaved": { "message": "Gespeichert" },
-  "notesTooLong": { "message": "Ihre Notizen sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit." },
-  "importedNotes": { "message": "Ihre Notizen sind auch dabei: $1 (oben rechts)." },
-  "nNotes_one": { "message": "$1 Notiz" },
-  "nNotes_other": { "message": "$1 Notizen" },
-  "picturesFull": { "message": "Der Platz für Notizen und Bilder ist voll: Neues bleibt auf diesem Computer. Entferne Notizen, Bilder oder Vorschaubilder, um wieder zu synchronisieren." },
-  "syncUsageBrowser": { "message": "Browser-Synchronisierung: $1 von $2 belegt (Bilder in Notizen laufen nicht darüber)." },
-  "syncUsageCode": { "message": "Platz des Sync-Codes: Liste $1 belegt, Notizen und Bilder $2 von $3." },
-  "select": { "message": "Auswählen" },
-  "selectHint": { "message": "Mehrere auswählen, um sie zu löschen oder zu verschieben" },
-  "selectAll": { "message": "Alle auswählen" },
-  "selectNone": { "message": "Keine auswählen" },
-  "nItems_one": { "message": "$1 Element" },
-  "nItems_other": { "message": "$1 Elemente" },
-  "nSelected_one": { "message": "$1 ausgewählt" },
-  "nSelected_other": { "message": "$1 ausgewählt" },
-  "moveTo": { "message": "Verschieben nach …" },
-  "newGroupDots": { "message": "Neue Gruppe …" },
-  "putInFolder": { "message": "In Ordner legen …" },
-  "takeOutOfFolder": { "message": "Aus dem Ordner nehmen" },
-  "undo": { "message": "Rückgängig" },
-  "deletedItems": { "message": "$1 gelöscht." },
-  "deletedNamed": { "message": "„$1“ gelöscht." },
-  "movedItems": { "message": "$1 nach „$2“ verschoben." },
-  "keptItems": { "message": "Schon in „$2“, daher nicht verschoben: $1." },
-  "putIntoFolder": { "message": "$1 in „$2“ gelegt." },
-  "tookOutOfFolder": { "message": "$1 aus „$2“ genommen." },
-  "installedTitle": { "message": "Tabdial ist installiert" },
-  "installedText": { "message": "Tabdial ist jetzt Ihre Seite für neue Tabs: Drücken Sie $1, um einen zu öffnen. Ihre Startseite bleibt, wie sie ist." },
-  "installedAskTitle": { "message": "Wenn Ihr Browser fragt, ob er sie zurücksetzen soll" },
-  "chromeAskTitle": { "message": "Wieder zu Google wechseln?", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "Beibehalten", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "Änderung rückgängig machen", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "Änderungen beibehalten", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "Einstellungen wiederherstellen", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "Änderungen beibehalten", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“. „$2“ schaltet Tabdial aus.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“.", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "Wenn Edge meldet, dass Tabdial deaktiviert wurde, klicken Sie auf „$1“.", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "Aktivieren", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "Hier klicken", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "Schaltet Tabdial aus", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "Beginnen Sie mit Ihren meistbesuchten Websites, damit sie schon auf Ihrem ersten neuen Tab bereitstehen.", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "Es wurde nichts hinzugefügt: Tabdial braucht Ihre Zustimmung, um Ihre meistbesuchten Websites zu lesen.", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "Ihr Browser hat noch keine meistbesuchten Websites.", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "Neuen Tab öffnen" },
-  "installedPrivateTitle": { "message": "Private Fenster" },
-  "installedPrivateText": { "message": "Firefox führt Erweiterungen in privaten Fenstern nur aus, wenn Sie es erlauben: about:addons > Tabdial > „In privaten Fenstern ausführen“ > „Erlauben“. Steht Firefox auf „Chronik niemals anlegen“, ist jedes Fenster privat." },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "Foto des Tages (Wikimedia Commons)" },
-  "showWeather": { "message": "Wetter anzeigen" },
-  "placePlaceholder": { "message": "Stadt oder Ort" },
-  "placeFind": { "message": "Suchen" },
-  "placeNow": { "message": "Wetter für $1" },
-  "placeNone": { "message": "Suche deine Stadt oder deinen Ort und wähle ihn aus." },
-  "placeSearching": { "message": "Suche läuft…" },
-  "placeNotFound": { "message": "Kein Ort mit diesem Namen gefunden." },
-  "placeFailed": { "message": "Die Suche hat nicht geklappt. Prüfe die Verbindung und versuche es erneut." },
-  "tempUnit": { "message": "Temperatur" },
-  "tempUnitAuto": { "message": "Automatisch" },
-  "weatherHint": { "message": "Was du eingibst und später die Lage des Ortes gehen an nexuscortex.dev, das OpenStreetMap und MET Norway fragt. Sonst geht nichts über dich mit." },
-  "weatherBy": { "message": "Vorhersage von MET Norway auf yr.no" },
-  "photoBy": { "message": "von $1" },
-
-  "bgLiveClouds": { "message": "Wolken über der Wüste" },
-  "bgLiveSky": { "message": "Ziehende Wolken" },
-  "bgLiveOcean": { "message": "Stürmische See" },
-  "bgLiveBeach": { "message": "Wellen am schwarzen Strand" },
-  "bgLiveFalls": { "message": "Wasserfall" },
-  "bgLiveAurora": { "message": "Nordlichter" },
-  "liveHint": { "message": "Bewegte Hintergründe: einmal heruntergeladen, dann laufen sie von diesem Computer. Sie brauchen etwas mehr Akku." },
-  "bgLoading": { "message": "Bewegter Hintergrund wird geladen" },
-  "uploadVideo": { "message": "Eigenes Video" },
-  "videoTooBig": { "message": "Das Video ist zu groß. Wählen Sie eines unter 60 MB." },
-  "videoUnreadable": { "message": "Dieses Video lässt sich hier nicht abspielen. Versuchen Sie eine MP4- oder WebM-Datei." },
-  "liveFailed": { "message": "Der bewegte Hintergrund konnte nicht geladen werden. Prüfen Sie die Verbindung und wählen Sie ihn erneut." },
-  "extensions": { "message": "Erweiterungen" },
-  "extensionsAllow": { "message": "Damit Ihre anderen Erweiterungen hier erscheinen und Sie sie ein- oder ausschalten, ihre Optionen öffnen oder sie entfernen können, braucht Tabdial die Erlaubnis, Erweiterungen zu verwalten. Die Liste bleibt auf diesem Computer." },
-  "extensionsOff": { "message": "Erweiterungen nicht mehr verwalten" },
-  "extensionOptions": { "message": "Optionen" },
-  "extensionOn": { "message": "An" },
-  "extensionOff": { "message": "Aus" },
-  "extensionSwitch": { "message": "An oder aus" },
-  "extensionRemove": { "message": "Entfernen" },
-  "extensionTheme": { "message": "Theme" },
-  "rateLater": {"message": "Später", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "Schalten Sie das Wetter ein"},
-  "catWork": {"message": "Arbeit", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "Entwicklung", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "Video", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "Sozial", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "Nachrichten", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "Einkaufen", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "Finanzen", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "Lesen", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "Kostenlose Vorschau"},
-  "sortPreviewNote": {"message": "Wenn eine Gruppe über mehr als 30 Websites verfügt, werden in der kostenlosen Vorschau nur die ersten 30 angezeigt."},
-  "sortSingleNote": {"message": "Wenn Sie nur eine Gruppe haben, schlägt Tabdial stattdessen neue Gruppen für gängige Themen vor."},
-  "sortPreviewReview": {"message": "Das schlägt „Sortieren“ vor. Schalten Sie Tabdial frei, um Vorschläge wie diese mit einem Klick anzuwenden."},
-  "sortPreviewUsed": {"message": "Die kostenlosen Vorschauen für diese Woche sind aufgebraucht. Entsperren, um zu sortieren, wann immer Sie möchten."},
-  "sortReviewCategories": {"message": "Diese Websites scheinen zu diesen neuen Gruppen zu passen. Deaktivieren Sie alle Einträge, die Sie hier belassen möchten."},
-  "sortNothingCategories": {"message": "Keine Vorschläge: Keine dieser Websites passt eindeutig in eine der Kategoriegruppen."},
-  "popupCantAdd": {"message": "Diese Seite kann keine Kachel sein. Öffnen Sie eine Website und klicken Sie erneut auf Tabdial."},
-  "popupOpenTabdial": {"message": "Tabdial öffnen"},
-  "popupAdded": {"message": "Zu $1 hinzugefügt", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Ohne die Freischaltung können Sie „Sortieren“ zweimal pro Woche in der Vorschau testen."},
-  "noteSearch": {"message": "Notizen durchsuchen"},
-  "notesNoMatch": {"message": "Keine passenden Notizen."},
-  "pinNote": {"message": "Notiz anheften"},
-  "unpinNote": {"message": "Notiz lösen"},
-  "dueRepeat": {"message": "Wiederholen"},
-  "repeatNone": {"message": "Nie"},
-  "repeatDaily": {"message": "Täglich"},
-  "repeatWeekly": {"message": "Wöchentlich"},
-  "repeatMonthly": {"message": "Monatlich"},
-  "todoRepeated": {"message": "Auf nächsten Termin verschoben ($1)."},
-  "extensionsFirefoxNote": {"message": "Firefox erlaubt Tabdial hier nur den Wechsel von Themes. Öffne about:addons, um andere Erweiterungen zu aktivieren, deaktivieren oder entfernen."},
-  "sortIncludeFolders": {"message": "Kacheln in Ordnern einbeziehen"},
-  "sortAllowNew": {"message": "Neue Gruppen vorschlagen, wenn keine passt"}
+  "tabTitle": {
+    "message": "Neuer Tab",
+    "description": "Browser tab title of the new tab page. Use the browser's own name for a new tab."
+  },
+  "groups": {
+    "message": "Gruppen",
+    "description": "Screen reader name of the group tabs at the top."
+  },
+  "newGroup": {
+    "message": "Neue Gruppe",
+    "description": "Button and dialog title for creating a group of dials."
+  },
+  "renameGroup": {
+    "message": "Gruppe umbenennen",
+    "description": "Dialog title."
+  },
+  "renameHint": {
+    "message": "Doppelklick zum Umbenennen, Rechtsklick für mehr",
+    "description": "Tooltip on a group tab."
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "speedDials": {
+    "message": "Schnellwahl",
+    "description": "Screen reader name of the grid of sites."
+  },
+  "defaultGroup": {
+    "message": "Start",
+    "description": "Name of the first group, made on install."
+  },
+  "importedGroup": {
+    "message": "Importiert",
+    "description": "Name for an imported group that had no name."
+  },
+  "importedPage": {
+    "message": "Seite $1"
+  },
+  "welcomeTitle": {
+    "message": "Ihre Lieblingswebsites, nur einen Klick entfernt",
+    "description": "Heading on the empty new tab page right after install."
+  },
+  "welcomeText": {
+    "message": "Beginnen Sie mit Ihren meistbesuchten Websites, fügen Sie eigene hinzu oder übernehmen Sie Ihre Kacheln aus einer anderen Speed-Dial-Erweiterung."
+  },
+  "emptyGroupTitle": {
+    "message": "Diese Gruppe ist leer"
+  },
+  "emptyGroupText": {
+    "message": "Fügen Sie Ihre Lieblingswebsites hinzu oder ziehen Sie Kacheln aus einer anderen Gruppe auf den Tab dieser Gruppe."
+  },
+  "addYourMostVisited": {
+    "message": "Ihre meistbesuchten Websites hinzufügen",
+    "description": "Main button on the empty page."
+  },
+  "addSite": {
+    "message": "Website hinzufügen",
+    "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "importFromOther": {
+    "message": "Aus einer anderen Speed-Dial-Erweiterung importieren",
+    "description": "Link on the empty page that opens the import settings."
+  },
+  "addDial": {
+    "message": "Kachel hinzufügen",
+    "description": "Dialog title. A dial is one site tile on the page."
+  },
+  "editDial": {
+    "message": "Kachel bearbeiten",
+    "description": "Dialog title."
+  },
+  "edit": {
+    "message": "Bearbeiten",
+    "description": "Tooltip of the pencil button on a dial."
+  },
+  "editNamed": {
+    "message": "$1 bearbeiten",
+    "description": "Screen reader name of the pencil button. $1 = the dial's title."
+  },
+  "address": {
+    "message": "Adresse",
+    "description": "Field label: the web address of a dial."
+  },
+  "addFromDrawer": {
+    "message": "Oder aus Lesezeichen und Verlauf hinzufügen"
+  },
+  "title": {
+    "message": "Titel",
+    "description": "Field label: the name shown under a dial."
+  },
+  "optional": {
+    "message": "Optional",
+    "description": "Placeholder of the title field."
+  },
+  "thumbnail": {
+    "message": "Vorschaubild",
+    "description": "The picture of a dial."
+  },
+  "uploadImage": {
+    "message": "Bild hochladen"
+  },
+  "pasteImageLink": {
+    "message": "…oder Bildlink einfügen",
+    "description": "Placeholder of the image address field, under the Upload image button."
+  },
+  "imageLink": {
+    "message": "Bildlink"
+  },
+  "removeImage": {
+    "message": "Bild entfernen"
+  },
+  "group": {
+    "message": "Gruppe",
+    "description": "Field label: which group the dial is in."
+  },
+  "folder": {
+    "message": "Ordner",
+    "description": "Name of a new folder; also the label of the folder field when editing a dial and the screen reader name of an open folder."
+  },
+  "folderName": {
+    "message": "Ordnername",
+    "description": "Screen reader label of the name at the top of an open folder, which can be changed there."
+  },
+  "noFolder": {
+    "message": "Keiner",
+    "description": "Choice in the folder field: the dial is in no folder."
+  },
+  "newFolder": {
+    "message": "Neuer Ordner",
+    "description": "Choice in the folder field: a new folder is made for the dial."
+  },
+  "moreOptions": {
+    "message": "Weitere Optionen",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "name": {
+    "message": "Name",
+    "description": "Field label: the group's name."
+  },
+  "deleteGroup": {
+    "message": "Gruppe löschen"
+  },
+  "confirmDeleteGroup": {
+    "message": "Gruppe „$1“ mit $2 löschen?",
+    "description": "$1 = group name, $2 = a count like \"5 dials\" (nDials)."
+  },
+  "confirmDeleteEmptyGroup": {
+    "message": "Gruppe „$1“ löschen?",
+    "description": "Asked before deleting a group with no dials. $1 = group name."
+  },
+  "invalidUrl": {
+    "message": "Geben Sie eine Webadresse ein, z. B. example.com.",
+    "description": "Shown at the address field. Keep example.com."
+  },
+  "alreadyIn": {
+    "message": "Bereits in „$1“.",
+    "description": "Shown at the address field when the group already has that site. $1 = group name."
+  },
+  "imageUnreadable": {
+    "message": "Dieses Bild konnte nicht gelesen werden."
+  },
+  "saveFailed": {
+    "message": "Ihre Änderung konnte nicht gespeichert werden: $1",
+    "description": "$1 = the browser's error message."
+  },
+  "nDials_one": {
+    "message": "$1 Kachel",
+    "description": "Count of dials when the language's plural rule says 'one'. $1 = the number."
+  },
+  "nDials_other": {
+    "message": "$1 Kacheln",
+    "description": "Count of dials for every other number. $1 = the number."
+  },
+  "nGroups_one": {
+    "message": "$1 Gruppe"
+  },
+  "nGroups_other": {
+    "message": "$1 Gruppen"
+  },
+  "nSites_one": {
+    "message": "$1 Website"
+  },
+  "nSites_other": {
+    "message": "$1 Websites"
+  },
+  "nThumbnails_one": {
+    "message": "$1 Vorschaubild"
+  },
+  "nThumbnails_other": {
+    "message": "$1 Vorschaubilder"
+  },
+  "ratePrompt": {
+    "message": "Gefällt Ihnen Tabdial? Eine Bewertung hilft anderen, es zu finden."
+  },
+  "rateTabdial": {
+    "message": "Tabdial bewerten"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "background": {
+    "message": "Hintergrund"
+  },
+  "appearance": {
+    "message": "Darstellung"
+  },
+  "bgDefault": {
+    "message": "Standardhintergrund"
+  },
+  "bgLake": {
+    "message": "Foto: Bergsee"
+  },
+  "bgSea": {
+    "message": "Foto: Meer"
+  },
+  "bgFog": {
+    "message": "Foto: Nebelwald"
+  },
+  "bgDunes": {
+    "message": "Foto: Wüstendünen"
+  },
+  "bgAurora": {
+    "message": "Foto: Polarlicht"
+  },
+  "bgStars": {
+    "message": "Foto: Sternenhimmel"
+  },
+  "bgSunset": {
+    "message": "Foto: Berge im Abendlicht"
+  },
+  "bgForest": {
+    "message": "Foto: Kiefernwald"
+  },
+  "pickColor": {
+    "message": "Farbe wählen"
+  },
+  "backgroundColor": {
+    "message": "Hintergrundfarbe"
+  },
+  "uploadBackground": {
+    "message": "Hintergrundbild hochladen"
+  },
+  "dialsPerRow": {
+    "message": "Kacheln pro Reihe"
+  },
+  "searchPlaceholder": {
+    "message": "Ihre Websites oder das Web durchsuchen"
+  },
+  "searchNoMatch": {
+    "message": "Keine Website passt. Drücken Sie Enter, um im Web zu suchen."
+  },
+  "searchEngineChoose": {
+    "message": "Suchmaschine wählen"
+  },
+  "searchEngineDefault": {
+    "message": "Browser-Standard"
+  },
+  "searchWith": {
+    "message": "Mit $1 suchen"
+  },
+  "searchNoMatchEngine": {
+    "message": "Keine Website passt. Drücken Sie Enter, um mit $1 zu suchen."
+  },
+  "searchEngineAdd": {
+    "message": "Suchmaschine hinzufügen"
+  },
+  "searchEngineUrl": {
+    "message": "Such-URL (%s für Suchbegriff)"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "Geben Sie eine http://- oder https://-Adresse mit %s ein."
+  },
+  "searchEngineRemove": {
+    "message": "$1 entfernen"
+  },
+  "showSearchBox": {
+    "message": "Suchfeld anzeigen"
+  },
+  "openInNewTab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "openDialsInNewTab": {
+    "message": "Websites in neuem Tab öffnen"
+  },
+  "showClock": {
+    "message": "Uhr anzeigen"
+  },
+  "clockFormat": {
+    "message": "Zeitformat"
+  },
+  "clock12": {
+    "message": "12-Stunden"
+  },
+  "clock24": {
+    "message": "24-Stunden"
+  },
+  "linkCopied": {
+    "message": "Link kopiert."
+  },
+  "moveToGroup": {
+    "message": "Nach $1 verschieben"
+  },
+  "openAll": {
+    "message": "Alle öffnen ($1)"
+  },
+  "confirmOpenAll": {
+    "message": "Alle $1 in neuen Tabs öffnen?"
+  },
+  "renameFolder": {
+    "message": "Ordner umbenennen"
+  },
+  "deleteFolder": {
+    "message": "Ordner löschen"
+  },
+  "dialSize": {
+    "message": "Kachelgröße"
+  },
+  "dialSpacing": {
+    "message": "Abstand"
+  },
+  "roundCorners": {
+    "message": "Abgerundete Ecken"
+  },
+  "titleSize": {
+    "message": "Schriftgröße der Titel"
+  },
+  "showTitles": {
+    "message": "Titel der Kacheln anzeigen"
+  },
+  "font": {
+    "message": "Schriftart"
+  },
+  "fontHint": {
+    "message": "Eine auf diesem Computer installierte Schriftart: auswählen oder den Namen eingeben. Leer ist die Standardschrift."
+  },
+  "theme": {
+    "message": "Design"
+  },
+  "themeBrowser": {
+    "message": "Wie der Browser"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutGrid": {
+    "message": "Raster"
+  },
+  "layoutBoard": {
+    "message": "Board"
+  },
+  "layoutHint": {
+    "message": "Board: Jeder Ordner der Gruppe erscheint geöffnet als Karte, die Seiten außerhalb von Ordnern in einer eigenen Karte."
+  },
+  "showAsIcons": {
+    "message": "Symbole"
+  },
+  "showAsList": {
+    "message": "Liste"
+  },
+  "openFolder": {
+    "message": "Ordner öffnen"
+  },
+  "cardOptions": {
+    "message": "Optionen für $1"
+  },
+  "sync": {
+    "message": "Synchronisierung"
+  },
+  "syncLabel": {
+    "message": "Dieselben Kacheln auf meinen anderen Computern nutzen",
+    "description": "Checkbox."
+  },
+  "syncHint": {
+    "message": "Nutzt die Synchronisierung Ihres Browsers und funktioniert daher überall, wo Sie im selben Browser angemeldet sind und die Synchronisierung aktiviert ist. Adressen, Titel, Gruppen und das Aussehen der Seite werden synchronisiert; Vorschaubilder und ein hochgeladener Hintergrund bleiben auf dem jeweiligen Computer."
+  },
+  "syncTooLong": {
+    "message": "Ihre Kacheln und Notizen sind zu lang zum Synchronisieren und werden daher nicht synchronisiert. Entfernen Sie einige, um wieder zu synchronisieren."
+  },
+  "syncUnreadable": {
+    "message": "Die synchronisierte Kachelliste hat ein Format, das Tabdial nicht versteht."
+  },
+  "syncCodeHint": {
+    "message": "Die Synchronisierung eines Browsers endet bei diesem Browser: Die von Chrome erreicht Firefox nie. Ein Synchronisierungscode hält dieselben Kacheln in all Ihren Browsern. Ihre Liste wird auf nexuscortex.dev gespeichert, mit dem Code verschlüsselt, sodass wir sie nicht lesen können. Kostenlos, ohne Konto."
+  },
+  "syncCodeNew": {
+    "message": "Zwischen Browsern synchronisieren"
+  },
+  "syncCodeHave": {
+    "message": "Sie haben schon einen Synchronisierungscode aus einem anderen Browser? Geben Sie ihn hier ein."
+  },
+  "syncCode": {
+    "message": "Synchronisierungscode"
+  },
+  "syncCodeUse": {
+    "message": "Diesen Code verwenden"
+  },
+  "syncCodeOnHint": {
+    "message": "Ihre Kacheln werden mit diesem Code zwischen Browsern synchronisiert. Öffnen Sie in einem anderen Browser die Einstellungen von Tabdial, gehen Sie zu „Synchronisierung“ und geben Sie ihn ein, oder öffnen Sie dort den Link. Wer den Code hat, kann Ihre Kacheln sehen und ändern, und wir können ihn nicht für Sie wiederherstellen: Bewahren Sie eine Kopie an einem sicheren Ort auf."
+  },
+  "copyCode": {
+    "message": "Code kopieren"
+  },
+  "copyLink": {
+    "message": "Link kopieren"
+  },
+  "syncCopied": {
+    "message": "Kopiert. Behalten Sie ihn für sich: Wer ihn hat, kann Ihre Kacheln sehen und ändern."
+  },
+  "syncStopHere": {
+    "message": "In diesem Browser beenden"
+  },
+  "syncStopAll": {
+    "message": "Überall beenden und löschen"
+  },
+  "confirmSyncStopAll": {
+    "message": "Die Synchronisierung zwischen Browsern überall beenden? Die Liste auf nexuscortex.dev wird gelöscht, und Ihre anderen Browser hören auf, sobald sie das nächste Mal einen neuen Tab öffnen. Jeder Browser behält seine Kacheln."
+  },
+  "syncStopped": {
+    "message": "Beendet. Dieser Browser behält seine Kacheln."
+  },
+  "syncCodeOn": {
+    "message": "Dieser Browser wird jetzt mit Ihrem Synchronisierungscode synchronisiert."
+  },
+  "syncCodeInvalid": {
+    "message": "Das ist kein Synchronisierungscode. Ein Synchronisierungscode hat 25 Buchstaben und Ziffern, etwa XXXXX-XXXXX-XXXXX-XXXXX-XXXXX."
+  },
+  "syncCodeUnknown": {
+    "message": "Mit diesem Code wird keine Kachelliste synchronisiert. Vergleichen Sie ihn mit dem Browser, aus dem er stammt."
+  },
+  "confirmSyncCode": {
+    "message": "Diesen Browser mit dem Synchronisierungscode aus diesem Link synchronisieren? Die damit synchronisierten Kacheln kommen zu Ihren hinzu, und wer den Code hat, sieht auch Ihre. Fahren Sie nur fort, wenn es Ihr eigener Code ist."
+  },
+  "jump": {
+    "message": "Springen"
+  },
+  "jumpHint": {
+    "message": "Geben Sie in der Adressleiste z und ein Leerzeichen ein, dann ein paar Wörter aus der Adresse oder dem Titel einer Website, und drücken Sie Enter, um direkt dorthin zu gelangen."
+  },
+  "jumpHistory": {
+    "message": "Auch im Browserverlauf suchen"
+  },
+  "jumpHistoryHint": {
+    "message": "Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet."
+  },
+  "jumpHistoryAgain": {
+    "message": "Beim Speichern war „$1“ eingeschaltet. Der Browser fragt auf jedem Computer eigens danach: Schalten Sie es in den Einstellungen wieder ein."
+  },
+  "jumpSearch": {
+    "message": "Im Web nach „$1“ suchen"
+  },
+  "jumpType": {
+    "message": "Geben Sie ein paar Wörter aus der Adresse oder dem Titel einer Website ein"
+  },
+  "backups": {
+    "message": "Backups"
+  },
+  "backupsHint": {
+    "message": "Vor der ersten Änderung jedes Tages bewahrt Tabdial eine Kopie Ihrer Kacheln auf diesem Computer auf."
+  },
+  "backupsKept": {
+    "message": "Die letzten $1 Kopien bleiben erhalten; Kopien, die älter als die neuesten $2 sind, enthalten Ihre Kacheln, aber nicht deren Vorschaubilder.",
+    "description": "Follows backupsHint. $1 = 90, $2 = 7."
+  },
+  "noCopies": {
+    "message": "Noch keine Kopien. Die erste wird angelegt, wenn Sie das nächste Mal etwas ändern."
+  },
+  "beforeRestore": {
+    "message": "Vor Ihrer letzten Wiederherstellung",
+    "description": "Label of the backup copy made just before a restore."
+  },
+  "dialsInGroups": {
+    "message": "$1 in $2",
+    "description": "What a backup copy holds. $1 = nDials, $2 = nGroups, e.g. \"12 dials in 3 groups\"."
+  },
+  "restore": {
+    "message": "Wiederherstellen"
+  },
+  "restoreCopy": {
+    "message": "Kopie vom $1 wiederherstellen",
+    "description": "Screen reader name of a Restore button. $1 = a date like \"Fri, Oct 2\"."
+  },
+  "restoreBefore": {
+    "message": "Die Kacheln wiederherstellen, die Sie vor Ihrer letzten Wiederherstellung hatten",
+    "description": "Screen reader name of a Restore button."
+  },
+  "confirmRestoreCopy": {
+    "message": "Ihre Kacheln durch die Kopie vom $1 ersetzen? Ihre aktuellen Kacheln werden aufbewahrt, sodass Sie dies hier rückgängig machen können.",
+    "description": "$1 = a date."
+  },
+  "confirmRestoreBefore": {
+    "message": "Ihre Kacheln durch die ersetzen, die Sie vor Ihrer letzten Wiederherstellung hatten? Ihre aktuellen Kacheln werden aufbewahrt, sodass Sie dies hier rückgängig machen können."
+  },
+  "restoredCopy": {
+    "message": "Kopie vom $1 wiederhergestellt.",
+    "description": "$1 = a date."
+  },
+  "restoredBefore": {
+    "message": "Die Kacheln, die Sie vor Ihrer letzten Wiederherstellung hatten, wurden wiederhergestellt."
+  },
+  "copyGone": {
+    "message": "Diese Kopie ist nicht mehr verfügbar."
+  },
+  "unlockPitch": {
+    "message": "Sortieren Sie die Websites einer Gruppe mit KI in die passenden Gruppen, erstellen Sie Teams zum Teilen von Gruppen mit Kollegen und unterstützen Sie die Entwicklung von Tabdial.",
+    "description": "Bold first sentence of the paid unlock offer."
+  },
+  "unlockTerms": {
+    "message": "Einmalig $$9, kein Abo. Nicht zufrieden? Schreiben Sie uns innerhalb von 30 Tagen eine E-Mail und Sie erhalten den vollen Betrag zurück.",
+    "description": "Follows unlockPitch. The price is in US dollars in every language: keep $$9 exactly (it shows as $9)."
+  },
+  "unlockFor": {
+    "message": "Für $$9 freischalten",
+    "description": "Button. Keep $$9 exactly (it shows as $9)."
+  },
+  "terms": {
+    "message": "Bedingungen",
+    "description": "Link to the purchase terms."
+  },
+  "alreadyPaid": {
+    "message": "Ich habe bereits bezahlt"
+  },
+  "alreadyPaidHint": {
+    "message": "Ihre anderen Computer mit aktivierter Chrome-Synchronisierung werden automatisch freigeschaltet. Überall sonst melden Sie sich mit dem Google-Konto an, in dem Ihr Backup liegt."
+  },
+  "signInGoogle": {
+    "message": "Mit Google anmelden"
+  },
+  "licenseHint": {
+    "message": "Oder geben Sie den Lizenzschlüssel ein, der nach der Zahlung angezeigt wurde:"
+  },
+  "licenseKey": {
+    "message": "Lizenzschlüssel"
+  },
+  "unlock": {
+    "message": "Freischalten",
+    "description": "Button next to the license key field."
+  },
+  "unlocked": {
+    "message": "Tabdial ist freigeschaltet. Vielen Dank!"
+  },
+  "paymentServiceError": {
+    "message": "Der Zahlungsdienst antwortete mit $1. Bitte versuchen Sie es später erneut.",
+    "description": "$1 = an HTTP status number."
+  },
+  "driveBackup": {
+    "message": "Backup in Google Drive"
+  },
+  "driveIntro": {
+    "message": "Einmal am Tag wird alles (auch Vorschaubilder und Einstellungen) in einer Datei in Ihrem Google Drive gespeichert. Tabdial sieht dort nur die Dateien, die es selbst erstellt."
+  },
+  "driveFound": {
+    "message": "In Ihrem Drive gibt es bereits ein Tabdial-Backup vom $1. Stellen Sie es wieder her, um seine Kacheln und Vorschaubilder hierher zu holen, oder sichern Sie jetzt, um es durch das Backup dieses Computers zu ersetzen.",
+    "description": "$1 = date and time."
+  },
+  "driveFailed": {
+    "message": "Backup in Google Drive ($1). Das letzte Backup ist fehlgeschlagen: $2",
+    "description": "$1 = Google account email, $2 = error message."
+  },
+  "driveDaily": {
+    "message": "Tägliches Backup in Google Drive ($1).",
+    "description": "$1 = Google account email."
+  },
+  "driveDailyLast": {
+    "message": "Tägliches Backup in Google Drive ($1). Letztes Backup: $2.",
+    "description": "$1 = Google account email, $2 = date and time."
+  },
+  "driveConnect": {
+    "message": "Google Drive verbinden"
+  },
+  "driveReconnect": {
+    "message": "Google Drive neu verbinden"
+  },
+  "driveNow": {
+    "message": "Jetzt sichern"
+  },
+  "driveRestore": {
+    "message": "Aus Drive wiederherstellen"
+  },
+  "driveDisconnect": {
+    "message": "Trennen"
+  },
+  "driveConnected": {
+    "message": "Google Drive ist verbunden."
+  },
+  "accountNotPaid": {
+    "message": "Mit diesem Google-Konto ist Tabdial noch nicht freigeschaltet. Verbinden Sie auf dem Computer, auf dem Sie bezahlt haben, einmal Google Drive mit diesem Konto, oder geben Sie den Lizenzschlüssel ein, der nach der Zahlung angezeigt wurde."
+  },
+  "driveBackedUp": {
+    "message": "In Google Drive gesichert."
+  },
+  "driveDisconnected": {
+    "message": "Google Drive wurde getrennt."
+  },
+  "driveRestored": {
+    "message": "$1 und $2 aus Google Drive wiederhergestellt.",
+    "description": "$1 = nDials, $2 = nThumbnails."
+  },
+  "confirmDriveRestore": {
+    "message": "Die hier fehlenden Kacheln und Vorschaubilder aus Ihrem Backup in Google Drive hinzufügen und dessen Hintergrund und Layout übernehmen?"
+  },
+  "confirmDriveDisconnect": {
+    "message": "Keine Backups mehr in Google Drive speichern? Die Backup-Datei bleibt in Ihrem Drive."
+  },
+  "driveNotConnected": {
+    "message": "Google Drive ist nicht verbunden."
+  },
+  "noDriveBackup": {
+    "message": "In Ihrem Google Drive gibt es noch kein Tabdial-Backup."
+  },
+  "driveSignInAgain": {
+    "message": "Google erfordert eine erneute Anmeldung."
+  },
+  "driveAnswered": {
+    "message": "Google Drive antwortete mit $1. Bitte versuchen Sie es später erneut.",
+    "description": "$1 = an HTTP status number."
+  },
+  "webdavBackup": {
+    "message": "WebDAV-Backup"
+  },
+  "webdavIntro": {
+    "message": "Einmal täglich wird alles (einschließlich Vorschaubildern und Einstellungen) auf Ihrem eigenen WebDAV-Server (Nextcloud, NAS usw.) gesichert. Zugangsdaten bleiben nur auf diesem Computer."
+  },
+  "webdavUrl": {
+    "message": "WebDAV-Server-URL"
+  },
+  "webdavUsername": {
+    "message": "Benutzername"
+  },
+  "webdavPassword": {
+    "message": "Passwort"
+  },
+  "webdavConnect": {
+    "message": "WebDAV verbinden"
+  },
+  "webdavRestore": {
+    "message": "Aus WebDAV wiederherstellen"
+  },
+  "webdavFound": {
+    "message": "In Ihrem WebDAV-Ordner liegt bereits ein Tabdial-Backup vom $1. Stellen Sie es wieder her, um dessen Websites und Vorschaubilder zu übernehmen, oder sichern Sie jetzt, um es mit diesem Computer zu überschreiben."
+  },
+  "webdavConnected": {
+    "message": "WebDAV ist verbunden."
+  },
+  "webdavBackedUp": {
+    "message": "Auf WebDAV gesichert."
+  },
+  "webdavRestored": {
+    "message": "$1 und $2 aus WebDAV wiederhergestellt."
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV wurde getrennt."
+  },
+  "confirmWebDavRestore": {
+    "message": "Fehlende Websites und Vorschaubilder aus Ihrem WebDAV-Backup hinzufügen und dessen Hintergrund sowie Layout übernehmen?"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "Backup auf WebDAV beenden? Ihre Zugangsdaten werden von diesem Computer gelöscht; die Backup-Datei bleibt auf Ihrem Server."
+  },
+  "webdavUrlInvalid": {
+    "message": "Geben Sie eine gültige http://- oder https://-WebDAV-URL ein."
+  },
+  "webdavAuthFailed": {
+    "message": "Anmeldung fehlgeschlagen (prüfen Sie Benutzername und App-Passwort)."
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV ist nicht verbunden."
+  },
+  "noWebDavBackup": {
+    "message": "Unter dieser WebDAV-Adresse gibt es noch kein Tabdial-Backup."
+  },
+  "webdavAnswered": {
+    "message": "Der WebDAV-Server antwortete mit $1. Bitte versuchen Sie es später erneut."
+  },
+  "webdavPermissionMissing": {
+    "message": "Die Berechtigung für diesen WebDAV-Server wurde widerrufen. Verbinden Sie ihn erneut."
+  },
+  "googleUnreachable": {
+    "message": "Google war nicht erreichbar ($1). Tabdial versucht es erneut.",
+    "description": "$1 = the browser's error message."
+  },
+  "signInUnfinished": {
+    "message": "Die Google-Anmeldung wurde nicht abgeschlossen: $1",
+    "description": "$1 = the browser's error message."
+  },
+  "signInFailed": {
+    "message": "Die Google-Anmeldung ist fehlgeschlagen ($1).",
+    "description": "$1 = Google's error code, or noAccess."
+  },
+  "noAccess": {
+    "message": "kein Zugriff"
+  },
+  "yourData": {
+    "message": "Ihre Daten"
+  },
+  "yourDataHint": {
+    "message": "Exportieren Sie eine Datei, um eine eigene Kopie samt Vorschaubildern zu behalten oder um zu einem anderen Browser umzuziehen."
+  },
+  "export": {
+    "message": "Exportieren"
+  },
+  "importFile": {
+    "message": "Datei importieren"
+  },
+  "addMostVisited": {
+    "message": "Meistbesuchte Websites hinzufügen"
+  },
+  "importFormatsHint": {
+    "message": "Importiert werden Tabdial-Dateien sowie Exportdateien von Speed Dial 2, Group Speed Dial, speed-dial.net und Yet Another Speed Dial sowie der JSON-Export von Toby, die Sicherungsdatei von Infinity New Tab und die Lesezeichen, die Ihr Browser exportiert (eine HTML-Datei).",
+    "description": "Keep the product names as they are."
+  },
+  "guides": {
+    "message": "Schritt-für-Schritt-Anleitungen:",
+    "description": "Followed by links named Speed Dial 2 and FVD Speed Dial."
+  },
+  "fvdPaste": {
+    "message": "Sie wechseln von FVD Speed Dial? Fügen Sie den exportierten Text ein"
+  },
+  "pastedText": {
+    "message": "Exportierten Text einfügen"
+  },
+  "importPasted": {
+    "message": "Eingefügten Text importieren"
+  },
+  "importedAndRestored": {
+    "message": "$1 importiert und $2 wiederhergestellt.",
+    "description": "$1 = nDials, $2 = nThumbnails."
+  },
+  "imported": {
+    "message": "$1 importiert.",
+    "description": "$1 = nDials."
+  },
+  "restoredThumbnails": {
+    "message": "$1 wiederhergestellt.",
+    "description": "$1 = nThumbnails."
+  },
+  "nothingToImport": {
+    "message": "Nichts Neues zu importieren: Diese Kacheln sind bereits vorhanden."
+  },
+  "importUnknown": {
+    "message": "Diese Datei hat kein Format, das Tabdial lesen kann."
+  },
+  "importEncrypted": {
+    "message": "Dieses Backup von Group Speed Dial ist verschlüsselt. Deaktivieren Sie die Verschlüsselung in Group Speed Dial, exportieren Sie erneut und importieren Sie dann."
+  },
+  "addedSites": {
+    "message": "$1 hinzugefügt.",
+    "description": "$1 = nSites."
+  },
+  "mostVisitedAlreadyHere": {
+    "message": "Ihre meistbesuchten Websites sind bereits vorhanden."
+  },
+  "mostVisitedFailed": {
+    "message": "Ihre meistbesuchten Websites konnten nicht hinzugefügt werden: $1",
+    "description": "$1 = the browser's error message."
+  },
+  "done": {
+    "message": "Fertig",
+    "description": "Button that closes Settings."
+  },
+  "howToUse": {
+    "message": "So nutzen Sie Tabdial"
+  },
+  "webBase": {
+    "message": "https://nexuscortex.dev/tabdial/de/"
+  },
+  "sortGroup": {
+    "message": "Diese Gruppe sortieren"
+  },
+  "sortHeading": {
+    "message": "„$1“ sortieren"
+  },
+  "sortAbout": {
+    "message": "Tabdial kann für $1 in „$2“ eine passendere Gruppe vorschlagen. Dazu sendet es deren Websitenamen (etwa example.com) und Titel sowie die Namen Ihrer anderen Gruppen mit einigen ihrer Websitenamen an nexuscortex.dev, das dafür TypeSafe fragt, einen KI-Dienst in den USA. Wir speichern nichts davon. Verschoben wird erst, wenn Sie bestätigen."
+  },
+  "sortContinue": {
+    "message": "Weiter"
+  },
+  "sortWaiting": {
+    "message": "Vorschläge werden abgerufen …"
+  },
+  "sortReview": {
+    "message": "Diese Kacheln passen wohl besser in eine andere Gruppe. Entfernen Sie das Häkchen bei allen, die hier bleiben sollen."
+  },
+  "sortApply": {
+    "message": "Verschieben"
+  },
+  "sortNothing": {
+    "message": "Keine Vorschläge: Keine dieser Kacheln passt eindeutig besser in eine Ihrer anderen Gruppen."
+  },
+  "sortFailed": {
+    "message": "Das Sortieren hat diesmal nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es in einer Minute erneut."
+  },
+  "teamUnreachable": {
+    "message": "nexuscortex.dev war nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "teamServiceError": {
+    "message": "nexuscortex.dev antwortete mit $1. Bitte versuchen Sie es in einer Minute erneut."
+  },
+  "teamLinkInvalid": {
+    "message": "Das ist kein Tabdial-Einladungslink. Er beginnt mit https://nexuscortex.dev/tabdial/join/#"
+  },
+  "teamLinkGone": {
+    "message": "Dieser Einladungslink funktioniert nicht mehr. Bitten Sie einen Admin des Teams um den neuen."
+  },
+  "teamNotMember": {
+    "message": "Sie sind nicht mehr in diesem Team."
+  },
+  "teamNotAdmin": {
+    "message": "Das können nur die Admins des Teams."
+  },
+  "teamFrozen": {
+    "message": "Dieses Team ist eingefroren: Die Freischaltung, mit der es erstellt wurde, wurde zurückerstattet, daher kann niemand seine Teamgruppen ändern. Wird die Freischaltung in dem Browser, in dem das Team erstellt wurde, erneut gekauft, ist es nicht mehr eingefroren."
+  },
+  "teamLastAdmin": {
+    "message": "Ein Team braucht einen Admin. Machen Sie zuerst jemand anderen zum Admin oder löschen Sie das Team."
+  },
+  "teamNeedsUnlock": {
+    "message": "Teams erstellen ist in der Freischaltung enthalten. Einem Team beitreten ist kostenlos."
+  },
+  "teamConflict": {
+    "message": "Ein anderer Admin hat gerade $1 geändert. Sie sehen jetzt diese Version; nehmen Sie Ihre Änderung erneut vor."
+  },
+  "teams": {
+    "message": "Teams"
+  },
+  "teamsHint": {
+    "message": "Geben Sie Ihrem Team dieselben Kacheln. Teamgruppen erscheinen bei allen im neuen Tab neben den eigenen Gruppen, und nur die Admins des Teams können sie ändern. Beitreten ist kostenlos und braucht kein Konto. Teamgruppen werden auf nexuscortex.dev gespeichert, verschlüsselt mit einem Schlüssel, den nur der Einladungslink Ihres Teams enthält – wir können sie also nicht lesen. Auch das Vorschaubild einer Teamkachel wird geteilt: Alle Mitglieder sehen das Bild, das ein Admin festlegt, auch den Screenshot einer Seite."
+  },
+  "inviteLink": {
+    "message": "Einladungslink"
+  },
+  "joinTeam": {
+    "message": "Beitreten"
+  },
+  "createTeam": {
+    "message": "Team erstellen"
+  },
+  "createTeamHint": {
+    "message": "Sie werden sein erster Admin. Teilen Sie dann den Einladungslink im Chat Ihres Teams."
+  },
+  "teamName": {
+    "message": "Teamname"
+  },
+  "yourName": {
+    "message": "Ihr Name"
+  },
+  "yourNameHint": {
+    "message": "Die Admins des Teams sehen Sie unter diesem Namen."
+  },
+  "create": {
+    "message": "Erstellen"
+  },
+  "teamCreated": {
+    "message": "$1 ist startklar und hat schon eine erste Teamgruppe. Teilen Sie den Einladungslink unten mit Ihrem Team."
+  },
+  "teamAdmin": {
+    "message": "Admin"
+  },
+  "teamMember": {
+    "message": "Mitglied"
+  },
+  "nTeamGroups_one": {
+    "message": "$1 Teamgruppe"
+  },
+  "nTeamGroups_other": {
+    "message": "$1 Teamgruppen"
+  },
+  "membersAndLink": {
+    "message": "Einladungslink und Mitglieder"
+  },
+  "dailyCopies": {
+    "message": "Tägliche Kopien"
+  },
+  "leaveTeam": {
+    "message": "Verlassen"
+  },
+  "deleteTeam": {
+    "message": "Team löschen"
+  },
+  "confirmLeaveTeam": {
+    "message": "$1 verlassen? Die Teamgruppen verschwinden aus Ihrem neuen Tab. Websites, die Sie in Ihre eigenen Gruppen kopiert haben, bleiben."
+  },
+  "leftTeam": {
+    "message": "Sie haben $1 verlassen."
+  },
+  "confirmDeleteTeam": {
+    "message": "$1 für alle löschen? Die Teamgruppen verschwinden aus dem neuen Tab aller Mitglieder, und das lässt sich nicht rückgängig machen."
+  },
+  "deletedTeam": {
+    "message": "$1 wurde gelöscht."
+  },
+  "copyInviteLink": {
+    "message": "Kopieren"
+  },
+  "inviteLinkCopied": {
+    "message": "Einladungslink kopiert. Teilen Sie ihn nur mit Ihrem Team: Wer ihn hat, kann beitreten und die Teamgruppen sehen."
+  },
+  "replaceLink": {
+    "message": "Link ersetzen"
+  },
+  "confirmReplaceLink": {
+    "message": "Einladungslink ersetzen? Der alte funktioniert dann nicht mehr. Wer schon im Team ist, ist nicht betroffen."
+  },
+  "linkReplaced": {
+    "message": "Der Einladungslink wurde ersetzt. Teilen Sie den neuen, um Leute einzuladen."
+  },
+  "memberJoined": {
+    "message": "beigetreten am $1"
+  },
+  "you": {
+    "message": "Sie"
+  },
+  "makeAdmin": {
+    "message": "Zum Admin machen"
+  },
+  "makeMember": {
+    "message": "Zum Mitglied machen"
+  },
+  "removeMember": {
+    "message": "Entfernen"
+  },
+  "confirmRemoveMember": {
+    "message": "$1 aus dem Team entfernen? Der Einladungslink wird dabei ebenfalls ersetzt, sodass diese Person nicht mit dem alten zurückkommen kann."
+  },
+  "memberRemoved": {
+    "message": "$1 wurde entfernt und der Einladungslink ersetzt: Teilen Sie den neuen mit Ihrem Team."
+  },
+  "teamCopiesHint": {
+    "message": "Die Teamgruppen, wie sie vor der ersten Änderung jedes Tages waren, 30 Tage lang. Wer eine Kopie wiederherstellt, ändert sie für alle."
+  },
+  "noTeamCopies": {
+    "message": "Noch keine Kopien: Bei der ersten Änderung jedes Tages wird eine angelegt."
+  },
+  "confirmRestoreTeamCopy": {
+    "message": "Die Teamgruppen von $2 für alle auf den Stand vom $1 zurücksetzen?"
+  },
+  "teamCopyRestored": {
+    "message": "Die Teamgruppen sind wieder auf dem Stand vom $1. Die Mitglieder erhalten sie, wenn sie das nächste Mal einen neuen Tab öffnen."
+  },
+  "joinHeading": {
+    "message": "$1 beitreten?"
+  },
+  "joinHint": {
+    "message": "Sie sehen die Teamgruppen neben Ihren eigenen Gruppen. Nur die Admins des Teams können sie ändern. Beitreten ist kostenlos und braucht kein Konto."
+  },
+  "alreadyInTeam": {
+    "message": "Sie sind bereits in $1."
+  },
+  "joinedTeam": {
+    "message": "Sie sind $1 beigetreten. Die Teamgruppen stehen nach Ihren eigenen Gruppen."
+  },
+  "teamMark": {
+    "message": "Teamgruppe von $1"
+  },
+  "teamGroupMember": {
+    "message": "Eine Teamgruppe von $1. Nur die Admins des Teams können sie ändern; mit der Kopieren-Schaltfläche einer Website kopieren Sie diese in Ihre eigenen Gruppen."
+  },
+  "teamGroupAdmin": {
+    "message": "Eine Teamgruppe von $1. Was Sie hier ändern, erreicht alle im Team, wenn sie einen neuen Tab öffnen. Das kann bis zu 5 Minuten dauern."
+  },
+  "teamGroupEmpty": {
+    "message": "In dieser Teamgruppe sind noch keine Websites."
+  },
+  "copyToMyGroup": {
+    "message": "In meine Gruppe kopieren"
+  },
+  "copyNamed": {
+    "message": "$1 in meine Gruppe kopieren"
+  },
+  "confirmDeleteTeamGroup": {
+    "message": "Die Teamgruppe „$1“ für alle in $2 löschen?"
+  },
+  "moveLeft": {
+    "message": "Nach links verschieben"
+  },
+  "moveRight": {
+    "message": "Nach rechts verschieben"
+  },
+  "copyToTeam": {
+    "message": "In Team $1 kopieren"
+  },
+  "groupFor": {
+    "message": "Für"
+  },
+  "onlyMe": {
+    "message": "Nur ich"
+  },
+  "bookmarksAndHistory": {
+    "message": "Lesezeichen und Verlauf"
+  },
+  "bookmarks": {
+    "message": "Lesezeichen"
+  },
+  "history": {
+    "message": "Verlauf"
+  },
+  "bookmarksAllow": {
+    "message": "Hier sehen Sie die Lesezeichen Ihres Browsers, um sie zu öffnen oder als Kacheln hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
+  },
+  "historyAllow": {
+    "message": "Hier sehen Sie die Seiten, die Sie diese Woche besucht haben, um sie zu öffnen oder als Kacheln hinzuzufügen. Springen sucht dann auch im Browserverlauf. Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet."
+  },
+  "allow": {
+    "message": "Erlauben"
+  },
+  "bookmarksOff": {
+    "message": "Lesezeichen nicht mehr lesen"
+  },
+  "historyOff": {
+    "message": "Verlauf nicht mehr lesen (auch für Springen)"
+  },
+  "addTo": {
+    "message": "Zu „$1“ hinzufügen"
+  },
+  "drawerEmpty": {
+    "message": "Hier ist nichts."
+  },
+  "drawerSearch": {
+    "message": "Lesezeichen und Verlauf durchsuchen"
+  },
+  "notes": {
+    "message": "Notizen"
+  },
+  "newNote": {
+    "message": "Neue Notiz"
+  },
+  "notePlaceholder": {
+    "message": "Schreiben Sie hier, was Sie möchten. Es wird von selbst gespeichert."
+  },
+  "formatting": {
+    "message": "Formatierung"
+  },
+  "bold": {
+    "message": "Fett"
+  },
+  "italic": {
+    "message": "Kursiv"
+  },
+  "underline": {
+    "message": "Unterstrichen"
+  },
+  "strikethrough": {
+    "message": "Durchgestrichen"
+  },
+  "heading": {
+    "message": "Überschrift"
+  },
+  "subheading": {
+    "message": "Zwischenüberschrift"
+  },
+  "bulletList": {
+    "message": "Aufzählung"
+  },
+  "numberedList": {
+    "message": "Nummerierte Liste"
+  },
+  "checklist": {
+    "message": "Checkliste"
+  },
+  "quote": {
+    "message": "Zitat"
+  },
+  "textColor": {
+    "message": "Textfarbe"
+  },
+  "highlight": {
+    "message": "Hervorheben"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "table": {
+    "message": "Tabelle"
+  },
+  "picture": {
+    "message": "Bild"
+  },
+  "clearFormatting": {
+    "message": "Formatierung entfernen"
+  },
+  "addRow": {
+    "message": "+ Zeile"
+  },
+  "addColumn": {
+    "message": "+ Spalte"
+  },
+  "deleteRow": {
+    "message": "− Zeile"
+  },
+  "deleteColumn": {
+    "message": "− Spalte"
+  },
+  "deleteNote": {
+    "message": "Notiz löschen"
+  },
+  "dragToMove": {
+    "message": "Zum Verschieben ziehen",
+    "description": "Tooltip of the bar at the top of a note pinned to the page."
+  },
+  "todos": {
+    "message": "Aufgaben"
+  },
+  "hideTodos": {
+    "message": "Aufgaben ausblenden"
+  },
+  "addTodo": {
+    "message": "Aufgabe hinzufügen"
+  },
+  "doneTodos": {
+    "message": "Erledigt ($1)"
+  },
+  "clearDone": {
+    "message": "Erledigte entfernen"
+  },
+  "confirmClearDone": {
+    "message": "Alle erledigten Aufgaben löschen?"
+  },
+  "deleteTodo": {
+    "message": "Aufgabe löschen"
+  },
+  "dueDate": {
+    "message": "Fälligkeit"
+  },
+  "dueTime": {
+    "message": "Uhrzeit"
+  },
+  "dueNextWeek": {
+    "message": "Nächste Woche"
+  },
+  "duePick": {
+    "message": "Tag wählen"
+  },
+  "dueAddTime": {
+    "message": "Uhrzeit hinzufügen"
+  },
+  "todoOverdue": {
+    "message": "Überfällig"
+  },
+  "todoLater": {
+    "message": "Später"
+  },
+  "todoNoDate": {
+    "message": "Ohne Datum"
+  },
+  "dueHint": {
+    "message": "Tabdial erinnert Sie dann per Benachrichtigung, solange der Browser geöffnet ist."
+  },
+  "removeDue": {
+    "message": "Fälligkeit entfernen"
+  },
+  "todosTooLong": {
+    "message": "Ihre Aufgaben sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit."
+  },
+  "importedTodos": {
+    "message": "Ihre Aufgaben sind auch dabei: $1 (Aufgaben-Knopf oben rechts)."
+  },
+  "nTodos_one": {
+    "message": "$1 Aufgabe"
+  },
+  "nTodos_other": {
+    "message": "$1 Aufgaben"
+  },
+  "confirmDeleteNote": {
+    "message": "Diese Notiz löschen?"
+  },
+  "linkAddress": {
+    "message": "Linkadresse"
+  },
+  "noteSaved": {
+    "message": "Gespeichert"
+  },
+  "notesTooLong": {
+    "message": "Ihre Notizen sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit."
+  },
+  "importedNotes": {
+    "message": "Ihre Notizen sind auch dabei: $1 (oben rechts)."
+  },
+  "nNotes_one": {
+    "message": "$1 Notiz"
+  },
+  "nNotes_other": {
+    "message": "$1 Notizen"
+  },
+  "picturesFull": {
+    "message": "Der Platz für Notizen und Bilder ist voll: Neues bleibt auf diesem Computer. Entferne Notizen, Bilder oder Vorschaubilder, um wieder zu synchronisieren."
+  },
+  "syncUsageBrowser": {
+    "message": "Browser-Synchronisierung: $1 von $2 belegt (Bilder in Notizen laufen nicht darüber)."
+  },
+  "syncUsageCode": {
+    "message": "Platz des Sync-Codes: Liste $1 belegt, Notizen und Bilder $2 von $3."
+  },
+  "select": {
+    "message": "Auswählen"
+  },
+  "selectHint": {
+    "message": "Mehrere auswählen, um sie zu löschen oder zu verschieben"
+  },
+  "selectAll": {
+    "message": "Alle auswählen"
+  },
+  "selectNone": {
+    "message": "Keine auswählen"
+  },
+  "nItems_one": {
+    "message": "$1 Element"
+  },
+  "nItems_other": {
+    "message": "$1 Elemente"
+  },
+  "nSelected_one": {
+    "message": "$1 ausgewählt"
+  },
+  "nSelected_other": {
+    "message": "$1 ausgewählt"
+  },
+  "moveTo": {
+    "message": "Verschieben nach …"
+  },
+  "newGroupDots": {
+    "message": "Neue Gruppe …"
+  },
+  "putInFolder": {
+    "message": "In Ordner legen …"
+  },
+  "takeOutOfFolder": {
+    "message": "Aus dem Ordner nehmen"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "deletedItems": {
+    "message": "$1 gelöscht."
+  },
+  "deletedNamed": {
+    "message": "„$1“ gelöscht."
+  },
+  "movedItems": {
+    "message": "$1 nach „$2“ verschoben."
+  },
+  "keptItems": {
+    "message": "Schon in „$2“, daher nicht verschoben: $1."
+  },
+  "putIntoFolder": {
+    "message": "$1 in „$2“ gelegt."
+  },
+  "tookOutOfFolder": {
+    "message": "$1 aus „$2“ genommen."
+  },
+  "installedTitle": {
+    "message": "Tabdial ist installiert"
+  },
+  "installedText": {
+    "message": "Tabdial ist jetzt Ihre Seite für neue Tabs: Drücken Sie $1, um einen zu öffnen. Ihre Startseite bleibt, wie sie ist."
+  },
+  "installedAskTitle": {
+    "message": "Wenn Ihr Browser fragt, ob er sie zurücksetzen soll"
+  },
+  "chromeAskTitle": {
+    "message": "Wieder zu Google wechseln?",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "Beibehalten",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "Änderung rückgängig machen",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "Änderungen beibehalten",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "Einstellungen wiederherstellen",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "Änderungen beibehalten",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“. „$2“ schaltet Tabdial aus.",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“.",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "Wenn Edge meldet, dass Tabdial deaktiviert wurde, klicken Sie auf „$1“.",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "Aktivieren",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "Hier klicken",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "Schaltet Tabdial aus",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "Beginnen Sie mit Ihren meistbesuchten Websites, damit sie schon auf Ihrem ersten neuen Tab bereitstehen.",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "Es wurde nichts hinzugefügt: Tabdial braucht Ihre Zustimmung, um Ihre meistbesuchten Websites zu lesen.",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "Ihr Browser hat noch keine meistbesuchten Websites.",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "Neuen Tab öffnen"
+  },
+  "installedPrivateTitle": {
+    "message": "Private Fenster"
+  },
+  "installedPrivateText": {
+    "message": "Firefox führt Erweiterungen in privaten Fenstern nur aus, wenn Sie es erlauben: about:addons > Tabdial > „In privaten Fenstern ausführen“ > „Erlauben“. Steht Firefox auf „Chronik niemals anlegen“, ist jedes Fenster privat."
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "Foto des Tages (Wikimedia Commons)"
+  },
+  "showWeather": {
+    "message": "Wetter anzeigen"
+  },
+  "placePlaceholder": {
+    "message": "Stadt oder Ort"
+  },
+  "placeFind": {
+    "message": "Suchen"
+  },
+  "placeNow": {
+    "message": "Wetter für $1"
+  },
+  "placeNone": {
+    "message": "Suche deine Stadt oder deinen Ort und wähle ihn aus."
+  },
+  "placeSearching": {
+    "message": "Suche läuft…"
+  },
+  "placeNotFound": {
+    "message": "Kein Ort mit diesem Namen gefunden."
+  },
+  "placeFailed": {
+    "message": "Die Suche hat nicht geklappt. Prüfe die Verbindung und versuche es erneut."
+  },
+  "tempUnit": {
+    "message": "Temperatur"
+  },
+  "tempUnitAuto": {
+    "message": "Automatisch"
+  },
+  "weatherHint": {
+    "message": "Was du eingibst und später die Lage des Ortes gehen an nexuscortex.dev, das OpenStreetMap und MET Norway fragt. Sonst geht nichts über dich mit."
+  },
+  "weatherBy": {
+    "message": "Vorhersage von MET Norway auf yr.no"
+  },
+  "photoBy": {
+    "message": "von $1"
+  },
+  "bgLiveClouds": {
+    "message": "Wolken über der Wüste"
+  },
+  "bgLiveSky": {
+    "message": "Ziehende Wolken"
+  },
+  "bgLiveOcean": {
+    "message": "Stürmische See"
+  },
+  "bgLiveBeach": {
+    "message": "Wellen am schwarzen Strand"
+  },
+  "bgLiveFalls": {
+    "message": "Wasserfall"
+  },
+  "bgLiveAurora": {
+    "message": "Nordlichter"
+  },
+  "liveHint": {
+    "message": "Bewegte Hintergründe: einmal heruntergeladen, dann laufen sie von diesem Computer. Sie brauchen etwas mehr Akku."
+  },
+  "bgLoading": {
+    "message": "Bewegter Hintergrund wird geladen"
+  },
+  "uploadVideo": {
+    "message": "Eigenes Video"
+  },
+  "videoTooBig": {
+    "message": "Das Video ist zu groß. Wählen Sie eines unter 60 MB."
+  },
+  "videoUnreadable": {
+    "message": "Dieses Video lässt sich hier nicht abspielen. Versuchen Sie eine MP4- oder WebM-Datei."
+  },
+  "liveFailed": {
+    "message": "Der bewegte Hintergrund konnte nicht geladen werden. Prüfen Sie die Verbindung und wählen Sie ihn erneut."
+  },
+  "extensions": {
+    "message": "Erweiterungen"
+  },
+  "extensionsAllow": {
+    "message": "Damit Ihre anderen Erweiterungen hier erscheinen und Sie sie ein- oder ausschalten, ihre Optionen öffnen oder sie entfernen können, braucht Tabdial die Erlaubnis, Erweiterungen zu verwalten. Die Liste bleibt auf diesem Computer."
+  },
+  "extensionsOff": {
+    "message": "Erweiterungen nicht mehr verwalten"
+  },
+  "extensionOptions": {
+    "message": "Optionen"
+  },
+  "extensionOn": {
+    "message": "An"
+  },
+  "extensionOff": {
+    "message": "Aus"
+  },
+  "extensionSwitch": {
+    "message": "An oder aus"
+  },
+  "extensionRemove": {
+    "message": "Entfernen"
+  },
+  "extensionTheme": {
+    "message": "Theme"
+  },
+  "rateLater": {
+    "message": "Später",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "Schalten Sie das Wetter ein"
+  },
+  "catWork": {
+    "message": "Arbeit",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "Entwicklung",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "Video",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "Sozial",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "Nachrichten",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "Einkaufen",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "Finanzen",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "Lesen",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "Kostenlose Vorschau"
+  },
+  "sortPreviewNote": {
+    "message": "Wenn eine Gruppe über mehr als 30 Websites verfügt, werden in der kostenlosen Vorschau nur die ersten 30 angezeigt."
+  },
+  "sortSingleNote": {
+    "message": "Wenn Sie nur eine Gruppe haben, schlägt Tabdial stattdessen neue Gruppen für gängige Themen vor."
+  },
+  "sortPreviewReview": {
+    "message": "Das schlägt „Sortieren“ vor. Schalten Sie Tabdial frei, um Vorschläge wie diese mit einem Klick anzuwenden."
+  },
+  "sortPreviewUsed": {
+    "message": "Die kostenlosen Vorschauen für diese Woche sind aufgebraucht. Entsperren, um zu sortieren, wann immer Sie möchten."
+  },
+  "sortReviewCategories": {
+    "message": "Diese Websites scheinen zu diesen neuen Gruppen zu passen. Deaktivieren Sie alle Einträge, die Sie hier belassen möchten."
+  },
+  "sortNothingCategories": {
+    "message": "Keine Vorschläge: Keine dieser Websites passt eindeutig in eine der Kategoriegruppen."
+  },
+  "popupCantAdd": {
+    "message": "Diese Seite kann keine Kachel sein. Öffnen Sie eine Website und klicken Sie erneut auf Tabdial."
+  },
+  "popupOpenTabdial": {
+    "message": "Tabdial öffnen"
+  },
+  "popupAdded": {
+    "message": "Zu $1 hinzugefügt",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "Ohne die Freischaltung können Sie „Sortieren“ zweimal pro Woche in der Vorschau testen."
+  },
+  "noteSearch": {
+    "message": "Notizen durchsuchen"
+  },
+  "notesNoMatch": {
+    "message": "Keine passenden Notizen."
+  },
+  "pinNote": {
+    "message": "Notiz anheften"
+  },
+  "unpinNote": {
+    "message": "Notiz lösen"
+  },
+  "dueRepeat": {
+    "message": "Wiederholen"
+  },
+  "repeatNone": {
+    "message": "Nie"
+  },
+  "repeatDaily": {
+    "message": "Täglich"
+  },
+  "repeatWeekly": {
+    "message": "Wöchentlich"
+  },
+  "repeatMonthly": {
+    "message": "Monatlich"
+  },
+  "todoRepeated": {
+    "message": "Auf nächsten Termin verschoben ($1)."
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox erlaubt Tabdial hier nur den Wechsel von Themes. Öffne about:addons, um andere Erweiterungen zu aktivieren, deaktivieren oder entfernen."
+  },
+  "sortIncludeFolders": {
+    "message": "Kacheln in Ordnern einbeziehen"
+  },
+  "sortAllowNew": {
+    "message": "Neue Gruppen vorschlagen, wenn keine passt"
+  },
+  "dialStyle": {
+    "message": "Dial-Stil"
+  },
+  "dialStyleCard": {
+    "message": "Karten"
+  },
+  "dialStyleIcon": {
+    "message": "Symbole"
+  },
+  "bgDim": {
+    "message": "Hintergrundabdunklung"
+  },
+  "bgBlur": {
+    "message": "Hintergrundunschärfe"
+  },
+  "cardOpacity": {
+    "message": "Kartendeckkraft"
+  },
+  "zenModeHint": {
+    "message": "Zen-Modus beenden (Esc)"
+  },
+  "customIcon": {
+    "message": "Text- oder Emoji-Symbol"
+  },
+  "customIconPlaceholder": {
+    "message": "2 Zeichen oder Emoji"
+  },
+  "customIconApply": {
+    "message": "Symbol anwenden"
+  },
+  "popupAdd": {
+    "message": "Hinzufügen"
+  },
+  "popupUpdate": {
+    "message": "Aktualisieren"
+  },
+  "popupUpdated": {
+    "message": "In der Gruppe $1 aktualisiert"
+  },
+  "popupAlreadyInGroup": {
+    "message": "Diese Adresse ist bereits in dieser Gruppe. Beim Speichern wird sie aktualisiert."
+  },
+  "popupFolderName": {
+    "message": "Ordnername"
+  },
+  "popupCapture": {
+    "message": "Seitenvorschau aufnehmen"
+  },
+  "ctxAddPage": {
+    "message": "Seite zu Tabdial hinzufügen"
+  },
+  "ctxAddLink": {
+    "message": "Link zu Tabdial hinzufügen"
+  },
+  "bookmarksImportButton": {
+    "message": "Browser-Lesezeichen importieren"
+  },
+  "bookmarksImportTitle": {
+    "message": "Lesezeichenordner importieren"
+  },
+  "bookmarksImportText": {
+    "message": "Wähle die Lesezeichenordner, die zu Gruppen werden sollen. Verschachtelte Ordner bleiben verschachtelt, und Websites, die schon in einer Gruppe sind, werden übersprungen."
+  },
+  "bookmarksImportNoFolders": {
+    "message": "Keine Lesezeichenordner mit Websites gefunden."
+  },
+  "bookmarksImportAction": {
+    "message": "Auswahl importieren"
+  },
+  "bookmarksImportDenied": {
+    "message": "Zum Importieren der Lesezeichen ist die Berechtigung zum Lesen der Lesezeichen nötig."
+  },
+  "bookmarksImportEmpty": {
+    "message": "Dieser Ordner enthält keine Websites zum Importieren."
+  },
+  "bookmarksImportAsGroup": {
+    "message": "Ordner als Gruppe importieren"
+  },
+  "bookmarksImportDone": {
+    "message": "$1 aus deinen Lesezeichen importiert."
+  },
+  "tabs": {
+    "message": "Tabs"
+  },
+  "tabsAllow": {
+    "message": "Zeige die in diesem Browser geöffneten und zuletzt geschlossenen Tabs, um zu einem zu wechseln oder ihn als Dial hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
+  },
+  "tabsOff": {
+    "message": "Tabs nicht mehr lesen"
+  },
+  "tabsSaveWindow": {
+    "message": "Tabs dieses Fensters als Gruppe speichern"
+  },
+  "tabsOpen": {
+    "message": "Geöffnete Tabs"
+  },
+  "tabsRecentlyClosed": {
+    "message": "Zuletzt geschlossen"
+  },
+  "tabsClose": {
+    "message": "Tab schließen"
+  },
+  "tabsUntitled": {
+    "message": "Tab ohne Titel"
+  },
+  "tabsSessionName": {
+    "message": "Gespeicherte Tabs $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "In diesem Fenster sind keine Websites geöffnet."
+  },
+  "tabsSessionSaved": {
+    "message": "$1 als „$2“ gespeichert."
+  },
+  "webdavModeLabel": {
+    "message": "WebDAV-Modus"
+  },
+  "webdavModeBackup": {
+    "message": "Tägliche Sicherung (7 Kopien behalten)"
+  },
+  "webdavModeSync": {
+    "message": "Automatische Zwei-Wege-Synchronisation"
+  },
+  "webdavModeSaved": {
+    "message": "WebDAV-Modus gespeichert."
+  },
+  "webdavBackups": {
+    "message": "Datierte Sicherungskopien"
+  },
+  "webdavNoBackups": {
+    "message": "Noch keine datierten Sicherungskopien."
+  },
+  "webdavSyncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "webdavSyncReady": {
+    "message": "Zwei-Wege-Synchronisation mit $1."
+  },
+  "webdavSyncLast": {
+    "message": "Letzte Synchronisation: $1."
+  },
+  "webdavSyncNever": {
+    "message": "Noch nicht synchronisiert."
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV ist aktuell."
+  },
+  "webdavSyncChanged": {
+    "message": "WebDAV-Änderungen wurden in diesem Browser zusammengeführt."
+  },
+  "searchEngineKeyword": {
+    "message": "Kurzpräfix"
+  },
+  "searchEngineKeywordHint": {
+    "message": "Optionales Kürzel aus Buchstaben und Ziffern, z. B. gh."
+  },
+  "searchExtra": {
+    "message": "Weitere Treffer"
+  },
+  "wheelGroups": {
+    "message": "Gruppen mit dem Mausrad wechseln"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "shortcutFocusSearch": {
+    "message": "Suchfeld fokussieren"
+  },
+  "shortcutEngine": {
+    "message": "Suchmaschinen durchschalten, solange Text im Suchfeld steht"
+  },
+  "shortcutWebSearch": {
+    "message": "Im Web suchen, statt einen Dial zu öffnen"
+  },
+  "shortcutGroups": {
+    "message": "Gruppen wechseln"
+  },
+  "shortcutPanels": {
+    "message": "Notizen, Aufgaben oder Lesezeichen und Verlauf öffnen"
+  },
+  "shortcutZen": {
+    "message": "Zen-Modus ein- oder ausschalten"
+  },
+  "shortcutHelp": {
+    "message": "Diese Tastenkürzel-Übersicht öffnen"
+  },
+  "shortcutEscape": {
+    "message": "Schließen, leeren oder Zen-Modus verlassen"
+  },
+  "collapseCard": {
+    "message": "Karte einklappen"
+  },
+  "expandCard": {
+    "message": "Karte ausklappen"
+  },
+  "exportMarkdown": {
+    "message": "Markdown exportieren"
+  },
+  "stickyNote": {
+    "message": "Auf Startseite anheften"
+  },
+  "unpinSticky": {
+    "message": "Von Startseite entfernen"
+  },
+  "thumbsCapture": {
+    "message": "Erfassen Sie fehlende Miniaturansichten",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "Öffnen Sie jede Site ohne Miniaturansicht in einem kleinen temporären Fenster und speichern Sie ein Bild des ersten Bildschirms. Läuft nur in diesem Browser; Die Adressen und Bilder verlassen es nie."
+  },
+  "thumbsProgress": {
+    "message": "Miniaturansichten erfassen: $1 von $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "$1 erfasst.",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "Aufnahme abgebrochen."
+  },
+  "thumbsFailedCount": {
+    "message": "Einige Miniaturansichten konnten nicht erfasst werden.",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "Erfassung fehlgeschlagen: $1"
+  },
+  "thumbsNone": {
+    "message": "Keine fehlenden Miniaturansichten."
+  },
+  "thumbsNoPermission": {
+    "message": "Tabdial erhielt keine Erlaubnis, diese Websites zur Erfassung zu öffnen."
+  },
+  "sharpIcons": {
+    "message": "Schärfere Symbole holen",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "Fragt jede Ihrer Websites einmal nach ihrem eigenen großen Symbol und speichert es in diesem Browser. Ihr Browser bittet Sie, den Zugriff auf Websites zu erlauben; Tabdial nutzt ihn nur dafür und gibt ihn danach zurück. Nichts geht an nexuscortex.dev."
+  },
+  "sharpIconsProgress": {
+    "message": "Symbole werden geholt: $1 von $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "Schärfere Symbole: $1 von $2.",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "Keine Symbole mehr zu schärfen."
+  },
+  "sharpIconsNoPermission": {
+    "message": "Tabdial erhielt keine Erlaubnis, diese Websites nach ihren Symbolen zu fragen."
+  },
+  "sharpIconsTip": {
+    "message": "Unscharfe Symbole? Tabdial kann das scharfe Symbol jeder Website holen.",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "Noch kein Bild? Öffnen Sie die Website und klicken Sie auf die Tabdial-Schaltfläche in der Symbolleiste, oder erfassen Sie alle fehlenden unter Einstellungen › Ihre Daten."
+  },
+  "lookPresets": {
+    "message": "Stilvorlagen"
+  },
+  "presetFrosted": {
+    "message": "Mattierte Symbole"
+  },
+  "presetGlass": {
+    "message": "Glaskarten"
+  },
+  "presetNight": {
+    "message": "Nachtfokus"
+  },
+  "presetBoard": {
+    "message": "Klares Board"
+  },
+  "bgMeshDawn": {
+    "message": "Sanfte Morgenröte"
+  },
+  "bgMeshMist": {
+    "message": "Kühler Nebel"
+  },
+  "bgMeshDusk": {
+    "message": "Tiefe Dämmerung"
+  },
+  "bgMeshMidnight": {
+    "message": "Mitternachtsblau"
+  },
+  "lookFineTune": {
+    "message": "Layout & Hintergrund feinabstimmen"
+  },
+  "showAddTile": {
+    "message": "Kachel „Website hinzufügen“ anzeigen"
+  }
 }

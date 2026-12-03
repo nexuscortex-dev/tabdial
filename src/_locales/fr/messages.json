@@ -142,6 +142,10 @@
     "message": "Nouveau dossier",
     "description": "Choice in the folder field: a new folder is made for the dial."
   },
+  "moreOptions": {
+    "message": "Plus d’options",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
   "delete": {
     "message": "Supprimer"
   },
@@ -225,21 +229,6 @@
   "bgDefault": {
     "message": "Arrière-plan par défaut"
   },
-  "bgLavender": {
-    "message": "Arrière-plan lavande"
-  },
-  "bgMint": {
-    "message": "Arrière-plan menthe"
-  },
-  "bgPeach": {
-    "message": "Arrière-plan pêche"
-  },
-  "bgOcean": {
-    "message": "Arrière-plan océan"
-  },
-  "bgNight": {
-    "message": "Arrière-plan nuit"
-  },
   "bgLake": {
     "message": "Photo de lac de montagne"
   },
@@ -282,8 +271,68 @@
   "searchNoMatch": {
     "message": "Aucun site ne correspond. Appuyez sur Entrée pour rechercher sur le Web."
   },
+  "searchEngineChoose": {
+    "message": "Choisir le moteur de recherche"
+  },
+  "searchEngineDefault": {
+    "message": "Par défaut du navigateur"
+  },
+  "searchWith": {
+    "message": "Rechercher avec $1"
+  },
+  "searchNoMatchEngine": {
+    "message": "Aucun site ne correspond. Appuyez sur Entrée pour rechercher avec $1."
+  },
+  "searchEngineAdd": {
+    "message": "Ajouter un moteur de recherche"
+  },
+  "searchEngineUrl": {
+    "message": "URL de recherche (utilisez %s pour la requête)"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "Saisissez une adresse http:// ou https:// contenant %s."
+  },
+  "searchEngineRemove": {
+    "message": "Supprimer $1"
+  },
   "showSearchBox": {
     "message": "Afficher le champ de recherche"
+  },
+  "openInNewTab": {
+    "message": "Ouvrir dans un nouvel onglet"
+  },
+  "openDialsInNewTab": {
+    "message": "Ouvrir les sites dans un nouvel onglet"
+  },
+  "showClock": {
+    "message": "Afficher l'horloge"
+  },
+  "clockFormat": {
+    "message": "Format de l'horloge"
+  },
+  "clock12": {
+    "message": "12 heures"
+  },
+  "clock24": {
+    "message": "24 heures"
+  },
+  "linkCopied": {
+    "message": "Lien copié."
+  },
+  "moveToGroup": {
+    "message": "Déplacer vers $1"
+  },
+  "openAll": {
+    "message": "Tout ouvrir ($1)"
+  },
+  "confirmOpenAll": {
+    "message": "Ouvrir les $1 dans de nouveaux onglets ?"
+  },
+  "renameFolder": {
+    "message": "Renommer le dossier"
+  },
+  "deleteFolder": {
+    "message": "Supprimer le dossier"
   },
   "dialSize": {
     "message": "Taille des raccourcis"
@@ -593,6 +642,66 @@
     "message": "Google Drive a renvoyé le code $1. Réessayez plus tard.",
     "description": "$1 = an HTTP status number."
   },
+  "webdavBackup": {
+    "message": "Sauvegarde WebDAV"
+  },
+  "webdavIntro": {
+    "message": "Une fois par jour, tout (vignettes et réglages inclus) est enregistré sur votre serveur WebDAV (Nextcloud, NAS, etc.). Les identifiants restent uniquement sur cet ordinateur."
+  },
+  "webdavUrl": {
+    "message": "URL du serveur WebDAV"
+  },
+  "webdavUsername": {
+    "message": "Nom d'utilisateur"
+  },
+  "webdavPassword": {
+    "message": "Mot de passe"
+  },
+  "webdavConnect": {
+    "message": "Connecter WebDAV"
+  },
+  "webdavRestore": {
+    "message": "Restaurer depuis WebDAV"
+  },
+  "webdavFound": {
+    "message": "Votre dossier WebDAV contient déjà une sauvegarde Tabdial du $1. Restaurez-la pour importer ses sites et vignettes ici, ou sauvegardez maintenant pour la remplacer."
+  },
+  "webdavConnected": {
+    "message": "WebDAV est connecté."
+  },
+  "webdavBackedUp": {
+    "message": "Sauvegardé sur WebDAV."
+  },
+  "webdavRestored": {
+    "message": "Vous avez restauré $1 et $2 depuis WebDAV."
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV est déconnecté."
+  },
+  "confirmWebDavRestore": {
+    "message": "Ajouter les sites et vignettes manquants depuis votre sauvegarde WebDAV, et appliquer son fond et sa mise en page ?"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "Arrêter les sauvegardes sur WebDAV ? Vos identifiants seront supprimés de cet ordinateur et le fichier restera sur votre serveur."
+  },
+  "webdavUrlInvalid": {
+    "message": "Saisissez une URL WebDAV http:// ou https:// valide."
+  },
+  "webdavAuthFailed": {
+    "message": "Échec de la connexion (vérifiez le nom d'utilisateur et le mot de passe d'application)."
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV n'est pas connecté."
+  },
+  "noWebDavBackup": {
+    "message": "Il n'y a pas encore de sauvegarde Tabdial à cette adresse WebDAV."
+  },
+  "webdavAnswered": {
+    "message": "Le serveur WebDAV a répondu $1. Veuillez réessayer plus tard."
+  },
+  "webdavPermissionMissing": {
+    "message": "L'autorisation pour ce serveur WebDAV a été révoquée. Reconnectez-vous pour l'accorder à nouveau."
+  },
   "googleUnreachable": {
     "message": "Impossible de joindre Google ($1). Tabdial réessaiera.",
     "description": "$1 = the browser's error message."
@@ -709,7 +818,6 @@
   "sortFailed": {
     "message": "Le tri n'a pas fonctionné cette fois. Vérifiez votre connexion et réessayez dans une minute."
   },
-
   "teamUnreachable": {
     "message": "Impossible de joindre nexuscortex.dev. Vérifiez votre connexion et réessayez."
   },
@@ -905,184 +1013,860 @@
   "onlyMe": {
     "message": "Moi uniquement"
   },
-  "bookmarksAndHistory": { "message": "Favoris et historique" },
-  "bookmarks": { "message": "Favoris" },
-  "history": { "message": "Historique" },
-  "bookmarksAllow": { "message": "Voyez ici les favoris de votre navigateur, pour les ouvrir ou les ajouter comme raccourcis. Tabdial les lit uniquement sur cet ordinateur ; ils ne sont jamais envoyés nulle part." },
-  "historyAllow": { "message": "Voyez ici les pages visitées cette semaine, pour les ouvrir ou les ajouter comme raccourcis. L'accès direct cherche alors aussi dans l'historique de navigation. Tabdial le lit uniquement sur cet ordinateur ; il n'est jamais envoyé nulle part." },
-  "allow": { "message": "Autoriser" },
-  "bookmarksOff": { "message": "Ne plus lire les favoris" },
-  "historyOff": { "message": "Ne plus lire l'historique (accès direct aussi)" },
-  "addTo": { "message": "Ajouter à « $1 »" },
-  "drawerEmpty": { "message": "Rien ici." },
-  "drawerSearch": { "message": "Rechercher dans les favoris et l'historique" },
-  "notes": { "message": "Notes" },
-  "newNote": { "message": "Nouvelle note" },
-  "notePlaceholder": { "message": "Écrivez ce que vous voulez ici. C'est enregistré automatiquement." },
-  "formatting": { "message": "Mise en forme" },
-  "bold": { "message": "Gras" },
-  "italic": { "message": "Italique" },
-  "underline": { "message": "Souligné" },
-  "strikethrough": { "message": "Barré" },
-  "heading": { "message": "Titre" },
-  "subheading": { "message": "Sous-titre" },
-  "bulletList": { "message": "Liste à puces" },
-  "numberedList": { "message": "Liste numérotée" },
-  "checklist": { "message": "Liste de tâches" },
-  "quote": { "message": "Citation" },
-  "textColor": { "message": "Couleur du texte" },
-  "highlight": { "message": "Surligner" },
-  "link": { "message": "Lien" },
-  "table": { "message": "Tableau" },
-  "picture": { "message": "Image" },
-  "clearFormatting": { "message": "Effacer la mise en forme" },
-  "addRow": { "message": "+ Ligne" },
-  "addColumn": { "message": "+ Colonne" },
-  "deleteRow": { "message": "− Ligne" },
-  "deleteColumn": { "message": "− Colonne" },
-  "deleteNote": { "message": "Supprimer la note" },
-  "dragToMove": { "message": "Faites glisser pour déplacer", "description": "Tooltip of the bar at the top of a note pinned to the page." },
-  "todos": { "message": "Tâches" },
-  "hideTodos": { "message": "Masquer les tâches" },
-  "addTodo": { "message": "Ajouter une tâche" },
-  "doneTodos": { "message": "Faites ($1)" },
-  "clearDone": { "message": "Effacer les tâches faites" },
-  "confirmClearDone": { "message": "Supprimer toutes les tâches faites ?" },
-  "deleteTodo": { "message": "Supprimer la tâche" },
-  "dueDate": { "message": "Échéance" },
-  "dueTime": { "message": "Heure" },
-  "dueNextWeek": { "message": "La semaine prochaine" },
-  "duePick": { "message": "Choisir un jour" },
-  "dueAddTime": { "message": "Ajouter une heure" },
-  "todoOverdue": { "message": "En retard" },
-  "todoLater": { "message": "Plus tard" },
-  "todoNoDate": { "message": "Sans date" },
-  "dueHint": { "message": "Tabdial vous le rappelle à cette heure par une notification, tant que le navigateur est ouvert." },
-  "removeDue": { "message": "Retirer l’échéance" },
-  "todosTooLong": { "message": "Vos tâches sont trop longues pour la synchronisation du navigateur. Un code de synchronisation les emporte toutes." },
-  "importedTodos": { "message": "Vos tâches ont suivi aussi : $1 (bouton des tâches, en haut à droite)." },
-  "nTodos_one": { "message": "$1 tâche" },
-  "nTodos_other": { "message": "$1 tâches" },
-  "confirmDeleteNote": { "message": "Supprimer cette note ?" },
-  "linkAddress": { "message": "Adresse du lien" },
-  "noteSaved": { "message": "Enregistré" },
-  "notesTooLong": { "message": "Vos notes sont trop longues pour la synchronisation du navigateur. Un code de synchronisation les emporte toutes." },
-  "importedNotes": { "message": "Vos notes ont suivi aussi : $1 (en haut à droite)." },
-  "nNotes_one": { "message": "$1 note" },
-  "nNotes_other": { "message": "$1 notes" },
-  "picturesFull": { "message": "L'espace pour les notes et les images est plein : le nouveau reste sur cet ordinateur. Retirez des notes, images ou miniatures pour synchroniser à nouveau." },
-  "syncUsageBrowser": { "message": "Synchronisation du navigateur : $1 utilisés sur $2 (les images des notes n'y passent pas)." },
-  "syncUsageCode": { "message": "Espace du code : liste $1 utilisée, notes et images $2 sur $3." },
-  "select": { "message": "Sélectionner" },
-  "selectHint": { "message": "Sélectionner plusieurs éléments pour les supprimer ou les déplacer" },
-  "selectAll": { "message": "Tout sélectionner" },
-  "selectNone": { "message": "Ne rien sélectionner" },
-  "nItems_one": { "message": "$1 élément" },
-  "nItems_other": { "message": "$1 éléments" },
-  "nSelected_one": { "message": "$1 sélectionné" },
-  "nSelected_other": { "message": "$1 sélectionnés" },
-  "moveTo": { "message": "Déplacer vers…" },
-  "newGroupDots": { "message": "Nouveau groupe…" },
-  "putInFolder": { "message": "Mettre dans un dossier…" },
-  "takeOutOfFolder": { "message": "Sortir du dossier" },
-  "undo": { "message": "Annuler" },
-  "deletedItems": { "message": "Supprimé : $1." },
-  "deletedNamed": { "message": "« $1 » supprimé." },
-  "movedItems": { "message": "Déplacé vers « $2 » : $1." },
-  "keptItems": { "message": "Déjà dans « $2 », laissé en place : $1." },
-  "putIntoFolder": { "message": "Mis dans « $2 » : $1." },
-  "tookOutOfFolder": { "message": "Sorti de « $2 » : $1." },
-  "installedTitle": { "message": "Tabdial est installé" },
-  "installedText": { "message": "Tabdial est maintenant votre page de nouvel onglet : appuyez sur $1 pour en ouvrir un. Votre page d’accueil ne change pas." },
-  "installedAskTitle": { "message": "Si votre navigateur propose de revenir en arrière" },
-  "chromeAskTitle": { "message": "Revenir à Google ?", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "Conserver", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "Rétablir les anciens paramètres", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "Conserver les modifications", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "Restaurer les paramètres", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "Conserver les modifications", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ». « $2 » désactive Tabdial.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ».", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "Si Edge indique avoir désactivé Tabdial, cliquez sur « $1 ».", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "Activer", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "Cliquez ici", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "Désactive Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "Commencez par les sites que vous visitez le plus afin qu’ils vous attendent dès votre premier nouvel onglet.", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "Rien n’a été ajouté : Tabdial a besoin de votre accord pour lire vos sites les plus visités.", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "Votre navigateur n’a pas encore de sites les plus visités.", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "Ouvrir un nouvel onglet" },
-  "installedPrivateTitle": { "message": "Fenêtres privées" },
-  "installedPrivateText": { "message": "Firefox n’exécute les extensions dans les fenêtres privées que si vous les autorisez : about:addons > Tabdial > « Exécution dans les fenêtres privées » > « Autoriser ». Si Firefox est réglé sur « Ne jamais conserver l’historique », chaque fenêtre est privée." },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "Photo du jour (Wikimedia Commons)" },
-  "showWeather": { "message": "Afficher la météo" },
-  "placePlaceholder": { "message": "Ville ou commune" },
-  "placeFind": { "message": "Rechercher" },
-  "placeNow": { "message": "Météo pour $1" },
-  "placeNone": { "message": "Recherchez votre ville, puis choisissez-la." },
-  "placeSearching": { "message": "Recherche…" },
-  "placeNotFound": { "message": "Aucun lieu trouvé sous ce nom." },
-  "placeFailed": { "message": "La recherche n'a pas abouti. Vérifiez la connexion et réessayez." },
-  "tempUnit": { "message": "Température" },
-  "tempUnitAuto": { "message": "Automatique" },
-  "weatherHint": { "message": "Ce que vous tapez, puis la position du lieu, vont à nexuscortex.dev, qui interroge OpenStreetMap et MET Norway. Rien d'autre sur vous n'est transmis." },
-  "weatherBy": { "message": "Prévisions de MET Norway sur yr.no" },
-  "photoBy": { "message": "par $1" },
-
-  "bgLiveClouds": { "message": "Nuages sur le désert" },
-  "bgLiveSky": { "message": "Nuages qui passent" },
-  "bgLiveOcean": { "message": "Mer agitée" },
-  "bgLiveBeach": { "message": "Vagues sur une plage noire" },
-  "bgLiveFalls": { "message": "Cascade" },
-  "bgLiveAurora": { "message": "Aurores boréales" },
-  "liveHint": { "message": "Arrière-plans animés : téléchargés une fois, ils sont ensuite lus depuis cet ordinateur. Ils consomment un peu plus de batterie." },
-  "bgLoading": { "message": "Chargement de l’arrière-plan animé" },
-  "uploadVideo": { "message": "Votre propre vidéo" },
-  "videoTooBig": { "message": "Cette vidéo est trop lourde. Choisissez-en une de moins de 60 Mo." },
-  "videoUnreadable": { "message": "Cette vidéo ne peut pas être lue ici. Essayez un fichier MP4 ou WebM." },
-  "liveFailed": { "message": "L'arrière-plan animé n'a pas pu être téléchargé. Vérifiez la connexion et choisissez-le à nouveau." },
-  "extensions": { "message": "Extensions" },
-  "extensionsAllow": { "message": "Pour afficher ici vos autres extensions, les activer ou les désactiver, ouvrir leurs options ou les supprimer, Tabdial a besoin de votre autorisation de gérer les extensions. La liste reste sur cet ordinateur." },
-  "extensionsOff": { "message": "Ne plus gérer les extensions" },
-  "extensionOptions": { "message": "Options" },
-  "extensionOn": { "message": "Activée" },
-  "extensionOff": { "message": "Désactivée" },
-  "extensionSwitch": { "message": "Activer ou désactiver" },
-  "extensionRemove": { "message": "Supprimer" },
-  "extensionTheme": { "message": "thème" },
-  "rateLater": {"message": "Plus tard", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "Activer la météo"},
-  "catWork": {"message": "Travail", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "Développement", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "Vidéo", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "Social", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "Actualités", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "Achats", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "Finances", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "Lecture", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "Aperçu gratuit"},
-  "sortPreviewNote": {"message": "Lorsqu'un groupe compte plus de 30 sites, l'aperçu gratuit ne s'intéresse qu'aux 30 premiers."},
-  "sortSingleNote": {"message": "Si vous n’avez qu’un seul groupe, Tabdial propose à la place de nouveaux groupes autour de thèmes courants."},
-  "sortPreviewReview": {"message": "C’est ce que suggère Sort. Débloquez pour appliquer des suggestions comme celles-ci en un clic."},
-  "sortPreviewUsed": {"message": "Les aperçus gratuits de cette semaine sont épuisés. Débloquez pour trier quand vous le souhaitez."},
-  "sortReviewCategories": {"message": "Ces sites semblent correspondre à ces nouveaux groupes. Décochez ceux que vous souhaitez laisser ici."},
-  "sortNothingCategories": {"message": "Aucune suggestion : aucun de ces sites ne correspond clairement à l’un des groupes de catégories."},
-  "popupCantAdd": {"message": "Cette page ne peut pas devenir un raccourci. Ouvrez un site web, puis cliquez de nouveau sur Tabdial."},
-  "popupOpenTabdial": {"message": "Ouvrir Tabdial"},
-  "popupAdded": {"message": "Ajouté à $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Sans le déblocage, vous pouvez obtenir un aperçu du tri deux fois par semaine."},
-  "noteSearch": {"message": "Rechercher dans les notes"},
-  "notesNoMatch": {"message": "Aucune note correspondante."},
-  "pinNote": {"message": "Épingler la note"},
-  "unpinNote": {"message": "Désépingler la note"},
-  "dueRepeat": {"message": "Répéter"},
-  "repeatNone": {"message": "Jamais"},
-  "repeatDaily": {"message": "Chaque jour"},
-  "repeatWeekly": {"message": "Chaque semaine"},
-  "repeatMonthly": {"message": "Chaque mois"},
-  "todoRepeated": {"message": "Déplacé à la prochaine échéance ($1)."},
-  "extensionsFirefoxNote": {"message": "Firefox permet uniquement à Tabdial de changer de thème ici. Pour activer, désactiver ou supprimer d’autres extensions, ouvrez about:addons."},
-  "sortIncludeFolders": {"message": "Inclure les raccourcis dans les dossiers"},
-  "sortAllowNew": {"message": "Proposer de nouveaux groupes si aucun ne convient"}
+  "bookmarksAndHistory": {
+    "message": "Favoris et historique"
+  },
+  "bookmarks": {
+    "message": "Favoris"
+  },
+  "history": {
+    "message": "Historique"
+  },
+  "bookmarksAllow": {
+    "message": "Voyez ici les favoris de votre navigateur, pour les ouvrir ou les ajouter comme raccourcis. Tabdial les lit uniquement sur cet ordinateur ; ils ne sont jamais envoyés nulle part."
+  },
+  "historyAllow": {
+    "message": "Voyez ici les pages visitées cette semaine, pour les ouvrir ou les ajouter comme raccourcis. L'accès direct cherche alors aussi dans l'historique de navigation. Tabdial le lit uniquement sur cet ordinateur ; il n'est jamais envoyé nulle part."
+  },
+  "allow": {
+    "message": "Autoriser"
+  },
+  "bookmarksOff": {
+    "message": "Ne plus lire les favoris"
+  },
+  "historyOff": {
+    "message": "Ne plus lire l'historique (accès direct aussi)"
+  },
+  "addTo": {
+    "message": "Ajouter à « $1 »"
+  },
+  "drawerEmpty": {
+    "message": "Rien ici."
+  },
+  "drawerSearch": {
+    "message": "Rechercher dans les favoris et l'historique"
+  },
+  "notes": {
+    "message": "Notes"
+  },
+  "newNote": {
+    "message": "Nouvelle note"
+  },
+  "notePlaceholder": {
+    "message": "Écrivez ce que vous voulez ici. C'est enregistré automatiquement."
+  },
+  "formatting": {
+    "message": "Mise en forme"
+  },
+  "bold": {
+    "message": "Gras"
+  },
+  "italic": {
+    "message": "Italique"
+  },
+  "underline": {
+    "message": "Souligné"
+  },
+  "strikethrough": {
+    "message": "Barré"
+  },
+  "heading": {
+    "message": "Titre"
+  },
+  "subheading": {
+    "message": "Sous-titre"
+  },
+  "bulletList": {
+    "message": "Liste à puces"
+  },
+  "numberedList": {
+    "message": "Liste numérotée"
+  },
+  "checklist": {
+    "message": "Liste de tâches"
+  },
+  "quote": {
+    "message": "Citation"
+  },
+  "textColor": {
+    "message": "Couleur du texte"
+  },
+  "highlight": {
+    "message": "Surligner"
+  },
+  "link": {
+    "message": "Lien"
+  },
+  "table": {
+    "message": "Tableau"
+  },
+  "picture": {
+    "message": "Image"
+  },
+  "clearFormatting": {
+    "message": "Effacer la mise en forme"
+  },
+  "addRow": {
+    "message": "+ Ligne"
+  },
+  "addColumn": {
+    "message": "+ Colonne"
+  },
+  "deleteRow": {
+    "message": "− Ligne"
+  },
+  "deleteColumn": {
+    "message": "− Colonne"
+  },
+  "deleteNote": {
+    "message": "Supprimer la note"
+  },
+  "dragToMove": {
+    "message": "Faites glisser pour déplacer",
+    "description": "Tooltip of the bar at the top of a note pinned to the page."
+  },
+  "todos": {
+    "message": "Tâches"
+  },
+  "hideTodos": {
+    "message": "Masquer les tâches"
+  },
+  "addTodo": {
+    "message": "Ajouter une tâche"
+  },
+  "doneTodos": {
+    "message": "Faites ($1)"
+  },
+  "clearDone": {
+    "message": "Effacer les tâches faites"
+  },
+  "confirmClearDone": {
+    "message": "Supprimer toutes les tâches faites ?"
+  },
+  "deleteTodo": {
+    "message": "Supprimer la tâche"
+  },
+  "dueDate": {
+    "message": "Échéance"
+  },
+  "dueTime": {
+    "message": "Heure"
+  },
+  "dueNextWeek": {
+    "message": "La semaine prochaine"
+  },
+  "duePick": {
+    "message": "Choisir un jour"
+  },
+  "dueAddTime": {
+    "message": "Ajouter une heure"
+  },
+  "todoOverdue": {
+    "message": "En retard"
+  },
+  "todoLater": {
+    "message": "Plus tard"
+  },
+  "todoNoDate": {
+    "message": "Sans date"
+  },
+  "dueHint": {
+    "message": "Tabdial vous le rappelle à cette heure par une notification, tant que le navigateur est ouvert."
+  },
+  "removeDue": {
+    "message": "Retirer l’échéance"
+  },
+  "todosTooLong": {
+    "message": "Vos tâches sont trop longues pour la synchronisation du navigateur. Un code de synchronisation les emporte toutes."
+  },
+  "importedTodos": {
+    "message": "Vos tâches ont suivi aussi : $1 (bouton des tâches, en haut à droite)."
+  },
+  "nTodos_one": {
+    "message": "$1 tâche"
+  },
+  "nTodos_other": {
+    "message": "$1 tâches"
+  },
+  "confirmDeleteNote": {
+    "message": "Supprimer cette note ?"
+  },
+  "linkAddress": {
+    "message": "Adresse du lien"
+  },
+  "noteSaved": {
+    "message": "Enregistré"
+  },
+  "notesTooLong": {
+    "message": "Vos notes sont trop longues pour la synchronisation du navigateur. Un code de synchronisation les emporte toutes."
+  },
+  "importedNotes": {
+    "message": "Vos notes ont suivi aussi : $1 (en haut à droite)."
+  },
+  "nNotes_one": {
+    "message": "$1 note"
+  },
+  "nNotes_other": {
+    "message": "$1 notes"
+  },
+  "picturesFull": {
+    "message": "L'espace pour les notes et les images est plein : le nouveau reste sur cet ordinateur. Retirez des notes, images ou miniatures pour synchroniser à nouveau."
+  },
+  "syncUsageBrowser": {
+    "message": "Synchronisation du navigateur : $1 utilisés sur $2 (les images des notes n'y passent pas)."
+  },
+  "syncUsageCode": {
+    "message": "Espace du code : liste $1 utilisée, notes et images $2 sur $3."
+  },
+  "select": {
+    "message": "Sélectionner"
+  },
+  "selectHint": {
+    "message": "Sélectionner plusieurs éléments pour les supprimer ou les déplacer"
+  },
+  "selectAll": {
+    "message": "Tout sélectionner"
+  },
+  "selectNone": {
+    "message": "Ne rien sélectionner"
+  },
+  "nItems_one": {
+    "message": "$1 élément"
+  },
+  "nItems_other": {
+    "message": "$1 éléments"
+  },
+  "nSelected_one": {
+    "message": "$1 sélectionné"
+  },
+  "nSelected_other": {
+    "message": "$1 sélectionnés"
+  },
+  "moveTo": {
+    "message": "Déplacer vers…"
+  },
+  "newGroupDots": {
+    "message": "Nouveau groupe…"
+  },
+  "putInFolder": {
+    "message": "Mettre dans un dossier…"
+  },
+  "takeOutOfFolder": {
+    "message": "Sortir du dossier"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "deletedItems": {
+    "message": "Supprimé : $1."
+  },
+  "deletedNamed": {
+    "message": "« $1 » supprimé."
+  },
+  "movedItems": {
+    "message": "Déplacé vers « $2 » : $1."
+  },
+  "keptItems": {
+    "message": "Déjà dans « $2 », laissé en place : $1."
+  },
+  "putIntoFolder": {
+    "message": "Mis dans « $2 » : $1."
+  },
+  "tookOutOfFolder": {
+    "message": "Sorti de « $2 » : $1."
+  },
+  "installedTitle": {
+    "message": "Tabdial est installé"
+  },
+  "installedText": {
+    "message": "Tabdial est maintenant votre page de nouvel onglet : appuyez sur $1 pour en ouvrir un. Votre page d’accueil ne change pas."
+  },
+  "installedAskTitle": {
+    "message": "Si votre navigateur propose de revenir en arrière"
+  },
+  "chromeAskTitle": {
+    "message": "Revenir à Google ?",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "Conserver",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "Rétablir les anciens paramètres",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "Conserver les modifications",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "Restaurer les paramètres",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "Conserver les modifications",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ». « $2 » désactive Tabdial.",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "Lorsque vous ouvrez votre premier nouvel onglet, votre navigateur vous demande s’il faut conserver cette page. Cliquez sur « $1 ».",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "Si Edge indique avoir désactivé Tabdial, cliquez sur « $1 ».",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "Activer",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "Cliquez ici",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "Désactive Tabdial",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "Commencez par les sites que vous visitez le plus afin qu’ils vous attendent dès votre premier nouvel onglet.",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "Rien n’a été ajouté : Tabdial a besoin de votre accord pour lire vos sites les plus visités.",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "Votre navigateur n’a pas encore de sites les plus visités.",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "Ouvrir un nouvel onglet"
+  },
+  "installedPrivateTitle": {
+    "message": "Fenêtres privées"
+  },
+  "installedPrivateText": {
+    "message": "Firefox n’exécute les extensions dans les fenêtres privées que si vous les autorisez : about:addons > Tabdial > « Exécution dans les fenêtres privées » > « Autoriser ». Si Firefox est réglé sur « Ne jamais conserver l’historique », chaque fenêtre est privée."
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "Photo du jour (Wikimedia Commons)"
+  },
+  "showWeather": {
+    "message": "Afficher la météo"
+  },
+  "placePlaceholder": {
+    "message": "Ville ou commune"
+  },
+  "placeFind": {
+    "message": "Rechercher"
+  },
+  "placeNow": {
+    "message": "Météo pour $1"
+  },
+  "placeNone": {
+    "message": "Recherchez votre ville, puis choisissez-la."
+  },
+  "placeSearching": {
+    "message": "Recherche…"
+  },
+  "placeNotFound": {
+    "message": "Aucun lieu trouvé sous ce nom."
+  },
+  "placeFailed": {
+    "message": "La recherche n'a pas abouti. Vérifiez la connexion et réessayez."
+  },
+  "tempUnit": {
+    "message": "Température"
+  },
+  "tempUnitAuto": {
+    "message": "Automatique"
+  },
+  "weatherHint": {
+    "message": "Ce que vous tapez, puis la position du lieu, vont à nexuscortex.dev, qui interroge OpenStreetMap et MET Norway. Rien d'autre sur vous n'est transmis."
+  },
+  "weatherBy": {
+    "message": "Prévisions de MET Norway sur yr.no"
+  },
+  "photoBy": {
+    "message": "par $1"
+  },
+  "bgLiveClouds": {
+    "message": "Nuages sur le désert"
+  },
+  "bgLiveSky": {
+    "message": "Nuages qui passent"
+  },
+  "bgLiveOcean": {
+    "message": "Mer agitée"
+  },
+  "bgLiveBeach": {
+    "message": "Vagues sur une plage noire"
+  },
+  "bgLiveFalls": {
+    "message": "Cascade"
+  },
+  "bgLiveAurora": {
+    "message": "Aurores boréales"
+  },
+  "liveHint": {
+    "message": "Arrière-plans animés : téléchargés une fois, ils sont ensuite lus depuis cet ordinateur. Ils consomment un peu plus de batterie."
+  },
+  "bgLoading": {
+    "message": "Chargement de l’arrière-plan animé"
+  },
+  "uploadVideo": {
+    "message": "Votre propre vidéo"
+  },
+  "videoTooBig": {
+    "message": "Cette vidéo est trop lourde. Choisissez-en une de moins de 60 Mo."
+  },
+  "videoUnreadable": {
+    "message": "Cette vidéo ne peut pas être lue ici. Essayez un fichier MP4 ou WebM."
+  },
+  "liveFailed": {
+    "message": "L'arrière-plan animé n'a pas pu être téléchargé. Vérifiez la connexion et choisissez-le à nouveau."
+  },
+  "extensions": {
+    "message": "Extensions"
+  },
+  "extensionsAllow": {
+    "message": "Pour afficher ici vos autres extensions, les activer ou les désactiver, ouvrir leurs options ou les supprimer, Tabdial a besoin de votre autorisation de gérer les extensions. La liste reste sur cet ordinateur."
+  },
+  "extensionsOff": {
+    "message": "Ne plus gérer les extensions"
+  },
+  "extensionOptions": {
+    "message": "Options"
+  },
+  "extensionOn": {
+    "message": "Activée"
+  },
+  "extensionOff": {
+    "message": "Désactivée"
+  },
+  "extensionSwitch": {
+    "message": "Activer ou désactiver"
+  },
+  "extensionRemove": {
+    "message": "Supprimer"
+  },
+  "extensionTheme": {
+    "message": "thème"
+  },
+  "rateLater": {
+    "message": "Plus tard",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "Activer la météo"
+  },
+  "catWork": {
+    "message": "Travail",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "Développement",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "Vidéo",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "Social",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "Actualités",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "Achats",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "Finances",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "Lecture",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "Aperçu gratuit"
+  },
+  "sortPreviewNote": {
+    "message": "Lorsqu'un groupe compte plus de 30 sites, l'aperçu gratuit ne s'intéresse qu'aux 30 premiers."
+  },
+  "sortSingleNote": {
+    "message": "Si vous n’avez qu’un seul groupe, Tabdial propose à la place de nouveaux groupes autour de thèmes courants."
+  },
+  "sortPreviewReview": {
+    "message": "C’est ce que suggère Sort. Débloquez pour appliquer des suggestions comme celles-ci en un clic."
+  },
+  "sortPreviewUsed": {
+    "message": "Les aperçus gratuits de cette semaine sont épuisés. Débloquez pour trier quand vous le souhaitez."
+  },
+  "sortReviewCategories": {
+    "message": "Ces sites semblent correspondre à ces nouveaux groupes. Décochez ceux que vous souhaitez laisser ici."
+  },
+  "sortNothingCategories": {
+    "message": "Aucune suggestion : aucun de ces sites ne correspond clairement à l’un des groupes de catégories."
+  },
+  "popupCantAdd": {
+    "message": "Cette page ne peut pas devenir un raccourci. Ouvrez un site web, puis cliquez de nouveau sur Tabdial."
+  },
+  "popupOpenTabdial": {
+    "message": "Ouvrir Tabdial"
+  },
+  "popupAdded": {
+    "message": "Ajouté à $1",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "Sans le déblocage, vous pouvez obtenir un aperçu du tri deux fois par semaine."
+  },
+  "noteSearch": {
+    "message": "Rechercher dans les notes"
+  },
+  "notesNoMatch": {
+    "message": "Aucune note correspondante."
+  },
+  "pinNote": {
+    "message": "Épingler la note"
+  },
+  "unpinNote": {
+    "message": "Désépingler la note"
+  },
+  "dueRepeat": {
+    "message": "Répéter"
+  },
+  "repeatNone": {
+    "message": "Jamais"
+  },
+  "repeatDaily": {
+    "message": "Chaque jour"
+  },
+  "repeatWeekly": {
+    "message": "Chaque semaine"
+  },
+  "repeatMonthly": {
+    "message": "Chaque mois"
+  },
+  "todoRepeated": {
+    "message": "Déplacé à la prochaine échéance ($1)."
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox permet uniquement à Tabdial de changer de thème ici. Pour activer, désactiver ou supprimer d’autres extensions, ouvrez about:addons."
+  },
+  "sortIncludeFolders": {
+    "message": "Inclure les raccourcis dans les dossiers"
+  },
+  "sortAllowNew": {
+    "message": "Proposer de nouveaux groupes si aucun ne convient"
+  },
+  "dialStyle": {
+    "message": "Style des sites"
+  },
+  "dialStyleCard": {
+    "message": "Cartes"
+  },
+  "dialStyleIcon": {
+    "message": "Icônes"
+  },
+  "bgDim": {
+    "message": "Assombrissement du fond"
+  },
+  "bgBlur": {
+    "message": "Flou du fond"
+  },
+  "cardOpacity": {
+    "message": "Opacité des cartes"
+  },
+  "zenModeHint": {
+    "message": "Quitter le mode Zen (Esc)"
+  },
+  "customIcon": {
+    "message": "Icône texte ou emoji"
+  },
+  "customIconPlaceholder": {
+    "message": "2 lettres ou emoji"
+  },
+  "customIconApply": {
+    "message": "Appliquer l’icône"
+  },
+  "popupAdd": {
+    "message": "Ajouter"
+  },
+  "popupUpdate": {
+    "message": "Mettre à jour"
+  },
+  "popupUpdated": {
+    "message": "Mise à jour dans $1"
+  },
+  "popupAlreadyInGroup": {
+    "message": "Cette adresse est déjà dans ce groupe. L'enregistrement la mettra à jour."
+  },
+  "popupFolderName": {
+    "message": "Nom du dossier"
+  },
+  "popupCapture": {
+    "message": "Capturer un aperçu de la page"
+  },
+  "ctxAddPage": {
+    "message": "Ajouter la page à Tabdial"
+  },
+  "ctxAddLink": {
+    "message": "Ajouter le lien à Tabdial"
+  },
+  "bookmarksImportButton": {
+    "message": "Importer les marque-pages du navigateur"
+  },
+  "bookmarksImportTitle": {
+    "message": "Importer des dossiers de marque-pages"
+  },
+  "bookmarksImportText": {
+    "message": "Choisissez les dossiers de marque-pages à transformer en groupes. Les dossiers imbriqués restent imbriqués, et les sites déjà dans un groupe sont ignorés."
+  },
+  "bookmarksImportNoFolders": {
+    "message": "Aucun dossier de marque-pages contenant des sites n’a été trouvé."
+  },
+  "bookmarksImportAction": {
+    "message": "Importer la sélection"
+  },
+  "bookmarksImportDenied": {
+    "message": "L’importation des marque-pages nécessite l’autorisation de les lire."
+  },
+  "bookmarksImportEmpty": {
+    "message": "Ce dossier ne contient aucun site à importer."
+  },
+  "bookmarksImportAsGroup": {
+    "message": "Importer le dossier comme groupe"
+  },
+  "bookmarksImportDone": {
+    "message": "$1 importés depuis vos marque-pages."
+  },
+  "tabs": {
+    "message": "Onglets"
+  },
+  "tabsAllow": {
+    "message": "Voyez les onglets ouverts dans ce navigateur et ceux fermés récemment, pour y passer ou les ajouter comme dials. Tabdial les lit seulement sur cet ordinateur ; ils ne sont envoyés nulle part."
+  },
+  "tabsOff": {
+    "message": "Arrêter de lire les onglets"
+  },
+  "tabsSaveWindow": {
+    "message": "Enregistrer les onglets de cette fenêtre comme groupe"
+  },
+  "tabsOpen": {
+    "message": "Onglets ouverts"
+  },
+  "tabsRecentlyClosed": {
+    "message": "Fermés récemment"
+  },
+  "tabsClose": {
+    "message": "Fermer l’onglet"
+  },
+  "tabsUntitled": {
+    "message": "Onglet sans titre"
+  },
+  "tabsSessionName": {
+    "message": "Onglets enregistrés $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "Aucun site n’est ouvert dans cette fenêtre."
+  },
+  "tabsSessionSaved": {
+    "message": "$1 enregistrés comme « $2 »."
+  },
+  "webdavModeLabel": {
+    "message": "Mode WebDAV"
+  },
+  "webdavModeBackup": {
+    "message": "Sauvegarde quotidienne (7 copies conservées)"
+  },
+  "webdavModeSync": {
+    "message": "Synchronisation bidirectionnelle automatique"
+  },
+  "webdavModeSaved": {
+    "message": "Mode WebDAV enregistré."
+  },
+  "webdavBackups": {
+    "message": "Copies de sauvegarde datées"
+  },
+  "webdavNoBackups": {
+    "message": "Pas encore de copies de sauvegarde datées."
+  },
+  "webdavSyncNow": {
+    "message": "Synchroniser maintenant"
+  },
+  "webdavSyncReady": {
+    "message": "Synchronisation bidirectionnelle avec $1."
+  },
+  "webdavSyncLast": {
+    "message": "Dernière synchronisation : $1."
+  },
+  "webdavSyncNever": {
+    "message": "Pas encore synchronisé."
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV est à jour."
+  },
+  "webdavSyncChanged": {
+    "message": "Les changements WebDAV ont été fusionnés dans ce navigateur."
+  },
+  "searchEngineKeyword": {
+    "message": "Préfixe rapide"
+  },
+  "searchEngineKeywordHint": {
+    "message": "Raccourci facultatif de lettres et chiffres, par exemple gh."
+  },
+  "searchExtra": {
+    "message": "Autres correspondances"
+  },
+  "wheelGroups": {
+    "message": "Changer de groupe avec la molette"
+  },
+  "shortcuts": {
+    "message": "Raccourcis"
+  },
+  "shortcutFocusSearch": {
+    "message": "Activer le champ de recherche"
+  },
+  "shortcutEngine": {
+    "message": "Faire défiler les moteurs de recherche quand le champ contient du texte"
+  },
+  "shortcutWebSearch": {
+    "message": "Rechercher sur le Web au lieu d’ouvrir un dial"
+  },
+  "shortcutGroups": {
+    "message": "Changer de groupe"
+  },
+  "shortcutPanels": {
+    "message": "Ouvrir les notes, les tâches ou les favoris et l’historique"
+  },
+  "shortcutZen": {
+    "message": "Activer ou quitter le mode Zen"
+  },
+  "shortcutHelp": {
+    "message": "Ouvrir ce panneau de raccourcis"
+  },
+  "shortcutEscape": {
+    "message": "Fermer, effacer ou quitter le mode Zen"
+  },
+  "collapseCard": {
+    "message": "Replier la carte"
+  },
+  "expandCard": {
+    "message": "Déplier la carte"
+  },
+  "exportMarkdown": {
+    "message": "Exporter en Markdown"
+  },
+  "stickyNote": {
+    "message": "Épingler à l’accueil"
+  },
+  "unpinSticky": {
+    "message": "Retirer de l’accueil"
+  },
+  "thumbsCapture": {
+    "message": "Capturer les vignettes manquantes",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "Ouvrez chaque site sans vignette dans une petite fenêtre temporaire et enregistrez une image de son premier écran. Fonctionne uniquement dans ce navigateur ; les adresses et les photos ne le quittent plus."
+  },
+  "thumbsProgress": {
+    "message": "Capture des vignettes : $1 sur $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "$1 capturé.",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "Capture annulée."
+  },
+  "thumbsFailedCount": {
+    "message": "Certaines miniatures n'ont pas pu être capturées.",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "Échec de la capture : $1"
+  },
+  "thumbsNone": {
+    "message": "Aucune vignette manquante."
+  },
+  "thumbsNoPermission": {
+    "message": "Tabdial n'a pas obtenu l'autorisation d'ouvrir ces sites pour la capture."
+  },
+  "sharpIcons": {
+    "message": "Obtenir des icônes plus nettes",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "Demande une seule fois à chacun de vos sites sa propre grande icône et la conserve dans ce navigateur. Votre navigateur vous demandera d'autoriser l'accès aux sites web ; Tabdial ne s'en sert que pour cela et le rend ensuite. Rien n'est envoyé à nexuscortex.dev."
+  },
+  "sharpIconsProgress": {
+    "message": "Récupération des icônes : $1 sur $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "Icônes plus nettes : $1 sur $2.",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "Plus aucune icône à améliorer."
+  },
+  "sharpIconsNoPermission": {
+    "message": "Tabdial n'a pas obtenu l'autorisation de demander leurs icônes à ces sites."
+  },
+  "sharpIconsTip": {
+    "message": "Icônes floues ? Tabdial peut récupérer l'icône nette de chaque site.",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "Pas encore d’image ? Ouvrez le site et cliquez sur le bouton Tabdial dans la barre d’outils, ou capturez toutes celles qui manquent dans Paramètres › Vos données."
+  },
+  "lookPresets": {
+    "message": "Styles prédéfinis"
+  },
+  "presetFrosted": {
+    "message": "Icônes givrées"
+  },
+  "presetGlass": {
+    "message": "Cartes translucides"
+  },
+  "presetNight": {
+    "message": "Mode nuit"
+  },
+  "presetBoard": {
+    "message": "Tableau épuré"
+  },
+  "bgMeshDawn": {
+    "message": "Fond aube douce"
+  },
+  "bgMeshMist": {
+    "message": "Fond brume fraîche"
+  },
+  "bgMeshDusk": {
+    "message": "Fond crépuscule profond"
+  },
+  "bgMeshMidnight": {
+    "message": "Fond bleu nuit"
+  },
+  "lookFineTune": {
+    "message": "Affiner la mise en page et l’arrière-plan"
+  },
+  "showAddTile": {
+    "message": "Afficher la tuile « Ajouter un site »"
+  }
 }

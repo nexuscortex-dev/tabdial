@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="newtab.css">
 <script type="module" src="newtab.js"></script>
 </head>
-<body>
+<body class="cards-translucent">
 <script src="paint.js"></script>
 <svg hidden>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -39,9 +39,16 @@
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-select" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-open-in-new" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-zen" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></symbol>
 </svg>
 
+<div id="bg-layer" class="bg-layer" aria-hidden="true"></div>
 <video id="bg-video" class="bg-video" muted loop playsinline disablepictureinpicture aria-hidden="true" hidden></video>
+<div id="bg-dim-layer" class="bg-dim" aria-hidden="true"></div>
 <div id="bg-progress" class="bg-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria="bgLoading" hidden></div>
 
 <header class="bar wrap">
@@ -54,6 +61,7 @@
   </div>
   <button id="open-todo" class="icon-btn" aria-pressed="false" data-i18n-aria="todos"><svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg></button>
   <button id="open-notes" class="icon-btn" data-i18n-aria="notes"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></button>
+  <button id="toggle-zen" class="icon-btn" aria-pressed="false" data-i18n-aria="shortcutZen"><svg class="i" aria-hidden="true"><use href="#i-zen"/></svg></button>
   <button id="open-settings" class="icon-btn" data-i18n-aria="settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
 </header>
 
@@ -63,8 +71,13 @@
     <p id="date" class="date"></p>
     <a id="weather" class="weather" target="_blank" hidden><img alt="" width="28" height="28"><span class="w-temp"></span><span class="w-range"></span><span class="w-place"></span></a>
     <form id="search-box" class="search" role="search">
+      <button id="search-engine-btn" class="search-action" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="search-engine-menu" popovertarget="search-engine-menu" popovertargetaction="toggle" data-i18n-title="searchEngineChoose" data-i18n-aria="searchEngineChoose">
+        <span id="search-engine-icon" class="engine-badge" aria-hidden="true"></span><svg class="i chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </button>
       <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" autocomplete="off" spellcheck="false">
+      <button id="search-web-btn" class="search-action" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
+    <ul id="search-extra" class="search-extra" data-i18n-aria="searchExtra" hidden></ul>
   </div>
   <p id="team-note" class="team-note" hidden></p>
   <ol id="grid" class="grid" data-i18n-aria="speedDials"></ol>
@@ -72,6 +85,8 @@
   <!-- Settings › Layout › Board: the group's folders as open cards (newtab.js) -->
   <div id="board" class="board" hidden></div>
 </main>
+
+<div id="search-engine-menu" class="menu search-engine-menu" popover="auto" role="menu" data-i18n-aria="searchEngineChoose"></div>
 
 <!-- the to-dos, in a card the user drags anywhere on the page (newtab.js) -->
 <section id="todo" class="todo" hidden aria-labelledby="todo-heading">
@@ -94,6 +109,16 @@
     <ul id="todo-done-list" class="todo-list"></ul>
     <button type="button" id="todo-clear" class="link-btn" data-i18n="clearDone"></button>
   </details>
+</section>
+
+<!-- the note pinned to the page (newtab.js): compact, draggable by its bar -->
+<section id="sticky" class="sticky" hidden aria-labelledby="sticky-heading">
+  <div class="sticky-bar" data-i18n-title="dragToMove">
+    <h2 id="sticky-heading"></h2>
+    <button type="button" id="sticky-edit" class="icon-btn" data-i18n-title="edit" data-i18n-aria="edit"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg></button>
+    <button type="button" id="sticky-close" class="icon-btn" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="sticky-content" class="sticky-content"></div>
 </section>
 
 <!-- a to-do's due date: quick days, a day picked, a time (newtab.js openDue) -->
@@ -126,18 +151,42 @@
   <button type="button" class="icon-btn" popovertarget="jump-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
 </aside>
 
+<aside id="sharp-tip" class="tip" popover="manual" data-i18n-aria="sharpIcons">
+  <p id="sharp-tip-text" data-i18n="sharpIconsTip"></p>
+  <button type="button" id="sharp-tip-go" class="btn" data-i18n="sharpIcons"></button>
+  <button type="button" class="icon-btn" popovertarget="sharp-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+</aside>
+
 <div id="group-menu" class="menu" popover="manual">
+  <button type="button" id="menu-add-dial" data-i18n="addSite"></button>
+  <button type="button" id="menu-open-all"></button>
   <button type="button" id="menu-rename" data-i18n="renameGroup"></button>
   <button type="button" id="menu-delete" class="danger" data-i18n="deleteGroup"></button>
   <button type="button" id="menu-left" data-i18n="moveLeft"></button>
   <button type="button" id="menu-right" data-i18n="moveRight"></button>
+  <button type="button" id="menu-thumbs" data-i18n="thumbsCapture"></button>
   <div id="menu-teams" class="menu-more"></div>
 </div>
-<!-- a card's ⋮ on the board: its dials as icons or as a list; a folder's card also opens the folder -->
+<!-- a card's ⋮ on the board: its dials as icons or as a list; a folder's card also opens the folder or all of its sites -->
 <div id="card-menu" class="menu" popover="manual">
   <button type="button" id="card-icons" role="menuitemradio" data-i18n="showAsIcons"></button>
   <button type="button" id="card-list" role="menuitemradio" data-i18n="showAsList"></button>
+  <button type="button" id="card-open-all"></button>
   <button type="button" id="card-open" data-i18n="openFolder"></button>
+</div>
+<!-- right-click on a dial or a folder: what to do with it, with the destructive ones last -->
+<div id="dial-menu" class="menu" popover="manual">
+  <button type="button" id="dial-open-tab" data-i18n="openInNewTab"></button>
+  <button type="button" id="dial-copy-url" data-i18n="copyLink"></button>
+  <button type="button" id="dial-edit" data-i18n="edit"></button>
+  <div id="dial-move-list" class="menu-more"></div>
+  <button type="button" id="dial-delete" class="danger" data-i18n="delete"></button>
+</div>
+<div id="folder-menu" class="menu" popover="manual">
+  <button type="button" id="folder-open-all"></button>
+  <button type="button" id="folder-menu-open" data-i18n="openFolder"></button>
+  <button type="button" id="folder-menu-rename" data-i18n="renameFolder"></button>
+  <button type="button" id="folder-menu-delete" class="danger" data-i18n="deleteFolder"></button>
 </div>
 
 <!-- the browser's bookmarks and history, down the left side; each list once its permission is allowed -->
@@ -146,6 +195,7 @@
     <label><input type="radio" name="drawer-tab" value="bookmarks" class="vh" checked><span data-i18n="bookmarks"></span></label>
     <label><input type="radio" name="drawer-tab" value="history" class="vh"><span data-i18n="history"></span></label>
     <label><input type="radio" name="drawer-tab" value="extensions" class="vh"><span data-i18n="extensions"></span></label>
+    <label><input type="radio" name="drawer-tab" value="tabs" class="vh"><span data-i18n="tabs"></span></label>
   </div>
   <input id="drawer-search" type="search" autofocus data-i18n-placeholder="drawerSearch" data-i18n-aria="drawerSearch" autocomplete="off" spellcheck="false">
   <div id="drawer-allow" class="drawer-allow" hidden>
@@ -194,9 +244,27 @@
   <p id="notes-warning" class="notes-warning" role="status" hidden></p>
   <div class="notes-foot">
     <span id="note-status" class="hint"></span>
+    <button type="button" id="note-export" class="icon-btn" data-i18n-title="exportMarkdown" data-i18n-aria="exportMarkdown"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></button>
+    <button type="button" id="note-sticky" class="icon-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sticky"/></svg></button>
     <button type="button" id="note-pin" class="icon-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></button>
     <button type="button" id="note-delete" class="icon-btn" data-i18n-title="deleteNote" data-i18n-aria="deleteNote"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
   </div>
+</dialog>
+
+<dialog id="engine-dialog" class="dialog" closedby="any" aria-labelledby="engine-heading">
+  <form method="dialog" id="engine-form">
+    <h2 id="engine-heading" data-i18n="searchEngineAdd"></h2>
+    <label class="field"><span data-i18n="name"></span><input name="name" type="text" maxlength="40" required autocomplete="off"></label>
+    <label class="field"><span data-i18n="searchEngineUrl"></span><input name="url" type="text" maxlength="300" required placeholder="https://example.com/search?q=%s" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span data-i18n="searchEngineKeyword"></span><input name="keyword" type="text" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <p class="hint" data-i18n="searchEngineKeywordHint"></p>
+    <p id="engine-error" class="error" hidden></p>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn secondary" data-close data-i18n="cancel"></button>
+      <button value="save" class="btn" data-i18n="save"></button>
+    </div>
+  </form>
 </dialog>
 
 <dialog id="dial-dialog" closedby="any" aria-labelledby="dial-heading">
@@ -205,19 +273,33 @@
     <label class="field"><span data-i18n="address"></span><input name="url" type="text" required placeholder="example.com" autocomplete="off"></label>
     <button type="button" id="dial-from-drawer" class="link-btn" data-i18n="addFromDrawer"></button>
     <label class="field"><span data-i18n="title"></span><input name="title" type="text" data-i18n-placeholder="optional" autocomplete="off"></label>
-    <fieldset class="field">
-      <legend data-i18n="thumbnail"></legend>
-      <div class="thumb-row">
-        <div id="dial-preview" class="thumb preview"></div>
-        <div class="thumb-actions">
-          <label class="btn secondary file-btn"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="uploadImage"></span><input name="imageFile" type="file" accept="image/*" class="vh"></label>
-          <input name="imageUrl" type="url" data-i18n-placeholder="pasteImageLink" data-i18n-aria="imageLink">
-          <button type="button" id="clear-image" class="link-btn" data-i18n="removeImage"></button>
-        </div>
+    <details id="dial-more" class="dial-more">
+      <summary data-i18n="moreOptions"></summary>
+      <div class="dial-more-body">
+        <fieldset class="field">
+          <legend data-i18n="thumbnail"></legend>
+          <div class="thumb-row">
+            <div id="dial-preview" class="thumb preview"></div>
+            <div class="thumb-actions">
+              <label class="btn secondary file-btn"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="uploadImage"></span><input name="imageFile" type="file" accept="image/*" class="vh"></label>
+              <input name="imageUrl" type="url" data-i18n-placeholder="pasteImageLink" data-i18n-aria="imageLink">
+              <div class="custom-icon-maker">
+                <p class="hint" data-i18n="customIcon"></p>
+                <div id="custom-icon-colors" class="custom-icon-colors" data-i18n-aria="customIcon"></div>
+                <div class="custom-icon-row">
+                  <input id="custom-icon-text" type="text" data-i18n-placeholder="customIconPlaceholder" data-i18n-aria="customIcon" autocomplete="off" spellcheck="false">
+                  <button type="button" id="custom-icon-apply" class="btn secondary" data-i18n="customIconApply"></button>
+                </div>
+              </div>
+              <button type="button" id="clear-image" class="link-btn" data-i18n="removeImage"></button>
+            </div>
+          </div>
+          <small class="hint" data-i18n="addDialThumbHint"></small>
+        </fieldset>
+        <label class="field"><span data-i18n="group"></span><select name="group"></select></label>
+        <label class="field"><span data-i18n="folder"></span><select name="folder"></select></label>
       </div>
-    </fieldset>
-    <label class="field"><span data-i18n="group"></span><select name="group"></select></label>
-    <label class="field"><span data-i18n="folder"></span><select name="folder"></select></label>
+    </details>
     <div class="actions">
       <button type="button" id="delete-dial" class="btn danger" data-i18n="delete"></button>
       <span class="spacer"></span>
@@ -231,6 +313,7 @@
   <button id="folder-up" class="link-btn" type="button" hidden>‹ <span id="folder-up-name"></span></button>
   <div class="folder-head">
     <input id="folder-name" type="text" data-i18n-aria="folderName" autocomplete="off">
+    <button id="folder-dialog-open-all" class="icon-btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-open-in-new"/></svg></button>
     <button id="folder-select" class="icon-btn select-btn" type="button" aria-pressed="false" data-i18n-aria="select" data-i18n-title="selectHint" hidden><svg class="i" aria-hidden="true"><use href="#i-select"/></svg></button>
   </div>
   <ol id="folder-grid" class="grid" tabindex="-1" autofocus></ol>
@@ -281,6 +364,33 @@
   </form>
 </dialog>
 
+<dialog id="bookmark-import-dialog" class="dialog" closedby="any" aria-labelledby="bookmark-import-heading">
+  <form method="dialog">
+    <h2 id="bookmark-import-heading" data-i18n="bookmarksImportTitle"></h2>
+    <p class="hint" data-i18n="bookmarksImportText"></p>
+    <div id="bookmark-import-list" class="bookmark-import-list"></div>
+    <p id="bookmark-import-empty" class="hint" data-i18n="bookmarksImportNoFolders" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn secondary" data-close data-i18n="cancel"></button>
+      <button type="button" id="bookmark-import-go" class="btn" data-i18n="bookmarksImportAction"></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="shortcuts-dialog" class="dialog shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-heading">
+  <h2 id="shortcuts-heading" data-i18n="shortcuts"></h2>
+  <dl class="shortcut-list">
+    <div><dt><kbd>/</kbd></dt><dd data-i18n="shortcutFocusSearch"></dd></div>
+    <div><dt><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></dt><dd data-i18n="shortcutEngine"></dd></div>
+    <div><dt><kbd>Shift+Enter</kbd></dt><dd data-i18n="shortcutWebSearch"></dd></div>
+    <div><dt><kbd>1–9</kbd></dt><dd data-i18n="shortcutGroups"></dd></div>
+    <div><dt><kbd>[</kbd> / <kbd>]</kbd></dt><dd data-i18n="shortcutGroups"></dd></div>
+    <div><dt><kbd>n</kbd> / <kbd>t</kbd> / <kbd>b</kbd></dt><dd data-i18n="shortcutPanels"></dd></div>
+    <div><dt><kbd>?</kbd></dt><dd data-i18n="shortcutHelp"></dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd data-i18n="shortcutEscape"></dd></div>
+  </dl>
+  <div class="actions"><span class="spacer"></span><button type="button" class="btn" data-close data-i18n="done"></button></div>
+</dialog>
+
 <dialog id="settings-dialog" class="drawer right settings" closedby="any" aria-labelledby="settings-heading">
   <form method="dialog">
     <h2 id="settings-heading" data-i18n="settings"></h2>
@@ -294,14 +404,32 @@
       <label hidden><input type="radio" name="tab" value="unlock" class="vh"><span data-i18n="unlock"></span></label>
     </div>
     <section class="section" data-tab="look">
+      <h3 data-i18n="lookPresets"></h3>
+      <div id="look-presets" class="presets" role="group" data-i18n-aria="lookPresets">
+        <button type="button" class="preset" data-preset="frosted" aria-pressed="false">
+          <img class="preset-preview" src="presets/frosted.webp" alt="" width="150" height="90">
+          <span data-i18n="presetFrosted"></span>
+        </button>
+        <button type="button" class="preset" data-preset="glass" aria-pressed="false">
+          <img class="preset-preview" src="presets/glass.webp" alt="" width="150" height="90">
+          <span data-i18n="presetGlass"></span>
+        </button>
+        <button type="button" class="preset" data-preset="night" aria-pressed="false">
+          <img class="preset-preview" src="presets/night.webp" alt="" width="150" height="90">
+          <span data-i18n="presetNight"></span>
+        </button>
+        <button type="button" class="preset" data-preset="board" aria-pressed="false">
+          <img class="preset-preview" src="presets/board.webp" alt="" width="150" height="90">
+          <span data-i18n="presetBoard"></span>
+        </button>
+      </div>
       <h3 data-i18n="background"></h3>
       <div class="swatches">
         <button type="button" class="swatch" data-bg="" data-i18n-title="bgDefault" data-i18n-aria="bgDefault"></button>
-        <button type="button" class="swatch" data-bg="linear-gradient(135deg, #e0e7ff, #fce7f3)" data-i18n-title="bgLavender" data-i18n-aria="bgLavender"></button>
-        <button type="button" class="swatch" data-bg="linear-gradient(135deg, #d1fae5, #dbeafe)" data-i18n-title="bgMint" data-i18n-aria="bgMint"></button>
-        <button type="button" class="swatch" data-bg="linear-gradient(135deg, #fef3c7, #fbcfe8)" data-i18n-title="bgPeach" data-i18n-aria="bgPeach"></button>
-        <button type="button" class="swatch" data-bg="linear-gradient(135deg, #1e3a8a, #0f766e)" data-i18n-title="bgOcean" data-i18n-aria="bgOcean"></button>
-        <button type="button" class="swatch" data-bg="linear-gradient(160deg, #1f2937, #0b0f14)" data-i18n-title="bgNight" data-i18n-aria="bgNight"></button>
+        <button type="button" class="swatch mesh" data-bg="mesh/dawn" data-tone="light" data-i18n-title="bgMeshDawn" data-i18n-aria="bgMeshDawn"></button>
+        <button type="button" class="swatch mesh" data-bg="mesh/mist" data-tone="light" data-i18n-title="bgMeshMist" data-i18n-aria="bgMeshMist"></button>
+        <button type="button" class="swatch mesh" data-bg="mesh/dusk" data-tone="dark" data-i18n-title="bgMeshDusk" data-i18n-aria="bgMeshDusk"></button>
+        <button type="button" class="swatch mesh" data-bg="mesh/midnight" data-tone="dark" data-i18n-title="bgMeshMidnight" data-i18n-aria="bgMeshMidnight"></button>
         <label class="swatch custom" data-i18n-title="pickColor"><input id="bg-color" type="color" data-i18n-aria="backgroundColor"></label>
         <button type="button" class="swatch daily" data-bg="daily" data-i18n-title="bgDaily" data-i18n-aria="bgDaily"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></button>
         <label class="swatch upload" data-i18n-title="uploadBackground"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><input id="bg-file" type="file" accept="image/*" class="vh" data-i18n-aria="uploadBackground"></label>
@@ -328,35 +456,78 @@
         <button type="button" class="swatch live" data-bg="live/aurora" data-i18n-title="bgLiveAurora" data-i18n-aria="bgLiveAurora"></button>
         <label class="swatch upload-video" data-i18n-title="uploadVideo"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><input id="bg-video-file" type="file" accept="video/mp4,video/webm" class="vh" data-i18n-aria="uploadVideo"></label>
       </div>
-      <label class="field"><span data-i18n="layout"></span>
-        <select id="layout">
-          <option value="grid" data-i18n="layoutGrid"></option>
-          <option value="board" data-i18n="layoutBoard"></option>
+      <div class="look-row">
+        <label class="field"><span data-i18n="layout"></span>
+          <select id="layout">
+            <option value="grid" data-i18n="layoutGrid"></option>
+            <option value="board" data-i18n="layoutBoard"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="dialStyle"></span>
+          <select id="dial-style">
+            <option value="card" data-i18n="dialStyleCard"></option>
+            <option value="icon" data-i18n="dialStyleIcon"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="theme"></span>
+          <select id="theme">
+            <option value="" data-i18n="themeBrowser"></option>
+            <option value="light" data-i18n="themeLight"></option>
+            <option value="dark" data-i18n="themeDark"></option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" data-i18n="layoutHint"></p>
+      <details id="look-fine" class="look-fine">
+        <summary data-i18n="lookFineTune"></summary>
+        <div class="look-fine-body">
+          <label class="range">
+            <span class="range-head"><span data-i18n="bgDim"></span><output id="bg-dim-out"></output></span>
+            <input id="bg-dim" type="range" min="0" max="70" step="5">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="bgBlur"></span><output id="bg-blur-out"></output></span>
+            <input id="bg-blur" type="range" min="0" max="24" step="2">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="cardOpacity"></span><output id="card-opacity-out"></output></span>
+            <input id="card-opacity" type="range" min="40" max="100" step="5">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="dialsPerRow"></span><output id="columns-out"></output></span>
+            <input id="columns" type="range" min="3" max="12">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="dialSize"></span><output id="size-out"></output></span>
+            <input id="size" type="range" min="60" max="160" step="10">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="dialSpacing"></span><output id="gap-out"></output></span>
+            <input id="gap" type="range" min="0" max="48" step="2">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="roundCorners"></span><output id="radius-out"></output></span>
+            <input id="radius" type="range" min="0" max="32" step="2">
+          </label>
+          <label class="range">
+            <span class="range-head"><span data-i18n="titleSize"></span><output id="text-out"></output></span>
+            <input id="text" type="range" min="11" max="20">
+          </label>
+        </div>
+      </details>
+      <label class="check"><input id="titles-on" type="checkbox"><span data-i18n="showTitles"></span></label>
+      <label class="check"><input id="add-tile-on" type="checkbox"><span data-i18n="showAddTile"></span></label>
+      <label class="check"><input id="search-on" type="checkbox"><span data-i18n="showSearchBox"></span></label>
+      <label class="check"><input id="wheel-groups-on" type="checkbox"><span data-i18n="wheelGroups"></span></label>
+      <label class="check"><input id="newtab-on" type="checkbox"><span data-i18n="openDialsInNewTab"></span></label>
+      <label class="check"><input id="clock-on" type="checkbox"><span data-i18n="showClock"></span></label>
+      <label id="clock-format-field" class="field" hidden><span data-i18n="clockFormat"></span>
+        <select id="clock-format">
+          <option value="" data-i18n="tempUnitAuto"></option>
+          <option value="24" data-i18n="clock24"></option>
+          <option value="12" data-i18n="clock12"></option>
         </select>
       </label>
-      <p class="hint" data-i18n="layoutHint"></p>
-      <label class="range">
-        <span class="range-head"><span data-i18n="dialsPerRow"></span><output id="columns-out"></output></span>
-        <input id="columns" type="range" min="3" max="12">
-      </label>
-      <label class="range">
-        <span class="range-head"><span data-i18n="dialSize"></span><output id="size-out"></output></span>
-        <input id="size" type="range" min="60" max="160" step="10">
-      </label>
-      <label class="range">
-        <span class="range-head"><span data-i18n="dialSpacing"></span><output id="gap-out"></output></span>
-        <input id="gap" type="range" min="0" max="48" step="2">
-      </label>
-      <label class="range">
-        <span class="range-head"><span data-i18n="roundCorners"></span><output id="radius-out"></output></span>
-        <input id="radius" type="range" min="0" max="32" step="2">
-      </label>
-      <label class="range">
-        <span class="range-head"><span data-i18n="titleSize"></span><output id="text-out"></output></span>
-        <input id="text" type="range" min="11" max="20">
-      </label>
-      <label class="check"><input id="titles-on" type="checkbox"><span data-i18n="showTitles"></span></label>
-      <label class="check"><input id="search-on" type="checkbox"><span data-i18n="showSearchBox"></span></label>
       <label class="check"><input id="weather-on" type="checkbox"><span data-i18n="showWeather"></span></label>
       <div id="weather-set" class="weather-set" hidden>
         <p id="place-now" class="hint"></p>
@@ -380,13 +551,6 @@
         <datalist id="fonts"></datalist>
       </label>
       <p class="hint" data-i18n="fontHint"></p>
-      <label class="field"><span data-i18n="theme"></span>
-        <select id="theme">
-          <option value="" data-i18n="themeBrowser"></option>
-          <option value="light" data-i18n="themeLight"></option>
-          <option value="dark" data-i18n="themeDark"></option>
-        </select>
-      </label>
     </section>
     <section class="section" data-tab="sync">
       <label class="check"><input id="sync-on" type="checkbox"><span data-i18n="syncLabel"></span></label>
@@ -433,6 +597,45 @@
           <button type="button" id="drive-disconnect" class="btn danger" data-i18n="driveDisconnect"></button>
         </div>
       </div>
+      <div id="webdav-box" class="plus">
+        <p><b data-i18n="webdavBackup"></b></p>
+        <p id="webdav-status" class="hint"></p>
+        <div id="webdav-form" class="webdav-form">
+          <label class="field"><span data-i18n="webdavUrl"></span>
+            <input id="webdav-url" type="url" maxlength="500" placeholder="https://dav.jianguoyun.com/dav/Tabdial/" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="webdav-credentials">
+            <label class="field"><span data-i18n="webdavUsername"></span>
+              <input id="webdav-user" type="text" maxlength="200" autocomplete="username" spellcheck="false">
+            </label>
+            <label class="field"><span data-i18n="webdavPassword"></span>
+              <input id="webdav-pass" type="password" maxlength="200" autocomplete="current-password">
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" id="webdav-connect" class="btn" data-i18n="webdavConnect"></button>
+          </div>
+        </div>
+        <div id="webdav-actions" hidden>
+          <label class="field webdav-mode"><span data-i18n="webdavModeLabel"></span>
+            <select id="webdav-mode">
+              <option value="backup" data-i18n="webdavModeBackup"></option>
+              <option value="sync" data-i18n="webdavModeSync"></option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="button" id="webdav-now" class="btn secondary" data-i18n="driveNow"></button>
+            <button type="button" id="webdav-sync-now" class="btn secondary" data-i18n="webdavSyncNow" hidden></button>
+            <button type="button" id="webdav-restore" class="btn secondary" data-i18n="webdavRestore"></button>
+            <button type="button" id="webdav-disconnect" class="btn danger" data-i18n="driveDisconnect"></button>
+          </div>
+          <details id="webdav-history">
+            <summary data-i18n="webdavBackups"></summary>
+            <ul id="webdav-copy-list" class="backups"></ul>
+          </details>
+          <p id="webdav-sync-status" class="hint"></p>
+        </div>
+      </div>
       <p id="backup-status" class="status" role="status"></p>
     </section>
     <section class="section" data-tab="teams">
@@ -458,7 +661,26 @@
       <div class="row">
         <button type="button" id="export" class="btn secondary"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="export"></span></button>
         <label class="btn secondary file-btn"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="importFile"></span><input id="import-file" type="file" class="vh"></label>
+        <button type="button" id="import-bookmarks" class="btn secondary" data-i18n="bookmarksImportButton"></button>
         <button type="button" class="btn secondary add-top-sites" data-i18n="addMostVisited"></button>
+      </div>
+      <div class="plus thumbs-box">
+        <p class="hint" data-i18n="thumbsHint"></p>
+        <div class="row">
+          <button type="button" id="thumbs-capture" class="btn secondary" data-i18n="thumbsCapture"></button>
+          <button type="button" id="thumbs-cancel" class="btn secondary" data-i18n="cancel" hidden></button>
+        </div>
+        <progress id="thumbs-progress" max="1" value="0" data-i18n-aria="thumbsCapture" hidden></progress>
+        <p id="thumbs-status" class="status" role="status"></p>
+      </div>
+      <div class="plus sharp-box">
+        <p class="hint" data-i18n="sharpIconsHint"></p>
+        <div class="row">
+          <button type="button" id="sharp-icons" class="btn secondary" data-i18n="sharpIcons"></button>
+          <button type="button" id="sharp-cancel" class="btn secondary" data-i18n="cancel" hidden></button>
+        </div>
+        <progress id="sharp-progress" max="1" value="0" data-i18n-aria="sharpIcons" hidden></progress>
+        <p id="sharp-status" class="status" role="status"></p>
       </div>
       <p class="hint" data-i18n="importFormatsHint"></p>
       <p class="hint"><span data-i18n="guides"></span> <a data-web="switch/infinity/" target="_blank">Infinity</a> · <a data-web="switch/speed-dial-2/" target="_blank">Speed Dial 2</a> · <a data-web="switch/fvd/" target="_blank">FVD Speed Dial</a> · <a data-web="switch/group-speed-dial/" target="_blank">Group Speed Dial</a> · <a data-web="switch/speed-dial-net/" target="_blank">speed-dial.net</a></p>
@@ -491,7 +713,7 @@
       </div>
       <p id="unlock-status" class="status" role="status"></p>
     </section>
-    <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>
+    <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><button type="button" id="open-shortcuts" class="link-btn" data-i18n="shortcuts"></button><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>
   </form>
 </dialog>
 <!-- Selection (newtab.js): over the page, or inside the open folder while it is the folder's -->
@@ -506,5 +728,6 @@
 </div>
 <div id="undo-bar" class="error note undo-bar" role="status" hidden><span></span><button type="button" class="link-btn" data-i18n="undo"></button></div>
 <p id="error" class="error" role="alert" hidden></p>
+<button type="button" id="zen-exit" class="zen-exit" data-i18n="zenModeHint" hidden></button>
 </body>
 </html>

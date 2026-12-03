@@ -19,11 +19,13 @@
 // The pure helpers are unit-tested in Node; pull() and push() are tested there against a fake chrome.storage.
 import { validPlace } from './weather.js';
 import { liveId } from './live.js';
+import { isMeshBackground, presetById } from './look.js';
 import { addMissing, dialsOf, fillImages, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
 import * as todos from './todos.js';
 import { t } from './i18n.js';
+import { validCustomEngine } from './search.js';
 
 // Characters per chunk. Chrome may store a character as a 6-byte \uXXXX escape; 1300 × 6 stays under the 8 KB per-item quota.
 const CHUNK = 1300;
@@ -189,9 +191,10 @@ export async function push(state) {
 // Each setting travels on its own. { theirs, mine } is what sync held and what this computer had when the two last
 // met (`lookSeen` for the browser's sync, `syncSeen.look` for the site): what this computer changed since is written
 // over what sync holds, what changed there is taken, and of two computers changing the same setting one wins.
-export const NEW_LOOK = { background: 'photos/sunset.webp', columns: 6 }; // a new install opens on a photo (store.js)
+// A new install opens on the Frosted preset (look.js): the lake photo, app icons (store.js).
+export const NEW_LOOK = { ...presetById('frosted').settings };
 const LOOK = {
-  background: (v) => typeof v === 'string' && (/^($|daily$|#[0-9a-f]{6}$|photos\/[\w-]+\.webp$|linear-gradient\([\w\s#,]+\)$)/i.test(v) || !!liveId(v)), // daily: the photo of the day (daily.js); live/<id>: a moving background (live.js), one this version has; never 'video', the user's own
+  background: (v) => typeof v === 'string' && (/^($|daily$|#[0-9a-f]{6}$|photos\/[\w-]+\.webp$|linear-gradient\([\w\s#,]+\)$)/i.test(v) || isMeshBackground(v) || !!liveId(v)), // daily: the photo of the day (daily.js); mesh/<id>: built-in mesh (look.js); live/<id>: a moving background (live.js), one this version has; never 'video', the user's own
   columns: (v) => Number.isInteger(v) && v >= 3 && v <= 12,
   size: (v) => Number.isInteger(v) && v >= 60 && v <= 160,
   radius: (v) => Number.isInteger(v) && v >= 0 && v <= 32,
@@ -199,13 +202,27 @@ const LOOK = {
   text: (v) => Number.isInteger(v) && v >= 11 && v <= 20,
   font: (v) => typeof v === 'string' && /^[^"\\\n]{0,100}$/.test(v), // a font's name, which the page puts between quotes
   titles: (v) => typeof v === 'boolean',
+  addTile: (v) => typeof v === 'boolean',
   searchBox: (v) => typeof v === 'boolean',
+  openNewTab: (v) => typeof v === 'boolean',
+  clock: (v) => typeof v === 'boolean',
+  clock24: (v) => ['', '12', '24'].includes(v),
+  searchEngine: (v) => typeof v === 'string' && v.length <= 40,
+  searchEngines: (v) => Array.isArray(v) && v.length <= 12 && v.every(validCustomEngine),
   theme: (v) => ['', 'light', 'dark'].includes(v),
   todoOn: (v) => typeof v === 'boolean', // the to-do card shown (newtab.js)
   todoAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1), // where: 0 to 1 across the room the window leaves
   layout: (v) => ['grid', 'board'].includes(v), // the board: a group's folders as open cards (newtab.js)
+  dialStyle: (v) => ['card', 'icon'].includes(v),
+  bgDim: (v) => Number.isInteger(v) && v >= 0 && v <= 70,
+  bgBlur: (v) => Number.isInteger(v) && v >= 0 && v <= 24,
+  cardOpacity: (v) => Number.isInteger(v) && v >= 40 && v <= 100,
   lists: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64), // the board's cards shown as a list, by id
   pinnedNotes: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64), // the notes pinned to the top, by id
+  collapsedCards: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64), // the board's collapsed cards, by id
+  wheelGroups: (v) => typeof v === 'boolean', // the mouse wheel switches groups (newtab.js)
+  stickyNote: (v) => typeof v === 'string' && v.length <= 64, // the note pinned to the page, by id ('' = none)
+  stickyAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1), // where the note card is
   weatherOn: (v) => typeof v === 'boolean', // the weather under the date (weather.js)
   weatherAt: validPlace, // its place: { name, where, lat, lon }
   tempUnit: (v) => ['c', 'f'].includes(v),

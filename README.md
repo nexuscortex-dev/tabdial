@@ -31,7 +31,7 @@ In Chrome and Edge a copy loaded this way has another extension id, so Google re
 
 ## What leaves the browser
 
-Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (only for the Drive backup), in Firefox to your dials' own sites for their icons, and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every address.
+Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (only for the Drive backup), to your own WebDAV server if you connect one, to your dials' own sites (in Firefox for their icons; in any browser when you ask for sharper icons or for missing thumbnails), and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every address.
 
 Without you turning anything on:
 
@@ -58,11 +58,16 @@ Only if you use it:
 | The bookmarks and history drawer | The browser's bookmarks and the last week's history, once you click Allow there: read on your computer; they go nowhere. | `newtab.js` |
 | Extensions tab (in the drawer) | Lists your other extensions and themes on your computer once you click Allow there (optional `management` permission), so you can switch them on or off, open their options or remove them (Firefox: themes only). Read on your computer; it goes nowhere, and "Stop managing extensions" gives the permission back. | `newtab.js` |
 | Importing an Infinity New Tab backup | Each site's icon is fetched once from Infinity's servers, from the links in the backup file, and kept in the dial. Nothing of yours is sent. | `newtab.js` (`fetchIcons`) |
+| WebDAV backup or sync | Once you enter a server address and click Connect (allowing that one server's origin): your dials, thumbnails, settings, notes and to-dos go to that server as a JSON file, daily or as an automatic two-way sync, straight from the browser with the username and password you gave. Nothing goes to nexuscortex.dev. | `webdav.js` |
+| Capture missing thumbnails | When you click it: each dial without a thumbnail is opened in a small temporary window, like a visit, and pictured; the pictures stay in the browser. Asks for optional access to all sites and gives it back when the batch ends. | `thumbs.js` |
+| Get sharper icons | When you click it (and, once you have, when you add a site in Chrome or Edge): each dial's site is asked for its page and one large icon, by the background script and without cookies; the icon is kept in the dial. Nothing goes to nexuscortex.dev. Uses the same optional access to all sites, given back when the job ends. | `hires.js`, `background.js` |
+| Toolbar button and page menu | "Add page to Tabdial" keeps the address and title of the page you are on and a picture of its visible part (unless you turn the picture off); "Add link to Tabdial" keeps a link's address. Kept in the browser; nothing is sent. | `background.js`, `popup.js` |
+| Tabs tab (in the drawer) | Lists the window's open tabs and recently closed ones on your computer once you click Allow there (optional `tabs` and `sessions`). Read on your computer; it goes nowhere. | `newtab.js` |
 | To-do reminders | A to-do with a due time: at that time the browser shows a notification with its text, once you allowed notifications at "Add a time". Nothing is sent. | `background.js`, `todos.js` |
 
 The [privacy policy](https://nexuscortex.dev/tabdial/privacy/) says what the site keeps of each.
 
-**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search` and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management` and `notifications` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. (Permissions in 0.9.0 are unchanged from 0.8.5.)
+**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows) and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management`, `notifications`, `tabs` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect (kept until you disconnect), and all sites for "Capture missing thumbnails" and "Get sharper icons" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and the optional site access.)
 ## What is not here
 
 The server side of nexuscortex.dev (sync codes, teams, Sort, purchases, weather, photo of the day, the moving background clips) is not in this repository. What it receives is what the code here sends.
@@ -119,10 +124,15 @@ Tabdial 是 Chrome、Edge、Firefox 的新标签页扩展：把常用网站排�
   - 抽屉里的“扩展”页签（`newtab.js`）：你在页签里点“允许”后申请可选的 `management` 权限，在本机列出你的其他扩展和主题，方便开关、打开选项或移除（Firefox 仅主题）；只在本机读，不发出去，点“停止管理扩展”即交还权限。
   - 待办提醒：给待办设了截止时间后，到时间浏览器弹出通知（在“加时间”时允许通知）；什么也不发出去。
   - 导入 Infinity 新标签页的备份：按备份文件里的链接，从 Infinity 的服务器取一次每个网站的图标，存进网站卡片；不发送你的任何东西。
+  - WebDAV 备份或同步（`webdav.js`）：你填了服务器地址并点“连接”（只允许那一台服务器的地址）之后，网站、缩略图、设置、笔记和待办以 JSON 文件的形式直接从浏览器发到你自己的服务器（每天备份，或自动双向同步），用的是你填的用户名和密码；不经过 nexuscortex.dev。
+  - 批量截取缺失缩略图（`thumbs.js`）：你点了才开始；在一个小的临时窗口里逐个打开没有缩略图的网站并截图，相当于一次普通访问，截图只留在浏览器里。为此申请可选的“所有网站”访问权限，截完即交还。
+  - 获取高清图标（`hires.js`、`background.js`）：你点了才开始（用过一次后，在 Chrome、Edge 里新增网站时也会取那一个）；由后台脚本向每个网站请求它的页面和一个大图标，不带 Cookie，图标存进该网站；不经过 nexuscortex.dev。用的是同一个可选的“所有网站”访问权限，取完即交还。
+  - 工具栏按钮和网页右键菜单（`background.js`、`popup.js`）：“添加此页”保存当前页面的地址、标题和可见部分的截图（截图可关），“添加链接”只保存链接地址；都存在浏览器里，什么也不发出去。
+  - 抽屉里的“标签页”页签（`newtab.js`）：你点“允许”后申请可选的 `tabs` 和 `sessions` 权限，在本机列出当前窗口打开的和最近关闭的标签页；只在本机读，不发出去。
 
 网站对每一项保留什么，见[隐私政策](https://nexuscortex.dev/tabdial/zh-cn/privacy/)。
 
-**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search` 和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。（0.10.0 权限与 0.9.0 完全一致。）
+**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search`、`contextMenus`（网页右键菜单里的“添加到 Tabdial”）和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications`、`tabs`、`sessions` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。访问网站的权限也是可选的，只在点击时申请：连接 WebDAV 时只申请那一台服务器的地址（断开连接即交还），“批量截取缺失缩略图”和“获取高清图标”申请所有网站（任务结束即交还）。（0.11.0 新增 `contextMenus`、`tabs`、`sessions` 和可选的网站访问权限。）
 **这里没有什么。** nexuscortex.dev 的服务端（同步码、团队、Sort、购买、天气、每日图片、动态背景视频）不在这个仓库里。它能收到的，就是这里的代码发出去的。
 
 **许可。** 版权归 NEXUSCORTEX LLC 所有，代码以 [GPL-3.0](LICENSE) 发布。有两样不在其内：“Tabdial”这个名字和图标（改过的版本请换名字和图标再发布）；`src/photos/` 里的背景照片来自 Unsplash，适用 [Unsplash License](https://unsplash.com/license)；`src/live/` 里的动态背景缩略图截自维基共享资源的视频，各按原视频的许可（公有领域、CC0、CC BY 3.0、CC BY-SA 4.0）；作者见上面的英文部分。

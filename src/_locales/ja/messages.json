@@ -142,6 +142,10 @@
     "message": "新しいフォルダ",
     "description": "Choice in the folder field: a new folder is made for the dial."
   },
+  "moreOptions": {
+    "message": "その他のオプション",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
   "delete": {
     "message": "削除"
   },
@@ -225,21 +229,6 @@
   "bgDefault": {
     "message": "デフォルトの背景"
   },
-  "bgLavender": {
-    "message": "ラベンダーの背景"
-  },
-  "bgMint": {
-    "message": "ミントの背景"
-  },
-  "bgPeach": {
-    "message": "ピーチの背景"
-  },
-  "bgOcean": {
-    "message": "オーシャンの背景"
-  },
-  "bgNight": {
-    "message": "ナイトの背景"
-  },
   "bgLake": {
     "message": "山の湖の写真"
   },
@@ -282,8 +271,68 @@
   "searchNoMatch": {
     "message": "一致するサイトはありません。Enter を押すとウェブで検索します。"
   },
+  "searchEngineChoose": {
+    "message": "検索エンジンを選択"
+  },
+  "searchEngineDefault": {
+    "message": "ブラウザの既定"
+  },
+  "searchWith": {
+    "message": "$1 で検索"
+  },
+  "searchNoMatchEngine": {
+    "message": "一致するサイトはありません。Enter を押すと $1 で検索します。"
+  },
+  "searchEngineAdd": {
+    "message": "検索エンジンを追加"
+  },
+  "searchEngineUrl": {
+    "message": "検索 URL（検索語の位置に %s を指定）"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "%s を含む http:// または https:// のアドレスを入力してください。"
+  },
+  "searchEngineRemove": {
+    "message": "$1 を削除"
+  },
   "showSearchBox": {
     "message": "検索ボックスを表示"
+  },
+  "openInNewTab": {
+    "message": "新しいタブで開く"
+  },
+  "openDialsInNewTab": {
+    "message": "サイトを新しいタブで開く"
+  },
+  "showClock": {
+    "message": "時計を表示"
+  },
+  "clockFormat": {
+    "message": "時計の形式"
+  },
+  "clock12": {
+    "message": "12 時間表記"
+  },
+  "clock24": {
+    "message": "24 時間表記"
+  },
+  "linkCopied": {
+    "message": "リンクをコピーしました。"
+  },
+  "moveToGroup": {
+    "message": "「$1」へ移動"
+  },
+  "openAll": {
+    "message": "すべて開く（$1）"
+  },
+  "confirmOpenAll": {
+    "message": "$1 をすべて新しいタブで開きますか？"
+  },
+  "renameFolder": {
+    "message": "フォルダ名を変更"
+  },
+  "deleteFolder": {
+    "message": "フォルダを削除"
   },
   "dialSize": {
     "message": "サイトの大きさ"
@@ -593,6 +642,66 @@
     "message": "Google Drive がステータス $1 を返しました。しばらくしてからもう一度お試しください。",
     "description": "$1 = an HTTP status number."
   },
+  "webdavBackup": {
+    "message": "WebDAV へのバックアップ"
+  },
+  "webdavIntro": {
+    "message": "1 日 1 回、すべて（サムネイルや設定も含む）を自分の WebDAV サーバー（Nextcloud・NAS など）に保存します。認証情報はこのパソコンだけに保存されます。"
+  },
+  "webdavUrl": {
+    "message": "WebDAV サーバー URL"
+  },
+  "webdavUsername": {
+    "message": "ユーザー名"
+  },
+  "webdavPassword": {
+    "message": "パスワード"
+  },
+  "webdavConnect": {
+    "message": "WebDAV を接続"
+  },
+  "webdavRestore": {
+    "message": "WebDAV から復元"
+  },
+  "webdavFound": {
+    "message": "WebDAV フォルダに $1 の Tabdial バックアップが既にあります。復元してサイトとサムネイルを取り込むか、今すぐバックアップしてこのパソコンのデータで置き換えてください。"
+  },
+  "webdavConnected": {
+    "message": "WebDAV を接続しました。"
+  },
+  "webdavBackedUp": {
+    "message": "WebDAV にバックアップしました。"
+  },
+  "webdavRestored": {
+    "message": "WebDAV から $1 と $2 を復元しました。"
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV の接続を解除しました。"
+  },
+  "confirmWebDavRestore": {
+    "message": "WebDAV バックアップからここにないサイトとサムネイルを追加し、背景とレイアウトを適用しますか？"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "WebDAV へのバックアップを停止しますか？このパソコンの認証情報は削除され、バックアップファイルはサーバーに残ります。"
+  },
+  "webdavUrlInvalid": {
+    "message": "有効な http:// または https:// の WebDAV URL を入力してください。"
+  },
+  "webdavAuthFailed": {
+    "message": "認証に失敗しました（ユーザー名とアプリパスワードを確認してください）。"
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV は接続されていません。"
+  },
+  "noWebDavBackup": {
+    "message": "この WebDAV アドレスにはまだ Tabdial のバックアップがありません。"
+  },
+  "webdavAnswered": {
+    "message": "WebDAV サーバーが $1 を返しました。しばらくしてからもう一度お試しください。"
+  },
+  "webdavPermissionMissing": {
+    "message": "この WebDAV サーバーへのアクセス許可が取り消されました。再接続して許可してください。"
+  },
   "googleUnreachable": {
     "message": "Google に接続できませんでした（$1）。Tabdial があとで再試行します。",
     "description": "$1 = the browser's error message."
@@ -709,7 +818,6 @@
   "sortFailed": {
     "message": "今回は整理できませんでした。接続を確認して、1 分ほどしてからもう一度お試しください。"
   },
-
   "teamUnreachable": {
     "message": "nexuscortex.dev に接続できませんでした。接続を確認して、もう一度お試しください。"
   },
@@ -905,184 +1013,860 @@
   "onlyMe": {
     "message": "自分のみ"
   },
-  "bookmarksAndHistory": { "message": "ブックマークと履歴" },
-  "bookmarks": { "message": "ブックマーク" },
-  "history": { "message": "履歴" },
-  "bookmarksAllow": { "message": "ブラウザのブックマークをここに表示し、開いたりサイトとして追加したりできます。Tabdial はブックマークをこのパソコン上でのみ読み取り、どこにも送信しません。" },
-  "historyAllow": { "message": "今週訪れたページをここに表示し、開いたりサイトとして追加したりできます。ジャンプも閲覧履歴から探すようになります。Tabdial は閲覧履歴をこのパソコン上でのみ読み取り、どこにも送信しません。" },
-  "allow": { "message": "許可" },
-  "bookmarksOff": { "message": "ブックマークの読み取りをやめる" },
-  "historyOff": { "message": "履歴の読み取りをやめる（ジャンプも）" },
-  "addTo": { "message": "「$1」に追加" },
-  "drawerEmpty": { "message": "ここには何もありません。" },
-  "drawerSearch": { "message": "ブックマークと履歴を検索" },
-  "notes": { "message": "メモ" },
-  "newNote": { "message": "新しいメモ" },
-  "notePlaceholder": { "message": "ここに何でも書けます。自動で保存されます。" },
-  "formatting": { "message": "書式" },
-  "bold": { "message": "太字" },
-  "italic": { "message": "斜体" },
-  "underline": { "message": "下線" },
-  "strikethrough": { "message": "取り消し線" },
-  "heading": { "message": "見出し" },
-  "subheading": { "message": "小見出し" },
-  "bulletList": { "message": "箇条書き" },
-  "numberedList": { "message": "番号付きリスト" },
-  "checklist": { "message": "チェックリスト" },
-  "quote": { "message": "引用" },
-  "textColor": { "message": "文字の色" },
-  "highlight": { "message": "ハイライト" },
-  "link": { "message": "リンク" },
-  "table": { "message": "表" },
-  "picture": { "message": "画像" },
-  "clearFormatting": { "message": "書式をクリア" },
-  "addRow": { "message": "+ 行" },
-  "addColumn": { "message": "+ 列" },
-  "deleteRow": { "message": "− 行" },
-  "deleteColumn": { "message": "− 列" },
-  "deleteNote": { "message": "メモを削除" },
-  "dragToMove": { "message": "ドラッグで移動", "description": "Tooltip of the bar at the top of a note pinned to the page." },
-  "todos": { "message": "ToDo" },
-  "hideTodos": { "message": "ToDo を隠す" },
-  "addTodo": { "message": "ToDo を追加" },
-  "doneTodos": { "message": "完了（$1）" },
-  "clearDone": { "message": "完了を消去" },
-  "confirmClearDone": { "message": "完了した ToDo をすべて削除しますか？" },
-  "deleteTodo": { "message": "ToDo を削除" },
-  "dueDate": { "message": "期限" },
-  "dueTime": { "message": "時刻" },
-  "dueNextWeek": { "message": "来週" },
-  "duePick": { "message": "日付を選ぶ" },
-  "dueAddTime": { "message": "時刻を追加" },
-  "todoOverdue": { "message": "期限切れ" },
-  "todoLater": { "message": "今後" },
-  "todoNoDate": { "message": "期限なし" },
-  "dueHint": { "message": "ブラウザが開いていれば、その時刻に Tabdial が通知でお知らせします。" },
-  "removeDue": { "message": "期限を削除" },
-  "todosTooLong": { "message": "ToDo が多すぎてブラウザの同期に入りません。同期コードならすべて同期できます。" },
-  "importedTodos": { "message": "ToDo も一緒に取り込みました：$1（右上の ToDo ボタン）。" },
-  "nTodos_one": { "message": "$1 件の ToDo" },
-  "nTodos_other": { "message": "$1 件の ToDo" },
-  "confirmDeleteNote": { "message": "このメモを削除しますか？" },
-  "linkAddress": { "message": "リンク先" },
-  "noteSaved": { "message": "保存しました" },
-  "notesTooLong": { "message": "メモが長すぎてブラウザの同期に入りません。同期コードならすべて同期できます。" },
-  "importedNotes": { "message": "メモも一緒に取り込みました：$1（右上）。" },
-  "nNotes_one": { "message": "$1 件のメモ" },
-  "nNotes_other": { "message": "$1 件のメモ" },
-  "picturesFull": { "message": "メモと画像の容量がいっぱいです。新しい内容はこのパソコンにだけ保存されます。メモや画像、サムネイルを減らすと同期が再開します。" },
-  "syncUsageBrowser": { "message": "ブラウザの同期：$1 / $2 使用中（メモの画像は含まれません）。" },
-  "syncUsageCode": { "message": "同期コードの容量：サイト一覧 $1 使用、メモと画像 $2 / $3。" },
-  "select": { "message": "選択" },
-  "selectHint": { "message": "複数を選んで削除・移動" },
-  "selectAll": { "message": "すべて選択" },
-  "selectNone": { "message": "選択を解除" },
-  "nItems_one": { "message": "$1 件" },
-  "nItems_other": { "message": "$1 件" },
-  "nSelected_one": { "message": "$1 件選択中" },
-  "nSelected_other": { "message": "$1 件選択中" },
-  "moveTo": { "message": "移動先…" },
-  "newGroupDots": { "message": "新しいグループ…" },
-  "putInFolder": { "message": "フォルダに入れる…" },
-  "takeOutOfFolder": { "message": "フォルダから出す" },
-  "undo": { "message": "元に戻す" },
-  "deletedItems": { "message": "$1 を削除しました。" },
-  "deletedNamed": { "message": "「$1」を削除しました。" },
-  "movedItems": { "message": "$1 を「$2」に移動しました。" },
-  "keptItems": { "message": "「$2」にすでにあるため、そのままにしました：$1。" },
-  "putIntoFolder": { "message": "$1 を「$2」に入れました。" },
-  "tookOutOfFolder": { "message": "$1 を「$2」から出しました。" },
-  "installedTitle": { "message": "Tabdial をインストールしました" },
-  "installedText": { "message": "これからは新しいタブに Tabdial が表示されます（$1 で開けます）。ホームページはそのままです。" },
-  "installedAskTitle": { "message": "ブラウザから元に戻すか確認されたら" },
-  "chromeAskTitle": { "message": "Google に戻しますか？", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "そのままにする", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "元に戻す", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "変更を維持する", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "設定の復元", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "変更を維持", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。「$2」を選ぶと Tabdial がオフになります。", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "Edge が Tabdial を無効にしたと表示されたら、「$1」をクリックしてください。", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "オンにする", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "こちらをクリック", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "Tabdial がオフになります", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "よく見るサイトから始めましょう。最初の新しいタブですぐに使えます。", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "追加されませんでした。よく見るサイトを読み取るには許可が必要です。", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "このブラウザにはまだよく見るサイトがありません。", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "新しいタブを開く" },
-  "installedPrivateTitle": { "message": "プライベートウィンドウ" },
-  "installedPrivateText": { "message": "Firefox の拡張機能は、許可したときだけプライベートウィンドウで動きます：about:addons > Tabdial >「プライベートウィンドウでの実行」>「許可する」。Firefox が「履歴を一切記憶させない」設定のときは、すべてのウィンドウがプライベートになります。" },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "今日の写真（ウィキメディア・コモンズ）" },
-  "showWeather": { "message": "天気を表示" },
-  "placePlaceholder": { "message": "市区町村" },
-  "placeFind": { "message": "検索" },
-  "placeNow": { "message": "$1 の天気" },
-  "placeNone": { "message": "市区町村を検索して選んでください。" },
-  "placeSearching": { "message": "検索中…" },
-  "placeNotFound": { "message": "その名前の場所は見つかりませんでした。" },
-  "placeFailed": { "message": "検索できませんでした。接続を確認してもう一度お試しください。" },
-  "tempUnit": { "message": "温度" },
-  "tempUnitAuto": { "message": "自動" },
-  "weatherHint": { "message": "入力した検索語と、選択した地域の位置情報は nexuscortex.dev を通じて OpenStreetMap と MET Norway に送信されます。それ以外の情報は送信されません。" },
-  "weatherBy": { "message": "予報：MET Norway（yr.no）" },
-  "photoBy": { "message": "撮影：$1" },
-
-  "bgLiveClouds": { "message": "砂漠の雲" },
-  "bgLiveSky": { "message": "流れる雲" },
-  "bgLiveOcean": { "message": "荒れた海" },
-  "bgLiveBeach": { "message": "黒い砂浜の波" },
-  "bgLiveFalls": { "message": "滝" },
-  "bgLiveAurora": { "message": "オーロラ" },
-  "liveHint": { "message": "ライブ背景：一度ダウンロードすれば、以降はこのパソコン内で再生されます。バッテリー消費がやや増えます。" },
-  "bgLoading": { "message": "ライブ背景を読み込み中" },
-  "uploadVideo": { "message": "自分の動画" },
-  "videoTooBig": { "message": "動画が大きすぎます。60 MB 未満のものを選んでください。" },
-  "videoUnreadable": { "message": "この動画はここでは再生できません。MP4 か WebM のファイルを試してください。" },
-  "liveFailed": { "message": "ライブ背景をダウンロードできませんでした。接続を確認して、もう一度選んでください。" },
-  "extensions": { "message": "拡張機能" },
-  "extensionsAllow": { "message": "ほかの拡張機能をここに表示して、オン・オフの切り替え、オプションを開く、削除ができるようにするには、拡張機能の管理の許可が必要です。一覧はこのパソコンの中だけで使います。" },
-  "extensionsOff": { "message": "拡張機能の管理をやめる" },
-  "extensionOptions": { "message": "オプション" },
-  "extensionOn": { "message": "オン" },
-  "extensionOff": { "message": "オフ" },
-  "extensionSwitch": { "message": "オン・オフ" },
-  "extensionRemove": { "message": "削除" },
-  "extensionTheme": { "message": "テーマ" },
-  "rateLater": {"message": "後で", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "天気をオンにする"},
-  "catWork": {"message": "仕事", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "開発", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "ビデオ", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "ソーシャル", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "ニュース", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "ショッピング", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "金融", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "読書", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "無料プレビュー"},
-  "sortPreviewNote": {"message": "グループ内のサイトが 30 件を超える場合、無料プレビューでは最初の 30 件のみを対象にします。"},
-  "sortSingleNote": {"message": "グループが 1 つだけの場合、Tabdial は代わりに一般的なテーマごとの新しいグループを提案します。"},
-  "sortPreviewReview": {"message": "こちらが整理機能の提案です。アンロックすると、こうした提案をワンクリックで反映できます。"},
-  "sortPreviewUsed": {"message": "今週の無料プレビューは使い切りました。アンロックすると、いつでもグループを整理できます。"},
-  "sortReviewCategories": {"message": "これらのサイトは次の新しいグループに合いそうです。ここに残したいサイトはチェックを外してください。"},
-  "sortNothingCategories": {"message": "提案はありません。いずれのテーマのグループにも明らかに合うサイトは見つかりませんでした。"},
-  "popupCantAdd": {"message": "このページは追加できません。ウェブサイトを開いてから、もう一度 Tabdial をクリックしてください。"},
-  "popupOpenTabdial": {"message": "Tabdial を開く"},
-  "popupAdded": {"message": "$1 に追加しました", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "アンロックしなくても、整理機能のプレビューを週に 2 回まで試せます。"},
-  "noteSearch": {"message": "メモを検索"},
-  "notesNoMatch": {"message": "一致するメモはありません。"},
-  "pinNote": {"message": "メモを固定"},
-  "unpinNote": {"message": "固定を解除"},
-  "dueRepeat": {"message": "繰り返し"},
-  "repeatNone": {"message": "繰り返さない"},
-  "repeatDaily": {"message": "毎日"},
-  "repeatWeekly": {"message": "毎週"},
-  "repeatMonthly": {"message": "毎月"},
-  "todoRepeated": {"message": "次の期日（$1）に移動しました。"},
-  "extensionsFirefoxNote": {"message": "Firefox では Tabdial から切り替えられるのはテーマのみです。他の拡張機能のオン・オフや削除は about:addons で行ってください。"},
-  "sortIncludeFolders": {"message": "フォルダ内のダイヤルも対象にする"},
-  "sortAllowNew": {"message": "合うグループがない場合は新しいグループを提案"}
+  "bookmarksAndHistory": {
+    "message": "ブックマークと履歴"
+  },
+  "bookmarks": {
+    "message": "ブックマーク"
+  },
+  "history": {
+    "message": "履歴"
+  },
+  "bookmarksAllow": {
+    "message": "ブラウザのブックマークをここに表示し、開いたりサイトとして追加したりできます。Tabdial はブックマークをこのパソコン上でのみ読み取り、どこにも送信しません。"
+  },
+  "historyAllow": {
+    "message": "今週訪れたページをここに表示し、開いたりサイトとして追加したりできます。ジャンプも閲覧履歴から探すようになります。Tabdial は閲覧履歴をこのパソコン上でのみ読み取り、どこにも送信しません。"
+  },
+  "allow": {
+    "message": "許可"
+  },
+  "bookmarksOff": {
+    "message": "ブックマークの読み取りをやめる"
+  },
+  "historyOff": {
+    "message": "履歴の読み取りをやめる（ジャンプも）"
+  },
+  "addTo": {
+    "message": "「$1」に追加"
+  },
+  "drawerEmpty": {
+    "message": "ここには何もありません。"
+  },
+  "drawerSearch": {
+    "message": "ブックマークと履歴を検索"
+  },
+  "notes": {
+    "message": "メモ"
+  },
+  "newNote": {
+    "message": "新しいメモ"
+  },
+  "notePlaceholder": {
+    "message": "ここに何でも書けます。自動で保存されます。"
+  },
+  "formatting": {
+    "message": "書式"
+  },
+  "bold": {
+    "message": "太字"
+  },
+  "italic": {
+    "message": "斜体"
+  },
+  "underline": {
+    "message": "下線"
+  },
+  "strikethrough": {
+    "message": "取り消し線"
+  },
+  "heading": {
+    "message": "見出し"
+  },
+  "subheading": {
+    "message": "小見出し"
+  },
+  "bulletList": {
+    "message": "箇条書き"
+  },
+  "numberedList": {
+    "message": "番号付きリスト"
+  },
+  "checklist": {
+    "message": "チェックリスト"
+  },
+  "quote": {
+    "message": "引用"
+  },
+  "textColor": {
+    "message": "文字の色"
+  },
+  "highlight": {
+    "message": "ハイライト"
+  },
+  "link": {
+    "message": "リンク"
+  },
+  "table": {
+    "message": "表"
+  },
+  "picture": {
+    "message": "画像"
+  },
+  "clearFormatting": {
+    "message": "書式をクリア"
+  },
+  "addRow": {
+    "message": "+ 行"
+  },
+  "addColumn": {
+    "message": "+ 列"
+  },
+  "deleteRow": {
+    "message": "− 行"
+  },
+  "deleteColumn": {
+    "message": "− 列"
+  },
+  "deleteNote": {
+    "message": "メモを削除"
+  },
+  "dragToMove": {
+    "message": "ドラッグで移動",
+    "description": "Tooltip of the bar at the top of a note pinned to the page."
+  },
+  "todos": {
+    "message": "ToDo"
+  },
+  "hideTodos": {
+    "message": "ToDo を隠す"
+  },
+  "addTodo": {
+    "message": "ToDo を追加"
+  },
+  "doneTodos": {
+    "message": "完了（$1）"
+  },
+  "clearDone": {
+    "message": "完了を消去"
+  },
+  "confirmClearDone": {
+    "message": "完了した ToDo をすべて削除しますか？"
+  },
+  "deleteTodo": {
+    "message": "ToDo を削除"
+  },
+  "dueDate": {
+    "message": "期限"
+  },
+  "dueTime": {
+    "message": "時刻"
+  },
+  "dueNextWeek": {
+    "message": "来週"
+  },
+  "duePick": {
+    "message": "日付を選ぶ"
+  },
+  "dueAddTime": {
+    "message": "時刻を追加"
+  },
+  "todoOverdue": {
+    "message": "期限切れ"
+  },
+  "todoLater": {
+    "message": "今後"
+  },
+  "todoNoDate": {
+    "message": "期限なし"
+  },
+  "dueHint": {
+    "message": "ブラウザが開いていれば、その時刻に Tabdial が通知でお知らせします。"
+  },
+  "removeDue": {
+    "message": "期限を削除"
+  },
+  "todosTooLong": {
+    "message": "ToDo が多すぎてブラウザの同期に入りません。同期コードならすべて同期できます。"
+  },
+  "importedTodos": {
+    "message": "ToDo も一緒に取り込みました：$1（右上の ToDo ボタン）。"
+  },
+  "nTodos_one": {
+    "message": "$1 件の ToDo"
+  },
+  "nTodos_other": {
+    "message": "$1 件の ToDo"
+  },
+  "confirmDeleteNote": {
+    "message": "このメモを削除しますか？"
+  },
+  "linkAddress": {
+    "message": "リンク先"
+  },
+  "noteSaved": {
+    "message": "保存しました"
+  },
+  "notesTooLong": {
+    "message": "メモが長すぎてブラウザの同期に入りません。同期コードならすべて同期できます。"
+  },
+  "importedNotes": {
+    "message": "メモも一緒に取り込みました：$1（右上）。"
+  },
+  "nNotes_one": {
+    "message": "$1 件のメモ"
+  },
+  "nNotes_other": {
+    "message": "$1 件のメモ"
+  },
+  "picturesFull": {
+    "message": "メモと画像の容量がいっぱいです。新しい内容はこのパソコンにだけ保存されます。メモや画像、サムネイルを減らすと同期が再開します。"
+  },
+  "syncUsageBrowser": {
+    "message": "ブラウザの同期：$1 / $2 使用中（メモの画像は含まれません）。"
+  },
+  "syncUsageCode": {
+    "message": "同期コードの容量：サイト一覧 $1 使用、メモと画像 $2 / $3。"
+  },
+  "select": {
+    "message": "選択"
+  },
+  "selectHint": {
+    "message": "複数を選んで削除・移動"
+  },
+  "selectAll": {
+    "message": "すべて選択"
+  },
+  "selectNone": {
+    "message": "選択を解除"
+  },
+  "nItems_one": {
+    "message": "$1 件"
+  },
+  "nItems_other": {
+    "message": "$1 件"
+  },
+  "nSelected_one": {
+    "message": "$1 件選択中"
+  },
+  "nSelected_other": {
+    "message": "$1 件選択中"
+  },
+  "moveTo": {
+    "message": "移動先…"
+  },
+  "newGroupDots": {
+    "message": "新しいグループ…"
+  },
+  "putInFolder": {
+    "message": "フォルダに入れる…"
+  },
+  "takeOutOfFolder": {
+    "message": "フォルダから出す"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "deletedItems": {
+    "message": "$1 を削除しました。"
+  },
+  "deletedNamed": {
+    "message": "「$1」を削除しました。"
+  },
+  "movedItems": {
+    "message": "$1 を「$2」に移動しました。"
+  },
+  "keptItems": {
+    "message": "「$2」にすでにあるため、そのままにしました：$1。"
+  },
+  "putIntoFolder": {
+    "message": "$1 を「$2」に入れました。"
+  },
+  "tookOutOfFolder": {
+    "message": "$1 を「$2」から出しました。"
+  },
+  "installedTitle": {
+    "message": "Tabdial をインストールしました"
+  },
+  "installedText": {
+    "message": "これからは新しいタブに Tabdial が表示されます（$1 で開けます）。ホームページはそのままです。"
+  },
+  "installedAskTitle": {
+    "message": "ブラウザから元に戻すか確認されたら"
+  },
+  "chromeAskTitle": {
+    "message": "Google に戻しますか？",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "そのままにする",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "元に戻す",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "変更を維持する",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "設定の復元",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "変更を維持",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。「$2」を選ぶと Tabdial がオフになります。",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "Edge が Tabdial を無効にしたと表示されたら、「$1」をクリックしてください。",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "オンにする",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "こちらをクリック",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "Tabdial がオフになります",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "よく見るサイトから始めましょう。最初の新しいタブですぐに使えます。",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "追加されませんでした。よく見るサイトを読み取るには許可が必要です。",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "このブラウザにはまだよく見るサイトがありません。",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "新しいタブを開く"
+  },
+  "installedPrivateTitle": {
+    "message": "プライベートウィンドウ"
+  },
+  "installedPrivateText": {
+    "message": "Firefox の拡張機能は、許可したときだけプライベートウィンドウで動きます：about:addons > Tabdial >「プライベートウィンドウでの実行」>「許可する」。Firefox が「履歴を一切記憶させない」設定のときは、すべてのウィンドウがプライベートになります。"
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "今日の写真（ウィキメディア・コモンズ）"
+  },
+  "showWeather": {
+    "message": "天気を表示"
+  },
+  "placePlaceholder": {
+    "message": "市区町村"
+  },
+  "placeFind": {
+    "message": "検索"
+  },
+  "placeNow": {
+    "message": "$1 の天気"
+  },
+  "placeNone": {
+    "message": "市区町村を検索して選んでください。"
+  },
+  "placeSearching": {
+    "message": "検索中…"
+  },
+  "placeNotFound": {
+    "message": "その名前の場所は見つかりませんでした。"
+  },
+  "placeFailed": {
+    "message": "検索できませんでした。接続を確認してもう一度お試しください。"
+  },
+  "tempUnit": {
+    "message": "温度"
+  },
+  "tempUnitAuto": {
+    "message": "自動"
+  },
+  "weatherHint": {
+    "message": "入力した検索語と、選択した地域の位置情報は nexuscortex.dev を通じて OpenStreetMap と MET Norway に送信されます。それ以外の情報は送信されません。"
+  },
+  "weatherBy": {
+    "message": "予報：MET Norway（yr.no）"
+  },
+  "photoBy": {
+    "message": "撮影：$1"
+  },
+  "bgLiveClouds": {
+    "message": "砂漠の雲"
+  },
+  "bgLiveSky": {
+    "message": "流れる雲"
+  },
+  "bgLiveOcean": {
+    "message": "荒れた海"
+  },
+  "bgLiveBeach": {
+    "message": "黒い砂浜の波"
+  },
+  "bgLiveFalls": {
+    "message": "滝"
+  },
+  "bgLiveAurora": {
+    "message": "オーロラ"
+  },
+  "liveHint": {
+    "message": "ライブ背景：一度ダウンロードすれば、以降はこのパソコン内で再生されます。バッテリー消費がやや増えます。"
+  },
+  "bgLoading": {
+    "message": "ライブ背景を読み込み中"
+  },
+  "uploadVideo": {
+    "message": "自分の動画"
+  },
+  "videoTooBig": {
+    "message": "動画が大きすぎます。60 MB 未満のものを選んでください。"
+  },
+  "videoUnreadable": {
+    "message": "この動画はここでは再生できません。MP4 か WebM のファイルを試してください。"
+  },
+  "liveFailed": {
+    "message": "ライブ背景をダウンロードできませんでした。接続を確認して、もう一度選んでください。"
+  },
+  "extensions": {
+    "message": "拡張機能"
+  },
+  "extensionsAllow": {
+    "message": "ほかの拡張機能をここに表示して、オン・オフの切り替え、オプションを開く、削除ができるようにするには、拡張機能の管理の許可が必要です。一覧はこのパソコンの中だけで使います。"
+  },
+  "extensionsOff": {
+    "message": "拡張機能の管理をやめる"
+  },
+  "extensionOptions": {
+    "message": "オプション"
+  },
+  "extensionOn": {
+    "message": "オン"
+  },
+  "extensionOff": {
+    "message": "オフ"
+  },
+  "extensionSwitch": {
+    "message": "オン・オフ"
+  },
+  "extensionRemove": {
+    "message": "削除"
+  },
+  "extensionTheme": {
+    "message": "テーマ"
+  },
+  "rateLater": {
+    "message": "後で",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "天気をオンにする"
+  },
+  "catWork": {
+    "message": "仕事",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "開発",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "ビデオ",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "ソーシャル",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "ニュース",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "ショッピング",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "金融",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "読書",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "無料プレビュー"
+  },
+  "sortPreviewNote": {
+    "message": "グループ内のサイトが 30 件を超える場合、無料プレビューでは最初の 30 件のみを対象にします。"
+  },
+  "sortSingleNote": {
+    "message": "グループが 1 つだけの場合、Tabdial は代わりに一般的なテーマごとの新しいグループを提案します。"
+  },
+  "sortPreviewReview": {
+    "message": "こちらが整理機能の提案です。アンロックすると、こうした提案をワンクリックで反映できます。"
+  },
+  "sortPreviewUsed": {
+    "message": "今週の無料プレビューは使い切りました。アンロックすると、いつでもグループを整理できます。"
+  },
+  "sortReviewCategories": {
+    "message": "これらのサイトは次の新しいグループに合いそうです。ここに残したいサイトはチェックを外してください。"
+  },
+  "sortNothingCategories": {
+    "message": "提案はありません。いずれのテーマのグループにも明らかに合うサイトは見つかりませんでした。"
+  },
+  "popupCantAdd": {
+    "message": "このページは追加できません。ウェブサイトを開いてから、もう一度 Tabdial をクリックしてください。"
+  },
+  "popupOpenTabdial": {
+    "message": "Tabdial を開く"
+  },
+  "popupAdded": {
+    "message": "$1 に追加しました",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "アンロックしなくても、整理機能のプレビューを週に 2 回まで試せます。"
+  },
+  "noteSearch": {
+    "message": "メモを検索"
+  },
+  "notesNoMatch": {
+    "message": "一致するメモはありません。"
+  },
+  "pinNote": {
+    "message": "メモを固定"
+  },
+  "unpinNote": {
+    "message": "固定を解除"
+  },
+  "dueRepeat": {
+    "message": "繰り返し"
+  },
+  "repeatNone": {
+    "message": "繰り返さない"
+  },
+  "repeatDaily": {
+    "message": "毎日"
+  },
+  "repeatWeekly": {
+    "message": "毎週"
+  },
+  "repeatMonthly": {
+    "message": "毎月"
+  },
+  "todoRepeated": {
+    "message": "次の期日（$1）に移動しました。"
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox では Tabdial から切り替えられるのはテーマのみです。他の拡張機能のオン・オフや削除は about:addons で行ってください。"
+  },
+  "sortIncludeFolders": {
+    "message": "フォルダ内のダイヤルも対象にする"
+  },
+  "sortAllowNew": {
+    "message": "合うグループがない場合は新しいグループを提案"
+  },
+  "dialStyle": {
+    "message": "ダイヤルスタイル"
+  },
+  "dialStyleCard": {
+    "message": "カード"
+  },
+  "dialStyleIcon": {
+    "message": "アイコン"
+  },
+  "bgDim": {
+    "message": "背景の暗さ"
+  },
+  "bgBlur": {
+    "message": "背景のぼかし"
+  },
+  "cardOpacity": {
+    "message": "カードの不透明度"
+  },
+  "zenModeHint": {
+    "message": "禅モードを終了 (Esc)"
+  },
+  "customIcon": {
+    "message": "文字または絵文字アイコン"
+  },
+  "customIconPlaceholder": {
+    "message": "2文字または絵文字"
+  },
+  "customIconApply": {
+    "message": "アイコンを適用"
+  },
+  "popupAdd": {
+    "message": "追加"
+  },
+  "popupUpdate": {
+    "message": "更新"
+  },
+  "popupUpdated": {
+    "message": "$1 の内容を更新しました"
+  },
+  "popupAlreadyInGroup": {
+    "message": "このアドレスはすでにこのグループにあります。保存すると更新されます。"
+  },
+  "popupFolderName": {
+    "message": "フォルダ名"
+  },
+  "popupCapture": {
+    "message": "ページのプレビューを撮影する"
+  },
+  "ctxAddPage": {
+    "message": "ページを Tabdial に追加"
+  },
+  "ctxAddLink": {
+    "message": "リンクを Tabdial に追加"
+  },
+  "bookmarksImportButton": {
+    "message": "ブラウザーのブックマークをインポート"
+  },
+  "bookmarksImportTitle": {
+    "message": "ブックマークフォルダーをインポート"
+  },
+  "bookmarksImportText": {
+    "message": "グループに変換するブックマークフォルダーを選んでください。入れ子のフォルダーはそのまま保たれ、すでにグループにあるサイトはスキップされます。"
+  },
+  "bookmarksImportNoFolders": {
+    "message": "サイトを含むブックマークフォルダーが見つかりませんでした。"
+  },
+  "bookmarksImportAction": {
+    "message": "選択したものをインポート"
+  },
+  "bookmarksImportDenied": {
+    "message": "ブックマークをインポートにはブックマークの読み取り権限が必要です。"
+  },
+  "bookmarksImportEmpty": {
+    "message": "このフォルダーにはインポートできるサイトがありません。"
+  },
+  "bookmarksImportAsGroup": {
+    "message": "フォルダーをグループとしてインポート"
+  },
+  "bookmarksImportDone": {
+    "message": "ブックマークから $1 をインポートしました。"
+  },
+  "tabs": {
+    "message": "タブ"
+  },
+  "tabsAllow": {
+    "message": "このブラウザーで開いているタブと最近閉じたタブをここに表示し、切り替えたりダイヤルに追加したりできます。Tabdial はこのコンピューター上だけで読み取り、どこにも送信しません。"
+  },
+  "tabsOff": {
+    "message": "タブの読み取りを停止"
+  },
+  "tabsSaveWindow": {
+    "message": "このウィンドウのタブをグループとして保存"
+  },
+  "tabsOpen": {
+    "message": "開いているタブ"
+  },
+  "tabsRecentlyClosed": {
+    "message": "最近閉じたタブ"
+  },
+  "tabsClose": {
+    "message": "タブを閉じる"
+  },
+  "tabsUntitled": {
+    "message": "無題のタブ"
+  },
+  "tabsSessionName": {
+    "message": "保存したタブ $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "このウィンドウで開いているサイトはありません。"
+  },
+  "tabsSessionSaved": {
+    "message": "$1 を「$2」として保存しました。"
+  },
+  "webdavModeLabel": {
+    "message": "WebDAV モード"
+  },
+  "webdavModeBackup": {
+    "message": "毎日バックアップ（7 件保持）"
+  },
+  "webdavModeSync": {
+    "message": "自動双方向同期"
+  },
+  "webdavModeSaved": {
+    "message": "WebDAV モードを保存しました。"
+  },
+  "webdavBackups": {
+    "message": "日付付きバックアップコピー"
+  },
+  "webdavNoBackups": {
+    "message": "日付付きバックアップコピーはまだありません。"
+  },
+  "webdavSyncNow": {
+    "message": "今すぐ同期"
+  },
+  "webdavSyncReady": {
+    "message": "$1 と双方向同期します。"
+  },
+  "webdavSyncLast": {
+    "message": "前回の同期：$1。"
+  },
+  "webdavSyncNever": {
+    "message": "まだ同期していません。"
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV は最新です。"
+  },
+  "webdavSyncChanged": {
+    "message": "WebDAV の変更をこのブラウザーに統合しました。"
+  },
+  "searchEngineKeyword": {
+    "message": "クイック接頭辞"
+  },
+  "searchEngineKeywordHint": {
+    "message": "省略可。英数字のみのショートカット、例: gh。"
+  },
+  "searchExtra": {
+    "message": "その他の一致"
+  },
+  "wheelGroups": {
+    "message": "マウスホイールでグループを切り替え"
+  },
+  "shortcuts": {
+    "message": "ショートカット"
+  },
+  "shortcutFocusSearch": {
+    "message": "検索ボックスにフォーカス"
+  },
+  "shortcutEngine": {
+    "message": "検索ボックスに文字があるとき検索エンジンを切り替える"
+  },
+  "shortcutWebSearch": {
+    "message": "ダイヤルを開かずウェブ検索する"
+  },
+  "shortcutGroups": {
+    "message": "グループを切り替え"
+  },
+  "shortcutPanels": {
+    "message": "ノート、To-do、ブックマークと履歴を開く"
+  },
+  "shortcutZen": {
+    "message": "禅モードのオン・オフ"
+  },
+  "shortcutHelp": {
+    "message": "このショートカット一覧を開く"
+  },
+  "shortcutEscape": {
+    "message": "閉じる、消去する、または禅モードを終了"
+  },
+  "collapseCard": {
+    "message": "カードを折りたたむ"
+  },
+  "expandCard": {
+    "message": "カードを展開"
+  },
+  "exportMarkdown": {
+    "message": "Markdown を書き出す"
+  },
+  "stickyNote": {
+    "message": "ホームに固定"
+  },
+  "unpinSticky": {
+    "message": "ホームから外す"
+  },
+  "thumbsCapture": {
+    "message": "不足しているサムネイルを取得",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "サムネイルのないサイトを小さな一時ウィンドウで順に開き、表示された画面をサムネイルとして保存します。このブラウザ内だけで動作し、アドレスや画像が外部に送信されることはありません。"
+  },
+  "thumbsProgress": {
+    "message": "サムネイルを取得中：$1 / $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "$1を取得しました。",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "取得をキャンセルしました。"
+  },
+  "thumbsFailedCount": {
+    "message": "一部のサムネイルを取得できませんでした。",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "取得に失敗しました：$1"
+  },
+  "thumbsNone": {
+    "message": "サムネイルが不足しているサイトはありません。"
+  },
+  "thumbsNoPermission": {
+    "message": "サムネイルを取得するためにサイトを開く許可が得られませんでした。"
+  },
+  "sharpIcons": {
+    "message": "高解像度アイコンを取得",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "各サイトに、そのサイト自身の大きなアイコンを一度だけ問い合わせ、このブラウザに保存します。ブラウザがウェブサイトへのアクセス許可を求めます。Tabdial はこの目的にだけ使い、終わりしだい返します。nexuscortex.dev には何も送信されません。"
+  },
+  "sharpIconsProgress": {
+    "message": "アイコンを取得中：$1 / $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "高解像度アイコン：$1 / $2。",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "更新できるアイコンはありません。"
+  },
+  "sharpIconsNoPermission": {
+    "message": "サイトにアイコンを問い合わせる許可が得られませんでした。"
+  },
+  "sharpIconsTip": {
+    "message": "アイコンがぼやけていませんか？各サイト自身の鮮明なアイコンを取得できます。",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "画像がまだありませんか？サイトを開いてツールバーの Tabdial ボタンをクリックするか、設定 › データ から不足分をまとめて取得できます。"
+  },
+  "lookPresets": {
+    "message": "スタイルプリセット"
+  },
+  "presetFrosted": {
+    "message": "すりガラスアイコン"
+  },
+  "presetGlass": {
+    "message": "グラスカード"
+  },
+  "presetNight": {
+    "message": "ナイトフォーカス"
+  },
+  "presetBoard": {
+    "message": "クリーンボード"
+  },
+  "bgMeshDawn": {
+    "message": "柔らかな朝焼けの背景"
+  },
+  "bgMeshMist": {
+    "message": "クールミストの背景"
+  },
+  "bgMeshDusk": {
+    "message": "ディープダスクの背景"
+  },
+  "bgMeshMidnight": {
+    "message": "ミッドナイトブルーの背景"
+  },
+  "lookFineTune": {
+    "message": "レイアウトと背景を細かく調整"
+  },
+  "showAddTile": {
+    "message": "「サイトを追加」タイルを表示"
+  }
 }

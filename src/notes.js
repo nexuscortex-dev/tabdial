@@ -135,6 +135,275 @@ export const namedIn = (notes) => notes.flatMap((n) => (typeof n.html === 'strin
 export const namedBy = (index, bodies) => [...(index || []).map(([, , , ref]) => ref).filter(isId),
   ...[...bodies.values(), ...(index || []).map(([, , , ref]) => ref).filter((ref) => !isId(ref))].flatMap((html) => [...html.matchAll(NAMED_IN)].map((m) => m[1]))];
 
+// ---------- Markdown export ----------
+// A note as a Markdown file. This parser is deliberately small and dependency-free so the helper can be unit-tested in
+// Node, where there is no DOM; it only needs the HTML the note editor can write, plus the shapes older notes and tests
+// may carry. Anything unknown is kept as its text, never as HTML.
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©', reg: '®', hellip: '…', mdash: '—', ndash: '–' };
+const decodeEntities = (text) => String(text ?? '').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (all, entity) => {
+  if (entity[0] === '#') {
+    const hex = entity[1]?.toLowerCase() === 'x';
+    const digits = entity.slice(hex ? 2 : 1);
+    if (!(hex ? /^[0-9a-f]+$/i : /^[0-9]+$/).test(digits)) return all;
+    const code = Number.parseInt(digits, hex ? 16 : 10);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : all;
+  }
+  return ENTITIES[entity.toLowerCase()] ?? all;
+});
+
+function parseAttrs(source) {
+  const attrs = {};
+  for (const match of source.matchAll(/([:\w-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>/]+)))?/g)) {
+    attrs[match[1].toLowerCase()] = decodeEntities(match[2] ?? match[3] ?? match[4] ?? '');
+  }
+  return attrs;
+}
+
+function readTag(html, at) {
+  let quote = '';
+  for (let i = at + 1; i < html.length; i++) {
+    const c = html[i];
+    if (quote) {
+      if (c === quote) quote = '';
+    } else if (c === '"' || c === "'") quote = c;
+    else if (c === '>') return html.slice(at, i + 1);
+  }
+  return html.slice(at);
+}
+
+const VOID_TAGS = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'INPUT', 'LINK', 'META', 'PARAM', 'SOURCE', 'TRACK', 'WBR']);
+const SKIPPED_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH', 'NOSCRIPT', 'TITLE', 'HEAD', 'META', 'LINK', 'BUTTON', 'SELECT', 'TEXTAREA', 'VIDEO', 'AUDIO', 'CANVAS', 'FORM']);
+const BLOCK_TAGS = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'MAIN', 'HEADER', 'FOOTER', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'PRE', 'TABLE', 'TR', 'TD', 'TH', 'HR']);
+const el = (tag, attrs = {}) => ({ tag, attrs, children: [] });
+
+function parseHtml(html) {
+  const root = el('');
+  const stack = [root];
+  const top = () => stack.at(-1);
+  const closeTop = () => { if (stack.length > 1) stack.pop(); };
+  const closeNamed = (tag) => {
+    for (let i = stack.length - 1; i > 0; i--) {
+      if (stack[i].tag === tag) {
+        stack.length = i;
+        return;
+      }
+    }
+  };
+  let skipping = 0;
+  for (let at = 0; at < html.length;) {
+    const next = html.indexOf('<', at);
+    const text = html.slice(at, next < 0 ? html.length : next);
+    if (text && !skipping) top().children.push({ text: decodeEntities(text) });
+    if (next < 0) break;
+    if (html.startsWith('<!--', next)) {
+      at = html.indexOf('-->', next + 4);
+      at = at < 0 ? html.length : at + 3;
+      continue;
+    }
+    const raw = readTag(html, next);
+    at = next + raw.length;
+    const match = raw.match(/^<\s*(\/)?\s*([a-z][\w-]*)([\s\S]*?)\/?>$/i);
+    if (!match) continue;
+    const [, end, name, rest] = match;
+    const tag = name.toUpperCase();
+    if (skipping) {
+      if (SKIPPED_TAGS.has(tag)) skipping += end ? -1 : Number(!VOID_TAGS.has(tag) && !/\/\s*>$/.test(raw));
+      if (skipping < 0) skipping = 0;
+      continue;
+    }
+    if (SKIPPED_TAGS.has(tag)) {
+      if (!end && !VOID_TAGS.has(tag) && !/\/\s*>$/.test(raw)) skipping = 1;
+      continue;
+    }
+    if (end) {
+      closeNamed(tag);
+      continue;
+    }
+    // The HTML the editor writes is normally well-formed; these few rules also accept the common omitted endings.
+    if (tag === 'LI' && top().tag === 'LI') closeTop();
+    else if (tag === 'TR') {
+      if (['TD', 'TH'].includes(top().tag)) closeTop();
+      if (top().tag === 'TR') closeTop();
+    } else if (['TD', 'TH'].includes(tag) && ['TD', 'TH'].includes(top().tag)) closeTop();
+    else if (BLOCK_TAGS.has(tag) && !['TD', 'TH', 'TR', 'LI'].includes(tag) && top().tag === 'P') closeTop();
+    const node = el(tag, parseAttrs(rest.replace(/\/\s*$/, '')));
+    top().children.push(node);
+    if (!VOID_TAGS.has(tag) && !/\/\s*>$/.test(raw)) stack.push(node);
+  }
+  return root;
+}
+
+const escapeMd = (text) => text.replace(/\\/g, '\\\\').replace(/([*_`[\]])/g, '\\$1');
+const elementChildren = (node) => (node.children || []).filter((child) => child.tag);
+const ownText = (node) => (node.children || []).map((child) => (child.text ?? ownText(child))).join('');
+const wrapMd = (content, mark) => {
+  const match = content.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  return match[2] ? `${match[1]}${mark}${match[2]}${mark}${match[3]}` : content;
+};
+
+function inlineMarkdown(node) {
+  if (Object.hasOwn(node, 'text')) return escapeMd(node.text.replace(/\s+/g, ' '));
+  const children = () => (node.children || []).map(inlineMarkdown).join('');
+  switch (node.tag) {
+    case 'BR': return '  \n';
+    case 'INPUT': return '';
+    case 'IMG': return '![image]';
+    case 'B':
+    case 'STRONG': return wrapMd(children(), '**');
+    case 'I':
+    case 'EM': return wrapMd(children(), '*');
+    case 'S':
+    case 'STRIKE':
+    case 'DEL': return wrapMd(children(), '~~');
+    case 'CODE': {
+      const code = ownText(node).replace(/\s+/g, ' ').trim().replaceAll('`', '\\`');
+      return code ? `\`${code}\`` : '';
+    }
+    case 'A': {
+      const text = children().trim();
+      const href = (node.attrs.href || '').trim();
+      if (!/^(https?:|mailto:)/i.test(href)) return text;
+      const label = text || escapeMd(href);
+      const target = href.replace(/\s/g, '%20').replaceAll('(', '%28').replaceAll(')', '%29');
+      return `[${label}](${target})`;
+    }
+    case 'TABLE': return `\n${tableMarkdown(node)}\n`;
+    case 'UL':
+    case 'OL': return `\n${listMarkdown(node)}\n`;
+    default: return children();
+  }
+}
+
+const inlineOf = (node) => inlineMarkdown(node).replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').trim();
+
+function findCheckbox(node) {
+  if (node.tag === 'INPUT' && (node.attrs.type || '').toLowerCase() === 'checkbox') return node;
+  for (const child of elementChildren(node)) {
+    if (['UL', 'OL'].includes(child.tag)) continue; // a nested list's box belongs to its own item, never to the parent
+    const found = findCheckbox(child);
+    if (found) return found;
+  }
+  return null;
+}
+
+function listMarkdown(list, depth = 0) {
+  const lines = [];
+  const pad = '  '.repeat(depth);
+  let number = 1;
+  for (const item of elementChildren(list).filter((child) => child.tag === 'LI')) {
+    const nested = elementChildren(item).filter((child) => ['UL', 'OL'].includes(child.tag));
+    const contentNodes = (item.children || []).filter((child) => !child.tag || !['UL', 'OL'].includes(child.tag));
+    const content = blocksMarkdown(contentNodes).replace(/\n{3,}/g, '\n\n').trim();
+    const checkbox = findCheckbox(item);
+    const checklist = Boolean(checkbox || Object.hasOwn(list.attrs, 'data-checklist') || Object.hasOwn(item.attrs, 'data-done'));
+    const done = checkbox ? Object.hasOwn(checkbox.attrs, 'checked') : Object.hasOwn(item.attrs, 'data-done') && item.attrs['data-done'] !== 'false';
+    const marker = checklist ? `- [${done ? 'x' : ' '}] ` : list.tag === 'OL' ? `${number}. ` : '- ';
+    const contentLines = content ? content.split('\n') : [''];
+    lines.push(`${pad}${marker}${contentLines[0].trim()}`);
+    for (const line of contentLines.slice(1)) if (line.trim()) lines.push(`${pad}  ${line.trimEnd()}`);
+    for (const child of nested) {
+      const rendered = listMarkdown(child, depth + 1);
+      if (rendered) lines.push(rendered);
+    }
+    number += 1;
+  }
+  return lines.join('\n');
+}
+
+function rowsIn(table) {
+  const rows = [];
+  const walk = (node) => {
+    for (const child of elementChildren(node)) {
+      if (child.tag === 'TR') rows.push(child);
+      else if (child.tag !== 'TABLE') walk(child);
+    }
+  };
+  walk(table);
+  return rows;
+}
+
+function tableMarkdown(table) {
+  const rows = rowsIn(table).map((tr) => elementChildren(tr).filter((cell) => ['TD', 'TH'].includes(cell.tag))
+    .map((cell) => ({ th: cell.tag === 'TH', text: inlineOf(cell).replace(/\n+/g, '<br>').replaceAll('|', '\\|') })))
+    .filter((row) => row.length);
+  if (!rows.length) return '';
+  const headerAt = rows.findIndex((row) => row.some((cell) => cell.th));
+  const headAt = headerAt >= 0 ? headerAt : 0; // GFM needs a header: without one, the first row stands in for it.
+  const width = Math.max(...rows.map((row) => row.length));
+  const cellsOf = (row) => Array.from({ length: width }, (_, i) => row[i]?.text || '');
+  const line = (cells) => `| ${cells.map((cell) => cell.trim()).join(' | ')} |`;
+  const out = [line(cellsOf(rows[headAt])), `| ${Array.from({ length: width }, () => '---').join(' | ')} |`];
+  rows.forEach((row, i) => { if (i !== headAt) out.push(line(cellsOf(row))); });
+  return out.join('\n');
+}
+
+function quoteMarkdown(node) {
+  const hasBlocks = elementChildren(node).some((child) => BLOCK_TAGS.has(child.tag));
+  const text = hasBlocks ? blocksMarkdown(node.children) : inlineOf(node);
+  return text.split('\n').map((line) => (line.trim() ? `> ${line.trimEnd()}` : '>')).join('\n');
+}
+
+function blockMarkdown(node) {
+  if (Object.hasOwn(node, 'text')) return escapeMd(node.text.replace(/\s+/g, ' '));
+  if (['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].includes(node.tag)) {
+    const text = inlineOf(node);
+    return text && `${'#'.repeat(Math.min(6, Number(node.tag[1])))} ${text}`;
+  }
+  if (node.tag === 'UL' || node.tag === 'OL') return listMarkdown(node);
+  if (node.tag === 'TABLE') return tableMarkdown(node);
+  if (node.tag === 'BLOCKQUOTE') return quoteMarkdown(node);
+  if (node.tag === 'PRE') {
+    const text = ownText(node).replace(/^\n+|\n+$/g, '');
+    const fence = '`'.repeat(Math.max(3, ...(text.match(/`+/g) || ['']).map((run) => run.length + 1)));
+    return text ? `${fence}\n${text}\n${fence}` : '';
+  }
+  if (node.tag === 'HR') return '---';
+  if (BLOCK_TAGS.has(node.tag)) return blocksMarkdown(node.children || []);
+  return inlineOf(node);
+}
+
+// Consecutive inline nodes are one paragraph; block nodes break paragraphs and are rendered recursively. Treating every
+// direct child as its own block would split `Hello <b>world</b>`, while treating containers as inline would glue their
+// paragraphs together.
+function blocksMarkdown(nodes) {
+  const parts = [];
+  let inline = [];
+  const flushInline = () => {
+    const text = inline.map(inlineMarkdown).join('').replace(/\n{3,}/g, '\n\n').trim();
+    if (text) parts.push(text);
+    inline = [];
+  };
+  for (const node of nodes) {
+    if (!node.tag || !BLOCK_TAGS.has(node.tag)) {
+      inline.push(node);
+      continue;
+    }
+    flushInline();
+    const part = blockMarkdown(node);
+    if (part.trim()) parts.push(part);
+  }
+  flushInline();
+  return parts.join('\n\n');
+}
+
+/**
+ * Convert a note's cleaned HTML to tidy Markdown. Pictures become a short `![image]` placeholder: their data URLs can
+ * be hundreds of kilobytes and would make the exported file useless as notes.
+ *
+ * @param {string} html the note HTML
+ * @returns {string} Markdown, without a trailing blank line
+ */
+export function noteToMarkdown(html) {
+  const markdown = blocksMarkdown(parseHtml(String(html ?? '')).children)
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return markdown;
+}
+
 // ---------- cleaning ----------
 // Only what the editor makes, and nothing that runs or reaches out: the html came from the user's sync, a pasted page
 // or an imported file. Other elements give up their text (script and the like nothing); links are http(s) or mailto;

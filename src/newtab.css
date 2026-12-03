@@ -16,6 +16,11 @@
   --tile: 216px;
   --gap: 18px;
   --text: 13px;
+  --card-alpha: .85;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: .15s;
+  --dur: .25s;
+  --icon-edge: 84px;
   --sys: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* before it, the font picked in Settings (--font), if any */
   color-scheme: light dark;
   accent-color: var(--accent);
@@ -53,19 +58,39 @@ svg[hidden] { display: none; } /* the icon sprite; [hidden] alone doesn't hide S
 }
 .groups { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .groups button {
-  border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
+  position: relative; border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
   background: transparent; color: var(--ink-2); transition: background-color .15s, color .15s;
 }
 .groups button:hover { color: var(--ink); background: rgb(127 127 127 / .12); }
-.groups button[aria-current="true"] { background: var(--ink); color: var(--surface); }
+/* the group being viewed: a quiet raised chip */
+.groups button[aria-current="true"] {
+  background: light-dark(#fff, rgb(255 255 255 / .16)); color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 3px rgb(17 24 39 / .16), 0 0 0 1px rgb(17 24 39 / .04);
+}
 .groups button.drop-target { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.groups button.dragging { opacity: .42; }
+.groups button.drop-before::before, .groups button.drop-after::after {
+  content: ""; position: absolute; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: var(--accent);
+}
+.groups button.drop-before::before { inset-inline-start: -3px; }
+.groups button.drop-after::after { inset-inline-end: -3px; }
 .groups button .i { width: 14px; height: 14px; margin: 0 6px -2px -4px; } /* the team mark */
 .icon-btn {
   display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow); color: var(--ink-2);
-  transition: color .15s, background-color .15s;
+  transition: color .15s, background-color .15s, box-shadow .15s, opacity .15s, scale .12s ease-out;
 }
 .icon-btn:hover { color: var(--ink); }
+.icon-btn:active { scale: .96; }
+/* the header's own buttons are bare glyphs, so the page's top edge stays quiet; the glass plate comes back when one is
+   pointed at, focused or on (Zen, the to-dos) */
+.bar > .icon-btn { opacity: .84; background: transparent; backdrop-filter: none; box-shadow: none; }
+.bar > .icon-btn:hover, .bar > .icon-btn:focus-visible, .bar > .icon-btn[aria-pressed="true"] {
+  opacity: 1; background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow);
+}
+.bar > .icon-btn + .icon-btn { margin-inline-start: -8px; } /* bare glyphs sit closer together than plates */
+body[data-tone="dark"] .bar > .icon-btn:not(:hover, :focus-visible, [aria-pressed="true"]) { color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+body[data-tone="light"] .bar > .icon-btn:not(:hover, :focus-visible, [aria-pressed="true"]) { color: #111827; }
 .group-bar .icon-btn, .tip .icon-btn { width: 32px; height: 32px; background: transparent; backdrop-filter: none; box-shadow: none; }
 .group-bar .icon-btn:hover, .tip .icon-btn:hover { background: rgb(127 127 127 / .12); }
 .icon-btn[hidden] { display: none; }
@@ -77,7 +102,7 @@ svg[hidden] { display: none; } /* the icon sprite; [hidden] alone doesn't hide S
   background: var(--ink); color: var(--surface); box-shadow: var(--shadow); opacity: 0; transition: opacity .12s;
 }
 .bar .icon-btn:hover::after, .bar .icon-btn:focus-visible::after { opacity: 1; transition-delay: .2s; }
-.bar > .icon-btn:last-child::after { inset-inline: auto 0; translate: none; } /* kept inside the window */
+.bar > .icon-btn:is(:last-child, :nth-last-child(2))::after { inset-inline: auto 0; translate: none; } /* kept inside the window */
 .bar > .icon-btn:first-child::after { inset-inline: 0 auto; translate: none; }
 
 /* one-time prompts (rating, Jump tip): a glass pill at the bottom, like the header controls */
@@ -96,10 +121,11 @@ svg[hidden] { display: none; } /* the icon sprite; [hidden] alone doesn't hide S
 .tip .btn { flex: none; padding: 6px 14px; font-size: 13px; border-radius: 999px; text-decoration: none; }
 @media (max-width: 480px) { .tip { flex-wrap: wrap; padding: 12px 6px 6px 16px; } .tip p { flex: 1 0 100%; } }
 
-main { padding-top: clamp(8px, 4vh, 40px); padding-bottom: 64px; }
-.hero { margin-bottom: clamp(28px, 6vh, 56px); text-align: center; color: var(--ink); }
-.clock { margin: 0; font-size: clamp(56px, 8vw, 104px); font-weight: 250; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.date { margin: 10px 0 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; opacity: .8; }
+main { padding-top: calc(clamp(8px, 4vh, 40px) + var(--lift, 0px)); padding-bottom: 64px; } /* --lift: a short page sits a little lower (newtab.js balance) */
+.hero { position: relative; margin-bottom: clamp(28px, 6vh, 56px); text-align: center; color: var(--ink); }
+.hero[hidden] { display: none; }
+.clock { margin: 0; font-size: calc(clamp(56px, 8vw, 104px) * var(--fit, 1)); font-weight: 300; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } /* --fit: bigger on a bigger screen (layout.js screenFit) */
+.date { margin: 10px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .01em; opacity: .85; }
 /* The weather under the date (weather.js): a link to the place's forecast on yr.no, MET Norway's own site. */
 .weather { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; opacity: .85; }
 .weather[hidden] { display: none; }
@@ -121,14 +147,27 @@ body[data-tone="dark"] .weather img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 
 body[data-tone="light"] .hero { color: #111827; }
 body[data-tone="dark"] .hero { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .35), 0 2px 12px rgb(0 0 0 / .3), 0 4px 40px rgb(0 0 0 / .45); }
 body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 10px rgb(0 0 0 / .45); } /* small text: a tighter shadow than the clock's */
-.search { width: min(100%, 560px); margin: 24px auto 0; }
+.search {
+  width: min(100%, var(--search-w, 560px)); margin: 24px auto 0; display: flex; align-items: center; padding: 4px;
+  background: light-dark(rgb(255 255 255 / .86), rgb(22 26 34 / .8)); backdrop-filter: blur(12px); border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.search:focus-within { background: var(--surface); box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .search input {
-  width: 100%; font: inherit; font-size: 15px; color: var(--ink); text-shadow: none;
-  background: light-dark(rgb(255 255 255 / .86), rgb(22 26 34 / .8)); backdrop-filter: blur(12px); border: 0; border-radius: 999px;
-  padding: 12px 22px; box-shadow: var(--shadow);
+  flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); text-shadow: none;
+  background: transparent; border: 0; padding: 8px 10px;
 }
 .search input::placeholder { color: var(--ink-2); }
-.search input:focus-visible { outline: none; background: var(--surface); box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.search input:focus-visible { outline: none; }
+.search-action {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 32px; height: 32px; padding: 0 6px;
+  border: 0; border-radius: 999px; font: inherit; color: var(--ink-2); background: transparent; cursor: pointer;
+}
+.search-action:hover, .search-action:focus-visible, #search-engine-btn[aria-expanded="true"] { background: rgb(127 127 127 / .13); color: var(--ink); outline: none; }
+.search-action .i { width: 17px; height: 17px; stroke-width: 2; }
+.search-action .chevron { width: 12px; height: 12px; }
+#search-web-btn[hidden] { display: none; }
+.engine-badge, .engine-badge-svg { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; }
 .grid {
   list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--gap) * 4 / 3) var(--gap);
   /* --c full-width columns (newtab.js fitGrid), but a group shorter than a row (--n of them) sits centered under the clock */
@@ -146,38 +185,74 @@ body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .5
 
 /* ---------- tiles ---------- */
 .tile {
-  display: block; text-decoration: none; color: inherit; background: var(--surface); border-radius: var(--radius); overflow: hidden;
-  box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+  display: block; text-decoration: none; color: inherit; border-radius: var(--radius); overflow: hidden;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) calc(var(--card-alpha, 1) * 100%), transparent);
+  box-shadow: var(--shadow); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
+body.cards-translucent:not([data-dial-style="icon"]) .tile { backdrop-filter: blur(14px) saturate(1.3); }
 .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .tile:focus-visible { outline-offset: 3px; }
 .thumb {
   aspect-ratio: 16 / 10; position: relative; overflow: hidden; display: grid; place-items: center;
   background: var(--surface-2); container-type: inline-size;
 }
-.thumb img.cover { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s cubic-bezier(.2, .8, .2, 1); }
+.thumb img.cover { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s var(--ease); }
+.thumb img.cover[src^="data:image/svg+xml"] { object-position: center; }
+/* In a dark theme a page screenshot is dimmed by a color wash, not a filter: light-dark() follows both the browser's
+   theme and the one chosen in Settings, which filter can't. Pointing at the card lifts the wash again. */
+.thumb:has(> img.cover)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: light-dark(transparent, rgb(0 0 0 / .1)); transition: background var(--dur-fast) var(--ease);
+}
 .tile:hover img.cover { scale: 1.04; }
+.tile:hover .thumb:has(> img.cover)::after { background: transparent; }
 .fallback {
   position: absolute; inset: 0; display: grid; place-items: center;
   background: linear-gradient(135deg, light-dark(hsl(var(--hue) 80% 96%), hsl(var(--hue) 35% 20%)),
     light-dark(hsl(calc(var(--hue) + 40) 75% 90%), hsl(calc(var(--hue) + 40) 35% 15%)));
 }
 .fallback .letter {
-  display: grid; place-items: center; width: 30cqi; aspect-ratio: 1; border-radius: 24%;
-  font-size: 15cqi; font-weight: 700; color: #fff;
+  display: grid; place-items: center; width: 28cqi; aspect-ratio: 1; border-radius: 26%;
+  font-size: 14cqi; font-weight: 700; color: #fff;
   background: linear-gradient(135deg, hsl(var(--hue) 70% 58%), hsl(calc(var(--hue) + 30) 68% 46%));
   box-shadow: 0 6px 16px -6px hsl(var(--hue) 70% 35% / .6);
 }
-/* the site's icon on a white tile, over a wash of its main color (slate for a black-and-white icon) */
-.site {
+/* A dial's surface without a picture: a light wash of its main color, or a neutral one for greys, blacks and whites
+   (newtab.js tint). The site's own icon sits on a white plate, about 40% of the tile's height. */
+.site, .fallback.branded {
   --rgb: 100 116 139;
-  position: absolute; inset: 0; display: grid; place-items: center;
-  background: radial-gradient(90% 120% at 50% 0%, light-dark(rgb(var(--rgb) / .14), rgb(var(--rgb) / .2)), light-dark(rgb(var(--rgb) / .3), rgb(var(--rgb) / .38)));
+  background: radial-gradient(120% 130% at 50% 0%, light-dark(rgb(var(--rgb) / .07), rgb(var(--rgb) / .14)), light-dark(rgb(var(--rgb) / .2), rgb(var(--rgb) / .3))), var(--surface-2);
 }
-.site img {
-  width: 32px; height: 32px; padding: 14px; box-sizing: content-box; border-radius: 18px; background: #fff;
-  box-shadow: 0 0 0 1px rgb(17 24 39 / .05), 0 10px 24px -10px rgb(var(--rgb) / .75);
+.site.neutral, .fallback.branded.neutral {
+  background: linear-gradient(160deg, light-dark(#f8fafc, #232a35), light-dark(#e9edf2, #1a1f28));
 }
+.site { position: absolute; inset: 0; display: grid; place-items: center; }
+.site > :is(img, .mask) {
+  width: 16cqi; height: 16cqi; padding: 6cqi; box-sizing: content-box; border-radius: 26%; background: #fff;
+  box-shadow: 0 0 0 1px rgb(17 24 39 / .05), 0 10px 24px -12px rgb(var(--rgb) / .65);
+  transition: scale var(--dur) var(--ease);
+}
+.site.neutral > :is(img, .mask) { box-shadow: 0 0 0 1px rgb(17 24 39 / .06), 0 8px 20px -12px rgb(15 23 42 / .35); }
+.site.small-src > :is(img, .mask) { width: min(16cqi, 32px); height: min(16cqi, 32px); }
+.site.filled img { background: rgb(var(--plate)); } /* an icon that paints its own square gives the chip its color */
+.site.full > img { padding: 0; width: 28cqi; height: 28cqi; object-fit: cover; } /* a 128-px icon that paints its square: the chip's whole box */
+.tile:hover .site > :is(img, .mask) { scale: 1.05; }
+/* a one-tone glyph (newtab.js iconCover 'mono'): a span sized like the icon's chip, its <i> painted with the favicon's
+   alpha as the shape — in ink in icon style (--icon-ink), dark on the white chip in card style */
+.site .mask { display: block; }
+.site .mask i {
+  display: block; width: 100%; height: 100%; background: var(--icon-ink, #111827);
+  mask-position: center; mask-size: contain; mask-repeat: no-repeat;
+}
+/* a known site without an icon: its monogram in its brand's color (brandicons.js) */
+.fallback.branded .letter {
+  background: linear-gradient(145deg, rgb(var(--brand)), color-mix(in srgb, rgb(var(--brand)) 80%, #000));
+  box-shadow: 0 6px 16px -8px rgb(var(--brand) / .6);
+}
+.letter.two { letter-spacing: -.03em; }
+.fallback .letter.two { font-size: 11cqi; }
+.letter.dark-ink { color: #111827; }
 .meta { display: flex; align-items: center; gap: 8px; padding: 9px 12px 10px; min-width: 0; }
 /* Settings, "Show titles" off: the tiles are their pictures alone (a tile then says its title when pointed at) */
 .no-titles .tile .meta { display: none; }
@@ -189,7 +264,7 @@ body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .5
   opacity: 0; transition: opacity .15s, transform .18s ease;
 }
 .edit .i { width: 15px; height: 15px; }
-li:hover > .edit { opacity: 1; transform: translateY(-3px); }
+li:hover > .edit { opacity: 1; transform: translateY(-3px); transition-delay: .3s; } /* a pause before the pencil appears; none when it leaves */
 .edit:focus-visible { opacity: 1; }
 
 /* a folder: its first four dials in small, in the place of a dial's thumbnail */
@@ -198,7 +273,12 @@ li:hover > .edit { opacity: 1; transform: translateY(-3px); }
   aspect-ratio: 16 / 10; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 6px; padding: 8px; background: var(--surface-2);
 }
 .four .thumb { aspect-ratio: auto; min-height: 0; border-radius: 8px; }
-.four .site img { width: 16px; height: 16px; padding: 6px; border-radius: 9px; }
+.four .site > :is(img, .mask) { width: 34cqi; height: 34cqi; padding: 12cqi; border-radius: 26%; }
+.four .site.small-src > :is(img, .mask) { width: min(34cqi, 32px); height: min(34cqi, 32px); }
+.four .site.full > img { width: 58cqi; height: 58cqi; padding: 0; } /* as .site.full, for the minis' larger chip box */
+.four .fallback .letter { width: 50cqi; font-size: 26cqi; }
+.four .fallback .letter.two { font-size: 20cqi; }
+.four .tile:hover .site > :is(img, .mask), .tile.folder:hover .four .site > :is(img, .mask) { scale: none; }
 .count { flex: none; margin-inline-start: auto; font-size: calc(var(--text) - 1px); color: var(--ink-3); }
 
 /* plus and label centered together, as tall as a site tile (16:10 thumb + its label row, ~38px at the usual title size) */
@@ -208,11 +288,153 @@ li:hover > .edit { opacity: 1; transform: translateY(-3px); }
   width: 100%; min-height: calc(62.5cqi + 19px + var(--text) * 1.45); padding: 0;
   font: inherit; font-size: var(--text); font-weight: 500; color: var(--ink-2); cursor: pointer;
   background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: none;
-  border: 1.5px dashed color-mix(in srgb, var(--ink-3) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink-3) 25%, transparent);
 }
 .no-titles .add-tile { min-height: 62.5cqi; }
 .add-tile:hover { transform: none; box-shadow: none; border-color: var(--accent); color: var(--accent); background: var(--surface); }
 .add-tile .add-plus { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); }
+
+/* the header's width was tied to the card grid's --cols × --tile, which means nothing for the icon grid */
+body[data-dial-style="icon"] .bar.wrap { max-width: none; }
+/* Icon style: square plates --icon-edge wide (84px at 100% size, newtab.js render), in fixed-width cells that gather
+   in the middle instead of spreading across the window. */
+body[data-dial-style="icon"] .grid {
+  --icon-tile: light-dark(#ffffff, #e9edf2); /* the plate that stays light, for an icon that may be dark */
+  --icon-tile-theme: light-dark(#ffffff, #252b36); /* a plate that follows the theme */
+  --icon-ink: light-dark(#111827, #f3f4f6); /* what a one-tone glyph or a letter is drawn in */
+}
+body[data-dial-style="icon"] #grid:not(:has(> .empty)) {
+  grid-template-columns: repeat(var(--n, 6), calc(var(--icon-edge) + 52px));
+  width: calc(var(--c, 6) * (var(--icon-edge) + 52px) + (var(--c, 6) - 1) * var(--gap));
+  margin-inline: auto;
+}
+body[data-dial-style="icon"] .grid .tile {
+  display: flex; flex-direction: column; align-items: center; overflow: visible; text-align: center;
+  background: transparent; box-shadow: none;
+}
+body[data-dial-style="icon"] .grid .tile:hover { transform: none; box-shadow: none; }
+body[data-dial-style="icon"] .grid .tile > .thumb,
+body[data-dial-style="icon"] .grid .tile.folder > .four {
+  width: var(--icon-edge); aspect-ratio: 1; flex: none; border-radius: var(--radius); box-shadow: var(--shadow);
+}
+body[data-dial-style="icon"] .grid .tile > .thumb,
+body[data-dial-style="icon"] .grid .tile.folder > .four,
+body[data-dial-style="icon"] .grid .add-tile .add-plus {
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+body[data-dial-style="icon"] .grid .tile:hover > .thumb,
+body[data-dial-style="icon"] .grid .tile.folder:hover > .four,
+body[data-dial-style="icon"] .grid .add-tile:is(:hover, :focus-visible) .add-plus {
+  transform: translateY(-3px); box-shadow: var(--shadow-hover);
+}
+body[data-dial-style="icon"] .grid .tile:active > .thumb,
+body[data-dial-style="icon"] .grid .tile.folder:active > .four,
+body[data-dial-style="icon"] .grid .add-tile:active .add-plus { transform: translateY(-3px) scale(.96); }
+body[data-dial-style="icon"] .grid .tile > .thumb { background: transparent; }
+/* one layer: the site's icon straight on a tile, no plate inside the square. The default tile stays light in the dark
+   theme too (a touch dimmer), as app icons do: a dark favicon would vanish on a dark one. But an icon the page could
+   read (siteicons.js iconLook) picks its plate: a one-tone or bright glyph gets a tile that follows the theme, and an
+   icon that paints its own square brings its color. Whatever the tile's color, the translucent plates use the same
+   wash. */
+body[data-dial-style="icon"] .grid :is(.site, .fallback) {
+  background: color-mix(in srgb, var(--icon-tile) calc(var(--card-alpha, 1) * 100%), transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+body[data-dial-style="icon"] .grid :is(.site.mono, .site.bright, .fallback:not(.filled)) {
+  background: color-mix(in srgb, var(--icon-tile-theme) calc(var(--card-alpha, 1) * 100%), transparent);
+}
+body[data-dial-style="icon"] .grid :is(.site.filled, .fallback.filled) { background: rgb(var(--plate)); backdrop-filter: none; }
+/* a white square would glare among the dark plates: the wash the page screenshots get */
+body[data-dial-style="icon"] .grid :is(.site.filled, .site.full, .fallback.filled)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: light-dark(transparent, rgb(0 0 0 / .1));
+}
+body[data-dial-style="icon"] .grid .site > :is(img, .mask) {
+  width: 54cqi; height: 54cqi; padding: 0; border-radius: 14%; background: transparent; box-shadow: none;
+}
+body[data-dial-style="icon"] .grid .site.small-src > :is(img, .mask) { width: min(54cqi, 32px); height: min(54cqi, 32px); }
+/* a 128-pixel icon that paints its own square ('full', or a flat fill) covers the plate, whose corners clip it;
+   named for .four too, whose mini sizing is more specific */
+body[data-dial-style="icon"] .grid .site.full > img,
+body[data-dial-style="icon"] .grid .four .site.full > img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+/* a kept 128-pixel icon that keeps its shape (a round logo on transparent) sits a size up on the plate */
+body[data-dial-style="icon"] .grid .site.large > :is(img, .mask) { width: 72cqi; height: 72cqi; }
+body[data-dial-style="icon"] .grid .four .site.large > :is(img, .mask) { width: 80cqi; height: 80cqi; }
+body[data-dial-style="icon"] .grid .tile:hover .site > :is(img, .mask) { scale: none; }
+/* a site without an icon: its letter in a quiet color on the same themed tile as the glyphs, so the grid reads as one
+   family. A small icon that paints its own square lends the letter its color to sit on. */
+body[data-dial-style="icon"] .grid .fallback .letter {
+  width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; font-size: 40cqi;
+  color: light-dark(hsl(var(--hue) 32% 36%), hsl(var(--hue) 45% 80%));
+}
+body[data-dial-style="icon"] .grid .fallback.branded .letter {
+  color: light-dark(color-mix(in srgb, rgb(var(--brand)) 88%, #000), color-mix(in srgb, rgb(var(--brand)) 58%, #fff));
+}
+body[data-dial-style="icon"] .grid .fallback.branded .letter.dark-ink {
+  color: light-dark(color-mix(in srgb, rgb(var(--brand)) 45%, #000), rgb(var(--brand))); /* a light color, darkened to read on the white plate */
+}
+body[data-dial-style="icon"] .grid .fallback.branded.neutral .letter { color: var(--icon-ink); }
+body[data-dial-style="icon"] .grid .fallback.filled .letter { color: #fff; }
+body[data-dial-style="icon"] .grid .fallback.filled .letter.on-light { color: #111827; }
+body[data-dial-style="icon"] .grid .fallback .letter.two { font-size: 30cqi; }
+body[data-dial-style="icon"] .grid .tile.folder > .four {
+  padding: 7px; gap: 5px;
+  background: color-mix(in srgb, var(--surface) calc(var(--card-alpha, .85) * 86%), transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+body[data-dial-style="icon"] .grid .four .thumb { border-radius: calc(var(--radius) * .45); box-shadow: none; }
+body[data-dial-style="icon"] .grid .four .site > :is(img, .mask) { width: 66cqi; height: 66cqi; padding: 0; border-radius: 18%; }
+body[data-dial-style="icon"] .grid .four .site.small-src > :is(img, .mask) { width: min(66cqi, 32px); height: min(66cqi, 32px); }
+body[data-dial-style="icon"] .grid .four .fallback .letter { font-size: 52cqi; }
+body[data-dial-style="icon"] .grid .meta { justify-content: center; width: 100%; padding: 8px 4px 0; }
+body[data-dial-style="icon"] .grid .meta img { display: none; }
+body[data-dial-style="icon"] .grid .meta .label { text-align: center; font-size: calc(var(--text) * var(--text-fit, 1)); } /* --text-fit: the titles grow half as much as the plates */
+body[data-dial-style="icon"] .grid .meta .count { margin-inline-start: 0; color: inherit; }
+body[data-dial-style="icon"][data-tone="dark"] #grid .meta { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .85), 0 0 14px rgb(0 0 0 / .55); }
+body[data-dial-style="icon"][data-tone="light"] #grid .meta { color: #111827; text-shadow: 0 1px 2px rgb(255 255 255 / .9), 0 0 10px rgb(255 255 255 / .65); }
+/* the pencil rides the plate's top end corner, half outside it */
+body[data-dial-style="icon"] .grid li > .edit { top: -6px; inset-inline-end: calc((100% - var(--icon-edge)) / 2 - 6px); width: 24px; height: 24px; }
+body[data-dial-style="icon"] .grid li > .edit .i { width: 13px; height: 13px; }
+body[data-dial-style="icon"] .grid li.drop-into .tile,
+body[data-dial-style="icon"] .grid .tile.search-active,
+body[data-dial-style="icon"] .grid.selecting li.picked .tile { outline: none; }
+body[data-dial-style="icon"] .grid li.drop-into .tile > .thumb,
+body[data-dial-style="icon"] .grid li.drop-into .tile.folder > .four,
+body[data-dial-style="icon"] .grid .tile.search-active > .thumb,
+body[data-dial-style="icon"] .grid .tile.search-active.folder > .four,
+body[data-dial-style="icon"] .grid.selecting li.picked .tile > .thumb,
+body[data-dial-style="icon"] .grid.selecting li.picked .tile.folder > .four { outline: 3px solid var(--accent); outline-offset: 3px; }
+body[data-dial-style="icon"] .grid.selecting li::after { top: 4px; inset-inline-start: calc((100% - var(--icon-edge)) / 2 + 4px); }
+/* The add tile is a dashed slot, its words kept for the accessibility tree but invisible until it is pointed at or
+   focused; then it becomes a plate like the others and the words appear. The words still take their room, so the
+   plus lines up with the other square plates. */
+body[data-dial-style="icon"] .grid .add-tile {
+  min-height: 0; padding: 0; gap: 8px; border: 0; background: transparent; backdrop-filter: none;
+  color: transparent; text-shadow: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+body[data-dial-style="icon"] .grid .add-tile .add-plus {
+  width: var(--icon-edge); height: auto; aspect-ratio: 1; border-radius: var(--radius);
+  border: 1.5px dashed currentColor; background: color-mix(in srgb, var(--ink-2) 7%, transparent); backdrop-filter: none; box-shadow: none;
+  color: color-mix(in srgb, var(--ink-2) 60%, transparent);
+}
+body[data-dial-style="icon"][data-tone="dark"] .grid .add-tile .add-plus { color: rgb(255 255 255 / .75); background: rgb(255 255 255 / .1); }
+body[data-dial-style="icon"][data-tone="light"] .grid .add-tile .add-plus { color: rgb(17 24 39 / .5); background: rgb(17 24 39 / .05); }
+body[data-dial-style="icon"] .grid .add-tile .add-plus .i { width: 22px; height: 22px; }
+body[data-dial-style="icon"] .grid .add-tile:is(:hover, :focus-visible) {
+  color: var(--ink-2); background: transparent;
+}
+body[data-dial-style="icon"] .grid .add-tile:is(:hover, :focus-visible) .add-plus {
+  border-color: transparent; color: var(--icon-ink);
+  background: color-mix(in srgb, var(--icon-tile-theme) calc(var(--card-alpha, 1) * 100%), transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--shadow-hover);
+}
+body[data-dial-style="icon"][data-tone="dark"] #grid .add-tile:is(:hover, :focus-visible) {
+  color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .85), 0 0 14px rgb(0 0 0 / .55);
+}
+body[data-dial-style="icon"][data-tone="light"] #grid .add-tile:is(:hover, :focus-visible) {
+  color: #111827; text-shadow: 0 1px 2px rgb(255 255 255 / .9), 0 0 10px rgb(255 255 255 / .65);
+}
 /* over a team group: whose it is and who can change it */
 .team-note {
   width: fit-content; max-width: 100%; margin: -16px auto 20px; padding: 6px 14px; border-radius: 999px; text-align: center;
@@ -221,12 +443,14 @@ li:hover > .edit { opacity: 1; transform: translateY(-3px); }
 .team-note[hidden] { display: none; }
 /* the right-click menu on a group tab */
 .menu {
-  inset: auto; margin: 0; min-width: 150px; padding: 4px; border: 0; border-radius: 12px;
-  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-hover);
+  inset: auto; margin: 0; min-width: 150px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto;
+  padding: 5px; border: 0; border-radius: 14px; /* the same glass as the header's plates */
+  background: color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter: blur(20px) saturate(1.5); color: var(--ink);
+  box-shadow: 0 0 0 1px light-dark(rgb(17 24 39 / .06), rgb(255 255 255 / .1)), var(--shadow-hover);
 }
 .menu:popover-open { display: grid; }
 .menu button {
-  padding: 8px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; text-align: start; cursor: pointer;
+  padding: 8px 12px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; text-align: start; cursor: pointer;
   background: transparent; color: inherit;
 }
 .menu button:hover, .menu button:focus-visible { background: rgb(127 127 127 / .12); outline: none; }
@@ -234,10 +458,29 @@ li:hover > .edit { opacity: 1; transform: translateY(-3px); }
 .menu [hidden] { display: none; }
 .menu-more { display: grid; }
 .menu-more:not(:empty) { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--rule); }
+/* the Search box's engines: local letter badges, never icons asked of the engines */
+.search-engine-menu { min-width: 230px; max-width: min(330px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; }
+.engine-option { display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; }
+.engine-option[aria-checked="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.engine-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.engine-custom-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.engine-custom-row .engine-option { flex: 1; min-width: 0; }
+.engine-remove {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 7px; color: var(--ink-3);
+}
+.engine-remove .i { width: 14px; height: 14px; }
+.search-engine-menu hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--rule); }
+#search-engine-add { display: flex; align-items: center; gap: 9px; width: 100%; color: var(--accent); font-weight: 500; }
+#search-engine-add .i { width: 16px; height: 16px; }
+#engine-error {
+  position: static; translate: none; max-width: none; margin: -8px 0 0; padding: 0; border-radius: 0;
+  background: transparent; color: var(--danger); box-shadow: none;
+}
+#engine-error[hidden] { display: none; }
 /* an empty group: a welcome card in place of the grid */
 .empty {
   grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 14px;
-  width: min(100%, 540px); padding: 36px 32px 28px; border-radius: 24px; text-align: center;
+  width: min(100%, 560px); padding: 36px 32px 28px; border-radius: 24px; text-align: center; /* the Search box's width */
   background: var(--glass); backdrop-filter: blur(24px) saturate(1.5); box-shadow: var(--shadow-hover);
 }
 .empty h2 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
@@ -269,13 +512,25 @@ dialog[open]::backdrop {
 }
 @media (prefers-reduced-motion: reduce) {
   dialog, dialog[open] { transform: none; transition-duration: .01s; }
-  .tile, .edit, .thumb img.cover { transition: none; }
+  .tile, .edit, .thumb img.cover, .site > :is(img, .mask), .icon-btn, .preset, .look-fine summary::after,
+  .section .check input, .section .check input::before,
+  body[data-dial-style="icon"] .grid .tile > .thumb, body[data-dial-style="icon"] .grid .tile.folder > .four,
+  body[data-dial-style="icon"] .grid .add-tile .add-plus { transition: none; }
+  body[data-dial-style="icon"] .grid .tile:hover > .thumb, body[data-dial-style="icon"] .grid .tile.folder:hover > .four,
+  body[data-dial-style="icon"] .grid .tile:active > .thumb, body[data-dial-style="icon"] .grid .tile.folder:active > .four,
+  body[data-dial-style="icon"] .grid .add-tile:is(:hover, :focus-visible) .add-plus,
+  body[data-dial-style="icon"] .grid .add-tile:active .add-plus { transform: none; }
   .tip, .tip:popover-open { transform: none; transition-duration: .01s; }
 }
 /* while it fades out, a closed dialog is in nobody's way: a dial dragged out of a folder can be dropped at once */
 dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
-/* an open folder: its name, which can be changed in place, over its dials */
-#folder-dialog { width: min(760px, calc(100vw - 32px)); }
+/* an open folder: frosted glass overlay matching the page language */
+#folder-dialog {
+  width: min(760px, calc(100vw - 32px));
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 0 0 1px light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .12)), 0 32px 80px -24px rgb(0 0 0 / .48);
+}
 #folder-dialog .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); outline: none; }
 /* in a folder that is in another: back up to that one */
 #folder-up { display: block; margin: 0 0 6px 13px; } /* in line with the name, inside its field */
@@ -286,7 +541,7 @@ dialog h2 { margin: 0 0 4px; font-size: 20px; font-weight: 650; letter-spacing: 
 dialog form { display: grid; gap: 18px; }
 .field { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; font-size: 13px; font-weight: 500; }
 legend { padding: 0; margin-bottom: 6px; }
-dialog input[type=text], dialog input[type=url], dialog input[type=search], dialog select, dialog textarea {
+dialog input[type=text], dialog input[type=url], dialog input[type=password], dialog input[type=search], dialog select, dialog textarea {
   width: 100%; font: inherit; font-size: 14px; font-weight: 400; color: var(--ink);
   background: var(--surface-2); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
   transition: border-color .15s, box-shadow .15s, background-color .15s;
@@ -300,13 +555,26 @@ dialog select {
   background-size: 12px 12px; background-repeat: no-repeat; background-position: right 14px center;
 }
 dialog select:dir(rtl) { background-position: left 14px center; }
-dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dialog input[type=search]:focus-visible, dialog select:focus-visible, dialog textarea:focus-visible {
+dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dialog input[type=password]:focus-visible, dialog input[type=search]:focus-visible, dialog select:focus-visible, dialog textarea:focus-visible {
   outline: none; border-color: var(--accent); background-color: var(--surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 .thumb-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 14px; align-items: center; }
 .thumb.preview { border-radius: 12px; box-shadow: var(--shadow); }
 .thumb-actions { display: grid; gap: 8px; }
+.custom-icon-maker { display: grid; gap: 7px; padding-top: 2px; }
+.custom-icon-maker .hint { font-size: 12px; }
+.custom-icon-colors { display: grid; grid-template-columns: repeat(6, 18px); gap: 5px; }
+.custom-icon-colors button {
+  width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: var(--swatch-color); cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
+}
+.custom-icon-colors button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.custom-icon-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.custom-icon-row .btn { padding: 7px 10px; font-size: 12px; }
+/* the dial dialog's collapsed part: thumbnail, group and folder behind "More options" (its summary is the usual
+   accent link from the generic details summary style) */
+.dial-more-body { display: grid; gap: 18px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .actions { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
 .spacer { flex: 1; }
@@ -346,6 +614,42 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
 .swatches + .range { margin-top: 10px; }
 .section .field select { width: auto; justify-self: start; }
 .section h3 { margin: 0; font-size: 13px; font-weight: 600; }
+/* Each preset card: a small picture of the page with it on (test/preset-shots.mjs makes them), its name under it. */
+.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.preset {
+  display: grid; align-content: start; gap: 5px; padding: 4px 4px 6px; border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; line-height: 1.25;
+  text-align: center; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s, scale .12s ease-out;
+}
+.preset:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); transform: translateY(-1px); }
+.preset:active { scale: .98; }
+.preset[aria-pressed="true"] {
+  border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.preset-preview {
+  display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 6px;
+  outline: 1px solid rgb(127 127 127 / .2); outline-offset: -1px;
+}
+.look-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.look-row .field select { width: 100%; padding-block: 8px; font-size: 13px; }
+.look-fine {
+  border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; background: var(--surface-2);
+}
+.look-fine summary {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  list-style: none; font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.look-fine summary::-webkit-details-marker { display: none; }
+.look-fine summary::after {
+  content: ""; width: 12px; height: 12px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238b939e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .18s ease;
+}
+.look-fine[open] summary { margin-bottom: 12px; }
+.look-fine[open] summary::after { transform: rotate(180deg); }
+.look-fine-body { display: grid; gap: 10px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .swatch {
   position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; cursor: pointer;
@@ -366,8 +670,47 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
 .swatch.upload-video { display: grid; place-items: center; background-color: var(--surface-2); background-size: cover; background-position: center; color: var(--ink-2); }
 .swatch.upload-video.on .i { display: none; }
 .swatch.upload-video input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-/* The moving background (live.js), behind everything; the body's still picture shows until it plays. */
-.bg-video { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; }
+/* The picked background, a moving background over it, and their dimming layer, all behind the page. */
+.bg-layer, .bg-video, .bg-dim { position: fixed; inset: 0; pointer-events: none; }
+.bg-layer {
+  z-index: -3; background-color: var(--paint-color, transparent); background-image: var(--paint-image, none);
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.bg-video { z-index: -2; width: 100vw; height: 100vh; object-fit: cover; }
+.bg-layer, .bg-video { filter: blur(var(--bg-blur, 0px)); transform: scale(var(--bg-scale, 1)); }
+.bg-dim { z-index: -1; background-color: rgb(0 0 0 / var(--bg-dim, 0%)); }
+body[data-bg-kind="photo"] .bg-dim, body[data-bg-kind="live"] .bg-dim, body[data-bg-kind="daily"] .bg-dim {
+  background-image: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgb(0 0 0 / .16) 100%);
+}
+/* Icon-style titles sit on the picture itself: instead of a wash across the whole window, a soft local pool under the
+   grid steadies them — light on a light background, dark on a dark one. None on plain backgrounds or behind the empty
+   group's welcome card. The grid is z-index 0 so the pool paints under its tiles; the overlays that must stay above it
+   (the search results, the to-do card, the bars) all have their own higher z-index, and the menus are popovers. */
+body[data-dial-style="icon"]:is([data-bg-kind="photo"], [data-bg-kind="live"], [data-bg-kind="daily"], [data-bg-kind="image"], [data-bg-kind="video"]) #grid:not(:has(> .empty)) {
+  position: relative; z-index: 0;
+}
+/* the pool reaches a full grid's corner titles where an ellipse would not; its edges ease out through several steps
+   so no line shows on a plain sky */
+body[data-dial-style="icon"]:is([data-bg-kind="photo"], [data-bg-kind="live"], [data-bg-kind="daily"], [data-bg-kind="image"], [data-bg-kind="video"]) #grid:not(:has(> .empty))::before {
+  content: ""; position: absolute; z-index: -1; inset: -72px -120px -64px; pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, rgb(0 0 0 / .16) 35px, rgb(0 0 0 / .5) 70px, rgb(0 0 0 / .84) 105px, #000 140px, #000 calc(100% - 140px), rgb(0 0 0 / .84) calc(100% - 105px), rgb(0 0 0 / .5) calc(100% - 70px), rgb(0 0 0 / .16) calc(100% - 35px), transparent),
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / .16) 27px, rgb(0 0 0 / .5) 54px, rgb(0 0 0 / .84) 81px, #000 108px, #000 calc(100% - 108px), rgb(0 0 0 / .84) calc(100% - 81px), rgb(0 0 0 / .5) calc(100% - 54px), rgb(0 0 0 / .16) calc(100% - 27px), transparent);
+  mask-composite: intersect;
+}
+body[data-dial-style="icon"][data-tone="dark"]:is([data-bg-kind="photo"], [data-bg-kind="live"], [data-bg-kind="daily"], [data-bg-kind="image"], [data-bg-kind="video"]) #grid:not(:has(> .empty))::before {
+  background: rgb(0 0 0 / .22);
+}
+body[data-dial-style="icon"][data-tone="light"]:is([data-bg-kind="photo"], [data-bg-kind="live"], [data-bg-kind="daily"], [data-bg-kind="image"], [data-bg-kind="video"]) #grid:not(:has(> .empty))::before {
+  background: rgb(255 255 255 / .3);
+}
+/* the pool hangs 120px past the grid's sides; on a window narrower than that it must not stretch the page */
+body[data-dial-style="icon"] main { overflow-x: clip; }
+/* on a light photo the white halo under the titles is a touch stronger, matching the pool */
+body[data-dial-style="icon"][data-tone="light"][data-bg-kind="photo"] #grid .meta,
+body[data-dial-style="icon"][data-tone="light"][data-bg-kind="photo"] #grid .add-tile:is(:hover, :focus-visible) {
+  text-shadow: 0 1px 2px rgb(255 255 255 / .95), 0 0 8px rgb(255 255 255 / .8), 0 0 18px rgb(255 255 255 / .6);
+}
 .bg-video[hidden] { display: none; }
 /* While a moving background comes (newtab.js showProgress): a thin bar along the top of the page and one along the
    bottom of its swatch, filled to --p (0 to 1), or a piece going to and fro while it can't say how far. */
@@ -382,6 +725,8 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
 @keyframes bg-working { from { translate: 0; } to { translate: var(--run); } }
 :root[dir=rtl] .bg-progress.working::after, :root[dir=rtl] .swatch.working::after { animation-name: bg-working-rtl; }
 @keyframes bg-working-rtl { from { translate: 0; } to { translate: calc(-1 * var(--run)); } }
+#clock-format-field { margin-inline-start: 28px; }
+#clock-format-field[hidden] { display: none; }
 .weather-set { display: grid; gap: 8px; margin-inline-start: 28px; }
 .weather-set .row { flex-wrap: nowrap; align-items: stretch; gap: 8px; }
 .weather-set #place { flex: 1; min-width: 0; }
@@ -405,6 +750,23 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .status:empty { display: none; }
 .check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; cursor: pointer; }
 .check input { width: 18px; height: 18px; margin: 0; }
+/* The Settings tabs' on/off rows are switches: the words at the start, the switch at the end. Not the sort dialog's
+   choices, not the to-dos — those are real checkboxes. */
+.section .check { flex-direction: row-reverse; justify-content: space-between; }
+.section .check span { flex: 1; }
+.section .check input {
+  appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-3) 45%, transparent); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.section .check input::before {
+  content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: translate var(--dur-fast) var(--ease);
+}
+.section .check input:checked { background: var(--accent); }
+.section .check input:checked::before { translate: 14px 0; }
+.section .check input:dir(rtl):checked::before { translate: -14px 0; }
+.section .check input:disabled { opacity: .5; cursor: default; }
 .backups { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .backups li { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 13px; }
 .backups li span { flex: 1; color: var(--ink-2); }
@@ -417,6 +779,10 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .plus[hidden], .plus .btn[hidden] { display: none; }
 .plus details .row { margin-top: 8px; }
 .plus #license-key { flex: 1; min-width: 16em; width: auto; font-family: ui-monospace, monospace; }
+.webdav-form { display: grid; gap: 10px; }
+.webdav-form[hidden], #webdav-actions[hidden] { display: none; }
+.webdav-form .field { font-size: 13px; }
+.webdav-credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
 .moves:empty, .btn[hidden] { display: none; }
 .moves li { padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
@@ -459,7 +825,7 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
   display: flex; flex-direction: column; gap: 12px;
   @starting-style { transform: translateX(-24px); }
 }
-.drawer .tabs { display: flex; padding-inline: 4px; }
+.drawer .tabs { display: flex; flex-wrap: wrap; padding-inline: 4px; }
 #drawer-search {
   margin-inline: 4px; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 999px;
   font: inherit; font-size: 14px; color: var(--ink); background: var(--surface-2);
@@ -604,6 +970,10 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
   display: flex; flex-direction: column; width: min(clamp(240px, 50vw - 120px, 300px), 100vw - 16px); max-height: 70vh;
   border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-hover); font-size: 14px;
 }
+body.cards-translucent .todo {
+  background: color-mix(in srgb, var(--surface) calc(var(--card-alpha, .85) * 100%), transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
 .todo[hidden] { display: none; }
 .todo.moving { box-shadow: var(--shadow-hover), 0 12px 32px rgb(0 0 0 / .18); }
 .todo-bar { display: flex; align-items: center; gap: 4px; padding: 8px 6px 2px 16px; cursor: grab; touch-action: none; user-select: none; }
@@ -675,6 +1045,8 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .select-btn[aria-pressed=true] { color: var(--accent); }
 .folder-head { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
 .folder-head #folder-name { flex: 1; margin-bottom: 0; }
+#folder-dialog-open-all { width: 34px; height: 34px; background: transparent; backdrop-filter: none; box-shadow: none; }
+#folder-dialog-open-all:hover { background: rgb(127 127 127 / .12); }
 .selecting .edit, .selecting .add { display: none; }
 .selecting .tile { cursor: default; }
 .selecting .tile:hover { transform: none; }
@@ -718,7 +1090,9 @@ dialog .undo-bar { position: sticky; bottom: 0; left: auto; translate: none; wid
 .grid[hidden] { display: none; }
 .card {
   break-inside: avoid; margin-bottom: var(--gap); padding: 12px 14px 14px; border-radius: var(--radius);
-  background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow);
+  background: var(--glass);
+  background: color-mix(in srgb, var(--glass) calc(var(--card-alpha, 1) * 100%), transparent);
+  backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow);
 }
 .card.dragging { opacity: .4; }
 .card.drop-into { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -757,6 +1131,9 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
   display: grid; place-items: center; width: 100%; height: 100%; font-size: 11px; font-weight: 700; color: #fff;
   background: linear-gradient(135deg, hsl(var(--hue) 70% 58%), hsl(calc(var(--hue) + 30) 68% 46%));
 }
+.ico.branded .letter { background: linear-gradient(145deg, rgb(var(--brand)), color-mix(in srgb, rgb(var(--brand)) 80%, #000)); }
+.ico .letter.two { font-size: 8px; }
+.ico .letter.dark-ink { color: #111827; }
 .card .label { font-size: var(--text); }
 .card .edit { top: 50%; inset-inline-end: 4px; width: 24px; height: 24px; translate: 0 -50%; }
 .card .edit .i { width: 12px; height: 12px; }
@@ -768,8 +1145,13 @@ button.card-name:hover { text-decoration: underline; text-underline-offset: 3px;
 .card-icons .item { flex-direction: column; justify-content: center; padding: 6px; }
 .card-icons .ico { width: var(--ico); height: var(--ico); border-radius: calc(var(--ico) * .26); background: #fff; box-shadow: 0 0 0 1px rgb(17 24 39 / .06); }
 .card-icons .ico img { width: 62%; height: 62%; }
+.card-icons .ico.small-src img { width: min(62%, 32px); height: min(62%, 32px); }
 .card-icons .ico .i { width: calc(var(--ico) * .42); height: calc(var(--ico) * .42); color: #4b5563; }
 .card-icons .ico .letter { font-size: calc(var(--ico) * .42); }
+.card-icons .ico .letter.two { font-size: calc(var(--ico) * .32); }
+/* on the board's white icon tiles a missing icon is its letter in color, like the icons beside it */
+.card-icons .ico .letter { background: none; color: hsl(var(--hue) 65% 40%); }
+.card-icons .ico.branded .letter { color: color-mix(in srgb, rgb(var(--brand)) 88%, #000); }
 .card-icons .ico-add { background: transparent; box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--ink-3) 45%, transparent); }
 .card-icons .ico-add .i { color: var(--ink-2); }
 /* a folder in a folder: a row of its own across the card, opening in place or in the folder dialog */
@@ -806,6 +1188,139 @@ li:hover > .sub-row .sub-open, .sub-open:focus-visible { opacity: 1; }
 /* the card menu's choice ticked */
 .menu [role="menuitemradio"][aria-checked="true"]::after { content: " ✓"; color: var(--accent); }
 
+/* quick-prefix search and the extra local matches under the Search box */
+#search-engine-btn.prefixed { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.search-extra {
+  position: absolute; z-index: 8; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px)); max-height: min(430px, 70vh); overflow: auto; overscroll-behavior: contain;
+  list-style: none; margin: 0; padding: 5px; border-radius: 18px; text-align: start; text-shadow: none;
+  background: var(--surface); box-shadow: var(--shadow-hover);
+}
+.search-extra[hidden] { display: none; }
+.search-extra li { margin: 0; }
+.search-extra a {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 9px; border-radius: 12px;
+  color: var(--ink); text-decoration: none;
+}
+.search-extra a:hover { background: var(--surface-2); }
+.search-extra a.search-active { outline: 2px solid var(--accent); outline-offset: -2px; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.search-extra img, .search-extra .host-badge { width: 20px; height: 20px; flex: none; border-radius: 5px; }
+.search-extra .tab-label { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.search-extra .tab-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-extra .tab-label small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-size: 11px; }
+.search-extra .source {
+  flex: none; padding: 2px 6px; border-radius: 999px; font-size: 11px; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* a board card folds to its title bar; the chevron turns back up while it is folded */
+.card-fold {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 7px; padding: 0; cursor: pointer;
+  background: transparent; color: var(--ink-3);
+}
+.card-fold .i { width: 14px; height: 14px; transition: transform .18s ease; }
+.card-fold:hover, .card-fold:focus-visible { background: rgb(127 127 127 / .14); color: var(--ink); }
+.card.collapsed .card-fold .i { transform: rotate(-90deg); }
+:root[dir=rtl] .card.collapsed .card-fold .i { transform: rotate(90deg); }
+.card.collapsed .card-head { margin-bottom: 0; }
+.card-icons[hidden], .card-list[hidden] { display: none; }
+
+/* the note pinned to the page: the same glass card language as the to-do card */
+.sticky {
+  position: fixed; z-index: 5; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); translate: calc(var(--x) * -100%) calc(var(--y) * -100%);
+  display: flex; flex-direction: column; width: min(320px, calc(100vw - 16px)); max-height: 46vh; overflow: hidden;
+  border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-hover); font-size: 14px;
+}
+body.cards-translucent .sticky { background: color-mix(in srgb, var(--surface) calc(var(--card-alpha, 1) * 100%), transparent); backdrop-filter: blur(16px) saturate(1.4); }
+.sticky[hidden] { display: none; }
+.sticky.moving { box-shadow: var(--shadow-hover), 0 12px 32px rgb(0 0 0 / .18); }
+.sticky-bar { display: flex; align-items: center; gap: 4px; padding: 8px 6px 2px 16px; cursor: grab; touch-action: none; user-select: none; }
+.sticky.moving .sticky-bar { cursor: grabbing; }
+.sticky-bar h2 { flex: 1; min-width: 0; margin: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sticky .icon-btn { width: 26px; height: 26px; flex: none; background: transparent; backdrop-filter: none; box-shadow: none; color: var(--ink-3); }
+.sticky .icon-btn:hover { background: rgb(127 127 127 / .12); color: var(--ink); }
+.sticky .icon-btn .i { width: 15px; height: 15px; }
+.sticky-content { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 7px 16px 14px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.sticky-content p, .sticky-content h1, .sticky-content h2, .sticky-content h3, .sticky-content blockquote, .sticky-content pre { margin: .25em 0; }
+.sticky-content h1 { font-size: 1.25em; }
+.sticky-content h2, .sticky-content h3 { font-size: 1.1em; }
+.sticky-content ul, .sticky-content ol { margin: .2em 0; padding-inline-start: 1.4em; }
+.sticky-content ul[data-checklist] { list-style: none; padding-inline-start: .2em; }
+.sticky-content ul[data-checklist] li[data-done] { color: var(--ink-3); text-decoration: line-through; }
+.sticky-content blockquote { padding-inline-start: 10px; border-inline-start: 3px solid var(--rule); color: var(--ink-2); }
+.sticky-content img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+.sticky-content table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.sticky-content td, .sticky-content th { border: 1px solid var(--rule); padding: 2px 5px; }
+.sticky-content a { color: var(--accent); pointer-events: none; }
+
+/* the keyboard shortcut panel */
+.shortcuts-dialog { width: min(520px, calc(100vw - 32px)); }
+.shortcut-list { display: grid; gap: 7px; margin: 12px 0 18px; }
+.shortcut-list div { display: grid; grid-template-columns: minmax(110px, auto) 1fr; align-items: center; gap: 14px; }
+.shortcut-list dt { color: var(--ink-2); white-space: nowrap; }
+.shortcut-list dd { margin: 0; }
+kbd {
+  display: inline-block; min-width: 1.7em; padding: 2px 6px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 6px;
+  background: var(--surface-2); color: var(--ink); font: 600 12px/1.4 var(--sys); text-align: center;
+}
+#note-sticky[aria-pressed=true] { color: var(--accent); }
+#note-sticky[aria-pressed=true] .i { fill: currentColor; }
+
+body.zen .bar, body.zen #grid, body.zen #board, body.zen #search-box, body.zen #search-extra, body.zen #team-note, body.zen #todo, body.zen #sticky,
+body.zen #select-bar, body.zen .tip, body.zen #undo-bar, body.zen #error { display: none !important; }
+.zen-exit {
+  position: fixed; inset-inline: 0; bottom: 20px; z-index: 2; width: fit-content; margin: 0 auto; pointer-events: auto; cursor: pointer;
+  padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 999px;
+  background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 500; transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.zen-exit:hover { border-color: color-mix(in srgb, var(--ink) 26%, transparent); box-shadow: var(--shadow-hover); }
+.zen-exit:active { transform: translateY(1px); }
+.zen-exit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.zen-exit[hidden] { display: none; }
+
 /* first run: light one-click ways to try the page's own touches */
 .welcome-try { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 2px; }
 .welcome-try .link-btn { font-size: 13px; margin-top: 0; }
+
+/* batch thumbnail capture and "Get sharper icons" (Settings > Your data): a native progress bar under the buttons */
+:is(.thumbs-box, .sharp-box) progress {
+  appearance: none; width: 100%; height: 6px; border: 0 solid; border-radius: 999px; overflow: clip;
+  background: var(--surface-2);
+}
+:is(.thumbs-box, .sharp-box) progress::-webkit-progress-bar { background: transparent; }
+:is(.thumbs-box, .sharp-box) progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; transition: inline-size .2s; }
+:is(.thumbs-box, .sharp-box) progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; transition: inline-size .2s; }
+:is(.thumbs-box, .sharp-box) progress[hidden] { display: none; }
+
+/* ---------- browser bookmark import ---------- */
+.bookmark-import-list { display: grid; gap: 4px; max-height: min(46vh, 360px); overflow: auto; overscroll-behavior: contain; padding-inline-end: 4px; }
+.bookmark-folder-choice { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 8px; font-size: 13px; }
+.bookmark-folder-choice:hover { background: var(--surface-2); }
+.bookmark-folder-choice input { flex: none; }
+.bookmark-folder-choice span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bookmark-folder-choice small { flex: none; color: var(--ink-3); font-size: 12px; }
+.drawer-list .folder-import { flex: none; width: 24px; height: 24px; margin-inline-start: auto; padding: 0; border: 0; border-radius: 7px; color: var(--ink-3); background: transparent; opacity: 0; cursor: pointer; }
+.drawer-list summary:hover .folder-import, .drawer-list .folder-import:focus-visible { opacity: 1; }
+.drawer-list .folder-import:hover { color: var(--accent); background: rgb(127 127 127 / .12); }
+.drawer-list .folder-import .i { width: 14px; height: 14px; }
+@media (hover: none) { .drawer-list .folder-import { opacity: .7; } }
+
+/* the Tabs tab: rows are buttons rather than links, with the host under the title */
+.tab-actions { padding: 2px 4px 8px; }
+.tab-actions .btn { width: 100%; justify-content: center; }
+.page-open {
+  display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 6px 8px;
+  border: 0; border-radius: 8px; color: inherit; background: transparent; font: inherit; font-size: 13px; text-align: start; cursor: pointer;
+}
+.page-open img { width: 16px; height: 16px; flex: none; }
+.tab-label { display: grid; min-width: 0; line-height: 1.25; }
+.tab-label span, .tab-label small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-label small { color: var(--ink-3); font-size: 11px; }
+
+/* WebDAV backup mode and two-way sync */
+#webdav-actions { display: grid; gap: 10px; }
+#webdav-actions .webdav-mode { max-width: 300px; font-size: 13px; }
+#webdav-history summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+#webdav-copy-list { margin-top: 8px; }
+#webdav-sync-status:empty { display: none; }

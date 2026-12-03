@@ -1,461 +1,1803 @@
 {
-  "appName": { "message": "Tabdial – Speed Dial Visual untuk Tab Baru" },
-  "appDesc": { "message": "Speed dial untuk tab baru: situs Anda dalam grup dan folder, dicadangkan setiap hari. Tanpa konten bersponsor, akun, atau langganan." },
-  "actionTitle": { "message": "Tambahkan halaman ini ke Tabdial" },
-  "tabTitle": { "message": "Tab Baru" },
-  "groups": { "message": "Grup" },
-  "newGroup": { "message": "Grup baru" },
-  "renameGroup": { "message": "Ganti nama grup" },
-  "renameHint": { "message": "Klik dua kali untuk mengganti nama, klik kanan untuk opsi lain" },
-  "settings": { "message": "Setelan" },
-  "speedDials": { "message": "Situs" },
-  "defaultGroup": { "message": "Beranda" },
-  "importedGroup": { "message": "Diimpor" },
-  "importedPage": { "message": "Halaman $1" },
-  "welcomeTitle": { "message": "Situs favorit Anda, sekali klik" },
-  "welcomeText": { "message": "Mulailah dengan situs yang paling sering Anda kunjungi, tambahkan situs sendiri, atau bawa situs Anda dari speed dial lain." },
-  "emptyGroupTitle": { "message": "Grup ini kosong" },
-  "emptyGroupText": { "message": "Tambahkan situs favorit Anda, atau seret situs dari grup lain ke tab grup ini." },
-  "addYourMostVisited": { "message": "Tambahkan situs yang paling sering dikunjungi" },
-  "addSite": { "message": "Tambahkan situs" },
-  "importFromOther": { "message": "Impor dari speed dial lain" },
-  "addDial": { "message": "Tambahkan situs" },
-  "editDial": { "message": "Edit situs" },
-  "edit": { "message": "Edit" },
-  "editNamed": { "message": "Edit $1" },
-  "address": { "message": "Alamat" },
-  "addFromDrawer": { "message": "Atau tambahkan dari bookmark dan histori" },
-  "title": { "message": "Judul" },
-  "optional": { "message": "Opsional" },
-  "thumbnail": { "message": "Gambar mini" },
-  "uploadImage": { "message": "Unggah gambar" },
-  "pasteImageLink": { "message": "…atau tempel link gambar" },
-  "imageLink": { "message": "Link gambar" },
-  "removeImage": { "message": "Hapus gambar" },
-  "group": { "message": "Grup" },
-  "folder": { "message": "Folder" },
-  "folderName": { "message": "Nama folder" },
-  "noFolder": { "message": "Tidak ada" },
-  "newFolder": { "message": "Folder baru" },
-  "delete": { "message": "Hapus" },
-  "cancel": { "message": "Batal" },
-  "save": { "message": "Simpan" },
-  "name": { "message": "Nama" },
-  "deleteGroup": { "message": "Hapus grup" },
-  "confirmDeleteGroup": { "message": "Hapus \"$1\" dan $2 di dalamnya?" },
-  "confirmDeleteEmptyGroup": { "message": "Hapus \"$1\"?" },
-  "invalidUrl": { "message": "Masukkan alamat web, seperti example.com." },
-  "alreadyIn": { "message": "Sudah ada di \"$1\"." },
-  "imageUnreadable": { "message": "Gambar itu tidak dapat dibaca." },
-  "saveFailed": { "message": "Perubahan Anda tidak dapat disimpan: $1" },
-  "nDials_one": { "message": "$1 situs" },
-  "nDials_other": { "message": "$1 situs" },
-  "nGroups_one": { "message": "$1 grup" },
-  "nGroups_other": { "message": "$1 grup" },
-  "nSites_one": { "message": "$1 situs" },
-  "nSites_other": { "message": "$1 situs" },
-  "nThumbnails_one": { "message": "$1 gambar mini" },
-  "nThumbnails_other": { "message": "$1 gambar mini" },
-  "ratePrompt": { "message": "Suka Tabdial? Rating Anda membantu orang lain menemukannya." },
-  "rateTabdial": { "message": "Beri rating Tabdial" },
-  "close": { "message": "Tutup" },
-  "background": { "message": "Latar belakang" },
-  "appearance": { "message": "Tampilan" },
-  "bgDefault": { "message": "Latar belakang default" },
-  "bgLavender": { "message": "Latar belakang lavender" },
-  "bgMint": { "message": "Latar belakang mint" },
-  "bgPeach": { "message": "Latar belakang persik" },
-  "bgOcean": { "message": "Latar belakang samudra" },
-  "bgNight": { "message": "Latar belakang malam" },
-  "bgLake": { "message": "Foto danau pegunungan" },
-  "bgSea": { "message": "Foto laut" },
-  "bgFog": { "message": "Foto hutan berkabut" },
-  "bgDunes": { "message": "Foto bukit pasir gurun" },
-  "bgAurora": { "message": "Foto aurora utara" },
-  "bgStars": { "message": "Foto langit berbintang" },
-  "bgSunset": { "message": "Foto matahari terbenam di pegunungan" },
-  "bgForest": { "message": "Foto hutan pinus" },
-  "pickColor": { "message": "Pilih warna" },
-  "backgroundColor": { "message": "Warna latar belakang" },
-  "uploadBackground": { "message": "Unggah gambar latar belakang" },
-  "dialsPerRow": { "message": "Situs per baris" },
-  "searchPlaceholder": { "message": "Cari di situs Anda atau di web" },
-  "searchNoMatch": { "message": "Tidak ada situs yang cocok. Tekan Enter untuk mencari di web." },
-  "showSearchBox": { "message": "Tampilkan kotak penelusuran" },
-  "dialSize": { "message": "Ukuran ubin" },
-  "dialSpacing": { "message": "Jarak" },
-  "roundCorners": { "message": "Sudut membulat" },
-  "titleSize": { "message": "Ukuran judul" },
-  "showTitles": { "message": "Tampilkan judul situs" },
-  "font": { "message": "Font" },
-  "fontHint": { "message": "Font yang terpasang di komputer ini: pilih salah satu atau ketik namanya. Kosong berarti default." },
-  "theme": { "message": "Tema" },
-  "themeBrowser": { "message": "Sama dengan browser" },
-  "themeLight": { "message": "Terang" },
-  "themeDark": { "message": "Gelap" },
-  "layout": { "message": "Tata letak" },
-  "layoutGrid": { "message": "Petak" },
-  "layoutBoard": { "message": "Papan" },
-  "layoutHint": { "message": "Papan: setiap folder di grup menjadi kartu yang terbuka, dan situs di luar folder berada di kartu tersendiri." },
-  "showAsIcons": { "message": "Ikon" },
-  "showAsList": { "message": "Daftar" },
-  "openFolder": { "message": "Buka folder" },
-  "cardOptions": { "message": "Opsi untuk $1" },
-  "sync": { "message": "Sinkronisasi" },
-  "syncLabel": { "message": "Situs yang sama di komputer saya yang lain" },
-  "syncHint": { "message": "Menggunakan sinkronisasi browser Anda sendiri, jadi berfungsi di mana pun Anda login ke browser yang sama dengan sinkronisasi aktif. Alamat, judul, grup, dan tampilan halaman disinkronkan; gambar mini dan latar belakang yang Anda unggah tetap di masing-masing komputer." },
-  "syncTooLong": { "message": "Situs dan catatan Anda terlalu panjang untuk disinkronkan, jadi tidak disinkronkan. Hapus sebagian agar tersinkron lagi." },
-  "syncUnreadable": { "message": "Daftar situs yang disinkronkan tidak dalam format yang dipahami Tabdial." },
-  "syncCodeHint": { "message": "Sinkronisasi bawaan browser hanya berlaku di browser itu: sinkronisasi Chrome tidak pernah sampai ke Firefox. Kode sinkronisasi menjaga situs yang sama di semua browser Anda. Daftar Anda disimpan di nexuscortex.dev, dienkripsi dengan kode itu, jadi kami tidak dapat membacanya. Gratis, tanpa akun." },
-  "syncCodeNew": { "message": "Sinkronkan antar-browser" },
-  "syncCodeHave": { "message": "Sudah punya kode sinkronisasi dari browser lain? Masukkan di sini." },
-  "syncCode": { "message": "Kode sinkronisasi" },
-  "syncCodeUse": { "message": "Gunakan kode ini" },
-  "syncCodeOnHint": { "message": "Situs Anda disinkronkan antar-browser dengan kode ini. Di browser lain, buka Setelan Tabdial, masuk ke Sinkronisasi dan masukkan kodenya, atau buka link-nya di sana. Siapa pun yang punya kode ini dapat melihat dan mengubah situs Anda, dan kami tidak dapat memulihkannya untuk Anda: simpan salinannya di tempat yang aman." },
-  "copyCode": { "message": "Salin kode" },
-  "copyLink": { "message": "Salin link" },
-  "syncCopied": { "message": "Disalin. Jangan bagikan: siapa pun yang memilikinya dapat melihat dan mengubah situs Anda." },
-  "syncStopHere": { "message": "Hentikan di browser ini" },
-  "syncStopAll": { "message": "Hentikan di semua tempat dan hapus" },
-  "confirmSyncStopAll": { "message": "Hentikan sinkronisasi antar-browser di semua tempat? Daftar di nexuscortex.dev akan dihapus, dan browser Anda yang lain berhenti saat berikutnya membuka tab baru. Setiap browser tetap menyimpan situsnya." },
-  "syncStopped": { "message": "Dihentikan. Browser ini tetap menyimpan situsnya." },
-  "syncCodeOn": { "message": "Browser ini sekarang tersinkron dengan kode sinkronisasi Anda." },
-  "syncCodeInvalid": { "message": "Itu bukan kode sinkronisasi. Kode sinkronisasi terdiri dari 25 huruf dan angka, seperti XXXXX-XXXXX-XXXXX-XXXXX-XXXXX." },
-  "syncCodeUnknown": { "message": "Tidak ada daftar situs yang tersinkron dengan kode ini. Periksa lagi dengan browser asalnya." },
-  "confirmSyncCode": { "message": "Sinkronkan browser ini dengan kode sinkronisasi di link ini? Situs yang tersinkron dengannya akan ditambahkan ke situs Anda, dan semua orang yang punya kode itu juga melihat situs Anda. Lanjutkan hanya jika kode itu milik Anda sendiri." },
-  "jump": { "message": "Lompat" },
-  "jumpHint": { "message": "Ketik z dan spasi di kolom alamat, lalu beberapa kata dari alamat atau judul situs, dan tekan Enter untuk langsung ke sana." },
-  "jumpHistory": { "message": "Cari juga di histori penjelajahan" },
-  "jumpHistoryHint": { "message": "Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun." },
-  "jumpHistoryAgain": { "message": "\"$1\" aktif saat ini disimpan. Browser memintanya di setiap komputer, jadi aktifkan lagi di Setelan." },
-  "jumpSearch": { "message": "Cari \"$1\" di web" },
-  "jumpType": { "message": "Ketik beberapa kata dari alamat atau judul situs" },
-  "backups": { "message": "Cadangan" },
-  "backupsHint": { "message": "Sebelum perubahan pertama setiap hari, Tabdial menyimpan salinan situs Anda di komputer ini." },
-  "backupsKept": { "message": "$1 salinan terakhir disimpan; salinan yang lebih lama dari $2 terbaru menyimpan situs Anda tetapi tanpa gambar mininya." },
-  "noCopies": { "message": "Belum ada salinan. Salinan pertama dibuat saat Anda mengubah sesuatu." },
-  "beforeRestore": { "message": "Sebelum pemulihan terakhir" },
-  "dialsInGroups": { "message": "$1 dalam $2" },
-  "restore": { "message": "Pulihkan" },
-  "restoreCopy": { "message": "Pulihkan salinan dari $1" },
-  "restoreBefore": { "message": "Pulihkan situs sebelum pemulihan terakhir" },
-  "confirmRestoreCopy": { "message": "Ganti situs Anda dengan salinan dari $1? Situs Anda saat ini tetap disimpan, jadi Anda dapat membatalkannya di sini." },
-  "confirmRestoreBefore": { "message": "Ganti situs Anda dengan situs sebelum pemulihan terakhir? Situs Anda saat ini tetap disimpan, jadi Anda dapat membatalkannya di sini." },
-  "restoredCopy": { "message": "Salinan dari $1 dipulihkan." },
-  "restoredBefore": { "message": "Situs sebelum pemulihan terakhir dipulihkan." },
-  "copyGone": { "message": "Salinan itu sudah tidak tersedia." },
-  "unlockPitch": { "message": "Gunakan AI untuk merapikan situs dalam satu grup ke grup yang tepat, buat tim untuk berbagi grup dengan rekan kerja, dan dukung pengembangan Tabdial." },
-  "unlockTerms": { "message": "Sekali bayar $$9, tanpa langganan. Tidak puas? Kirim email kepada kami dalam 30 hari untuk pengembalian dana penuh." },
-  "unlockFor": { "message": "Buka kunci seharga $$9" },
-  "terms": { "message": "Ketentuan" },
-  "alreadyPaid": { "message": "Saya sudah membayar" },
-  "alreadyPaidHint": { "message": "Komputer Anda yang lain dengan sinkronisasi Chrome aktif akan terbuka kuncinya sendiri. Di tempat lain, login dengan Akun Google yang Anda pakai untuk cadangan." },
-  "signInGoogle": { "message": "Login dengan Google" },
-  "licenseHint": { "message": "Atau masukkan kunci lisensi yang ditampilkan setelah pembayaran:" },
-  "licenseKey": { "message": "Kunci lisensi" },
-  "unlock": { "message": "Buka kunci" },
-  "unlocked": { "message": "Kunci Tabdial terbuka. Terima kasih!" },
-  "paymentServiceError": { "message": "Layanan pembayaran menjawab $1. Coba lagi nanti." },
-  "driveBackup": { "message": "Cadangan Google Drive" },
-  "driveIntro": { "message": "Sekali sehari, semuanya (termasuk gambar mini dan setelan) disimpan ke satu file di Google Drive Anda. Tabdial hanya dapat melihat file yang dibuatnya di sana." },
-  "driveFound": { "message": "Drive Anda sudah punya cadangan Tabdial dari $1. Pulihkan untuk membawa situs dan gambar mininya ke sini, atau cadangkan sekarang untuk menggantinya dengan data komputer ini." },
-  "driveFailed": { "message": "Mencadangkan ke $1. Pencadangan terakhir gagal: $2" },
-  "driveDaily": { "message": "Mencadangkan ke $1 setiap hari." },
-  "driveDailyLast": { "message": "Mencadangkan ke $1 setiap hari. Cadangan terakhir: $2." },
-  "driveConnect": { "message": "Hubungkan Google Drive" },
-  "driveReconnect": { "message": "Hubungkan ulang Google Drive" },
-  "driveNow": { "message": "Cadangkan sekarang" },
-  "driveRestore": { "message": "Pulihkan dari Drive" },
-  "driveDisconnect": { "message": "Putuskan" },
-  "driveConnected": { "message": "Google Drive terhubung." },
-  "accountNotPaid": { "message": "Akun Google ini belum membuka kunci Tabdial. Di komputer tempat Anda membayar, hubungkan Google Drive dengan akun ini sekali, atau masukkan kunci lisensi yang ditampilkan setelah pembayaran." },
-  "driveBackedUp": { "message": "Dicadangkan ke Google Drive." },
-  "driveDisconnected": { "message": "Google Drive diputuskan." },
-  "driveRestored": { "message": "$1 dan $2 dipulihkan dari Google Drive." },
-  "confirmDriveRestore": { "message": "Tambahkan situs dan gambar mini dari cadangan Google Drive yang belum ada di sini, dan gunakan latar belakang serta tata letaknya?" },
-  "confirmDriveDisconnect": { "message": "Hentikan pencadangan ke Google Drive? File cadangan tetap ada di Drive Anda." },
-  "driveNotConnected": { "message": "Google Drive tidak terhubung." },
-  "noDriveBackup": { "message": "Belum ada cadangan Tabdial di Google Drive Anda." },
-  "driveSignInAgain": { "message": "Google meminta Anda login lagi." },
-  "driveAnswered": { "message": "Google Drive menjawab $1. Coba lagi nanti." },
-  "googleUnreachable": { "message": "Tidak dapat menghubungi Google ($1). Tabdial akan mencoba lagi." },
-  "signInUnfinished": { "message": "Login Google tidak selesai: $1" },
-  "signInFailed": { "message": "Login Google gagal ($1)." },
-  "noAccess": { "message": "tidak ada akses" },
-  "yourData": { "message": "Data Anda" },
-  "yourDataHint": { "message": "Ekspor file untuk menyimpan salinan sendiri, termasuk gambar mini, atau untuk pindah ke browser lain." },
-  "export": { "message": "Ekspor" },
-  "importFile": { "message": "Impor file" },
-  "addMostVisited": { "message": "Tambahkan situs yang paling sering dikunjungi" },
-  "importFormatsHint": { "message": "Impor menerima file Tabdial dan file ekspor dari Speed Dial 2, Group Speed Dial, speed-dial.net, dan Yet Another Speed Dial, serta ekspor JSON dari Toby, file cadangan Infinity New Tab, dan bookmark yang diekspor browser Anda (file HTML)." },
-  "guides": { "message": "Panduan langkah demi langkah:" },
-  "fvdPaste": { "message": "Pindah dari FVD Speed Dial? Tempel teks ekspornya" },
-  "pastedText": { "message": "Tempel teks yang diekspor" },
-  "importPasted": { "message": "Impor teks yang ditempel" },
-  "importedAndRestored": { "message": "$1 diimpor dan $2 dipulihkan." },
-  "imported": { "message": "$1 diimpor." },
-  "restoredThumbnails": { "message": "$1 dipulihkan." },
-  "nothingToImport": { "message": "Tidak ada yang baru untuk diimpor: situs-situs itu sudah ada di sini." },
-  "importUnknown": { "message": "File ini bukan format yang dapat dibaca Tabdial." },
-  "importEncrypted": { "message": "Cadangan Group Speed Dial ini dienkripsi. Nonaktifkan enkripsi di Group Speed Dial, ekspor lagi, lalu impor." },
-  "addedSites": { "message": "$1 ditambahkan." },
-  "mostVisitedAlreadyHere": { "message": "Situs yang paling sering Anda kunjungi sudah ada di sini." },
-  "mostVisitedFailed": { "message": "Tidak dapat menambahkan situs yang paling sering dikunjungi: $1" },
-  "done": { "message": "Selesai" },
-  "howToUse": { "message": "Cara menggunakan Tabdial" },
-  "webBase": { "message": "https://nexuscortex.dev/tabdial/" },
-  "sortGroup": { "message": "Rapikan grup ini" },
-  "sortHeading": { "message": "Rapikan \"$1\"" },
-  "sortAbout": { "message": "Tabdial dapat menyarankan grup yang lebih cocok untuk $1 di \"$2\". Untuk itu, Tabdial mengirim nama situsnya (seperti example.com) dan judulnya, serta nama grup Anda yang lain beserta beberapa nama situsnya, ke nexuscortex.dev, yang bertanya ke TypeSafe, layanan AI di AS. Kami tidak menyimpan semua itu. Tidak ada yang dipindahkan sampai Anda mengonfirmasi." },
-  "sortContinue": { "message": "Lanjutkan" },
-  "sortWaiting": { "message": "Meminta saran…" },
-  "sortReview": { "message": "Situs-situs ini tampaknya lebih cocok di grup lain. Hapus centang pada situs yang ingin tetap di sini." },
-  "sortApply": { "message": "Pindahkan" },
-  "sortNothing": { "message": "Tidak ada saran: tidak satu pun situs ini jelas lebih cocok di grup Anda yang lain." },
-  "sortFailed": { "message": "Merapikan gagal kali ini. Periksa koneksi Anda dan coba lagi dalam satu menit." },
-  "teamUnreachable": { "message": "Tidak dapat menghubungi nexuscortex.dev. Periksa koneksi Anda dan coba lagi." },
-  "teamServiceError": { "message": "nexuscortex.dev menjawab $1. Coba lagi dalam satu menit." },
-  "teamLinkInvalid": { "message": "Itu bukan link undangan Tabdial. Link undangan dimulai dengan https://nexuscortex.dev/tabdial/join/#" },
-  "teamLinkGone": { "message": "Link undangan ini sudah tidak berfungsi. Minta link baru kepada admin tim." },
-  "teamNotMember": { "message": "Anda sudah tidak berada di tim ini." },
-  "teamNotAdmin": { "message": "Hanya admin tim yang dapat melakukan ini." },
-  "teamFrozen": { "message": "Tim ini dibekukan: buka kunci yang dipakai untuk membuatnya telah dikembalikan dananya, jadi tidak ada yang dapat mengubah grup timnya. Membeli buka kunci lagi di browser yang membuat tim ini akan mencairkannya." },
-  "teamLastAdmin": { "message": "Tim perlu admin. Jadikan orang lain admin terlebih dahulu, atau hapus tim." },
-  "teamNeedsUnlock": { "message": "Membuat tim termasuk dalam buka kunci. Bergabung dengan tim gratis." },
-  "teamConflict": { "message": "Admin lain baru saja mengubah $1. Sekarang yang berlaku versinya; lakukan perubahan Anda lagi." },
-  "teams": { "message": "Tim" },
-  "teamsHint": { "message": "Berikan situs yang sama untuk tim Anda. Grup tim muncul di tab baru setiap orang di samping grup mereka sendiri, dan hanya admin tim yang dapat mengubahnya. Bergabung gratis dan tanpa akun. Grup tim disimpan di nexuscortex.dev, dienkripsi dengan kunci yang hanya ada di link undangan tim Anda, jadi kami tidak dapat membacanya. Gambar mini situs tim juga dibagikan: setiap anggota melihat gambar yang diatur admin, termasuk tangkapan layar halaman." },
-  "inviteLink": { "message": "Link undangan" },
-  "joinTeam": { "message": "Gabung" },
-  "createTeam": { "message": "Buat tim" },
-  "createTeamHint": { "message": "Anda akan menjadi admin pertamanya. Lalu bagikan link undangannya di chat tim Anda." },
-  "teamName": { "message": "Nama tim" },
-  "yourName": { "message": "Nama Anda" },
-  "yourNameHint": { "message": "Admin tim melihat Anda dengan nama ini." },
-  "create": { "message": "Buat" },
-  "teamCreated": { "message": "$1 sudah siap, dengan grup tim pertama. Bagikan link undangan di bawah kepada tim Anda." },
-  "teamAdmin": { "message": "admin" },
-  "teamMember": { "message": "anggota" },
-  "nTeamGroups_one": { "message": "$1 grup tim" },
-  "nTeamGroups_other": { "message": "$1 grup tim" },
-  "membersAndLink": { "message": "Link undangan dan anggota" },
-  "dailyCopies": { "message": "Salinan harian" },
-  "leaveTeam": { "message": "Keluar" },
-  "deleteTeam": { "message": "Hapus tim" },
-  "confirmLeaveTeam": { "message": "Keluar dari $1? Grup timnya hilang dari tab baru Anda. Situs yang Anda salin ke grup sendiri tetap ada." },
-  "leftTeam": { "message": "Anda keluar dari $1." },
-  "confirmDeleteTeam": { "message": "Hapus $1 untuk semua orang? Grup timnya hilang dari tab baru setiap anggota, dan ini tidak dapat dibatalkan." },
-  "deletedTeam": { "message": "$1 dihapus." },
-  "copyInviteLink": { "message": "Salin" },
-  "inviteLinkCopied": { "message": "Link undangan disalin. Bagikan hanya kepada tim Anda: siapa pun yang memilikinya dapat bergabung dan melihat grup tim." },
-  "replaceLink": { "message": "Ganti link" },
-  "confirmReplaceLink": { "message": "Ganti link undangan? Link lama tidak akan berfungsi lagi. Orang yang sudah ada di tim tidak terpengaruh." },
-  "linkReplaced": { "message": "Link undangan telah diganti. Bagikan yang baru untuk mengundang orang." },
-  "memberJoined": { "message": "bergabung $1" },
-  "you": { "message": "Anda" },
-  "makeAdmin": { "message": "Jadikan admin" },
-  "makeMember": { "message": "Jadikan anggota" },
-  "removeMember": { "message": "Keluarkan" },
-  "confirmRemoveMember": { "message": "Keluarkan $1 dari tim? Link undangan juga diganti, jadi mereka tidak dapat kembali dengan link lama." },
-  "memberRemoved": { "message": "$1 dikeluarkan, dan link undangan diganti: bagikan yang baru kepada tim Anda." },
-  "teamCopiesHint": { "message": "Grup tim seperti sebelum perubahan pertama setiap hari, selama 30 hari. Kembali ke salah satunya mengubahnya untuk semua orang." },
-  "noTeamCopies": { "message": "Belum ada salinan: perubahan pertama setiap hari menyimpan satu salinan." },
-  "confirmRestoreTeamCopy": { "message": "Kembalikan grup tim $2 seperti pada $1, untuk semua orang?" },
-  "teamCopyRestored": { "message": "Grup tim kembali seperti pada $1. Anggota mendapatkannya saat berikutnya membuka tab baru." },
-  "joinHeading": { "message": "Gabung ke $1?" },
-  "joinHint": { "message": "Anda akan melihat grup timnya di samping grup Anda sendiri. Hanya adminnya yang dapat mengubahnya. Bergabung gratis dan tanpa akun." },
-  "alreadyInTeam": { "message": "Anda sudah berada di $1." },
-  "joinedTeam": { "message": "Anda bergabung ke $1. Grup timnya ada setelah grup Anda sendiri." },
-  "teamMark": { "message": "Grup tim $1" },
-  "teamGroupMember": { "message": "Grup tim $1. Hanya adminnya yang dapat mengubahnya; salin situs ke grup Anda sendiri dengan tombol salin." },
-  "teamGroupAdmin": { "message": "Grup tim $1. Perubahan Anda di sini sampai ke semua orang di tim saat mereka membuka tab baru. Bisa memakan waktu hingga 5 menit." },
-  "teamGroupEmpty": { "message": "Belum ada situs di grup tim ini." },
-  "copyToMyGroup": { "message": "Salin ke grup saya" },
-  "copyNamed": { "message": "Salin $1 ke grup saya" },
-  "confirmDeleteTeamGroup": { "message": "Hapus grup tim \"$1\" untuk semua orang di $2?" },
-  "moveLeft": { "message": "Pindah ke kiri" },
-  "moveRight": { "message": "Pindah ke kanan" },
-  "copyToTeam": { "message": "Salin ke tim $1" },
-  "groupFor": { "message": "Untuk" },
-  "onlyMe": { "message": "Hanya saya" },
-  "bookmarksAndHistory": { "message": "Bookmark dan histori" },
-  "bookmarks": { "message": "Bookmark" },
-  "history": { "message": "Histori" },
-  "bookmarksAllow": { "message": "Lihat bookmark browser Anda di sini, untuk membukanya atau menambahkannya sebagai situs. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun." },
-  "historyAllow": { "message": "Lihat halaman yang Anda kunjungi minggu ini, untuk membukanya atau menambahkannya sebagai situs. Lompat juga akan mencari di histori penjelajahan. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun." },
-  "allow": { "message": "Izinkan" },
-  "bookmarksOff": { "message": "Berhenti membaca bookmark" },
-  "historyOff": { "message": "Berhenti membaca histori (termasuk Lompat)" },
-  "addTo": { "message": "Tambahkan ke \"$1\"" },
-  "drawerEmpty": { "message": "Tidak ada apa-apa di sini." },
-  "drawerSearch": { "message": "Cari bookmark dan histori" },
-  "notes": { "message": "Catatan" },
-  "newNote": { "message": "Catatan baru" },
-  "notePlaceholder": { "message": "Tulis apa saja di sini. Tersimpan otomatis." },
-  "formatting": { "message": "Format" },
-  "bold": { "message": "Tebal" },
-  "italic": { "message": "Miring" },
-  "underline": { "message": "Garis bawah" },
-  "strikethrough": { "message": "Coret" },
-  "heading": { "message": "Judul" },
-  "subheading": { "message": "Subjudul" },
-  "bulletList": { "message": "Daftar berbutir" },
-  "numberedList": { "message": "Daftar bernomor" },
-  "checklist": { "message": "Daftar periksa" },
-  "quote": { "message": "Kutipan" },
-  "textColor": { "message": "Warna teks" },
-  "highlight": { "message": "Sorot" },
-  "link": { "message": "Link" },
-  "table": { "message": "Tabel" },
-  "picture": { "message": "Gambar" },
-  "clearFormatting": { "message": "Hapus format" },
-  "addRow": { "message": "+ Baris" },
-  "addColumn": { "message": "+ Kolom" },
-  "deleteRow": { "message": "− Baris" },
-  "deleteColumn": { "message": "− Kolom" },
-  "deleteNote": { "message": "Hapus catatan" },
-  "dragToMove": { "message": "Seret untuk memindahkan" },
-  "todos": { "message": "Tugas" },
-  "hideTodos": { "message": "Sembunyikan tugas" },
-  "addTodo": { "message": "Tambahkan tugas" },
-  "doneTodos": { "message": "Selesai ($1)" },
-  "clearDone": { "message": "Hapus yang selesai" },
-  "confirmClearDone": { "message": "Hapus semua tugas yang sudah selesai?" },
-  "deleteTodo": { "message": "Hapus tugas" },
-  "dueDate": { "message": "Tenggat" },
-  "dueTime": { "message": "Waktu" },
-  "dueNextWeek": { "message": "Minggu depan" },
-  "duePick": { "message": "Pilih hari" },
-  "dueAddTime": { "message": "Tambahkan waktu" },
-  "todoOverdue": { "message": "Terlambat" },
-  "todoLater": { "message": "Nanti" },
-  "todoNoDate": { "message": "Tanpa tanggal" },
-  "dueHint": { "message": "Tabdial akan mengingatkan Anda saat itu dengan notifikasi, selama browser terbuka." },
-  "removeDue": { "message": "Hapus tenggat" },
-  "todosTooLong": { "message": "Tugas Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya." },
-  "importedTodos": { "message": "Tugas Anda juga ikut terbawa: $1 (tombol tugas, kanan atas)." },
-  "nTodos_one": { "message": "$1 tugas" },
-  "nTodos_other": { "message": "$1 tugas" },
-  "confirmDeleteNote": { "message": "Hapus catatan ini?" },
-  "linkAddress": { "message": "Alamat link" },
-  "noteSaved": { "message": "Tersimpan" },
-  "notesTooLong": { "message": "Catatan Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya." },
-  "importedNotes": { "message": "Catatan Anda juga ikut terbawa: $1 (kanan atas)." },
-  "nNotes_one": { "message": "$1 catatan" },
-  "nNotes_other": { "message": "$1 catatan" },
-  "picturesFull": { "message": "Ruang untuk catatan dan gambar sudah penuh: yang baru tetap di komputer ini. Hapus beberapa catatan, gambar, atau gambar mini agar tersinkron lagi." },
-  "syncUsageBrowser": { "message": "Sinkronisasi browser: $1 terpakai dari $2 (gambar dalam catatan tidak melewatinya)." },
-  "syncUsageCode": { "message": "Ruang kode sinkronisasi: daftar $1 terpakai, catatan dan gambar $2 dari $3." },
-  "select": { "message": "Pilih" },
-  "selectHint": { "message": "Pilih beberapa untuk menghapus atau memindahkannya" },
-  "selectAll": { "message": "Pilih semua" },
-  "selectNone": { "message": "Batalkan semua pilihan" },
-  "nItems_one": { "message": "$1 item" },
-  "nItems_other": { "message": "$1 item" },
-  "nSelected_one": { "message": "$1 dipilih" },
-  "nSelected_other": { "message": "$1 dipilih" },
-  "moveTo": { "message": "Pindahkan ke…" },
-  "newGroupDots": { "message": "Grup baru…" },
-  "putInFolder": { "message": "Masukkan ke folder…" },
-  "takeOutOfFolder": { "message": "Keluarkan dari folder" },
-  "undo": { "message": "Urungkan" },
-  "deletedItems": { "message": "$1 dihapus." },
-  "deletedNamed": { "message": "“$1” dihapus." },
-  "movedItems": { "message": "$1 dipindahkan ke “$2”." },
-  "keptItems": { "message": "Sudah ada di “$2”, jadi dibiarkan di tempatnya: $1." },
-  "putIntoFolder": { "message": "$1 dimasukkan ke “$2”." },
-  "tookOutOfFolder": { "message": "$1 dikeluarkan dari “$2”." },
-  "installedTitle": { "message": "Tabdial sudah terpasang" },
-  "installedText": { "message": "Tabdial kini menjadi halaman tab baru Anda: tekan $1 untuk membukanya. Halaman beranda Anda tetap seperti semula." },
-  "installedAskTitle": { "message": "Jika browser bertanya untuk mengembalikannya" },
-  "chromeAskTitle": { "message": "Ubah kembali ke Google?", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "Simpan", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "Kembalikan", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "Simpan Perubahan", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "Pulihkan Pengaturan", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "Pertahankan Perubahan", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”. “$2” menonaktifkan Tabdial.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”.", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "Jika Edge memberi tahu bahwa Tabdial telah dinonaktifkan, klik “$1”.", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "Aktifkan", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "Klik yang ini", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "Menonaktifkan Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "Mulailah dengan situs yang paling sering Anda kunjungi agar langsung siap di tab baru pertama Anda.", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "Tidak ada yang ditambahkan: Tabdial memerlukan izin Anda untuk membaca situs yang paling sering Anda kunjungi.", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "Browser Anda belum memiliki daftar situs yang paling sering dikunjungi.", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "Buka tab baru" },
-  "installedPrivateTitle": { "message": "Jendela pribadi" },
-  "installedPrivateText": { "message": "Firefox menjalankan pengaya di jendela pribadi hanya jika Anda mengizinkannya: about:addons > Tabdial > Jalankan di Jendela Pribadi > Izinkan. Jika Firefox diatur ke “Never remember history”, setiap jendela bersifat pribadi." },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "Foto hari ini (Wikimedia Commons)" },
-  "showWeather": { "message": "Tampilkan cuaca" },
-  "placePlaceholder": { "message": "Kota atau daerah" },
-  "placeFind": { "message": "Cari" },
-  "placeNow": { "message": "Cuaca di $1" },
-  "placeNone": { "message": "Cari kota atau daerahmu, lalu pilih." },
-  "placeSearching": { "message": "Mencari…" },
-  "placeNotFound": { "message": "Tidak ada tempat dengan nama itu." },
-  "placeFailed": { "message": "Pencarian gagal. Periksa koneksi lalu coba lagi." },
-  "tempUnit": { "message": "Suhu" },
-  "tempUnitAuto": { "message": "Otomatis" },
-  "weatherHint": { "message": "Teks yang kamu ketik, lalu posisi tempatnya, dikirim ke nexuscortex.dev, yang bertanya ke OpenStreetMap dan MET Norway. Tidak ada data lain tentangmu yang ikut dikirim." },
-  "weatherBy": { "message": "Prakiraan dari MET Norway di yr.no" },
-  "photoBy": { "message": "oleh $1" },
-
-  "bgLiveClouds": { "message": "Awan di atas gurun" },
-  "bgLiveSky": { "message": "Awan berarak" },
-  "bgLiveOcean": { "message": "Laut berbadai" },
-  "bgLiveBeach": { "message": "Ombak di pantai hitam" },
-  "bgLiveFalls": { "message": "Air terjun" },
-  "bgLiveAurora": { "message": "Aurora" },
-  "liveHint": { "message": "Latar bergerak: diunduh sekali, lalu diputar dari komputer ini. Sedikit lebih boros baterai." },
-  "bgLoading": { "message": "Memuat latar bergerak" },
-  "uploadVideo": { "message": "Video sendiri" },
-  "videoTooBig": { "message": "Video terlalu besar. Pilih yang di bawah 60 MB." },
-  "videoUnreadable": { "message": "Video itu tidak bisa diputar di sini. Coba file MP4 atau WebM." },
-  "liveFailed": { "message": "Latar bergerak tidak bisa diunduh. Periksa koneksi lalu pilih lagi." },
-  "extensions": { "message": "Ekstensi" },
-  "extensionsAllow": { "message": "Agar ekstensi lainmu tampil di sini dan bisa dinyalakan atau dimatikan, dibuka opsinya, atau dihapus, Tabdial perlu izinmu untuk mengelola ekstensi. Daftarnya tetap di komputer ini." },
-  "extensionsOff": { "message": "Berhenti mengelola ekstensi" },
-  "extensionOptions": { "message": "Opsi" },
-  "extensionOn": { "message": "Aktif" },
-  "extensionOff": { "message": "Nonaktif" },
-  "extensionSwitch": { "message": "Aktif atau nonaktif" },
-  "extensionRemove": { "message": "Hapus" },
-  "extensionTheme": { "message": "tema" },
-  "rateLater": {"message": "Nanti", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "Nyalakan cuaca"},
-  "catWork": {"message": "Kerja", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "Pengembangan", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "Video", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "Sosial", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "Berita", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "Belanja", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "Keuangan", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "Membaca", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "Pratinjau gratis"},
-  "sortPreviewNote": {"message": "Jika suatu grup memiliki lebih dari 30 situs, pratinjau gratis hanya akan menampilkan 30 situs pertama saja."},
-  "sortSingleNote": {"message": "Jika Anda hanya memiliki satu grup, Tabdial akan menyarankan grup baru berdasarkan topik umum."},
-  "sortPreviewReview": {"message": "Inilah yang disarankan Sortir. Buka kunci untuk menerapkan saran seperti ini dalam satu klik."},
-  "sortPreviewUsed": {"message": "Pratinjau gratis untuk minggu ini sudah habis. Buka kunci untuk mengurutkan kapan pun Anda mau."},
-  "sortReviewCategories": {"message": "Situs-situs ini tampaknya cocok dengan kelompok-kelompok baru ini. Hapus centang apa pun yang ingin Anda tinggalkan di sini."},
-  "sortNothingCategories": {"message": "Tidak ada saran: tidak satu pun dari situs ini yang secara jelas cocok dengan salah satu kelompok kategori."},
-  "popupCantAdd": {"message": "Halaman ini tidak dapat ditambahkan sebagai situs. Buka sebuah situs web, lalu klik Tabdial lagi."},
-  "popupOpenTabdial": {"message": "Buka Tabdial"},
-  "popupAdded": {"message": "Ditambahkan ke $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "Tanpa membuka kunci, Anda dapat melihat pratinjau fitur Rapikan dua kali seminggu."},
-  "noteSearch": {"message": "Cari catatan"},
-  "notesNoMatch": {"message": "Tidak ada catatan yang cocok."},
-  "pinNote": {"message": "Sematkan catatan"},
-  "unpinNote": {"message": "Lepas sematan catatan"},
-  "dueRepeat": {"message": "Ulangi"},
-  "repeatNone": {"message": "Tidak pernah"},
-  "repeatDaily": {"message": "Harian"},
-  "repeatWeekly": {"message": "Mingguan"},
-  "repeatMonthly": {"message": "Bulanan"},
-  "todoRepeated": {"message": "Dipindahkan ke tenggat berikutnya ($1)."},
-  "extensionsFirefoxNote": {"message": "Firefox hanya mengizinkan Tabdial mengganti tema di sini. Untuk mengaktifkan, menonaktifkan, atau menghapus ekstensi lain, buka about:addons."},
-  "sortIncludeFolders": {"message": "Sertakan pintasan di dalam folder"},
-  "sortAllowNew": {"message": "Sarankan grup baru jika tidak ada yang cocok"}
+  "appName": {
+    "message": "Tabdial – Speed Dial Visual untuk Tab Baru"
+  },
+  "appDesc": {
+    "message": "Speed dial untuk tab baru: situs Anda dalam grup dan folder, dicadangkan setiap hari. Tanpa konten bersponsor, akun, atau langganan."
+  },
+  "actionTitle": {
+    "message": "Tambahkan halaman ini ke Tabdial"
+  },
+  "tabTitle": {
+    "message": "Tab Baru"
+  },
+  "groups": {
+    "message": "Grup"
+  },
+  "newGroup": {
+    "message": "Grup baru"
+  },
+  "renameGroup": {
+    "message": "Ganti nama grup"
+  },
+  "renameHint": {
+    "message": "Klik dua kali untuk mengganti nama, klik kanan untuk opsi lain"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "speedDials": {
+    "message": "Situs"
+  },
+  "defaultGroup": {
+    "message": "Beranda"
+  },
+  "importedGroup": {
+    "message": "Diimpor"
+  },
+  "importedPage": {
+    "message": "Halaman $1"
+  },
+  "welcomeTitle": {
+    "message": "Situs favorit Anda, sekali klik"
+  },
+  "welcomeText": {
+    "message": "Mulailah dengan situs yang paling sering Anda kunjungi, tambahkan situs sendiri, atau bawa situs Anda dari speed dial lain."
+  },
+  "emptyGroupTitle": {
+    "message": "Grup ini kosong"
+  },
+  "emptyGroupText": {
+    "message": "Tambahkan situs favorit Anda, atau seret situs dari grup lain ke tab grup ini."
+  },
+  "addYourMostVisited": {
+    "message": "Tambahkan situs yang paling sering dikunjungi"
+  },
+  "addSite": {
+    "message": "Tambahkan situs"
+  },
+  "importFromOther": {
+    "message": "Impor dari speed dial lain"
+  },
+  "addDial": {
+    "message": "Tambahkan situs"
+  },
+  "editDial": {
+    "message": "Edit situs"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "editNamed": {
+    "message": "Edit $1"
+  },
+  "address": {
+    "message": "Alamat"
+  },
+  "addFromDrawer": {
+    "message": "Atau tambahkan dari bookmark dan histori"
+  },
+  "title": {
+    "message": "Judul"
+  },
+  "optional": {
+    "message": "Opsional"
+  },
+  "thumbnail": {
+    "message": "Gambar mini"
+  },
+  "uploadImage": {
+    "message": "Unggah gambar"
+  },
+  "pasteImageLink": {
+    "message": "…atau tempel link gambar"
+  },
+  "imageLink": {
+    "message": "Link gambar"
+  },
+  "removeImage": {
+    "message": "Hapus gambar"
+  },
+  "group": {
+    "message": "Grup"
+  },
+  "folder": {
+    "message": "Folder"
+  },
+  "folderName": {
+    "message": "Nama folder"
+  },
+  "noFolder": {
+    "message": "Tidak ada"
+  },
+  "newFolder": {
+    "message": "Folder baru"
+  },
+  "moreOptions": {
+    "message": "Opsi lainnya",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
+  "delete": {
+    "message": "Hapus"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "save": {
+    "message": "Simpan"
+  },
+  "name": {
+    "message": "Nama"
+  },
+  "deleteGroup": {
+    "message": "Hapus grup"
+  },
+  "confirmDeleteGroup": {
+    "message": "Hapus \"$1\" dan $2 di dalamnya?"
+  },
+  "confirmDeleteEmptyGroup": {
+    "message": "Hapus \"$1\"?"
+  },
+  "invalidUrl": {
+    "message": "Masukkan alamat web, seperti example.com."
+  },
+  "alreadyIn": {
+    "message": "Sudah ada di \"$1\"."
+  },
+  "imageUnreadable": {
+    "message": "Gambar itu tidak dapat dibaca."
+  },
+  "saveFailed": {
+    "message": "Perubahan Anda tidak dapat disimpan: $1"
+  },
+  "nDials_one": {
+    "message": "$1 situs"
+  },
+  "nDials_other": {
+    "message": "$1 situs"
+  },
+  "nGroups_one": {
+    "message": "$1 grup"
+  },
+  "nGroups_other": {
+    "message": "$1 grup"
+  },
+  "nSites_one": {
+    "message": "$1 situs"
+  },
+  "nSites_other": {
+    "message": "$1 situs"
+  },
+  "nThumbnails_one": {
+    "message": "$1 gambar mini"
+  },
+  "nThumbnails_other": {
+    "message": "$1 gambar mini"
+  },
+  "ratePrompt": {
+    "message": "Suka Tabdial? Rating Anda membantu orang lain menemukannya."
+  },
+  "rateTabdial": {
+    "message": "Beri rating Tabdial"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "background": {
+    "message": "Latar belakang"
+  },
+  "appearance": {
+    "message": "Tampilan"
+  },
+  "bgDefault": {
+    "message": "Latar belakang default"
+  },
+  "bgLake": {
+    "message": "Foto danau pegunungan"
+  },
+  "bgSea": {
+    "message": "Foto laut"
+  },
+  "bgFog": {
+    "message": "Foto hutan berkabut"
+  },
+  "bgDunes": {
+    "message": "Foto bukit pasir gurun"
+  },
+  "bgAurora": {
+    "message": "Foto aurora utara"
+  },
+  "bgStars": {
+    "message": "Foto langit berbintang"
+  },
+  "bgSunset": {
+    "message": "Foto matahari terbenam di pegunungan"
+  },
+  "bgForest": {
+    "message": "Foto hutan pinus"
+  },
+  "pickColor": {
+    "message": "Pilih warna"
+  },
+  "backgroundColor": {
+    "message": "Warna latar belakang"
+  },
+  "uploadBackground": {
+    "message": "Unggah gambar latar belakang"
+  },
+  "dialsPerRow": {
+    "message": "Situs per baris"
+  },
+  "searchPlaceholder": {
+    "message": "Cari di situs Anda atau di web"
+  },
+  "searchNoMatch": {
+    "message": "Tidak ada situs yang cocok. Tekan Enter untuk mencari di web."
+  },
+  "searchEngineChoose": {
+    "message": "Pilih mesin pencari"
+  },
+  "searchEngineDefault": {
+    "message": "Bawaan browser"
+  },
+  "searchWith": {
+    "message": "Cari dengan $1"
+  },
+  "searchNoMatchEngine": {
+    "message": "Tidak ada situs yang cocok. Tekan Enter untuk mencari dengan $1."
+  },
+  "searchEngineAdd": {
+    "message": "Tambah mesin pencari"
+  },
+  "searchEngineUrl": {
+    "message": "URL pencarian (gunakan %s untuk kata kunci)"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "Masukkan alamat http:// atau https:// yang berisi %s."
+  },
+  "searchEngineRemove": {
+    "message": "Hapus $1"
+  },
+  "showSearchBox": {
+    "message": "Tampilkan kotak penelusuran"
+  },
+  "openInNewTab": {
+    "message": "Buka di tab baru"
+  },
+  "openDialsInNewTab": {
+    "message": "Buka situs di tab baru"
+  },
+  "showClock": {
+    "message": "Tampilkan jam"
+  },
+  "clockFormat": {
+    "message": "Format jam"
+  },
+  "clock12": {
+    "message": "12 jam"
+  },
+  "clock24": {
+    "message": "24 jam"
+  },
+  "linkCopied": {
+    "message": "Tautan disalin."
+  },
+  "moveToGroup": {
+    "message": "Pindahkan ke $1"
+  },
+  "openAll": {
+    "message": "Buka semua ($1)"
+  },
+  "confirmOpenAll": {
+    "message": "Buka semua $1 di tab baru?"
+  },
+  "renameFolder": {
+    "message": "Ubah nama folder"
+  },
+  "deleteFolder": {
+    "message": "Hapus folder"
+  },
+  "dialSize": {
+    "message": "Ukuran ubin"
+  },
+  "dialSpacing": {
+    "message": "Jarak"
+  },
+  "roundCorners": {
+    "message": "Sudut membulat"
+  },
+  "titleSize": {
+    "message": "Ukuran judul"
+  },
+  "showTitles": {
+    "message": "Tampilkan judul situs"
+  },
+  "font": {
+    "message": "Font"
+  },
+  "fontHint": {
+    "message": "Font yang terpasang di komputer ini: pilih salah satu atau ketik namanya. Kosong berarti default."
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "themeBrowser": {
+    "message": "Sama dengan browser"
+  },
+  "themeLight": {
+    "message": "Terang"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
+  "layout": {
+    "message": "Tata letak"
+  },
+  "layoutGrid": {
+    "message": "Petak"
+  },
+  "layoutBoard": {
+    "message": "Papan"
+  },
+  "layoutHint": {
+    "message": "Papan: setiap folder di grup menjadi kartu yang terbuka, dan situs di luar folder berada di kartu tersendiri."
+  },
+  "showAsIcons": {
+    "message": "Ikon"
+  },
+  "showAsList": {
+    "message": "Daftar"
+  },
+  "openFolder": {
+    "message": "Buka folder"
+  },
+  "cardOptions": {
+    "message": "Opsi untuk $1"
+  },
+  "sync": {
+    "message": "Sinkronisasi"
+  },
+  "syncLabel": {
+    "message": "Situs yang sama di komputer saya yang lain"
+  },
+  "syncHint": {
+    "message": "Menggunakan sinkronisasi browser Anda sendiri, jadi berfungsi di mana pun Anda login ke browser yang sama dengan sinkronisasi aktif. Alamat, judul, grup, dan tampilan halaman disinkronkan; gambar mini dan latar belakang yang Anda unggah tetap di masing-masing komputer."
+  },
+  "syncTooLong": {
+    "message": "Situs dan catatan Anda terlalu panjang untuk disinkronkan, jadi tidak disinkronkan. Hapus sebagian agar tersinkron lagi."
+  },
+  "syncUnreadable": {
+    "message": "Daftar situs yang disinkronkan tidak dalam format yang dipahami Tabdial."
+  },
+  "syncCodeHint": {
+    "message": "Sinkronisasi bawaan browser hanya berlaku di browser itu: sinkronisasi Chrome tidak pernah sampai ke Firefox. Kode sinkronisasi menjaga situs yang sama di semua browser Anda. Daftar Anda disimpan di nexuscortex.dev, dienkripsi dengan kode itu, jadi kami tidak dapat membacanya. Gratis, tanpa akun."
+  },
+  "syncCodeNew": {
+    "message": "Sinkronkan antar-browser"
+  },
+  "syncCodeHave": {
+    "message": "Sudah punya kode sinkronisasi dari browser lain? Masukkan di sini."
+  },
+  "syncCode": {
+    "message": "Kode sinkronisasi"
+  },
+  "syncCodeUse": {
+    "message": "Gunakan kode ini"
+  },
+  "syncCodeOnHint": {
+    "message": "Situs Anda disinkronkan antar-browser dengan kode ini. Di browser lain, buka Setelan Tabdial, masuk ke Sinkronisasi dan masukkan kodenya, atau buka link-nya di sana. Siapa pun yang punya kode ini dapat melihat dan mengubah situs Anda, dan kami tidak dapat memulihkannya untuk Anda: simpan salinannya di tempat yang aman."
+  },
+  "copyCode": {
+    "message": "Salin kode"
+  },
+  "copyLink": {
+    "message": "Salin link"
+  },
+  "syncCopied": {
+    "message": "Disalin. Jangan bagikan: siapa pun yang memilikinya dapat melihat dan mengubah situs Anda."
+  },
+  "syncStopHere": {
+    "message": "Hentikan di browser ini"
+  },
+  "syncStopAll": {
+    "message": "Hentikan di semua tempat dan hapus"
+  },
+  "confirmSyncStopAll": {
+    "message": "Hentikan sinkronisasi antar-browser di semua tempat? Daftar di nexuscortex.dev akan dihapus, dan browser Anda yang lain berhenti saat berikutnya membuka tab baru. Setiap browser tetap menyimpan situsnya."
+  },
+  "syncStopped": {
+    "message": "Dihentikan. Browser ini tetap menyimpan situsnya."
+  },
+  "syncCodeOn": {
+    "message": "Browser ini sekarang tersinkron dengan kode sinkronisasi Anda."
+  },
+  "syncCodeInvalid": {
+    "message": "Itu bukan kode sinkronisasi. Kode sinkronisasi terdiri dari 25 huruf dan angka, seperti XXXXX-XXXXX-XXXXX-XXXXX-XXXXX."
+  },
+  "syncCodeUnknown": {
+    "message": "Tidak ada daftar situs yang tersinkron dengan kode ini. Periksa lagi dengan browser asalnya."
+  },
+  "confirmSyncCode": {
+    "message": "Sinkronkan browser ini dengan kode sinkronisasi di link ini? Situs yang tersinkron dengannya akan ditambahkan ke situs Anda, dan semua orang yang punya kode itu juga melihat situs Anda. Lanjutkan hanya jika kode itu milik Anda sendiri."
+  },
+  "jump": {
+    "message": "Lompat"
+  },
+  "jumpHint": {
+    "message": "Ketik z dan spasi di kolom alamat, lalu beberapa kata dari alamat atau judul situs, dan tekan Enter untuk langsung ke sana."
+  },
+  "jumpHistory": {
+    "message": "Cari juga di histori penjelajahan"
+  },
+  "jumpHistoryHint": {
+    "message": "Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
+  },
+  "jumpHistoryAgain": {
+    "message": "\"$1\" aktif saat ini disimpan. Browser memintanya di setiap komputer, jadi aktifkan lagi di Setelan."
+  },
+  "jumpSearch": {
+    "message": "Cari \"$1\" di web"
+  },
+  "jumpType": {
+    "message": "Ketik beberapa kata dari alamat atau judul situs"
+  },
+  "backups": {
+    "message": "Cadangan"
+  },
+  "backupsHint": {
+    "message": "Sebelum perubahan pertama setiap hari, Tabdial menyimpan salinan situs Anda di komputer ini."
+  },
+  "backupsKept": {
+    "message": "$1 salinan terakhir disimpan; salinan yang lebih lama dari $2 terbaru menyimpan situs Anda tetapi tanpa gambar mininya."
+  },
+  "noCopies": {
+    "message": "Belum ada salinan. Salinan pertama dibuat saat Anda mengubah sesuatu."
+  },
+  "beforeRestore": {
+    "message": "Sebelum pemulihan terakhir"
+  },
+  "dialsInGroups": {
+    "message": "$1 dalam $2"
+  },
+  "restore": {
+    "message": "Pulihkan"
+  },
+  "restoreCopy": {
+    "message": "Pulihkan salinan dari $1"
+  },
+  "restoreBefore": {
+    "message": "Pulihkan situs sebelum pemulihan terakhir"
+  },
+  "confirmRestoreCopy": {
+    "message": "Ganti situs Anda dengan salinan dari $1? Situs Anda saat ini tetap disimpan, jadi Anda dapat membatalkannya di sini."
+  },
+  "confirmRestoreBefore": {
+    "message": "Ganti situs Anda dengan situs sebelum pemulihan terakhir? Situs Anda saat ini tetap disimpan, jadi Anda dapat membatalkannya di sini."
+  },
+  "restoredCopy": {
+    "message": "Salinan dari $1 dipulihkan."
+  },
+  "restoredBefore": {
+    "message": "Situs sebelum pemulihan terakhir dipulihkan."
+  },
+  "copyGone": {
+    "message": "Salinan itu sudah tidak tersedia."
+  },
+  "unlockPitch": {
+    "message": "Gunakan AI untuk merapikan situs dalam satu grup ke grup yang tepat, buat tim untuk berbagi grup dengan rekan kerja, dan dukung pengembangan Tabdial."
+  },
+  "unlockTerms": {
+    "message": "Sekali bayar $$9, tanpa langganan. Tidak puas? Kirim email kepada kami dalam 30 hari untuk pengembalian dana penuh."
+  },
+  "unlockFor": {
+    "message": "Buka kunci seharga $$9"
+  },
+  "terms": {
+    "message": "Ketentuan"
+  },
+  "alreadyPaid": {
+    "message": "Saya sudah membayar"
+  },
+  "alreadyPaidHint": {
+    "message": "Komputer Anda yang lain dengan sinkronisasi Chrome aktif akan terbuka kuncinya sendiri. Di tempat lain, login dengan Akun Google yang Anda pakai untuk cadangan."
+  },
+  "signInGoogle": {
+    "message": "Login dengan Google"
+  },
+  "licenseHint": {
+    "message": "Atau masukkan kunci lisensi yang ditampilkan setelah pembayaran:"
+  },
+  "licenseKey": {
+    "message": "Kunci lisensi"
+  },
+  "unlock": {
+    "message": "Buka kunci"
+  },
+  "unlocked": {
+    "message": "Kunci Tabdial terbuka. Terima kasih!"
+  },
+  "paymentServiceError": {
+    "message": "Layanan pembayaran menjawab $1. Coba lagi nanti."
+  },
+  "driveBackup": {
+    "message": "Cadangan Google Drive"
+  },
+  "driveIntro": {
+    "message": "Sekali sehari, semuanya (termasuk gambar mini dan setelan) disimpan ke satu file di Google Drive Anda. Tabdial hanya dapat melihat file yang dibuatnya di sana."
+  },
+  "driveFound": {
+    "message": "Drive Anda sudah punya cadangan Tabdial dari $1. Pulihkan untuk membawa situs dan gambar mininya ke sini, atau cadangkan sekarang untuk menggantinya dengan data komputer ini."
+  },
+  "driveFailed": {
+    "message": "Mencadangkan ke $1. Pencadangan terakhir gagal: $2"
+  },
+  "driveDaily": {
+    "message": "Mencadangkan ke $1 setiap hari."
+  },
+  "driveDailyLast": {
+    "message": "Mencadangkan ke $1 setiap hari. Cadangan terakhir: $2."
+  },
+  "driveConnect": {
+    "message": "Hubungkan Google Drive"
+  },
+  "driveReconnect": {
+    "message": "Hubungkan ulang Google Drive"
+  },
+  "driveNow": {
+    "message": "Cadangkan sekarang"
+  },
+  "driveRestore": {
+    "message": "Pulihkan dari Drive"
+  },
+  "driveDisconnect": {
+    "message": "Putuskan"
+  },
+  "driveConnected": {
+    "message": "Google Drive terhubung."
+  },
+  "accountNotPaid": {
+    "message": "Akun Google ini belum membuka kunci Tabdial. Di komputer tempat Anda membayar, hubungkan Google Drive dengan akun ini sekali, atau masukkan kunci lisensi yang ditampilkan setelah pembayaran."
+  },
+  "driveBackedUp": {
+    "message": "Dicadangkan ke Google Drive."
+  },
+  "driveDisconnected": {
+    "message": "Google Drive diputuskan."
+  },
+  "driveRestored": {
+    "message": "$1 dan $2 dipulihkan dari Google Drive."
+  },
+  "confirmDriveRestore": {
+    "message": "Tambahkan situs dan gambar mini dari cadangan Google Drive yang belum ada di sini, dan gunakan latar belakang serta tata letaknya?"
+  },
+  "confirmDriveDisconnect": {
+    "message": "Hentikan pencadangan ke Google Drive? File cadangan tetap ada di Drive Anda."
+  },
+  "driveNotConnected": {
+    "message": "Google Drive tidak terhubung."
+  },
+  "noDriveBackup": {
+    "message": "Belum ada cadangan Tabdial di Google Drive Anda."
+  },
+  "driveSignInAgain": {
+    "message": "Google meminta Anda login lagi."
+  },
+  "driveAnswered": {
+    "message": "Google Drive menjawab $1. Coba lagi nanti."
+  },
+  "webdavBackup": {
+    "message": "Cadangan WebDAV"
+  },
+  "webdavIntro": {
+    "message": "Sekali sehari, semuanya (termasuk gambar mini dan pengaturan) disimpan ke server WebDAV Anda sendiri (Nextcloud, NAS, dll.). Kredensial hanya tersimpan di komputer ini."
+  },
+  "webdavUrl": {
+    "message": "URL server WebDAV"
+  },
+  "webdavUsername": {
+    "message": "Nama pengguna"
+  },
+  "webdavPassword": {
+    "message": "Kata sandi"
+  },
+  "webdavConnect": {
+    "message": "Hubungkan WebDAV"
+  },
+  "webdavRestore": {
+    "message": "Pulihkan dari WebDAV"
+  },
+  "webdavFound": {
+    "message": "Folder WebDAV Anda sudah memiliki cadangan Tabdial dari $1. Pulihkan untuk membawa situs dan gambar mininya ke sini, atau cadangkan sekarang untuk menggantinya."
+  },
+  "webdavConnected": {
+    "message": "WebDAV terhubung."
+  },
+  "webdavBackedUp": {
+    "message": "Dicadangkan ke WebDAV."
+  },
+  "webdavRestored": {
+    "message": "$1 dan $2 dipulihkan dari WebDAV."
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV diputuskan."
+  },
+  "confirmWebDavRestore": {
+    "message": "Tambahkan situs dan gambar mini yang belum ada di sini dari cadangan WebDAV, serta gunakan latar dan tata letaknya?"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "Berhenti mencadangkan ke WebDAV? Kredensial akan dihapus dari komputer ini dan file cadangan tetap ada di server Anda."
+  },
+  "webdavUrlInvalid": {
+    "message": "Masukkan URL WebDAV http:// atau https:// yang valid."
+  },
+  "webdavAuthFailed": {
+    "message": "Gagal masuk (periksa nama pengguna dan sandi aplikasi)."
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV belum terhubung."
+  },
+  "noWebDavBackup": {
+    "message": "Belum ada cadangan Tabdial di alamat WebDAV ini."
+  },
+  "webdavAnswered": {
+    "message": "Server WebDAV merespons $1. Coba lagi nanti."
+  },
+  "webdavPermissionMissing": {
+    "message": "Izin untuk server WebDAV ini telah dicabut. Hubungkan ulang untuk memberikannya lagi."
+  },
+  "googleUnreachable": {
+    "message": "Tidak dapat menghubungi Google ($1). Tabdial akan mencoba lagi."
+  },
+  "signInUnfinished": {
+    "message": "Login Google tidak selesai: $1"
+  },
+  "signInFailed": {
+    "message": "Login Google gagal ($1)."
+  },
+  "noAccess": {
+    "message": "tidak ada akses"
+  },
+  "yourData": {
+    "message": "Data Anda"
+  },
+  "yourDataHint": {
+    "message": "Ekspor file untuk menyimpan salinan sendiri, termasuk gambar mini, atau untuk pindah ke browser lain."
+  },
+  "export": {
+    "message": "Ekspor"
+  },
+  "importFile": {
+    "message": "Impor file"
+  },
+  "addMostVisited": {
+    "message": "Tambahkan situs yang paling sering dikunjungi"
+  },
+  "importFormatsHint": {
+    "message": "Impor menerima file Tabdial dan file ekspor dari Speed Dial 2, Group Speed Dial, speed-dial.net, dan Yet Another Speed Dial, serta ekspor JSON dari Toby, file cadangan Infinity New Tab, dan bookmark yang diekspor browser Anda (file HTML)."
+  },
+  "guides": {
+    "message": "Panduan langkah demi langkah:"
+  },
+  "fvdPaste": {
+    "message": "Pindah dari FVD Speed Dial? Tempel teks ekspornya"
+  },
+  "pastedText": {
+    "message": "Tempel teks yang diekspor"
+  },
+  "importPasted": {
+    "message": "Impor teks yang ditempel"
+  },
+  "importedAndRestored": {
+    "message": "$1 diimpor dan $2 dipulihkan."
+  },
+  "imported": {
+    "message": "$1 diimpor."
+  },
+  "restoredThumbnails": {
+    "message": "$1 dipulihkan."
+  },
+  "nothingToImport": {
+    "message": "Tidak ada yang baru untuk diimpor: situs-situs itu sudah ada di sini."
+  },
+  "importUnknown": {
+    "message": "File ini bukan format yang dapat dibaca Tabdial."
+  },
+  "importEncrypted": {
+    "message": "Cadangan Group Speed Dial ini dienkripsi. Nonaktifkan enkripsi di Group Speed Dial, ekspor lagi, lalu impor."
+  },
+  "addedSites": {
+    "message": "$1 ditambahkan."
+  },
+  "mostVisitedAlreadyHere": {
+    "message": "Situs yang paling sering Anda kunjungi sudah ada di sini."
+  },
+  "mostVisitedFailed": {
+    "message": "Tidak dapat menambahkan situs yang paling sering dikunjungi: $1"
+  },
+  "done": {
+    "message": "Selesai"
+  },
+  "howToUse": {
+    "message": "Cara menggunakan Tabdial"
+  },
+  "webBase": {
+    "message": "https://nexuscortex.dev/tabdial/"
+  },
+  "sortGroup": {
+    "message": "Rapikan grup ini"
+  },
+  "sortHeading": {
+    "message": "Rapikan \"$1\""
+  },
+  "sortAbout": {
+    "message": "Tabdial dapat menyarankan grup yang lebih cocok untuk $1 di \"$2\". Untuk itu, Tabdial mengirim nama situsnya (seperti example.com) dan judulnya, serta nama grup Anda yang lain beserta beberapa nama situsnya, ke nexuscortex.dev, yang bertanya ke TypeSafe, layanan AI di AS. Kami tidak menyimpan semua itu. Tidak ada yang dipindahkan sampai Anda mengonfirmasi."
+  },
+  "sortContinue": {
+    "message": "Lanjutkan"
+  },
+  "sortWaiting": {
+    "message": "Meminta saran…"
+  },
+  "sortReview": {
+    "message": "Situs-situs ini tampaknya lebih cocok di grup lain. Hapus centang pada situs yang ingin tetap di sini."
+  },
+  "sortApply": {
+    "message": "Pindahkan"
+  },
+  "sortNothing": {
+    "message": "Tidak ada saran: tidak satu pun situs ini jelas lebih cocok di grup Anda yang lain."
+  },
+  "sortFailed": {
+    "message": "Merapikan gagal kali ini. Periksa koneksi Anda dan coba lagi dalam satu menit."
+  },
+  "teamUnreachable": {
+    "message": "Tidak dapat menghubungi nexuscortex.dev. Periksa koneksi Anda dan coba lagi."
+  },
+  "teamServiceError": {
+    "message": "nexuscortex.dev menjawab $1. Coba lagi dalam satu menit."
+  },
+  "teamLinkInvalid": {
+    "message": "Itu bukan link undangan Tabdial. Link undangan dimulai dengan https://nexuscortex.dev/tabdial/join/#"
+  },
+  "teamLinkGone": {
+    "message": "Link undangan ini sudah tidak berfungsi. Minta link baru kepada admin tim."
+  },
+  "teamNotMember": {
+    "message": "Anda sudah tidak berada di tim ini."
+  },
+  "teamNotAdmin": {
+    "message": "Hanya admin tim yang dapat melakukan ini."
+  },
+  "teamFrozen": {
+    "message": "Tim ini dibekukan: buka kunci yang dipakai untuk membuatnya telah dikembalikan dananya, jadi tidak ada yang dapat mengubah grup timnya. Membeli buka kunci lagi di browser yang membuat tim ini akan mencairkannya."
+  },
+  "teamLastAdmin": {
+    "message": "Tim perlu admin. Jadikan orang lain admin terlebih dahulu, atau hapus tim."
+  },
+  "teamNeedsUnlock": {
+    "message": "Membuat tim termasuk dalam buka kunci. Bergabung dengan tim gratis."
+  },
+  "teamConflict": {
+    "message": "Admin lain baru saja mengubah $1. Sekarang yang berlaku versinya; lakukan perubahan Anda lagi."
+  },
+  "teams": {
+    "message": "Tim"
+  },
+  "teamsHint": {
+    "message": "Berikan situs yang sama untuk tim Anda. Grup tim muncul di tab baru setiap orang di samping grup mereka sendiri, dan hanya admin tim yang dapat mengubahnya. Bergabung gratis dan tanpa akun. Grup tim disimpan di nexuscortex.dev, dienkripsi dengan kunci yang hanya ada di link undangan tim Anda, jadi kami tidak dapat membacanya. Gambar mini situs tim juga dibagikan: setiap anggota melihat gambar yang diatur admin, termasuk tangkapan layar halaman."
+  },
+  "inviteLink": {
+    "message": "Link undangan"
+  },
+  "joinTeam": {
+    "message": "Gabung"
+  },
+  "createTeam": {
+    "message": "Buat tim"
+  },
+  "createTeamHint": {
+    "message": "Anda akan menjadi admin pertamanya. Lalu bagikan link undangannya di chat tim Anda."
+  },
+  "teamName": {
+    "message": "Nama tim"
+  },
+  "yourName": {
+    "message": "Nama Anda"
+  },
+  "yourNameHint": {
+    "message": "Admin tim melihat Anda dengan nama ini."
+  },
+  "create": {
+    "message": "Buat"
+  },
+  "teamCreated": {
+    "message": "$1 sudah siap, dengan grup tim pertama. Bagikan link undangan di bawah kepada tim Anda."
+  },
+  "teamAdmin": {
+    "message": "admin"
+  },
+  "teamMember": {
+    "message": "anggota"
+  },
+  "nTeamGroups_one": {
+    "message": "$1 grup tim"
+  },
+  "nTeamGroups_other": {
+    "message": "$1 grup tim"
+  },
+  "membersAndLink": {
+    "message": "Link undangan dan anggota"
+  },
+  "dailyCopies": {
+    "message": "Salinan harian"
+  },
+  "leaveTeam": {
+    "message": "Keluar"
+  },
+  "deleteTeam": {
+    "message": "Hapus tim"
+  },
+  "confirmLeaveTeam": {
+    "message": "Keluar dari $1? Grup timnya hilang dari tab baru Anda. Situs yang Anda salin ke grup sendiri tetap ada."
+  },
+  "leftTeam": {
+    "message": "Anda keluar dari $1."
+  },
+  "confirmDeleteTeam": {
+    "message": "Hapus $1 untuk semua orang? Grup timnya hilang dari tab baru setiap anggota, dan ini tidak dapat dibatalkan."
+  },
+  "deletedTeam": {
+    "message": "$1 dihapus."
+  },
+  "copyInviteLink": {
+    "message": "Salin"
+  },
+  "inviteLinkCopied": {
+    "message": "Link undangan disalin. Bagikan hanya kepada tim Anda: siapa pun yang memilikinya dapat bergabung dan melihat grup tim."
+  },
+  "replaceLink": {
+    "message": "Ganti link"
+  },
+  "confirmReplaceLink": {
+    "message": "Ganti link undangan? Link lama tidak akan berfungsi lagi. Orang yang sudah ada di tim tidak terpengaruh."
+  },
+  "linkReplaced": {
+    "message": "Link undangan telah diganti. Bagikan yang baru untuk mengundang orang."
+  },
+  "memberJoined": {
+    "message": "bergabung $1"
+  },
+  "you": {
+    "message": "Anda"
+  },
+  "makeAdmin": {
+    "message": "Jadikan admin"
+  },
+  "makeMember": {
+    "message": "Jadikan anggota"
+  },
+  "removeMember": {
+    "message": "Keluarkan"
+  },
+  "confirmRemoveMember": {
+    "message": "Keluarkan $1 dari tim? Link undangan juga diganti, jadi mereka tidak dapat kembali dengan link lama."
+  },
+  "memberRemoved": {
+    "message": "$1 dikeluarkan, dan link undangan diganti: bagikan yang baru kepada tim Anda."
+  },
+  "teamCopiesHint": {
+    "message": "Grup tim seperti sebelum perubahan pertama setiap hari, selama 30 hari. Kembali ke salah satunya mengubahnya untuk semua orang."
+  },
+  "noTeamCopies": {
+    "message": "Belum ada salinan: perubahan pertama setiap hari menyimpan satu salinan."
+  },
+  "confirmRestoreTeamCopy": {
+    "message": "Kembalikan grup tim $2 seperti pada $1, untuk semua orang?"
+  },
+  "teamCopyRestored": {
+    "message": "Grup tim kembali seperti pada $1. Anggota mendapatkannya saat berikutnya membuka tab baru."
+  },
+  "joinHeading": {
+    "message": "Gabung ke $1?"
+  },
+  "joinHint": {
+    "message": "Anda akan melihat grup timnya di samping grup Anda sendiri. Hanya adminnya yang dapat mengubahnya. Bergabung gratis dan tanpa akun."
+  },
+  "alreadyInTeam": {
+    "message": "Anda sudah berada di $1."
+  },
+  "joinedTeam": {
+    "message": "Anda bergabung ke $1. Grup timnya ada setelah grup Anda sendiri."
+  },
+  "teamMark": {
+    "message": "Grup tim $1"
+  },
+  "teamGroupMember": {
+    "message": "Grup tim $1. Hanya adminnya yang dapat mengubahnya; salin situs ke grup Anda sendiri dengan tombol salin."
+  },
+  "teamGroupAdmin": {
+    "message": "Grup tim $1. Perubahan Anda di sini sampai ke semua orang di tim saat mereka membuka tab baru. Bisa memakan waktu hingga 5 menit."
+  },
+  "teamGroupEmpty": {
+    "message": "Belum ada situs di grup tim ini."
+  },
+  "copyToMyGroup": {
+    "message": "Salin ke grup saya"
+  },
+  "copyNamed": {
+    "message": "Salin $1 ke grup saya"
+  },
+  "confirmDeleteTeamGroup": {
+    "message": "Hapus grup tim \"$1\" untuk semua orang di $2?"
+  },
+  "moveLeft": {
+    "message": "Pindah ke kiri"
+  },
+  "moveRight": {
+    "message": "Pindah ke kanan"
+  },
+  "copyToTeam": {
+    "message": "Salin ke tim $1"
+  },
+  "groupFor": {
+    "message": "Untuk"
+  },
+  "onlyMe": {
+    "message": "Hanya saya"
+  },
+  "bookmarksAndHistory": {
+    "message": "Bookmark dan histori"
+  },
+  "bookmarks": {
+    "message": "Bookmark"
+  },
+  "history": {
+    "message": "Histori"
+  },
+  "bookmarksAllow": {
+    "message": "Lihat bookmark browser Anda di sini, untuk membukanya atau menambahkannya sebagai situs. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
+  },
+  "historyAllow": {
+    "message": "Lihat halaman yang Anda kunjungi minggu ini, untuk membukanya atau menambahkannya sebagai situs. Lompat juga akan mencari di histori penjelajahan. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
+  },
+  "allow": {
+    "message": "Izinkan"
+  },
+  "bookmarksOff": {
+    "message": "Berhenti membaca bookmark"
+  },
+  "historyOff": {
+    "message": "Berhenti membaca histori (termasuk Lompat)"
+  },
+  "addTo": {
+    "message": "Tambahkan ke \"$1\""
+  },
+  "drawerEmpty": {
+    "message": "Tidak ada apa-apa di sini."
+  },
+  "drawerSearch": {
+    "message": "Cari bookmark dan histori"
+  },
+  "notes": {
+    "message": "Catatan"
+  },
+  "newNote": {
+    "message": "Catatan baru"
+  },
+  "notePlaceholder": {
+    "message": "Tulis apa saja di sini. Tersimpan otomatis."
+  },
+  "formatting": {
+    "message": "Format"
+  },
+  "bold": {
+    "message": "Tebal"
+  },
+  "italic": {
+    "message": "Miring"
+  },
+  "underline": {
+    "message": "Garis bawah"
+  },
+  "strikethrough": {
+    "message": "Coret"
+  },
+  "heading": {
+    "message": "Judul"
+  },
+  "subheading": {
+    "message": "Subjudul"
+  },
+  "bulletList": {
+    "message": "Daftar berbutir"
+  },
+  "numberedList": {
+    "message": "Daftar bernomor"
+  },
+  "checklist": {
+    "message": "Daftar periksa"
+  },
+  "quote": {
+    "message": "Kutipan"
+  },
+  "textColor": {
+    "message": "Warna teks"
+  },
+  "highlight": {
+    "message": "Sorot"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "table": {
+    "message": "Tabel"
+  },
+  "picture": {
+    "message": "Gambar"
+  },
+  "clearFormatting": {
+    "message": "Hapus format"
+  },
+  "addRow": {
+    "message": "+ Baris"
+  },
+  "addColumn": {
+    "message": "+ Kolom"
+  },
+  "deleteRow": {
+    "message": "− Baris"
+  },
+  "deleteColumn": {
+    "message": "− Kolom"
+  },
+  "deleteNote": {
+    "message": "Hapus catatan"
+  },
+  "dragToMove": {
+    "message": "Seret untuk memindahkan"
+  },
+  "todos": {
+    "message": "Tugas"
+  },
+  "hideTodos": {
+    "message": "Sembunyikan tugas"
+  },
+  "addTodo": {
+    "message": "Tambahkan tugas"
+  },
+  "doneTodos": {
+    "message": "Selesai ($1)"
+  },
+  "clearDone": {
+    "message": "Hapus yang selesai"
+  },
+  "confirmClearDone": {
+    "message": "Hapus semua tugas yang sudah selesai?"
+  },
+  "deleteTodo": {
+    "message": "Hapus tugas"
+  },
+  "dueDate": {
+    "message": "Tenggat"
+  },
+  "dueTime": {
+    "message": "Waktu"
+  },
+  "dueNextWeek": {
+    "message": "Minggu depan"
+  },
+  "duePick": {
+    "message": "Pilih hari"
+  },
+  "dueAddTime": {
+    "message": "Tambahkan waktu"
+  },
+  "todoOverdue": {
+    "message": "Terlambat"
+  },
+  "todoLater": {
+    "message": "Nanti"
+  },
+  "todoNoDate": {
+    "message": "Tanpa tanggal"
+  },
+  "dueHint": {
+    "message": "Tabdial akan mengingatkan Anda saat itu dengan notifikasi, selama browser terbuka."
+  },
+  "removeDue": {
+    "message": "Hapus tenggat"
+  },
+  "todosTooLong": {
+    "message": "Tugas Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya."
+  },
+  "importedTodos": {
+    "message": "Tugas Anda juga ikut terbawa: $1 (tombol tugas, kanan atas)."
+  },
+  "nTodos_one": {
+    "message": "$1 tugas"
+  },
+  "nTodos_other": {
+    "message": "$1 tugas"
+  },
+  "confirmDeleteNote": {
+    "message": "Hapus catatan ini?"
+  },
+  "linkAddress": {
+    "message": "Alamat link"
+  },
+  "noteSaved": {
+    "message": "Tersimpan"
+  },
+  "notesTooLong": {
+    "message": "Catatan Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya."
+  },
+  "importedNotes": {
+    "message": "Catatan Anda juga ikut terbawa: $1 (kanan atas)."
+  },
+  "nNotes_one": {
+    "message": "$1 catatan"
+  },
+  "nNotes_other": {
+    "message": "$1 catatan"
+  },
+  "picturesFull": {
+    "message": "Ruang untuk catatan dan gambar sudah penuh: yang baru tetap di komputer ini. Hapus beberapa catatan, gambar, atau gambar mini agar tersinkron lagi."
+  },
+  "syncUsageBrowser": {
+    "message": "Sinkronisasi browser: $1 terpakai dari $2 (gambar dalam catatan tidak melewatinya)."
+  },
+  "syncUsageCode": {
+    "message": "Ruang kode sinkronisasi: daftar $1 terpakai, catatan dan gambar $2 dari $3."
+  },
+  "select": {
+    "message": "Pilih"
+  },
+  "selectHint": {
+    "message": "Pilih beberapa untuk menghapus atau memindahkannya"
+  },
+  "selectAll": {
+    "message": "Pilih semua"
+  },
+  "selectNone": {
+    "message": "Batalkan semua pilihan"
+  },
+  "nItems_one": {
+    "message": "$1 item"
+  },
+  "nItems_other": {
+    "message": "$1 item"
+  },
+  "nSelected_one": {
+    "message": "$1 dipilih"
+  },
+  "nSelected_other": {
+    "message": "$1 dipilih"
+  },
+  "moveTo": {
+    "message": "Pindahkan ke…"
+  },
+  "newGroupDots": {
+    "message": "Grup baru…"
+  },
+  "putInFolder": {
+    "message": "Masukkan ke folder…"
+  },
+  "takeOutOfFolder": {
+    "message": "Keluarkan dari folder"
+  },
+  "undo": {
+    "message": "Urungkan"
+  },
+  "deletedItems": {
+    "message": "$1 dihapus."
+  },
+  "deletedNamed": {
+    "message": "“$1” dihapus."
+  },
+  "movedItems": {
+    "message": "$1 dipindahkan ke “$2”."
+  },
+  "keptItems": {
+    "message": "Sudah ada di “$2”, jadi dibiarkan di tempatnya: $1."
+  },
+  "putIntoFolder": {
+    "message": "$1 dimasukkan ke “$2”."
+  },
+  "tookOutOfFolder": {
+    "message": "$1 dikeluarkan dari “$2”."
+  },
+  "installedTitle": {
+    "message": "Tabdial sudah terpasang"
+  },
+  "installedText": {
+    "message": "Tabdial kini menjadi halaman tab baru Anda: tekan $1 untuk membukanya. Halaman beranda Anda tetap seperti semula."
+  },
+  "installedAskTitle": {
+    "message": "Jika browser bertanya untuk mengembalikannya"
+  },
+  "chromeAskTitle": {
+    "message": "Ubah kembali ke Google?",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "Simpan",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "Kembalikan",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "Simpan Perubahan",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "Pulihkan Pengaturan",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "Pertahankan Perubahan",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”. “$2” menonaktifkan Tabdial.",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”.",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "Jika Edge memberi tahu bahwa Tabdial telah dinonaktifkan, klik “$1”.",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "Aktifkan",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "Klik yang ini",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "Menonaktifkan Tabdial",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "Mulailah dengan situs yang paling sering Anda kunjungi agar langsung siap di tab baru pertama Anda.",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "Tidak ada yang ditambahkan: Tabdial memerlukan izin Anda untuk membaca situs yang paling sering Anda kunjungi.",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "Browser Anda belum memiliki daftar situs yang paling sering dikunjungi.",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "Buka tab baru"
+  },
+  "installedPrivateTitle": {
+    "message": "Jendela pribadi"
+  },
+  "installedPrivateText": {
+    "message": "Firefox menjalankan pengaya di jendela pribadi hanya jika Anda mengizinkannya: about:addons > Tabdial > Jalankan di Jendela Pribadi > Izinkan. Jika Firefox diatur ke “Never remember history”, setiap jendela bersifat pribadi."
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "Foto hari ini (Wikimedia Commons)"
+  },
+  "showWeather": {
+    "message": "Tampilkan cuaca"
+  },
+  "placePlaceholder": {
+    "message": "Kota atau daerah"
+  },
+  "placeFind": {
+    "message": "Cari"
+  },
+  "placeNow": {
+    "message": "Cuaca di $1"
+  },
+  "placeNone": {
+    "message": "Cari kota atau daerahmu, lalu pilih."
+  },
+  "placeSearching": {
+    "message": "Mencari…"
+  },
+  "placeNotFound": {
+    "message": "Tidak ada tempat dengan nama itu."
+  },
+  "placeFailed": {
+    "message": "Pencarian gagal. Periksa koneksi lalu coba lagi."
+  },
+  "tempUnit": {
+    "message": "Suhu"
+  },
+  "tempUnitAuto": {
+    "message": "Otomatis"
+  },
+  "weatherHint": {
+    "message": "Teks yang kamu ketik, lalu posisi tempatnya, dikirim ke nexuscortex.dev, yang bertanya ke OpenStreetMap dan MET Norway. Tidak ada data lain tentangmu yang ikut dikirim."
+  },
+  "weatherBy": {
+    "message": "Prakiraan dari MET Norway di yr.no"
+  },
+  "photoBy": {
+    "message": "oleh $1"
+  },
+  "bgLiveClouds": {
+    "message": "Awan di atas gurun"
+  },
+  "bgLiveSky": {
+    "message": "Awan berarak"
+  },
+  "bgLiveOcean": {
+    "message": "Laut berbadai"
+  },
+  "bgLiveBeach": {
+    "message": "Ombak di pantai hitam"
+  },
+  "bgLiveFalls": {
+    "message": "Air terjun"
+  },
+  "bgLiveAurora": {
+    "message": "Aurora"
+  },
+  "liveHint": {
+    "message": "Latar bergerak: diunduh sekali, lalu diputar dari komputer ini. Sedikit lebih boros baterai."
+  },
+  "bgLoading": {
+    "message": "Memuat latar bergerak"
+  },
+  "uploadVideo": {
+    "message": "Video sendiri"
+  },
+  "videoTooBig": {
+    "message": "Video terlalu besar. Pilih yang di bawah 60 MB."
+  },
+  "videoUnreadable": {
+    "message": "Video itu tidak bisa diputar di sini. Coba file MP4 atau WebM."
+  },
+  "liveFailed": {
+    "message": "Latar bergerak tidak bisa diunduh. Periksa koneksi lalu pilih lagi."
+  },
+  "extensions": {
+    "message": "Ekstensi"
+  },
+  "extensionsAllow": {
+    "message": "Agar ekstensi lainmu tampil di sini dan bisa dinyalakan atau dimatikan, dibuka opsinya, atau dihapus, Tabdial perlu izinmu untuk mengelola ekstensi. Daftarnya tetap di komputer ini."
+  },
+  "extensionsOff": {
+    "message": "Berhenti mengelola ekstensi"
+  },
+  "extensionOptions": {
+    "message": "Opsi"
+  },
+  "extensionOn": {
+    "message": "Aktif"
+  },
+  "extensionOff": {
+    "message": "Nonaktif"
+  },
+  "extensionSwitch": {
+    "message": "Aktif atau nonaktif"
+  },
+  "extensionRemove": {
+    "message": "Hapus"
+  },
+  "extensionTheme": {
+    "message": "tema"
+  },
+  "rateLater": {
+    "message": "Nanti",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "Nyalakan cuaca"
+  },
+  "catWork": {
+    "message": "Kerja",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "Pengembangan",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "Video",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "Sosial",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "Berita",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "Belanja",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "Keuangan",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "Membaca",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "Pratinjau gratis"
+  },
+  "sortPreviewNote": {
+    "message": "Jika suatu grup memiliki lebih dari 30 situs, pratinjau gratis hanya akan menampilkan 30 situs pertama saja."
+  },
+  "sortSingleNote": {
+    "message": "Jika Anda hanya memiliki satu grup, Tabdial akan menyarankan grup baru berdasarkan topik umum."
+  },
+  "sortPreviewReview": {
+    "message": "Inilah yang disarankan Sortir. Buka kunci untuk menerapkan saran seperti ini dalam satu klik."
+  },
+  "sortPreviewUsed": {
+    "message": "Pratinjau gratis untuk minggu ini sudah habis. Buka kunci untuk mengurutkan kapan pun Anda mau."
+  },
+  "sortReviewCategories": {
+    "message": "Situs-situs ini tampaknya cocok dengan kelompok-kelompok baru ini. Hapus centang apa pun yang ingin Anda tinggalkan di sini."
+  },
+  "sortNothingCategories": {
+    "message": "Tidak ada saran: tidak satu pun dari situs ini yang secara jelas cocok dengan salah satu kelompok kategori."
+  },
+  "popupCantAdd": {
+    "message": "Halaman ini tidak dapat ditambahkan sebagai situs. Buka sebuah situs web, lalu klik Tabdial lagi."
+  },
+  "popupOpenTabdial": {
+    "message": "Buka Tabdial"
+  },
+  "popupAdded": {
+    "message": "Ditambahkan ke $1",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "Tanpa membuka kunci, Anda dapat melihat pratinjau fitur Rapikan dua kali seminggu."
+  },
+  "noteSearch": {
+    "message": "Cari catatan"
+  },
+  "notesNoMatch": {
+    "message": "Tidak ada catatan yang cocok."
+  },
+  "pinNote": {
+    "message": "Sematkan catatan"
+  },
+  "unpinNote": {
+    "message": "Lepas sematan catatan"
+  },
+  "dueRepeat": {
+    "message": "Ulangi"
+  },
+  "repeatNone": {
+    "message": "Tidak pernah"
+  },
+  "repeatDaily": {
+    "message": "Harian"
+  },
+  "repeatWeekly": {
+    "message": "Mingguan"
+  },
+  "repeatMonthly": {
+    "message": "Bulanan"
+  },
+  "todoRepeated": {
+    "message": "Dipindahkan ke tenggat berikutnya ($1)."
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox hanya mengizinkan Tabdial mengganti tema di sini. Untuk mengaktifkan, menonaktifkan, atau menghapus ekstensi lain, buka about:addons."
+  },
+  "sortIncludeFolders": {
+    "message": "Sertakan pintasan di dalam folder"
+  },
+  "sortAllowNew": {
+    "message": "Sarankan grup baru jika tidak ada yang cocok"
+  },
+  "dialStyle": {
+    "message": "Gaya situs"
+  },
+  "dialStyleCard": {
+    "message": "Kartu"
+  },
+  "dialStyleIcon": {
+    "message": "Ikon"
+  },
+  "bgDim": {
+    "message": "Peredupan latar"
+  },
+  "bgBlur": {
+    "message": "Keburaman latar"
+  },
+  "cardOpacity": {
+    "message": "Opasitas kartu"
+  },
+  "zenModeHint": {
+    "message": "Keluar dari mode Zen (Esc)"
+  },
+  "customIcon": {
+    "message": "Ikon teks atau emoji"
+  },
+  "customIconPlaceholder": {
+    "message": "2 huruf atau emoji"
+  },
+  "customIconApply": {
+    "message": "Terapkan ikon"
+  },
+  "popupAdd": {
+    "message": "Tambahkan"
+  },
+  "popupUpdate": {
+    "message": "Perbarui"
+  },
+  "popupUpdated": {
+    "message": "Diperbarui di $1"
+  },
+  "popupAlreadyInGroup": {
+    "message": "Alamat ini sudah ada di grup ini. Menyimpan akan memperbaruinya."
+  },
+  "popupFolderName": {
+    "message": "Nama folder"
+  },
+  "popupCapture": {
+    "message": "Ambil pratinjau halaman"
+  },
+  "ctxAddPage": {
+    "message": "Tambahkan halaman ke Tabdial"
+  },
+  "ctxAddLink": {
+    "message": "Tambahkan tautan ke Tabdial"
+  },
+  "bookmarksImportButton": {
+    "message": "Impor bookmark browser"
+  },
+  "bookmarksImportTitle": {
+    "message": "Impor folder bookmark"
+  },
+  "bookmarksImportText": {
+    "message": "Pilih folder bookmark yang akan menjadi grup. Folder bersarang tetap bersarang, dan situs yang sudah ada dalam grup dilewati."
+  },
+  "bookmarksImportNoFolders": {
+    "message": "Tidak ditemukan folder bookmark berisi situs."
+  },
+  "bookmarksImportAction": {
+    "message": "Impor yang dipilih"
+  },
+  "bookmarksImportDenied": {
+    "message": "Mengimpor bookmark memerlukan izin untuk membacanya."
+  },
+  "bookmarksImportEmpty": {
+    "message": "Folder ini tidak memiliki situs untuk diimpor."
+  },
+  "bookmarksImportAsGroup": {
+    "message": "Impor folder sebagai grup"
+  },
+  "bookmarksImportDone": {
+    "message": "$1 diimpor dari bookmark Anda."
+  },
+  "tabs": {
+    "message": "Tab"
+  },
+  "tabsAllow": {
+    "message": "Lihat tab yang terbuka di browser ini dan yang baru saja ditutup, untuk beralih ke salah satunya atau menambahkannya sebagai dial. Tabdial membacanya hanya di komputer ini; tidak dikirim ke mana pun."
+  },
+  "tabsOff": {
+    "message": "Berhenti membaca tab"
+  },
+  "tabsSaveWindow": {
+    "message": "Simpan tab jendela ini sebagai grup"
+  },
+  "tabsOpen": {
+    "message": "Tab terbuka"
+  },
+  "tabsRecentlyClosed": {
+    "message": "Baru saja ditutup"
+  },
+  "tabsClose": {
+    "message": "Tutup tab"
+  },
+  "tabsUntitled": {
+    "message": "Tab tanpa judul"
+  },
+  "tabsSessionName": {
+    "message": "Tab tersimpan $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "Tidak ada situs yang terbuka di jendela ini."
+  },
+  "tabsSessionSaved": {
+    "message": "$1 disimpan sebagai “$2”."
+  },
+  "webdavModeLabel": {
+    "message": "Mode WebDAV"
+  },
+  "webdavModeBackup": {
+    "message": "Cadangan harian (simpan 7 salinan)"
+  },
+  "webdavModeSync": {
+    "message": "Sinkronisasi dua arah otomatis"
+  },
+  "webdavModeSaved": {
+    "message": "Mode WebDAV disimpan."
+  },
+  "webdavBackups": {
+    "message": "Salinan cadangan bertanggal"
+  },
+  "webdavNoBackups": {
+    "message": "Belum ada salinan cadangan bertanggal."
+  },
+  "webdavSyncNow": {
+    "message": "Sinkronkan sekarang"
+  },
+  "webdavSyncReady": {
+    "message": "Sinkronisasi dua arah dengan $1."
+  },
+  "webdavSyncLast": {
+    "message": "Sinkronisasi terakhir: $1."
+  },
+  "webdavSyncNever": {
+    "message": "Belum disinkronkan."
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV sudah mutakhir."
+  },
+  "webdavSyncChanged": {
+    "message": "Perubahan WebDAV digabungkan ke browser ini."
+  },
+  "searchEngineKeyword": {
+    "message": "Awalan cepat"
+  },
+  "searchEngineKeywordHint": {
+    "message": "Pintasan opsional berisi huruf dan angka, misalnya gh."
+  },
+  "searchExtra": {
+    "message": "Kecocokan lainnya"
+  },
+  "wheelGroups": {
+    "message": "Beralih grup dengan roda mouse"
+  },
+  "shortcuts": {
+    "message": "Pintasan"
+  },
+  "shortcutFocusSearch": {
+    "message": "Fokus ke kotak pencarian"
+  },
+  "shortcutEngine": {
+    "message": "Berganti mesin pencari saat kotak berisi teks"
+  },
+  "shortcutWebSearch": {
+    "message": "Cari di web alih-alih membuka dial"
+  },
+  "shortcutGroups": {
+    "message": "Beralih grup"
+  },
+  "shortcutPanels": {
+    "message": "Buka catatan, tugas, atau bookmark dan riwayat"
+  },
+  "shortcutZen": {
+    "message": "Aktifkan atau nonaktifkan mode Zen"
+  },
+  "shortcutHelp": {
+    "message": "Buka panel pintasan ini"
+  },
+  "shortcutEscape": {
+    "message": "Tutup, kosongkan, atau keluar dari mode Zen"
+  },
+  "collapseCard": {
+    "message": "Ciutkan kartu"
+  },
+  "expandCard": {
+    "message": "Luaskan kartu"
+  },
+  "exportMarkdown": {
+    "message": "Ekspor Markdown"
+  },
+  "stickyNote": {
+    "message": "Sematkan ke beranda"
+  },
+  "unpinSticky": {
+    "message": "Hapus dari beranda"
+  },
+  "thumbsCapture": {
+    "message": "Tangkap thumbnail yang hilang",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "Buka setiap situs tanpa thumbnail di jendela sementara kecil dan simpan gambar layar pertamanya. Hanya berjalan di browser ini; alamat dan gambar tidak pernah meninggalkannya."
+  },
+  "thumbsProgress": {
+    "message": "Mengambil thumbnail: $1 dari $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "Ditangkap $1.",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "Pengambilan dibatalkan."
+  },
+  "thumbsFailedCount": {
+    "message": "Beberapa thumbnail tidak dapat diambil.",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "Pengambilan gagal: $1"
+  },
+  "thumbsNone": {
+    "message": "Tidak ada thumbnail yang hilang."
+  },
+  "thumbsNoPermission": {
+    "message": "Tabdial tidak mendapat izin untuk membuka situs tersebut untuk diambil."
+  },
+  "sharpIcons": {
+    "message": "Dapatkan ikon lebih tajam",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "Meminta ikon besar milik setiap situs Anda satu kali dan menyimpannya di browser ini. Browser akan meminta Anda mengizinkan akses ke situs web; Tabdial memakainya hanya untuk ini dan mengembalikannya setelah selesai. Tidak ada yang dikirim ke nexuscortex.dev."
+  },
+  "sharpIconsProgress": {
+    "message": "Mengambil ikon: $1 dari $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "Ikon lebih tajam: $1 dari $2.",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "Tidak ada lagi ikon yang perlu dipertajam."
+  },
+  "sharpIconsNoPermission": {
+    "message": "Tabdial tidak mendapat izin untuk meminta ikon dari situs tersebut."
+  },
+  "sharpIconsTip": {
+    "message": "Ikon buram? Tabdial dapat mengambil ikon tajam milik setiap situs.",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "Belum ada gambar? Buka situsnya lalu klik tombol Tabdial di bilah alat, atau tangkap semua yang masih kosong di Setelan › Data Anda."
+  },
+  "lookPresets": {
+    "message": "Preset gaya"
+  },
+  "presetFrosted": {
+    "message": "Ikon buram"
+  },
+  "presetGlass": {
+    "message": "Kartu kaca"
+  },
+  "presetNight": {
+    "message": "Fokus malam"
+  },
+  "presetBoard": {
+    "message": "Papan bersih"
+  },
+  "bgMeshDawn": {
+    "message": "Latar fajar lembut"
+  },
+  "bgMeshMist": {
+    "message": "Latar kabut sejuk"
+  },
+  "bgMeshDusk": {
+    "message": "Latar senja pekat"
+  },
+  "bgMeshMidnight": {
+    "message": "Latar biru tengah malam"
+  },
+  "lookFineTune": {
+    "message": "Atur detail tata letak & latar"
+  },
+  "showAddTile": {
+    "message": "Tampilkan kotak “Tambah situs”"
+  }
 }

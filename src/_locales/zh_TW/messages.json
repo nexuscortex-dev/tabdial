@@ -1,461 +1,1803 @@
 {
-  "appName": { "message": "Tabdial – 新分頁視覺化快速撥號" },
-  "appDesc": { "message": "新分頁快速撥號：網站按分組和資料夾排好，每天自動備份。沒有贊助內容，無需帳號，沒有訂閱。" },
-  "actionTitle": { "message": "將此頁面新增到 Tabdial" },
-  "tabTitle": { "message": "新分頁" },
-  "groups": { "message": "分組" },
-  "newGroup": { "message": "新建分組" },
-  "renameGroup": { "message": "重新命名分組" },
-  "renameHint": { "message": "雙擊重新命名，右鍵查看更多" },
-  "settings": { "message": "設定" },
-  "speedDials": { "message": "快速撥號" },
-  "defaultGroup": { "message": "首頁" },
-  "importedGroup": { "message": "已匯入" },
-  "importedPage": { "message": "第 $1 頁" },
-  "welcomeTitle": { "message": "常用網站，一鍵直達" },
-  "welcomeText": { "message": "先從你最常訪問的網站開始，也可以自己新增，或者把其他快速撥號裡的網站搬過來。" },
-  "emptyGroupTitle": { "message": "這個分組是空的" },
-  "emptyGroupText": { "message": "新增你喜歡的網站，或者從其他分組把網站拖到這個分組的頁籤上。" },
-  "addYourMostVisited": { "message": "新增最常訪問的網站" },
-  "addSite": { "message": "新增網站" },
-  "importFromOther": { "message": "從其他快速撥號匯入" },
-  "addDial": { "message": "新增網站" },
-  "editDial": { "message": "編輯網站" },
-  "edit": { "message": "編輯" },
-  "editNamed": { "message": "編輯 $1" },
-  "address": { "message": "網址" },
-  "addFromDrawer": { "message": "或從書籤和瀏覽記錄中新增" },
-  "title": { "message": "標題" },
-  "optional": { "message": "可選" },
-  "thumbnail": { "message": "縮圖" },
-  "uploadImage": { "message": "上傳圖片" },
-  "pasteImageLink": { "message": "…或貼上圖片連結" },
-  "imageLink": { "message": "圖片連結" },
-  "removeImage": { "message": "移除圖片" },
-  "group": { "message": "分組" },
-  "folder": { "message": "資料夾" },
-  "folderName": { "message": "資料夾名稱" },
-  "noFolder": { "message": "無" },
-  "newFolder": { "message": "新建資料夾" },
-  "delete": { "message": "刪除" },
-  "cancel": { "message": "取消" },
-  "save": { "message": "儲存" },
-  "name": { "message": "名稱" },
-  "deleteGroup": { "message": "刪除分組" },
-  "confirmDeleteGroup": { "message": "刪除「$1」及其中的 $2？" },
-  "confirmDeleteEmptyGroup": { "message": "刪除「$1」？" },
-  "invalidUrl": { "message": "請輸入網址，例如 example.com。" },
-  "alreadyIn": { "message": "已在「$1」中。" },
-  "imageUnreadable": { "message": "無法讀取該圖片。" },
-  "saveFailed": { "message": "無法儲存你的更改：$1" },
-  "nDials_one": { "message": "$1 個網站" },
-  "nDials_other": { "message": "$1 個網站" },
-  "nGroups_one": { "message": "$1 個分組" },
-  "nGroups_other": { "message": "$1 個分組" },
-  "nSites_one": { "message": "$1 個網站" },
-  "nSites_other": { "message": "$1 個網站" },
-  "nThumbnails_one": { "message": "$1 張縮圖" },
-  "nThumbnails_other": { "message": "$1 張縮圖" },
-  "ratePrompt": { "message": "喜歡 Tabdial 嗎？給個評分，幫助更多人發現它。" },
-  "rateTabdial": { "message": "為 Tabdial 評分" },
-  "close": { "message": "關閉" },
-  "background": { "message": "背景" },
-  "appearance": { "message": "外觀" },
-  "bgDefault": { "message": "預設背景" },
-  "bgLavender": { "message": "薰衣草背景" },
-  "bgMint": { "message": "薄荷背景" },
-  "bgPeach": { "message": "蜜桃背景" },
-  "bgOcean": { "message": "海洋背景" },
-  "bgNight": { "message": "夜晚背景" },
-  "bgLake": { "message": "山間湖泊照片" },
-  "bgSea": { "message": "大海照片" },
-  "bgFog": { "message": "霧林照片" },
-  "bgDunes": { "message": "沙丘照片" },
-  "bgAurora": { "message": "極光照片" },
-  "bgStars": { "message": "星空照片" },
-  "bgSunset": { "message": "群山晚霞照片" },
-  "bgForest": { "message": "松林照片" },
-  "pickColor": { "message": "選擇顏色" },
-  "backgroundColor": { "message": "背景顏色" },
-  "uploadBackground": { "message": "上傳背景圖片" },
-  "dialsPerRow": { "message": "每行網站數" },
-  "searchPlaceholder": { "message": "搜尋網站或網頁" },
-  "searchNoMatch": { "message": "沒有匹配的網站，按回車搜尋網頁。" },
-  "showSearchBox": { "message": "顯示搜尋框" },
-  "dialSize": { "message": "網站大小" },
-  "dialSpacing": { "message": "間距" },
-  "roundCorners": { "message": "圓角" },
-  "titleSize": { "message": "標題字號" },
-  "showTitles": { "message": "顯示網站標題" },
-  "font": { "message": "字型" },
-  "fontHint": { "message": "這台電腦上安裝的字型：選擇一個，或輸入字型名。留空則使用預設字型。" },
-  "theme": { "message": "主題" },
-  "themeBrowser": { "message": "跟隨瀏覽器" },
-  "themeLight": { "message": "淺色" },
-  "themeDark": { "message": "深色" },
-  "layout": { "message": "佈局" },
-  "layoutGrid": { "message": "網格" },
-  "layoutBoard": { "message": "看板" },
-  "layoutHint": { "message": "看板：分組裡的每個資料夾攤開成一張卡片，不在資料夾裡的網站合成一張卡片。" },
-  "showAsIcons": { "message": "圖示" },
-  "showAsList": { "message": "清單" },
-  "openFolder": { "message": "開啟資料夾" },
-  "cardOptions": { "message": "$1 的選項" },
-  "sync": { "message": "同步" },
-  "syncLabel": { "message": "在我的其他電腦上保持相同的網站" },
-  "syncHint": { "message": "使用瀏覽器自帶的同步，所以在登入了同一種瀏覽器並開啟同步的地方都能用。網址、標題、分組和頁面外觀會同步；縮圖和你上傳的背景保留在各自的電腦上。" },
-  "syncTooLong": { "message": "網站清單和筆記加起來太長，超出了同步空間，暫時沒有同步。刪掉一些後會恢復。" },
-  "syncUnreadable": { "message": "Tabdial 無法識別已同步的網站清單格式。" },
-  "syncCodeHint": { "message": "瀏覽器自帶的同步只在同一種瀏覽器之間有效：Chrome 的同步到不了 Firefox。有了同步碼，你所有的瀏覽器都會保持相同的網站。清單用同步碼加密後存放在 nexuscortex.dev，所以我們讀不到。免費，無需帳號。" },
-  "syncCodeNew": { "message": "在瀏覽器之間同步" },
-  "syncCodeHave": { "message": "已經有另一個瀏覽器的同步碼？在這裡輸入。" },
-  "syncCode": { "message": "同步碼" },
-  "syncCodeUse": { "message": "使用這個同步碼" },
-  "syncCodeOnHint": { "message": "你的網站正在用這個同步碼在瀏覽器之間同步。在另一個瀏覽器裡，開啟 Tabdial 的「設定」，在「同步」下輸入它，或者在那個瀏覽器裡開啟連結。任何拿到同步碼的人都能查看和修改你的網站，而且我們無法幫你找回：請把它儲存在安全的地方。" },
-  "copyCode": { "message": "複製同步碼" },
-  "copyLink": { "message": "複製連結" },
-  "syncCopied": { "message": "已複製。請不要給別人：任何拿到它的人都能查看和修改你的網站。" },
-  "syncStopHere": { "message": "在這個瀏覽器停止" },
-  "syncStopAll": { "message": "全部停止並刪除" },
-  "confirmSyncStopAll": { "message": "在所有瀏覽器上停止瀏覽器之間的同步？nexuscortex.dev 上的清單會被刪除，其他瀏覽器下次開啟新分頁時也會停止。每個瀏覽器都保留自己的網站。" },
-  "syncStopped": { "message": "已停止。這個瀏覽器保留自己的網站。" },
-  "syncCodeOn": { "message": "這個瀏覽器現在用你的同步碼同步了。" },
-  "syncCodeInvalid": { "message": "這不是同步碼。同步碼有 25 個字母和數字，例如 XXXXX-XXXXX-XXXXX-XXXXX-XXXXX。" },
-  "syncCodeUnknown": { "message": "沒有用這個同步碼同步的網站清單。請對照它來源的那個瀏覽器檢查一下。" },
-  "confirmSyncCode": { "message": "用這個連結裡的同步碼同步這個瀏覽器？用它同步的網站會加到你的網站裡，拿到同步碼的人也能看到你的網站。只有當這是你自己的同步碼時才繼續。" },
-  "jump": { "message": "跳轉" },
-  "jumpHint": { "message": "在位址列輸入 z 和空格，再輸入網站地址或標題裡的幾個詞，按回車直接開啟。" },
-  "jumpHistory": { "message": "同時在瀏覽記錄中查詢" },
-  "jumpHistoryHint": { "message": "Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。" },
-  "jumpHistoryAgain": { "message": "儲存時「$1」是開啟的。瀏覽器要求每台電腦單獨授權，請在設定中重新開啟。" },
-  "jumpSearch": { "message": "在網上搜索「$1」" },
-  "jumpType": { "message": "輸入網站地址或標題裡的幾個詞" },
-  "backups": { "message": "備份" },
-  "backupsHint": { "message": "每天第一次修改前，Tabdial 會在這台電腦上儲存一份網站副本。" },
-  "backupsKept": { "message": "保留最近 $1 份；最新 $2 份以外的副本只保留網站，不保留縮圖。" },
-  "noCopies": { "message": "還沒有副本。下次你做出更改時會生成第一份。" },
-  "beforeRestore": { "message": "上次恢復之前" },
-  "dialsInGroups": { "message": "$2，共 $1" },
-  "restore": { "message": "恢復" },
-  "restoreCopy": { "message": "恢復 $1 的副本" },
-  "restoreBefore": { "message": "恢復上次恢復之前的網站" },
-  "confirmRestoreCopy": { "message": "用 $1 的副本替換當前的網站？當前的網站會被保留，你可以在這裡復原。" },
-  "confirmRestoreBefore": { "message": "用上次恢復之前的網站替換當前的網站？當前的網站會被保留，你可以在這裡復原。" },
-  "restoredCopy": { "message": "已恢復 $1 的副本。" },
-  "restoredBefore": { "message": "已恢復上次恢復之前的網站。" },
-  "copyGone": { "message": "該副本已不存在。" },
-  "unlockPitch": { "message": "用 AI 把分組中的網站整理到合適的分組、建立團隊與同事共享分組，並支持 Tabdial 的開發。" },
-  "unlockTerms": { "message": "一次性付費 $$9，無需訂閱。不滿意？30 天內發郵件給我們即可全額退款。" },
-  "unlockFor": { "message": "$$9 解鎖" },
-  "terms": { "message": "條款" },
-  "alreadyPaid": { "message": "我已付款" },
-  "alreadyPaidHint": { "message": "開啟了 Chrome 同步的其他電腦會自動解鎖。在其他地方，用你備份到的那個 Google 帳號登入即可。" },
-  "signInGoogle": { "message": "使用 Google 帳號登入" },
-  "licenseHint": { "message": "或者輸入付款後頁面上顯示的許可證金鑰：" },
-  "licenseKey": { "message": "許可證金鑰" },
-  "unlock": { "message": "解鎖" },
-  "unlocked": { "message": "Tabdial 已解鎖，謝謝支援！" },
-  "paymentServiceError": { "message": "支付服務返回了 $1，請稍後再試。" },
-  "driveBackup": { "message": "Google Drive 備份" },
-  "driveIntro": { "message": "每天一次，所有內容（包括縮圖和設定）都會儲存到你 Google Drive 中的一個檔案裡。Tabdial 只能看到它自己在那裡建立的檔案。" },
-  "driveFound": { "message": "你的 Drive 中已有一份 $1 的 Tabdial 備份。恢復它可以把其中的網站和縮圖帶到這裡；也可以立即備份，用這台電腦的資料替換它。" },
-  "driveFailed": { "message": "正在備份到 $1。上次備份失敗：$2" },
-  "driveDaily": { "message": "每天備份到 $1。" },
-  "driveDailyLast": { "message": "每天備份到 $1。上次備份：$2。" },
-  "driveConnect": { "message": "連線 Google Drive" },
-  "driveReconnect": { "message": "重新連線 Google Drive" },
-  "driveNow": { "message": "立即備份" },
-  "driveRestore": { "message": "從 Drive 恢復" },
-  "driveDisconnect": { "message": "斷開連線" },
-  "driveConnected": { "message": "Google Drive 已連線。" },
-  "accountNotPaid": { "message": "這個 Google 帳號還沒有解鎖 Tabdial。請先在付款的那臺電腦上用這個帳號連線一次 Google Drive，或者輸入付款後頁面上顯示的許可證金鑰。" },
-  "driveBackedUp": { "message": "已備份到 Google Drive。" },
-  "driveDisconnected": { "message": "Google Drive 已斷開連線。" },
-  "driveRestored": { "message": "已從 Google Drive 恢復 $1、$2。" },
-  "confirmDriveRestore": { "message": "從 Google Drive 備份中新增這裡缺少的網站和縮圖，並使用備份中的背景和佈局？" },
-  "confirmDriveDisconnect": { "message": "停止備份到 Google Drive？備份檔案會保留在你的 Drive 中。" },
-  "driveNotConnected": { "message": "未連線 Google Drive。" },
-  "noDriveBackup": { "message": "你的 Google Drive 中還沒有 Tabdial 備份。" },
-  "driveSignInAgain": { "message": "Google 需要你重新登入。" },
-  "driveAnswered": { "message": "Google Drive 返回了 $1，請稍後再試。" },
-  "googleUnreachable": { "message": "無法連線到 Google（$1）。Tabdial 稍後會自動重試。" },
-  "signInUnfinished": { "message": "Google 登入未完成：$1" },
-  "signInFailed": { "message": "Google 登入失敗（$1）。" },
-  "noAccess": { "message": "無訪問許可權" },
-  "yourData": { "message": "你的資料" },
-  "yourDataHint": { "message": "匯出檔案，可以自己保留一份副本（包括縮圖），也可以遷移到其他瀏覽器。" },
-  "export": { "message": "匯出" },
-  "importFile": { "message": "匯入檔案" },
-  "addMostVisited": { "message": "新增最常訪問的網站" },
-  "importFormatsHint": { "message": "支援匯入 Tabdial 檔案，以及 Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial 的匯出檔案，以及 Toby 匯出的 JSON 檔案、Infinity New Tab 的備份檔案和瀏覽器匯出的書籤（HTML 檔案）。" },
-  "guides": { "message": "分步指南：" },
-  "fvdPaste": { "message": "從 FVD Speed Dial 遷移？貼上它匯出的文本" },
-  "pastedText": { "message": "貼上匯出的文本" },
-  "importPasted": { "message": "匯入貼上的文本" },
-  "importedAndRestored": { "message": "已匯入 $1，並恢復了 $2。" },
-  "imported": { "message": "已匯入 $1。" },
-  "restoredThumbnails": { "message": "已恢復 $1。" },
-  "nothingToImport": { "message": "沒有可匯入的新內容：這些網站已經在這裡了。" },
-  "importUnknown": { "message": "Tabdial 無法讀取這個檔案的格式。" },
-  "importEncrypted": { "message": "這個 Group Speed Dial 備份已加密。請在 Group Speed Dial 中關閉加密，重新匯出後再匯入。" },
-  "addedSites": { "message": "已新增 $1。" },
-  "mostVisitedAlreadyHere": { "message": "你最常訪問的網站已經都在這裡了。" },
-  "mostVisitedFailed": { "message": "無法新增你最常訪問的網站：$1" },
-  "done": { "message": "完成" },
-  "howToUse": { "message": "Tabdial 使用指南" },
-  "webBase": { "message": "https://nexuscortex.dev/tabdial/zh-cn/" },
-  "sortGroup": { "message": "整理這個分組" },
-  "sortHeading": { "message": "整理「$1」" },
-  "sortAbout": { "message": "Tabdial 可以為「$2」中的 $1 推薦更合適的分組。為此，它會把這些網站的域名（如 example.com）和標題，以及你其他分組的名稱和其中幾個網站的域名，傳送到 nexuscortex.dev，再由美國的 AI 服務 TypeSafe 給出建議。我們不儲存這些內容。你確認之前，不會移動任何網站。" },
-  "sortContinue": { "message": "繼續" },
-  "sortWaiting": { "message": "正在獲取建議…" },
-  "sortReview": { "message": "這些網站似乎更適合放在其他分組。不想移動的請取消勾選。" },
-  "sortApply": { "message": "移動" },
-  "sortNothing": { "message": "沒有建議：這些網站都沒有明顯更適合的其他分組。" },
-  "sortFailed": { "message": "這次整理沒有成功。請檢查網路連線，一分鐘後再試。" },
-  "teamUnreachable": { "message": "無法連線到 nexuscortex.dev。請檢查網路連線後重試。" },
-  "teamServiceError": { "message": "nexuscortex.dev 返回了 $1，請一分鐘後再試。" },
-  "teamLinkInvalid": { "message": "這不是 Tabdial 邀請連結。邀請連結以 https://nexuscortex.dev/tabdial/join/# 開頭。" },
-  "teamLinkGone": { "message": "這個邀請連結已失效。請向團隊管理員索取新的連結。" },
-  "teamNotMember": { "message": "你已不在這個團隊中。" },
-  "teamNotAdmin": { "message": "只有團隊管理員才能執行此操作。" },
-  "teamFrozen": { "message": "這個團隊已被凍結：建立它時使用的解鎖已退款，因此任何人都無法修改它的團隊分組。在建立該團隊的瀏覽器中重新購買解鎖即可解凍。" },
-  "teamLastAdmin": { "message": "團隊至少需要一位管理員。請先把其他人設為管理員，或者刪除團隊。" },
-  "teamNeedsUnlock": { "message": "解鎖後即可建立團隊。加入團隊免費。" },
-  "teamConflict": { "message": "另一位管理員剛剛修改了 $1。現在顯示的是對方的版本，請重新進行你的修改。" },
-  "teams": { "message": "團隊" },
-  "teamsHint": { "message": "讓團隊使用相同的網站。團隊分組會顯示在每個人的新分頁上，位於他們自己的分組旁邊，只有團隊管理員可以修改。加入免費，無需帳號。團隊分組加密儲存在 nexuscortex.dev 上，金鑰只包含在團隊的邀請連結中，所以我們無法讀取。團隊網站的縮圖也會共享：管理員設定的圖片（包括頁面截圖），所有成員都能看到。" },
-  "inviteLink": { "message": "邀請連結" },
-  "joinTeam": { "message": "加入" },
-  "createTeam": { "message": "建立團隊" },
-  "createTeamHint": { "message": "你將成為它的第一位管理員。然後在團隊群聊中分享它的邀請連結。" },
-  "teamName": { "message": "團隊名稱" },
-  "yourName": { "message": "你的名字" },
-  "yourNameHint": { "message": "團隊管理員會看到這個名字。" },
-  "create": { "message": "建立" },
-  "teamCreated": { "message": "$1 已建立，並附帶第一個團隊分組。請把下方的邀請連結分享給你的團隊。" },
-  "teamAdmin": { "message": "管理員" },
-  "teamMember": { "message": "成員" },
-  "nTeamGroups_one": { "message": "$1 個團隊分組" },
-  "nTeamGroups_other": { "message": "$1 個團隊分組" },
-  "membersAndLink": { "message": "邀請連結和成員" },
-  "dailyCopies": { "message": "每日副本" },
-  "leaveTeam": { "message": "退出" },
-  "deleteTeam": { "message": "刪除團隊" },
-  "confirmLeaveTeam": { "message": "退出 $1？它的團隊分組將從你的新分頁上移除。你複製到自己分組中的網站會保留。" },
-  "leftTeam": { "message": "你已退出 $1。" },
-  "confirmDeleteTeam": { "message": "為所有人刪除 $1？它的團隊分組會從每位成員的新分頁上消失，且無法復原。" },
-  "deletedTeam": { "message": "$1 已刪除。" },
-  "copyInviteLink": { "message": "複製" },
-  "inviteLinkCopied": { "message": "邀請連結已複製。請只在團隊內分享：任何拿到它的人都能加入並看到團隊分組。" },
-  "replaceLink": { "message": "更換連結" },
-  "confirmReplaceLink": { "message": "更換邀請連結？舊連結將失效。已在團隊中的成員不受影響。" },
-  "linkReplaced": { "message": "邀請連結已更換。分享新連結來邀請他人。" },
-  "memberJoined": { "message": "$1 加入" },
-  "you": { "message": "你" },
-  "makeAdmin": { "message": "設為管理員" },
-  "makeMember": { "message": "設為成員" },
-  "removeMember": { "message": "移除" },
-  "confirmRemoveMember": { "message": "將 $1 移出團隊？邀請連結也會同時更換，對方無法再用舊連結回來。" },
-  "memberRemoved": { "message": "已移除 $1，邀請連結也已更換：請把新連結分享給你的團隊。" },
-  "teamCopiesHint": { "message": "每天第一次修改前的團隊分組，保留 30 天。恢復到其中一份會為所有人更改團隊分組。" },
-  "noTeamCopies": { "message": "還沒有副本：每天第一次修改時會儲存一份。" },
-  "confirmRestoreTeamCopy": { "message": "為所有人把 $2 的團隊分組恢復到 $1 的狀態？" },
-  "teamCopyRestored": { "message": "團隊分組已恢復到 $1 的狀態。成員下次開啟新分頁時就會看到。" },
-  "joinHeading": { "message": "加入 $1？" },
-  "joinHint": { "message": "它的團隊分組會顯示在你自己的分組旁邊，只有它的管理員可以修改。加入免費，無需帳號。" },
-  "alreadyInTeam": { "message": "你已在 $1 中。" },
-  "joinedTeam": { "message": "你已加入 $1。它的團隊分組位於你自己的分組之後。" },
-  "teamMark": { "message": "$1 的團隊分組" },
-  "teamGroupMember": { "message": "$1 的團隊分組。只有它的管理員可以修改；可以用網站上的複製按鈕把網站複製到你自己的分組。" },
-  "teamGroupAdmin": { "message": "$1 的團隊分組。你在這裡的修改會同步給團隊中的每個人：他們開啟新分頁時就能看到，最多會晚 5 分鐘。" },
-  "teamGroupEmpty": { "message": "這個團隊分組裡還沒有網站。" },
-  "copyToMyGroup": { "message": "複製到我的分組" },
-  "copyNamed": { "message": "將 $1 複製到我的分組" },
-  "confirmDeleteTeamGroup": { "message": "為 $2 的所有人刪除團隊分組「$1」？" },
-  "moveLeft": { "message": "左移" },
-  "moveRight": { "message": "右移" },
-  "copyToTeam": { "message": "複製到團隊 $1" },
-  "groupFor": { "message": "歸屬" },
-  "onlyMe": { "message": "僅自己" },
-  "bookmarksAndHistory": { "message": "書籤和瀏覽記錄" },
-  "bookmarks": { "message": "書籤" },
-  "history": { "message": "瀏覽記錄" },
-  "bookmarksAllow": { "message": "在這裡查看瀏覽器的書籤，可以直接開啟，也可以新增為網站。Tabdial 只在這台電腦上讀取書籤，不會發送到任何地方。" },
-  "historyAllow": { "message": "在這裡查看本週訪問過的網頁，可以直接開啟，也可以新增為網站。跳轉也會同時在瀏覽記錄中查詢。Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。" },
-  "allow": { "message": "允許" },
-  "bookmarksOff": { "message": "不再讀取書籤" },
-  "historyOff": { "message": "不再讀取瀏覽記錄（跳轉也一樣）" },
-  "addTo": { "message": "新增到「$1」" },
-  "drawerEmpty": { "message": "這裡還沒有內容。" },
-  "drawerSearch": { "message": "搜尋書籤和瀏覽記錄" },
-  "notes": { "message": "筆記" },
-  "newNote": { "message": "新建筆記" },
-  "notePlaceholder": { "message": "隨手寫點什麼，會自動儲存。" },
-  "formatting": { "message": "格式" },
-  "bold": { "message": "粗體" },
-  "italic": { "message": "斜體" },
-  "underline": { "message": "下劃線" },
-  "strikethrough": { "message": "刪除線" },
-  "heading": { "message": "標題" },
-  "subheading": { "message": "小標題" },
-  "bulletList": { "message": "項目符號清單" },
-  "numberedList": { "message": "編號清單" },
-  "checklist": { "message": "待辦清單" },
-  "quote": { "message": "引用" },
-  "textColor": { "message": "文字顏色" },
-  "highlight": { "message": "醒目提示" },
-  "link": { "message": "連結" },
-  "table": { "message": "表格" },
-  "picture": { "message": "圖片" },
-  "clearFormatting": { "message": "清除格式" },
-  "addRow": { "message": "+ 行" },
-  "addColumn": { "message": "+ 列" },
-  "deleteRow": { "message": "− 行" },
-  "deleteColumn": { "message": "− 列" },
-  "deleteNote": { "message": "刪除筆記" },
-  "dragToMove": { "message": "拖曳以移動" },
-  "todos": { "message": "待辦" },
-  "hideTodos": { "message": "隱藏待辦" },
-  "addTodo": { "message": "新增待辦" },
-  "doneTodos": { "message": "已完成（$1）" },
-  "clearDone": { "message": "清除已完成" },
-  "confirmClearDone": { "message": "刪除所有已完成的待辦？" },
-  "deleteTodo": { "message": "刪除待辦" },
-  "dueDate": { "message": "截止時間" },
-  "dueTime": { "message": "時間" },
-  "dueNextWeek": { "message": "下週一" },
-  "duePick": { "message": "選日期" },
-  "dueAddTime": { "message": "加時間" },
-  "todoOverdue": { "message": "已過期" },
-  "todoLater": { "message": "以後" },
-  "todoNoDate": { "message": "無日期" },
-  "dueHint": { "message": "到時 Tabdial 會彈出通知提醒你（瀏覽器需開著）。" },
-  "removeDue": { "message": "刪除截止時間" },
-  "todosTooLong": { "message": "待辦太多，瀏覽器同步裝不下。用同步碼可以全部同步。" },
-  "importedTodos": { "message": "待辦也一起匯入了：$1（右上角的待辦按鈕）。" },
-  "nTodos_one": { "message": "$1 條待辦" },
-  "nTodos_other": { "message": "$1 條待辦" },
-  "confirmDeleteNote": { "message": "刪除這條筆記？" },
-  "linkAddress": { "message": "連結地址" },
-  "noteSaved": { "message": "已儲存" },
-  "notesTooLong": { "message": "筆記太長，瀏覽器同步裝不下。用同步碼可以全部同步。" },
-  "importedNotes": { "message": "筆記也一起匯入了：$1（在右上角）。" },
-  "nNotes_one": { "message": "$1 條筆記" },
-  "nNotes_other": { "message": "$1 條筆記" },
-  "picturesFull": { "message": "筆記和圖片的空間已滿：新的內容只存在這台電腦上。刪掉一些筆記、圖片或縮圖後會恢復同步。" },
-  "syncUsageBrowser": { "message": "瀏覽器同步：已用 $1，共 $2（筆記裡的圖片不經過它）。" },
-  "syncUsageCode": { "message": "同步碼空間：網站清單已用 $1，筆記和圖片 $2 / $3。" },
-  "select": { "message": "選擇" },
-  "selectHint": { "message": "選擇多個來刪除或移動" },
-  "selectAll": { "message": "全選" },
-  "selectNone": { "message": "全不選" },
-  "nItems_one": { "message": "$1 項" },
-  "nItems_other": { "message": "$1 項" },
-  "nSelected_one": { "message": "已選 $1 項" },
-  "nSelected_other": { "message": "已選 $1 項" },
-  "moveTo": { "message": "移到…" },
-  "newGroupDots": { "message": "新分組…" },
-  "putInFolder": { "message": "放進資料夾…" },
-  "takeOutOfFolder": { "message": "移出資料夾" },
-  "undo": { "message": "復原" },
-  "deletedItems": { "message": "已刪除 $1。" },
-  "deletedNamed": { "message": "已刪除「$1」。" },
-  "movedItems": { "message": "已將 $1 移到「$2」。" },
-  "keptItems": { "message": "「$2」中已有，留在原處：$1。" },
-  "putIntoFolder": { "message": "已將 $1 放進「$2」。" },
-  "tookOutOfFolder": { "message": "已將 $1 移出「$2」。" },
-  "installedTitle": { "message": "Tabdial 已安裝" },
-  "installedText": { "message": "以後開啟新分頁（按 $1）看到的就是 Tabdial，首頁不變。" },
-  "installedAskTitle": { "message": "瀏覽器問要不要改回去時" },
-  "chromeAskTitle": { "message": "要改回 Google 嗎？", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "保留", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "還原設定", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "保留變更", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "還原設定", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "保留變更", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "第一次開啟新分頁時，瀏覽器會詢問是否保留這個頁面。請按一下「$1」，選「$2」會關閉 Tabdial。", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "第一次開啟新分頁時，瀏覽器會詢問是否保留這個頁面。請按一下「$1」。", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "如果 Edge 提示已關閉 Tabdial，請按一下「$1」。", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "開啟", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "按這個", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "會關閉 Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "先從你最常訪問的網站開始，開啟第一個新分頁時它們就已經準備好了。", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "沒有新增任何網站：Tabdial 需要你的授權才能讀取最常訪問的網站。", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "瀏覽器裡還沒有最常訪問的網站。", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "開啟新分頁" },
-  "installedPrivateTitle": { "message": "隱私視窗" },
-  "installedPrivateText": { "message": "Firefox 的附加元件要經你允許才會在隱私視窗中執行：about:addons > Tabdial >「於隱私視窗中執行」>「允許」。如果 Firefox 設定為「不保留歷史記錄」，所有視窗都是隱私視窗。" },
-  "textDirection": { "message": "ltr" },
-
-  "bgDaily": { "message": "每日圖片（維基共享資源）" },
-  "showWeather": { "message": "顯示天氣" },
-  "placePlaceholder": { "message": "城市或鄉鎮" },
-  "placeFind": { "message": "搜尋" },
-  "placeNow": { "message": "$1 的天氣" },
-  "placeNone": { "message": "搜尋你所在的城市或鄉鎮，然後選取它。" },
-  "placeSearching": { "message": "正在搜尋…" },
-  "placeNotFound": { "message": "找不到這個名稱的地方。" },
-  "placeFailed": { "message": "搜尋沒有成功。請檢查網路後再試一次。" },
-  "tempUnit": { "message": "溫度" },
-  "tempUnitAuto": { "message": "自動" },
-  "weatherHint": { "message": "你輸入的文字，以及之後地點的位置，會傳給 nexuscortex.dev，由它詢問 OpenStreetMap 和 MET Norway。不會附上你的其他資訊。" },
-  "weatherBy": { "message": "預報來自 MET Norway（yr.no）" },
-  "photoBy": { "message": "作者：$1" },
-
-  "bgLiveClouds": { "message": "沙漠上的雲" },
-  "bgLiveSky": { "message": "飄動的雲" },
-  "bgLiveOcean": { "message": "暴風中的海" },
-  "bgLiveBeach": { "message": "黑沙灘上的浪" },
-  "bgLiveFalls": { "message": "瀑布" },
-  "bgLiveAurora": { "message": "北極光" },
-  "liveHint": { "message": "動態背景：只下載一次，之後從這台電腦播放。會稍微多耗一點電。" },
-  "bgLoading": { "message": "正在載入動態背景" },
-  "uploadVideo": { "message": "你自己的影片" },
-  "videoTooBig": { "message": "影片太大了，請選 60 MB 以內的。" },
-  "videoUnreadable": { "message": "這個影片在這裡無法播放，試試 MP4 或 WebM 檔案。" },
-  "liveFailed": { "message": "無法下載動態背景，請檢查網路後重新選擇。" },
-  "extensions": { "message": "擴充功能" },
-  "extensionsAllow": { "message": "要在這裡列出你的其他擴充功能，並能開關、開啟它們的選項或移除它們，Tabdial 需要你允許它管理擴充功能。清單只留在這台電腦上。" },
-  "extensionsOff": { "message": "停止管理擴充功能" },
-  "extensionOptions": { "message": "選項" },
-  "extensionOn": { "message": "已開啟" },
-  "extensionOff": { "message": "已關閉" },
-  "extensionSwitch": { "message": "開啟或關閉" },
-  "extensionRemove": { "message": "移除" },
-  "extensionTheme": { "message": "佈景主題" },
-  "rateLater": {"message": "稍後再說", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "開啟天氣"},
-  "catWork": {"message": "工作", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "開發", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "影片", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "社交", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "新聞", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "購物", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "金融", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "閱讀", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "免費預覽"},
-  "sortPreviewNote": {"message": "當分組中的網站超過 30 個時，免費預覽只會查看前 30 個。"},
-  "sortSingleNote": {"message": "目前只有一個分組時，Tabdial 會改為依常見主題建議新增分組。"},
-  "sortPreviewReview": {"message": "這是整理功能給出的建議。解鎖後即可一鍵套用。"},
-  "sortPreviewUsed": {"message": "本週的免費預覽次數已用完。解鎖後可隨時整理。"},
-  "sortReviewCategories": {"message": "這些網站似乎適合以下新分組。不想移動的網站請取消勾選。"},
-  "sortNothingCategories": {"message": "沒有建議：這些網站都不太適合任何主題分組。"},
-  "popupCantAdd": {"message": "無法將這個頁面新增為網站。請先開啟一個網頁，再按一下 Tabdial。"},
-  "popupOpenTabdial": {"message": "開啟 Tabdial"},
-  "popupAdded": {"message": "已新增到 $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "未解鎖時，每週可預覽兩次整理功能。"},
-  "noteSearch": {"message": "搜尋筆記"},
-  "notesNoMatch": {"message": "沒有相符的筆記。"},
-  "pinNote": {"message": "釘選筆記"},
-  "unpinNote": {"message": "取消釘選"},
-  "dueRepeat": {"message": "重複"},
-  "repeatNone": {"message": "不重複"},
-  "repeatDaily": {"message": "每天"},
-  "repeatWeekly": {"message": "每週"},
-  "repeatMonthly": {"message": "每月"},
-  "todoRepeated": {"message": "已順延至下次到期（$1）。"},
-  "extensionsFirefoxNote": {"message": "Firefox 僅允許 Tabdial 在此切換佈景主題。若要啟用、停用或移除其他擴充功能，請開啟 about:addons。"},
-  "sortIncludeFolders": {"message": "同時整理資料夾中的撥號"},
-  "sortAllowNew": {"message": "沒有合適群組時建議新增群組"}
+  "appName": {
+    "message": "Tabdial – 新分頁視覺化快速撥號"
+  },
+  "appDesc": {
+    "message": "新分頁快速撥號：網站按分組和資料夾排好，每天自動備份。沒有贊助內容，無需帳號，沒有訂閱。"
+  },
+  "actionTitle": {
+    "message": "將此頁面新增到 Tabdial"
+  },
+  "tabTitle": {
+    "message": "新分頁"
+  },
+  "groups": {
+    "message": "分組"
+  },
+  "newGroup": {
+    "message": "新建分組"
+  },
+  "renameGroup": {
+    "message": "重新命名分組"
+  },
+  "renameHint": {
+    "message": "雙擊重新命名，右鍵查看更多"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "speedDials": {
+    "message": "快速撥號"
+  },
+  "defaultGroup": {
+    "message": "首頁"
+  },
+  "importedGroup": {
+    "message": "已匯入"
+  },
+  "importedPage": {
+    "message": "第 $1 頁"
+  },
+  "welcomeTitle": {
+    "message": "常用網站，一鍵直達"
+  },
+  "welcomeText": {
+    "message": "先從你最常訪問的網站開始，也可以自己新增，或者把其他快速撥號裡的網站搬過來。"
+  },
+  "emptyGroupTitle": {
+    "message": "這個分組是空的"
+  },
+  "emptyGroupText": {
+    "message": "新增你喜歡的網站，或者從其他分組把網站拖到這個分組的頁籤上。"
+  },
+  "addYourMostVisited": {
+    "message": "新增最常訪問的網站"
+  },
+  "addSite": {
+    "message": "新增網站"
+  },
+  "importFromOther": {
+    "message": "從其他快速撥號匯入"
+  },
+  "addDial": {
+    "message": "新增網站"
+  },
+  "editDial": {
+    "message": "編輯網站"
+  },
+  "edit": {
+    "message": "編輯"
+  },
+  "editNamed": {
+    "message": "編輯 $1"
+  },
+  "address": {
+    "message": "網址"
+  },
+  "addFromDrawer": {
+    "message": "或從書籤和瀏覽記錄中新增"
+  },
+  "title": {
+    "message": "標題"
+  },
+  "optional": {
+    "message": "可選"
+  },
+  "thumbnail": {
+    "message": "縮圖"
+  },
+  "uploadImage": {
+    "message": "上傳圖片"
+  },
+  "pasteImageLink": {
+    "message": "…或貼上圖片連結"
+  },
+  "imageLink": {
+    "message": "圖片連結"
+  },
+  "removeImage": {
+    "message": "移除圖片"
+  },
+  "group": {
+    "message": "分組"
+  },
+  "folder": {
+    "message": "資料夾"
+  },
+  "folderName": {
+    "message": "資料夾名稱"
+  },
+  "noFolder": {
+    "message": "無"
+  },
+  "newFolder": {
+    "message": "新建資料夾"
+  },
+  "moreOptions": {
+    "message": "更多選項",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
+  "delete": {
+    "message": "刪除"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "name": {
+    "message": "名稱"
+  },
+  "deleteGroup": {
+    "message": "刪除分組"
+  },
+  "confirmDeleteGroup": {
+    "message": "刪除「$1」及其中的 $2？"
+  },
+  "confirmDeleteEmptyGroup": {
+    "message": "刪除「$1」？"
+  },
+  "invalidUrl": {
+    "message": "請輸入網址，例如 example.com。"
+  },
+  "alreadyIn": {
+    "message": "已在「$1」中。"
+  },
+  "imageUnreadable": {
+    "message": "無法讀取該圖片。"
+  },
+  "saveFailed": {
+    "message": "無法儲存你的更改：$1"
+  },
+  "nDials_one": {
+    "message": "$1 個網站"
+  },
+  "nDials_other": {
+    "message": "$1 個網站"
+  },
+  "nGroups_one": {
+    "message": "$1 個分組"
+  },
+  "nGroups_other": {
+    "message": "$1 個分組"
+  },
+  "nSites_one": {
+    "message": "$1 個網站"
+  },
+  "nSites_other": {
+    "message": "$1 個網站"
+  },
+  "nThumbnails_one": {
+    "message": "$1 張縮圖"
+  },
+  "nThumbnails_other": {
+    "message": "$1 張縮圖"
+  },
+  "ratePrompt": {
+    "message": "喜歡 Tabdial 嗎？給個評分，幫助更多人發現它。"
+  },
+  "rateTabdial": {
+    "message": "為 Tabdial 評分"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "background": {
+    "message": "背景"
+  },
+  "appearance": {
+    "message": "外觀"
+  },
+  "bgDefault": {
+    "message": "預設背景"
+  },
+  "bgLake": {
+    "message": "山間湖泊照片"
+  },
+  "bgSea": {
+    "message": "大海照片"
+  },
+  "bgFog": {
+    "message": "霧林照片"
+  },
+  "bgDunes": {
+    "message": "沙丘照片"
+  },
+  "bgAurora": {
+    "message": "極光照片"
+  },
+  "bgStars": {
+    "message": "星空照片"
+  },
+  "bgSunset": {
+    "message": "群山晚霞照片"
+  },
+  "bgForest": {
+    "message": "松林照片"
+  },
+  "pickColor": {
+    "message": "選擇顏色"
+  },
+  "backgroundColor": {
+    "message": "背景顏色"
+  },
+  "uploadBackground": {
+    "message": "上傳背景圖片"
+  },
+  "dialsPerRow": {
+    "message": "每行網站數"
+  },
+  "searchPlaceholder": {
+    "message": "搜尋網站或網頁"
+  },
+  "searchNoMatch": {
+    "message": "沒有匹配的網站，按回車搜尋網頁。"
+  },
+  "searchEngineChoose": {
+    "message": "切換搜尋引擎"
+  },
+  "searchEngineDefault": {
+    "message": "瀏覽器預設"
+  },
+  "searchWith": {
+    "message": "用 $1 搜尋"
+  },
+  "searchNoMatchEngine": {
+    "message": "沒有匹配的網站，按回車用 $1 搜尋。"
+  },
+  "searchEngineAdd": {
+    "message": "新增搜尋引擎"
+  },
+  "searchEngineUrl": {
+    "message": "搜尋網址（用 %s 表示搜尋詞）"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "請輸入包含 %s 的 http:// 或 https:// 網址。"
+  },
+  "searchEngineRemove": {
+    "message": "刪除 $1"
+  },
+  "showSearchBox": {
+    "message": "顯示搜尋框"
+  },
+  "openInNewTab": {
+    "message": "在新分頁開啟"
+  },
+  "openDialsInNewTab": {
+    "message": "在新分頁開啟網站"
+  },
+  "showClock": {
+    "message": "顯示時鐘"
+  },
+  "clockFormat": {
+    "message": "時鐘格式"
+  },
+  "clock12": {
+    "message": "12 小時制"
+  },
+  "clock24": {
+    "message": "24 小時制"
+  },
+  "linkCopied": {
+    "message": "已複製連結。"
+  },
+  "moveToGroup": {
+    "message": "移至「$1」"
+  },
+  "openAll": {
+    "message": "全部開啟（$1）"
+  },
+  "confirmOpenAll": {
+    "message": "要在新分頁中開啟全部 $1 嗎？"
+  },
+  "renameFolder": {
+    "message": "重新命名資料夾"
+  },
+  "deleteFolder": {
+    "message": "刪除資料夾"
+  },
+  "dialSize": {
+    "message": "網站大小"
+  },
+  "dialSpacing": {
+    "message": "間距"
+  },
+  "roundCorners": {
+    "message": "圓角"
+  },
+  "titleSize": {
+    "message": "標題字號"
+  },
+  "showTitles": {
+    "message": "顯示網站標題"
+  },
+  "font": {
+    "message": "字型"
+  },
+  "fontHint": {
+    "message": "這台電腦上安裝的字型：選擇一個，或輸入字型名。留空則使用預設字型。"
+  },
+  "theme": {
+    "message": "主題"
+  },
+  "themeBrowser": {
+    "message": "跟隨瀏覽器"
+  },
+  "themeLight": {
+    "message": "淺色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "layout": {
+    "message": "佈局"
+  },
+  "layoutGrid": {
+    "message": "網格"
+  },
+  "layoutBoard": {
+    "message": "看板"
+  },
+  "layoutHint": {
+    "message": "看板：分組裡的每個資料夾攤開成一張卡片，不在資料夾裡的網站合成一張卡片。"
+  },
+  "showAsIcons": {
+    "message": "圖示"
+  },
+  "showAsList": {
+    "message": "清單"
+  },
+  "openFolder": {
+    "message": "開啟資料夾"
+  },
+  "cardOptions": {
+    "message": "$1 的選項"
+  },
+  "sync": {
+    "message": "同步"
+  },
+  "syncLabel": {
+    "message": "在我的其他電腦上保持相同的網站"
+  },
+  "syncHint": {
+    "message": "使用瀏覽器自帶的同步，所以在登入了同一種瀏覽器並開啟同步的地方都能用。網址、標題、分組和頁面外觀會同步；縮圖和你上傳的背景保留在各自的電腦上。"
+  },
+  "syncTooLong": {
+    "message": "網站清單和筆記加起來太長，超出了同步空間，暫時沒有同步。刪掉一些後會恢復。"
+  },
+  "syncUnreadable": {
+    "message": "Tabdial 無法識別已同步的網站清單格式。"
+  },
+  "syncCodeHint": {
+    "message": "瀏覽器自帶的同步只在同一種瀏覽器之間有效：Chrome 的同步到不了 Firefox。有了同步碼，你所有的瀏覽器都會保持相同的網站。清單用同步碼加密後存放在 nexuscortex.dev，所以我們讀不到。免費，無需帳號。"
+  },
+  "syncCodeNew": {
+    "message": "在瀏覽器之間同步"
+  },
+  "syncCodeHave": {
+    "message": "已經有另一個瀏覽器的同步碼？在這裡輸入。"
+  },
+  "syncCode": {
+    "message": "同步碼"
+  },
+  "syncCodeUse": {
+    "message": "使用這個同步碼"
+  },
+  "syncCodeOnHint": {
+    "message": "你的網站正在用這個同步碼在瀏覽器之間同步。在另一個瀏覽器裡，開啟 Tabdial 的「設定」，在「同步」下輸入它，或者在那個瀏覽器裡開啟連結。任何拿到同步碼的人都能查看和修改你的網站，而且我們無法幫你找回：請把它儲存在安全的地方。"
+  },
+  "copyCode": {
+    "message": "複製同步碼"
+  },
+  "copyLink": {
+    "message": "複製連結"
+  },
+  "syncCopied": {
+    "message": "已複製。請不要給別人：任何拿到它的人都能查看和修改你的網站。"
+  },
+  "syncStopHere": {
+    "message": "在這個瀏覽器停止"
+  },
+  "syncStopAll": {
+    "message": "全部停止並刪除"
+  },
+  "confirmSyncStopAll": {
+    "message": "在所有瀏覽器上停止瀏覽器之間的同步？nexuscortex.dev 上的清單會被刪除，其他瀏覽器下次開啟新分頁時也會停止。每個瀏覽器都保留自己的網站。"
+  },
+  "syncStopped": {
+    "message": "已停止。這個瀏覽器保留自己的網站。"
+  },
+  "syncCodeOn": {
+    "message": "這個瀏覽器現在用你的同步碼同步了。"
+  },
+  "syncCodeInvalid": {
+    "message": "這不是同步碼。同步碼有 25 個字母和數字，例如 XXXXX-XXXXX-XXXXX-XXXXX-XXXXX。"
+  },
+  "syncCodeUnknown": {
+    "message": "沒有用這個同步碼同步的網站清單。請對照它來源的那個瀏覽器檢查一下。"
+  },
+  "confirmSyncCode": {
+    "message": "用這個連結裡的同步碼同步這個瀏覽器？用它同步的網站會加到你的網站裡，拿到同步碼的人也能看到你的網站。只有當這是你自己的同步碼時才繼續。"
+  },
+  "jump": {
+    "message": "跳轉"
+  },
+  "jumpHint": {
+    "message": "在位址列輸入 z 和空格，再輸入網站地址或標題裡的幾個詞，按回車直接開啟。"
+  },
+  "jumpHistory": {
+    "message": "同時在瀏覽記錄中查詢"
+  },
+  "jumpHistoryHint": {
+    "message": "Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。"
+  },
+  "jumpHistoryAgain": {
+    "message": "儲存時「$1」是開啟的。瀏覽器要求每台電腦單獨授權，請在設定中重新開啟。"
+  },
+  "jumpSearch": {
+    "message": "在網上搜索「$1」"
+  },
+  "jumpType": {
+    "message": "輸入網站地址或標題裡的幾個詞"
+  },
+  "backups": {
+    "message": "備份"
+  },
+  "backupsHint": {
+    "message": "每天第一次修改前，Tabdial 會在這台電腦上儲存一份網站副本。"
+  },
+  "backupsKept": {
+    "message": "保留最近 $1 份；最新 $2 份以外的副本只保留網站，不保留縮圖。"
+  },
+  "noCopies": {
+    "message": "還沒有副本。下次你做出更改時會生成第一份。"
+  },
+  "beforeRestore": {
+    "message": "上次恢復之前"
+  },
+  "dialsInGroups": {
+    "message": "$2，共 $1"
+  },
+  "restore": {
+    "message": "恢復"
+  },
+  "restoreCopy": {
+    "message": "恢復 $1 的副本"
+  },
+  "restoreBefore": {
+    "message": "恢復上次恢復之前的網站"
+  },
+  "confirmRestoreCopy": {
+    "message": "用 $1 的副本替換當前的網站？當前的網站會被保留，你可以在這裡復原。"
+  },
+  "confirmRestoreBefore": {
+    "message": "用上次恢復之前的網站替換當前的網站？當前的網站會被保留，你可以在這裡復原。"
+  },
+  "restoredCopy": {
+    "message": "已恢復 $1 的副本。"
+  },
+  "restoredBefore": {
+    "message": "已恢復上次恢復之前的網站。"
+  },
+  "copyGone": {
+    "message": "該副本已不存在。"
+  },
+  "unlockPitch": {
+    "message": "用 AI 把分組中的網站整理到合適的分組、建立團隊與同事共享分組，並支持 Tabdial 的開發。"
+  },
+  "unlockTerms": {
+    "message": "一次性付費 $$9，無需訂閱。不滿意？30 天內發郵件給我們即可全額退款。"
+  },
+  "unlockFor": {
+    "message": "$$9 解鎖"
+  },
+  "terms": {
+    "message": "條款"
+  },
+  "alreadyPaid": {
+    "message": "我已付款"
+  },
+  "alreadyPaidHint": {
+    "message": "開啟了 Chrome 同步的其他電腦會自動解鎖。在其他地方，用你備份到的那個 Google 帳號登入即可。"
+  },
+  "signInGoogle": {
+    "message": "使用 Google 帳號登入"
+  },
+  "licenseHint": {
+    "message": "或者輸入付款後頁面上顯示的許可證金鑰："
+  },
+  "licenseKey": {
+    "message": "許可證金鑰"
+  },
+  "unlock": {
+    "message": "解鎖"
+  },
+  "unlocked": {
+    "message": "Tabdial 已解鎖，謝謝支援！"
+  },
+  "paymentServiceError": {
+    "message": "支付服務返回了 $1，請稍後再試。"
+  },
+  "driveBackup": {
+    "message": "Google Drive 備份"
+  },
+  "driveIntro": {
+    "message": "每天一次，所有內容（包括縮圖和設定）都會儲存到你 Google Drive 中的一個檔案裡。Tabdial 只能看到它自己在那裡建立的檔案。"
+  },
+  "driveFound": {
+    "message": "你的 Drive 中已有一份 $1 的 Tabdial 備份。恢復它可以把其中的網站和縮圖帶到這裡；也可以立即備份，用這台電腦的資料替換它。"
+  },
+  "driveFailed": {
+    "message": "正在備份到 $1。上次備份失敗：$2"
+  },
+  "driveDaily": {
+    "message": "每天備份到 $1。"
+  },
+  "driveDailyLast": {
+    "message": "每天備份到 $1。上次備份：$2。"
+  },
+  "driveConnect": {
+    "message": "連線 Google Drive"
+  },
+  "driveReconnect": {
+    "message": "重新連線 Google Drive"
+  },
+  "driveNow": {
+    "message": "立即備份"
+  },
+  "driveRestore": {
+    "message": "從 Drive 恢復"
+  },
+  "driveDisconnect": {
+    "message": "斷開連線"
+  },
+  "driveConnected": {
+    "message": "Google Drive 已連線。"
+  },
+  "accountNotPaid": {
+    "message": "這個 Google 帳號還沒有解鎖 Tabdial。請先在付款的那臺電腦上用這個帳號連線一次 Google Drive，或者輸入付款後頁面上顯示的許可證金鑰。"
+  },
+  "driveBackedUp": {
+    "message": "已備份到 Google Drive。"
+  },
+  "driveDisconnected": {
+    "message": "Google Drive 已斷開連線。"
+  },
+  "driveRestored": {
+    "message": "已從 Google Drive 恢復 $1、$2。"
+  },
+  "confirmDriveRestore": {
+    "message": "從 Google Drive 備份中新增這裡缺少的網站和縮圖，並使用備份中的背景和佈局？"
+  },
+  "confirmDriveDisconnect": {
+    "message": "停止備份到 Google Drive？備份檔案會保留在你的 Drive 中。"
+  },
+  "driveNotConnected": {
+    "message": "未連線 Google Drive。"
+  },
+  "noDriveBackup": {
+    "message": "你的 Google Drive 中還沒有 Tabdial 備份。"
+  },
+  "driveSignInAgain": {
+    "message": "Google 需要你重新登入。"
+  },
+  "driveAnswered": {
+    "message": "Google Drive 返回了 $1，請稍後再試。"
+  },
+  "webdavBackup": {
+    "message": "WebDAV 備份"
+  },
+  "webdavIntro": {
+    "message": "每天一次，所有內容（包含縮圖與設定）都會儲存到你自己的 WebDAV 空間（堅果雲、Nextcloud、NAS 等）。帳號密碼只會保存在這台電腦上。"
+  },
+  "webdavUrl": {
+    "message": "WebDAV 伺服器網址"
+  },
+  "webdavUsername": {
+    "message": "使用者名稱"
+  },
+  "webdavPassword": {
+    "message": "密碼"
+  },
+  "webdavConnect": {
+    "message": "連接 WebDAV"
+  },
+  "webdavRestore": {
+    "message": "從 WebDAV 恢復"
+  },
+  "webdavFound": {
+    "message": "你的 WebDAV 資料夾中已有一份 $1 的 Tabdial 備份。恢復它可以將其中的網站與縮圖帶到這裡；也可以立即備份，用這台電腦的資料取代它。"
+  },
+  "webdavConnected": {
+    "message": "WebDAV 已連接。"
+  },
+  "webdavBackedUp": {
+    "message": "已備份到 WebDAV。"
+  },
+  "webdavRestored": {
+    "message": "已從 WebDAV 恢復 $1、$2。"
+  },
+  "webdavDisconnected": {
+    "message": "WebDAV 已中斷連接。"
+  },
+  "confirmWebDavRestore": {
+    "message": "從 WebDAV 備份中加入這裡缺少的網站與縮圖，並套用備份中的背景與版面配置？"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "停止備份到 WebDAV？這台電腦上的帳號密碼會被清除，備份檔案會保留在你的伺服器中。"
+  },
+  "webdavUrlInvalid": {
+    "message": "請輸入有效的 http:// 或 https:// WebDAV 網址。"
+  },
+  "webdavAuthFailed": {
+    "message": "驗證失敗（請檢查使用者名稱與應用程式密碼）。"
+  },
+  "webdavNotConnected": {
+    "message": "未連接 WebDAV。"
+  },
+  "noWebDavBackup": {
+    "message": "這個 WebDAV 網址還沒有 Tabdial 備份。"
+  },
+  "webdavAnswered": {
+    "message": "WebDAV 伺服器回傳了 $1，請稍後再試。"
+  },
+  "webdavPermissionMissing": {
+    "message": "此 WebDAV 伺服器的存取權限已被撤銷，請重新連接並授權。"
+  },
+  "googleUnreachable": {
+    "message": "無法連線到 Google（$1）。Tabdial 稍後會自動重試。"
+  },
+  "signInUnfinished": {
+    "message": "Google 登入未完成：$1"
+  },
+  "signInFailed": {
+    "message": "Google 登入失敗（$1）。"
+  },
+  "noAccess": {
+    "message": "無訪問許可權"
+  },
+  "yourData": {
+    "message": "你的資料"
+  },
+  "yourDataHint": {
+    "message": "匯出檔案，可以自己保留一份副本（包括縮圖），也可以遷移到其他瀏覽器。"
+  },
+  "export": {
+    "message": "匯出"
+  },
+  "importFile": {
+    "message": "匯入檔案"
+  },
+  "addMostVisited": {
+    "message": "新增最常訪問的網站"
+  },
+  "importFormatsHint": {
+    "message": "支援匯入 Tabdial 檔案，以及 Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial 的匯出檔案，以及 Toby 匯出的 JSON 檔案、Infinity New Tab 的備份檔案和瀏覽器匯出的書籤（HTML 檔案）。"
+  },
+  "guides": {
+    "message": "分步指南："
+  },
+  "fvdPaste": {
+    "message": "從 FVD Speed Dial 遷移？貼上它匯出的文本"
+  },
+  "pastedText": {
+    "message": "貼上匯出的文本"
+  },
+  "importPasted": {
+    "message": "匯入貼上的文本"
+  },
+  "importedAndRestored": {
+    "message": "已匯入 $1，並恢復了 $2。"
+  },
+  "imported": {
+    "message": "已匯入 $1。"
+  },
+  "restoredThumbnails": {
+    "message": "已恢復 $1。"
+  },
+  "nothingToImport": {
+    "message": "沒有可匯入的新內容：這些網站已經在這裡了。"
+  },
+  "importUnknown": {
+    "message": "Tabdial 無法讀取這個檔案的格式。"
+  },
+  "importEncrypted": {
+    "message": "這個 Group Speed Dial 備份已加密。請在 Group Speed Dial 中關閉加密，重新匯出後再匯入。"
+  },
+  "addedSites": {
+    "message": "已新增 $1。"
+  },
+  "mostVisitedAlreadyHere": {
+    "message": "你最常訪問的網站已經都在這裡了。"
+  },
+  "mostVisitedFailed": {
+    "message": "無法新增你最常訪問的網站：$1"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "howToUse": {
+    "message": "Tabdial 使用指南"
+  },
+  "webBase": {
+    "message": "https://nexuscortex.dev/tabdial/zh-cn/"
+  },
+  "sortGroup": {
+    "message": "整理這個分組"
+  },
+  "sortHeading": {
+    "message": "整理「$1」"
+  },
+  "sortAbout": {
+    "message": "Tabdial 可以為「$2」中的 $1 推薦更合適的分組。為此，它會把這些網站的域名（如 example.com）和標題，以及你其他分組的名稱和其中幾個網站的域名，傳送到 nexuscortex.dev，再由美國的 AI 服務 TypeSafe 給出建議。我們不儲存這些內容。你確認之前，不會移動任何網站。"
+  },
+  "sortContinue": {
+    "message": "繼續"
+  },
+  "sortWaiting": {
+    "message": "正在獲取建議…"
+  },
+  "sortReview": {
+    "message": "這些網站似乎更適合放在其他分組。不想移動的請取消勾選。"
+  },
+  "sortApply": {
+    "message": "移動"
+  },
+  "sortNothing": {
+    "message": "沒有建議：這些網站都沒有明顯更適合的其他分組。"
+  },
+  "sortFailed": {
+    "message": "這次整理沒有成功。請檢查網路連線，一分鐘後再試。"
+  },
+  "teamUnreachable": {
+    "message": "無法連線到 nexuscortex.dev。請檢查網路連線後重試。"
+  },
+  "teamServiceError": {
+    "message": "nexuscortex.dev 返回了 $1，請一分鐘後再試。"
+  },
+  "teamLinkInvalid": {
+    "message": "這不是 Tabdial 邀請連結。邀請連結以 https://nexuscortex.dev/tabdial/join/# 開頭。"
+  },
+  "teamLinkGone": {
+    "message": "這個邀請連結已失效。請向團隊管理員索取新的連結。"
+  },
+  "teamNotMember": {
+    "message": "你已不在這個團隊中。"
+  },
+  "teamNotAdmin": {
+    "message": "只有團隊管理員才能執行此操作。"
+  },
+  "teamFrozen": {
+    "message": "這個團隊已被凍結：建立它時使用的解鎖已退款，因此任何人都無法修改它的團隊分組。在建立該團隊的瀏覽器中重新購買解鎖即可解凍。"
+  },
+  "teamLastAdmin": {
+    "message": "團隊至少需要一位管理員。請先把其他人設為管理員，或者刪除團隊。"
+  },
+  "teamNeedsUnlock": {
+    "message": "解鎖後即可建立團隊。加入團隊免費。"
+  },
+  "teamConflict": {
+    "message": "另一位管理員剛剛修改了 $1。現在顯示的是對方的版本，請重新進行你的修改。"
+  },
+  "teams": {
+    "message": "團隊"
+  },
+  "teamsHint": {
+    "message": "讓團隊使用相同的網站。團隊分組會顯示在每個人的新分頁上，位於他們自己的分組旁邊，只有團隊管理員可以修改。加入免費，無需帳號。團隊分組加密儲存在 nexuscortex.dev 上，金鑰只包含在團隊的邀請連結中，所以我們無法讀取。團隊網站的縮圖也會共享：管理員設定的圖片（包括頁面截圖），所有成員都能看到。"
+  },
+  "inviteLink": {
+    "message": "邀請連結"
+  },
+  "joinTeam": {
+    "message": "加入"
+  },
+  "createTeam": {
+    "message": "建立團隊"
+  },
+  "createTeamHint": {
+    "message": "你將成為它的第一位管理員。然後在團隊群聊中分享它的邀請連結。"
+  },
+  "teamName": {
+    "message": "團隊名稱"
+  },
+  "yourName": {
+    "message": "你的名字"
+  },
+  "yourNameHint": {
+    "message": "團隊管理員會看到這個名字。"
+  },
+  "create": {
+    "message": "建立"
+  },
+  "teamCreated": {
+    "message": "$1 已建立，並附帶第一個團隊分組。請把下方的邀請連結分享給你的團隊。"
+  },
+  "teamAdmin": {
+    "message": "管理員"
+  },
+  "teamMember": {
+    "message": "成員"
+  },
+  "nTeamGroups_one": {
+    "message": "$1 個團隊分組"
+  },
+  "nTeamGroups_other": {
+    "message": "$1 個團隊分組"
+  },
+  "membersAndLink": {
+    "message": "邀請連結和成員"
+  },
+  "dailyCopies": {
+    "message": "每日副本"
+  },
+  "leaveTeam": {
+    "message": "退出"
+  },
+  "deleteTeam": {
+    "message": "刪除團隊"
+  },
+  "confirmLeaveTeam": {
+    "message": "退出 $1？它的團隊分組將從你的新分頁上移除。你複製到自己分組中的網站會保留。"
+  },
+  "leftTeam": {
+    "message": "你已退出 $1。"
+  },
+  "confirmDeleteTeam": {
+    "message": "為所有人刪除 $1？它的團隊分組會從每位成員的新分頁上消失，且無法復原。"
+  },
+  "deletedTeam": {
+    "message": "$1 已刪除。"
+  },
+  "copyInviteLink": {
+    "message": "複製"
+  },
+  "inviteLinkCopied": {
+    "message": "邀請連結已複製。請只在團隊內分享：任何拿到它的人都能加入並看到團隊分組。"
+  },
+  "replaceLink": {
+    "message": "更換連結"
+  },
+  "confirmReplaceLink": {
+    "message": "更換邀請連結？舊連結將失效。已在團隊中的成員不受影響。"
+  },
+  "linkReplaced": {
+    "message": "邀請連結已更換。分享新連結來邀請他人。"
+  },
+  "memberJoined": {
+    "message": "$1 加入"
+  },
+  "you": {
+    "message": "你"
+  },
+  "makeAdmin": {
+    "message": "設為管理員"
+  },
+  "makeMember": {
+    "message": "設為成員"
+  },
+  "removeMember": {
+    "message": "移除"
+  },
+  "confirmRemoveMember": {
+    "message": "將 $1 移出團隊？邀請連結也會同時更換，對方無法再用舊連結回來。"
+  },
+  "memberRemoved": {
+    "message": "已移除 $1，邀請連結也已更換：請把新連結分享給你的團隊。"
+  },
+  "teamCopiesHint": {
+    "message": "每天第一次修改前的團隊分組，保留 30 天。恢復到其中一份會為所有人更改團隊分組。"
+  },
+  "noTeamCopies": {
+    "message": "還沒有副本：每天第一次修改時會儲存一份。"
+  },
+  "confirmRestoreTeamCopy": {
+    "message": "為所有人把 $2 的團隊分組恢復到 $1 的狀態？"
+  },
+  "teamCopyRestored": {
+    "message": "團隊分組已恢復到 $1 的狀態。成員下次開啟新分頁時就會看到。"
+  },
+  "joinHeading": {
+    "message": "加入 $1？"
+  },
+  "joinHint": {
+    "message": "它的團隊分組會顯示在你自己的分組旁邊，只有它的管理員可以修改。加入免費，無需帳號。"
+  },
+  "alreadyInTeam": {
+    "message": "你已在 $1 中。"
+  },
+  "joinedTeam": {
+    "message": "你已加入 $1。它的團隊分組位於你自己的分組之後。"
+  },
+  "teamMark": {
+    "message": "$1 的團隊分組"
+  },
+  "teamGroupMember": {
+    "message": "$1 的團隊分組。只有它的管理員可以修改；可以用網站上的複製按鈕把網站複製到你自己的分組。"
+  },
+  "teamGroupAdmin": {
+    "message": "$1 的團隊分組。你在這裡的修改會同步給團隊中的每個人：他們開啟新分頁時就能看到，最多會晚 5 分鐘。"
+  },
+  "teamGroupEmpty": {
+    "message": "這個團隊分組裡還沒有網站。"
+  },
+  "copyToMyGroup": {
+    "message": "複製到我的分組"
+  },
+  "copyNamed": {
+    "message": "將 $1 複製到我的分組"
+  },
+  "confirmDeleteTeamGroup": {
+    "message": "為 $2 的所有人刪除團隊分組「$1」？"
+  },
+  "moveLeft": {
+    "message": "左移"
+  },
+  "moveRight": {
+    "message": "右移"
+  },
+  "copyToTeam": {
+    "message": "複製到團隊 $1"
+  },
+  "groupFor": {
+    "message": "歸屬"
+  },
+  "onlyMe": {
+    "message": "僅自己"
+  },
+  "bookmarksAndHistory": {
+    "message": "書籤和瀏覽記錄"
+  },
+  "bookmarks": {
+    "message": "書籤"
+  },
+  "history": {
+    "message": "瀏覽記錄"
+  },
+  "bookmarksAllow": {
+    "message": "在這裡查看瀏覽器的書籤，可以直接開啟，也可以新增為網站。Tabdial 只在這台電腦上讀取書籤，不會發送到任何地方。"
+  },
+  "historyAllow": {
+    "message": "在這裡查看本週訪問過的網頁，可以直接開啟，也可以新增為網站。跳轉也會同時在瀏覽記錄中查詢。Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。"
+  },
+  "allow": {
+    "message": "允許"
+  },
+  "bookmarksOff": {
+    "message": "不再讀取書籤"
+  },
+  "historyOff": {
+    "message": "不再讀取瀏覽記錄（跳轉也一樣）"
+  },
+  "addTo": {
+    "message": "新增到「$1」"
+  },
+  "drawerEmpty": {
+    "message": "這裡還沒有內容。"
+  },
+  "drawerSearch": {
+    "message": "搜尋書籤和瀏覽記錄"
+  },
+  "notes": {
+    "message": "筆記"
+  },
+  "newNote": {
+    "message": "新建筆記"
+  },
+  "notePlaceholder": {
+    "message": "隨手寫點什麼，會自動儲存。"
+  },
+  "formatting": {
+    "message": "格式"
+  },
+  "bold": {
+    "message": "粗體"
+  },
+  "italic": {
+    "message": "斜體"
+  },
+  "underline": {
+    "message": "下劃線"
+  },
+  "strikethrough": {
+    "message": "刪除線"
+  },
+  "heading": {
+    "message": "標題"
+  },
+  "subheading": {
+    "message": "小標題"
+  },
+  "bulletList": {
+    "message": "項目符號清單"
+  },
+  "numberedList": {
+    "message": "編號清單"
+  },
+  "checklist": {
+    "message": "待辦清單"
+  },
+  "quote": {
+    "message": "引用"
+  },
+  "textColor": {
+    "message": "文字顏色"
+  },
+  "highlight": {
+    "message": "醒目提示"
+  },
+  "link": {
+    "message": "連結"
+  },
+  "table": {
+    "message": "表格"
+  },
+  "picture": {
+    "message": "圖片"
+  },
+  "clearFormatting": {
+    "message": "清除格式"
+  },
+  "addRow": {
+    "message": "+ 行"
+  },
+  "addColumn": {
+    "message": "+ 列"
+  },
+  "deleteRow": {
+    "message": "− 行"
+  },
+  "deleteColumn": {
+    "message": "− 列"
+  },
+  "deleteNote": {
+    "message": "刪除筆記"
+  },
+  "dragToMove": {
+    "message": "拖曳以移動"
+  },
+  "todos": {
+    "message": "待辦"
+  },
+  "hideTodos": {
+    "message": "隱藏待辦"
+  },
+  "addTodo": {
+    "message": "新增待辦"
+  },
+  "doneTodos": {
+    "message": "已完成（$1）"
+  },
+  "clearDone": {
+    "message": "清除已完成"
+  },
+  "confirmClearDone": {
+    "message": "刪除所有已完成的待辦？"
+  },
+  "deleteTodo": {
+    "message": "刪除待辦"
+  },
+  "dueDate": {
+    "message": "截止時間"
+  },
+  "dueTime": {
+    "message": "時間"
+  },
+  "dueNextWeek": {
+    "message": "下週一"
+  },
+  "duePick": {
+    "message": "選日期"
+  },
+  "dueAddTime": {
+    "message": "加時間"
+  },
+  "todoOverdue": {
+    "message": "已過期"
+  },
+  "todoLater": {
+    "message": "以後"
+  },
+  "todoNoDate": {
+    "message": "無日期"
+  },
+  "dueHint": {
+    "message": "到時 Tabdial 會彈出通知提醒你（瀏覽器需開著）。"
+  },
+  "removeDue": {
+    "message": "刪除截止時間"
+  },
+  "todosTooLong": {
+    "message": "待辦太多，瀏覽器同步裝不下。用同步碼可以全部同步。"
+  },
+  "importedTodos": {
+    "message": "待辦也一起匯入了：$1（右上角的待辦按鈕）。"
+  },
+  "nTodos_one": {
+    "message": "$1 條待辦"
+  },
+  "nTodos_other": {
+    "message": "$1 條待辦"
+  },
+  "confirmDeleteNote": {
+    "message": "刪除這條筆記？"
+  },
+  "linkAddress": {
+    "message": "連結地址"
+  },
+  "noteSaved": {
+    "message": "已儲存"
+  },
+  "notesTooLong": {
+    "message": "筆記太長，瀏覽器同步裝不下。用同步碼可以全部同步。"
+  },
+  "importedNotes": {
+    "message": "筆記也一起匯入了：$1（在右上角）。"
+  },
+  "nNotes_one": {
+    "message": "$1 條筆記"
+  },
+  "nNotes_other": {
+    "message": "$1 條筆記"
+  },
+  "picturesFull": {
+    "message": "筆記和圖片的空間已滿：新的內容只存在這台電腦上。刪掉一些筆記、圖片或縮圖後會恢復同步。"
+  },
+  "syncUsageBrowser": {
+    "message": "瀏覽器同步：已用 $1，共 $2（筆記裡的圖片不經過它）。"
+  },
+  "syncUsageCode": {
+    "message": "同步碼空間：網站清單已用 $1，筆記和圖片 $2 / $3。"
+  },
+  "select": {
+    "message": "選擇"
+  },
+  "selectHint": {
+    "message": "選擇多個來刪除或移動"
+  },
+  "selectAll": {
+    "message": "全選"
+  },
+  "selectNone": {
+    "message": "全不選"
+  },
+  "nItems_one": {
+    "message": "$1 項"
+  },
+  "nItems_other": {
+    "message": "$1 項"
+  },
+  "nSelected_one": {
+    "message": "已選 $1 項"
+  },
+  "nSelected_other": {
+    "message": "已選 $1 項"
+  },
+  "moveTo": {
+    "message": "移到…"
+  },
+  "newGroupDots": {
+    "message": "新分組…"
+  },
+  "putInFolder": {
+    "message": "放進資料夾…"
+  },
+  "takeOutOfFolder": {
+    "message": "移出資料夾"
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "deletedItems": {
+    "message": "已刪除 $1。"
+  },
+  "deletedNamed": {
+    "message": "已刪除「$1」。"
+  },
+  "movedItems": {
+    "message": "已將 $1 移到「$2」。"
+  },
+  "keptItems": {
+    "message": "「$2」中已有，留在原處：$1。"
+  },
+  "putIntoFolder": {
+    "message": "已將 $1 放進「$2」。"
+  },
+  "tookOutOfFolder": {
+    "message": "已將 $1 移出「$2」。"
+  },
+  "installedTitle": {
+    "message": "Tabdial 已安裝"
+  },
+  "installedText": {
+    "message": "以後開啟新分頁（按 $1）看到的就是 Tabdial，首頁不變。"
+  },
+  "installedAskTitle": {
+    "message": "瀏覽器問要不要改回去時"
+  },
+  "chromeAskTitle": {
+    "message": "要改回 Google 嗎？",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "保留",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "還原設定",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "保留變更",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "還原設定",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "保留變更",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "第一次開啟新分頁時，瀏覽器會詢問是否保留這個頁面。請按一下「$1」，選「$2」會關閉 Tabdial。",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "第一次開啟新分頁時，瀏覽器會詢問是否保留這個頁面。請按一下「$1」。",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "如果 Edge 提示已關閉 Tabdial，請按一下「$1」。",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "開啟",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "按這個",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "會關閉 Tabdial",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "先從你最常訪問的網站開始，開啟第一個新分頁時它們就已經準備好了。",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "沒有新增任何網站：Tabdial 需要你的授權才能讀取最常訪問的網站。",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "瀏覽器裡還沒有最常訪問的網站。",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "開啟新分頁"
+  },
+  "installedPrivateTitle": {
+    "message": "隱私視窗"
+  },
+  "installedPrivateText": {
+    "message": "Firefox 的附加元件要經你允許才會在隱私視窗中執行：about:addons > Tabdial >「於隱私視窗中執行」>「允許」。如果 Firefox 設定為「不保留歷史記錄」，所有視窗都是隱私視窗。"
+  },
+  "textDirection": {
+    "message": "ltr"
+  },
+  "bgDaily": {
+    "message": "每日圖片（維基共享資源）"
+  },
+  "showWeather": {
+    "message": "顯示天氣"
+  },
+  "placePlaceholder": {
+    "message": "城市或鄉鎮"
+  },
+  "placeFind": {
+    "message": "搜尋"
+  },
+  "placeNow": {
+    "message": "$1 的天氣"
+  },
+  "placeNone": {
+    "message": "搜尋你所在的城市或鄉鎮，然後選取它。"
+  },
+  "placeSearching": {
+    "message": "正在搜尋…"
+  },
+  "placeNotFound": {
+    "message": "找不到這個名稱的地方。"
+  },
+  "placeFailed": {
+    "message": "搜尋沒有成功。請檢查網路後再試一次。"
+  },
+  "tempUnit": {
+    "message": "溫度"
+  },
+  "tempUnitAuto": {
+    "message": "自動"
+  },
+  "weatherHint": {
+    "message": "你輸入的文字，以及之後地點的位置，會傳給 nexuscortex.dev，由它詢問 OpenStreetMap 和 MET Norway。不會附上你的其他資訊。"
+  },
+  "weatherBy": {
+    "message": "預報來自 MET Norway（yr.no）"
+  },
+  "photoBy": {
+    "message": "作者：$1"
+  },
+  "bgLiveClouds": {
+    "message": "沙漠上的雲"
+  },
+  "bgLiveSky": {
+    "message": "飄動的雲"
+  },
+  "bgLiveOcean": {
+    "message": "暴風中的海"
+  },
+  "bgLiveBeach": {
+    "message": "黑沙灘上的浪"
+  },
+  "bgLiveFalls": {
+    "message": "瀑布"
+  },
+  "bgLiveAurora": {
+    "message": "北極光"
+  },
+  "liveHint": {
+    "message": "動態背景：只下載一次，之後從這台電腦播放。會稍微多耗一點電。"
+  },
+  "bgLoading": {
+    "message": "正在載入動態背景"
+  },
+  "uploadVideo": {
+    "message": "你自己的影片"
+  },
+  "videoTooBig": {
+    "message": "影片太大了，請選 60 MB 以內的。"
+  },
+  "videoUnreadable": {
+    "message": "這個影片在這裡無法播放，試試 MP4 或 WebM 檔案。"
+  },
+  "liveFailed": {
+    "message": "無法下載動態背景，請檢查網路後重新選擇。"
+  },
+  "extensions": {
+    "message": "擴充功能"
+  },
+  "extensionsAllow": {
+    "message": "要在這裡列出你的其他擴充功能，並能開關、開啟它們的選項或移除它們，Tabdial 需要你允許它管理擴充功能。清單只留在這台電腦上。"
+  },
+  "extensionsOff": {
+    "message": "停止管理擴充功能"
+  },
+  "extensionOptions": {
+    "message": "選項"
+  },
+  "extensionOn": {
+    "message": "已開啟"
+  },
+  "extensionOff": {
+    "message": "已關閉"
+  },
+  "extensionSwitch": {
+    "message": "開啟或關閉"
+  },
+  "extensionRemove": {
+    "message": "移除"
+  },
+  "extensionTheme": {
+    "message": "佈景主題"
+  },
+  "rateLater": {
+    "message": "稍後再說",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "開啟天氣"
+  },
+  "catWork": {
+    "message": "工作",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "開發",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "影片",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "社交",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "新聞",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "購物",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "金融",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "閱讀",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "免費預覽"
+  },
+  "sortPreviewNote": {
+    "message": "當分組中的網站超過 30 個時，免費預覽只會查看前 30 個。"
+  },
+  "sortSingleNote": {
+    "message": "目前只有一個分組時，Tabdial 會改為依常見主題建議新增分組。"
+  },
+  "sortPreviewReview": {
+    "message": "這是整理功能給出的建議。解鎖後即可一鍵套用。"
+  },
+  "sortPreviewUsed": {
+    "message": "本週的免費預覽次數已用完。解鎖後可隨時整理。"
+  },
+  "sortReviewCategories": {
+    "message": "這些網站似乎適合以下新分組。不想移動的網站請取消勾選。"
+  },
+  "sortNothingCategories": {
+    "message": "沒有建議：這些網站都不太適合任何主題分組。"
+  },
+  "popupCantAdd": {
+    "message": "無法將這個頁面新增為網站。請先開啟一個網頁，再按一下 Tabdial。"
+  },
+  "popupOpenTabdial": {
+    "message": "開啟 Tabdial"
+  },
+  "popupAdded": {
+    "message": "已新增到 $1",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "未解鎖時，每週可預覽兩次整理功能。"
+  },
+  "noteSearch": {
+    "message": "搜尋筆記"
+  },
+  "notesNoMatch": {
+    "message": "沒有相符的筆記。"
+  },
+  "pinNote": {
+    "message": "釘選筆記"
+  },
+  "unpinNote": {
+    "message": "取消釘選"
+  },
+  "dueRepeat": {
+    "message": "重複"
+  },
+  "repeatNone": {
+    "message": "不重複"
+  },
+  "repeatDaily": {
+    "message": "每天"
+  },
+  "repeatWeekly": {
+    "message": "每週"
+  },
+  "repeatMonthly": {
+    "message": "每月"
+  },
+  "todoRepeated": {
+    "message": "已順延至下次到期（$1）。"
+  },
+  "extensionsFirefoxNote": {
+    "message": "Firefox 僅允許 Tabdial 在此切換佈景主題。若要啟用、停用或移除其他擴充功能，請開啟 about:addons。"
+  },
+  "sortIncludeFolders": {
+    "message": "同時整理資料夾中的撥號"
+  },
+  "sortAllowNew": {
+    "message": "沒有合適群組時建議新增群組"
+  },
+  "dialStyle": {
+    "message": "網站樣式"
+  },
+  "dialStyleCard": {
+    "message": "卡片"
+  },
+  "dialStyleIcon": {
+    "message": "圖示"
+  },
+  "bgDim": {
+    "message": "背景暗度"
+  },
+  "bgBlur": {
+    "message": "背景模糊"
+  },
+  "cardOpacity": {
+    "message": "卡片不透明度"
+  },
+  "zenModeHint": {
+    "message": "退出禪模式（Esc）"
+  },
+  "customIcon": {
+    "message": "文字或 Emoji 圖示"
+  },
+  "customIconPlaceholder": {
+    "message": "2 個字或 Emoji"
+  },
+  "customIconApply": {
+    "message": "套用圖示"
+  },
+  "popupAdd": {
+    "message": "新增"
+  },
+  "popupUpdate": {
+    "message": "更新"
+  },
+  "popupUpdated": {
+    "message": "已在 $1 中更新"
+  },
+  "popupAlreadyInGroup": {
+    "message": "此網址已存在於此分組中，儲存後會更新原有網站。"
+  },
+  "popupFolderName": {
+    "message": "資料夾名稱"
+  },
+  "popupCapture": {
+    "message": "擷取頁面預覽圖"
+  },
+  "ctxAddPage": {
+    "message": "將頁面新增到 Tabdial"
+  },
+  "ctxAddLink": {
+    "message": "將連結新增到 Tabdial"
+  },
+  "bookmarksImportButton": {
+    "message": "匯入瀏覽器書籤"
+  },
+  "bookmarksImportTitle": {
+    "message": "匯入書籤資料夾"
+  },
+  "bookmarksImportText": {
+    "message": "選擇要轉換成群組的書籤資料夾。巢狀資料夾會保留巢狀結構，已在群組中的網站會跳過。"
+  },
+  "bookmarksImportNoFolders": {
+    "message": "找不到包含網站的書籤資料夾。"
+  },
+  "bookmarksImportAction": {
+    "message": "匯入所選"
+  },
+  "bookmarksImportDenied": {
+    "message": "匯入書籤需要讀取書籤的權限。"
+  },
+  "bookmarksImportEmpty": {
+    "message": "這個資料夾沒有可匯入的網站。"
+  },
+  "bookmarksImportAsGroup": {
+    "message": "將資料夾匯入為群組"
+  },
+  "bookmarksImportDone": {
+    "message": "已從書籤匯入 $1。"
+  },
+  "tabs": {
+    "message": "分頁"
+  },
+  "tabsAllow": {
+    "message": "在這裡查看瀏覽器中開啟和最近關閉的分頁，可以切換過去或新增為網站。Tabdial 只在這台電腦上讀取，不會傳送到任何地方。"
+  },
+  "tabsOff": {
+    "message": "停止讀取分頁"
+  },
+  "tabsSaveWindow": {
+    "message": "將目前視窗的分頁存成群組"
+  },
+  "tabsOpen": {
+    "message": "已開啟的分頁"
+  },
+  "tabsRecentlyClosed": {
+    "message": "最近關閉"
+  },
+  "tabsClose": {
+    "message": "關閉分頁"
+  },
+  "tabsUntitled": {
+    "message": "無標題分頁"
+  },
+  "tabsSessionName": {
+    "message": "已儲存分頁 $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "目前視窗沒有開啟的網站。"
+  },
+  "tabsSessionSaved": {
+    "message": "已將 $1 儲存為「$2」。"
+  },
+  "webdavModeLabel": {
+    "message": "WebDAV 模式"
+  },
+  "webdavModeBackup": {
+    "message": "每日備份（保留 7 份）"
+  },
+  "webdavModeSync": {
+    "message": "自動雙向同步"
+  },
+  "webdavModeSaved": {
+    "message": "WebDAV 模式已儲存。"
+  },
+  "webdavBackups": {
+    "message": "註明日期的備份副本"
+  },
+  "webdavNoBackups": {
+    "message": "還沒有註明日期的備份副本。"
+  },
+  "webdavSyncNow": {
+    "message": "立即同步"
+  },
+  "webdavSyncReady": {
+    "message": "與 $1 雙向同步。"
+  },
+  "webdavSyncLast": {
+    "message": "上次同步：$1。"
+  },
+  "webdavSyncNever": {
+    "message": "尚未同步。"
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV 已是最新。"
+  },
+  "webdavSyncChanged": {
+    "message": "WebDAV 的變更已合併到此瀏覽器。"
+  },
+  "searchEngineKeyword": {
+    "message": "快捷前綴"
+  },
+  "searchEngineKeywordHint": {
+    "message": "可選快捷前綴，僅限字母和數字，例如 gh。"
+  },
+  "searchExtra": {
+    "message": "更多相符項目"
+  },
+  "wheelGroups": {
+    "message": "用滾輪切換分組"
+  },
+  "shortcuts": {
+    "message": "快捷鍵"
+  },
+  "shortcutFocusSearch": {
+    "message": "聚焦搜尋框"
+  },
+  "shortcutEngine": {
+    "message": "搜尋框有文字時循環切換搜尋引擎"
+  },
+  "shortcutWebSearch": {
+    "message": "直接搜尋網頁，而不是開啟網站"
+  },
+  "shortcutGroups": {
+    "message": "切換分組"
+  },
+  "shortcutPanels": {
+    "message": "開啟筆記、待辦或書籤和歷史記錄"
+  },
+  "shortcutZen": {
+    "message": "開啟或關閉禪模式"
+  },
+  "shortcutHelp": {
+    "message": "開啟此快捷鍵面板"
+  },
+  "shortcutEscape": {
+    "message": "關閉、清空或離開禪模式"
+  },
+  "collapseCard": {
+    "message": "摺疊卡片"
+  },
+  "expandCard": {
+    "message": "展開卡片"
+  },
+  "exportMarkdown": {
+    "message": "匯出 Markdown"
+  },
+  "stickyNote": {
+    "message": "固定到首頁"
+  },
+  "unpinSticky": {
+    "message": "從首頁移除"
+  },
+  "thumbsCapture": {
+    "message": "批次截取缺少的縮圖",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "在小型暫時視窗中逐一開啟缺少縮圖的網站，並儲存其首屏截圖。全程只在此瀏覽器中執行；網址和圖片絕不會離開本機。"
+  },
+  "thumbsProgress": {
+    "message": "正在截取縮圖：$1/$2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "已截取$1。",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "已取消截取。"
+  },
+  "thumbsFailedCount": {
+    "message": "部分縮圖未能截取。",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "截取失敗：$1"
+  },
+  "thumbsNone": {
+    "message": "沒有缺少的縮圖。"
+  },
+  "thumbsNoPermission": {
+    "message": "Tabdial 未獲得開啟這些網站進行截取的權限。"
+  },
+  "sharpIcons": {
+    "message": "取得高解析度圖示",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "向你的每個網站各請求一次它自帶的大圖示，並儲存在這個瀏覽器裡。瀏覽器會先詢問是否允許存取網站；Tabdial 只用它來取得圖示，完成後立即交還。不會向 nexuscortex.dev 傳送任何內容。"
+  },
+  "sharpIconsProgress": {
+    "message": "正在取得圖示：$1/$2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "高解析度圖示：$1/$2。",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "沒有需要更新的圖示了。"
+  },
+  "sharpIconsNoPermission": {
+    "message": "Tabdial 未獲得向這些網站請求圖示的權限。"
+  },
+  "sharpIconsTip": {
+    "message": "圖示有點模糊？Tabdial 可以向各網站取得它自帶的高解析度圖示。",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "還沒有圖片？開啟該網站後按一下工具列上的 Tabdial 按鈕，或前往「設定 › 你的資料」一次截取所有缺少的圖片。"
+  },
+  "lookPresets": {
+    "message": "風格預設"
+  },
+  "presetFrosted": {
+    "message": "霧面圖示"
+  },
+  "presetGlass": {
+    "message": "通透卡片"
+  },
+  "presetNight": {
+    "message": "暗夜專注"
+  },
+  "presetBoard": {
+    "message": "極簡看板"
+  },
+  "bgMeshDawn": {
+    "message": "晨曦漸層背景"
+  },
+  "bgMeshMist": {
+    "message": "薄霧漸層背景"
+  },
+  "bgMeshDusk": {
+    "message": "暮色漸層背景"
+  },
+  "bgMeshMidnight": {
+    "message": "午夜藍漸層背景"
+  },
+  "lookFineTune": {
+    "message": "精細調整"
+  },
+  "showAddTile": {
+    "message": "顯示「新增網站」格"
+  }
 }

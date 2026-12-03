@@ -1,488 +1,1884 @@
 {
-  "appName": { "message": "Tabdial – الاتصال السريع المرئي لعلامة التبويب الجديدة" },
-  "appDesc": { "message": "اتصال سريع لعلامة التبويب الجديدة: مواقعك في مجموعات ومجلدات، مع نسخة احتياطية يومية. بلا محتوى مموّل ولا حساب ولا اشتراك." },
-  "actionTitle": { "message": "إضافة هذه الصفحة إلى Tabdial" },
-  "tabTitle": { "message": "علامة تبويب جديدة" },
-  "groups": { "message": "المجموعات" },
-  "newGroup": { "message": "مجموعة جديدة" },
-  "renameGroup": { "message": "إعادة تسمية المجموعة" },
-  "renameHint": { "message": "انقر نقرًا مزدوجًا لإعادة التسمية، وانقر بزر الماوس الأيمن للمزيد" },
-  "settings": { "message": "الإعدادات" },
-  "speedDials": { "message": "المواقع" },
-  "defaultGroup": { "message": "الرئيسية" },
-  "importedGroup": { "message": "مستوردة" },
-  "importedPage": { "message": "الصفحة $1" },
-  "welcomeTitle": { "message": "مواقعك المفضلة على بُعد نقرة" },
-  "welcomeText": { "message": "ابدأ بالمواقع التي تزورها أكثر، أو أضف مواقعك، أو انقل مواقعك من أداة اتصال سريع أخرى." },
-  "emptyGroupTitle": { "message": "هذه المجموعة فارغة" },
-  "emptyGroupText": { "message": "أضف إليها مواقعك المفضلة، أو اسحب مواقع من مجموعة أخرى إلى علامة هذه المجموعة." },
-  "addYourMostVisited": { "message": "إضافة المواقع الأكثر زيارة" },
-  "addSite": { "message": "إضافة موقع" },
-  "importFromOther": { "message": "استيراد من أداة اتصال سريع أخرى" },
-  "addDial": { "message": "إضافة موقع" },
-  "editDial": { "message": "تعديل الموقع" },
-  "edit": { "message": "تعديل" },
-  "editNamed": { "message": "تعديل $1" },
-  "address": { "message": "العنوان" },
-  "addFromDrawer": { "message": "أو أضف من الإشارات المرجعية والسجل" },
-  "title": { "message": "العنوان الظاهر" },
-  "optional": { "message": "اختياري" },
-  "thumbnail": { "message": "صورة مصغّرة" },
-  "uploadImage": { "message": "تحميل صورة" },
-  "pasteImageLink": { "message": "…أو الصق رابط صورة" },
-  "imageLink": { "message": "رابط الصورة" },
-  "removeImage": { "message": "إزالة الصورة" },
-  "group": { "message": "المجموعة" },
-  "folder": { "message": "مجلد" },
-  "folderName": { "message": "اسم المجلد" },
-  "noFolder": { "message": "بلا مجلد" },
-  "newFolder": { "message": "مجلد جديد" },
-  "delete": { "message": "حذف" },
-  "cancel": { "message": "إلغاء" },
-  "save": { "message": "حفظ" },
-  "name": { "message": "الاسم" },
-  "deleteGroup": { "message": "حذف المجموعة" },
-  "confirmDeleteGroup": { "message": "هل تريد حذف \"$1\" وما فيها ($2)؟" },
-  "confirmDeleteEmptyGroup": { "message": "هل تريد حذف \"$1\"؟" },
-  "invalidUrl": { "message": "أدخل عنوان ويب، مثل example.com." },
-  "alreadyIn": { "message": "موجود بالفعل في \"$1\"." },
-  "imageUnreadable": { "message": "تعذّرت قراءة هذه الصورة." },
-  "saveFailed": { "message": "تعذّر حفظ التغيير: $1" },
-  "nDials_one": { "message": "$1 موقع" },
-  "nDials_other": { "message": "$1 موقع" },
-  "nDials_two": { "message": "$1 موقعان" },
-  "nDials_few": { "message": "$1 مواقع" },
-  "nDials_many": { "message": "$1 موقعًا" },
-  "nGroups_one": { "message": "$1 مجموعة" },
-  "nGroups_other": { "message": "$1 مجموعة" },
-  "nGroups_two": { "message": "$1 مجموعتان" },
-  "nGroups_few": { "message": "$1 مجموعات" },
-  "nGroups_many": { "message": "$1 مجموعةً" },
-  "nSites_one": { "message": "$1 موقع" },
-  "nSites_other": { "message": "$1 موقع" },
-  "nSites_two": { "message": "$1 موقعان" },
-  "nSites_few": { "message": "$1 مواقع" },
-  "nSites_many": { "message": "$1 موقعًا" },
-  "nThumbnails_one": { "message": "$1 صورة مصغّرة" },
-  "nThumbnails_other": { "message": "$1 صورة مصغّرة" },
-  "nThumbnails_two": { "message": "$1 صورتان مصغّرتان" },
-  "nThumbnails_few": { "message": "$1 صور مصغّرة" },
-  "nThumbnails_many": { "message": "$1 صورةً مصغّرة" },
-  "ratePrompt": { "message": "هل أعجبك Tabdial؟ تقييمك يساعد الآخرين على العثور عليه." },
-  "rateTabdial": { "message": "قيّم Tabdial" },
-  "close": { "message": "إغلاق" },
-  "background": { "message": "الخلفية" },
-  "appearance": { "message": "المظهر" },
-  "bgDefault": { "message": "الخلفية الافتراضية" },
-  "bgLavender": { "message": "خلفية بلون الخزامى" },
-  "bgMint": { "message": "خلفية بلون النعناع" },
-  "bgPeach": { "message": "خلفية بلون الخوخ" },
-  "bgOcean": { "message": "خلفية بلون المحيط" },
-  "bgNight": { "message": "خلفية ليلية" },
-  "bgLake": { "message": "صورة بحيرة جبلية" },
-  "bgSea": { "message": "صورة البحر" },
-  "bgFog": { "message": "صورة غابة ضبابية" },
-  "bgDunes": { "message": "صورة كثبان رملية" },
-  "bgAurora": { "message": "صورة الشفق القطبي" },
-  "bgStars": { "message": "صورة سماء مليئة بالنجوم" },
-  "bgSunset": { "message": "صورة غروب في الجبال" },
-  "bgForest": { "message": "صورة غابة صنوبر" },
-  "pickColor": { "message": "اختيار لون" },
-  "backgroundColor": { "message": "لون الخلفية" },
-  "uploadBackground": { "message": "تحميل صورة للخلفية" },
-  "dialsPerRow": { "message": "المواقع في كل صف" },
-  "searchPlaceholder": { "message": "ابحث في مواقعك أو على الويب" },
-  "searchNoMatch": { "message": "لا يوجد موقع مطابق. اضغط Enter للبحث على الويب." },
-  "showSearchBox": { "message": "إظهار مربع البحث" },
-  "dialSize": { "message": "حجم المربعات" },
-  "dialSpacing": { "message": "المسافة بينها" },
-  "roundCorners": { "message": "الزوايا المستديرة" },
-  "titleSize": { "message": "حجم العناوين" },
-  "showTitles": { "message": "إظهار عناوين المواقع" },
-  "font": { "message": "الخط" },
-  "fontHint": { "message": "خط مثبّت على هذا الكمبيوتر: اختر خطًا أو اكتب اسمه. اتركه فارغًا لاستخدام الخط الافتراضي." },
-  "theme": { "message": "السمة" },
-  "themeBrowser": { "message": "مثل المتصفح" },
-  "themeLight": { "message": "فاتحة" },
-  "themeDark": { "message": "داكنة" },
-  "layout": { "message": "التخطيط" },
-  "layoutGrid": { "message": "شبكة" },
-  "layoutBoard": { "message": "لوحة" },
-  "layoutHint": { "message": "اللوحة: كل مجلد في المجموعة بطاقة مفتوحة، والمواقع خارج المجلدات في بطاقة خاصة بها." },
-  "showAsIcons": { "message": "أيقونات" },
-  "showAsList": { "message": "قائمة" },
-  "openFolder": { "message": "فتح المجلد" },
-  "cardOptions": { "message": "خيارات $1" },
-  "sync": { "message": "المزامنة" },
-  "syncLabel": { "message": "نفس المواقع على أجهزة الكمبيوتر الأخرى" },
-  "syncHint": { "message": "تستخدم مزامنة المتصفح نفسه، فتعمل حيثما سجّلت الدخول إلى المتصفح نفسه مع تشغيل المزامنة. تتم مزامنة العناوين والعناوين الظاهرة والمجموعات ومظهر الصفحة، أما الصور المصغّرة والخلفية التي حمّلتها فتبقى على كل كمبيوتر." },
-  "syncTooLong": { "message": "مواقعك وملاحظاتك أطول من أن تتم مزامنتها، لذلك لا تتم مزامنتها الآن. احذف بعضها لتعود المزامنة." },
-  "syncUnreadable": { "message": "قائمة المواقع المتزامنة بتنسيق لا يفهمه Tabdial." },
-  "syncCodeHint": { "message": "مزامنة المتصفح تبقى داخله: مزامنة Chrome لا تصل أبدًا إلى Firefox. رمز المزامنة يُبقي المواقع نفسها في كل متصفحاتك. تُخزَّن قائمتك على nexuscortex.dev مشفّرة بهذا الرمز، فلا يمكننا قراءتها. مجاني وبلا حساب." },
-  "syncCodeNew": { "message": "المزامنة بين المتصفحات" },
-  "syncCodeHave": { "message": "لديك رمز مزامنة من متصفح آخر؟ أدخله هنا." },
-  "syncCode": { "message": "رمز المزامنة" },
-  "syncCodeUse": { "message": "استخدام هذا الرمز" },
-  "syncCodeOnHint": { "message": "تتم مزامنة مواقعك بين المتصفحات بهذا الرمز. في متصفح آخر، افتح إعدادات Tabdial وانتقل إلى المزامنة وأدخل الرمز، أو افتح الرابط هناك. أي شخص لديه الرمز يمكنه رؤية مواقعك وتغييرها، ولا يمكننا استعادته لك: احتفظ بنسخة منه في مكان آمن." },
-  "copyCode": { "message": "نسخ الرمز" },
-  "copyLink": { "message": "نسخ الرابط" },
-  "syncCopied": { "message": "تم النسخ. لا تعطه لأحد: أي شخص لديه يمكنه رؤية مواقعك وتغييرها." },
-  "syncStopHere": { "message": "الإيقاف في هذا المتصفح" },
-  "syncStopAll": { "message": "الإيقاف في كل مكان والحذف" },
-  "confirmSyncStopAll": { "message": "هل تريد إيقاف المزامنة بين المتصفحات في كل مكان؟ ستُحذف القائمة من nexuscortex.dev، وستتوقف متصفحاتك الأخرى عند فتح علامة تبويب جديدة في المرة القادمة. يحتفظ كل متصفح بمواقعه." },
-  "syncStopped": { "message": "تم الإيقاف. يحتفظ هذا المتصفح بمواقعه." },
-  "syncCodeOn": { "message": "يتزامن هذا المتصفح الآن برمز المزامنة الخاص بك." },
-  "syncCodeInvalid": { "message": "هذا ليس رمز مزامنة. يتكوّن رمز المزامنة من 25 حرفًا ورقمًا، مثل XXXXX-XXXXX-XXXXX-XXXXX-XXXXX." },
-  "syncCodeUnknown": { "message": "لا توجد قائمة مواقع متزامنة بهذا الرمز. قارنه بالمتصفح الذي أتى منه." },
-  "confirmSyncCode": { "message": "هل تريد مزامنة هذا المتصفح برمز المزامنة الموجود في هذا الرابط؟ ستُضاف المواقع المتزامنة به إلى مواقعك، وسيرى كل من لديه الرمز مواقعك أيضًا. تابع فقط إذا كان الرمز رمزك." },
-  "jump": { "message": "الانتقال السريع" },
-  "jumpHint": { "message": "اكتب z ومسافة في شريط العناوين، ثم بضع كلمات من عنوان موقع أو اسمه، واضغط Enter للانتقال إليه مباشرة." },
-  "jumpHistory": { "message": "البحث في سجل التصفح أيضًا" },
-  "jumpHistoryHint": { "message": "يقرأه Tabdial على هذا الكمبيوتر فقط، ولا يُرسَل إلى أي مكان." },
-  "jumpHistoryAgain": { "message": "كان \"$1\" مفعّلًا عند الحفظ. يطلب المتصفح ذلك على كل كمبيوتر، لذا فعّله مجددًا من الإعدادات." },
-  "jumpSearch": { "message": "البحث عن \"$1\" على الويب" },
-  "jumpType": { "message": "اكتب بضع كلمات من عنوان موقع أو اسمه" },
-  "backups": { "message": "النسخ الاحتياطية" },
-  "backupsHint": { "message": "قبل أول تغيير في كل يوم، يحتفظ Tabdial بنسخة من مواقعك على هذا الكمبيوتر." },
-  "backupsKept": { "message": "يُحتفظ بآخر $1 نسخة؛ النسخ الأقدم من أحدث $2 تحفظ مواقعك دون صورها المصغّرة." },
-  "noCopies": { "message": "لا توجد نسخ بعد. ستُنشأ الأولى عندما تغيّر شيئًا في المرة القادمة." },
-  "beforeRestore": { "message": "قبل آخر استعادة" },
-  "dialsInGroups": { "message": "$1 في $2" },
-  "restore": { "message": "استعادة" },
-  "restoreCopy": { "message": "استعادة نسخة $1" },
-  "restoreBefore": { "message": "استعادة المواقع التي كانت لديك قبل آخر استعادة" },
-  "confirmRestoreCopy": { "message": "هل تريد استبدال مواقعك بنسخة $1؟ ستُحفظ مواقعك الحالية، فيمكنك التراجع هنا." },
-  "confirmRestoreBefore": { "message": "هل تريد استبدال مواقعك بتلك التي كانت قبل آخر استعادة؟ ستُحفظ مواقعك الحالية، فيمكنك التراجع هنا." },
-  "restoredCopy": { "message": "تمت استعادة نسخة $1." },
-  "restoredBefore": { "message": "تمت استعادة المواقع التي كانت قبل آخر استعادة." },
-  "copyGone": { "message": "لم تعد هذه النسخة متاحة." },
-  "unlockPitch": { "message": "استخدم الذكاء الاصطناعي لترتيب مواقع المجموعة في المجموعات المناسبة، وأنشئ فرقًا لمشاركة المجموعات مع الزملاء، وادعم تطوير Tabdial." },
-  "unlockTerms": { "message": "$$9 مرة واحدة، بلا اشتراك. لست راضيًا؟ راسلنا خلال 30 يومًا لاسترداد المبلغ كاملًا." },
-  "unlockFor": { "message": "إلغاء القفل مقابل $$9" },
-  "terms": { "message": "الشروط" },
-  "alreadyPaid": { "message": "دفعت بالفعل" },
-  "alreadyPaidHint": { "message": "أجهزة الكمبيوتر الأخرى التي تعمل عليها مزامنة Chrome يُلغى قفلها تلقائيًا. في أي مكان آخر، سجّل الدخول بحساب Google الذي تحفظ فيه نسخك الاحتياطية." },
-  "signInGoogle": { "message": "تسجيل الدخول باستخدام Google" },
-  "licenseHint": { "message": "أو أدخل مفتاح الترخيص الذي ظهر بعد الدفع:" },
-  "licenseKey": { "message": "مفتاح الترخيص" },
-  "unlock": { "message": "إلغاء القفل" },
-  "unlocked": { "message": "تم إلغاء قفل Tabdial. شكرًا لك!" },
-  "paymentServiceError": { "message": "ردّت خدمة الدفع بالرمز $1. يُرجى المحاولة لاحقًا." },
-  "driveBackup": { "message": "نسخة احتياطية في Google Drive" },
-  "driveIntro": { "message": "مرة كل يوم، يُحفظ كل شيء (ومنه الصور المصغّرة والإعدادات) في ملف واحد على Google Drive. لا يرى Tabdial هناك إلا الملفات التي أنشأها." },
-  "driveFound": { "message": "يحتوي Drive بالفعل على نسخة احتياطية من Tabdial بتاريخ $1. استعدها لتجلب مواقعها وصورها المصغّرة إلى هنا، أو أنشئ نسخة الآن لتستبدلها ببيانات هذا الكمبيوتر." },
-  "driveFailed": { "message": "يتم النسخ الاحتياطي إلى $1. فشلت آخر نسخة: $2" },
-  "driveDaily": { "message": "يتم النسخ الاحتياطي إلى $1 يوميًا." },
-  "driveDailyLast": { "message": "يتم النسخ الاحتياطي إلى $1 يوميًا. آخر نسخة: $2." },
-  "driveConnect": { "message": "ربط Google Drive" },
-  "driveReconnect": { "message": "إعادة ربط Google Drive" },
-  "driveNow": { "message": "إنشاء نسخة الآن" },
-  "driveRestore": { "message": "الاستعادة من Drive" },
-  "driveDisconnect": { "message": "قطع الاتصال" },
-  "driveConnected": { "message": "تم ربط Google Drive." },
-  "accountNotPaid": { "message": "لم يُلغِ حساب Google هذا قفل Tabdial بعد. على الكمبيوتر الذي دفعت منه، اربط Google Drive بهذا الحساب مرة واحدة، أو أدخل مفتاح الترخيص الذي ظهر بعد الدفع." },
-  "driveBackedUp": { "message": "تم النسخ الاحتياطي إلى Google Drive." },
-  "driveDisconnected": { "message": "تم قطع اتصال Google Drive." },
-  "driveRestored": { "message": "تمت استعادة $1 و$2 من Google Drive." },
-  "confirmDriveRestore": { "message": "هل تريد إضافة المواقع والصور المصغّرة الموجودة في نسختك على Google Drive وغير الموجودة هنا، واستخدام خلفيتها وتخطيطها؟" },
-  "confirmDriveDisconnect": { "message": "هل تريد إيقاف النسخ الاحتياطي إلى Google Drive؟ يبقى ملف النسخة في Drive." },
-  "driveNotConnected": { "message": "Google Drive غير مربوط." },
-  "noDriveBackup": { "message": "لا توجد نسخة احتياطية من Tabdial في Google Drive بعد." },
-  "driveSignInAgain": { "message": "يطلب Google تسجيل الدخول مجددًا." },
-  "driveAnswered": { "message": "ردّ Google Drive بالرمز $1. يُرجى المحاولة لاحقًا." },
-  "googleUnreachable": { "message": "تعذّر الوصول إلى Google ($1). سيحاول Tabdial مجددًا." },
-  "signInUnfinished": { "message": "لم يكتمل تسجيل الدخول إلى Google: $1" },
-  "signInFailed": { "message": "فشل تسجيل الدخول إلى Google ($1)." },
-  "noAccess": { "message": "لا يوجد إذن" },
-  "yourData": { "message": "بياناتك" },
-  "yourDataHint": { "message": "صدّر ملفًا لتحتفظ بنسختك الخاصة مع الصور المصغّرة، أو للانتقال إلى متصفح آخر." },
-  "export": { "message": "تصدير" },
-  "importFile": { "message": "استيراد ملف" },
-  "addMostVisited": { "message": "إضافة المواقع الأكثر زيارة" },
-  "importFormatsHint": { "message": "يقبل الاستيراد ملفات Tabdial وملفات التصدير من Speed Dial 2 وGroup Speed Dial وspeed-dial.net وYet Another Speed Dial، إضافةً إلى تصدير JSON من Toby وملف النسخة الاحتياطية من Infinity New Tab والإشارات المرجعية التي يصدّرها متصفحك (ملف HTML)." },
-  "guides": { "message": "أدلة خطوة بخطوة:" },
-  "fvdPaste": { "message": "تنتقل من FVD Speed Dial؟ الصق نص التصدير منه" },
-  "pastedText": { "message": "الصق النص المُصدَّر" },
-  "importPasted": { "message": "استيراد النص الملصق" },
-  "importedAndRestored": { "message": "تم استيراد $1 واستعادة $2." },
-  "imported": { "message": "تم استيراد $1." },
-  "restoredThumbnails": { "message": "تمت استعادة $1." },
-  "nothingToImport": { "message": "لا جديد للاستيراد: هذه المواقع موجودة هنا بالفعل." },
-  "importUnknown": { "message": "هذا الملف بتنسيق لا يستطيع Tabdial قراءته." },
-  "importEncrypted": { "message": "نسخة Group Speed Dial هذه مشفّرة. أوقف التشفير في Group Speed Dial، وصدّر مجددًا، ثم استورد." },
-  "addedSites": { "message": "تمت إضافة $1." },
-  "mostVisitedAlreadyHere": { "message": "مواقعك الأكثر زيارة موجودة هنا بالفعل." },
-  "mostVisitedFailed": { "message": "تعذّرت إضافة المواقع الأكثر زيارة: $1" },
-  "done": { "message": "تم" },
-  "howToUse": { "message": "كيفية استخدام Tabdial" },
-  "webBase": { "message": "https://nexuscortex.dev/tabdial/" },
-  "sortGroup": { "message": "ترتيب هذه المجموعة" },
-  "sortHeading": { "message": "ترتيب \"$1\"" },
-  "sortAbout": { "message": "يمكن لـ Tabdial اقتراح مجموعة أنسب لـ $1 في \"$2\". لذلك يرسل أسماء مواقعها (مثل example.com) وعناوينها، وأسماء مجموعاتك الأخرى مع بعض أسماء مواقعها، إلى nexuscortex.dev، الذي يسأل TypeSafe، وهي خدمة ذكاء اصطناعي في الولايات المتحدة. لا نحتفظ بأي شيء من ذلك. لن يُنقل شيء حتى تؤكد." },
-  "sortContinue": { "message": "متابعة" },
-  "sortWaiting": { "message": "جارٍ طلب الاقتراحات…" },
-  "sortReview": { "message": "يبدو أن هذه المواقع تناسب مجموعة أخرى أكثر. ألغِ تحديد ما تريد إبقاءه هنا." },
-  "sortApply": { "message": "نقل" },
-  "sortNothing": { "message": "لا اقتراحات: لا يناسب أيٌّ من هذه المواقع مجموعة أخرى من مجموعاتك بوضوح." },
-  "sortFailed": { "message": "لم ينجح الترتيب هذه المرة. تحقّق من اتصالك وحاول مجددًا بعد دقيقة." },
-  "teamUnreachable": { "message": "تعذّر الوصول إلى nexuscortex.dev. تحقّق من اتصالك وحاول مجددًا." },
-  "teamServiceError": { "message": "ردّ nexuscortex.dev بالرمز $1. يُرجى المحاولة بعد دقيقة." },
-  "teamLinkInvalid": { "message": "هذا ليس رابط دعوة من Tabdial. يبدأ رابط الدعوة بـ https://nexuscortex.dev/tabdial/join/#" },
-  "teamLinkGone": { "message": "لم يعد رابط الدعوة هذا يعمل. اطلب الرابط الجديد من أحد مشرفي الفريق." },
-  "teamNotMember": { "message": "لم تعد في هذا الفريق." },
-  "teamNotAdmin": { "message": "لا يمكن القيام بذلك إلا لمشرفي الفريق." },
-  "teamFrozen": { "message": "هذا الفريق مجمّد: تم استرداد مبلغ إلغاء القفل الذي أُنشئ به، فلا يمكن لأحد تغيير مجموعاته. شراء إلغاء القفل مجددًا في المتصفح الذي أنشأ الفريق يرفع التجميد." },
-  "teamLastAdmin": { "message": "يحتاج الفريق إلى مشرف. اجعل شخصًا آخر مشرفًا أولًا، أو احذف الفريق." },
-  "teamNeedsUnlock": { "message": "إنشاء فريق يأتي مع إلغاء القفل. الانضمام إلى فريق مجاني." },
-  "teamConflict": { "message": "غيّر مشرف آخر $1 للتو. هذه نسخته الآن؛ أعد إجراء تغييرك." },
-  "teams": { "message": "الفرق" },
-  "teamsHint": { "message": "امنح فريقك المواقع نفسها. تظهر مجموعات الفريق في علامة التبويب الجديدة لدى الجميع بجانب مجموعاتهم، ولا يغيّرها إلا مشرفو الفريق. الانضمام مجاني وبلا حساب. تُخزَّن مجموعات الفريق على nexuscortex.dev مشفّرة بمفتاح لا يحمله إلا رابط دعوة فريقك، فلا يمكننا قراءتها. الصورة المصغّرة لموقع الفريق مشتركة أيضًا: يرى كل عضو الصورة التي يضعها المشرف، ومنها لقطة الصفحة." },
-  "inviteLink": { "message": "رابط الدعوة" },
-  "joinTeam": { "message": "انضمام" },
-  "createTeam": { "message": "إنشاء فريق" },
-  "createTeamHint": { "message": "ستكون أول مشرف فيه. ثم شارك رابط الدعوة في محادثة فريقك." },
-  "teamName": { "message": "اسم الفريق" },
-  "yourName": { "message": "اسمك" },
-  "yourNameHint": { "message": "يراك مشرفو الفريق بهذا الاسم." },
-  "create": { "message": "إنشاء" },
-  "teamCreated": { "message": "$1 جاهز، ومعه أول مجموعة للفريق. شارك رابط الدعوة أدناه مع فريقك." },
-  "teamAdmin": { "message": "مشرف" },
-  "teamMember": { "message": "عضو" },
-  "nTeamGroups_one": { "message": "$1 مجموعة فريق" },
-  "nTeamGroups_other": { "message": "$1 مجموعة فريق" },
-  "nTeamGroups_two": { "message": "$1 مجموعتا فريق" },
-  "nTeamGroups_few": { "message": "$1 مجموعات فريق" },
-  "nTeamGroups_many": { "message": "$1 مجموعةَ فريق" },
-  "membersAndLink": { "message": "رابط الدعوة والأعضاء" },
-  "dailyCopies": { "message": "النسخ اليومية" },
-  "leaveTeam": { "message": "مغادرة" },
-  "deleteTeam": { "message": "حذف الفريق" },
-  "confirmLeaveTeam": { "message": "هل تريد مغادرة $1؟ ستختفي مجموعاته من علامة التبويب الجديدة. تبقى المواقع التي نسختها إلى مجموعاتك." },
-  "leftTeam": { "message": "غادرت $1." },
-  "confirmDeleteTeam": { "message": "هل تريد حذف $1 للجميع؟ ستختفي مجموعاته من علامة التبويب الجديدة لدى كل عضو، ولا يمكن التراجع عن ذلك." },
-  "deletedTeam": { "message": "تم حذف $1." },
-  "copyInviteLink": { "message": "نسخ" },
-  "inviteLinkCopied": { "message": "تم نسخ رابط الدعوة. شاركه مع فريقك فقط: أي شخص لديه يمكنه الانضمام ورؤية مجموعات الفريق." },
-  "replaceLink": { "message": "استبدال الرابط" },
-  "confirmReplaceLink": { "message": "هل تريد استبدال رابط الدعوة؟ سيتوقف الرابط القديم عن العمل. لا يتأثر من هم في الفريق بالفعل." },
-  "linkReplaced": { "message": "تم استبدال رابط الدعوة. شارك الرابط الجديد لدعوة الآخرين." },
-  "memberJoined": { "message": "انضم في $1" },
-  "you": { "message": "أنت" },
-  "makeAdmin": { "message": "جعله مشرفًا" },
-  "makeMember": { "message": "جعله عضوًا" },
-  "removeMember": { "message": "إزالة" },
-  "confirmRemoveMember": { "message": "هل تريد إزالة $1 من الفريق؟ سيُستبدل رابط الدعوة أيضًا حتى لا يعود بالرابط القديم." },
-  "memberRemoved": { "message": "تمت إزالة $1 واستبدال رابط الدعوة: شارك الرابط الجديد مع فريقك." },
-  "teamCopiesHint": { "message": "مجموعات الفريق كما كانت قبل أول تغيير في كل يوم، لمدة 30 يومًا. العودة إلى إحداها تغيّرها للجميع." },
-  "noTeamCopies": { "message": "لا توجد نسخ بعد: أول تغيير في كل يوم يحتفظ بنسخة." },
-  "confirmRestoreTeamCopy": { "message": "هل تريد إعادة مجموعات $2 إلى ما كانت عليه في $1، للجميع؟" },
-  "teamCopyRestored": { "message": "عادت مجموعات الفريق إلى ما كانت عليه في $1. سيحصل عليها الأعضاء عند فتح علامة تبويب جديدة في المرة القادمة." },
-  "joinHeading": { "message": "هل تريد الانضمام إلى $1؟" },
-  "joinHint": { "message": "سترى مجموعات الفريق بجانب مجموعاتك. لا يغيّرها إلا مشرفوه. الانضمام مجاني وبلا حساب." },
-  "alreadyInTeam": { "message": "أنت في $1 بالفعل." },
-  "joinedTeam": { "message": "انضممت إلى $1. مجموعات الفريق تأتي بعد مجموعاتك." },
-  "teamMark": { "message": "مجموعة فريق $1" },
-  "teamGroupMember": { "message": "مجموعة لفريق $1. لا يغيّرها إلا مشرفوه؛ انسخ موقعًا إلى مجموعاتك بزر النسخ." },
-  "teamGroupAdmin": { "message": "مجموعة لفريق $1. ما تغيّره هنا يصل إلى كل من في الفريق عند فتح علامة تبويب جديدة. قد يستغرق ذلك حتى 5 دقائق." },
-  "teamGroupEmpty": { "message": "لا توجد مواقع في مجموعة الفريق هذه بعد." },
-  "copyToMyGroup": { "message": "نسخ إلى مجموعتي" },
-  "copyNamed": { "message": "نسخ $1 إلى مجموعتي" },
-  "confirmDeleteTeamGroup": { "message": "هل تريد حذف مجموعة الفريق \"$1\" لكل من في $2؟" },
-  "moveLeft": { "message": "نقل إلى اليمين" },
-  "moveRight": { "message": "نقل إلى اليسار" },
-  "copyToTeam": { "message": "نسخ إلى الفريق $1" },
-  "groupFor": { "message": "لمن" },
-  "onlyMe": { "message": "لي فقط" },
-  "bookmarksAndHistory": { "message": "الإشارات المرجعية والسجل" },
-  "bookmarks": { "message": "الإشارات المرجعية" },
-  "history": { "message": "السجل" },
-  "bookmarksAllow": { "message": "اعرض هنا الإشارات المرجعية في متصفحك لفتحها أو إضافتها كمواقع. يقرأها Tabdial على هذا الكمبيوتر فقط، ولا تُرسَل إلى أي مكان." },
-  "historyAllow": { "message": "اعرض الصفحات التي زرتها هذا الأسبوع لفتحها أو إضافتها كمواقع. عندها يبحث الانتقال السريع في سجل التصفح أيضًا. يقرأه Tabdial على هذا الكمبيوتر فقط، ولا يُرسَل إلى أي مكان." },
-  "allow": { "message": "السماح" },
-  "bookmarksOff": { "message": "إيقاف قراءة الإشارات المرجعية" },
-  "historyOff": { "message": "إيقاف قراءة السجل (وللانتقال السريع أيضًا)" },
-  "addTo": { "message": "إضافة إلى \"$1\"" },
-  "drawerEmpty": { "message": "لا شيء هنا." },
-  "drawerSearch": { "message": "البحث في الإشارات المرجعية والسجل" },
-  "notes": { "message": "الملاحظات" },
-  "newNote": { "message": "ملاحظة جديدة" },
-  "notePlaceholder": { "message": "اكتب أي شيء هنا. يُحفظ تلقائيًا." },
-  "formatting": { "message": "التنسيق" },
-  "bold": { "message": "غامق" },
-  "italic": { "message": "مائل" },
-  "underline": { "message": "تسطير" },
-  "strikethrough": { "message": "يتوسطه خط" },
-  "heading": { "message": "عنوان" },
-  "subheading": { "message": "عنوان فرعي" },
-  "bulletList": { "message": "قائمة نقطية" },
-  "numberedList": { "message": "قائمة مرقّمة" },
-  "checklist": { "message": "قائمة تحقق" },
-  "quote": { "message": "اقتباس" },
-  "textColor": { "message": "لون النص" },
-  "highlight": { "message": "تمييز" },
-  "link": { "message": "رابط" },
-  "table": { "message": "جدول" },
-  "picture": { "message": "صورة" },
-  "clearFormatting": { "message": "مسح التنسيق" },
-  "addRow": { "message": "+ صف" },
-  "addColumn": { "message": "+ عمود" },
-  "deleteRow": { "message": "− صف" },
-  "deleteColumn": { "message": "− عمود" },
-  "deleteNote": { "message": "حذف الملاحظة" },
-  "dragToMove": { "message": "اسحب للنقل" },
-  "todos": { "message": "المهام" },
-  "hideTodos": { "message": "إخفاء المهام" },
-  "addTodo": { "message": "إضافة مهمة" },
-  "doneTodos": { "message": "المنجزة ($1)" },
-  "clearDone": { "message": "مسح المنجزة" },
-  "confirmClearDone": { "message": "هل تريد حذف كل المهام المنجزة؟" },
-  "deleteTodo": { "message": "حذف المهمة" },
-  "dueDate": { "message": "تاريخ الاستحقاق" },
-  "dueTime": { "message": "الوقت" },
-  "dueNextWeek": { "message": "الأسبوع القادم" },
-  "duePick": { "message": "اختيار يوم" },
-  "dueAddTime": { "message": "إضافة وقت" },
-  "todoOverdue": { "message": "متأخرة" },
-  "todoLater": { "message": "لاحقًا" },
-  "todoNoDate": { "message": "بلا تاريخ" },
-  "dueHint": { "message": "سيذكّرك Tabdial حينها بإشعار، ما دام المتصفح مفتوحًا." },
-  "removeDue": { "message": "إزالة تاريخ الاستحقاق" },
-  "todosTooLong": { "message": "مهامك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها." },
-  "importedTodos": { "message": "جاءت مهامك أيضًا: $1 (زر المهام أعلى اليسار)." },
-  "nTodos_one": { "message": "$1 مهمة" },
-  "nTodos_other": { "message": "$1 مهمة" },
-  "nTodos_two": { "message": "$1 مهمتان" },
-  "nTodos_few": { "message": "$1 مهام" },
-  "nTodos_many": { "message": "$1 مهمةً" },
-  "confirmDeleteNote": { "message": "هل تريد حذف هذه الملاحظة؟" },
-  "linkAddress": { "message": "عنوان الرابط" },
-  "noteSaved": { "message": "تم الحفظ" },
-  "notesTooLong": { "message": "ملاحظاتك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها." },
-  "importedNotes": { "message": "جاءت ملاحظاتك أيضًا: $1 (أعلى اليسار)." },
-  "nNotes_one": { "message": "$1 ملاحظة" },
-  "nNotes_other": { "message": "$1 ملاحظة" },
-  "nNotes_two": { "message": "$1 ملاحظتان" },
-  "nNotes_few": { "message": "$1 ملاحظات" },
-  "nNotes_many": { "message": "$1 ملاحظةً" },
-  "picturesFull": { "message": "امتلأت المساحة المخصّصة للملاحظات والصور: الجديد منها يبقى على هذا الكمبيوتر. احذف بعض الملاحظات أو الصور أو الصور المصغّرة لتعود المزامنة." },
-  "syncUsageBrowser": { "message": "مزامنة المتصفح: مستخدَم $1 من $2 (لا تمر صور الملاحظات عبرها)." },
-  "syncUsageCode": { "message": "مساحة رمز المزامنة: القائمة $1 مستخدَمة، والملاحظات والصور $2 من $3." },
-  "select": { "message": "تحديد" },
-  "selectHint": { "message": "حدّد عدة عناصر لحذفها أو نقلها" },
-  "selectAll": { "message": "تحديد الكل" },
-  "selectNone": { "message": "إلغاء التحديد" },
-  "nItems_one": { "message": "$1 عنصر" },
-  "nItems_other": { "message": "$1 عنصر" },
-  "nItems_two": { "message": "$1 عنصران" },
-  "nItems_few": { "message": "$1 عناصر" },
-  "nItems_many": { "message": "$1 عنصرًا" },
-  "nSelected_one": { "message": "تم تحديد $1" },
-  "nSelected_other": { "message": "تم تحديد $1" },
-  "nSelected_two": { "message": "تم تحديد $1" },
-  "nSelected_few": { "message": "تم تحديد $1" },
-  "nSelected_many": { "message": "تم تحديد $1" },
-  "moveTo": { "message": "نقل إلى…" },
-  "newGroupDots": { "message": "مجموعة جديدة…" },
-  "putInFolder": { "message": "وضع في مجلد…" },
-  "takeOutOfFolder": { "message": "إخراج من المجلد" },
-  "undo": { "message": "تراجع" },
-  "deletedItems": { "message": "تم حذف $1." },
-  "deletedNamed": { "message": "تم حذف \"$1\"." },
-  "movedItems": { "message": "تم نقل $1 إلى \"$2\"." },
-  "keptItems": { "message": "موجود بالفعل في \"$2\"، فبقي في مكانه: $1." },
-  "putIntoFolder": { "message": "تم وضع $1 في \"$2\"." },
-  "tookOutOfFolder": { "message": "تم إخراج $1 من \"$2\"." },
-  "installedTitle": { "message": "تم تثبيت Tabdial" },
-  "installedText": { "message": "أصبح Tabdial صفحة علامة التبويب الجديدة: اضغط $1 لفتح واحدة. تبقى صفحتك الرئيسية كما هي." },
-  "installedAskTitle": { "message": "إذا سألك المتصفح عن إعادتها كما كانت" },
-  "chromeAskTitle": { "message": "‏هل تريد التغيير مرة أخرى إلى Google؟", "description": "Chrome's own dialog title. Translate with Chrome's own words exactly." },
-  "chromeKeepBtn": { "message": "تجاهل", "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly." },
-  "chromeRevertBtn": { "message": "العودة إلى الإعدادات السابقة", "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly." },
-  "edgeKeepBtn": { "message": "الاحتفاظ بالتغييرات", "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly." },
-  "edgeRevertBtn": { "message": "استعادة الإعدادات", "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly." },
-  "firefoxKeepBtn": { "message": "أبقِ التغييرات", "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly." },
-  "askText": { "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1». أما «$2» فيوقف Tabdial.", "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off." },
-  "askTextKeepOnly": { "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1».", "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off." },
-  "askEdgeTurnedOff": { "message": "إذا أخبرك Edge بأنه أوقف Tabdial، فانقر على «$1».", "description": "$1 is Edge's own button name for turning Tabdial back on." },
-  "edgeTurnOnBtn": { "message": "تشغيل", "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly." },
-  "askKeepThis": { "message": "انقر على هذا الزر", "description": "Note in the Chrome dialog picture, pointing at the button to click." },
-  "askTurnsOff": { "message": "يوقف Tabdial", "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off." },
-  "welcomeFillText": { "message": "ابدأ بالمواقع التي تزورها أكثر، لتكون جاهزة في أول علامة تبويب جديدة.", "description": "On the install page, before the note about the browser's question." },
-  "mostVisitedDenied": { "message": "لم يُضف شيء: يحتاج Tabdial إلى موافقتك لقراءة المواقع الأكثر زيارة.", "description": "On the install page when the user refuses access to the most visited sites." },
-  "mostVisitedNone": { "message": "لا توجد في متصفحك مواقع أكثر زيارة بعد.", "description": "On the install page when the browser has no most visited sites to add." },
-  "openNewTab": { "message": "فتح علامة تبويب جديدة" },
-  "installedPrivateTitle": { "message": "النوافذ الخاصة" },
-  "installedPrivateText": { "message": "لا يشغّل Firefox الإضافات في النوافذ الخاصة إلا إذا سمحت بذلك: about:addons > Tabdial > تشغيله في النوافذ الخاصة > مسموح. إذا كان Firefox مضبوطًا على \"لا تتذكر التأريخ أبدًا\"، فكل نافذة خاصة." },
-  "textDirection": { "message": "rtl" },
-
-  "bgDaily": { "message": "صورة اليوم (ويكيميديا كومنز)" },
-  "showWeather": { "message": "عرض الطقس" },
-  "placePlaceholder": { "message": "مدينة أو بلدة" },
-  "placeFind": { "message": "بحث" },
-  "placeNow": { "message": "الطقس في $1" },
-  "placeNone": { "message": "ابحث عن مدينتك ثم اخترها." },
-  "placeSearching": { "message": "جارٍ البحث…" },
-  "placeNotFound": { "message": "لم يُعثر على مكان بهذا الاسم." },
-  "placeFailed": { "message": "لم ينجح البحث. تحقق من الاتصال وحاول مرة أخرى." },
-  "tempUnit": { "message": "درجة الحرارة" },
-  "tempUnitAuto": { "message": "تلقائي" },
-  "weatherHint": { "message": "ما تكتبه، ثم موقع المكان، يُرسل إلى nexuscortex.dev الذي يسأل OpenStreetMap وMET Norway. لا يُرسل أي شيء آخر عنك." },
-  "weatherBy": { "message": "توقعات MET Norway على yr.no" },
-  "photoBy": { "message": "بعدسة $1" },
-
-  "bgLiveClouds": { "message": "سحب فوق الصحراء" },
-  "bgLiveSky": { "message": "سحب عابرة" },
-  "bgLiveOcean": { "message": "بحر عاصف" },
-  "bgLiveBeach": { "message": "أمواج على شاطئ أسود" },
-  "bgLiveFalls": { "message": "شلال" },
-  "bgLiveAurora": { "message": "الشفق القطبي" },
-  "liveHint": { "message": "خلفيات متحركة: تُنزّل مرة واحدة ثم تُشغّل من هذا الحاسوب. تستهلك بطارية أكثر قليلًا." },
-  "bgLoading": { "message": "جارٍ تحميل الخلفية المتحركة" },
-  "uploadVideo": { "message": "فيديو خاص بك" },
-  "videoTooBig": { "message": "الفيديو كبير جدًا. اختر فيديو أصغر من 60 ميغابايت." },
-  "videoUnreadable": { "message": "لا يمكن تشغيل هذا الفيديو هنا. جرّب ملف MP4 أو WebM." },
-  "liveFailed": { "message": "تعذّر تنزيل الخلفية المتحركة. تحقق من الاتصال واخترها مرة أخرى." },
-  "extensions": { "message": "الإضافات" },
-  "extensionsAllow": { "message": "لعرض إضافاتك الأخرى هنا وتشغيلها أو إيقافها أو فتح خياراتها أو إزالتها، يحتاج Tabdial إلى إذنك بإدارة الإضافات. تبقى القائمة على هذا الحاسوب." },
-  "extensionsOff": { "message": "إيقاف إدارة الإضافات" },
-  "extensionOptions": { "message": "الخيارات" },
-  "extensionOn": { "message": "مفعّلة" },
-  "extensionOff": { "message": "متوقفة" },
-  "extensionSwitch": { "message": "تشغيل أو إيقاف" },
-  "extensionRemove": { "message": "إزالة" },
-  "extensionTheme": { "message": "سمة" },
-  "rateLater": {"message": "في وقت لاحق", "description": "Button in the rating prompt: ask again later."},
-  "welcomeTryWeather": {"message": "قم بتشغيل الطقس"},
-  "catWork": {"message": "العمل", "description": "Preset category name for single-group Sort."},
-  "catDev": {"message": "التطوير", "description": "Preset category name for single-group Sort."},
-  "catVideo": {"message": "فيديو", "description": "Preset category name for single-group Sort."},
-  "catSocial": {"message": "اجتماعي", "description": "Preset category name for single-group Sort."},
-  "catNews": {"message": "أخبار", "description": "Preset category name for single-group Sort."},
-  "catShopping": {"message": "التسوق", "description": "Preset category name for single-group Sort."},
-  "catFinance": {"message": "المالية", "description": "Preset category name for single-group Sort."},
-  "catReading": {"message": "القراءة", "description": "Preset category name for single-group Sort."},
-  "sortPreview": {"message": "معاينة مجانية"},
-  "sortPreviewNote": {"message": "عندما تحتوي المجموعة على أكثر من 30 موقعًا، فإن المعاينة المجانية تنظر إلى أول 30 موقعًا فقط."},
-  "sortSingleNote": {"message": "عند وجود مجموعة واحدة فقط، يقترح Tabdial بدلًا من ذلك مجموعات جديدة لموضوعات شائعة."},
-  "sortPreviewReview": {"message": "هذا ما يقترحه الترتيب. افتح القفل لتطبيق مثل هذه الاقتراحات بنقرة واحدة."},
-  "sortPreviewUsed": {"message": "تم استنفاد المعاينات المجانية لهذا الأسبوع. فتح للفرز وقتما تشاء."},
-  "sortReviewCategories": {"message": "يبدو أن هذه المواقع تناسب هذه المجموعات الجديدة. قم بإلغاء تحديد أي شيء تريد تركه هنا."},
-  "sortNothingCategories": {"message": "لا توجد اقتراحات: من الواضح أن أيًا من هذه المواقع لا يتناسب مع إحدى مجموعات الفئات."},
-  "popupCantAdd": {"message": "لا يمكن إضافة هذه الصفحة كموقع. افتح موقعًا إلكترونيًا، ثم انقر على Tabdial مجددًا."},
-  "popupOpenTabdial": {"message": "فتح Tabdial"},
-  "popupAdded": {"message": "تمت الإضافة إلى $1", "description": "Confirmation in the toolbar popup. $1 is the group name."},
-  "sortPreviewAllowance": {"message": "بدون إلغاء القفل، يمكنك معاينة الترتيب مرتين في الأسبوع."},
-  "noteSearch": {"message": "ابحث في الملاحظات"},
-  "notesNoMatch": {"message": "لا توجد ملاحظات مطابقة."},
-  "pinNote": {"message": "تثبيت الملاحظة"},
-  "unpinNote": {"message": "إلغاء تثبيت الملاحظة"},
-  "dueRepeat": {"message": "التكرار"},
-  "repeatNone": {"message": "أبدًا"},
-  "repeatDaily": {"message": "يوميًا"},
-  "repeatWeekly": {"message": "أسبوعيًا"},
-  "repeatMonthly": {"message": "شهريًا"},
-  "todoRepeated": {"message": "تم النقل إلى الموعد التالي ($1)."},
-  "extensionsFirefoxNote": {"message": "يتيح Firefox لـ Tabdial تبديل السمات فقط هنا. لتشغيل الإضافات الأخرى أو إيقافها أو إزالتها، افتح about:addons."},
-  "sortIncludeFolders": {"message": "تضمين المواقع داخل المجلدات"},
-  "sortAllowNew": {"message": "اقتراح مجموعات جديدة عند عدم ملاءمة أي مجموعة"}
+  "appName": {
+    "message": "Tabdial – الاتصال السريع المرئي لعلامة التبويب الجديدة"
+  },
+  "appDesc": {
+    "message": "اتصال سريع لعلامة التبويب الجديدة: مواقعك في مجموعات ومجلدات، مع نسخة احتياطية يومية. بلا محتوى مموّل ولا حساب ولا اشتراك."
+  },
+  "actionTitle": {
+    "message": "إضافة هذه الصفحة إلى Tabdial"
+  },
+  "tabTitle": {
+    "message": "علامة تبويب جديدة"
+  },
+  "groups": {
+    "message": "المجموعات"
+  },
+  "newGroup": {
+    "message": "مجموعة جديدة"
+  },
+  "renameGroup": {
+    "message": "إعادة تسمية المجموعة"
+  },
+  "renameHint": {
+    "message": "انقر نقرًا مزدوجًا لإعادة التسمية، وانقر بزر الماوس الأيمن للمزيد"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "speedDials": {
+    "message": "المواقع"
+  },
+  "defaultGroup": {
+    "message": "الرئيسية"
+  },
+  "importedGroup": {
+    "message": "مستوردة"
+  },
+  "importedPage": {
+    "message": "الصفحة $1"
+  },
+  "welcomeTitle": {
+    "message": "مواقعك المفضلة على بُعد نقرة"
+  },
+  "welcomeText": {
+    "message": "ابدأ بالمواقع التي تزورها أكثر، أو أضف مواقعك، أو انقل مواقعك من أداة اتصال سريع أخرى."
+  },
+  "emptyGroupTitle": {
+    "message": "هذه المجموعة فارغة"
+  },
+  "emptyGroupText": {
+    "message": "أضف إليها مواقعك المفضلة، أو اسحب مواقع من مجموعة أخرى إلى علامة هذه المجموعة."
+  },
+  "addYourMostVisited": {
+    "message": "إضافة المواقع الأكثر زيارة"
+  },
+  "addSite": {
+    "message": "إضافة موقع"
+  },
+  "importFromOther": {
+    "message": "استيراد من أداة اتصال سريع أخرى"
+  },
+  "addDial": {
+    "message": "إضافة موقع"
+  },
+  "editDial": {
+    "message": "تعديل الموقع"
+  },
+  "edit": {
+    "message": "تعديل"
+  },
+  "editNamed": {
+    "message": "تعديل $1"
+  },
+  "address": {
+    "message": "العنوان"
+  },
+  "addFromDrawer": {
+    "message": "أو أضف من الإشارات المرجعية والسجل"
+  },
+  "title": {
+    "message": "العنوان الظاهر"
+  },
+  "optional": {
+    "message": "اختياري"
+  },
+  "thumbnail": {
+    "message": "صورة مصغّرة"
+  },
+  "uploadImage": {
+    "message": "تحميل صورة"
+  },
+  "pasteImageLink": {
+    "message": "…أو الصق رابط صورة"
+  },
+  "imageLink": {
+    "message": "رابط الصورة"
+  },
+  "removeImage": {
+    "message": "إزالة الصورة"
+  },
+  "group": {
+    "message": "المجموعة"
+  },
+  "folder": {
+    "message": "مجلد"
+  },
+  "folderName": {
+    "message": "اسم المجلد"
+  },
+  "noFolder": {
+    "message": "بلا مجلد"
+  },
+  "newFolder": {
+    "message": "مجلد جديد"
+  },
+  "moreOptions": {
+    "message": "خيارات إضافية",
+    "description": "Summary of the collapsed part of the add-dial dialog: thumbnail, group and folder"
+  },
+  "delete": {
+    "message": "حذف"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "name": {
+    "message": "الاسم"
+  },
+  "deleteGroup": {
+    "message": "حذف المجموعة"
+  },
+  "confirmDeleteGroup": {
+    "message": "هل تريد حذف \"$1\" وما فيها ($2)؟"
+  },
+  "confirmDeleteEmptyGroup": {
+    "message": "هل تريد حذف \"$1\"؟"
+  },
+  "invalidUrl": {
+    "message": "أدخل عنوان ويب، مثل example.com."
+  },
+  "alreadyIn": {
+    "message": "موجود بالفعل في \"$1\"."
+  },
+  "imageUnreadable": {
+    "message": "تعذّرت قراءة هذه الصورة."
+  },
+  "saveFailed": {
+    "message": "تعذّر حفظ التغيير: $1"
+  },
+  "nDials_one": {
+    "message": "$1 موقع"
+  },
+  "nDials_other": {
+    "message": "$1 موقع"
+  },
+  "nDials_two": {
+    "message": "$1 موقعان"
+  },
+  "nDials_few": {
+    "message": "$1 مواقع"
+  },
+  "nDials_many": {
+    "message": "$1 موقعًا"
+  },
+  "nGroups_one": {
+    "message": "$1 مجموعة"
+  },
+  "nGroups_other": {
+    "message": "$1 مجموعة"
+  },
+  "nGroups_two": {
+    "message": "$1 مجموعتان"
+  },
+  "nGroups_few": {
+    "message": "$1 مجموعات"
+  },
+  "nGroups_many": {
+    "message": "$1 مجموعةً"
+  },
+  "nSites_one": {
+    "message": "$1 موقع"
+  },
+  "nSites_other": {
+    "message": "$1 موقع"
+  },
+  "nSites_two": {
+    "message": "$1 موقعان"
+  },
+  "nSites_few": {
+    "message": "$1 مواقع"
+  },
+  "nSites_many": {
+    "message": "$1 موقعًا"
+  },
+  "nThumbnails_one": {
+    "message": "$1 صورة مصغّرة"
+  },
+  "nThumbnails_other": {
+    "message": "$1 صورة مصغّرة"
+  },
+  "nThumbnails_two": {
+    "message": "$1 صورتان مصغّرتان"
+  },
+  "nThumbnails_few": {
+    "message": "$1 صور مصغّرة"
+  },
+  "nThumbnails_many": {
+    "message": "$1 صورةً مصغّرة"
+  },
+  "ratePrompt": {
+    "message": "هل أعجبك Tabdial؟ تقييمك يساعد الآخرين على العثور عليه."
+  },
+  "rateTabdial": {
+    "message": "قيّم Tabdial"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "background": {
+    "message": "الخلفية"
+  },
+  "appearance": {
+    "message": "المظهر"
+  },
+  "bgDefault": {
+    "message": "الخلفية الافتراضية"
+  },
+  "bgLake": {
+    "message": "صورة بحيرة جبلية"
+  },
+  "bgSea": {
+    "message": "صورة البحر"
+  },
+  "bgFog": {
+    "message": "صورة غابة ضبابية"
+  },
+  "bgDunes": {
+    "message": "صورة كثبان رملية"
+  },
+  "bgAurora": {
+    "message": "صورة الشفق القطبي"
+  },
+  "bgStars": {
+    "message": "صورة سماء مليئة بالنجوم"
+  },
+  "bgSunset": {
+    "message": "صورة غروب في الجبال"
+  },
+  "bgForest": {
+    "message": "صورة غابة صنوبر"
+  },
+  "pickColor": {
+    "message": "اختيار لون"
+  },
+  "backgroundColor": {
+    "message": "لون الخلفية"
+  },
+  "uploadBackground": {
+    "message": "تحميل صورة للخلفية"
+  },
+  "dialsPerRow": {
+    "message": "المواقع في كل صف"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث في مواقعك أو على الويب"
+  },
+  "searchNoMatch": {
+    "message": "لا يوجد موقع مطابق. اضغط Enter للبحث على الويب."
+  },
+  "searchEngineChoose": {
+    "message": "اختيار محرك البحث"
+  },
+  "searchEngineDefault": {
+    "message": "الافتراضي في المتصفح"
+  },
+  "searchWith": {
+    "message": "البحث باستخدام $1"
+  },
+  "searchNoMatchEngine": {
+    "message": "لا يوجد موقع مطابق. اضغط Enter للبحث باستخدام $1."
+  },
+  "searchEngineAdd": {
+    "message": "إضافة محرك بحث"
+  },
+  "searchEngineUrl": {
+    "message": "رابط البحث (استخدم %s لموضع عبارة البحث)"
+  },
+  "searchEngineUrlInvalid": {
+    "message": "أدخل عنوان http:// أو https:// يحتوي على %s."
+  },
+  "searchEngineRemove": {
+    "message": "حذف $1"
+  },
+  "showSearchBox": {
+    "message": "إظهار مربع البحث"
+  },
+  "openInNewTab": {
+    "message": "فتح في علامة تبويب جديدة"
+  },
+  "openDialsInNewTab": {
+    "message": "فتح المواقع في علامة تبويب جديدة"
+  },
+  "showClock": {
+    "message": "إظهار الساعة"
+  },
+  "clockFormat": {
+    "message": "تنسيق الساعة"
+  },
+  "clock12": {
+    "message": "نظام 12 ساعة"
+  },
+  "clock24": {
+    "message": "نظام 24 ساعة"
+  },
+  "linkCopied": {
+    "message": "تم نسخ الرابط."
+  },
+  "moveToGroup": {
+    "message": "نقل إلى $1"
+  },
+  "openAll": {
+    "message": "فتح الكل ($1)"
+  },
+  "confirmOpenAll": {
+    "message": "هل تريد فتح كل $1 في علامات تبويب جديدة؟"
+  },
+  "renameFolder": {
+    "message": "إعادة تسمية المجلد"
+  },
+  "deleteFolder": {
+    "message": "حذف المجلد"
+  },
+  "dialSize": {
+    "message": "حجم المربعات"
+  },
+  "dialSpacing": {
+    "message": "المسافة بينها"
+  },
+  "roundCorners": {
+    "message": "الزوايا المستديرة"
+  },
+  "titleSize": {
+    "message": "حجم العناوين"
+  },
+  "showTitles": {
+    "message": "إظهار عناوين المواقع"
+  },
+  "font": {
+    "message": "الخط"
+  },
+  "fontHint": {
+    "message": "خط مثبّت على هذا الكمبيوتر: اختر خطًا أو اكتب اسمه. اتركه فارغًا لاستخدام الخط الافتراضي."
+  },
+  "theme": {
+    "message": "السمة"
+  },
+  "themeBrowser": {
+    "message": "مثل المتصفح"
+  },
+  "themeLight": {
+    "message": "فاتحة"
+  },
+  "themeDark": {
+    "message": "داكنة"
+  },
+  "layout": {
+    "message": "التخطيط"
+  },
+  "layoutGrid": {
+    "message": "شبكة"
+  },
+  "layoutBoard": {
+    "message": "لوحة"
+  },
+  "layoutHint": {
+    "message": "اللوحة: كل مجلد في المجموعة بطاقة مفتوحة، والمواقع خارج المجلدات في بطاقة خاصة بها."
+  },
+  "showAsIcons": {
+    "message": "أيقونات"
+  },
+  "showAsList": {
+    "message": "قائمة"
+  },
+  "openFolder": {
+    "message": "فتح المجلد"
+  },
+  "cardOptions": {
+    "message": "خيارات $1"
+  },
+  "sync": {
+    "message": "المزامنة"
+  },
+  "syncLabel": {
+    "message": "نفس المواقع على أجهزة الكمبيوتر الأخرى"
+  },
+  "syncHint": {
+    "message": "تستخدم مزامنة المتصفح نفسه، فتعمل حيثما سجّلت الدخول إلى المتصفح نفسه مع تشغيل المزامنة. تتم مزامنة العناوين والعناوين الظاهرة والمجموعات ومظهر الصفحة، أما الصور المصغّرة والخلفية التي حمّلتها فتبقى على كل كمبيوتر."
+  },
+  "syncTooLong": {
+    "message": "مواقعك وملاحظاتك أطول من أن تتم مزامنتها، لذلك لا تتم مزامنتها الآن. احذف بعضها لتعود المزامنة."
+  },
+  "syncUnreadable": {
+    "message": "قائمة المواقع المتزامنة بتنسيق لا يفهمه Tabdial."
+  },
+  "syncCodeHint": {
+    "message": "مزامنة المتصفح تبقى داخله: مزامنة Chrome لا تصل أبدًا إلى Firefox. رمز المزامنة يُبقي المواقع نفسها في كل متصفحاتك. تُخزَّن قائمتك على nexuscortex.dev مشفّرة بهذا الرمز، فلا يمكننا قراءتها. مجاني وبلا حساب."
+  },
+  "syncCodeNew": {
+    "message": "المزامنة بين المتصفحات"
+  },
+  "syncCodeHave": {
+    "message": "لديك رمز مزامنة من متصفح آخر؟ أدخله هنا."
+  },
+  "syncCode": {
+    "message": "رمز المزامنة"
+  },
+  "syncCodeUse": {
+    "message": "استخدام هذا الرمز"
+  },
+  "syncCodeOnHint": {
+    "message": "تتم مزامنة مواقعك بين المتصفحات بهذا الرمز. في متصفح آخر، افتح إعدادات Tabdial وانتقل إلى المزامنة وأدخل الرمز، أو افتح الرابط هناك. أي شخص لديه الرمز يمكنه رؤية مواقعك وتغييرها، ولا يمكننا استعادته لك: احتفظ بنسخة منه في مكان آمن."
+  },
+  "copyCode": {
+    "message": "نسخ الرمز"
+  },
+  "copyLink": {
+    "message": "نسخ الرابط"
+  },
+  "syncCopied": {
+    "message": "تم النسخ. لا تعطه لأحد: أي شخص لديه يمكنه رؤية مواقعك وتغييرها."
+  },
+  "syncStopHere": {
+    "message": "الإيقاف في هذا المتصفح"
+  },
+  "syncStopAll": {
+    "message": "الإيقاف في كل مكان والحذف"
+  },
+  "confirmSyncStopAll": {
+    "message": "هل تريد إيقاف المزامنة بين المتصفحات في كل مكان؟ ستُحذف القائمة من nexuscortex.dev، وستتوقف متصفحاتك الأخرى عند فتح علامة تبويب جديدة في المرة القادمة. يحتفظ كل متصفح بمواقعه."
+  },
+  "syncStopped": {
+    "message": "تم الإيقاف. يحتفظ هذا المتصفح بمواقعه."
+  },
+  "syncCodeOn": {
+    "message": "يتزامن هذا المتصفح الآن برمز المزامنة الخاص بك."
+  },
+  "syncCodeInvalid": {
+    "message": "هذا ليس رمز مزامنة. يتكوّن رمز المزامنة من 25 حرفًا ورقمًا، مثل XXXXX-XXXXX-XXXXX-XXXXX-XXXXX."
+  },
+  "syncCodeUnknown": {
+    "message": "لا توجد قائمة مواقع متزامنة بهذا الرمز. قارنه بالمتصفح الذي أتى منه."
+  },
+  "confirmSyncCode": {
+    "message": "هل تريد مزامنة هذا المتصفح برمز المزامنة الموجود في هذا الرابط؟ ستُضاف المواقع المتزامنة به إلى مواقعك، وسيرى كل من لديه الرمز مواقعك أيضًا. تابع فقط إذا كان الرمز رمزك."
+  },
+  "jump": {
+    "message": "الانتقال السريع"
+  },
+  "jumpHint": {
+    "message": "اكتب z ومسافة في شريط العناوين، ثم بضع كلمات من عنوان موقع أو اسمه، واضغط Enter للانتقال إليه مباشرة."
+  },
+  "jumpHistory": {
+    "message": "البحث في سجل التصفح أيضًا"
+  },
+  "jumpHistoryHint": {
+    "message": "يقرأه Tabdial على هذا الكمبيوتر فقط، ولا يُرسَل إلى أي مكان."
+  },
+  "jumpHistoryAgain": {
+    "message": "كان \"$1\" مفعّلًا عند الحفظ. يطلب المتصفح ذلك على كل كمبيوتر، لذا فعّله مجددًا من الإعدادات."
+  },
+  "jumpSearch": {
+    "message": "البحث عن \"$1\" على الويب"
+  },
+  "jumpType": {
+    "message": "اكتب بضع كلمات من عنوان موقع أو اسمه"
+  },
+  "backups": {
+    "message": "النسخ الاحتياطية"
+  },
+  "backupsHint": {
+    "message": "قبل أول تغيير في كل يوم، يحتفظ Tabdial بنسخة من مواقعك على هذا الكمبيوتر."
+  },
+  "backupsKept": {
+    "message": "يُحتفظ بآخر $1 نسخة؛ النسخ الأقدم من أحدث $2 تحفظ مواقعك دون صورها المصغّرة."
+  },
+  "noCopies": {
+    "message": "لا توجد نسخ بعد. ستُنشأ الأولى عندما تغيّر شيئًا في المرة القادمة."
+  },
+  "beforeRestore": {
+    "message": "قبل آخر استعادة"
+  },
+  "dialsInGroups": {
+    "message": "$1 في $2"
+  },
+  "restore": {
+    "message": "استعادة"
+  },
+  "restoreCopy": {
+    "message": "استعادة نسخة $1"
+  },
+  "restoreBefore": {
+    "message": "استعادة المواقع التي كانت لديك قبل آخر استعادة"
+  },
+  "confirmRestoreCopy": {
+    "message": "هل تريد استبدال مواقعك بنسخة $1؟ ستُحفظ مواقعك الحالية، فيمكنك التراجع هنا."
+  },
+  "confirmRestoreBefore": {
+    "message": "هل تريد استبدال مواقعك بتلك التي كانت قبل آخر استعادة؟ ستُحفظ مواقعك الحالية، فيمكنك التراجع هنا."
+  },
+  "restoredCopy": {
+    "message": "تمت استعادة نسخة $1."
+  },
+  "restoredBefore": {
+    "message": "تمت استعادة المواقع التي كانت قبل آخر استعادة."
+  },
+  "copyGone": {
+    "message": "لم تعد هذه النسخة متاحة."
+  },
+  "unlockPitch": {
+    "message": "استخدم الذكاء الاصطناعي لترتيب مواقع المجموعة في المجموعات المناسبة، وأنشئ فرقًا لمشاركة المجموعات مع الزملاء، وادعم تطوير Tabdial."
+  },
+  "unlockTerms": {
+    "message": "$$9 مرة واحدة، بلا اشتراك. لست راضيًا؟ راسلنا خلال 30 يومًا لاسترداد المبلغ كاملًا."
+  },
+  "unlockFor": {
+    "message": "إلغاء القفل مقابل $$9"
+  },
+  "terms": {
+    "message": "الشروط"
+  },
+  "alreadyPaid": {
+    "message": "دفعت بالفعل"
+  },
+  "alreadyPaidHint": {
+    "message": "أجهزة الكمبيوتر الأخرى التي تعمل عليها مزامنة Chrome يُلغى قفلها تلقائيًا. في أي مكان آخر، سجّل الدخول بحساب Google الذي تحفظ فيه نسخك الاحتياطية."
+  },
+  "signInGoogle": {
+    "message": "تسجيل الدخول باستخدام Google"
+  },
+  "licenseHint": {
+    "message": "أو أدخل مفتاح الترخيص الذي ظهر بعد الدفع:"
+  },
+  "licenseKey": {
+    "message": "مفتاح الترخيص"
+  },
+  "unlock": {
+    "message": "إلغاء القفل"
+  },
+  "unlocked": {
+    "message": "تم إلغاء قفل Tabdial. شكرًا لك!"
+  },
+  "paymentServiceError": {
+    "message": "ردّت خدمة الدفع بالرمز $1. يُرجى المحاولة لاحقًا."
+  },
+  "driveBackup": {
+    "message": "نسخة احتياطية في Google Drive"
+  },
+  "driveIntro": {
+    "message": "مرة كل يوم، يُحفظ كل شيء (ومنه الصور المصغّرة والإعدادات) في ملف واحد على Google Drive. لا يرى Tabdial هناك إلا الملفات التي أنشأها."
+  },
+  "driveFound": {
+    "message": "يحتوي Drive بالفعل على نسخة احتياطية من Tabdial بتاريخ $1. استعدها لتجلب مواقعها وصورها المصغّرة إلى هنا، أو أنشئ نسخة الآن لتستبدلها ببيانات هذا الكمبيوتر."
+  },
+  "driveFailed": {
+    "message": "يتم النسخ الاحتياطي إلى $1. فشلت آخر نسخة: $2"
+  },
+  "driveDaily": {
+    "message": "يتم النسخ الاحتياطي إلى $1 يوميًا."
+  },
+  "driveDailyLast": {
+    "message": "يتم النسخ الاحتياطي إلى $1 يوميًا. آخر نسخة: $2."
+  },
+  "driveConnect": {
+    "message": "ربط Google Drive"
+  },
+  "driveReconnect": {
+    "message": "إعادة ربط Google Drive"
+  },
+  "driveNow": {
+    "message": "إنشاء نسخة الآن"
+  },
+  "driveRestore": {
+    "message": "الاستعادة من Drive"
+  },
+  "driveDisconnect": {
+    "message": "قطع الاتصال"
+  },
+  "driveConnected": {
+    "message": "تم ربط Google Drive."
+  },
+  "accountNotPaid": {
+    "message": "لم يُلغِ حساب Google هذا قفل Tabdial بعد. على الكمبيوتر الذي دفعت منه، اربط Google Drive بهذا الحساب مرة واحدة، أو أدخل مفتاح الترخيص الذي ظهر بعد الدفع."
+  },
+  "driveBackedUp": {
+    "message": "تم النسخ الاحتياطي إلى Google Drive."
+  },
+  "driveDisconnected": {
+    "message": "تم قطع اتصال Google Drive."
+  },
+  "driveRestored": {
+    "message": "تمت استعادة $1 و$2 من Google Drive."
+  },
+  "confirmDriveRestore": {
+    "message": "هل تريد إضافة المواقع والصور المصغّرة الموجودة في نسختك على Google Drive وغير الموجودة هنا، واستخدام خلفيتها وتخطيطها؟"
+  },
+  "confirmDriveDisconnect": {
+    "message": "هل تريد إيقاف النسخ الاحتياطي إلى Google Drive؟ يبقى ملف النسخة في Drive."
+  },
+  "driveNotConnected": {
+    "message": "Google Drive غير مربوط."
+  },
+  "noDriveBackup": {
+    "message": "لا توجد نسخة احتياطية من Tabdial في Google Drive بعد."
+  },
+  "driveSignInAgain": {
+    "message": "يطلب Google تسجيل الدخول مجددًا."
+  },
+  "driveAnswered": {
+    "message": "ردّ Google Drive بالرمز $1. يُرجى المحاولة لاحقًا."
+  },
+  "webdavBackup": {
+    "message": "نسخة احتياطية عبر WebDAV"
+  },
+  "webdavIntro": {
+    "message": "مرة يومياً، يُحفظ كل شيء (بما في ذلك الصور المصغّرة والإعدادات) على خادم WebDAV الخاص بك (مثل Nextcloud أو NAS). تبقى بيانات الدخول على هذا الجهاز فقط."
+  },
+  "webdavUrl": {
+    "message": "عنوان خادم WebDAV"
+  },
+  "webdavUsername": {
+    "message": "اسم المستخدم"
+  },
+  "webdavPassword": {
+    "message": "كلمة المرور"
+  },
+  "webdavConnect": {
+    "message": "ربط WebDAV"
+  },
+  "webdavRestore": {
+    "message": "الاستعادة من WebDAV"
+  },
+  "webdavFound": {
+    "message": "يحتوي مجلد WebDAV لديك بالفعل على نسخة احتياطية من Tabdial بتاريخ $1. استعدها لجلب المواقع والصور المصغّرة إلى هنا، أو انسخ الآن لاستبدالها ببيانات هذا الجهاز."
+  },
+  "webdavConnected": {
+    "message": "تم ربط WebDAV."
+  },
+  "webdavBackedUp": {
+    "message": "تم النسخ الاحتياطي إلى WebDAV."
+  },
+  "webdavRestored": {
+    "message": "تمت استعادة $1 و$2 من WebDAV."
+  },
+  "webdavDisconnected": {
+    "message": "تم فصل WebDAV."
+  },
+  "confirmWebDavRestore": {
+    "message": "هل تريد إضافة المواقع والصور المصغّرة الناقصة من نسخة WebDAV الاحتياطية، واستخدام خلفيتها وتخطيطها؟"
+  },
+  "confirmWebDavDisconnect": {
+    "message": "هل تريد إيقاف النسخ الاحتياطي إلى WebDAV؟ ستُحذف بيانات الدخول من هذا الجهاز ويبقى ملف النسخة على خادمك."
+  },
+  "webdavUrlInvalid": {
+    "message": "أدخل عنوان WebDAV صالحاً يبدأ بـ http:// أو https://."
+  },
+  "webdavAuthFailed": {
+    "message": "فشل تسجيل الدخول (تحقق من اسم المستخدم وكلمة مرور التطبيق)."
+  },
+  "webdavNotConnected": {
+    "message": "WebDAV غير متصل."
+  },
+  "noWebDavBackup": {
+    "message": "لا توجد نسخة احتياطية لـ Tabdial في عنوان WebDAV هذا بعد."
+  },
+  "webdavAnswered": {
+    "message": "أجاب خادم WebDAV بالرمز $1. يرجى المحاولة لاحقاً."
+  },
+  "webdavPermissionMissing": {
+    "message": "تم سحب إذن الوصول إلى خادم WebDAV هذا. أعد الربط لمنحه مجدداً."
+  },
+  "googleUnreachable": {
+    "message": "تعذّر الوصول إلى Google ($1). سيحاول Tabdial مجددًا."
+  },
+  "signInUnfinished": {
+    "message": "لم يكتمل تسجيل الدخول إلى Google: $1"
+  },
+  "signInFailed": {
+    "message": "فشل تسجيل الدخول إلى Google ($1)."
+  },
+  "noAccess": {
+    "message": "لا يوجد إذن"
+  },
+  "yourData": {
+    "message": "بياناتك"
+  },
+  "yourDataHint": {
+    "message": "صدّر ملفًا لتحتفظ بنسختك الخاصة مع الصور المصغّرة، أو للانتقال إلى متصفح آخر."
+  },
+  "export": {
+    "message": "تصدير"
+  },
+  "importFile": {
+    "message": "استيراد ملف"
+  },
+  "addMostVisited": {
+    "message": "إضافة المواقع الأكثر زيارة"
+  },
+  "importFormatsHint": {
+    "message": "يقبل الاستيراد ملفات Tabdial وملفات التصدير من Speed Dial 2 وGroup Speed Dial وspeed-dial.net وYet Another Speed Dial، إضافةً إلى تصدير JSON من Toby وملف النسخة الاحتياطية من Infinity New Tab والإشارات المرجعية التي يصدّرها متصفحك (ملف HTML)."
+  },
+  "guides": {
+    "message": "أدلة خطوة بخطوة:"
+  },
+  "fvdPaste": {
+    "message": "تنتقل من FVD Speed Dial؟ الصق نص التصدير منه"
+  },
+  "pastedText": {
+    "message": "الصق النص المُصدَّر"
+  },
+  "importPasted": {
+    "message": "استيراد النص الملصق"
+  },
+  "importedAndRestored": {
+    "message": "تم استيراد $1 واستعادة $2."
+  },
+  "imported": {
+    "message": "تم استيراد $1."
+  },
+  "restoredThumbnails": {
+    "message": "تمت استعادة $1."
+  },
+  "nothingToImport": {
+    "message": "لا جديد للاستيراد: هذه المواقع موجودة هنا بالفعل."
+  },
+  "importUnknown": {
+    "message": "هذا الملف بتنسيق لا يستطيع Tabdial قراءته."
+  },
+  "importEncrypted": {
+    "message": "نسخة Group Speed Dial هذه مشفّرة. أوقف التشفير في Group Speed Dial، وصدّر مجددًا، ثم استورد."
+  },
+  "addedSites": {
+    "message": "تمت إضافة $1."
+  },
+  "mostVisitedAlreadyHere": {
+    "message": "مواقعك الأكثر زيارة موجودة هنا بالفعل."
+  },
+  "mostVisitedFailed": {
+    "message": "تعذّرت إضافة المواقع الأكثر زيارة: $1"
+  },
+  "done": {
+    "message": "تم"
+  },
+  "howToUse": {
+    "message": "كيفية استخدام Tabdial"
+  },
+  "webBase": {
+    "message": "https://nexuscortex.dev/tabdial/"
+  },
+  "sortGroup": {
+    "message": "ترتيب هذه المجموعة"
+  },
+  "sortHeading": {
+    "message": "ترتيب \"$1\""
+  },
+  "sortAbout": {
+    "message": "يمكن لـ Tabdial اقتراح مجموعة أنسب لـ $1 في \"$2\". لذلك يرسل أسماء مواقعها (مثل example.com) وعناوينها، وأسماء مجموعاتك الأخرى مع بعض أسماء مواقعها، إلى nexuscortex.dev، الذي يسأل TypeSafe، وهي خدمة ذكاء اصطناعي في الولايات المتحدة. لا نحتفظ بأي شيء من ذلك. لن يُنقل شيء حتى تؤكد."
+  },
+  "sortContinue": {
+    "message": "متابعة"
+  },
+  "sortWaiting": {
+    "message": "جارٍ طلب الاقتراحات…"
+  },
+  "sortReview": {
+    "message": "يبدو أن هذه المواقع تناسب مجموعة أخرى أكثر. ألغِ تحديد ما تريد إبقاءه هنا."
+  },
+  "sortApply": {
+    "message": "نقل"
+  },
+  "sortNothing": {
+    "message": "لا اقتراحات: لا يناسب أيٌّ من هذه المواقع مجموعة أخرى من مجموعاتك بوضوح."
+  },
+  "sortFailed": {
+    "message": "لم ينجح الترتيب هذه المرة. تحقّق من اتصالك وحاول مجددًا بعد دقيقة."
+  },
+  "teamUnreachable": {
+    "message": "تعذّر الوصول إلى nexuscortex.dev. تحقّق من اتصالك وحاول مجددًا."
+  },
+  "teamServiceError": {
+    "message": "ردّ nexuscortex.dev بالرمز $1. يُرجى المحاولة بعد دقيقة."
+  },
+  "teamLinkInvalid": {
+    "message": "هذا ليس رابط دعوة من Tabdial. يبدأ رابط الدعوة بـ https://nexuscortex.dev/tabdial/join/#"
+  },
+  "teamLinkGone": {
+    "message": "لم يعد رابط الدعوة هذا يعمل. اطلب الرابط الجديد من أحد مشرفي الفريق."
+  },
+  "teamNotMember": {
+    "message": "لم تعد في هذا الفريق."
+  },
+  "teamNotAdmin": {
+    "message": "لا يمكن القيام بذلك إلا لمشرفي الفريق."
+  },
+  "teamFrozen": {
+    "message": "هذا الفريق مجمّد: تم استرداد مبلغ إلغاء القفل الذي أُنشئ به، فلا يمكن لأحد تغيير مجموعاته. شراء إلغاء القفل مجددًا في المتصفح الذي أنشأ الفريق يرفع التجميد."
+  },
+  "teamLastAdmin": {
+    "message": "يحتاج الفريق إلى مشرف. اجعل شخصًا آخر مشرفًا أولًا، أو احذف الفريق."
+  },
+  "teamNeedsUnlock": {
+    "message": "إنشاء فريق يأتي مع إلغاء القفل. الانضمام إلى فريق مجاني."
+  },
+  "teamConflict": {
+    "message": "غيّر مشرف آخر $1 للتو. هذه نسخته الآن؛ أعد إجراء تغييرك."
+  },
+  "teams": {
+    "message": "الفرق"
+  },
+  "teamsHint": {
+    "message": "امنح فريقك المواقع نفسها. تظهر مجموعات الفريق في علامة التبويب الجديدة لدى الجميع بجانب مجموعاتهم، ولا يغيّرها إلا مشرفو الفريق. الانضمام مجاني وبلا حساب. تُخزَّن مجموعات الفريق على nexuscortex.dev مشفّرة بمفتاح لا يحمله إلا رابط دعوة فريقك، فلا يمكننا قراءتها. الصورة المصغّرة لموقع الفريق مشتركة أيضًا: يرى كل عضو الصورة التي يضعها المشرف، ومنها لقطة الصفحة."
+  },
+  "inviteLink": {
+    "message": "رابط الدعوة"
+  },
+  "joinTeam": {
+    "message": "انضمام"
+  },
+  "createTeam": {
+    "message": "إنشاء فريق"
+  },
+  "createTeamHint": {
+    "message": "ستكون أول مشرف فيه. ثم شارك رابط الدعوة في محادثة فريقك."
+  },
+  "teamName": {
+    "message": "اسم الفريق"
+  },
+  "yourName": {
+    "message": "اسمك"
+  },
+  "yourNameHint": {
+    "message": "يراك مشرفو الفريق بهذا الاسم."
+  },
+  "create": {
+    "message": "إنشاء"
+  },
+  "teamCreated": {
+    "message": "$1 جاهز، ومعه أول مجموعة للفريق. شارك رابط الدعوة أدناه مع فريقك."
+  },
+  "teamAdmin": {
+    "message": "مشرف"
+  },
+  "teamMember": {
+    "message": "عضو"
+  },
+  "nTeamGroups_one": {
+    "message": "$1 مجموعة فريق"
+  },
+  "nTeamGroups_other": {
+    "message": "$1 مجموعة فريق"
+  },
+  "nTeamGroups_two": {
+    "message": "$1 مجموعتا فريق"
+  },
+  "nTeamGroups_few": {
+    "message": "$1 مجموعات فريق"
+  },
+  "nTeamGroups_many": {
+    "message": "$1 مجموعةَ فريق"
+  },
+  "membersAndLink": {
+    "message": "رابط الدعوة والأعضاء"
+  },
+  "dailyCopies": {
+    "message": "النسخ اليومية"
+  },
+  "leaveTeam": {
+    "message": "مغادرة"
+  },
+  "deleteTeam": {
+    "message": "حذف الفريق"
+  },
+  "confirmLeaveTeam": {
+    "message": "هل تريد مغادرة $1؟ ستختفي مجموعاته من علامة التبويب الجديدة. تبقى المواقع التي نسختها إلى مجموعاتك."
+  },
+  "leftTeam": {
+    "message": "غادرت $1."
+  },
+  "confirmDeleteTeam": {
+    "message": "هل تريد حذف $1 للجميع؟ ستختفي مجموعاته من علامة التبويب الجديدة لدى كل عضو، ولا يمكن التراجع عن ذلك."
+  },
+  "deletedTeam": {
+    "message": "تم حذف $1."
+  },
+  "copyInviteLink": {
+    "message": "نسخ"
+  },
+  "inviteLinkCopied": {
+    "message": "تم نسخ رابط الدعوة. شاركه مع فريقك فقط: أي شخص لديه يمكنه الانضمام ورؤية مجموعات الفريق."
+  },
+  "replaceLink": {
+    "message": "استبدال الرابط"
+  },
+  "confirmReplaceLink": {
+    "message": "هل تريد استبدال رابط الدعوة؟ سيتوقف الرابط القديم عن العمل. لا يتأثر من هم في الفريق بالفعل."
+  },
+  "linkReplaced": {
+    "message": "تم استبدال رابط الدعوة. شارك الرابط الجديد لدعوة الآخرين."
+  },
+  "memberJoined": {
+    "message": "انضم في $1"
+  },
+  "you": {
+    "message": "أنت"
+  },
+  "makeAdmin": {
+    "message": "جعله مشرفًا"
+  },
+  "makeMember": {
+    "message": "جعله عضوًا"
+  },
+  "removeMember": {
+    "message": "إزالة"
+  },
+  "confirmRemoveMember": {
+    "message": "هل تريد إزالة $1 من الفريق؟ سيُستبدل رابط الدعوة أيضًا حتى لا يعود بالرابط القديم."
+  },
+  "memberRemoved": {
+    "message": "تمت إزالة $1 واستبدال رابط الدعوة: شارك الرابط الجديد مع فريقك."
+  },
+  "teamCopiesHint": {
+    "message": "مجموعات الفريق كما كانت قبل أول تغيير في كل يوم، لمدة 30 يومًا. العودة إلى إحداها تغيّرها للجميع."
+  },
+  "noTeamCopies": {
+    "message": "لا توجد نسخ بعد: أول تغيير في كل يوم يحتفظ بنسخة."
+  },
+  "confirmRestoreTeamCopy": {
+    "message": "هل تريد إعادة مجموعات $2 إلى ما كانت عليه في $1، للجميع؟"
+  },
+  "teamCopyRestored": {
+    "message": "عادت مجموعات الفريق إلى ما كانت عليه في $1. سيحصل عليها الأعضاء عند فتح علامة تبويب جديدة في المرة القادمة."
+  },
+  "joinHeading": {
+    "message": "هل تريد الانضمام إلى $1؟"
+  },
+  "joinHint": {
+    "message": "سترى مجموعات الفريق بجانب مجموعاتك. لا يغيّرها إلا مشرفوه. الانضمام مجاني وبلا حساب."
+  },
+  "alreadyInTeam": {
+    "message": "أنت في $1 بالفعل."
+  },
+  "joinedTeam": {
+    "message": "انضممت إلى $1. مجموعات الفريق تأتي بعد مجموعاتك."
+  },
+  "teamMark": {
+    "message": "مجموعة فريق $1"
+  },
+  "teamGroupMember": {
+    "message": "مجموعة لفريق $1. لا يغيّرها إلا مشرفوه؛ انسخ موقعًا إلى مجموعاتك بزر النسخ."
+  },
+  "teamGroupAdmin": {
+    "message": "مجموعة لفريق $1. ما تغيّره هنا يصل إلى كل من في الفريق عند فتح علامة تبويب جديدة. قد يستغرق ذلك حتى 5 دقائق."
+  },
+  "teamGroupEmpty": {
+    "message": "لا توجد مواقع في مجموعة الفريق هذه بعد."
+  },
+  "copyToMyGroup": {
+    "message": "نسخ إلى مجموعتي"
+  },
+  "copyNamed": {
+    "message": "نسخ $1 إلى مجموعتي"
+  },
+  "confirmDeleteTeamGroup": {
+    "message": "هل تريد حذف مجموعة الفريق \"$1\" لكل من في $2؟"
+  },
+  "moveLeft": {
+    "message": "نقل إلى اليمين"
+  },
+  "moveRight": {
+    "message": "نقل إلى اليسار"
+  },
+  "copyToTeam": {
+    "message": "نسخ إلى الفريق $1"
+  },
+  "groupFor": {
+    "message": "لمن"
+  },
+  "onlyMe": {
+    "message": "لي فقط"
+  },
+  "bookmarksAndHistory": {
+    "message": "الإشارات المرجعية والسجل"
+  },
+  "bookmarks": {
+    "message": "الإشارات المرجعية"
+  },
+  "history": {
+    "message": "السجل"
+  },
+  "bookmarksAllow": {
+    "message": "اعرض هنا الإشارات المرجعية في متصفحك لفتحها أو إضافتها كمواقع. يقرأها Tabdial على هذا الكمبيوتر فقط، ولا تُرسَل إلى أي مكان."
+  },
+  "historyAllow": {
+    "message": "اعرض الصفحات التي زرتها هذا الأسبوع لفتحها أو إضافتها كمواقع. عندها يبحث الانتقال السريع في سجل التصفح أيضًا. يقرأه Tabdial على هذا الكمبيوتر فقط، ولا يُرسَل إلى أي مكان."
+  },
+  "allow": {
+    "message": "السماح"
+  },
+  "bookmarksOff": {
+    "message": "إيقاف قراءة الإشارات المرجعية"
+  },
+  "historyOff": {
+    "message": "إيقاف قراءة السجل (وللانتقال السريع أيضًا)"
+  },
+  "addTo": {
+    "message": "إضافة إلى \"$1\""
+  },
+  "drawerEmpty": {
+    "message": "لا شيء هنا."
+  },
+  "drawerSearch": {
+    "message": "البحث في الإشارات المرجعية والسجل"
+  },
+  "notes": {
+    "message": "الملاحظات"
+  },
+  "newNote": {
+    "message": "ملاحظة جديدة"
+  },
+  "notePlaceholder": {
+    "message": "اكتب أي شيء هنا. يُحفظ تلقائيًا."
+  },
+  "formatting": {
+    "message": "التنسيق"
+  },
+  "bold": {
+    "message": "غامق"
+  },
+  "italic": {
+    "message": "مائل"
+  },
+  "underline": {
+    "message": "تسطير"
+  },
+  "strikethrough": {
+    "message": "يتوسطه خط"
+  },
+  "heading": {
+    "message": "عنوان"
+  },
+  "subheading": {
+    "message": "عنوان فرعي"
+  },
+  "bulletList": {
+    "message": "قائمة نقطية"
+  },
+  "numberedList": {
+    "message": "قائمة مرقّمة"
+  },
+  "checklist": {
+    "message": "قائمة تحقق"
+  },
+  "quote": {
+    "message": "اقتباس"
+  },
+  "textColor": {
+    "message": "لون النص"
+  },
+  "highlight": {
+    "message": "تمييز"
+  },
+  "link": {
+    "message": "رابط"
+  },
+  "table": {
+    "message": "جدول"
+  },
+  "picture": {
+    "message": "صورة"
+  },
+  "clearFormatting": {
+    "message": "مسح التنسيق"
+  },
+  "addRow": {
+    "message": "+ صف"
+  },
+  "addColumn": {
+    "message": "+ عمود"
+  },
+  "deleteRow": {
+    "message": "− صف"
+  },
+  "deleteColumn": {
+    "message": "− عمود"
+  },
+  "deleteNote": {
+    "message": "حذف الملاحظة"
+  },
+  "dragToMove": {
+    "message": "اسحب للنقل"
+  },
+  "todos": {
+    "message": "المهام"
+  },
+  "hideTodos": {
+    "message": "إخفاء المهام"
+  },
+  "addTodo": {
+    "message": "إضافة مهمة"
+  },
+  "doneTodos": {
+    "message": "المنجزة ($1)"
+  },
+  "clearDone": {
+    "message": "مسح المنجزة"
+  },
+  "confirmClearDone": {
+    "message": "هل تريد حذف كل المهام المنجزة؟"
+  },
+  "deleteTodo": {
+    "message": "حذف المهمة"
+  },
+  "dueDate": {
+    "message": "تاريخ الاستحقاق"
+  },
+  "dueTime": {
+    "message": "الوقت"
+  },
+  "dueNextWeek": {
+    "message": "الأسبوع القادم"
+  },
+  "duePick": {
+    "message": "اختيار يوم"
+  },
+  "dueAddTime": {
+    "message": "إضافة وقت"
+  },
+  "todoOverdue": {
+    "message": "متأخرة"
+  },
+  "todoLater": {
+    "message": "لاحقًا"
+  },
+  "todoNoDate": {
+    "message": "بلا تاريخ"
+  },
+  "dueHint": {
+    "message": "سيذكّرك Tabdial حينها بإشعار، ما دام المتصفح مفتوحًا."
+  },
+  "removeDue": {
+    "message": "إزالة تاريخ الاستحقاق"
+  },
+  "todosTooLong": {
+    "message": "مهامك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها."
+  },
+  "importedTodos": {
+    "message": "جاءت مهامك أيضًا: $1 (زر المهام أعلى اليسار)."
+  },
+  "nTodos_one": {
+    "message": "$1 مهمة"
+  },
+  "nTodos_other": {
+    "message": "$1 مهمة"
+  },
+  "nTodos_two": {
+    "message": "$1 مهمتان"
+  },
+  "nTodos_few": {
+    "message": "$1 مهام"
+  },
+  "nTodos_many": {
+    "message": "$1 مهمةً"
+  },
+  "confirmDeleteNote": {
+    "message": "هل تريد حذف هذه الملاحظة؟"
+  },
+  "linkAddress": {
+    "message": "عنوان الرابط"
+  },
+  "noteSaved": {
+    "message": "تم الحفظ"
+  },
+  "notesTooLong": {
+    "message": "ملاحظاتك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها."
+  },
+  "importedNotes": {
+    "message": "جاءت ملاحظاتك أيضًا: $1 (أعلى اليسار)."
+  },
+  "nNotes_one": {
+    "message": "$1 ملاحظة"
+  },
+  "nNotes_other": {
+    "message": "$1 ملاحظة"
+  },
+  "nNotes_two": {
+    "message": "$1 ملاحظتان"
+  },
+  "nNotes_few": {
+    "message": "$1 ملاحظات"
+  },
+  "nNotes_many": {
+    "message": "$1 ملاحظةً"
+  },
+  "picturesFull": {
+    "message": "امتلأت المساحة المخصّصة للملاحظات والصور: الجديد منها يبقى على هذا الكمبيوتر. احذف بعض الملاحظات أو الصور أو الصور المصغّرة لتعود المزامنة."
+  },
+  "syncUsageBrowser": {
+    "message": "مزامنة المتصفح: مستخدَم $1 من $2 (لا تمر صور الملاحظات عبرها)."
+  },
+  "syncUsageCode": {
+    "message": "مساحة رمز المزامنة: القائمة $1 مستخدَمة، والملاحظات والصور $2 من $3."
+  },
+  "select": {
+    "message": "تحديد"
+  },
+  "selectHint": {
+    "message": "حدّد عدة عناصر لحذفها أو نقلها"
+  },
+  "selectAll": {
+    "message": "تحديد الكل"
+  },
+  "selectNone": {
+    "message": "إلغاء التحديد"
+  },
+  "nItems_one": {
+    "message": "$1 عنصر"
+  },
+  "nItems_other": {
+    "message": "$1 عنصر"
+  },
+  "nItems_two": {
+    "message": "$1 عنصران"
+  },
+  "nItems_few": {
+    "message": "$1 عناصر"
+  },
+  "nItems_many": {
+    "message": "$1 عنصرًا"
+  },
+  "nSelected_one": {
+    "message": "تم تحديد $1"
+  },
+  "nSelected_other": {
+    "message": "تم تحديد $1"
+  },
+  "nSelected_two": {
+    "message": "تم تحديد $1"
+  },
+  "nSelected_few": {
+    "message": "تم تحديد $1"
+  },
+  "nSelected_many": {
+    "message": "تم تحديد $1"
+  },
+  "moveTo": {
+    "message": "نقل إلى…"
+  },
+  "newGroupDots": {
+    "message": "مجموعة جديدة…"
+  },
+  "putInFolder": {
+    "message": "وضع في مجلد…"
+  },
+  "takeOutOfFolder": {
+    "message": "إخراج من المجلد"
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "deletedItems": {
+    "message": "تم حذف $1."
+  },
+  "deletedNamed": {
+    "message": "تم حذف \"$1\"."
+  },
+  "movedItems": {
+    "message": "تم نقل $1 إلى \"$2\"."
+  },
+  "keptItems": {
+    "message": "موجود بالفعل في \"$2\"، فبقي في مكانه: $1."
+  },
+  "putIntoFolder": {
+    "message": "تم وضع $1 في \"$2\"."
+  },
+  "tookOutOfFolder": {
+    "message": "تم إخراج $1 من \"$2\"."
+  },
+  "installedTitle": {
+    "message": "تم تثبيت Tabdial"
+  },
+  "installedText": {
+    "message": "أصبح Tabdial صفحة علامة التبويب الجديدة: اضغط $1 لفتح واحدة. تبقى صفحتك الرئيسية كما هي."
+  },
+  "installedAskTitle": {
+    "message": "إذا سألك المتصفح عن إعادتها كما كانت"
+  },
+  "chromeAskTitle": {
+    "message": "‏هل تريد التغيير مرة أخرى إلى Google؟",
+    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
+  },
+  "chromeKeepBtn": {
+    "message": "تجاهل",
+    "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
+  },
+  "chromeRevertBtn": {
+    "message": "العودة إلى الإعدادات السابقة",
+    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
+  },
+  "edgeKeepBtn": {
+    "message": "الاحتفاظ بالتغييرات",
+    "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
+  },
+  "edgeRevertBtn": {
+    "message": "استعادة الإعدادات",
+    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
+  },
+  "firefoxKeepBtn": {
+    "message": "أبقِ التغييرات",
+    "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
+  },
+  "askText": {
+    "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1». أما «$2» فيوقف Tabdial.",
+    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
+  },
+  "askTextKeepOnly": {
+    "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1».",
+    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
+  },
+  "askEdgeTurnedOff": {
+    "message": "إذا أخبرك Edge بأنه أوقف Tabdial، فانقر على «$1».",
+    "description": "$1 is Edge's own button name for turning Tabdial back on."
+  },
+  "edgeTurnOnBtn": {
+    "message": "تشغيل",
+    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
+  },
+  "askKeepThis": {
+    "message": "انقر على هذا الزر",
+    "description": "Note in the Chrome dialog picture, pointing at the button to click."
+  },
+  "askTurnsOff": {
+    "message": "يوقف Tabdial",
+    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
+  },
+  "welcomeFillText": {
+    "message": "ابدأ بالمواقع التي تزورها أكثر، لتكون جاهزة في أول علامة تبويب جديدة.",
+    "description": "On the install page, before the note about the browser's question."
+  },
+  "mostVisitedDenied": {
+    "message": "لم يُضف شيء: يحتاج Tabdial إلى موافقتك لقراءة المواقع الأكثر زيارة.",
+    "description": "On the install page when the user refuses access to the most visited sites."
+  },
+  "mostVisitedNone": {
+    "message": "لا توجد في متصفحك مواقع أكثر زيارة بعد.",
+    "description": "On the install page when the browser has no most visited sites to add."
+  },
+  "openNewTab": {
+    "message": "فتح علامة تبويب جديدة"
+  },
+  "installedPrivateTitle": {
+    "message": "النوافذ الخاصة"
+  },
+  "installedPrivateText": {
+    "message": "لا يشغّل Firefox الإضافات في النوافذ الخاصة إلا إذا سمحت بذلك: about:addons > Tabdial > تشغيله في النوافذ الخاصة > مسموح. إذا كان Firefox مضبوطًا على \"لا تتذكر التأريخ أبدًا\"، فكل نافذة خاصة."
+  },
+  "textDirection": {
+    "message": "rtl"
+  },
+  "bgDaily": {
+    "message": "صورة اليوم (ويكيميديا كومنز)"
+  },
+  "showWeather": {
+    "message": "عرض الطقس"
+  },
+  "placePlaceholder": {
+    "message": "مدينة أو بلدة"
+  },
+  "placeFind": {
+    "message": "بحث"
+  },
+  "placeNow": {
+    "message": "الطقس في $1"
+  },
+  "placeNone": {
+    "message": "ابحث عن مدينتك ثم اخترها."
+  },
+  "placeSearching": {
+    "message": "جارٍ البحث…"
+  },
+  "placeNotFound": {
+    "message": "لم يُعثر على مكان بهذا الاسم."
+  },
+  "placeFailed": {
+    "message": "لم ينجح البحث. تحقق من الاتصال وحاول مرة أخرى."
+  },
+  "tempUnit": {
+    "message": "درجة الحرارة"
+  },
+  "tempUnitAuto": {
+    "message": "تلقائي"
+  },
+  "weatherHint": {
+    "message": "ما تكتبه، ثم موقع المكان، يُرسل إلى nexuscortex.dev الذي يسأل OpenStreetMap وMET Norway. لا يُرسل أي شيء آخر عنك."
+  },
+  "weatherBy": {
+    "message": "توقعات MET Norway على yr.no"
+  },
+  "photoBy": {
+    "message": "بعدسة $1"
+  },
+  "bgLiveClouds": {
+    "message": "سحب فوق الصحراء"
+  },
+  "bgLiveSky": {
+    "message": "سحب عابرة"
+  },
+  "bgLiveOcean": {
+    "message": "بحر عاصف"
+  },
+  "bgLiveBeach": {
+    "message": "أمواج على شاطئ أسود"
+  },
+  "bgLiveFalls": {
+    "message": "شلال"
+  },
+  "bgLiveAurora": {
+    "message": "الشفق القطبي"
+  },
+  "liveHint": {
+    "message": "خلفيات متحركة: تُنزّل مرة واحدة ثم تُشغّل من هذا الحاسوب. تستهلك بطارية أكثر قليلًا."
+  },
+  "bgLoading": {
+    "message": "جارٍ تحميل الخلفية المتحركة"
+  },
+  "uploadVideo": {
+    "message": "فيديو خاص بك"
+  },
+  "videoTooBig": {
+    "message": "الفيديو كبير جدًا. اختر فيديو أصغر من 60 ميغابايت."
+  },
+  "videoUnreadable": {
+    "message": "لا يمكن تشغيل هذا الفيديو هنا. جرّب ملف MP4 أو WebM."
+  },
+  "liveFailed": {
+    "message": "تعذّر تنزيل الخلفية المتحركة. تحقق من الاتصال واخترها مرة أخرى."
+  },
+  "extensions": {
+    "message": "الإضافات"
+  },
+  "extensionsAllow": {
+    "message": "لعرض إضافاتك الأخرى هنا وتشغيلها أو إيقافها أو فتح خياراتها أو إزالتها، يحتاج Tabdial إلى إذنك بإدارة الإضافات. تبقى القائمة على هذا الحاسوب."
+  },
+  "extensionsOff": {
+    "message": "إيقاف إدارة الإضافات"
+  },
+  "extensionOptions": {
+    "message": "الخيارات"
+  },
+  "extensionOn": {
+    "message": "مفعّلة"
+  },
+  "extensionOff": {
+    "message": "متوقفة"
+  },
+  "extensionSwitch": {
+    "message": "تشغيل أو إيقاف"
+  },
+  "extensionRemove": {
+    "message": "إزالة"
+  },
+  "extensionTheme": {
+    "message": "سمة"
+  },
+  "rateLater": {
+    "message": "في وقت لاحق",
+    "description": "Button in the rating prompt: ask again later."
+  },
+  "welcomeTryWeather": {
+    "message": "قم بتشغيل الطقس"
+  },
+  "catWork": {
+    "message": "العمل",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catDev": {
+    "message": "التطوير",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catVideo": {
+    "message": "فيديو",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catSocial": {
+    "message": "اجتماعي",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catNews": {
+    "message": "أخبار",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catShopping": {
+    "message": "التسوق",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catFinance": {
+    "message": "المالية",
+    "description": "Preset category name for single-group Sort."
+  },
+  "catReading": {
+    "message": "القراءة",
+    "description": "Preset category name for single-group Sort."
+  },
+  "sortPreview": {
+    "message": "معاينة مجانية"
+  },
+  "sortPreviewNote": {
+    "message": "عندما تحتوي المجموعة على أكثر من 30 موقعًا، فإن المعاينة المجانية تنظر إلى أول 30 موقعًا فقط."
+  },
+  "sortSingleNote": {
+    "message": "عند وجود مجموعة واحدة فقط، يقترح Tabdial بدلًا من ذلك مجموعات جديدة لموضوعات شائعة."
+  },
+  "sortPreviewReview": {
+    "message": "هذا ما يقترحه الترتيب. افتح القفل لتطبيق مثل هذه الاقتراحات بنقرة واحدة."
+  },
+  "sortPreviewUsed": {
+    "message": "تم استنفاد المعاينات المجانية لهذا الأسبوع. فتح للفرز وقتما تشاء."
+  },
+  "sortReviewCategories": {
+    "message": "يبدو أن هذه المواقع تناسب هذه المجموعات الجديدة. قم بإلغاء تحديد أي شيء تريد تركه هنا."
+  },
+  "sortNothingCategories": {
+    "message": "لا توجد اقتراحات: من الواضح أن أيًا من هذه المواقع لا يتناسب مع إحدى مجموعات الفئات."
+  },
+  "popupCantAdd": {
+    "message": "لا يمكن إضافة هذه الصفحة كموقع. افتح موقعًا إلكترونيًا، ثم انقر على Tabdial مجددًا."
+  },
+  "popupOpenTabdial": {
+    "message": "فتح Tabdial"
+  },
+  "popupAdded": {
+    "message": "تمت الإضافة إلى $1",
+    "description": "Confirmation in the toolbar popup. $1 is the group name."
+  },
+  "sortPreviewAllowance": {
+    "message": "بدون إلغاء القفل، يمكنك معاينة الترتيب مرتين في الأسبوع."
+  },
+  "noteSearch": {
+    "message": "ابحث في الملاحظات"
+  },
+  "notesNoMatch": {
+    "message": "لا توجد ملاحظات مطابقة."
+  },
+  "pinNote": {
+    "message": "تثبيت الملاحظة"
+  },
+  "unpinNote": {
+    "message": "إلغاء تثبيت الملاحظة"
+  },
+  "dueRepeat": {
+    "message": "التكرار"
+  },
+  "repeatNone": {
+    "message": "أبدًا"
+  },
+  "repeatDaily": {
+    "message": "يوميًا"
+  },
+  "repeatWeekly": {
+    "message": "أسبوعيًا"
+  },
+  "repeatMonthly": {
+    "message": "شهريًا"
+  },
+  "todoRepeated": {
+    "message": "تم النقل إلى الموعد التالي ($1)."
+  },
+  "extensionsFirefoxNote": {
+    "message": "يتيح Firefox لـ Tabdial تبديل السمات فقط هنا. لتشغيل الإضافات الأخرى أو إيقافها أو إزالتها، افتح about:addons."
+  },
+  "sortIncludeFolders": {
+    "message": "تضمين المواقع داخل المجلدات"
+  },
+  "sortAllowNew": {
+    "message": "اقتراح مجموعات جديدة عند عدم ملاءمة أي مجموعة"
+  },
+  "dialStyle": {
+    "message": "نمط المواقع"
+  },
+  "dialStyleCard": {
+    "message": "بطاقات"
+  },
+  "dialStyleIcon": {
+    "message": "أيقونات"
+  },
+  "bgDim": {
+    "message": "تعتيم الخلفية"
+  },
+  "bgBlur": {
+    "message": "ضبابية الخلفية"
+  },
+  "cardOpacity": {
+    "message": "عتامة البطاقة"
+  },
+  "zenModeHint": {
+    "message": "الخروج من وضع زن (Esc)"
+  },
+  "customIcon": {
+    "message": "أيقونة نص أو رمز تعبيري"
+  },
+  "customIconPlaceholder": {
+    "message": "حرفان أو رمز تعبيري"
+  },
+  "customIconApply": {
+    "message": "تطبيق الأيقونة"
+  },
+  "popupAdd": {
+    "message": "إضافة"
+  },
+  "popupUpdate": {
+    "message": "تحديث"
+  },
+  "popupUpdated": {
+    "message": "تم التحديث في $1"
+  },
+  "popupAlreadyInGroup": {
+    "message": "هذا العنوان موجود في هذه المجموعة. سيؤدي الحفظ إلى تحديثه."
+  },
+  "popupFolderName": {
+    "message": "اسم المجلد"
+  },
+  "popupCapture": {
+    "message": "التقاط معاينة للصفحة"
+  },
+  "ctxAddPage": {
+    "message": "إضافة الصفحة إلى Tabdial"
+  },
+  "ctxAddLink": {
+    "message": "إضافة الرابط إلى Tabdial"
+  },
+  "bookmarksImportButton": {
+    "message": "استيراد إشارات المتصفح"
+  },
+  "bookmarksImportTitle": {
+    "message": "استيراد مجلدات الإشارات"
+  },
+  "bookmarksImportText": {
+    "message": "اختر مجلدات الإشارات التي ستتحول إلى مجموعات. تبقى المجلدات المتداخلة متداخلة، وتُتخطى المواقع الموجودة أصلًا في مجموعة."
+  },
+  "bookmarksImportNoFolders": {
+    "message": "لم يُعثر على مجلدات إشارات تحتوي على مواقع."
+  },
+  "bookmarksImportAction": {
+    "message": "استيراد المحدد"
+  },
+  "bookmarksImportDenied": {
+    "message": "يحتاج استيراد الإشارات إلى إذن قراءتها."
+  },
+  "bookmarksImportEmpty": {
+    "message": "لا يحتوي هذا المجلد على مواقع يمكن استيرادها."
+  },
+  "bookmarksImportAsGroup": {
+    "message": "استيراد المجلد كمجموعة"
+  },
+  "bookmarksImportDone": {
+    "message": "تم استيراد $1 من إشاراتك."
+  },
+  "tabs": {
+    "message": "علامات التبويب"
+  },
+  "tabsAllow": {
+    "message": "اعرض علامات التبويب المفتوحة في هذا المتصفح والمغلقة حديثًا للانتقال إلى واحدة أو إضافتها كموقع. يقرأها Tabdial على هذا الكمبيوتر فقط؛ ولا تُرسل إلى أي مكان."
+  },
+  "tabsOff": {
+    "message": "إيقاف قراءة علامات التبويب"
+  },
+  "tabsSaveWindow": {
+    "message": "حفظ علامات تبويب هذه النافذة كمجموعة"
+  },
+  "tabsOpen": {
+    "message": "علامات التبويب المفتوحة"
+  },
+  "tabsRecentlyClosed": {
+    "message": "المغلقة حديثًا"
+  },
+  "tabsClose": {
+    "message": "إغلاق علامة التبويب"
+  },
+  "tabsUntitled": {
+    "message": "علامة تبويب بلا عنوان"
+  },
+  "tabsSessionName": {
+    "message": "علامات تبويب محفوظة $1"
+  },
+  "tabsSessionEmpty": {
+    "message": "لا توجد مواقع مفتوحة في هذه النافذة."
+  },
+  "tabsSessionSaved": {
+    "message": "تم حفظ $1 باسم «$2»."
+  },
+  "webdavModeLabel": {
+    "message": "وضع WebDAV"
+  },
+  "webdavModeBackup": {
+    "message": "نسخ احتياطي يومي (الاحتفاظ بـ 7 نسخ)"
+  },
+  "webdavModeSync": {
+    "message": "مزامنة ثنائية تلقائية"
+  },
+  "webdavModeSaved": {
+    "message": "تم حفظ وضع WebDAV."
+  },
+  "webdavBackups": {
+    "message": "نسخ احتياطية مؤرخة"
+  },
+  "webdavNoBackups": {
+    "message": "لا توجد نسخ احتياطية مؤرخة بعد."
+  },
+  "webdavSyncNow": {
+    "message": "زامن الآن"
+  },
+  "webdavSyncReady": {
+    "message": "مزامنة ثنائية مع $1."
+  },
+  "webdavSyncLast": {
+    "message": "آخر مزامنة: $1."
+  },
+  "webdavSyncNever": {
+    "message": "لم تتم المزامنة بعد."
+  },
+  "webdavSyncDone": {
+    "message": "WebDAV محدث."
+  },
+  "webdavSyncChanged": {
+    "message": "تم دمج تغييرات WebDAV في هذا المتصفح."
+  },
+  "searchEngineKeyword": {
+    "message": "بادئة سريعة"
+  },
+  "searchEngineKeywordHint": {
+    "message": "اختصار اختياري من حروف وأرقام مثل gh."
+  },
+  "searchExtra": {
+    "message": "نتائج أخرى"
+  },
+  "wheelGroups": {
+    "message": "بدّل المجموعات بعجلة الفأرة"
+  },
+  "shortcuts": {
+    "message": "الاختصارات"
+  },
+  "shortcutFocusSearch": {
+    "message": "نقل التركيز إلى مربع البحث"
+  },
+  "shortcutEngine": {
+    "message": "التنقل بين محركات البحث عندما يحتوي المربع على نص"
+  },
+  "shortcutWebSearch": {
+    "message": "ابحث في الويب بدلاً من فتح موقع محفوظ"
+  },
+  "shortcutGroups": {
+    "message": "بدّل المجموعات"
+  },
+  "shortcutPanels": {
+    "message": "افتح الملاحظات أو المهام أو الإشارات والسجل"
+  },
+  "shortcutZen": {
+    "message": "تشغيل وضع زن أو إيقافه"
+  },
+  "shortcutHelp": {
+    "message": "افتح لوحة الاختصارات هذه"
+  },
+  "shortcutEscape": {
+    "message": "أغلق أو امسح أو اخرج من وضع زن"
+  },
+  "collapseCard": {
+    "message": "طي البطاقة"
+  },
+  "expandCard": {
+    "message": "توسيع البطاقة"
+  },
+  "exportMarkdown": {
+    "message": "تصدير Markdown"
+  },
+  "stickyNote": {
+    "message": "تثبيت في الصفحة الرئيسية"
+  },
+  "unpinSticky": {
+    "message": "إزالة من الصفحة الرئيسية"
+  },
+  "thumbsCapture": {
+    "message": "التقاط الصور المصغرة المفقودة",
+    "description": "Button and dialog title for batch capture of missing webpage thumbnails."
+  },
+  "thumbsHint": {
+    "message": "افتح كل موقع بدون صورة مصغرة في نافذة مؤقتة صغيرة واحفظ صورة لشاشته الأولى. يعمل فقط في هذا المتصفح. العناوين والصور لا تتركها أبدًا."
+  },
+  "thumbsProgress": {
+    "message": "التقاط الصور المصغرة: $1 من $2",
+    "description": "$1 = done, $2 = total."
+  },
+  "thumbsDone": {
+    "message": "تم التقاط $1.",
+    "description": "$1 = nThumbnails."
+  },
+  "thumbsCancelled": {
+    "message": "تم إلغاء الالتقاط."
+  },
+  "thumbsFailedCount": {
+    "message": "لا يمكن التقاط بعض الصور المصغرة.",
+    "description": "$1 = number of pages whose capture failed."
+  },
+  "thumbsFailed": {
+    "message": "فشل الالتقاط: $1"
+  },
+  "thumbsNone": {
+    "message": "لا توجد صور مصغرة مفقودة."
+  },
+  "thumbsNoPermission": {
+    "message": "لم تحصل Tabdial على إذن لفتح تلك المواقع لالتقاطها."
+  },
+  "sharpIcons": {
+    "message": "الحصول على أيقونات أوضح",
+    "description": "Button in Settings › Your data and on the one-time tip: fetch each site's own large icon."
+  },
+  "sharpIconsHint": {
+    "message": "يطلب من كل موقع من مواقعك مرة واحدة أيقونته الكبيرة الخاصة به ويحتفظ بها في هذا المتصفح. سيطلب منك المتصفح السماح بالوصول إلى المواقع؛ تستخدمه Tabdial لهذا الغرض فقط وتعيده بعد ذلك مباشرة. لا يُرسل أي شيء إلى nexuscortex.dev."
+  },
+  "sharpIconsProgress": {
+    "message": "جارٍ جلب الأيقونات: $1 من $2",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsDone": {
+    "message": "أيقونات أوضح: $1 من $2.",
+    "description": "$1 = sites done (or that got an icon), $2 = total."
+  },
+  "sharpIconsNone": {
+    "message": "لم تبقَ أيقونات لتحسينها."
+  },
+  "sharpIconsNoPermission": {
+    "message": "لم تحصل Tabdial على إذن لطلب الأيقونات من تلك المواقع."
+  },
+  "sharpIconsTip": {
+    "message": "الأيقونات غير واضحة؟ يمكن لـ Tabdial جلب الأيقونة الواضحة لكل موقع.",
+    "description": "One-time tip at the bottom of the new tab page, next to the sharpIcons button."
+  },
+  "addDialThumbHint": {
+    "message": "لا توجد صورة بعد؟ افتح الموقع وانقر على زر Tabdial في شريط الأدوات، أو التقط كل الصور الناقصة من الإعدادات › بياناتك."
+  },
+  "lookPresets": {
+    "message": "أنماط جاهزة"
+  },
+  "presetFrosted": {
+    "message": "أيقونات زجاجية"
+  },
+  "presetGlass": {
+    "message": "بطاقات شفافة"
+  },
+  "presetNight": {
+    "message": "تركيز ليلي"
+  },
+  "presetBoard": {
+    "message": "لوحة نظيفة"
+  },
+  "bgMeshDawn": {
+    "message": "خلفية فجر ناعم"
+  },
+  "bgMeshMist": {
+    "message": "خلفية ضباب بارد"
+  },
+  "bgMeshDusk": {
+    "message": "خلفية غسق عميق"
+  },
+  "bgMeshMidnight": {
+    "message": "خلفية أزرق منتصف الليل"
+  },
+  "lookFineTune": {
+    "message": "ضبط دقيق للتخطيط والخلفية"
+  },
+  "showAddTile": {
+    "message": "إظهار مربع «إضافة موقع»"
+  }
 }

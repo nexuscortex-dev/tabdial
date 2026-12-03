@@ -1,11 +1,26 @@
 // Puts on the theme, the font and the background picked in Settings before newtab.js has read them (it keeps this copy current),
 // so a new tab doesn't show the default ones first. An uploaded picture is too big to copy, so it still comes a moment later.
 try {
+  const lift = Number(localStorage.getItem('lift')); // newtab.js balance(): the page sits a bit lower at once
+  if (Number.isFinite(lift) && lift >= 0) document.documentElement.style.setProperty('--lift', `${lift}px`);
   const paint = JSON.parse(localStorage.getItem('paint'));
-  if (paint?.theme) document.documentElement.dataset.theme = paint.theme;
-  if (paint?.font) document.documentElement.style.setProperty('--font', `"${paint.font}"`);
-  if (paint && 'image' in paint) {
-    Object.assign(document.body.style, { backgroundColor: paint.color, backgroundImage: paint.image });
-    document.body.dataset.tone = paint.tone;
+  const root = document.documentElement;
+  if (paint?.theme) root.dataset.theme = paint.theme;
+  if (paint?.font) root.style.setProperty('--font', `"${paint.font}"`);
+  if (Number.isInteger(paint?.bgDim)) root.style.setProperty('--bg-dim', `${paint.bgDim}%`);
+  if (Number.isInteger(paint?.bgBlur)) {
+    root.style.setProperty('--bg-blur', `${paint.bgBlur}px`);
+    root.style.setProperty('--bg-scale', paint.bgBlur ? '1.06' : '1');
+  }
+  const cardOpacity = Number.isInteger(paint?.cardOpacity) ? paint.cardOpacity : 85;
+  root.style.setProperty('--card-alpha', String(cardOpacity / 100));
+  document.body.classList.toggle('cards-translucent', cardOpacity < 100);
+  if (paint?.dialStyle === 'icon') document.body.dataset.dialStyle = 'icon';
+  if (paint?.bgKind) document.body.dataset.bgKind = paint.bgKind;
+  const layer = paint?.bgLayer || (paint && 'image' in paint ? { color: paint.color, image: paint.image, tone: paint.tone } : null);
+  if (layer) {
+    root.style.setProperty('--paint-color', layer.color || 'transparent');
+    root.style.setProperty('--paint-image', layer.image || 'none');
+    document.body.dataset.tone = layer.tone || '';
   }
 } catch {}
