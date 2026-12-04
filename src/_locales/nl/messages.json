@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Je meest bezochte sites toevoegen"
   },
+  "pickSitesTitle": {
+    "message": "Kies de sites voor je nieuwe tabblad"
+  },
+  "addPicked": {
+    "message": "$1 toevoegen"
+  },
   "addSite": {
     "message": "Site toevoegen"
+  },
+  "popularSites": {
+    "message": "Populaire sites"
   },
   "importFromOther": {
     "message": "Importeren uit een andere speed dial"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Zoekvak tonen"
   },
+  "searchSettings": {
+    "message": "Instellingen zoekvak"
+  },
   "openInNewTab": {
     "message": "Openen in nieuw tabblad"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Klok tonen"
+  },
+  "clockSettings": {
+    "message": "Klokinstellingen"
   },
   "clockFormat": {
     "message": "Tijdnotatie"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Weer tonen"
+  },
+  "weatherSettings": {
+    "message": "Weerinstellingen"
   },
   "placePlaceholder": {
     "message": "Stad of dorp"

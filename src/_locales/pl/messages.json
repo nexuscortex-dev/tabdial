@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Dodaj najczęściej odwiedzane strony"
   },
+  "pickSitesTitle": {
+    "message": "Wybierz strony dla nowej karty"
+  },
+  "addPicked": {
+    "message": "Dodaj: $1"
+  },
   "addSite": {
     "message": "Dodaj stronę"
+  },
+  "popularSites": {
+    "message": "Popularne strony"
   },
   "importFromOther": {
     "message": "Importuj z innego szybkiego wybierania"
@@ -273,6 +282,9 @@
   "showSearchBox": {
     "message": "Pokazuj pole wyszukiwania"
   },
+  "searchSettings": {
+    "message": "Ustawienia pola wyszukiwania"
+  },
   "openInNewTab": {
     "message": "Otwórz w nowej karcie"
   },
@@ -281,6 +293,9 @@
   },
   "showClock": {
     "message": "Pokaż zegar"
+  },
+  "clockSettings": {
+    "message": "Ustawienia zegara"
   },
   "clockFormat": {
     "message": "Format zegara"
@@ -1319,6 +1334,9 @@
   },
   "showWeather": {
     "message": "Pokazuj pogodę"
+  },
+  "weatherSettings": {
+    "message": "Ustawienia pogody"
   },
   "placePlaceholder": {
     "message": "Miasto lub miejscowość"

@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Adaugă site-urile cele mai vizitate"
   },
+  "pickSitesTitle": {
+    "message": "Alege site-urile pentru fila nouă"
+  },
+  "addPicked": {
+    "message": "Adaugă $1"
+  },
   "addSite": {
     "message": "Adaugă un site"
+  },
+  "popularSites": {
+    "message": "Site-uri populare"
   },
   "importFromOther": {
     "message": "Importă din altă aplicație de apelare rapidă"
@@ -273,6 +282,9 @@
   "showSearchBox": {
     "message": "Afișează caseta de căutare"
   },
+  "searchSettings": {
+    "message": "Setările casetei de căutare"
+  },
   "openInNewTab": {
     "message": "Deschide într-o filă nouă"
   },
@@ -281,6 +293,9 @@
   },
   "showClock": {
     "message": "Afișează ceasul"
+  },
+  "clockSettings": {
+    "message": "Setările ceasului"
   },
   "clockFormat": {
     "message": "Format ceas"
@@ -1319,6 +1334,9 @@
   },
   "showWeather": {
     "message": "Arată vremea"
+  },
+  "weatherSettings": {
+    "message": "Setările vremii"
   },
   "placePlaceholder": {
     "message": "Oraș sau localitate"

@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "자주 방문하는 사이트 추가"
   },
+  "pickSitesTitle": {
+    "message": "새 탭에 둘 사이트를 고르세요"
+  },
+  "addPicked": {
+    "message": "$1 추가"
+  },
   "addSite": {
     "message": "사이트 추가"
+  },
+  "popularSites": {
+    "message": "인기 사이트"
   },
   "importFromOther": {
     "message": "다른 스피드 다이얼에서 가져오기"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "검색창 표시"
   },
+  "searchSettings": {
+    "message": "검색창 설정"
+  },
   "openInNewTab": {
     "message": "새 탭에서 열기"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "시계 표시"
+  },
+  "clockSettings": {
+    "message": "시계 설정"
   },
   "clockFormat": {
     "message": "시계 형식"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "날씨 표시"
+  },
+  "weatherSettings": {
+    "message": "날씨 설정"
   },
   "placePlaceholder": {
     "message": "도시 또는 지역"

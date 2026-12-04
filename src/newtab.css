@@ -489,6 +489,49 @@ body[data-dial-style="icon"][data-tone="light"] #grid .add-tile:is(:hover, :focu
 .empty .btn { padding: 11px 20px; border-radius: 999px; }
 .empty .link-btn { margin-top: 4px; justify-self: center; }
 
+
+/* the add dialog's bundled-site catalogue: category tabs over a grid of logos; added sites keep a check */
+.site-catalog[hidden] { display: none; }
+.site-catalog-body { display: grid; gap: 10px; }
+.site-catalog-tabs { display: flex; gap: 2px; max-width: 100%; overflow-x: auto; padding: 2px; border-radius: 999px; background: var(--surface-2); scrollbar-width: none; }
+.site-catalog-tabs button { flex: none; border: 0; border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.site-catalog-tabs button:hover { color: var(--ink); }
+.site-catalog-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(17 24 39 / .14); }
+.site-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 5px; }
+.catalog-site { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; min-height: 68px; padding: 8px 4px 6px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 11px; line-height: 1.2; cursor: pointer; }
+.catalog-site:hover, .catalog-site:focus-visible { border-color: var(--rule); background: var(--surface-2); outline: none; }
+.catalog-site img { width: 30px; height: 30px; border-radius: 7px; object-fit: contain; }
+.catalog-site-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
+.catalog-check { position: absolute; top: 3px; inset-inline-end: 3px; display: none; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: var(--surface); }
+.catalog-check .i { width: 10px; height: 10px; stroke-width: 3; }
+.catalog-site.added { color: var(--ink-2); cursor: default; }
+.catalog-site.added img { opacity: .45; }
+.catalog-site.added .catalog-check { display: grid; }
+.catalog-site:disabled:hover { border-color: transparent; background: transparent; }
+
+/* the small settings gear beside the clock, weather and Search box: there only while pointed at or focused */
+.inline-settings {
+  position: absolute; z-index: 5; width: 28px; height: 28px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; color: inherit; cursor: pointer; opacity: 0; pointer-events: none;
+  background: light-dark(rgb(255 255 255 / .72), rgb(22 26 34 / .68)); backdrop-filter: blur(10px); box-shadow: var(--shadow);
+  transform: translateY(-50%); transition: opacity .15s;
+}
+.inline-settings .i { width: 15px; height: 15px; }
+.inline-settings.near { opacity: .92; pointer-events: auto; }
+.inline-settings:hover, .inline-settings:focus-visible { opacity: 1; }
+body[data-tone="dark"] .inline-settings { color: #fff; text-shadow: none; background: rgb(0 0 0 / .48); }
+body[data-tone="light"] .inline-settings { color: #111827; background: rgb(255 255 255 / .72); }
+@media (hover: none) { .inline-settings { display: none; } }
+body.zen .inline-settings { display: none; }
+
+@keyframes settings-flash {
+  0%, 55% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.settings-flash { animation: settings-flash 1.5s ease-out; border-radius: 10px; }
+#pick-dialog .pick-sites { margin: 0; padding: 0; border: 0; background: transparent; }
+#pick-dialog .pick-sites-list { max-height: min(50vh, 390px); }
+
 /* ---------- dialogs ---------- */
 dialog {
   width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto;

@@ -66,9 +66,21 @@
     "message": "Añadir los sitios que más visitas",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Elige los sitios para tu nueva pestaña",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "Añadir $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Añadir sitio",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Sitios populares",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Importar desde otra extensión de marcación rápida",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "Mostrar el cuadro de búsqueda"
   },
+  "searchSettings": {
+    "message": "Configuración del cuadro de búsqueda"
+  },
   "openInNewTab": {
     "message": "Abrir en una pestaña nueva"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "Mostrar el reloj"
+  },
+  "clockSettings": {
+    "message": "Configuración del reloj"
   },
   "clockFormat": {
     "message": "Formato del reloj"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "Mostrar el tiempo"
+  },
+  "weatherSettings": {
+    "message": "Configuración del tiempo"
   },
   "placePlaceholder": {
     "message": "Ciudad o pueblo"

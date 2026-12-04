@@ -66,9 +66,21 @@
     "message": "よく見るサイトを追加",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "新しいタブに置くサイトを選んでください",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "$1を追加",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "サイトを追加",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "人気のサイト",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "ほかのスピードダイヤルからインポート",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "検索ボックスを表示"
   },
+  "searchSettings": {
+    "message": "検索ボックスの設定"
+  },
   "openInNewTab": {
     "message": "新しいタブで開く"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "時計を表示"
+  },
+  "clockSettings": {
+    "message": "時計の設定"
   },
   "clockFormat": {
     "message": "時計の形式"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "天気を表示"
+  },
+  "weatherSettings": {
+    "message": "天気の設定"
   },
   "placePlaceholder": {
     "message": "市区町村"

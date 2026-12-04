@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Προσθήκη των ιστότοπων που επισκέπτεστε συχνότερα"
   },
+  "pickSitesTitle": {
+    "message": "Επιλέξτε τους ιστότοπους για τη νέα σας καρτέλα"
+  },
+  "addPicked": {
+    "message": "Προσθήκη: $1"
+  },
   "addSite": {
     "message": "Προσθήκη ιστότοπου"
+  },
+  "popularSites": {
+    "message": "Δημοφιλείς ιστότοποι"
   },
   "importFromOther": {
     "message": "Εισαγωγή από άλλη υπηρεσία γρήγορης πρόσβασης"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Εμφάνιση πεδίου αναζήτησης"
   },
+  "searchSettings": {
+    "message": "Ρυθμίσεις πεδίου αναζήτησης"
+  },
   "openInNewTab": {
     "message": "Άνοιγμα σε νέα καρτέλα"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Εμφάνιση ρολογιού"
+  },
+  "clockSettings": {
+    "message": "Ρυθμίσεις ρολογιού"
   },
   "clockFormat": {
     "message": "Μορφή ρολογιού"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Εμφάνιση καιρού"
+  },
+  "weatherSettings": {
+    "message": "Ρυθμίσεις καιρού"
   },
   "placePlaceholder": {
     "message": "Πόλη ή χωριό"

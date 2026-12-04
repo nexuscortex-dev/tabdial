@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Lägg till dina mest besökta webbplatser"
   },
+  "pickSitesTitle": {
+    "message": "Välj webbplatserna för din nya flik"
+  },
+  "addPicked": {
+    "message": "Lägg till $1"
+  },
   "addSite": {
     "message": "Lägg till webbplats"
+  },
+  "popularSites": {
+    "message": "Populära webbplatser"
   },
   "importFromOther": {
     "message": "Importera från ett annat snabbval"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Visa sökrutan"
   },
+  "searchSettings": {
+    "message": "Inställningar för sökrutan"
+  },
   "openInNewTab": {
     "message": "Öppna i ny flik"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Visa klockan"
+  },
+  "clockSettings": {
+    "message": "Klockinställningar"
   },
   "clockFormat": {
     "message": "Klockformat"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Visa vädret"
+  },
+  "weatherSettings": {
+    "message": "Väderinställningar"
   },
   "placePlaceholder": {
     "message": "Stad eller ort"

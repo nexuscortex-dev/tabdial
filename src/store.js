@@ -4,7 +4,7 @@
 // synced, copied daily and backed up.
 import { pull, push, pullSite, pullLook, pushLook, pullNotes, pushNotes, syncCode, sendPictures, fetchPictures, NEW_LOOK } from './sync.js';
 import { newNote } from './notes.js';
-import { addMissing, countDials, dialsOf, fillImages, itemsIn, normalizeUrl, ownGroups, pick, withTeamGroups } from './merge.js';
+import { addMissing, countDials, dialsOf, fillImages, itemsIn, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 
 export { normalizeUrl };
 import { publishTeams, readOnly, sendTeamPictures } from './team.js';
@@ -265,14 +265,28 @@ export function addDial(state, groupId, { url, title = '', image = '' }) {
 
 // Ask for the most-visited list only when the user clicks, read it once, then give the permission back.
 // Call it straight from the click handler, before any await: the permission request needs the click.
-// Returns how many sites were added, or null if the user said no.
-export async function addMostVisited(state, groupId) {
+// Returns the deduplicated sites, or null if the user said no.
+export async function readMostVisited() {
   if (!(await chrome.permissions.request({ permissions: ['topSites'] }))) return null;
   try {
     const sites = await chrome.topSites.get();
-    const group = targetGroup(state, groupId);
-    return addMissing(group, sites.map((s) => ({ id: uid(), url: normalizeUrl(s.url), title: shortTitle(s.title), image: '' })));
+    const seen = new Set();
+    const out = [];
+    for (const site of sites) {
+      const url = normalizeUrl(site.url);
+      if (!url || seen.has(urlKey(url))) continue;
+      seen.add(urlKey(url));
+      out.push({ url, title: shortTitle(site.title) });
+    }
+    return out;
   } finally {
     await chrome.permissions.remove({ permissions: ['topSites'] });
   }
 }
+
+// Add the sites the user picked to the group, skipping addresses already there. Returns how many were added.
+export function addSites(state, groupId, sites) {
+  const group = targetGroup(state, groupId);
+  return addMissing(group, sites.map((s) => ({ id: uid(), url: normalizeUrl(s.url), title: shortTitle(s.title), image: '' })));
+}
+

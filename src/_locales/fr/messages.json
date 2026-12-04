@@ -66,9 +66,21 @@
     "message": "Ajouter vos sites les plus visités",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Choisissez les sites de votre nouvel onglet",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "Ajouter $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Ajouter un site",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Sites populaires",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Importer depuis une autre extension de speed dial",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "Afficher le champ de recherche"
   },
+  "searchSettings": {
+    "message": "Paramètres du champ de recherche"
+  },
   "openInNewTab": {
     "message": "Ouvrir dans un nouvel onglet"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "Afficher l'horloge"
+  },
+  "clockSettings": {
+    "message": "Paramètres de l'horloge"
   },
   "clockFormat": {
     "message": "Format de l'horloge"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "Afficher la météo"
+  },
+  "weatherSettings": {
+    "message": "Paramètres de la météo"
   },
   "placePlaceholder": {
     "message": "Ville ou commune"

@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "เพิ่มเว็บไซต์ที่คุณเข้าบ่อยที่สุด"
   },
+  "pickSitesTitle": {
+    "message": "เลือกเว็บไซต์สำหรับแท็บใหม่ของคุณ"
+  },
+  "addPicked": {
+    "message": "เพิ่ม $1"
+  },
   "addSite": {
     "message": "เพิ่มเว็บไซต์"
+  },
+  "popularSites": {
+    "message": "เว็บไซต์ยอดนิยม"
   },
   "importFromOther": {
     "message": "นำเข้าจากสปีดไดอัลอื่น"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "แสดงช่องค้นหา"
   },
+  "searchSettings": {
+    "message": "การตั้งค่าช่องค้นหา"
+  },
   "openInNewTab": {
     "message": "เปิดในแท็บใหม่"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "แสดงนาฬิกา"
+  },
+  "clockSettings": {
+    "message": "การตั้งค่านาฬิกา"
   },
   "clockFormat": {
     "message": "รูปแบบเวลา"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "แสดงสภาพอากาศ"
+  },
+  "weatherSettings": {
+    "message": "การตั้งค่าสภาพอากาศ"
   },
   "placePlaceholder": {
     "message": "เมืองหรืออำเภอ"

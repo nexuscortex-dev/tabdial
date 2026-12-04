@@ -66,9 +66,21 @@
     "message": "添加最常访问的网站",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "选出要放在新标签页上的网站",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "添加 $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "添加网站",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "常用网站",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "从其他快速拨号导入",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "显示搜索框"
   },
+  "searchSettings": {
+    "message": "搜索框设置"
+  },
   "openInNewTab": {
     "message": "在新标签页打开"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "显示时钟"
+  },
+  "clockSettings": {
+    "message": "时钟设置"
   },
   "clockFormat": {
     "message": "时钟格式"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "显示天气"
+  },
+  "weatherSettings": {
+    "message": "天气设置"
   },
   "placePlaceholder": {
     "message": "城市或城镇"

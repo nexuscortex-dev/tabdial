@@ -66,9 +66,21 @@
     "message": "Ihre meistbesuchten Websites hinzufügen",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Wählen Sie die Websites für Ihren neuen Tab",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "$1 hinzufügen",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Website hinzufügen",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Beliebte Websites",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Aus einer anderen Speed-Dial-Erweiterung importieren",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "Suchfeld anzeigen"
   },
+  "searchSettings": {
+    "message": "Suchfeld-Einstellungen"
+  },
   "openInNewTab": {
     "message": "In neuem Tab öffnen"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "Uhr anzeigen"
+  },
+  "clockSettings": {
+    "message": "Uhr-Einstellungen"
   },
   "clockFormat": {
     "message": "Zeitformat"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "Wetter anzeigen"
+  },
+  "weatherSettings": {
+    "message": "Wetter-Einstellungen"
   },
   "placePlaceholder": {
     "message": "Stadt oder Ort"

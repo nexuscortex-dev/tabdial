@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Thêm các trang bạn truy cập nhiều nhất"
   },
+  "pickSitesTitle": {
+    "message": "Chọn các trang cho thẻ mới của bạn"
+  },
+  "addPicked": {
+    "message": "Thêm $1"
+  },
   "addSite": {
     "message": "Thêm trang web"
+  },
+  "popularSites": {
+    "message": "Trang phổ biến"
   },
   "importFromOther": {
     "message": "Nhập từ công cụ quay số nhanh khác"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Hiện ô tìm kiếm"
   },
+  "searchSettings": {
+    "message": "Cài đặt ô tìm kiếm"
+  },
   "openInNewTab": {
     "message": "Mở trong thẻ mới"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Hiển thị đồng hồ"
+  },
+  "clockSettings": {
+    "message": "Cài đặt đồng hồ"
   },
   "clockFormat": {
     "message": "Định dạng đồng hồ"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Hiện thời tiết"
+  },
+  "weatherSettings": {
+    "message": "Cài đặt thời tiết"
   },
   "placePlaceholder": {
     "message": "Thành phố hoặc thị trấn"

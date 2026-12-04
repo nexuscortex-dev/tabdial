@@ -1,4 +1,4 @@
-import { load, save, loadSaved, sendLook, syncNow, syncSite, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, addMostVisited, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
+import { load, save, loadSaved, sendLook, syncNow, syncSite, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
 import { parseImport, exportState, mergeImport, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
 import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups, withTeamGroups } from './merge.js';
 import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
@@ -24,6 +24,9 @@ import { brandFor, saturated } from './brandicons.js';
 import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground } from './look.js';
 import { CUSTOM_ICON_COLORS, sanitizeIconText, buildCustomIconDataUrl } from './custom-icon.js';
 import { bookmarkFolderToGroup, listImportableBookmarkFolders, validBookmarkUrl } from './bookmarks-import.js';
+import { pickSites } from './picksites.js';
+import { catalog } from './sitepack.js';
+import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -42,6 +45,7 @@ for (const [name, set] of Object.entries(setters)) {
 for (const a of document.querySelectorAll('[data-web]')) a.href = t('webBase') + a.dataset.web;
 
 let state = await load();
+let siteCatalogOpen = (await chrome.storage.local.get('siteCatalogOpen')).siteCatalogOpen === true;
 
 const activeGroup = () => state.groups.find((g) => g.id === state.activeGroup) || state.groups[0];
 const findDial = (id) => state.groups.flatMap(dialsOf).find((d) => d.id === id);
@@ -63,8 +67,8 @@ const saveAndRender = () => {
   state.groups.forEach((g) => prune(g.dials)); // a folder exists only while it holds a dial (select.js)
   render();
   shareLook();
-  return save(state).then((merged) => { if (merged) render(); },
-    (err) => { render(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); });
+  return save(state).then((merged) => { if (merged) render(); return true; },
+    (err) => { render(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); return false; });
 };
 
 // The settings for how the page looks go to the user's other computers and browsers (sync.js). A slider or the color
@@ -129,12 +133,12 @@ function toneOf(bg) {
 // a browser that has the icon puts it in, keepIcons) shows that one everywhere, and no site is asked.
 const browserIcons = chrome.runtime.getManifest().permissions.includes('favicon');
 let iconOf = new Map(); // the icons dials came with, by address: render() keeps it
-const siteIcons = iconStore({ browserIcons, ownIcon: (url) => iconOf.get(url) });
+const siteIcons = iconStore({ browserIcons, ownIcon: (url) => iconSourceFor(url, { ownIcon: (u) => iconOf.get(u), fallback: false }).src });
 const cachedFaviconUrl = siteIcons.faviconUrl;
 const findIcon = siteIcons.findIcon;
 
 function faviconUrl(pageUrl, size = 64) {
-  return iconOf.has(pageUrl) ? iconOf.get(pageUrl) : cachedFaviconUrl(pageUrl, size);
+  return iconSourceFor(pageUrl, { ownIcon: (url) => iconOf.get(url), faviconUrl: (url, edge) => cachedFaviconUrl(url, edge), size }).src;
 }
 
 function hueOf(text) {
@@ -163,6 +167,7 @@ function tint(el, rgb) {
 // How big the icon's own bitmap is, as far as siteicons.js could measure it. Anything unknown gets the full-size
 // treatment, as before: a missing cache entry is no reason to hide or shrink an icon.
 function resolutionOf(url) {
+  if (packEntry(url)) return 128; // a bundled logo is always the 128-pixel picture in src/sites/icons/
   const res = siteIcons.iconRes[url];
   return res === 16 || res === 32 || res === 128 ? res : 64;
 }
@@ -212,7 +217,7 @@ function thumbEl(url, image, title = '', asIs = false) {
       // 32-pixel one is never enlarged past its own size. Known icons are drawn right away; every icon is checked again
       // in the background, in case the browser got (or lost) it since, or its measured size or look changed.
       const cover = (rgb, res, look) => (rgb && res !== 16 ? iconCover(url, rgb, res, look) : letterCover(url, title, rgb, look));
-      const shown = icons[url] || null;
+      const shown = icons[url] || (packEntry(url) ? [] : null);
       const shownSrc = faviconUrl(url, 64);
       const shownRes = resolutionOf(url);
       const shownLook = iconLookOf(url);
@@ -324,6 +329,7 @@ function updateHero() {
   const zenSearchHidden = document.body.classList.contains('zen');
   document.querySelector('.hero').hidden = !showClock && $('#weather').hidden && ($('#search-box').hidden || zenSearchHidden);
   clearClock(); // a card that stepped aside from the clock goes back once there is no clock to clear
+  placeInlineSettings();
 }
 
 // The dials glide to their new places instead of jumping (FLIP, Web Animations — a View Transition can't be: code
@@ -489,6 +495,7 @@ function render() {
   clearClock(); // the lift moved the clock: a card that steps aside from it is placed again
   if (before) glide(before);
   drawn = true;
+  placeInlineSettings();
 }
 
 // Where each tile and the hero were drawn, keyed the way the tiles are (the add tile is '+'; the welcome and
@@ -599,7 +606,7 @@ function fitGrid() {
   board.style.setProperty('--card-w', `${(board.clientWidth - (cardFit - 1) * gap) / cardFit}px`);
   board.classList.toggle('few', board.children.length <= cardFit);
 }
-addEventListener('resize', () => { fitGrid(); balance(); clearClock(); });
+addEventListener('resize', () => { fitGrid(); balance(); clearClock(); placeInlineSettings(); });
 
 // `copy`: a dial of a group the user can't change can be copied into their own groups instead.
 function dialTile(d, movable, copy) {
@@ -815,7 +822,7 @@ function siteIcon(url, title) {
     }
     box.replaceChildren(letter);
   };
-  const shown = icons[url] || null;
+  const shown = icons[url] || (packEntry(url) ? [] : null);
   const shownSrc = faviconUrl(url, 64);
   const shownRes = resolutionOf(url);
   fill(shown, shownRes);
@@ -1467,6 +1474,93 @@ function welcome() {
   return li;
 }
 
+
+// ---------- in-place appearance settings ----------
+// A small gear beside the clock, the weather and the Search box. It takes no room: positioned over the hero only
+// while its control is pointed at or focused, and never on touch screens or in Zen mode (the CSS hides it there).
+const inlineSettingControls = {
+  clock: { controls: ['#clock-on', '#clock-format-field'], focus: '#clock-on' },
+  weather: { controls: ['#weather-on', '#weather-set'], focus: '#weather-on' },
+  search: { controls: ['#search-on'], focus: '#search-on' },
+};
+const inlineSettingButtons = [...document.querySelectorAll('.inline-settings')];
+
+function placeInlineSettings() {
+  const hero = document.querySelector('.hero');
+  const heroBox = hero.getBoundingClientRect();
+  for (const button of inlineSettingButtons) {
+    const target = document.querySelector({ clock: '#clock', weather: '#weather', search: '#search-box' }[button.dataset.inlineSettings]);
+    const show = target && !target.hidden && !hero.hidden && !document.body.classList.contains('zen');
+    button.hidden = !show;
+    if (!show) {
+      button.classList.remove('near');
+      continue;
+    }
+    let box = target.getBoundingClientRect();
+    if (target.id === 'clock') { // the <p> is as wide as the page; its digits are not
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      box = range.getBoundingClientRect();
+    }
+    const gap = 8;
+    const width = button.offsetWidth || 28;
+    const viewport = document.documentElement.clientWidth;
+    const farthest = Math.max(gap, viewport - gap - width);
+    const inside = (x) => Math.min(Math.max(x, gap), farthest);
+    button.style.top = `${box.top - heroBox.top + box.height / 2}px`;
+    if (rtl()) {
+      const x = inside(box.left - gap - width);
+      button.style.left = '';
+      button.style.right = `${heroBox.right - x - width}px`;
+    } else {
+      const x = inside(box.right + gap);
+      button.style.right = '';
+      button.style.left = `${x - heroBox.left}px`;
+    }
+  }
+}
+
+for (const button of inlineSettingButtons) {
+  const target = document.querySelector({ clock: '#clock', weather: '#weather', search: '#search-box' }[button.dataset.inlineSettings]);
+  let hideTimer = null;
+  let flashTimer = null;
+  const show = () => {
+    clearTimeout(hideTimer);
+    if (!button.hidden) button.classList.add('near');
+  };
+  const hide = () => {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => button.classList.remove('near'), 120);
+  };
+  for (const el of [target, button]) {
+    el.addEventListener('pointerenter', show);
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focusin', show);
+    el.addEventListener('focusout', hide);
+  }
+  button.addEventListener('click', () => {
+    const spec = inlineSettingControls[button.dataset.inlineSettings];
+    $('#open-settings').click();
+    showTab('look');
+    const control = $(spec.focus);
+    control.scrollIntoView({ block: 'center' });
+    control.focus({ preventScroll: true });
+    if (calm.matches) return; // reduced motion: focus only, no flash
+    const flashing = [...new Set(spec.controls
+      .map((sel) => $(sel))
+      .filter((el) => el && !el.hidden)
+      .map((el) => el.closest('label') || el)
+      .filter((el) => !el.hidden))];
+    clearTimeout(flashTimer);
+    for (const el of flashing) {
+      el.classList.remove('settings-flash');
+      void el.offsetWidth; // a second click starts the flash again
+      el.classList.add('settings-flash');
+    }
+    flashTimer = setTimeout(() => flashing.forEach((el) => el.classList.remove('settings-flash')), 1500);
+  });
+}
+
 // ---------- Search box ----------
 // What's typed in it; the page can't put the cursor there on opening (the browser gives it to the address bar).
 let query = '';
@@ -1861,6 +1955,7 @@ function setZen(on) {
   $('#zen-exit').hidden = !on;
   updateHero();
   balance(); // the grid is gone or back: the clock settles lower, or returns
+  placeInlineSettings();
   if (returnFocus) $('#toggle-zen').focus();
 }
 $('#toggle-zen').addEventListener('click', () => setZen(true));
@@ -2316,6 +2411,9 @@ function openDialDialog(dial, copy = false, folderId = '') {
   $('#dial-heading').textContent = t(copy ? 'copyToMyGroup' : dial ? 'editDial' : 'addDial');
   $('#delete-dial').hidden = !editingId;
   $('#dial-from-drawer').hidden = Boolean(dial || copy);
+  const catalogBox = $('#site-catalog');
+  catalogBox.hidden = Boolean(dial || copy);
+  catalogBox.open = !(dial || copy) && siteCatalogOpen;
   $('#dial-more').open = Boolean(dial || copy || folderId); // a plain "add a dial" starts short
   dialForm.reset();
   dialForm.url.value = dial?.url || '';
@@ -2326,6 +2424,10 @@ function openDialDialog(dial, copy = false, folderId = '') {
   dialForm.group.value = editingId ? groupOf(dial.id).id : presetFolder ? groupOf(presetFolder.id).id : targetGroup(state, copy ? null : activeGroup().id).id;
   listFolders(editingId ? folderOf(dial.id)?.id : presetFolder?.id);
   checkUrl();
+  if (catalogBox.open) {
+    buildSiteCatalog();
+    refreshCatalogAdded();
+  }
   refreshPreview();
   dialDialog.returnValue = '';
   dialDialog.showModal();
@@ -2341,6 +2443,146 @@ function listFolders(selected) {
   dialForm.folder.value = selected || '';
 }
 
+// The bundled-site catalogue inside the add dialog. Its expansion is a local preference; the tabs and cells are
+// built once per page, while the added checks follow the group currently chosen in the dialog.
+const catalogDetails = $('#site-catalog');
+const catalogTabs = $('#site-catalog-tabs');
+const catalogPanel = $('#site-catalog-panel');
+const catalogGrid = $('#site-catalog-grid');
+let catalogReady = false;
+let catalogGroups = [];
+let catalogCategory = '';
+const catalogCells = new Map(); // site key -> its button in the grid
+
+function buildSiteCatalog() {
+  if (catalogReady) return;
+  catalogReady = true;
+  catalogGroups = catalog(packLanguage());
+  catalogTabs.replaceChildren(...catalogGroups.map(({ category }) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = `site-catalog-tab-${category}`;
+    tab.dataset.category = category;
+    tab.setAttribute('role', 'tab');
+    tab.textContent = t(`cat${category[0].toUpperCase()}${category.slice(1)}`);
+    tab.addEventListener('click', () => selectCatalogCategory(category));
+    return tab;
+  }));
+  catalogTabs.addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !catalogGroups.length) return;
+    e.preventDefault();
+    const categories = catalogGroups.map((group) => group.category);
+    const step = (e.key === 'ArrowRight' ? 1 : -1) * (rtl() ? -1 : 1);
+    const next = (categories.indexOf(catalogCategory) + step + categories.length) % categories.length;
+    selectCatalogCategory(categories[next], true);
+  });
+  selectCatalogCategory(catalogGroups[0]?.category || '');
+}
+
+function selectCatalogCategory(category, focus = false) {
+  if (!category) return;
+  catalogCategory = category;
+  let activeTab = null;
+  for (const tab of catalogTabs.children) {
+    const active = tab.dataset.category === category;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active) activeTab = tab;
+  }
+  if (activeTab) {
+    catalogPanel.setAttribute('aria-labelledby', activeTab.id);
+    if (focus) activeTab.focus();
+  }
+  drawCatalogSites();
+}
+
+function drawCatalogSites() {
+  const group = catalogGroups.find((item) => item.category === catalogCategory);
+  catalogCells.clear();
+  catalogGrid.replaceChildren(...(group?.sites || []).map((site) => {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'catalog-site';
+    cell.dataset.url = site.url;
+    const img = new Image();
+    img.alt = '';
+    img.width = 30;
+    img.height = 30;
+    img.draggable = false;
+    img.src = iconSourceFor(site.url, { browserIcons }).src;
+    const name = document.createElement('span');
+    name.className = 'catalog-site-name';
+    name.textContent = site.name;
+    const check = document.createElement('span');
+    check.className = 'catalog-check';
+    check.append(icon('i-check'));
+    cell.append(img, name, check);
+    cell.addEventListener('click', () => addCatalogSite(site, cell));
+    catalogCells.set(site.key, cell);
+    return cell;
+  }));
+  refreshCatalogAdded();
+}
+
+function refreshCatalogAdded() {
+  if (!catalogReady) return;
+  const group = state.groups.find((g) => g.id === dialForm.group.value);
+  const inside = group ? dialsOf(group) : [];
+  for (const cell of catalogCells.values()) {
+    const added = inside.some((dial) => sameUrl(dial.url, cell.dataset.url));
+    cell.classList.toggle('added', added);
+    cell.disabled = added;
+  }
+}
+
+catalogDetails.addEventListener('toggle', () => {
+  if (catalogDetails.hidden) return;
+  siteCatalogOpen = catalogDetails.open;
+  chrome.storage.local.set({ siteCatalogOpen });
+  if (catalogDetails.open) {
+    buildSiteCatalog();
+    refreshCatalogAdded();
+  }
+});
+
+// A catalogue site goes into the group and folder the dialog currently names. With "new folder" chosen the first
+// click makes that folder and chooses it, so the next clicks gather there too instead of making one folder each.
+function placeCatalogDial(dial, groupId) {
+  const folder = findFolder(dialForm.folder.value);
+  if (dialForm.folder.value === NEW_FOLDER) {
+    const group = targetGroup(state, groupId);
+    take(dial.id);
+    const fresh = { id: uid(), name: t('folder'), dials: [dial] };
+    group.dials.push(fresh);
+    listFolders(fresh.id);
+  } else if (folder && folderOf(dial.id) !== folder) {
+    folder.dials.push(take(dial.id));
+  }
+}
+
+async function afterNewDial(dial) {
+  const rated = await queueMomentRating();
+  if (!rated && !packEntry(dial.url)) showSharpTip({ minWorth: 1, dials: [dial], browserOnly: true });
+}
+
+async function addCatalogSite(site, cell) {
+  if (cell.disabled) return;
+  const groupId = dialForm.group.value;
+  const group = targetGroup(state, groupId);
+  if (!group) return;
+  if (dialsOf(group).some((dial) => sameUrl(dial.url, site.url))) {
+    refreshCatalogAdded();
+    return;
+  }
+  cell.disabled = true; // a second click while the first save is still open must not add it twice
+  cell.classList.add('added');
+  const dial = addDial(state, groupId, { url: site.url, title: site.name, image: '' });
+  placeCatalogDial(dial, groupId);
+  const saved = await saveAndRender();
+  refreshCatalogAdded();
+  if (saved) afterNewDial(dial);
+}
+
 // An address that isn't one, or that the chosen group already has, stops Save; the browser shows why at the field.
 function checkUrl() {
   const url = normalizeUrl(dialForm.url.value);
@@ -2348,9 +2590,10 @@ function checkUrl() {
   dialForm.url.setCustomValidity(dialForm.url.value.trim() && !url ? t('invalidUrl')
     : url && group && dialsOf(group).some((d) => d.id !== editingId && sameUrl(d.url, url)) ? t('alreadyIn', group.name)
     : '');
+  dialForm.title.placeholder = (url && packEntry(url)?.name) || t('optional');
 }
 dialForm.url.addEventListener('input', checkUrl);
-dialForm.group.addEventListener('change', () => { listFolders(); checkUrl(); });
+dialForm.group.addEventListener('change', () => { listFolders(); checkUrl(); refreshCatalogAdded(); });
 dialForm.url.addEventListener('change', refreshPreview);
 dialForm.title.addEventListener('change', refreshPreview);
 dialForm.imageFile.addEventListener('change', async () => {
@@ -2377,8 +2620,9 @@ dialDialog.addEventListener('close', () => {
   }
   const url = normalizeUrl(dialForm.url.value);
   if (!url) return;
-  const fields = { url, title: dialForm.title.value.trim(), image: pendingImage };
+  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || '', image: pendingImage };
   const groupId = dialForm.group.value;
+  const adding = !editingId;
   let dial = editingId && findDial(editingId);
   if (dial) {
     // What a synced list still names for the dial (sync.js) goes with what it was for: a thumbnail the user has just
@@ -2399,7 +2643,7 @@ dialDialog.addEventListener('close', () => {
     list.splice(i < 0 ? list.length : i, 0, { id: uid(), name: t('folder'), dials: [dial] });
   } else if (!folder) moveDial(dial.id, groupId);
   else if (folderOf(dial.id) !== folder) folder.dials.push(take(dial.id));
-  saveAndRender();
+  saveAndRender().then((saved) => { if (adding && saved) afterNewDial(dial); });
   if (pendingSharp) { // "Get sharper icons" asked inside the save: fetch this one's icon too, silently
     const granted = pendingSharp;
     pendingSharp = null;
@@ -3893,12 +4137,14 @@ async function codeRun(button, work, firefoxAsks = false) {
 $('#code-new').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
   await startSync(state);
   sendPictures(state).then(keepIcons, () => {}); // the thumbnails, then the icons: Settings doesn't wait for them
+  queueMomentRating();
   return t('syncCodeOn');
 }, true));
 async function syncWith(code) {
   await useCode(code);
   if (await syncSite(state, true)) render();
   keepIcons();
+  queueMomentRating();
   return t('syncCodeOn');
 }
 // With a sync code, the icons this browser has for the user's dials go with them (sync.js), so a browser that has none
@@ -3915,7 +4161,7 @@ async function keepIcons() {
   let kept = false;
   for (const d of state.groups.filter((g) => (g.team ? !locked(g) : code)).flatMap(dialsOf)) {
     try {
-      if (d.icon?.startsWith('data:image/') || d.ico || !(await findIcon(d.url))) continue;
+      if (packEntry(d.url) || d.icon?.startsWith('data:image/') || d.ico || !(await findIcon(d.url))) continue;
       d.icon = await dataUrl(new Blob([await (await fetch(faviconUrl(d.url, 32))).blob()], { type: 'image/png' }));
       kept = true;
     } catch {} // that icon another time
@@ -4010,8 +4256,7 @@ async function showBackups() {
         backupStatus(err.message);
         return;
       }
-      await saveAndRender();
-      queueMomentRating();
+      if (await saveAndRender()) queueMomentRating();
       showBackups();
       backupStatus(says('restoredCopy', 'restoredBefore'));
     });
@@ -4175,6 +4420,7 @@ $('#drive-connect').addEventListener('click', (e) => {
     if (!(await granted)) return;
     await connectDrive();
     backupStatus(t('driveConnected'));
+    queueMomentRating();
   });
 });
 $('#drive-now').addEventListener('click', (e) => run(e.currentTarget, async () => {
@@ -4225,6 +4471,7 @@ $('#webdav-connect').addEventListener('click', (e) => {
     $('#webdav-pass').value = '';
     resetWebDavCopies();
     backupStatus(t('webdavConnected'));
+    queueMomentRating();
   });
 });
 $('#webdav-now').addEventListener('click', (e) => {
@@ -4547,7 +4794,11 @@ joinDialog.addEventListener('close', async () => {
   }
 });
 
+let topSitesBusy = false;
 async function addTopSites(e) {
+  if (topSitesBusy) return;
+  topSitesBusy = true;
+  const reading = readMostVisited(); // first: it asks for a permission within this click
   const inCard = Boolean(e?.currentTarget?.closest('#grid .empty'));
   const show = (text) => {
     const card = inCard && $('#grid .empty');
@@ -4566,20 +4817,42 @@ async function addTopSites(e) {
     topSitesCardNote = text;
   };
   try {
-    const added = await addMostVisited(state, activeGroup().id); // first: it asks for a permission within this click
-    if (added === null) return show(t('mostVisitedDenied'));
+    const sites = await reading;
+    if (sites === null) return show(t('mostVisitedDenied'));
+    if (!sites.length) return show(t('mostVisitedNone'));
     const group = targetGroup(state, activeGroup().id);
+    const existing = group ? dialsOf(group) : [];
+    const fresh = sites.filter((site) => !existing.some((dial) => sameUrl(dial.url, site.url)));
+    if (!fresh.length) return show(t('mostVisitedAlreadyHere'));
+    const dialog = $('#pick-dialog');
+    dialog.replaceChildren();
+    dialog.showModal();
+    const closed = new Promise((resolve) => dialog.addEventListener('close', () => resolve(null), { once: true }));
+    const picking = pickSites(dialog, fresh, {
+      iconFor: (url) => iconSourceFor(url, { ownIcon: (u) => iconOf.get(u), faviconUrl: (u, edge) => cachedFaviconUrl(u, edge), size: 20 }).src,
+    });
+    const picked = await Promise.race([picking, closed]);
+    if (dialog.open) dialog.close();
+    dialog.replaceChildren();
+    if (picked === null) return;
+    const added = addSites(state, activeGroup().id, picked);
+    const target = targetGroup(state, activeGroup().id);
     const message = added ? t('addedSites', plural(added, 'nSites'))
-      : dialsOf(group).length ? t('mostVisitedAlreadyHere')
+      : dialsOf(target).length ? t('mostVisitedAlreadyHere')
       : t('mostVisitedNone');
-    if (added) topSitesCardNote = '';
-    await saveAndRender();
+    if (added) {
+      topSitesCardNote = '';
+      await saveAndRender();
+    }
     show(message);
     if (added) showSharpTip(); // sites that just arrived in bulk may still have small icons
   } catch (err) {
     showError(t('mostVisitedFailed', err.message));
+  } finally {
+    topSitesBusy = false;
   }
 }
+
 $('#settings-dialog .add-top-sites').addEventListener('click', addTopSites);
 for (const [name, [id, shown]] of Object.entries(sliders)) {
   $(`#${id}`).addEventListener('input', (e) => {
@@ -4863,6 +5136,7 @@ async function startThumbs(group, granted) {
     const done = t('thumbsDone', plural(result.captured, 'nThumbnails'));
     const base = result.cancelled ? `${t('thumbsCancelled')} ${done}` : result.failed ? `${done} ${t('thumbsFailedCount')}` : done;
     thumbsStatus(result.failed && firstError ? `${base} (${firstError})` : base);
+    if (result.captured) queueMomentRating();
   } catch (err) {
     thumbsStatus(t('thumbsFailed', err.message));
   } finally {
@@ -4933,7 +5207,7 @@ const sharpTriedWrite = (tried) => { try { localStorage.setItem('sharpTried', JS
 async function sharpTargets(dials) {
   const out = [];
   for (const dial of dials) {
-    if (!/^https?:/i.test(dial.url || '') || (!dial.icon && dial.ico)) continue;
+    if (!/^https?:/i.test(dial.url || '') || packEntry(dial.url) || (!dial.icon && dial.ico)) continue;
     if (!dial.icon) { out.push(dial); continue; }
     try {
       const img = new Image();
@@ -5026,20 +5300,23 @@ $('#sharp-cancel').addEventListener('click', () => sharpAbort?.abort());
 
 // Once, on a page in icon style whose shown group still has small icons to gain, a tip offers the same run.
 // Closing it any way, or running it once (local storage `sharpIcons`), ends it for good.
-async function showSharpTip() {
+async function showSharpTip({ minWorth = 4, dials = null, browserOnly = false } = {}) {
   const { sharpTipDone, sharpIcons } = await chrome.storage.local.get(['sharpTipDone', 'sharpIcons']);
   if (sharpTipDone || sharpIcons) return false;
+  if (browserOnly && !browserIcons) return false;
   if (document.body.dataset.dialStyle !== 'icon' || document.body.classList.contains('zen')) return false;
   if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
   if (sharpAbort || thumbsAbort || thumbsBusy) return false;
   const group = activeGroup();
   if (!group || locked(group)) return false;
   const tried = sharpTriedRead();
-  const worth = dialsOf(group).filter((d) => /^https?:/i.test(d.url || '') && siteIcons.iconRes[d.url] !== 128 && !tried[d.url]);
-  if (worth.length < 4) return false;
+  const pool = dials || dialsOf(group);
+  const worth = pool.filter((d) => /^https?:/i.test(d.url || '') && !packEntry(d.url) && siteIcons.iconRes[d.url] !== 128 && !tried[d.url]);
+  if (worth.length < minWorth) return false;
   $('#sharp-tip').showPopover();
   return true;
 }
+
 $('#sharp-tip-go').addEventListener('click', async () => {
   const granted = chrome.permissions.request({ origins: HOSTS }); // first: within the click
   chrome.storage.local.set({ sharpTipDone: true });
@@ -5055,7 +5332,9 @@ $('#sharp-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed')
 let pendingSharp = null;
 dialForm.addEventListener('submit', (e) => {
   if (e.submitter?.value !== 'save' || !sharpOn || !browserIcons || sharpAbort || thumbsAbort || thumbsBusy || hostsFresh()) return;
-  if (editingId && normalizeUrl(dialForm.url.value) === findDial(editingId)?.url) return; // the same address keeps its icon
+  const url = normalizeUrl(dialForm.url.value);
+  if (!url || packEntry(url)) return;
+  if (editingId && url === findDial(editingId)?.url) return; // the same address keeps its icon
   pendingSharp = chrome.permissions.request({ origins: HOSTS });
 });
 
@@ -5188,23 +5467,31 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 });
 
 // ---------- one-time prompts ----------
-// Asked once the page has been the new tab for a week and holds a few sites, and gently when a backup is restored.
-// "Later" gives one more chance a week later; a second later, closing, or rating ends it.
-let rateAfterSettings = false;
+// Asked after the user has just finished something (a new dial, a batch capture, sync or a backup connection, a restore),
+// once the install is three days old and holds three sites — never when a new tab opens. "Later" gives one more chance
+// a week later; a second later, closing, or rating ends it.
+let ratePending = false;
 function queueMomentRating() {
-  if (settingsDialog.open) rateAfterSettings = true;
-  else askForRating();
+  if (document.querySelector('dialog[open]')) {
+    ratePending = true;
+    return Promise.resolve(false);
+  }
+  return askForRating();
 }
-settingsDialog.addEventListener('close', () => {
-  if (!rateAfterSettings) return;
-  rateAfterSettings = false;
-  askForRating();
-});
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('close', () => {
+    if (!ratePending || document.querySelector('dialog[open]')) return;
+    ratePending = false;
+    askForRating();
+  });
+}
 async function askForRating() {
+  if (document.querySelector('dialog[open]')) return false;
+  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open')) return false;
   const got = await chrome.storage.local.get(['installedAt', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount']);
   const count = got.ratingPromptCount || 0;
-  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || countDials(state) < 5) return false;
-  if (!got.installedAt || Date.now() - got.installedAt < 7 * 864e5) return false;
+  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || countDials(state) < 3) return false;
+  if (!got.installedAt || Date.now() - got.installedAt < 3 * 864e5) return false;
   // Rate on the store Tabdial came from (Edge can also install from the Chrome Web Store); the store sets update_url.
   const fromEdgeStore = /edge\.microsoft\.com/.test(chrome.runtime.getManifest().update_url || '');
   // Firefox: the listing's slug is set to "tabdial" on addons.mozilla.org.
@@ -5231,7 +5518,7 @@ $('#rate').addEventListener('toggle', async (e) => {
   delete $('#rate').dataset.snoozing;
 });
 
-// Once there are dials, a tip about Jump, never at the same time as the rating prompt. Closing it, or using Jump, ends it.
+// Once there are dials, a tip about Jump when a new tab opens. Closing it, or using Jump, ends it.
 async function showJumpTip() {
   const { jumpHintDone } = await chrome.storage.local.get('jumpHintDone');
   if (jumpHintDone || !countDials(state)) return false;
@@ -5248,7 +5535,7 @@ chrome.storage.local.get(['videoPoster', 'livePoster']).then(({ videoPoster: p, 
 render();
 tick();
 if (!photoAsked) freshPhoto(); // the kept photo of the day for its swatch (render asks when it is the background)
-document.fonts.ready.then(clearClock); // the clock's width in the font picked in Settings
+document.fonts.ready.then(() => { clearClock(); placeInlineSettings(); }); // the clock's width in the font picked in Settings
 // A page closed in the middle of a batch capture or icon fetch can't hand the host access back: a mark untouched
 // for three minutes means nobody is holding it any more (a hidden tab's timers only run once a minute).
 chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
@@ -5261,7 +5548,7 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
     mendWebDav(); // once at startup anyway: a tab closed in the middle, or a click that never came
   }
 });
-askForRating().then((asked) => asked || showJumpTip()).then((shown) => shown || showSharpTip());
+showJumpTip().then((shown) => shown || showSharpTip());
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.

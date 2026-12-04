@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Lisää useimmin käyttämäsi sivustot"
   },
+  "pickSitesTitle": {
+    "message": "Valitse sivustot uudelle välilehdelle"
+  },
+  "addPicked": {
+    "message": "Lisää $1"
+  },
   "addSite": {
     "message": "Lisää sivusto"
+  },
+  "popularSites": {
+    "message": "Suositut sivustot"
   },
   "importFromOther": {
     "message": "Tuo toisesta pikavalinnasta"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Näytä hakukenttä"
   },
+  "searchSettings": {
+    "message": "Hakukentän asetukset"
+  },
   "openInNewTab": {
     "message": "Avaa uudessa välilehdessä"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Näytä kello"
+  },
+  "clockSettings": {
+    "message": "Kellon asetukset"
   },
   "clockFormat": {
     "message": "Kellonaikamuoto"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Näytä sää"
+  },
+  "weatherSettings": {
+    "message": "Sään asetukset"
   },
   "placePlaceholder": {
     "message": "Kaupunki tai paikkakunta"

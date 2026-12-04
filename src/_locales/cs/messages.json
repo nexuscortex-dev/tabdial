@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Přidat nejnavštěvovanější weby"
   },
+  "pickSitesTitle": {
+    "message": "Vyberte weby pro novou kartu"
+  },
+  "addPicked": {
+    "message": "Přidat $1"
+  },
   "addSite": {
     "message": "Přidat web"
+  },
+  "popularSites": {
+    "message": "Populární weby"
   },
   "importFromOther": {
     "message": "Importovat z jiné rychlé volby"
@@ -273,6 +282,9 @@
   "showSearchBox": {
     "message": "Zobrazit vyhledávací pole"
   },
+  "searchSettings": {
+    "message": "Nastavení vyhledávacího pole"
+  },
   "openInNewTab": {
     "message": "Otevřít na nové kartě"
   },
@@ -281,6 +293,9 @@
   },
   "showClock": {
     "message": "Zobrazit hodiny"
+  },
+  "clockSettings": {
+    "message": "Nastavení hodin"
   },
   "clockFormat": {
     "message": "Formát hodin"
@@ -1319,6 +1334,9 @@
   },
   "showWeather": {
     "message": "Zobrazovat počasí"
+  },
+  "weatherSettings": {
+    "message": "Nastavení počasí"
   },
   "placePlaceholder": {
     "message": "Město nebo obec"

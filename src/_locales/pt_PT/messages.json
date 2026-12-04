@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Adicionar os sites que mais visita"
   },
+  "pickSitesTitle": {
+    "message": "Escolha os sites do seu novo separador"
+  },
+  "addPicked": {
+    "message": "Adicionar $1"
+  },
   "addSite": {
     "message": "Adicionar um site"
+  },
+  "popularSites": {
+    "message": "Sites populares"
   },
   "importFromOther": {
     "message": "Importar de outra extensão de marcação rápida"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Mostrar a caixa de pesquisa"
   },
+  "searchSettings": {
+    "message": "Definições da caixa de pesquisa"
+  },
   "openInNewTab": {
     "message": "Abrir num novo separador"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Mostrar relógio"
+  },
+  "clockSettings": {
+    "message": "Definições do relógio"
   },
   "clockFormat": {
     "message": "Formato do relógio"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Mostrar o tempo"
+  },
+  "weatherSettings": {
+    "message": "Definições do tempo"
   },
   "placePlaceholder": {
     "message": "Cidade ou localidade"

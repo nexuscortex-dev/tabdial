@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "إضافة المواقع الأكثر زيارة"
   },
+  "pickSitesTitle": {
+    "message": "اختر المواقع لصفحة علامة التبويب الجديدة"
+  },
+  "addPicked": {
+    "message": "إضافة $1"
+  },
   "addSite": {
     "message": "إضافة موقع"
+  },
+  "popularSites": {
+    "message": "مواقع شائعة"
   },
   "importFromOther": {
     "message": "استيراد من أداة اتصال سريع أخرى"
@@ -297,6 +306,9 @@
   "showSearchBox": {
     "message": "إظهار مربع البحث"
   },
+  "searchSettings": {
+    "message": "إعدادات مربع البحث"
+  },
   "openInNewTab": {
     "message": "فتح في علامة تبويب جديدة"
   },
@@ -305,6 +317,9 @@
   },
   "showClock": {
     "message": "إظهار الساعة"
+  },
+  "clockSettings": {
+    "message": "إعدادات الساعة"
   },
   "clockFormat": {
     "message": "تنسيق الساعة"
@@ -1373,6 +1388,9 @@
   },
   "showWeather": {
     "message": "عرض الطقس"
+  },
+  "weatherSettings": {
+    "message": "إعدادات الطقس"
   },
   "placePlaceholder": {
     "message": "مدينة أو بلدة"

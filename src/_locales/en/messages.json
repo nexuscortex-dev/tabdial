@@ -67,9 +67,21 @@
     "message": "Add your most visited sites",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Pick the sites for your new tab",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "Add $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Add a site",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Popular sites",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Import from another speed dial",
@@ -311,6 +323,10 @@
     "message": "Show the search box",
     "description": "Checkbox in Settings."
   },
+  "searchSettings": {
+    "message": "Search box settings",
+    "description": "Label of the small gear beside the search box; opens the search box's settings."
+  },
   "openInNewTab": {
     "message": "Open in new tab",
     "description": "Dial context menu: open the site in a new tab."
@@ -322,6 +338,10 @@
   "showClock": {
     "message": "Show the clock",
     "description": "Checkbox in Settings."
+  },
+  "clockSettings": {
+    "message": "Clock settings",
+    "description": "Label of the small gear beside the clock; opens the clock's settings."
   },
   "clockFormat": {
     "message": "Clock format",
@@ -1522,6 +1542,10 @@
   "showWeather": {
     "message": "Show the weather",
     "description": "Checkbox in Settings."
+  },
+  "weatherSettings": {
+    "message": "Weather settings",
+    "description": "Label of the small gear beside the weather; opens the weather's settings."
   },
   "placePlaceholder": {
     "message": "City or town",

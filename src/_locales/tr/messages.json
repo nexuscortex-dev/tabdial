@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "En çok ziyaret ettiğiniz siteleri ekleyin"
   },
+  "pickSitesTitle": {
+    "message": "Yeni sekmeniz için siteleri seçin"
+  },
+  "addPicked": {
+    "message": "$1 ekle"
+  },
   "addSite": {
     "message": "Site ekle"
+  },
+  "popularSites": {
+    "message": "Popüler siteler"
   },
   "importFromOther": {
     "message": "Başka bir hızlı erişim eklentisinden içe aktar"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Arama kutusunu göster"
   },
+  "searchSettings": {
+    "message": "Arama kutusu ayarları"
+  },
   "openInNewTab": {
     "message": "Yeni sekmede aç"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Saati göster"
+  },
+  "clockSettings": {
+    "message": "Saat ayarları"
   },
   "clockFormat": {
     "message": "Saat biçimi"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Hava durumunu göster"
+  },
+  "weatherSettings": {
+    "message": "Hava durumu ayarları"
   },
   "placePlaceholder": {
     "message": "Şehir veya kasaba"

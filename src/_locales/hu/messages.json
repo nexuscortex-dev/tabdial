@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Leggyakrabban látogatott oldalak hozzáadása"
   },
+  "pickSitesTitle": {
+    "message": "Válassza ki az új lap oldalait"
+  },
+  "addPicked": {
+    "message": "$1 hozzáadása"
+  },
   "addSite": {
     "message": "Oldal hozzáadása"
+  },
+  "popularSites": {
+    "message": "Népszerű oldalak"
   },
   "importFromOther": {
     "message": "Importálás másik gyorstárcsázóból"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Keresőmező megjelenítése"
   },
+  "searchSettings": {
+    "message": "Keresőmező beállításai"
+  },
   "openInNewTab": {
     "message": "Megnyitás új lapon"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Óra megjelenítése"
+  },
+  "clockSettings": {
+    "message": "Óra beállításai"
   },
   "clockFormat": {
     "message": "Óraformátum"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Időjárás megjelenítése"
+  },
+  "weatherSettings": {
+    "message": "Időjárás beállításai"
   },
   "placePlaceholder": {
     "message": "Város vagy település"

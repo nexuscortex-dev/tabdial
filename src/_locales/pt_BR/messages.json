@@ -66,9 +66,21 @@
     "message": "Adicionar os sites que você mais visita",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Escolha os sites da sua nova guia",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "Adicionar $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Adicionar um site",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Sites populares",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Importar de outra extensão de discagem rápida",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "Mostrar a caixa de pesquisa"
   },
+  "searchSettings": {
+    "message": "Configurações da caixa de pesquisa"
+  },
   "openInNewTab": {
     "message": "Abrir em nova aba"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "Mostrar relógio"
+  },
+  "clockSettings": {
+    "message": "Configurações do relógio"
   },
   "clockFormat": {
     "message": "Formato do relógio"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "Mostrar o tempo"
+  },
+  "weatherSettings": {
+    "message": "Configurações do tempo"
   },
   "placePlaceholder": {
     "message": "Cidade"

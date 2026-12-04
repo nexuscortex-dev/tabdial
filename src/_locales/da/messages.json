@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Tilføj dine mest besøgte websteder"
   },
+  "pickSitesTitle": {
+    "message": "Vælg websteder til din nye fane"
+  },
+  "addPicked": {
+    "message": "Tilføj $1"
+  },
   "addSite": {
     "message": "Tilføj websted"
+  },
+  "popularSites": {
+    "message": "Populære websteder"
   },
   "importFromOther": {
     "message": "Importér fra et andet hurtigopkald"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Vis søgefeltet"
   },
+  "searchSettings": {
+    "message": "Indstillinger for søgefelt"
+  },
   "openInNewTab": {
     "message": "Åbn i ny fane"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Vis uret"
+  },
+  "clockSettings": {
+    "message": "Indstillinger for ur"
   },
   "clockFormat": {
     "message": "Urformat"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Vis vejret"
+  },
+  "weatherSettings": {
+    "message": "Indstillinger for vejr"
   },
   "placePlaceholder": {
     "message": "By"

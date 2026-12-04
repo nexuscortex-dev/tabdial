@@ -66,9 +66,21 @@
     "message": "Aggiungi i siti che visiti di più",
     "description": "Main button on the empty page."
   },
+  "pickSitesTitle": {
+    "message": "Scegli i siti per la nuova scheda",
+    "description": "Heading of the checklist of the user's most visited sites, on the install page and the empty new tab."
+  },
+  "addPicked": {
+    "message": "Aggiungi $1",
+    "description": "Button under that checklist. $1 = nSites (\"4 sites\")."
+  },
   "addSite": {
     "message": "Aggiungi un sito",
     "description": "Button and empty tile that open the dialog for adding a dial."
+  },
+  "popularSites": {
+    "message": "Siti popolari",
+    "description": "Heading of the list of popular sites, by category, in the Add a site dialog."
   },
   "importFromOther": {
     "message": "Importa da un'altra selezione rapida",
@@ -298,6 +310,9 @@
   "showSearchBox": {
     "message": "Mostra la casella di ricerca"
   },
+  "searchSettings": {
+    "message": "Impostazioni della casella di ricerca"
+  },
   "openInNewTab": {
     "message": "Apri in una nuova scheda"
   },
@@ -306,6 +321,9 @@
   },
   "showClock": {
     "message": "Mostra l'orologio"
+  },
+  "clockSettings": {
+    "message": "Impostazioni dell'orologio"
   },
   "clockFormat": {
     "message": "Formato orologio"
@@ -1361,6 +1379,9 @@
   },
   "showWeather": {
     "message": "Mostra il meteo"
+  },
+  "weatherSettings": {
+    "message": "Impostazioni del meteo"
   },
   "placePlaceholder": {
     "message": "Città o paese"

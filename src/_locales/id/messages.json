@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Tambahkan situs yang paling sering dikunjungi"
   },
+  "pickSitesTitle": {
+    "message": "Pilih situs untuk tab baru Anda"
+  },
+  "addPicked": {
+    "message": "Tambahkan $1"
+  },
   "addSite": {
     "message": "Tambahkan situs"
+  },
+  "popularSites": {
+    "message": "Situs populer"
   },
   "importFromOther": {
     "message": "Impor dari speed dial lain"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "Tampilkan kotak penelusuran"
   },
+  "searchSettings": {
+    "message": "Setelan kotak penelusuran"
+  },
   "openInNewTab": {
     "message": "Buka di tab baru"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "Tampilkan jam"
+  },
+  "clockSettings": {
+    "message": "Setelan jam"
   },
   "clockFormat": {
     "message": "Format jam"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "Tampilkan cuaca"
+  },
+  "weatherSettings": {
+    "message": "Setelan cuaca"
   },
   "placePlaceholder": {
     "message": "Kota atau daerah"

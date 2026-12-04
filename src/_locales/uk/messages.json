@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Додати найвідвідуваніші сайти"
   },
+  "pickSitesTitle": {
+    "message": "Виберіть сайти для нової вкладки"
+  },
+  "addPicked": {
+    "message": "Додати: $1"
+  },
   "addSite": {
     "message": "Додати сайт"
+  },
+  "popularSites": {
+    "message": "Популярні сайти"
   },
   "importFromOther": {
     "message": "Імпорт з іншої експрес-панелі"
@@ -273,6 +282,9 @@
   "showSearchBox": {
     "message": "Показувати рядок пошуку"
   },
+  "searchSettings": {
+    "message": "Налаштування рядка пошуку"
+  },
   "openInNewTab": {
     "message": "Відкрити в новій вкладці"
   },
@@ -281,6 +293,9 @@
   },
   "showClock": {
     "message": "Показувати годинник"
+  },
+  "clockSettings": {
+    "message": "Налаштування годинника"
   },
   "clockFormat": {
     "message": "Формат часу"
@@ -1319,6 +1334,9 @@
   },
   "showWeather": {
     "message": "Показувати погоду"
+  },
+  "weatherSettings": {
+    "message": "Налаштування погоди"
   },
   "placePlaceholder": {
     "message": "Місто чи селище"

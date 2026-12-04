@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer"><!-- icons and thumbnails asked of other sites don't name this page -->
 <title data-i18n="tabTitle"></title>
 <link rel="stylesheet" href="newtab.css">
+<link rel="stylesheet" href="picksites.css">
 <script type="module" src="newtab.js"></script>
 </head>
 <body class="cards-translucent">
@@ -68,8 +69,10 @@
 <main class="wrap">
   <div class="hero">
     <p id="clock" class="clock"></p>
+    <button type="button" class="inline-settings" data-inline-settings="clock" data-i18n-title="clockSettings" data-i18n-aria="clockSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <p id="date" class="date"></p>
     <a id="weather" class="weather" target="_blank" hidden><img alt="" width="28" height="28"><span class="w-temp"></span><span class="w-range"></span><span class="w-place"></span></a>
+    <button type="button" class="inline-settings" data-inline-settings="weather" data-i18n-title="weatherSettings" data-i18n-aria="weatherSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <form id="search-box" class="search" role="search">
       <button id="search-engine-btn" class="search-action" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="search-engine-menu" popovertarget="search-engine-menu" popovertargetaction="toggle" data-i18n-title="searchEngineChoose" data-i18n-aria="searchEngineChoose">
         <span id="search-engine-icon" class="engine-badge" aria-hidden="true"></span><svg class="i chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -77,6 +80,7 @@
       <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" autocomplete="off" spellcheck="false">
       <button id="search-web-btn" class="search-action" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
+    <button type="button" class="inline-settings" data-inline-settings="search" data-i18n-title="searchSettings" data-i18n-aria="searchSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <ul id="search-extra" class="search-extra" data-i18n-aria="searchExtra" hidden></ul>
   </div>
   <p id="team-note" class="team-note" hidden></p>
@@ -272,6 +276,13 @@
     <h2 id="dial-heading"></h2>
     <label class="field"><span data-i18n="address"></span><input name="url" type="text" required placeholder="example.com" autocomplete="off"></label>
     <button type="button" id="dial-from-drawer" class="link-btn" data-i18n="addFromDrawer"></button>
+    <details id="site-catalog" class="site-catalog" hidden>
+      <summary data-i18n="popularSites"></summary>
+      <div class="site-catalog-body">
+        <div id="site-catalog-tabs" class="site-catalog-tabs" role="tablist" data-i18n-aria="popularSites"></div>
+        <div id="site-catalog-panel" role="tabpanel"><div id="site-catalog-grid" class="site-catalog-grid"></div></div>
+      </div>
+    </details>
     <label class="field"><span data-i18n="title"></span><input name="title" type="text" data-i18n-placeholder="optional" autocomplete="off"></label>
     <details id="dial-more" class="dial-more">
       <summary data-i18n="moreOptions"></summary>
@@ -308,6 +319,8 @@
     </div>
   </form>
 </dialog>
+
+<dialog id="pick-dialog" closedby="any" data-i18n-aria="pickSitesTitle"></dialog>
 
 <dialog id="folder-dialog" closedby="any" data-i18n-aria="folder">
   <button id="folder-up" class="link-btn" type="button" hidden>‹ <span id="folder-up-name"></span></button>

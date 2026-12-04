@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "新增最常訪問的網站"
   },
+  "pickSitesTitle": {
+    "message": "選出要放在新分頁上的網站"
+  },
+  "addPicked": {
+    "message": "新增 $1"
+  },
   "addSite": {
     "message": "新增網站"
+  },
+  "popularSites": {
+    "message": "常用網站"
   },
   "importFromOther": {
     "message": "從其他快速撥號匯入"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "顯示搜尋框"
   },
+  "searchSettings": {
+    "message": "搜尋框設定"
+  },
   "openInNewTab": {
     "message": "在新分頁開啟"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "顯示時鐘"
+  },
+  "clockSettings": {
+    "message": "時鐘設定"
   },
   "clockFormat": {
     "message": "時鐘格式"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "顯示天氣"
+  },
+  "weatherSettings": {
+    "message": "天氣設定"
   },
   "placePlaceholder": {
     "message": "城市或鄉鎮"

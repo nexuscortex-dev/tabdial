@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "Добавить часто посещаемые сайты"
   },
+  "pickSitesTitle": {
+    "message": "Выберите сайты для новой вкладки"
+  },
+  "addPicked": {
+    "message": "Добавить: $1"
+  },
   "addSite": {
     "message": "Добавить сайт"
+  },
+  "popularSites": {
+    "message": "Популярные сайты"
   },
   "importFromOther": {
     "message": "Импорт из другой экспресс-панели"
@@ -273,6 +282,9 @@
   "showSearchBox": {
     "message": "Показывать строку поиска"
   },
+  "searchSettings": {
+    "message": "Настройки строки поиска"
+  },
   "openInNewTab": {
     "message": "Открыть в новой вкладке"
   },
@@ -281,6 +293,9 @@
   },
   "showClock": {
     "message": "Показывать часы"
+  },
+  "clockSettings": {
+    "message": "Настройки часов"
   },
   "clockFormat": {
     "message": "Формат времени"
@@ -1319,6 +1334,9 @@
   },
   "showWeather": {
     "message": "Показывать погоду"
+  },
+  "weatherSettings": {
+    "message": "Настройки погоды"
   },
   "placePlaceholder": {
     "message": "Город или посёлок"

@@ -2,8 +2,10 @@
 // and Firefox each ask whether to keep the new tab page, and offers to start with the browser's most visited sites.
 // In Firefox the page also says how to let Tabdial run in private windows.
 import { t, plural, uiLanguage, direction } from './i18n.js';
-import { load, save, targetGroup, addMostVisited, loadSaved } from './store.js';
-import { dialsOf } from './merge.js';
+import { load, save, targetGroup, readMostVisited, addSites, loadSaved } from './store.js';
+import { dialsOf, sameUrl } from './merge.js';
+import { pickSites } from './picksites.js';
+import { iconSourceFor } from './dialicon.js';
 
 export function browserOf({ runtimeUrl, brands = [], userAgent = '' }) {
   if (runtimeUrl.startsWith('moz-extension:')) return 'firefox';
@@ -94,6 +96,7 @@ function showAsk(browser, platform, dir) {
 
 function fillMostVisited() {
   const button = document.querySelector('#fill-button');
+  const picker = document.querySelector('#fill-picker');
   const status = document.querySelector('#fill-status');
   let state = null;
   let groupId = null;
@@ -145,32 +148,61 @@ function fillMostVisited() {
     if (!state || busy) return;
     const workingState = state;
     const workingGroupId = groupId;
-    const adding = addMostVisited(workingState, workingGroupId); // first: it asks for a permission within this click
+    const reading = readMostVisited(); // first: it asks for a permission within this click
     busy = true;
     button.disabled = true;
-    finishAdding(adding, workingState, workingGroupId);
+    button.hidden = true;
+    status.textContent = '';
+    finishReading(reading, workingState, workingGroupId);
   });
 
-  async function finishAdding(adding, workingState, workingGroupId) {
+  async function finishReading(reading, workingState, workingGroupId) {
     let done = false;
     try {
-      const added = await adding;
-      if (added > 0) await save(workingState);
-      const group = targetGroup(workingState, workingGroupId);
-      const outcome = mostVisitedOutcome(added, dialsOf(group).length > 0);
-      status.textContent = outcome.key === 'addedSites' ? t('addedSites', plural(outcome.count, 'nSites')) : t(outcome.key);
-      done = outcome.done;
-      button.classList.toggle('done', done);
+      const sites = await reading;
+      if (sites === null) {
+        status.textContent = t('mostVisitedDenied');
+        button.classList.remove('done');
+      } else if (!sites.length) {
+        status.textContent = t('mostVisitedNone');
+        button.classList.remove('done');
+      } else {
+        const group = targetGroup(workingState, workingGroupId);
+        const existing = group ? dialsOf(group) : [];
+        const fresh = sites.filter((site) => !existing.some((dial) => sameUrl(dial.url, site.url)));
+        if (!fresh.length) {
+          const outcome = mostVisitedOutcome(0, existing.length > 0);
+          status.textContent = t(outcome.key);
+          done = outcome.done;
+          button.classList.toggle('done', done);
+        } else {
+          const browserIcons = chrome.runtime.getManifest().permissions.includes('favicon');
+          const picked = await pickSites(picker, fresh, { iconFor: (url) => iconSourceFor(url, { browserIcons }).src });
+          if (picked !== null) {
+            const added = addSites(workingState, workingGroupId, picked);
+            if (added > 0) await save(workingState);
+            const target = targetGroup(workingState, workingGroupId);
+            const outcome = mostVisitedOutcome(added, dialsOf(target).length > 0);
+            status.textContent = outcome.key === 'addedSites' ? t('addedSites', plural(outcome.count, 'nSites')) : t(outcome.key);
+            done = outcome.done;
+            button.classList.toggle('done', done);
+          }
+        }
+      }
     } catch (err) {
       status.textContent = t('mostVisitedFailed', err.message);
       button.classList.remove('done');
       // Sites may already be in the failed in-memory save. Start again from storage so a retry can really add them.
-      try { await refreshState(); } catch { busy = false; return; }
+      try { await refreshState(); } catch { busy = false; button.hidden = false; return; }
     }
     busy = false;
+    button.hidden = false;
     if (reloadWhenIdle) {
       reloadWhenIdle = false;
       refreshAndEnable();
-    } else if (!done) enable();
+    } else if (!done) {
+      enable();
+      button.focus();
+    }
   }
 }

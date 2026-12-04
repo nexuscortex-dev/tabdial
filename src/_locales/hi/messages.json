@@ -53,8 +53,17 @@
   "addYourMostVisited": {
     "message": "सबसे ज़्यादा देखी गई साइटें जोड़ें"
   },
+  "pickSitesTitle": {
+    "message": "अपने नए टैब के लिए साइटें चुनें"
+  },
+  "addPicked": {
+    "message": "$1 जोड़ें"
+  },
   "addSite": {
     "message": "साइट जोड़ें"
+  },
+  "popularSites": {
+    "message": "लोकप्रिय साइटें"
   },
   "importFromOther": {
     "message": "दूसरे स्पीड डायल से इंपोर्ट करें"
@@ -261,6 +270,9 @@
   "showSearchBox": {
     "message": "खोज बॉक्स दिखाएं"
   },
+  "searchSettings": {
+    "message": "खोज बॉक्स की सेटिंग"
+  },
   "openInNewTab": {
     "message": "नए टैब में खोलें"
   },
@@ -269,6 +281,9 @@
   },
   "showClock": {
     "message": "घड़ी दिखाएं"
+  },
+  "clockSettings": {
+    "message": "घड़ी की सेटिंग"
   },
   "clockFormat": {
     "message": "घड़ी का प्रारूप"
@@ -1292,6 +1307,9 @@
   },
   "showWeather": {
     "message": "मौसम दिखाएँ"
+  },
+  "weatherSettings": {
+    "message": "मौसम की सेटिंग"
   },
   "placePlaceholder": {
     "message": "शहर या कस्बा"
