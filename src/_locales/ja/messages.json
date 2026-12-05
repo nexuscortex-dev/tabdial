@@ -547,8 +547,7 @@
     "message": "そのコピーはもう利用できません。"
   },
   "unlockPitch": {
-    "message": "AI でグループ内のサイトを適切なグループへ整理でき、チームを作成して同僚とグループを共有できます。Tabdial の開発の支援にもつながります。",
-    "description": "Bold first sentence of the paid unlock offer."
+    "message": "Tabdial Pro をアンロックして、AI 整理・ライブラリ診断・スペース・保存済みセッション・グループ別外観・チーム機能を使い、開発を支援しましょう。"
   },
   "unlockTerms": {
     "message": "$$9 の買い切りで、サブスクリプションではありません。ご満足いただけない場合は、30日以内にメールでご連絡いただければ全額返金します。",
@@ -1889,5 +1888,311 @@
   },
   "showAddTile": {
     "message": "「サイトを追加」タイルを表示"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "デザイン"
+  },
+  "catMusic": {
+    "message": "音楽"
+  },
+  "catGames": {
+    "message": "ゲーム"
+  },
+  "catLearning": {
+    "message": "学習"
+  },
+  "catTools": {
+    "message": "ツール"
+  },
+  "catTravel": {
+    "message": "旅行"
+  },
+  "catLife": {
+    "message": "暮らし"
+  },
+  "sortTargetLegend": {
+    "message": "整理先"
+  },
+  "sortIntoFolders": {
+    "message": "このグループ内のフォルダ"
+  },
+  "sortIntoGroups": {
+    "message": "ほかのグループ"
+  },
+  "sortMakeGroups": {
+    "message": "新しいグループを作成"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial は「$2」の $1 をフォルダにまとめられます。そのために、各サイトのドメイン（example.com など）とタイトル、このグループ内のフォルダ名とそこに含まれる一部のサイトのドメインを nexuscortex.dev に送信し、米国の AI サービス TypeSafe に問い合わせます。送信した内容は保存しません。確認するまでサイトは移動しません。"
+  },
+  "sortAllowNewFolders": {
+    "message": "合うフォルダがない場合は新しいフォルダを提案"
+  },
+  "sortReviewFolders": {
+    "message": "これらのサイトは以下のフォルダに合いそうです。残したいサイトはチェックを外してください。"
+  },
+  "sortNothingFolders": {
+    "message": "提案はありません。明らかに合うフォルダが見つかりませんでした。"
+  },
+  "sortSelectAll": {
+    "message": "すべて選択（$1/$2）"
+  },
+  "sortTargetFor": {
+    "message": "$1 の移動先"
+  },
+  "sortNewBadge": {
+    "message": "新規：$1"
+  },
+  "sortRenameNew": {
+    "message": "新しいグループ・フォルダの名前"
+  },
+  "sortApplied": {
+    "message": "$1 を移動しました。"
+  },
+  "sortAppliedSkipped": {
+    "message": "$1 を移動しました（重複 $2 はスキップ）。"
+  },
+  "sortAllSkipped": {
+    "message": "移動先にすでにあるため、$1 をスキップしました。"
+  },
+  "proFeatureSort": {
+    "message": "AI 整理 — サイトを適切なグループやフォルダに自動で整理"
+  },
+  "proFeatureCleanup": {
+    "message": "ライブラリ整理 — 重複削除・タイトル整形・リンク切れチェック"
+  },
+  "proFeatureSpaces": {
+    "message": "スペース — 仕事用と個人用の構成を分離し、時間で自動切替"
+  },
+  "proFeatureSessions": {
+    "message": "保存済みセッション — 開いているタブを保存してワンクリックで復元"
+  },
+  "proFeatureLook": {
+    "message": "グループ別背景＆カスタム CSS — グループごとに見た目を調整"
+  },
+  "proFeatureTeams": {
+    "message": "チーム — 暗号化されたサイトグループを同僚と共有"
+  },
+  "cleanupTitle": {
+    "message": "ライブラリ整理"
+  },
+  "cleanupOpen": {
+    "message": "ライブラリを確認"
+  },
+  "cleanupIntro": {
+    "message": "グループ間の重複サイト検出、長いタイトルの整形、リンク切れチェックができます。確認は無料、一括適用はアンロック後に利用できます。"
+  },
+  "cleanupTabDuplicates": {
+    "message": "重複"
+  },
+  "cleanupTabTitles": {
+    "message": "タイトル整形"
+  },
+  "cleanupTabLinks": {
+    "message": "リンク切れ"
+  },
+  "cleanupNoDuplicates": {
+    "message": "重複しているサイトは見つかりませんでした。"
+  },
+  "cleanupNoMessyTitles": {
+    "message": "すべてのサイトタイトルはすでに整っています。"
+  },
+  "cleanupKeepIn": {
+    "message": "「$1」を残す"
+  },
+  "cleanupRemoveDupes": {
+    "message": "重複を削除"
+  },
+  "cleanupApplyTitles": {
+    "message": "タイトルを更新"
+  },
+  "cleanupCheckLinks": {
+    "message": "リンクを確認"
+  },
+  "cleanupStopCheck": {
+    "message": "停止"
+  },
+  "cleanupChecking": {
+    "message": "$2 件中 $1 件を確認中…"
+  },
+  "cleanupLinksHint": {
+    "message": "ブラウザから Cookie なしで直接確認します。nexuscortex.dev には送信されません。"
+  },
+  "cleanupNoBroken": {
+    "message": "$1 を確認しました — リンク切れはありません。"
+  },
+  "cleanupRemoveBroken": {
+    "message": "無効なサイトを削除"
+  },
+  "cleanupRemoved": {
+    "message": "$1 を削除しました。"
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1 のタイトルを更新しました。"
+  },
+  "cleanupImportSort": {
+    "message": "AI で整理"
+  },
+  "spacesTitle": {
+    "message": "スペース"
+  },
+  "spacesHint": {
+    "message": "仕事用・個人用など、グループ・テーマ・背景・レイアウト・時間切替を分けて切り替えられます。"
+  },
+  "spaceAll": {
+    "message": "すべてのグループ"
+  },
+  "spaceNew": {
+    "message": "新しいスペース"
+  },
+  "spaceName": {
+    "message": "スペース名"
+  },
+  "spaceGroups": {
+    "message": "含めるグループ"
+  },
+  "spaceSchedule": {
+    "message": "時間で自動切替"
+  },
+  "spaceScheduleDays": {
+    "message": "曜日"
+  },
+  "spaceScheduleFrom": {
+    "message": "開始"
+  },
+  "spaceScheduleTo": {
+    "message": "終了"
+  },
+  "spaceDelete": {
+    "message": "スペースを削除"
+  },
+  "spaceNeedsUnlock": {
+    "message": "無料版ではスペースを 1 つ試せます。Pro をアンロックすると最大 10 個とスケジュール自動切替が使えます。"
+  },
+  "sessionsTitle": {
+    "message": "保存済みセッション"
+  },
+  "sessionSave": {
+    "message": "セッションとして保存"
+  },
+  "sessionNamePlaceholder": {
+    "message": "セッション名"
+  },
+  "sessionOpen": {
+    "message": "開く"
+  },
+  "sessionEmpty": {
+    "message": "開いているタブを繰り返し開けるセッションとして保存できます。"
+  },
+  "sessionNeedsUnlock": {
+    "message": "保存済みセッションはアンロック後に利用できます。"
+  },
+  "groupLookTitle": {
+    "message": "グループの外観"
+  },
+  "groupLookInherit": {
+    "message": "全体設定を使う"
+  },
+  "groupLookClear": {
+    "message": "全体設定に戻す"
+  },
+  "customCssTitle": {
+    "message": "カスタム CSS"
+  },
+  "customCssHint": {
+    "message": "色・余白・書体をローカルで調整できます。プライバシー保護のため外部の @import と http(s) URL は除去されます。"
+  },
+  "customCssClear": {
+    "message": "CSS をクリア"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "この機能はアンロック後に利用できます。"
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro はアンロック済みです"
+  },
+  "proUnlockedNote": {
+    "message": "このブラウザで全 6 種類の Pro 機能が有効です。下からすぐ開けます。"
+  },
+  "proActionTry": {
+    "message": "無料で試す"
+  },
+  "proActionScan": {
+    "message": "無料でスキャン"
+  },
+  "proActionPreview": {
+    "message": "プレビュー"
+  },
+  "proActionOpen": {
+    "message": "開く"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "整理候補 $1 件"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "スケジュール自動切替は Tabdial Pro で利用できます。"
+  },
+  "previewOnlyHint": {
+    "message": "ライブプレビュー中です — Pro をアンロックすると保存できます。"
+  },
+  "tabsSessionAllowHint": {
+    "message": "許可すると、開いているタブをセッションとして保存・復元できます。"
+  },
+  "whatsNewTip": {
+    "message": "Tabdial が更新されました：スペース、ライブラリ診断、保存済みセッション、グループ別外観を追加。"
+  },
+  "whatsNewOpen": {
+    "message": "新機能を見る"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial の新機能"
+  },
+  "whatsNewSubtitle": {
+    "message": "これまでの無料機能はそのまま無料です。新機能を今すぐお試しいただけます："
+  },
+  "whatsNewSort": {
+    "message": "AI 整理が進化 — フォルダやグループへ整理、適切なサイトを維持、元に戻すに対応"
+  },
+  "whatsNewDone": {
+    "message": "了解"
+  },
+  "sortScopeLegend": {
+    "message": "整理範囲"
+  },
+  "sortScopeCurrent": {
+    "message": "現在のグループのみ（$1）"
+  },
+  "sortScopeAll": {
+    "message": "すべての個人グループ"
+  },
+  "sortHeadingAll": {
+    "message": "全グループを整理"
+  },
+  "sortAllExisting": {
+    "message": "既存グループへ再分類"
+  },
+  "sortAllFresh": {
+    "message": "標準カテゴリで一から再編成"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial はすべての個人グループにある $1 を再分類します。そのため、サイトのドメイン（example.com など）とタイトル、移動先グループ名と代表サイトを nexuscortex.dev に送信し、米国の AI サービス TypeSafe に提案を求めます。チームグループは対象外です。データは保存されず、確認するまで何も移動しません。"
+  },
+  "sortLimitNote": {
+    "message": "1 回に整理できるのは最初の 500 サイトまでです。"
+  },
+  "sortRemoveEmpty": {
+    "message": "空になる $1 も削除する（$2）"
+  },
+  "sortFromGroup": {
+    "message": "$1 から"
   }
 }

@@ -499,7 +499,7 @@
     "message": "Bu kopya artık yok."
   },
   "unlockPitch": {
-    "message": "Yapay zekâyla bir grubun sitelerini doğru gruplara düzenleyin, grupları iş arkadaşlarınızla paylaşmak için ekipler oluşturun ve Tabdial'ın geliştirilmesini destekleyin."
+    "message": "Yapay zeka sıralama, kütüphane temizliği, Alanlar, kayıtlı oturumlar, özel görünüm ve ekipler için Tabdial Pro kilidini açın ve geliştirmeyi destekleyin."
   },
   "unlockTerms": {
     "message": "Tek seferlik $$9, abonelik yok. Memnun kalmadınız mı? 30 gün içinde bize e-posta gönderin, paranızın tamamını iade edelim."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "“Site ekle” karesini göster"
+  },
+  "catAI": {
+    "message": "YZ"
+  },
+  "catDesign": {
+    "message": "Tasarım"
+  },
+  "catMusic": {
+    "message": "Müzik"
+  },
+  "catGames": {
+    "message": "Oyunlar"
+  },
+  "catLearning": {
+    "message": "Öğrenme"
+  },
+  "catTools": {
+    "message": "Araçlar"
+  },
+  "catTravel": {
+    "message": "Seyahat"
+  },
+  "catLife": {
+    "message": "Yaşam"
+  },
+  "sortTargetLegend": {
+    "message": "Şuraya düzenle"
+  },
+  "sortIntoFolders": {
+    "message": "Bu gruptaki klasörler"
+  },
+  "sortIntoGroups": {
+    "message": "Diğer gruplar"
+  },
+  "sortMakeGroups": {
+    "message": "Yeni gruplar"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial, \"$2\" içindeki $1 öğesini klasörlere düzenleyebilir. Bunun için site adlarını (example.com gibi) ve başlıklarını, ayrıca bu gruptaki klasör adlarını ve birkaç site adını nexuscortex.dev adresine gönderir; o da ABD'deki yapay zeka hizmeti TypeSafe'e sorar. Hiçbirini saklamayız. Siz onaylayana kadar hiçbir şey taşınmaz."
+  },
+  "sortAllowNewFolders": {
+    "message": "Uygun klasör yoksa yeni klasör öner"
+  },
+  "sortReviewFolders": {
+    "message": "Bu siteler aşağıdaki klasörlere uyuyor. Dışarıda bırakmak istediklerinizin işaretini kaldırın."
+  },
+  "sortNothingFolders": {
+    "message": "Öneri yok: bu sitelerin hiçbiri bir klasöre belirgin biçimde uymuyor."
+  },
+  "sortSelectAll": {
+    "message": "Tümünü seç ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "$1 için hedef"
+  },
+  "sortNewBadge": {
+    "message": "Yeni: $1"
+  },
+  "sortRenameNew": {
+    "message": "Yeni grup veya klasör adları"
+  },
+  "sortApplied": {
+    "message": "$1 taşındı."
+  },
+  "sortAppliedSkipped": {
+    "message": "$1 taşındı ($2 zaten oradaydı)."
+  },
+  "sortAllSkipped": {
+    "message": "Hedefte zaten bulunan $1 atlandı."
+  },
+  "proFeatureSort": {
+    "message": "Yapay Zeka Düzenleme — siteleri doğru grup veya klasörlere ayırın"
+  },
+  "proFeatureCleanup": {
+    "message": "Kitaplık temizliği — kopyaları silin, başlıkları sadeleştirin, bozuk bağlantıları bulun"
+  },
+  "proFeatureSpaces": {
+    "message": "Alanlar — iş ve kişisel düzenleri zamanlı geçişle ayırın"
+  },
+  "proFeatureSessions": {
+    "message": "Kayıtlı oturumlar — açık sekmeleri kaydedin ve tek tıkla açın"
+  },
+  "proFeatureLook": {
+    "message": "Gruba özel arka plan ve özel CSS — her grubun görünümünü özelleştirin"
+  },
+  "proFeatureTeams": {
+    "message": "Ekipler — şifreli site gruplarını iş arkadaşlarınızla paylaşın"
+  },
+  "cleanupTitle": {
+    "message": "Kitaplık temizliği"
+  },
+  "cleanupOpen": {
+    "message": "Kitaplığı denetle"
+  },
+  "cleanupIntro": {
+    "message": "Gruplar arası yinelenen siteleri bulun, uzun başlıkları sadeleştirin veya bozuk bağlantıları denetleyin. Tarama ücretsizdir; değişiklikleri uygulamak kilidi açmaya dahildir."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Yinelenenler"
+  },
+  "cleanupTabTitles": {
+    "message": "Başlıklar"
+  },
+  "cleanupTabLinks": {
+    "message": "Bozuk bağlantılar"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Gruplarınızda yinelenen site bulunamadı."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Tüm site başlıkları zaten düzenli görünüyor."
+  },
+  "cleanupKeepIn": {
+    "message": "\"$1\" içinde tut"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Yinelenenleri kaldır"
+  },
+  "cleanupApplyTitles": {
+    "message": "Başlıkları güncelle"
+  },
+  "cleanupCheckLinks": {
+    "message": "Bağlantıları denetle"
+  },
+  "cleanupStopCheck": {
+    "message": "Durdur"
+  },
+  "cleanupChecking": {
+    "message": "$2 öğeden $1 tanesi denetleniyor…"
+  },
+  "cleanupLinksHint": {
+    "message": "Her siteyi tarayıcınızdan çerezsiz olarak doğrudan kontrol eder. nexuscortex.dev adresine hiçbir şey gönderilmez."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 denetlendi — bozuk bağlantı bulunamadı."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Bozukları kaldır"
+  },
+  "cleanupRemoved": {
+    "message": "$1 kaldırıldı."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1 güncellendi."
+  },
+  "cleanupImportSort": {
+    "message": "YZ ile düzenle"
+  },
+  "spacesTitle": {
+    "message": "Alanlar"
+  },
+  "spacesHint": {
+    "message": "Kendi grupları, teması, arka planı, düzeni ve zamanlamasıyla iş ve kişisel düzenler arasında geçiş yapın."
+  },
+  "spaceAll": {
+    "message": "Tüm gruplar"
+  },
+  "spaceNew": {
+    "message": "Yeni alan"
+  },
+  "spaceName": {
+    "message": "Alan adı"
+  },
+  "spaceGroups": {
+    "message": "Bu alandaki gruplar"
+  },
+  "spaceSchedule": {
+    "message": "Otomatik geçiş zamanı"
+  },
+  "spaceScheduleDays": {
+    "message": "Günler"
+  },
+  "spaceScheduleFrom": {
+    "message": "Başlangıç"
+  },
+  "spaceScheduleTo": {
+    "message": "Bitiş"
+  },
+  "spaceDelete": {
+    "message": "Alanı sil"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Ücretsiz sürüm 1 alan içerir. 10 alana kadar ve zamanlı geçiş için Pro kilidini açın."
+  },
+  "sessionsTitle": {
+    "message": "Kayıtlı oturumlar"
+  },
+  "sessionSave": {
+    "message": "Oturum olarak kaydet"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Oturum adı"
+  },
+  "sessionOpen": {
+    "message": "Aç"
+  },
+  "sessionEmpty": {
+    "message": "Açık sekmelerinizi yeniden kullanılabilir bir oturum olarak kaydedin."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Kayıtlı oturumlar kilidi açmaya dahildir."
+  },
+  "groupLookTitle": {
+    "message": "Grup görünümü"
+  },
+  "groupLookInherit": {
+    "message": "Genel ayarı kullan"
+  },
+  "groupLookClear": {
+    "message": "Genele sıfırla"
+  },
+  "customCssTitle": {
+    "message": "Özel CSS"
+  },
+  "customCssHint": {
+    "message": "Renkleri, boşlukları veya yazı tipini yerel olarak özelleştirin. Gizlilik için harici @import ve http(s) URL'leri kaldırılır."
+  },
+  "customCssClear": {
+    "message": "CSS'i temizle"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Bu özellik kilidi açmaya dahildir."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro açık"
+  },
+  "proUnlockedNote": {
+    "message": "6 Pro özelliğinin tümü bu tarayıcıda etkin. Aşağıdan doğrudan açabilirsiniz."
+  },
+  "proActionTry": {
+    "message": "Ücretsiz dene"
+  },
+  "proActionScan": {
+    "message": "Ücretsiz tara"
+  },
+  "proActionPreview": {
+    "message": "Önizle"
+  },
+  "proActionOpen": {
+    "message": "Aç"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 düzenlenecek"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Zamanlı otomatik geçiş Tabdial Pro ile gelir."
+  },
+  "previewOnlyHint": {
+    "message": "Yalnızca canlı önizleme — kalıcı kaydetmek için Pro kilidini açın."
+  },
+  "tabsSessionAllowHint": {
+    "message": "İzin verdikten sonra sekme oturumlarını da buradan kaydedip yeniden açabilirsiniz."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial güncellendi: Alanlar, kütüphane temizliği, kayıtlı oturumlar ve grup görünümü."
+  },
+  "whatsNewOpen": {
+    "message": "Yenilikleri gör"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial yenilikleri"
+  },
+  "whatsNewSubtitle": {
+    "message": "Ücretsiz olan her şey ücretsiz kalır. Yenilikleri hemen deneyin:"
+  },
+  "whatsNewSort": {
+    "message": "Daha akıllı yapay zeka sıralama — klasör veya gruplara ayırır, uyanları korur ve geri almayı destekler"
+  },
+  "whatsNewDone": {
+    "message": "Anladım"
+  },
+  "sortScopeLegend": {
+    "message": "Kapsam"
+  },
+  "sortScopeCurrent": {
+    "message": "Geçerli grup ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Tüm kişisel gruplar"
+  },
+  "sortHeadingAll": {
+    "message": "Tüm grupları sırala"
+  },
+  "sortAllExisting": {
+    "message": "Mevcut gruplara yeniden dağıt"
+  },
+  "sortAllFresh": {
+    "message": "Standart kategorilerle yeniden oluştur"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial, tüm kişisel gruplarınızdaki $1 için yeniden sıralama önerebilir. Bunun için alan adları (ör. example.com), başlıklar ve örnek sitelerle hedef grup adları nexuscortex.dev adresine gönderilir ve ABD’deki TypeSafe yapay zeka hizmetine sorulur. Ekip grupları hariçtir. Hiçbir veri saklanmaz ve siz onaylamadan hiçbir şey taşınmaz."
+  },
+  "sortLimitNote": {
+    "message": "Tek seferde yalnızca ilk 500 site sıralanır."
+  },
+  "sortRemoveEmpty": {
+    "message": "Boş kalan $1 öğesini de kaldır ($2)"
+  },
+  "sortFromGroup": {
+    "message": "$1 grubundan"
   }
 }

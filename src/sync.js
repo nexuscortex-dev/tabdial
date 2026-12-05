@@ -19,7 +19,8 @@
 // The pure helpers are unit-tested in Node; pull() and push() are tested there against a fake chrome.storage.
 import { validPlace } from './weather.js';
 import { liveId } from './live.js';
-import { isMeshBackground, presetById } from './look.js';
+import { MAX_CUSTOM_CSS, isMeshBackground, presetById, sanitizeCustomCss, validGroupLooks } from './look.js';
+import { validWorkspaces } from './workspaces.js';
 import { addMissing, dialsOf, fillImages, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
@@ -193,8 +194,9 @@ export async function push(state) {
 // over what sync holds, what changed there is taken, and of two computers changing the same setting one wins.
 // A new install opens on the Frosted preset (look.js): the lake photo, app icons (store.js).
 export const NEW_LOOK = { ...presetById('frosted').settings };
+const validBackground = (v) => typeof v === 'string' && (/^($|daily$|#[0-9a-f]{6}$|photos\/[\w-]+\.webp$|linear-gradient\([\w\s#,]+\)$)/i.test(v) || isMeshBackground(v) || !!liveId(v));
 const LOOK = {
-  background: (v) => typeof v === 'string' && (/^($|daily$|#[0-9a-f]{6}$|photos\/[\w-]+\.webp$|linear-gradient\([\w\s#,]+\)$)/i.test(v) || isMeshBackground(v) || !!liveId(v)), // daily: the photo of the day (daily.js); mesh/<id>: built-in mesh (look.js); live/<id>: a moving background (live.js), one this version has; never 'video', the user's own
+  background: validBackground, // daily: the photo of the day (daily.js); mesh/<id>: built-in mesh (look.js); live/<id>: a moving background (live.js), one this version has; never 'video', the user's own
   columns: (v) => Number.isInteger(v) && v >= 3 && v <= 12,
   size: (v) => Number.isInteger(v) && v >= 60 && v <= 160,
   radius: (v) => Number.isInteger(v) && v >= 0 && v <= 32,
@@ -210,6 +212,10 @@ const LOOK = {
   searchEngine: (v) => typeof v === 'string' && v.length <= 40,
   searchEngines: (v) => Array.isArray(v) && v.length <= 12 && v.every(validCustomEngine),
   theme: (v) => ['', 'light', 'dark'].includes(v),
+  workspaces: (v) => validWorkspaces(v, validBackground),
+  activeWorkspace: (v) => typeof v === 'string' && v.length <= 64,
+  groupLooks: (v) => validGroupLooks(v, validBackground),
+  customCss: (v) => typeof v === 'string' && v.length <= MAX_CUSTOM_CSS,
   todoOn: (v) => typeof v === 'boolean', // the to-do card shown (newtab.js)
   todoAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1), // where: 0 to 1 across the room the window leaves
   layout: (v) => ['grid', 'board'].includes(v), // the board: a group's folders as open cards (newtab.js)
@@ -244,10 +250,29 @@ const readLook = async () => [(await chrome.storage.sync.get('look')).look, (awa
 function takeLook(state, theirs, seen) {
   if (!seen && !same(lookOf(state.settings), lookOf(NEW_LOOK))) return { theirs, mine: lookOf(state.settings) };
   const uploaded = state.settings.background?.startsWith('data:');
-  const changed = Object.fromEntries(Object.entries(theirs).filter(([name, v]) => !same(v, seen?.theirs[name]) && !(name === 'background' && uploaded)));
+  const changed = Object.fromEntries(Object.entries(theirs)
+    .filter(([name, v]) => !same(v, seen?.theirs[name]) && !(name === 'background' && uploaded))
+    .map(([name, v]) => [name, name === 'customCss' ? sanitizeCustomCss(v) : v]));
   Object.assign(state.settings, changed);
   return { theirs, mine: { ...seen?.mine, ...changed } };
 }
+
+const LOOK_ITEM_BYTES = 7000;
+const jsonBytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
+
+function browserLook(look) {
+  const out = { ...look };
+  const size = () => jsonBytes(out);
+  if (size() <= LOOK_ITEM_BYTES) return out;
+  delete out.customCss;
+  const largestFirst = Object.keys(out).sort((a, b) => jsonBytes(out[b]) - jsonBytes(out[a]) || a.localeCompare(b));
+  for (const key of largestFirst) {
+    if (size() <= LOOK_ITEM_BYTES) break;
+    delete out[key];
+  }
+  return out;
+}
+
 // What this computer changed in the look since that meeting.
 const lookChanges = (state, seen) => Object.fromEntries(Object.entries(lookOf(state.settings)).filter(([name, v]) => !same(v, seen?.mine[name])));
 
@@ -274,8 +299,11 @@ export async function pushLook(state) {
   if (look && !seen) return null; // as rule 2: pullLook first
   const changed = lookChanges(state, seen);
   if (!Object.keys(changed).length) return null;
-  await chrome.storage.sync.set({ look: lookOf({ ...look, ...changed }) });
-  await chrome.storage.local.set({ lookSeen: { theirs: lookOf({ ...seen?.theirs, ...changed }), mine: { ...seen?.mine, ...changed } } });
+  const before = lookOf(look);
+  const writing = browserLook(lookOf({ ...look, ...changed }));
+  const sent = Object.fromEntries(Object.entries(changed).filter(([name, v]) => Object.hasOwn(writing, name) && same(writing[name], v)));
+  if (!same(writing, before)) await chrome.storage.sync.set({ look: writing });
+  await chrome.storage.local.set({ lookSeen: { theirs: lookOf({ ...seen?.theirs, ...sent }), mine: { ...seen?.mine, ...sent } } });
   return null;
 }
 

@@ -499,7 +499,7 @@
     "message": "Αυτό το αντίγραφο δεν είναι πλέον διαθέσιμο."
   },
   "unlockPitch": {
-    "message": "Χρησιμοποιήστε τεχνητή νοημοσύνη για να τακτοποιήσετε τους ιστότοπους μιας ομάδας στις κατάλληλες ομάδες, δημιουργήστε ομάδες εργασίας για να μοιράζεστε ομάδες με συναδέλφους και υποστηρίξτε την ανάπτυξη του Tabdial."
+    "message": "Ξεκλειδώστε το Tabdial Pro για ταξινόμηση AI, καθαρισμό βιβλιοθήκης, Χώρους, αποθηκευμένες συνεδρίες, προσαρμοσμένη εμφάνιση και ομάδες, στηρίζοντας την ανάπτυξη."
   },
   "unlockTerms": {
     "message": "Εφάπαξ $$9, χωρίς συνδρομή. Δεν είστε ικανοποιημένοι; Στείλτε μας email μέσα σε 30 ημέρες για πλήρη επιστροφή χρημάτων."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Εμφάνιση πλακιδίου «Προσθήκη ιστότοπου»"
+  },
+  "catAI": {
+    "message": "ΤΝ"
+  },
+  "catDesign": {
+    "message": "Σχεδιασμός"
+  },
+  "catMusic": {
+    "message": "Μουσική"
+  },
+  "catGames": {
+    "message": "Παιχνίδια"
+  },
+  "catLearning": {
+    "message": "Μάθηση"
+  },
+  "catTools": {
+    "message": "Εργαλεία"
+  },
+  "catTravel": {
+    "message": "Ταξίδια"
+  },
+  "catLife": {
+    "message": "Καθημερινότητα"
+  },
+  "sortTargetLegend": {
+    "message": "Ταξινόμηση σε"
+  },
+  "sortIntoFolders": {
+    "message": "Φακέλους σε αυτή την ομάδα"
+  },
+  "sortIntoGroups": {
+    "message": "Άλλες ομάδες"
+  },
+  "sortMakeGroups": {
+    "message": "Νέες ομάδες"
+  },
+  "sortAboutFolders": {
+    "message": "Το Tabdial μπορεί να οργανώσει τα $1 στο «$2» σε φακέλους. Για αυτό στέλνει τα ονόματα των ιστότοπων (π.χ. example.com) και τους τίτλους τους, καθώς και τα ονόματα των φακέλων αυτής της ομάδας με μερικούς ιστότοπούς τους, στο nexuscortex.dev, το οποίο ρωτά την υπηρεσία AI TypeSafe στις ΗΠΑ. Δεν κρατάμε τίποτα. Τίποτα δεν μετακινείται πριν επιβεβαιώσετε."
+  },
+  "sortAllowNewFolders": {
+    "message": "Πρόταση νέων φακέλων όταν κανένας δεν ταιριάζει"
+  },
+  "sortReviewFolders": {
+    "message": "Αυτοί οι ιστότοποι ταιριάζουν στους παρακάτω φακέλους. Αποεπιλέξτε όσους θέλετε να μείνουν έξω."
+  },
+  "sortNothingFolders": {
+    "message": "Καμία πρόταση: κανένας ιστότοπος δεν ταιριάζει ξεκάθαρα σε φάκελο."
+  },
+  "sortSelectAll": {
+    "message": "Επιλογή όλων ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Προορισμός για $1"
+  },
+  "sortNewBadge": {
+    "message": "Νέο: $1"
+  },
+  "sortRenameNew": {
+    "message": "Ονομασία νέων ομάδων ή φακέλων"
+  },
+  "sortApplied": {
+    "message": "Μετακινήθηκαν $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Μετακινήθηκαν $1 ($2 υπήρχαν ήδη)."
+  },
+  "sortAllSkipped": {
+    "message": "Παραλείφθηκαν $1 που υπήρχαν ήδη στον προορισμό."
+  },
+  "proFeatureSort": {
+    "message": "Ταξινόμηση AI — οργανώστε ιστότοπους σε ομάδες ή φακέλους"
+  },
+  "proFeatureCleanup": {
+    "message": "Καθαρισμός — αφαίρεση διπλότυπων, καθάρισμα τίτλων και έλεγχος σπασμένων συνδέσμων"
+  },
+  "proFeatureSpaces": {
+    "message": "Χώροι — ξεχωρίστε εργασία και προσωπικά με προγραμματισμένη εναλλαγή"
+  },
+  "proFeatureSessions": {
+    "message": "Αποθηκευμένες συνεδρίες — αποθηκεύστε ανοιχτές καρτέλες και ανοίξτε τις με ένα κλικ"
+  },
+  "proFeatureLook": {
+    "message": "Φόντα ανά ομάδα και προσαρμοσμένο CSS — διαμορφώστε κάθε ομάδα"
+  },
+  "proFeatureTeams": {
+    "message": "Ομάδες εργασίας — μοιραστείτε κρυπτογραφημένες ομάδες με συναδέλφους"
+  },
+  "cleanupTitle": {
+    "message": "Καθαρισμός βιβλιοθήκης"
+  },
+  "cleanupOpen": {
+    "message": "Έλεγχος βιβλιοθήκης"
+  },
+  "cleanupIntro": {
+    "message": "Βρείτε διπλότυπους ιστότοπους, καθαρίστε μεγάλους τίτλους ή ελέγξτε σπασμένους συνδέσμους. Η σάρωση είναι δωρεάν· η εφαρμογή περιλαμβάνεται στο ξεκλείδωμα."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Διπλότυπα"
+  },
+  "cleanupTabTitles": {
+    "message": "Τίτλοι"
+  },
+  "cleanupTabLinks": {
+    "message": "Σπασμένοι σύνδεσμοι"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Δεν βρέθηκαν διπλότυποι ιστότοποι στις ομάδες σας."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Όλοι οι τίτλοι φαίνονται ήδη τακτοποιημένοι."
+  },
+  "cleanupKeepIn": {
+    "message": "Διατήρηση στο «$1»"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Αφαίρεση διπλότυπων"
+  },
+  "cleanupApplyTitles": {
+    "message": "Ενημέρωση τίτλων"
+  },
+  "cleanupCheckLinks": {
+    "message": "Έλεγχος συνδέσμων"
+  },
+  "cleanupStopCheck": {
+    "message": "Διακοπή"
+  },
+  "cleanupChecking": {
+    "message": "Έλεγχος $1 από $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Ελέγχει κάθε ιστότοπο απευθείας από τον περιηγητή σας χωρίς cookies. Τίποτα δεν στέλνεται στο nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "Ελέγχθηκαν $1 — δεν βρέθηκαν σπασμένοι σύνδεσμοι."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Αφαίρεση σπασμένων"
+  },
+  "cleanupRemoved": {
+    "message": "Αφαιρέθηκαν $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Ενημερώθηκαν $1."
+  },
+  "cleanupImportSort": {
+    "message": "Ταξινόμηση με AI"
+  },
+  "spacesTitle": {
+    "message": "Χώροι"
+  },
+  "spacesHint": {
+    "message": "Εναλλαγή μεταξύ εργασίας και προσωπικών ρυθμίσεων με δικές τους ομάδες, θέμα, φόντο, διάταξη και πρόγραμμα."
+  },
+  "spaceAll": {
+    "message": "Όλες οι ομάδες"
+  },
+  "spaceNew": {
+    "message": "Νέος χώρος"
+  },
+  "spaceName": {
+    "message": "Όνομα χώρου"
+  },
+  "spaceGroups": {
+    "message": "Ομάδες σε αυτόν τον χώρο"
+  },
+  "spaceSchedule": {
+    "message": "Αυτόματη εναλλαγή"
+  },
+  "spaceScheduleDays": {
+    "message": "Ημέρες"
+  },
+  "spaceScheduleFrom": {
+    "message": "Από"
+  },
+  "spaceScheduleTo": {
+    "message": "Έως"
+  },
+  "spaceDelete": {
+    "message": "Διαγραφή χώρου"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Η δωρεάν έκδοση περιλαμβάνει 1 χώρο. Ξεκλειδώστε το Pro για έως 10 χώρους και προγραμματισμένη εναλλαγή."
+  },
+  "sessionsTitle": {
+    "message": "Αποθηκευμένες συνεδρίες"
+  },
+  "sessionSave": {
+    "message": "Αποθήκευση ως συνεδρία"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Όνομα συνεδρίας"
+  },
+  "sessionOpen": {
+    "message": "Άνοιγμα"
+  },
+  "sessionEmpty": {
+    "message": "Αποθηκεύστε τις ανοιχτές καρτέλες ως επαναχρησιμοποιήσιμη συνεδρία."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Οι αποθηκευμένες συνεδρίες περιλαμβάνονται στο ξεκλείδωμα."
+  },
+  "groupLookTitle": {
+    "message": "Εμφάνιση ομάδας"
+  },
+  "groupLookInherit": {
+    "message": "Χρήση καθολικής ρύθμισης"
+  },
+  "groupLookClear": {
+    "message": "Επαναφορά σε καθολική"
+  },
+  "customCssTitle": {
+    "message": "Προσαρμοσμένο CSS"
+  },
+  "customCssHint": {
+    "message": "Προσαρμόστε τοπικά χρώματα, αποστάσεις ή γραμματοσειρές. Εξωτερικά @import και http(s) URL αφαιρούνται για προστασία απορρήτου."
+  },
+  "customCssClear": {
+    "message": "Εκκαθάριση CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Αυτή η λειτουργία περιλαμβάνεται στο ξεκλείδωμα."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Το Tabdial Pro είναι ξεκλειδωμένο"
+  },
+  "proUnlockedNote": {
+    "message": "Και οι 6 λειτουργίες Pro είναι ενεργές σε αυτό το πρόγραμμα περιήγησης. Ανοίξτε τες παρακάτω."
+  },
+  "proActionTry": {
+    "message": "Δωρεάν δοκιμή"
+  },
+  "proActionScan": {
+    "message": "Δωρεάν έλεγχος"
+  },
+  "proActionPreview": {
+    "message": "Προεπισκόπηση"
+  },
+  "proActionOpen": {
+    "message": "Άνοιγμα"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 για τακτοποίηση"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Η προγραμματισμένη εναλλαγή περιλαμβάνεται στο Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Μόνο ζωντανή προεπισκόπηση — ξεκλειδώστε το Pro για μόνιμη αποθήκευση."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Μόλις επιτραπεί, μπορείτε επίσης να αποθηκεύετε και να ανοίγετε συνεδρίες καρτελών εδώ."
+  },
+  "whatsNewTip": {
+    "message": "Ενημέρωση Tabdial: Χώροι, καθαρισμός βιβλιοθήκης, αποθηκευμένες συνεδρίες και εμφάνιση ομάδων."
+  },
+  "whatsNewOpen": {
+    "message": "Δείτε τι νέο υπάρχει"
+  },
+  "whatsNewTitle": {
+    "message": "Τι νέο υπάρχει στο Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Ό,τι είναι δωρεάν παραμένει δωρεάν. Δείτε τις νέες λειτουργίες και δοκιμάστε τες:"
+  },
+  "whatsNewSort": {
+    "message": "Εξυπνότερη ταξινόμηση AI — ταξινομεί σε φακέλους ή ομάδες, κρατά όσα ταιριάζουν και υποστηρίζει αναίρεση"
+  },
+  "whatsNewDone": {
+    "message": "Εντάξει"
+  },
+  "sortScopeLegend": {
+    "message": "Εύρος"
+  },
+  "sortScopeCurrent": {
+    "message": "Τρέχουσα ομάδα ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Όλες οι προσωπικές ομάδες"
+  },
+  "sortHeadingAll": {
+    "message": "Ταξινόμηση όλων των ομάδων"
+  },
+  "sortAllExisting": {
+    "message": "Επαναταξινόμηση στις υπάρχουσες ομάδες"
+  },
+  "sortAllFresh": {
+    "message": "Αναδόμηση με τυπικές κατηγορίες"
+  },
+  "sortAboutAll": {
+    "message": "Το Tabdial μπορεί να επαναταξινομήσει $1 σε όλες τις προσωπικές σας ομάδες. Για αυτό στέλνει τα ονόματα τομέα (όπως example.com), τους τίτλους και τα ονόματα των ομάδων προορισμού με παραδείγματα στο nexuscortex.dev, που ρωτά την υπηρεσία AI TypeSafe στις ΗΠΑ. Οι ομαδικές ομάδες εξαιρούνται. Τίποτα δεν αποθηκεύεται ούτε μετακινείται πριν επιβεβαιώσετε."
+  },
+  "sortLimitNote": {
+    "message": "Ταξινομούνται μόνο οι πρώτοι 500 ιστότοποι κάθε φορά."
+  },
+  "sortRemoveEmpty": {
+    "message": "Αφαίρεση και $1 που θα μείνουν κενές ($2)"
+  },
+  "sortFromGroup": {
+    "message": "από $1"
   }
 }

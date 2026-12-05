@@ -511,7 +511,7 @@
     "message": "Copia nu mai este disponibilă."
   },
   "unlockPitch": {
-    "message": "Folosește AI pentru a ordona site-urile unui grup în grupurile potrivite, creează echipe pentru a partaja grupuri cu colegii și susține dezvoltarea Tabdial."
+    "message": "Deblochează Tabdial Pro pentru sortare AI, curățarea bibliotecii, Spații, sesiuni salvate, aspect personalizat și echipe, susținând dezvoltarea."
   },
   "unlockTerms": {
     "message": "O singură plată de $$9, fără abonament. Nu ești mulțumit? Scrie-ne în 30 de zile și îți returnăm toți banii."
@@ -1844,5 +1844,311 @@
   },
   "showAddTile": {
     "message": "Afișează caseta „Adaugă un site”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Muzică"
+  },
+  "catGames": {
+    "message": "Jocuri"
+  },
+  "catLearning": {
+    "message": "Învățare"
+  },
+  "catTools": {
+    "message": "Instrumente"
+  },
+  "catTravel": {
+    "message": "Călătorii"
+  },
+  "catLife": {
+    "message": "Stil de viață"
+  },
+  "sortTargetLegend": {
+    "message": "Organizează în"
+  },
+  "sortIntoFolders": {
+    "message": "Foldere din acest grup"
+  },
+  "sortIntoGroups": {
+    "message": "Alte grupuri"
+  },
+  "sortMakeGroups": {
+    "message": "Grupuri noi"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial poate organiza $1 din „$2” în foldere. Pentru aceasta trimite numele site-urilor (precum example.com) și titlurile lor, împreună cu numele folderelor din acest grup și câteva dintre site-urile lor, către nexuscortex.dev, care întreabă TypeSafe, un serviciu AI din SUA. Nu păstrăm nimic din acestea. Nimic nu se mută până nu confirmi."
+  },
+  "sortAllowNewFolders": {
+    "message": "Sugerează foldere noi când niciunul nu se potrivește"
+  },
+  "sortReviewFolders": {
+    "message": "Aceste site-uri se potrivesc în aceste foldere. Debifează-le pe cele pe care vrei să le lași în afară."
+  },
+  "sortNothingFolders": {
+    "message": "Nicio sugestie: niciunul dintre aceste site-uri nu se potrivește clar într-un folder."
+  },
+  "sortSelectAll": {
+    "message": "Selectează tot ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Destinația pentru $1"
+  },
+  "sortNewBadge": {
+    "message": "Nou: $1"
+  },
+  "sortRenameNew": {
+    "message": "Denumește grupurile sau folderele noi"
+  },
+  "sortApplied": {
+    "message": "S-au mutat $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "S-au mutat $1 ($2 existau deja acolo)."
+  },
+  "sortAllSkipped": {
+    "message": "S-au omis $1 care existau deja la destinație."
+  },
+  "proFeatureSort": {
+    "message": "Sortare AI — organizează site-urile în grupuri sau foldere"
+  },
+  "proFeatureCleanup": {
+    "message": "Curățare — elimină duplicatele, scurtează titlurile și verifică linkurile rupte"
+  },
+  "proFeatureSpaces": {
+    "message": "Spații — separă munca de personal cu comutare programată"
+  },
+  "proFeatureSessions": {
+    "message": "Sesiuni salvate — salvează filele deschise și redeschide-le cu un clic"
+  },
+  "proFeatureLook": {
+    "message": "Fundaluri pe grup și CSS personalizat — adaptează aspectul fiecărui grup"
+  },
+  "proFeatureTeams": {
+    "message": "Echipe — partajează grupuri criptate cu colegii"
+  },
+  "cleanupTitle": {
+    "message": "Curățare bibliotecă"
+  },
+  "cleanupOpen": {
+    "message": "Verifică biblioteca"
+  },
+  "cleanupIntro": {
+    "message": "Găsește site-uri duplicate între grupuri, curăță titlurile lungi sau verifică linkurile nefuncționale. Scanarea este gratuită; aplicarea vine cu deblocarea."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplicate"
+  },
+  "cleanupTabTitles": {
+    "message": "Titluri"
+  },
+  "cleanupTabLinks": {
+    "message": "Linkuri rupte"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Nu s-au găsit site-uri duplicate între grupuri."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Toate titlurile site-urilor arată deja curat."
+  },
+  "cleanupKeepIn": {
+    "message": "Păstrează în „$1”"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Elimină duplicatele"
+  },
+  "cleanupApplyTitles": {
+    "message": "Actualizează titlurile"
+  },
+  "cleanupCheckLinks": {
+    "message": "Verifică linkurile"
+  },
+  "cleanupStopCheck": {
+    "message": "Oprește"
+  },
+  "cleanupChecking": {
+    "message": "Se verifică $1 din $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Verifică fiecare site direct din browser, fără cookie-uri. Nimic nu ajunge la nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "S-au verificat $1 — nu există linkuri rupte."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Elimină linkurile rupte"
+  },
+  "cleanupRemoved": {
+    "message": "S-au eliminat $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "S-au actualizat $1."
+  },
+  "cleanupImportSort": {
+    "message": "Organizează cu AI"
+  },
+  "spacesTitle": {
+    "message": "Spații"
+  },
+  "spacesHint": {
+    "message": "Comută între configurații de lucru și personale cu propriile grupuri, temă, fundal, aspect și program."
+  },
+  "spaceAll": {
+    "message": "Toate grupurile"
+  },
+  "spaceNew": {
+    "message": "Spațiu nou"
+  },
+  "spaceName": {
+    "message": "Nume spațiu"
+  },
+  "spaceGroups": {
+    "message": "Grupuri în acest spațiu"
+  },
+  "spaceSchedule": {
+    "message": "Comutare automată"
+  },
+  "spaceScheduleDays": {
+    "message": "Zile"
+  },
+  "spaceScheduleFrom": {
+    "message": "De la"
+  },
+  "spaceScheduleTo": {
+    "message": "Până la"
+  },
+  "spaceDelete": {
+    "message": "Șterge spațiul"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Versiunea gratuită include 1 spațiu. Deblochează Pro pentru până la 10 spații și programare automată."
+  },
+  "sessionsTitle": {
+    "message": "Sesiuni salvate"
+  },
+  "sessionSave": {
+    "message": "Salvează ca sesiune"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Nume sesiune"
+  },
+  "sessionOpen": {
+    "message": "Deschide"
+  },
+  "sessionEmpty": {
+    "message": "Salvează filele deschise ca o sesiune reutilizabilă."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Sesiunile salvate vin cu deblocarea."
+  },
+  "groupLookTitle": {
+    "message": "Aspectul grupului"
+  },
+  "groupLookInherit": {
+    "message": "Folosește setarea globală"
+  },
+  "groupLookClear": {
+    "message": "Resetează la global"
+  },
+  "customCssTitle": {
+    "message": "CSS personalizat"
+  },
+  "customCssHint": {
+    "message": "Personalizează local culori, spațieri sau fonturi. Regulile @import și URL-urile http(s) externe sunt eliminate pentru confidențialitate."
+  },
+  "customCssClear": {
+    "message": "Șterge CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Această funcție vine cu deblocarea."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro este deblocat"
+  },
+  "proUnlockedNote": {
+    "message": "Toate cele 6 funcții Pro sunt active în acest browser. Deschide oricare mai jos."
+  },
+  "proActionTry": {
+    "message": "Încearcă gratuit"
+  },
+  "proActionScan": {
+    "message": "Scanează gratuit"
+  },
+  "proActionPreview": {
+    "message": "Previzualizare"
+  },
+  "proActionOpen": {
+    "message": "Deschide"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 de curățat"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Comutarea programată face parte din Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Doar previzualizare live — deblochează Pro pentru salvare permanentă."
+  },
+  "tabsSessionAllowHint": {
+    "message": "După acordarea permisiunii, poți salva și redeschide sesiuni de file aici."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial actualizat: Spații, curățare bibliotecă, sesiuni salvate și aspect per grup."
+  },
+  "whatsNewOpen": {
+    "message": "Vezi noutățile"
+  },
+  "whatsNewTitle": {
+    "message": "Noutăți în Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Tot ce este gratuit rămâne gratuit. Iată noutățile — încearcă-le acum:"
+  },
+  "whatsNewSort": {
+    "message": "Sortare AI mai inteligentă — organizează în dosare sau grupuri, păstrează ce se potrivește și permite anularea"
+  },
+  "whatsNewDone": {
+    "message": "Am înțeles"
+  },
+  "sortScopeLegend": {
+    "message": "Domeniu"
+  },
+  "sortScopeCurrent": {
+    "message": "Grupul curent ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Toate grupurile personale"
+  },
+  "sortHeadingAll": {
+    "message": "Sortează toate grupurile"
+  },
+  "sortAllExisting": {
+    "message": "Reordonează în grupurile existente"
+  },
+  "sortAllFresh": {
+    "message": "Reconstruiește cu categorii standard"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial poate reordona $1 între toate grupurile tale personale. Pentru aceasta, trimite numele de domenii (ca example.com), titlurile și numele grupurilor țintă cu exemple către nexuscortex.dev, care întreabă serviciul AI TypeSafe din SUA. Grupurile de echipă sunt excluse. Nu păstrăm nimic și nimic nu se mută până confirmi."
+  },
+  "sortLimitNote": {
+    "message": "Doar primele 500 de site-uri sunt sortate într-o singură rulare."
+  },
+  "sortRemoveEmpty": {
+    "message": "Elimină și $1 rămase goale ($2)"
+  },
+  "sortFromGroup": {
+    "message": "din $1"
   }
 }

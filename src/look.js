@@ -145,3 +145,171 @@ export function activePreset(settings) {
   }
   return '';
 }
+
+export const MAX_CUSTOM_CSS = 4096;
+
+const quotedEnd = (css, start) => {
+  const quote = css[start];
+  for (let i = start + 1; i < css.length; i++) {
+    if (css[i] === '\\') i++;
+    else if (css[i] === quote) return i + 1;
+    else if (css[i] === '\n' || css[i] === '\r' || css[i] === '\f') return i;
+  }
+  return css.length;
+};
+
+const commentEnd = (css, start) => {
+  const end = css.indexOf('*/', start + 2);
+  return end < 0 ? css.length : end + 2;
+};
+
+const importAt = (css, at) => css.slice(at, at + 7).toLowerCase() === '@import' && !/[\w-]/.test(css[at + 7] || '');
+
+const importEnd = (css, start) => {
+  let quote = '';
+  let escaped = false;
+  let comment = false;
+  let depth = 0;
+  for (let i = start + 7; i < css.length;) {
+    const ch = css[i];
+    if (comment) {
+      if (ch === '*' && css[i + 1] === '/') {
+        comment = false;
+        i += 2;
+      } else i++;
+      continue;
+    }
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === quote || ch === '\n' || ch === '\r' || ch === '\f') quote = '';
+      i++;
+      continue;
+    }
+    if (ch === '/' && css[i + 1] === '*') {
+      comment = true;
+      i += 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      i++;
+      continue;
+    }
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ';' && depth === 0) return i + 1;
+    i++;
+  }
+  return css.length;
+};
+
+const stripImports = (css) => {
+  let out = '';
+  for (let i = 0; i < css.length;) {
+    if (css.startsWith('/*', i)) {
+      const end = commentEnd(css, i);
+      out += css.slice(i, end);
+      i = end;
+    } else if (css[i] === '"' || css[i] === "'") {
+      const end = quotedEnd(css, i);
+      out += css.slice(i, end);
+      i = end;
+    } else if (css[i] === '@' && importAt(css, i)) {
+      i = importEnd(css, i);
+    } else {
+      out += css[i];
+      i++;
+    }
+  }
+  return out;
+};
+
+const urlEnd = (css, start) => {
+  let quote = '';
+  let depth = 1;
+  for (let i = start; i < css.length; i++) {
+    const ch = css[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote || ch === '\n' || ch === '\r' || ch === '\f') quote = '';
+      continue;
+    }
+    if (ch === '"' || ch === "'") quote = ch;
+    else if (ch === '(') depth++;
+    else if (ch === ')' && --depth === 0) return i;
+  }
+  return -1;
+};
+
+const remoteUrl = /https?:|\/\/|javascript:/i;
+const cssUnescape = (text) => text.replace(/\\(?:([0-9a-f]{1,6})(\r\n|[\t\n\f\r ])?|([\s\S]))/gi, (_, hex, end, ch) => {
+  if (hex) {
+    const point = parseInt(hex, 16);
+    return point && point <= 0x10ffff ? String.fromCodePoint(point) : '�';
+  }
+  return ch;
+});
+
+const stripRemoteUrls = (css) => {
+  let out = '';
+  for (let i = 0; i < css.length;) {
+    if (css.startsWith('/*', i)) {
+      const end = commentEnd(css, i);
+      out += css.slice(i, end);
+      i = end;
+    } else if (css[i] === '"' || css[i] === "'") {
+      const end = quotedEnd(css, i);
+      out += css.slice(i, end);
+      i = end;
+    } else if (css.slice(i, i + 4).toLowerCase() === 'url(') {
+      const end = urlEnd(css, i + 4);
+      if (end < 0) {
+        out += css[i];
+        i++;
+      } else {
+        out += remoteUrl.test(cssUnescape(css.slice(i + 4, end))) ? 'none' : css.slice(i, end + 1);
+        i = end + 1;
+      }
+    } else {
+      out += css[i];
+      i++;
+    }
+  }
+  return out;
+};
+
+export function sanitizeCustomCss(raw) {
+  return stripRemoteUrls(stripImports(String(raw ?? ''))).slice(0, MAX_CUSTOM_CSS);
+}
+
+const plainObject = (value) => value && typeof value === 'object' && !Array.isArray(value)
+  && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+
+export function validGroupLook(entry, validBackground) {
+  if (!plainObject(entry) || typeof validBackground !== 'function') return false;
+  const keys = Object.keys(entry);
+  if (!keys.length || keys.some((key) => !['background', 'theme'].includes(key))) return false;
+  if (Object.hasOwn(entry, 'background') && (typeof entry.background !== 'string' || !validBackground(entry.background))) return false;
+  if (Object.hasOwn(entry, 'theme') && !['', 'light', 'dark'].includes(entry.theme)) return false;
+  return true;
+}
+
+export function validGroupLooks(map, validBackground) {
+  if (!plainObject(map)) return false;
+  const keys = Object.keys(map);
+  return keys.length <= 100 && keys.every((key) => key.length >= 1 && key.length <= 64 && validGroupLook(map[key], validBackground));
+}
+
+export function effectiveLook(settings, { workspace, groupId } = {}) {
+  const look = { ...(settings || {}) };
+  for (const key of ['theme', 'background', 'layout']) {
+    if (typeof workspace?.[key] === 'string' && workspace[key]) look[key] = workspace[key];
+  }
+  const groupLook = groupId ? settings?.groupLooks?.[groupId] : null;
+  if (groupLook && typeof groupLook === 'object') {
+    if (Object.hasOwn(groupLook, 'theme') && ['', 'light', 'dark'].includes(groupLook.theme)) look.theme = groupLook.theme;
+    if (typeof groupLook.background === 'string' && groupLook.background) look.background = groupLook.background;
+  }
+  return look;
+}

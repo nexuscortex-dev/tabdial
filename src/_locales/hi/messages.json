@@ -499,7 +499,7 @@
     "message": "वह कॉपी अब उपलब्ध नहीं है।"
   },
   "unlockPitch": {
-    "message": "AI की मदद से किसी ग्रुप की साइटों को सही ग्रुप में व्यवस्थित करें, सहकर्मियों के साथ ग्रुप साझा करने के लिए टीमें बनाएं और Tabdial के विकास का समर्थन करें।"
+    "message": "AI सॉर्ट, लाइब्रेरी सफ़ाई, स्पेसेज़, सेव्ड सेशन, कस्टम लुक और टीम के लिए Tabdial Pro अनलॉक करें और विकास में सहयोग करें।"
   },
   "unlockTerms": {
     "message": "एक बार $$9, कोई सदस्यता नहीं। पसंद नहीं आया? 30 दिनों के अंदर हमें ईमेल करें, पूरा पैसा वापस मिलेगा।"
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "“साइट जोड़ें” टाइल दिखाएँ"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "डिज़ाइन"
+  },
+  "catMusic": {
+    "message": "संगीत"
+  },
+  "catGames": {
+    "message": "गेम्स"
+  },
+  "catLearning": {
+    "message": "सीखना"
+  },
+  "catTools": {
+    "message": "टूल्स"
+  },
+  "catTravel": {
+    "message": "यात्रा"
+  },
+  "catLife": {
+    "message": "जीवनशैली"
+  },
+  "sortTargetLegend": {
+    "message": "व्यवस्थित करें"
+  },
+  "sortIntoFolders": {
+    "message": "इस समूह के फ़ोल्डर में"
+  },
+  "sortIntoGroups": {
+    "message": "अन्य समूहों में"
+  },
+  "sortMakeGroups": {
+    "message": "नए समूह बनाएँ"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial \"$2\" में मौजूद $1 को फ़ोल्डर में व्यवस्थित कर सकता है। इसके लिए यह साइट के नाम (जैसे example.com), शीर्षक और इस समूह के फ़ोल्डर के नाम व उनकी कुछ साइटें nexuscortex.dev को भेजता है, जो अमेरिका की AI सेवा TypeSafe से सुझाव लेती है। हम इसमें से कुछ भी सहेजते नहीं हैं। आपकी पुष्टि के बिना कुछ नहीं बदला जाएगा।"
+  },
+  "sortAllowNewFolders": {
+    "message": "उपयुक्त फ़ोल्डर न मिलने पर नए फ़ोल्डर सुझाएँ"
+  },
+  "sortReviewFolders": {
+    "message": "ये साइटें इन फ़ोल्डर में उपयुक्त हैं। जिन्हें नहीं ले जाना हो उनका चयन हटाएँ।"
+  },
+  "sortNothingFolders": {
+    "message": "कोई सुझाव नहीं: इनमें से कोई भी साइट किसी फ़ोल्डर में स्पष्ट रूप से फिट नहीं होती।"
+  },
+  "sortSelectAll": {
+    "message": "सभी चुनें ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "$1 का गंतव्य"
+  },
+  "sortNewBadge": {
+    "message": "नया: $1"
+  },
+  "sortRenameNew": {
+    "message": "नए समूह या फ़ोल्डर का नाम बदलें"
+  },
+  "sortApplied": {
+    "message": "$1 स्थानांतरित किए गए।"
+  },
+  "sortAppliedSkipped": {
+    "message": "$1 स्थानांतरित किए गए ($2 पहले से मौजूद थे)।"
+  },
+  "sortAllSkipped": {
+    "message": "$1 छोड़े गए क्योंकि वे गंतव्य में पहले से मौजूद हैं।"
+  },
+  "proFeatureSort": {
+    "message": "AI व्यवस्थित — साइटों को सही समूह या फ़ोल्डर में सजाएँ"
+  },
+  "proFeatureCleanup": {
+    "message": "लाइब्रेरी सफ़ाई — डुप्लीकेट हटाएँ, शीर्षक सुधारें और टूटे लिंक जाँचें"
+  },
+  "proFeatureSpaces": {
+    "message": "स्पेस — कार्य और व्यक्तिगत सेटअप अलग रखें, समय अनुसार स्वतः बदलें"
+  },
+  "proFeatureSessions": {
+    "message": "सहेजे गए सत्र — खुले टैब सहेजें और एक क्लिक में फिर खोलें"
+  },
+  "proFeatureLook": {
+    "message": "प्रति-समूह बैकग्राउंड व कस्टम CSS — हर समूह का रूप अनुकूलित करें"
+  },
+  "proFeatureTeams": {
+    "message": "टीम — सहकर्मियों के साथ एन्क्रिप्टेड साइट समूह साझा करें"
+  },
+  "cleanupTitle": {
+    "message": "लाइब्रेरी सफ़ाई"
+  },
+  "cleanupOpen": {
+    "message": "लाइब्रेरी जाँचें"
+  },
+  "cleanupIntro": {
+    "message": "समूहों में डुप्लीकेट साइटें खोजें, लंबे शीर्षक साफ़ करें या टूटे लिंक जाँचें। स्कैन मुफ़्त है; बदलाव लागू करना अनलॉक के साथ आता है।"
+  },
+  "cleanupTabDuplicates": {
+    "message": "डुप्लीकेट"
+  },
+  "cleanupTabTitles": {
+    "message": "शीर्षक सुधारें"
+  },
+  "cleanupTabLinks": {
+    "message": "टूटे लिंक"
+  },
+  "cleanupNoDuplicates": {
+    "message": "आपके समूहों में कोई डुप्लीकेट साइट नहीं मिली।"
+  },
+  "cleanupNoMessyTitles": {
+    "message": "सभी साइट शीर्षक पहले से ही साफ़ हैं।"
+  },
+  "cleanupKeepIn": {
+    "message": "\"$1\" में रखें"
+  },
+  "cleanupRemoveDupes": {
+    "message": "डुप्लीकेट हटाएँ"
+  },
+  "cleanupApplyTitles": {
+    "message": "शीर्षक अपडेट करें"
+  },
+  "cleanupCheckLinks": {
+    "message": "लिंक जाँचें"
+  },
+  "cleanupStopCheck": {
+    "message": "रोकें"
+  },
+  "cleanupChecking": {
+    "message": "$2 में से $1 की जाँच हो रही है…"
+  },
+  "cleanupLinksHint": {
+    "message": "बिना कुकीज़ के सीधे आपके ब्राउज़र से प्रत्येक वेबसाइट की जाँच करता है। nexuscortex.dev पर कुछ नहीं जाता।"
+  },
+  "cleanupNoBroken": {
+    "message": "$1 की जाँच हुई — कोई टूटा लिंक नहीं मिला।"
+  },
+  "cleanupRemoveBroken": {
+    "message": "टूटे हटाएँ"
+  },
+  "cleanupRemoved": {
+    "message": "$1 हटाए गए।"
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1 अपडेट किए गए।"
+  },
+  "cleanupImportSort": {
+    "message": "AI से व्यवस्थित करें"
+  },
+  "spacesTitle": {
+    "message": "स्पेस"
+  },
+  "spacesHint": {
+    "message": "अपने अलग समूहों, थीम, बैकग्राउंड, लेआउट और समय-सारणी के साथ कार्य व व्यक्तिगत सेटअप बदलें।"
+  },
+  "spaceAll": {
+    "message": "सभी समूह"
+  },
+  "spaceNew": {
+    "message": "नया स्पेस"
+  },
+  "spaceName": {
+    "message": "स्पेस का नाम"
+  },
+  "spaceGroups": {
+    "message": "इस स्पेस में समूह"
+  },
+  "spaceSchedule": {
+    "message": "स्वतः स्विच समय"
+  },
+  "spaceScheduleDays": {
+    "message": "दिन"
+  },
+  "spaceScheduleFrom": {
+    "message": "से"
+  },
+  "spaceScheduleTo": {
+    "message": "तक"
+  },
+  "spaceDelete": {
+    "message": "स्पेस हटाएँ"
+  },
+  "spaceNeedsUnlock": {
+    "message": "मुफ़्त में 1 स्पेस शामिल है। अधिकतम 10 स्पेस और ऑटो-स्विच शेड्यूल के लिए Pro अनलॉक करें।"
+  },
+  "sessionsTitle": {
+    "message": "सहेजे गए सत्र"
+  },
+  "sessionSave": {
+    "message": "सत्र के रूप में सहेजें"
+  },
+  "sessionNamePlaceholder": {
+    "message": "सत्र का नाम"
+  },
+  "sessionOpen": {
+    "message": "खोलें"
+  },
+  "sessionEmpty": {
+    "message": "अपने खुले टैब को पुनः उपयोग योग्य सत्र के रूप में सहेजें।"
+  },
+  "sessionNeedsUnlock": {
+    "message": "सहेजे गए सत्र अनलॉक के साथ उपलब्ध हैं।"
+  },
+  "groupLookTitle": {
+    "message": "समूह का रूप"
+  },
+  "groupLookInherit": {
+    "message": "ग्लोबल सेटिंग उपयोग करें"
+  },
+  "groupLookClear": {
+    "message": "ग्लोबल पर रीसेट करें"
+  },
+  "customCssTitle": {
+    "message": "कस्टम CSS"
+  },
+  "customCssHint": {
+    "message": "स्थानीय रूप से रंग, अंतर या फ़ॉन्ट बदलें। गोपनीयता के लिए बाहरी @import और http(s) URL हटा दिए जाते हैं।"
+  },
+  "customCssClear": {
+    "message": "CSS साफ़ करें"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "यह सुविधा अनलॉक के साथ उपलब्ध है।"
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro अनलॉक है"
+  },
+  "proUnlockedNote": {
+    "message": "इस ब्राउज़र में सभी 6 Pro सुविधाएँ सक्रिय हैं। नीचे से सीधे खोलें।"
+  },
+  "proActionTry": {
+    "message": "मुफ़्त आज़माएँ"
+  },
+  "proActionScan": {
+    "message": "मुफ़्त स्कैन"
+  },
+  "proActionPreview": {
+    "message": "प्रीव्यू"
+  },
+  "proActionOpen": {
+    "message": "खोलें"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 सुधार योग्य"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "ऑटो-स्विच शेड्यूल Tabdial Pro के साथ आता है।"
+  },
+  "previewOnlyHint": {
+    "message": "केवल लाइव प्रीव्यू — स्थायी रूप से सहेजने के लिए Pro अनलॉक करें।"
+  },
+  "tabsSessionAllowHint": {
+    "message": "अनुमति देने के बाद आप यहाँ टैब सेशन भी सहेज और फिर से खोल सकते हैं।"
+  },
+  "whatsNewTip": {
+    "message": "Tabdial अपडेट हुआ: स्पेसेज़, लाइब्रेरी सफ़ाई, सेव्ड सेशन और ग्रुप-वार लुक।"
+  },
+  "whatsNewOpen": {
+    "message": "नया क्या है देखें"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial में नया क्या है"
+  },
+  "whatsNewSubtitle": {
+    "message": "जो मुफ़्त है वह मुफ़्त ही रहेगा। नई सुविधाएँ तुरंत आज़माएँ:"
+  },
+  "whatsNewSort": {
+    "message": "बेहतर AI सॉर्ट — फ़ोल्डर या ग्रुप में बाँटे, सही साइटें वहीं रखे और पूर्ववत करने दे"
+  },
+  "whatsNewDone": {
+    "message": "ठीक है"
+  },
+  "sortScopeLegend": {
+    "message": "दायरा"
+  },
+  "sortScopeCurrent": {
+    "message": "मौजूदा ग्रुप ($1)"
+  },
+  "sortScopeAll": {
+    "message": "सभी व्यक्तिगत ग्रुप"
+  },
+  "sortHeadingAll": {
+    "message": "सभी ग्रुप व्यवस्थित करें"
+  },
+  "sortAllExisting": {
+    "message": "मौजूदा ग्रुप में फिर से बाँटें"
+  },
+  "sortAllFresh": {
+    "message": "मानक श्रेणियों से नए सिरे से बनाएँ"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial आपके सभी व्यक्तिगत ग्रुप में मौजूद $1 को फिर से व्यवस्थित कर सकता है। इसके लिए यह साइट के डोमेन (जैसे example.com), शीर्षक और उदाहरणों के साथ लक्ष्य ग्रुप के नाम nexuscortex.dev पर भेजता है, जो अमेरिका की AI सेवा TypeSafe से सुझाव लेता है। टीम ग्रुप शामिल नहीं होते। हम कुछ भी सहेजते नहीं और आपकी पुष्टि से पहले कुछ नहीं बदलता।"
+  },
+  "sortLimitNote": {
+    "message": "एक बार में केवल पहली 500 साइटें ही व्यवस्थित की जाती हैं।"
+  },
+  "sortRemoveEmpty": {
+    "message": "खाली हो जाने वाले $1 को भी हटाएँ ($2)"
+  },
+  "sortFromGroup": {
+    "message": "$1 से"
   }
 }

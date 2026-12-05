@@ -499,7 +499,7 @@
     "message": "Die kopie is niet meer beschikbaar."
   },
   "unlockPitch": {
-    "message": "Gebruik AI om de sites van een groep in de juiste groepen te sorteren, maak teams om groepen met collega’s te delen en steun de ontwikkeling van Tabdial."
+    "message": "Ontgrendel Tabdial Pro voor AI-sorteren, bibliotheek opschonen, Ruimtes, opgeslagen sessies, eigen uiterlijk en teams, en steun de ontwikkeling."
   },
   "unlockTerms": {
     "message": "Eenmalig $$9, geen abonnement. Niet tevreden? Mail ons binnen 30 dagen en je krijgt alles terug."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Tegel “Site toevoegen” tonen"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Ontwerp"
+  },
+  "catMusic": {
+    "message": "Muziek"
+  },
+  "catGames": {
+    "message": "Games"
+  },
+  "catLearning": {
+    "message": "Leren"
+  },
+  "catTools": {
+    "message": "Hulpmiddelen"
+  },
+  "catTravel": {
+    "message": "Reizen"
+  },
+  "catLife": {
+    "message": "Dagelijks leven"
+  },
+  "sortTargetLegend": {
+    "message": "Indelen in"
+  },
+  "sortIntoFolders": {
+    "message": "Mappen in deze groep"
+  },
+  "sortIntoGroups": {
+    "message": "Andere groepen"
+  },
+  "sortMakeGroups": {
+    "message": "Nieuwe groepen"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial kan de $1 in \"$2\" in mappen indelen. Daarvoor stuurt het hun sitenamen (zoals example.com) en titels, plus de mapnamen in deze groep met enkele van hun sitenamen, naar nexuscortex.dev, dat TypeSafe raadpleegt, een AI-dienst in de VS. We bewaren hier niets van. Niets wordt verplaatst tot je bevestigt."
+  },
+  "sortAllowNewFolders": {
+    "message": "Nieuwe mappen voorstellen als niets past"
+  },
+  "sortReviewFolders": {
+    "message": "Deze sites passen in deze mappen. Vink uit wat je liever hier laat."
+  },
+  "sortNothingFolders": {
+    "message": "Geen voorstellen: geen van deze sites past duidelijk in een map."
+  },
+  "sortSelectAll": {
+    "message": "Alles selecteren ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Bestemming voor $1"
+  },
+  "sortNewBadge": {
+    "message": "Nieuw: $1"
+  },
+  "sortRenameNew": {
+    "message": "Nieuwe groepen of mappen benoemen"
+  },
+  "sortApplied": {
+    "message": "$1 verplaatst."
+  },
+  "sortAppliedSkipped": {
+    "message": "$1 verplaatst ($2 stond er al)."
+  },
+  "sortAllSkipped": {
+    "message": "$1 overgeslagen omdat ze al op de bestemming staan."
+  },
+  "proFeatureSort": {
+    "message": "AI-sortering — deel sites in bij de juiste groepen of mappen"
+  },
+  "proFeatureCleanup": {
+    "message": "Opruimen — verwijder dubbele sites, kort titels in en controleer dode links"
+  },
+  "proFeatureSpaces": {
+    "message": "Ruimtes — scheid werk en privé met automatisch wisselen op schema"
+  },
+  "proFeatureSessions": {
+    "message": "Opgeslagen sessies — bewaar open tabbladen en open ze met één klik"
+  },
+  "proFeatureLook": {
+    "message": "Achtergrond per groep & eigen CSS — pas elke groep aan"
+  },
+  "proFeatureTeams": {
+    "message": "Teams — deel versleutelde groepen met collega's"
+  },
+  "cleanupTitle": {
+    "message": "Bibliotheek opruimen"
+  },
+  "cleanupOpen": {
+    "message": "Bibliotheek controleren"
+  },
+  "cleanupIntro": {
+    "message": "Vind dubbele sites tussen groepen, kort rommelige titels in of controleer dode links. Scannen is gratis; toepassen hoort bij de ontgrendeling."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Dubbele sites"
+  },
+  "cleanupTabTitles": {
+    "message": "Titels"
+  },
+  "cleanupTabLinks": {
+    "message": "Dode links"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Geen dubbele sites gevonden in je groepen."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Alle sitetitels zien er al netjes uit."
+  },
+  "cleanupKeepIn": {
+    "message": "Behouden in \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "Dubbele verwijderen"
+  },
+  "cleanupApplyTitles": {
+    "message": "Titels bijwerken"
+  },
+  "cleanupCheckLinks": {
+    "message": "Links controleren"
+  },
+  "cleanupStopCheck": {
+    "message": "Stoppen"
+  },
+  "cleanupChecking": {
+    "message": "$1 van $2 controleren…"
+  },
+  "cleanupLinksHint": {
+    "message": "Controleert elke website direct vanuit je browser zonder cookies. Niets gaat naar nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 gecontroleerd — geen dode links gevonden."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Dode links verwijderen"
+  },
+  "cleanupRemoved": {
+    "message": "$1 verwijderd."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1 bijgewerkt."
+  },
+  "cleanupImportSort": {
+    "message": "Sorteren met AI"
+  },
+  "spacesTitle": {
+    "message": "Ruimtes"
+  },
+  "spacesHint": {
+    "message": "Schakel tussen werk en privé met eigen groepen, thema, achtergrond, indeling en schema."
+  },
+  "spaceAll": {
+    "message": "Alle groepen"
+  },
+  "spaceNew": {
+    "message": "Nieuwe ruimte"
+  },
+  "spaceName": {
+    "message": "Naam van ruimte"
+  },
+  "spaceGroups": {
+    "message": "Groepen in deze ruimte"
+  },
+  "spaceSchedule": {
+    "message": "Automatisch wisselen"
+  },
+  "spaceScheduleDays": {
+    "message": "Dagen"
+  },
+  "spaceScheduleFrom": {
+    "message": "Van"
+  },
+  "spaceScheduleTo": {
+    "message": "Tot"
+  },
+  "spaceDelete": {
+    "message": "Ruimte verwijderen"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Gratis bevat 1 ruimte. Ontgrendel Pro voor maximaal 10 ruimtes en automatische schema’s."
+  },
+  "sessionsTitle": {
+    "message": "Opgeslagen sessies"
+  },
+  "sessionSave": {
+    "message": "Opslaan als sessie"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Sessienaam"
+  },
+  "sessionOpen": {
+    "message": "Openen"
+  },
+  "sessionEmpty": {
+    "message": "Sla je open tabbladen op als herbruikbare sessie."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Opgeslagen sessies horen bij de ontgrendeling."
+  },
+  "groupLookTitle": {
+    "message": "Uiterlijk van groep"
+  },
+  "groupLookInherit": {
+    "message": "Globale instelling gebruiken"
+  },
+  "groupLookClear": {
+    "message": "Terug naar globaal"
+  },
+  "customCssTitle": {
+    "message": "Eigen CSS"
+  },
+  "customCssHint": {
+    "message": "Pas kleuren, ruimte of typografie lokaal aan. Externe @import en http(s)-URL's worden verwijderd voor privacy."
+  },
+  "customCssClear": {
+    "message": "CSS wissen"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Deze functie hoort bij de ontgrendeling."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro is ontgrendeld"
+  },
+  "proUnlockedNote": {
+    "message": "Alle 6 Pro-functies zijn actief in deze browser. Open ze direct hieronder."
+  },
+  "proActionTry": {
+    "message": "Gratis proberen"
+  },
+  "proActionScan": {
+    "message": "Gratis scannen"
+  },
+  "proActionPreview": {
+    "message": "Voorbeeld"
+  },
+  "proActionOpen": {
+    "message": "Openen"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 op te ruimen"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Automatische schema’s horen bij Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Alleen live voorbeeld — ontgrendel Pro om blijvend op te slaan."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Na toestemming kun je hier ook tabbladsessies opslaan en heropenen."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial bijgewerkt: Ruimtes, bibliotheek opschonen, opgeslagen sessies en eigen uiterlijk."
+  },
+  "whatsNewOpen": {
+    "message": "Bekijk wat nieuw is"
+  },
+  "whatsNewTitle": {
+    "message": "Nieuw in Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Alles wat gratis is blijft gratis. Dit is nieuw — probeer het meteen:"
+  },
+  "whatsNewSort": {
+    "message": "Slimmer AI-sorteren — sorteert in mappen of groepen, behoudt wat past en kan ongedaan worden gemaakt"
+  },
+  "whatsNewDone": {
+    "message": "Begrepen"
+  },
+  "sortScopeLegend": {
+    "message": "Bereik"
+  },
+  "sortScopeCurrent": {
+    "message": "Huidige groep ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Alle persoonlijke groepen"
+  },
+  "sortHeadingAll": {
+    "message": "Alle groepen sorteren"
+  },
+  "sortAllExisting": {
+    "message": "Opnieuw indelen in bestaande groepen"
+  },
+  "sortAllFresh": {
+    "message": "Opnieuw opbouwen met standaardcategorieën"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial kan $1 opnieuw indelen over al je persoonlijke groepen. Daarvoor stuurt het domeinnamen (zoals example.com), titels en doelgroepnamen met voorbeeldsites naar nexuscortex.dev, dat TypeSafe (een AI-dienst in de VS) vraagt. Teamgroepen worden uitgesloten. We bewaren niets en niets verplaatst tot je bevestigt."
+  },
+  "sortLimitNote": {
+    "message": "Er worden per keer maximaal de eerste 500 sites gesorteerd."
+  },
+  "sortRemoveEmpty": {
+    "message": "Ook $1 verwijderen die leeg achterblijven ($2)"
+  },
+  "sortFromGroup": {
+    "message": "uit $1"
   }
 }

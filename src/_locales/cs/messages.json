@@ -511,7 +511,7 @@
     "message": "Tato kopie už není k dispozici."
   },
   "unlockPitch": {
-    "message": "Roztřiďte weby ve skupině pomocí AI do správných skupin, vytvářejte týmy pro sdílení skupin s kolegy a podpořte vývoj Tabdialu."
+    "message": "Odemkněte Tabdial Pro pro AI třídění, úklid knihovny, Prostory, uložené relace, vlastní vzhled a týmy a podpořte vývoj."
   },
   "unlockTerms": {
     "message": "Jednorázově $$9, bez předplatného. Nejste spokojeni? Napište nám do 30 dnů a vrátíme vám celou částku."
@@ -1844,5 +1844,311 @@
   },
   "showAddTile": {
     "message": "Zobrazit dlaždici „Přidat web“"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Hudba"
+  },
+  "catGames": {
+    "message": "Hry"
+  },
+  "catLearning": {
+    "message": "Učení"
+  },
+  "catTools": {
+    "message": "Nástroje"
+  },
+  "catTravel": {
+    "message": "Cestování"
+  },
+  "catLife": {
+    "message": "Životní styl"
+  },
+  "sortTargetLegend": {
+    "message": "Seřadit do"
+  },
+  "sortIntoFolders": {
+    "message": "Složky v této skupině"
+  },
+  "sortIntoGroups": {
+    "message": "Jiné skupiny"
+  },
+  "sortMakeGroups": {
+    "message": "Nové skupiny"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial může seřadit $1 ve skupině „$2“ do složek. Odešle jejich názvy webů (např. example.com) a titulky spolu s názvy složek v této skupině a několika jejich weby na nexuscortex.dev, které se zeptá AI služby TypeSafe v USA. Nic z toho neukládáme. Dokud to nepotvrdíte, nic se nepřesune."
+  },
+  "sortAllowNewFolders": {
+    "message": "Navrhnout nové složky, když žádná nesedí"
+  },
+  "sortReviewFolders": {
+    "message": "Tyto weby se hodí do těchto složek. Zrušte zaškrtnutí u těch, které chcete nechat mimo."
+  },
+  "sortNothingFolders": {
+    "message": "Žádné návrhy: žádný z těchto webů se jasně nehodí do složky."
+  },
+  "sortSelectAll": {
+    "message": "Vybrat vše ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Cíl pro $1"
+  },
+  "sortNewBadge": {
+    "message": "Nové: $1"
+  },
+  "sortRenameNew": {
+    "message": "Pojmenovat nové skupiny nebo složky"
+  },
+  "sortApplied": {
+    "message": "Přesunuto: $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Přesunuto: $1 (přeskočeno $2 již přítomných)."
+  },
+  "sortAllSkipped": {
+    "message": "Přeskočeno $1, protože již v cíli jsou."
+  },
+  "proFeatureSort": {
+    "message": "AI řazení — roztřiďte weby do skupin nebo složek"
+  },
+  "proFeatureCleanup": {
+    "message": "Čištění — odstraňte duplicity, zkraťte názvy a zkontrolujte nefunkční odkazy"
+  },
+  "proFeatureSpaces": {
+    "message": "Prostory — oddělte práci a soukromí s automatickým přepínáním"
+  },
+  "proFeatureSessions": {
+    "message": "Uložené relace — uložte otevřené karty a otevřete je jedním kliknutím"
+  },
+  "proFeatureLook": {
+    "message": "Pozadí pro každou skupinu a vlastní CSS — upravte vzhled každé skupiny"
+  },
+  "proFeatureTeams": {
+    "message": "Týmy — sdílejte šifrované skupiny webů s kolegy"
+  },
+  "cleanupTitle": {
+    "message": "Vyčištění knihovny"
+  },
+  "cleanupOpen": {
+    "message": "Zkontrolovat knihovnu"
+  },
+  "cleanupIntro": {
+    "message": "Najděte duplicitní weby napříč skupinami, zkraťte dlouhé názvy nebo zkontrolujte nefunkční odkazy. Kontrola je zdarma; použití změn je součástí odemčení."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplicity"
+  },
+  "cleanupTabTitles": {
+    "message": "Názvy"
+  },
+  "cleanupTabLinks": {
+    "message": "Nefunkční odkazy"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Napříč skupinami nebyly nalezeny žádné duplicity."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Všechny názvy webů už vypadají přehledně."
+  },
+  "cleanupKeepIn": {
+    "message": "Ponechat v „$1“"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Odstranit duplicity"
+  },
+  "cleanupApplyTitles": {
+    "message": "Upravit názvy"
+  },
+  "cleanupCheckLinks": {
+    "message": "Zkontrolovat odkazy"
+  },
+  "cleanupStopCheck": {
+    "message": "Zastavit"
+  },
+  "cleanupChecking": {
+    "message": "Kontroluji $1 z $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Kontroluje každý web přímo z prohlížeče bez cookies. Na nexuscortex.dev se nic neposílá."
+  },
+  "cleanupNoBroken": {
+    "message": "Zkontrolováno $1 — žádné nefunkční odkazy."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Odstranit nefunkční"
+  },
+  "cleanupRemoved": {
+    "message": "Odstraněno: $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Aktualizováno: $1."
+  },
+  "cleanupImportSort": {
+    "message": "Seřadit s AI"
+  },
+  "spacesTitle": {
+    "message": "Prostory"
+  },
+  "spacesHint": {
+    "message": "Přepínejte mezi pracovním a osobním nastavením s vlastními skupinami, motivem, pozadím, rozvržením a rozvrhem."
+  },
+  "spaceAll": {
+    "message": "Všechny skupiny"
+  },
+  "spaceNew": {
+    "message": "Nový prostor"
+  },
+  "spaceName": {
+    "message": "Název prostoru"
+  },
+  "spaceGroups": {
+    "message": "Skupiny v tomto prostoru"
+  },
+  "spaceSchedule": {
+    "message": "Automatické přepínání"
+  },
+  "spaceScheduleDays": {
+    "message": "Dny"
+  },
+  "spaceScheduleFrom": {
+    "message": "Od"
+  },
+  "spaceScheduleTo": {
+    "message": "Do"
+  },
+  "spaceDelete": {
+    "message": "Smazat prostor"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Zdarma je 1 prostor. Odemkněte Pro až pro 10 prostorů a automatické přepínání podle plánu."
+  },
+  "sessionsTitle": {
+    "message": "Uložené relace"
+  },
+  "sessionSave": {
+    "message": "Uložit jako relaci"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Název relace"
+  },
+  "sessionOpen": {
+    "message": "Otevřít"
+  },
+  "sessionEmpty": {
+    "message": "Uložte otevřené karty jako znovupoužitelnou relaci."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Uložené relace jsou součástí odemčení."
+  },
+  "groupLookTitle": {
+    "message": "Vzhled skupiny"
+  },
+  "groupLookInherit": {
+    "message": "Použít globální nastavení"
+  },
+  "groupLookClear": {
+    "message": "Obnovit globální"
+  },
+  "customCssTitle": {
+    "message": "Vlastní CSS"
+  },
+  "customCssHint": {
+    "message": "Upravte barvy, rozestupy nebo písmo lokálně. Externí @import a http(s) URL se kvůli soukromí odstraňují."
+  },
+  "customCssClear": {
+    "message": "Vymazat CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Tato funkce je součástí odemčení."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro je odemčený"
+  },
+  "proUnlockedNote": {
+    "message": "Všech 6 funkcí Pro je v tomto prohlížeči aktivních. Otevřete je níže."
+  },
+  "proActionTry": {
+    "message": "Vyzkoušet"
+  },
+  "proActionScan": {
+    "message": "Prohledat zdarma"
+  },
+  "proActionPreview": {
+    "message": "Náhled"
+  },
+  "proActionOpen": {
+    "message": "Otevřít"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 k úklidu"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Automatické přepínání podle plánu je součást Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Jen živý náhled — pro trvalé uložení odemkněte Pro."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Po povolení zde můžete také ukládat a znovu otevírat relace panelů."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial byl aktualizován: Prostory, úklid knihovny, uložené relace a vzhled skupin."
+  },
+  "whatsNewOpen": {
+    "message": "Zobrazit novinky"
+  },
+  "whatsNewTitle": {
+    "message": "Novinky v Tabdialu"
+  },
+  "whatsNewSubtitle": {
+    "message": "Vše zdarma zůstává zdarma. Podívejte se na novinky a hned je vyzkoušejte:"
+  },
+  "whatsNewSort": {
+    "message": "Chytřejší AI třídění — třídí do složek i skupin, ponechá správně zařazené a umí krok zpět"
+  },
+  "whatsNewDone": {
+    "message": "Rozumím"
+  },
+  "sortScopeLegend": {
+    "message": "Rozsah"
+  },
+  "sortScopeCurrent": {
+    "message": "Aktuální skupina ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Všechny osobní skupiny"
+  },
+  "sortHeadingAll": {
+    "message": "Seřadit všechny skupiny"
+  },
+  "sortAllExisting": {
+    "message": "Znovu roztřídit do stávajících skupin"
+  },
+  "sortAllFresh": {
+    "message": "Znovu sestavit podle běžných kategorií"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial může znovu roztřídit $1 napříč všemi vašimi osobními skupinami. Za tím účelem odešle domény (např. example.com), názvy a cílové skupiny s příklady na nexuscortex.dev, který se zeptá AI služby TypeSafe v USA. Týmové skupiny jsou vyloučeny. Nic neukládáme a nic se nepřesune, dokud nepotvrdíte."
+  },
+  "sortLimitNote": {
+    "message": "Najednou se seřadí jen prvních 500 webů."
+  },
+  "sortRemoveEmpty": {
+    "message": "Odstranit také vyprázdněné $1 ($2)"
+  },
+  "sortFromGroup": {
+    "message": "z $1"
   }
 }

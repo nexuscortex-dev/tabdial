@@ -9,6 +9,8 @@ import { t } from './i18n.js';
 import { pending, remindAt } from './todos.js';
 import { captureTab } from './thumbs.js';
 import { siteIcon } from './hires.js';
+import { checkLink } from './cleanup.js';
+import { WHATS_NEW_ID } from './whatsnew.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
 // an empty folder behind, apart from the one a move is just about to fill.
@@ -174,6 +176,11 @@ chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' }).catch(() => {}); // fails in a Firefox where every window is private
   scheduleWebDav().catch(() => {});
   try {
+    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID }); // a new user has the new suite already
+    if (reason === 'update') {
+      const { whatsNewSeen, whatsNewPending } = await chrome.storage.local.get(['whatsNewSeen', 'whatsNewPending']);
+      if (whatsNewSeen !== WHATS_NEW_ID && whatsNewPending !== WHATS_NEW_ID) await chrome.storage.local.set({ whatsNewPending: WHATS_NEW_ID });
+    }
     const { installedAt } = await chrome.storage.local.get('installedAt');
     if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
     await chrome.runtime.setUninstallURL(`https://nexuscortex.dev/tabdial/bye/?v=${chrome.runtime.getManifest().version}`);
@@ -282,6 +289,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (typeof message?.siteIcon !== 'string' || sender.id !== chrome.runtime.id) return;
   siteIcon(message.siteIcon).then((icon) => respond({ icon }), () => respond({ icon: '' }));
   return true; // the answer goes when the icon comes back (or doesn't)
+});
+
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (typeof message?.checkLink !== 'string' || sender?.id !== chrome.runtime.id) return;
+  checkLink(message.checkLink).then(respond, () => respond({ ok: false, status: 0, reason: 'network' }));
+  return true;
 });
 // Unpacked builds only (store installs get an update_url): lets the e2e test drive the toolbar path.
 if (!chrome.runtime.getManifest().update_url) globalThis.addTab = addTab;

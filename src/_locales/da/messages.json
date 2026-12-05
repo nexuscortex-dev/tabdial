@@ -499,7 +499,7 @@
     "message": "Den kopi findes ikke længere."
   },
   "unlockPitch": {
-    "message": "Brug AI til at sortere en gruppes websteder i de rigtige grupper, opret teams til at dele grupper med kolleger, og støt udviklingen af Tabdial."
+    "message": "Lås Tabdial Pro op for AI-sortering, biblioteksoprydning, Rum, gemte sessioner, eget udseende og teams, og støt udviklingen."
   },
   "unlockTerms": {
     "message": "Engangsbeløb på $$9, intet abonnement. Ikke tilfreds? Skriv til os inden for 30 dage, så får du alle pengene tilbage."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Vis feltet “Tilføj et websted”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Musik"
+  },
+  "catGames": {
+    "message": "Spil"
+  },
+  "catLearning": {
+    "message": "Læring"
+  },
+  "catTools": {
+    "message": "Værktøjer"
+  },
+  "catTravel": {
+    "message": "Rejser"
+  },
+  "catLife": {
+    "message": "Livsstil"
+  },
+  "sortTargetLegend": {
+    "message": "Sortér i"
+  },
+  "sortIntoFolders": {
+    "message": "Mapper i denne gruppe"
+  },
+  "sortIntoGroups": {
+    "message": "Andre grupper"
+  },
+  "sortMakeGroups": {
+    "message": "Nye grupper"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial kan sortere $1 i \"$2\" i mapper. Til det sender den webstedsnavne (som example.com) og titler samt navnene på mapperne i denne gruppe og et par af deres websteder til nexuscortex.dev, som spørger TypeSafe, en AI-tjeneste i USA. Vi gemmer intet af det. Intet flyttes, før du bekræfter."
+  },
+  "sortAllowNewFolders": {
+    "message": "Foreslå nye mapper, når ingen passer"
+  },
+  "sortReviewFolders": {
+    "message": "Disse websteder passer i disse mapper. Fjern markeringen ved dem, du vil lade blive."
+  },
+  "sortNothingFolders": {
+    "message": "Ingen forslag: ingen af disse websteder passer tydeligt i en mappe."
+  },
+  "sortSelectAll": {
+    "message": "Vælg alle ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Destination for $1"
+  },
+  "sortNewBadge": {
+    "message": "Ny: $1"
+  },
+  "sortRenameNew": {
+    "message": "Navngiv nye grupper eller mapper"
+  },
+  "sortApplied": {
+    "message": "Flyttede $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Flyttede $1 ($2 findes allerede der)."
+  },
+  "sortAllSkipped": {
+    "message": "Sprang $1 over, som allerede findes i destinationen."
+  },
+  "proFeatureSort": {
+    "message": "AI-sortering — organiser websteder i grupper eller mapper"
+  },
+  "proFeatureCleanup": {
+    "message": "Oprydning — fjern dubletter, ryd op i titler og tjek døde links"
+  },
+  "proFeatureSpaces": {
+    "message": "Rum — adskil arbejde og privat med planlagt skift"
+  },
+  "proFeatureSessions": {
+    "message": "Gemte sessioner — gem åbne faner og åbn dem med ét klik"
+  },
+  "proFeatureLook": {
+    "message": "Baggrunde pr. gruppe og brugerdefineret CSS — tilpas hver gruppe"
+  },
+  "proFeatureTeams": {
+    "message": "Teams — del krypterede grupper med kolleger"
+  },
+  "cleanupTitle": {
+    "message": "Oprydning i biblioteket"
+  },
+  "cleanupOpen": {
+    "message": "Tjek bibliotek"
+  },
+  "cleanupIntro": {
+    "message": "Find dubletter på tværs af grupper, forkort lange titler eller tjek døde links. Scanning er gratis; anvendelse følger med oplåsningen."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Dubletter"
+  },
+  "cleanupTabTitles": {
+    "message": "Titler"
+  },
+  "cleanupTabLinks": {
+    "message": "Døde links"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Ingen dubletter fundet på tværs af dine grupper."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Alle webstedstitler ser allerede pæne ud."
+  },
+  "cleanupKeepIn": {
+    "message": "Behold i \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "Fjern dubletter"
+  },
+  "cleanupApplyTitles": {
+    "message": "Opdater titler"
+  },
+  "cleanupCheckLinks": {
+    "message": "Tjek links"
+  },
+  "cleanupStopCheck": {
+    "message": "Stop"
+  },
+  "cleanupChecking": {
+    "message": "Tjekker $1 af $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Tjekker hvert websted direkte fra din browser uden cookies. Intet sendes til nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "Tjekkede $1 — ingen døde links fundet."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Fjern døde"
+  },
+  "cleanupRemoved": {
+    "message": "Fjernede $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Opdaterede $1."
+  },
+  "cleanupImportSort": {
+    "message": "Sortér med AI"
+  },
+  "spacesTitle": {
+    "message": "Rum"
+  },
+  "spacesHint": {
+    "message": "Skift mellem arbejde og privat med egne grupper, tema, baggrund, layout og tidsplan."
+  },
+  "spaceAll": {
+    "message": "Alle grupper"
+  },
+  "spaceNew": {
+    "message": "Nyt rum"
+  },
+  "spaceName": {
+    "message": "Navn på rum"
+  },
+  "spaceGroups": {
+    "message": "Grupper i dette rum"
+  },
+  "spaceSchedule": {
+    "message": "Automatisk skift"
+  },
+  "spaceScheduleDays": {
+    "message": "Dage"
+  },
+  "spaceScheduleFrom": {
+    "message": "Fra"
+  },
+  "spaceScheduleTo": {
+    "message": "Til"
+  },
+  "spaceDelete": {
+    "message": "Slet rum"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Gratis inkluderer 1 rum. Lås Pro op for op til 10 rum og tidsplaner."
+  },
+  "sessionsTitle": {
+    "message": "Gemte sessioner"
+  },
+  "sessionSave": {
+    "message": "Gem som session"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Sessionsnavn"
+  },
+  "sessionOpen": {
+    "message": "Åbn"
+  },
+  "sessionEmpty": {
+    "message": "Gem dine åbne faner som en genanvendelig session."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Gemte sessioner følger med oplåsningen."
+  },
+  "groupLookTitle": {
+    "message": "Gruppens udseende"
+  },
+  "groupLookInherit": {
+    "message": "Brug global indstilling"
+  },
+  "groupLookClear": {
+    "message": "Nulstil til global"
+  },
+  "customCssTitle": {
+    "message": "Brugerdefineret CSS"
+  },
+  "customCssHint": {
+    "message": "Tilpas farver, afstand eller skrifttype lokalt. Eksterne @import og http(s)-URL'er fjernes for privatlivets skyld."
+  },
+  "customCssClear": {
+    "message": "Ryd CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Denne funktion følger med oplåsningen."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro er låst op"
+  },
+  "proUnlockedNote": {
+    "message": "Alle 6 Pro-funktioner er aktive i denne browser. Åbn dem direkte nedenfor."
+  },
+  "proActionTry": {
+    "message": "Prøv gratis"
+  },
+  "proActionScan": {
+    "message": "Scan gratis"
+  },
+  "proActionPreview": {
+    "message": "Forhåndsvis"
+  },
+  "proActionOpen": {
+    "message": "Åbn"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 at rydde op i"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Automatisk tidsplan hører til Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Kun forhåndsvisning — lås Pro op for at gemme permanent."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Når det er tilladt, kan du også gemme og genåbne fanesessioner her."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial opdateret: Rum, oprydning, gemte sessioner og udseende pr. gruppe."
+  },
+  "whatsNewOpen": {
+    "message": "Se nyheder"
+  },
+  "whatsNewTitle": {
+    "message": "Nyt i Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Alt gratis forbliver gratis. Her er nyhederne — prøv dem med det samme:"
+  },
+  "whatsNewSort": {
+    "message": "Klogere AI-sortering — sorterer i mapper eller grupper, beholder det der passer og kan fortrydes"
+  },
+  "whatsNewDone": {
+    "message": "Forstået"
+  },
+  "sortScopeLegend": {
+    "message": "Omfang"
+  },
+  "sortScopeCurrent": {
+    "message": "Aktuel gruppe ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Alle personlige grupper"
+  },
+  "sortHeadingAll": {
+    "message": "Sortér alle grupper"
+  },
+  "sortAllExisting": {
+    "message": "Sortér igen i eksisterende grupper"
+  },
+  "sortAllFresh": {
+    "message": "Genopbyg med standardkategorier"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial kan omsortere $1 på tværs af alle dine personlige grupper. Til det sendes domænenavne (som example.com), titler og målgruppenavne med eksempler til nexuscortex.dev, som spørger AI-tjenesten TypeSafe i USA. Teamgrupper er undtaget. Intet gemmes, og intet flyttes, før du bekræfter."
+  },
+  "sortLimitNote": {
+    "message": "Kun de første 500 sider sorteres ad gangen."
+  },
+  "sortRemoveEmpty": {
+    "message": "Fjern også $1, der bliver tomme ($2)"
+  },
+  "sortFromGroup": {
+    "message": "fra $1"
   }
 }

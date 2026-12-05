@@ -499,7 +499,7 @@
     "message": "該副本已不存在。"
   },
   "unlockPitch": {
-    "message": "用 AI 把分組中的網站整理到合適的分組、建立團隊與同事共享分組，並支持 Tabdial 的開發。"
+    "message": "解鎖 Tabdial Pro 全部 6 項進階功能（AI 整理、全庫體檢、場景空間、已儲存工作階段、分組外觀與團隊），並支持 Tabdial 持續開發。"
   },
   "unlockTerms": {
     "message": "一次性付費 $$9，無需訂閱。不滿意？30 天內發郵件給我們即可全額退款。"
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "顯示「新增網站」格"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "設計"
+  },
+  "catMusic": {
+    "message": "音樂"
+  },
+  "catGames": {
+    "message": "遊戲"
+  },
+  "catLearning": {
+    "message": "學習"
+  },
+  "catTools": {
+    "message": "工具"
+  },
+  "catTravel": {
+    "message": "旅遊"
+  },
+  "catLife": {
+    "message": "生活"
+  },
+  "sortTargetLegend": {
+    "message": "整理方式"
+  },
+  "sortIntoFolders": {
+    "message": "整理到目前分組的資料夾"
+  },
+  "sortIntoGroups": {
+    "message": "移至其他分組"
+  },
+  "sortMakeGroups": {
+    "message": "依主題新增分組"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial 可以把「$2」中的 $1 整理進資料夾。為此，它會把這些網站的域名（如 example.com）和標題，以及這個分組裡現有資料夾的名稱和其中幾個網站的域名，傳送到 nexuscortex.dev，再由美國的 AI 服務 TypeSafe 給出建議。我們不儲存這些內容。你確認之前，不會移動任何網站。"
+  },
+  "sortAllowNewFolders": {
+    "message": "沒有合適資料夾時建議新增"
+  },
+  "sortReviewFolders": {
+    "message": "這些網站適合放進以下資料夾。不想移動的請取消勾選。"
+  },
+  "sortNothingFolders": {
+    "message": "沒有建議：這些網站都沒有明顯適合的資料夾。"
+  },
+  "sortSelectAll": {
+    "message": "全選（$1/$2）"
+  },
+  "sortTargetFor": {
+    "message": "$1 的目標位置"
+  },
+  "sortNewBadge": {
+    "message": "新增：$1"
+  },
+  "sortRenameNew": {
+    "message": "修改新增名稱"
+  },
+  "sortApplied": {
+    "message": "已移動 $1。"
+  },
+  "sortAppliedSkipped": {
+    "message": "已移動 $1（略過 $2 已存在的網站）。"
+  },
+  "sortAllSkipped": {
+    "message": "已略過 $1，目標位置中已存在。"
+  },
+  "proFeatureSort": {
+    "message": "AI 智慧整理 — 自動將網站歸入合適分組或資料夾"
+  },
+  "proFeatureCleanup": {
+    "message": "全庫健檢清理 — 清理重複網站、標題瘦身、偵測失效連結"
+  },
+  "proFeatureSpaces": {
+    "message": "場景空間 — 分隔工作與個人配置，支援定時自動切換"
+  },
+  "proFeatureSessions": {
+    "message": "已儲存工作階段 — 一鍵儲存目前視窗網頁，隨時整組重新開啟"
+  },
+  "proFeatureLook": {
+    "message": "各分組獨立外觀與自訂 CSS — 客製化每個分組的背景與樣式"
+  },
+  "proFeatureTeams": {
+    "message": "團隊分組 — 與同事共享端對端加密的網站分組"
+  },
+  "cleanupTitle": {
+    "message": "全庫健檢與清理"
+  },
+  "cleanupOpen": {
+    "message": "健檢與清理"
+  },
+  "cleanupIntro": {
+    "message": "尋找跨分組重複網站、清理冗長標題或偵測失效連結。掃描預覽免費，一鍵套用需解鎖。"
+  },
+  "cleanupTabDuplicates": {
+    "message": "重複網站"
+  },
+  "cleanupTabTitles": {
+    "message": "標題瘦身"
+  },
+  "cleanupTabLinks": {
+    "message": "失效連結"
+  },
+  "cleanupNoDuplicates": {
+    "message": "未發現跨分組重複網站。"
+  },
+  "cleanupNoMessyTitles": {
+    "message": "所有網站標題都已經很整潔。"
+  },
+  "cleanupKeepIn": {
+    "message": "保留於「$1」"
+  },
+  "cleanupRemoveDupes": {
+    "message": "清理重複項目"
+  },
+  "cleanupApplyTitles": {
+    "message": "套用新標題"
+  },
+  "cleanupCheckLinks": {
+    "message": "開始檢測連結"
+  },
+  "cleanupStopCheck": {
+    "message": "停止"
+  },
+  "cleanupChecking": {
+    "message": "正在檢測 $1 / $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "由瀏覽器直接無 Cookie 檢測各網站連線，不經過 nexuscortex.dev。"
+  },
+  "cleanupNoBroken": {
+    "message": "已檢測 $1，未發現失效連結。"
+  },
+  "cleanupRemoveBroken": {
+    "message": "刪除失效網站"
+  },
+  "cleanupRemoved": {
+    "message": "已移除 $1。"
+  },
+  "cleanupUpdatedTitles": {
+    "message": "已更新 $1 的標題。"
+  },
+  "cleanupImportSort": {
+    "message": "AI 智慧整理"
+  },
+  "spacesTitle": {
+    "message": "場景空間"
+  },
+  "spacesHint": {
+    "message": "在工作、個人等不同空間之間切換，各自擁有獨立分組、主題、背景、版面與定時切換。"
+  },
+  "spaceAll": {
+    "message": "全部分組"
+  },
+  "spaceNew": {
+    "message": "新增空間"
+  },
+  "spaceName": {
+    "message": "空間名稱"
+  },
+  "spaceGroups": {
+    "message": "包含的分組"
+  },
+  "spaceSchedule": {
+    "message": "定時自動切換"
+  },
+  "spaceScheduleDays": {
+    "message": "生效星期"
+  },
+  "spaceScheduleFrom": {
+    "message": "開始"
+  },
+  "spaceScheduleTo": {
+    "message": "結束"
+  },
+  "spaceDelete": {
+    "message": "刪除空間"
+  },
+  "spaceNeedsUnlock": {
+    "message": "免費版可試用 1 個場景空間。解鎖 Pro 可建立最多 10 個空間並啟用定時自動切換。"
+  },
+  "sessionsTitle": {
+    "message": "已儲存工作階段"
+  },
+  "sessionSave": {
+    "message": "存為工作階段"
+  },
+  "sessionNamePlaceholder": {
+    "message": "工作階段名稱"
+  },
+  "sessionOpen": {
+    "message": "開啟"
+  },
+  "sessionEmpty": {
+    "message": "將目前開啟的分頁存為可隨時重開的工作階段。"
+  },
+  "sessionNeedsUnlock": {
+    "message": "解鎖後即可儲存與使用分頁工作階段。"
+  },
+  "groupLookTitle": {
+    "message": "分組獨立外觀"
+  },
+  "groupLookInherit": {
+    "message": "跟隨全域設定"
+  },
+  "groupLookClear": {
+    "message": "重設為全域"
+  },
+  "customCssTitle": {
+    "message": "自訂 CSS"
+  },
+  "customCssHint": {
+    "message": "在本地自訂顏色、間距與排版。為保護隱私，外部 @import 與 http(s) 連結會自動移除。"
+  },
+  "customCssClear": {
+    "message": "清除 CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "此功能解鎖後可用。"
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro 已解鎖"
+  },
+  "proUnlockedNote": {
+    "message": "此瀏覽器已啟用全部 6 項 Pro 功能，點選下方即可直接前往使用。"
+  },
+  "proActionTry": {
+    "message": "免費試用"
+  },
+  "proActionScan": {
+    "message": "免費掃描"
+  },
+  "proActionPreview": {
+    "message": "立即預覽"
+  },
+  "proActionOpen": {
+    "message": "前往"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "發現 $1 項可清理"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "定時自動切換需解鎖 Tabdial Pro 後可用。"
+  },
+  "previewOnlyHint": {
+    "message": "目前為即時預覽，解鎖 Pro 後永久儲存。"
+  },
+  "tabsSessionAllowHint": {
+    "message": "授權後，也可在這裡一鍵儲存與重開分頁工作階段。"
+  },
+  "whatsNewTip": {
+    "message": "Tabdial 已更新：新增場景空間、全庫體檢、已儲存工作階段與分組外觀。"
+  },
+  "whatsNewOpen": {
+    "message": "看看新功能"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial 新功能"
+  },
+  "whatsNewSubtitle": {
+    "message": "原有免費功能維持不變。以下是本次新增與改進，點選即可試用或預覽："
+  },
+  "whatsNewSort": {
+    "message": "AI 智慧整理升級 — 支援整理至資料夾或分組、保留符合項目並支援復原"
+  },
+  "whatsNewDone": {
+    "message": "知道了"
+  },
+  "sortScopeLegend": {
+    "message": "整理範圍"
+  },
+  "sortScopeCurrent": {
+    "message": "僅目前分組（$1）"
+  },
+  "sortScopeAll": {
+    "message": "全部個人分組"
+  },
+  "sortHeadingAll": {
+    "message": "整理全部分組"
+  },
+  "sortAllExisting": {
+    "message": "按現有分組重新歸類"
+  },
+  "sortAllFresh": {
+    "message": "按標準類別全新重排"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial 可以將全部個人分組中的 $1 重新歸類。為此，它會將這些網站的網域（如 example.com）與標題，以及目標分組名稱與範例網域，傳送到 nexuscortex.dev，再由美國的 AI 服務 TypeSafe 提供建議。團隊分組不會參與。我們不保存這些內容。在你確認之前，不會移動任何網站。"
+  },
+  "sortLimitNote": {
+    "message": "單次最多整理前 500 個網站。"
+  },
+  "sortRemoveEmpty": {
+    "message": "同時移除搬空的 $1（$2）"
+  },
+  "sortFromGroup": {
+    "message": "來自 $1"
   }
 }

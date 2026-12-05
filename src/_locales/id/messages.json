@@ -499,7 +499,7 @@
     "message": "Salinan itu sudah tidak tersedia."
   },
   "unlockPitch": {
-    "message": "Gunakan AI untuk merapikan situs dalam satu grup ke grup yang tepat, buat tim untuk berbagi grup dengan rekan kerja, dan dukung pengembangan Tabdial."
+    "message": "Buka kunci Tabdial Pro untuk sortir AI, pembersihan pustaka, Ruang, sesi tersimpan, tampilan khusus, dan tim, sekaligus mendukung pengembangan."
   },
   "unlockTerms": {
     "message": "Sekali bayar $$9, tanpa langganan. Tidak puas? Kirim email kepada kami dalam 30 hari untuk pengembalian dana penuh."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Tampilkan kotak “Tambah situs”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Desain"
+  },
+  "catMusic": {
+    "message": "Musik"
+  },
+  "catGames": {
+    "message": "Gim"
+  },
+  "catLearning": {
+    "message": "Belajar"
+  },
+  "catTools": {
+    "message": "Alat"
+  },
+  "catTravel": {
+    "message": "Perjalanan"
+  },
+  "catLife": {
+    "message": "Gaya Hidup"
+  },
+  "sortTargetLegend": {
+    "message": "Rapikan ke"
+  },
+  "sortIntoFolders": {
+    "message": "Folder di grup ini"
+  },
+  "sortIntoGroups": {
+    "message": "Grup lain"
+  },
+  "sortMakeGroups": {
+    "message": "Grup baru"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial dapat merapikan $1 di \"$2\" ke dalam folder. Untuk itu, nama situs (seperti example.com) dan judulnya, beserta nama folder di grup ini dan beberapa situsnya, dikirim ke nexuscortex.dev yang menanyakannya ke TypeSafe, layanan AI di AS. Kami tidak menyimpan data tersebut. Tidak ada yang dipindahkan sebelum Anda konfirmasi."
+  },
+  "sortAllowNewFolders": {
+    "message": "Sarankan folder baru jika tidak ada yang cocok"
+  },
+  "sortReviewFolders": {
+    "message": "Situs-situs ini cocok masuk ke folder berikut. Hapus centang pada yang ingin dibiarkan di luar."
+  },
+  "sortNothingFolders": {
+    "message": "Tidak ada saran: tidak ada situs yang jelas cocok ke dalam folder."
+  },
+  "sortSelectAll": {
+    "message": "Pilih semua ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Tujuan untuk $1"
+  },
+  "sortNewBadge": {
+    "message": "Baru: $1"
+  },
+  "sortRenameNew": {
+    "message": "Beri nama grup atau folder baru"
+  },
+  "sortApplied": {
+    "message": "Memindahkan $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Memindahkan $1 ($2 sudah ada di sana)."
+  },
+  "sortAllSkipped": {
+    "message": "Melewati $1 karena sudah ada di tujuan."
+  },
+  "proFeatureSort": {
+    "message": "Rapikan dengan AI — susun situs ke grup atau folder yang tepat"
+  },
+  "proFeatureCleanup": {
+    "message": "Pembersihan — hapus duplikat, rapikan judul, dan cek tautan rusak"
+  },
+  "proFeatureSpaces": {
+    "message": "Ruang — pisahkan kerja dan pribadi dengan pergantian terjadwal"
+  },
+  "proFeatureSessions": {
+    "message": "Sesi tersimpan — simpan tab terbuka dan buka lagi sekali klik"
+  },
+  "proFeatureLook": {
+    "message": "Latar per grup & CSS kustom — sesuaikan tampilan tiap grup"
+  },
+  "proFeatureTeams": {
+    "message": "Tim — bagikan grup situs terenkripsi bersama rekan kerja"
+  },
+  "cleanupTitle": {
+    "message": "Pembersihan pustaka"
+  },
+  "cleanupOpen": {
+    "message": "Periksa pustaka"
+  },
+  "cleanupIntro": {
+    "message": "Temukan situs duplikat antar grup, rapikan judul panjang, atau periksa tautan rusak. Pemindaian gratis; menerapkan perubahan termasuk dalam buka kunci."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplikat"
+  },
+  "cleanupTabTitles": {
+    "message": "Rapikan judul"
+  },
+  "cleanupTabLinks": {
+    "message": "Tautan rusak"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Tidak ada situs duplikat di grup Anda."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Semua judul situs sudah terlihat rapi."
+  },
+  "cleanupKeepIn": {
+    "message": "Simpan di \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "Hapus duplikat"
+  },
+  "cleanupApplyTitles": {
+    "message": "Perbarui judul"
+  },
+  "cleanupCheckLinks": {
+    "message": "Periksa tautan"
+  },
+  "cleanupStopCheck": {
+    "message": "Berhenti"
+  },
+  "cleanupChecking": {
+    "message": "Memeriksa $1 dari $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Memeriksa tiap situs langsung dari browser tanpa cookie. Tidak ada yang dikirim ke nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 diperiksa — tidak ada tautan rusak."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Hapus yang rusak"
+  },
+  "cleanupRemoved": {
+    "message": "Menghapus $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Memperbarui $1."
+  },
+  "cleanupImportSort": {
+    "message": "Rapikan dengan AI"
+  },
+  "spacesTitle": {
+    "message": "Ruang"
+  },
+  "spacesHint": {
+    "message": "Beralih antara tampilan kerja dan pribadi dengan grup, tema, latar, tata letak, dan jadwal sendiri."
+  },
+  "spaceAll": {
+    "message": "Semua grup"
+  },
+  "spaceNew": {
+    "message": "Ruang baru"
+  },
+  "spaceName": {
+    "message": "Nama ruang"
+  },
+  "spaceGroups": {
+    "message": "Grup di ruang ini"
+  },
+  "spaceSchedule": {
+    "message": "Jadwal ganti otomatis"
+  },
+  "spaceScheduleDays": {
+    "message": "Hari"
+  },
+  "spaceScheduleFrom": {
+    "message": "Dari"
+  },
+  "spaceScheduleTo": {
+    "message": "Sampai"
+  },
+  "spaceDelete": {
+    "message": "Hapus ruang"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Versi gratis mencakup 1 ruang. Buka Pro untuk hingga 10 ruang dan jadwal otomatis."
+  },
+  "sessionsTitle": {
+    "message": "Sesi tersimpan"
+  },
+  "sessionSave": {
+    "message": "Simpan sebagai sesi"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Nama sesi"
+  },
+  "sessionOpen": {
+    "message": "Buka"
+  },
+  "sessionEmpty": {
+    "message": "Simpan tab yang terbuka sebagai sesi yang dapat dibuka lagi."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Sesi tersimpan tersedia setelah buka kunci."
+  },
+  "groupLookTitle": {
+    "message": "Tampilan grup"
+  },
+  "groupLookInherit": {
+    "message": "Ikuti pengaturan global"
+  },
+  "groupLookClear": {
+    "message": "Reset ke global"
+  },
+  "customCssTitle": {
+    "message": "CSS kustom"
+  },
+  "customCssHint": {
+    "message": "Sesuaikan warna, jarak, atau huruf secara lokal. @import dan URL http(s) eksternal dihapus demi privasi."
+  },
+  "customCssClear": {
+    "message": "Hapus CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Fitur ini tersedia setelah buka kunci."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro sudah terbuka"
+  },
+  "proUnlockedNote": {
+    "message": "Semua 6 fitur Pro aktif di peramban ini. Buka langsung di bawah."
+  },
+  "proActionTry": {
+    "message": "Coba gratis"
+  },
+  "proActionScan": {
+    "message": "Pindai gratis"
+  },
+  "proActionPreview": {
+    "message": "Pratinjau"
+  },
+  "proActionOpen": {
+    "message": "Buka"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 perlu dirapikan"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Jadwal pindah otomatis tersedia di Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Hanya pratinjau langsung — buka Pro untuk menyimpan permanen."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Setelah diizinkan, Anda juga bisa menyimpan dan membuka ulang sesi tab di sini."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial diperbarui: Ruang, pembersihan pustaka, sesi tersimpan, dan tampilan per grup."
+  },
+  "whatsNewOpen": {
+    "message": "Lihat yang baru"
+  },
+  "whatsNewTitle": {
+    "message": "Yang baru di Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Semua yang gratis tetap gratis. Ini yang baru — coba atau pratinjau sekarang:"
+  },
+  "whatsNewSort": {
+    "message": "Sortir AI lebih pintar — rapikan ke folder atau grup, pertahankan yang sudah cocok, dan bisa dibatalkan"
+  },
+  "whatsNewDone": {
+    "message": "Mengerti"
+  },
+  "sortScopeLegend": {
+    "message": "Cakupan"
+  },
+  "sortScopeCurrent": {
+    "message": "Grup saat ini ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Semua grup pribadi"
+  },
+  "sortHeadingAll": {
+    "message": "Sortir semua grup"
+  },
+  "sortAllExisting": {
+    "message": "Urutkan ulang ke grup yang ada"
+  },
+  "sortAllFresh": {
+    "message": "Susun ulang dengan kategori standar"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial dapat menyortir ulang $1 di seluruh grup pribadi Anda. Untuk itu, nama domain (seperti example.com), judul, serta nama grup tujuan beserta contoh situs dikirim ke nexuscortex.dev yang menanyakan layanan AI TypeSafe di AS. Grup tim dikecualikan. Tidak ada yang disimpan dan tidak ada yang dipindahkan sebelum Anda konfirmasi."
+  },
+  "sortLimitNote": {
+    "message": "Hanya 500 situs pertama yang disortir dalam sekali jalan."
+  },
+  "sortRemoveEmpty": {
+    "message": "Hapus juga $1 yang menjadi kosong ($2)"
+  },
+  "sortFromGroup": {
+    "message": "dari $1"
   }
 }

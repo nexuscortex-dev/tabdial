@@ -601,8 +601,7 @@
     "message": "That copy is no longer available."
   },
   "unlockPitch": {
-    "message": "Use AI to sort a group's dials into the right groups, create teams to share groups with colleagues, and support Tabdial's development.",
-    "description": "Bold first sentence of the paid unlock offer."
+    "message": "Unlock Tabdial Pro for AI Sort, library cleanup, Spaces, saved sessions, custom looks, Teams, and to support Tabdial's development."
   },
   "unlockTerms": {
     "message": "One-time $$9, no subscription. Not happy? Email us within 30 days for a full refund.",
@@ -2150,5 +2149,311 @@
   "showAddTile": {
     "message": "Show the “Add a site” tile",
     "description": "Checkbox in Settings > Appearance to show or hide the trailing Add a site tile in the grid."
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Music"
+  },
+  "catGames": {
+    "message": "Games"
+  },
+  "catLearning": {
+    "message": "Learning"
+  },
+  "catTools": {
+    "message": "Tools"
+  },
+  "catTravel": {
+    "message": "Travel"
+  },
+  "catLife": {
+    "message": "Lifestyle"
+  },
+  "sortTargetLegend": {
+    "message": "Sort into"
+  },
+  "sortIntoFolders": {
+    "message": "Folders in this group"
+  },
+  "sortIntoGroups": {
+    "message": "Other groups"
+  },
+  "sortMakeGroups": {
+    "message": "New groups"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial can organize the $1 in \"$2\" into folders. To do that, it sends their site names (like example.com) and titles, and your folder names in this group with a few of their site names, to nexuscortex.dev, which asks TypeSafe, an AI service in the US. We don't keep any of it. Nothing moves until you confirm."
+  },
+  "sortAllowNewFolders": {
+    "message": "Suggest new folders when none fit"
+  },
+  "sortReviewFolders": {
+    "message": "These dials fit these folders. Uncheck any you want to leave out."
+  },
+  "sortNothingFolders": {
+    "message": "No suggestions: none of these sites clearly fits a folder."
+  },
+  "sortSelectAll": {
+    "message": "Select all ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Destination for $1"
+  },
+  "sortNewBadge": {
+    "message": "New: $1"
+  },
+  "sortRenameNew": {
+    "message": "Name new groups or folders"
+  },
+  "sortApplied": {
+    "message": "Moved $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Moved $1 ($2 already there)."
+  },
+  "sortAllSkipped": {
+    "message": "Skipped $1 already in the destination."
+  },
+  "proFeatureSort": {
+    "message": "AI Sort — organize dials into groups or folders"
+  },
+  "proFeatureCleanup": {
+    "message": "Library cleanup — remove duplicates, tidy titles and check broken links"
+  },
+  "proFeatureSpaces": {
+    "message": "Spaces — separate work and personal setups with scheduled switching"
+  },
+  "proFeatureSessions": {
+    "message": "Saved sessions — capture open tabs and reopen them in one click"
+  },
+  "proFeatureLook": {
+    "message": "Per-group backgrounds and custom CSS — tailor every group's look"
+  },
+  "proFeatureTeams": {
+    "message": "Teams — share encrypted groups of sites with colleagues"
+  },
+  "cleanupTitle": {
+    "message": "Library cleanup"
+  },
+  "cleanupOpen": {
+    "message": "Check library"
+  },
+  "cleanupIntro": {
+    "message": "Find duplicate sites across groups, tidy noisy titles, or check for broken links. Scanning is free; applying changes comes with the unlock."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplicates"
+  },
+  "cleanupTabTitles": {
+    "message": "Tidy titles"
+  },
+  "cleanupTabLinks": {
+    "message": "Broken links"
+  },
+  "cleanupNoDuplicates": {
+    "message": "No duplicate sites found across your groups."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "All site titles already look tidy."
+  },
+  "cleanupKeepIn": {
+    "message": "Keep in $1"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Remove duplicates"
+  },
+  "cleanupApplyTitles": {
+    "message": "Update titles"
+  },
+  "cleanupCheckLinks": {
+    "message": "Check links"
+  },
+  "cleanupStopCheck": {
+    "message": "Stop"
+  },
+  "cleanupChecking": {
+    "message": "Checking $1 of $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Checks each website directly from your browser without cookies. Nothing goes to nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "Checked $1 — no broken links found."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Remove broken"
+  },
+  "cleanupRemoved": {
+    "message": "Removed $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Updated $1."
+  },
+  "cleanupImportSort": {
+    "message": "Sort with AI"
+  },
+  "spacesTitle": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "Switch between work and personal setups with their own groups, theme, background, layout and schedule."
+  },
+  "spaceAll": {
+    "message": "All groups"
+  },
+  "spaceNew": {
+    "message": "New space"
+  },
+  "spaceName": {
+    "message": "Space name"
+  },
+  "spaceGroups": {
+    "message": "Groups in this space"
+  },
+  "spaceSchedule": {
+    "message": "Auto-switch schedule"
+  },
+  "spaceScheduleDays": {
+    "message": "Days"
+  },
+  "spaceScheduleFrom": {
+    "message": "From"
+  },
+  "spaceScheduleTo": {
+    "message": "To"
+  },
+  "spaceDelete": {
+    "message": "Delete space"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Free includes 1 space. Unlock Pro for up to 10 spaces and auto-switch schedules."
+  },
+  "sessionsTitle": {
+    "message": "Saved sessions"
+  },
+  "sessionSave": {
+    "message": "Save as session"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Session name"
+  },
+  "sessionOpen": {
+    "message": "Open"
+  },
+  "sessionEmpty": {
+    "message": "Save your open tabs as a reusable session."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Saved sessions come with the unlock."
+  },
+  "groupLookTitle": {
+    "message": "Group appearance"
+  },
+  "groupLookInherit": {
+    "message": "Use global setting"
+  },
+  "groupLookClear": {
+    "message": "Reset to global"
+  },
+  "customCssTitle": {
+    "message": "Custom CSS"
+  },
+  "customCssHint": {
+    "message": "Customize colors, spacing or typography locally. External @import and http(s) URLs are stripped for privacy."
+  },
+  "customCssClear": {
+    "message": "Clear CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "This feature comes with the unlock."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro is unlocked"
+  },
+  "proUnlockedNote": {
+    "message": "All 6 Pro features are active in this browser. Jump straight to any of them below."
+  },
+  "proActionTry": {
+    "message": "Try free"
+  },
+  "proActionScan": {
+    "message": "Scan free"
+  },
+  "proActionPreview": {
+    "message": "Preview"
+  },
+  "proActionOpen": {
+    "message": "Open"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 to tidy"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Auto-switch schedules come with Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Live preview only — unlock Pro to save permanently."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Once allowed, you can also save and reopen tab sessions here."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial updated: Spaces, library cleanup, saved sessions, and custom looks."
+  },
+  "whatsNewOpen": {
+    "message": "See what's new"
+  },
+  "whatsNewTitle": {
+    "message": "What's new in Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Everything free stays free. Here is what's new — try or preview right away."
+  },
+  "whatsNewSort": {
+    "message": "Smarter AI Sort — sorts into folders or groups, keeps sites that already fit, and supports undo"
+  },
+  "whatsNewDone": {
+    "message": "Got it"
+  },
+  "sortScopeLegend": {
+    "message": "Scope"
+  },
+  "sortScopeCurrent": {
+    "message": "Current group ($1)"
+  },
+  "sortScopeAll": {
+    "message": "All personal groups"
+  },
+  "sortHeadingAll": {
+    "message": "Sort all groups"
+  },
+  "sortAllExisting": {
+    "message": "Re-sort into existing groups"
+  },
+  "sortAllFresh": {
+    "message": "Rebuild with standard categories"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial can re-sort $1 across all your personal groups. To do that, it sends their site names (like example.com) and titles, and the target group names with example sites, to nexuscortex.dev, which asks TypeSafe, an AI service in the US. Team groups are excluded. We don't keep any of it. Nothing moves until you confirm."
+  },
+  "sortLimitNote": {
+    "message": "Only the first 500 sites are sorted in one run."
+  },
+  "sortRemoveEmpty": {
+    "message": "Also remove $1 left empty ($2)"
+  },
+  "sortFromGroup": {
+    "message": "from $1"
   }
 }

@@ -6,8 +6,8 @@ import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, to
 import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
 import { readOnly, refreshTeams, fetchTeamPictures, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
 import { isPaid, checkPaid, recheckPaid, hasAskedToPay, openPaymentPage, unlockWithKey } from './pay.js';
-import { suggestMoves, loose, sortableDials } from './sort.js';
-import { remove, moveTo, putInFolder, takeOutOfFolder, undo, prune, hasAddress } from './select.js';
+import { suggestMoves, loose, sortableDials, allSortableDials, topFolders, folderOf as folderPathOf } from './sort.js';
+import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress } from './select.js';
 import { jumpList, jump, matching, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
 import { DEFAULT_ENGINE, MAX_CUSTOM_ENGINES, engineBadge, enginesFor, matchEnginePrefix, nextEngine, normalizeCustomEngine, resolveEngine } from './search.js';
 import { getDrive, connectDrive, backUpToDrive, readDriveBackup, disconnectDrive, signInNeeded, identity } from './drive.js';
@@ -21,12 +21,16 @@ import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint } from './siteicons.js';
 import { balancedColumns, screenFit } from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
-import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground } from './look.js';
+import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
+import { findDuplicates, findMessyTitles, applyTitleRenames, undoTitleRenames, checkLinks } from './cleanup.js';
+import { MAX_WORKSPACES, visibleGroups, scheduledWorkspace, pruneWorkspaces } from './workspaces.js';
+import { captureSession, addSession, removeSession as removeSavedSession } from './sessions.js';
 import { CUSTOM_ICON_COLORS, sanitizeIconText, buildCustomIconDataUrl } from './custom-icon.js';
 import { bookmarkFolderToGroup, listImportableBookmarkFolders, validBookmarkUrl } from './bookmarks-import.js';
 import { pickSites } from './picksites.js';
 import { catalog } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
+import { WHATS_NEW_ID, shouldShowWhatsNew } from './whatsnew.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -44,10 +48,42 @@ for (const [name, set] of Object.entries(setters)) {
 // Links to the guides on the website, in the same language: data-web is the page's path under webBase.
 for (const a of document.querySelectorAll('[data-web]')) a.href = t('webBase') + a.dataset.web;
 
+// The Pro rows are written as "Title — description" in every language. Draw them as two lines, with the live cleanup
+// count kept beside the cleanup title rather than wrapping as a stray token of the description.
+for (const copy of document.querySelectorAll('.pro-feature-copy')) {
+  const source = copy.hasAttribute('data-i18n') ? copy : copy.querySelector('[data-i18n]');
+  const badge = copy.querySelector('#pro-cleanup-badge');
+  const text = source?.textContent || copy.textContent;
+  const at = text.indexOf(' — ');
+  if (at < 0) continue;
+  const head = document.createElement('span');
+  head.className = 'pro-feature-head';
+  head.append(Object.assign(document.createElement('strong'), { className: 'pro-feature-title', textContent: text.slice(0, at) }));
+  if (badge) head.append(badge);
+  const desc = document.createElement('span');
+  desc.className = 'pro-feature-desc';
+  desc.textContent = text.slice(at + 3);
+  copy.replaceChildren(head, desc);
+}
+
 let state = await load();
 let siteCatalogOpen = (await chrome.storage.local.get('siteCatalogOpen')).siteCatalogOpen === true;
 
-const activeGroup = () => state.groups.find((g) => g.id === state.activeGroup) || state.groups[0];
+const activeWorkspaceObj = () => (Array.isArray(state.settings.workspaces) ? state.settings.workspaces : []).find((ws) => ws.id === state.settings.activeWorkspace) || null;
+// A personal group made inside the active Space joins it at once; team groups never do (Spaces list personal groups only).
+function includeInActiveWorkspace(...groupIds) {
+  const workspace = activeWorkspaceObj();
+  if (!workspace || !Array.isArray(workspace.groups)) return;
+  const own = new Set(ownGroups(state.groups).map((g) => g.id));
+  for (const id of new Set(groupIds.filter((id) => own.has(id)))) {
+    if (!workspace.groups.includes(id)) workspace.groups.push(id);
+  }
+}
+const visibleNow = () => visibleGroups(state, state.settings.activeWorkspace);
+const activeGroup = () => {
+  const visible = visibleNow();
+  return visible.find((g) => g.id === state.activeGroup) || visible[0] || state.groups[0];
+};
 const findDial = (id) => state.groups.flatMap(dialsOf).find((d) => d.id === id);
 // A group's dials are its dials and its folders, folders in folders too (merge.js); these find things by the id of a
 // dial or a folder.
@@ -314,7 +350,20 @@ const icons = siteIcons.icons;
 
 // ---------- render ----------
 // The settings for how the page looks, with what those the user never touched stand at.
-const look = () => ({ size: 100, radius: 16, gap: 18, text: 13, font: '', theme: '', dialStyle: 'card', bgDim: 0, bgBlur: 0, cardOpacity: DEFAULT_CARD_OPACITY, addTile: true, ...state.settings });
+const baseLook = () => ({ size: 100, radius: 16, gap: 18, text: 13, font: '', theme: '', dialStyle: 'card', bgDim: 0, bgBlur: 0, cardOpacity: DEFAULT_CARD_OPACITY, addTile: true, ...state.settings });
+const look = () => {
+  const base = baseLook();
+  const workspace = activeWorkspaceObj();
+  const groupId = activeGroup()?.id;
+  if (!previewGroupLook || groupId !== previewGroupLook.groupId) return effectiveLook(base, { workspace, groupId });
+  const cloned = { ...base, groupLooks: { ...(base.groupLooks || {}) } };
+  const entry = {};
+  if (previewGroupLook.theme) entry.theme = previewGroupLook.theme;
+  if (previewGroupLook.background) entry.background = previewGroupLook.background;
+  if (Object.keys(entry).length) cloned.groupLooks[groupId] = entry;
+  else delete cloned.groupLooks[groupId];
+  return effectiveLook(cloned, { workspace, groupId });
+};
 
 // The background the page can show: a clip this version doesn't have (picked with a newer one) or a video uploaded on
 // another computer (named by its backup or export, or this computer's was cleared) shows the default instead.
@@ -341,7 +390,7 @@ let drawn = false;
 function render() {
   const before = drawn && !calm.matches && !document.hidden && !settingsDialog.open && $('#grid').children.length <= 150 ? places() : null;
   iconOf = new Map(state.groups.flatMap(dialsOf).filter((d) => d.icon).map((d) => [d.url, d.icon]));
-  const { columns, size, radius, gap, text, font, theme } = look();
+  const { columns, size, radius, gap, text, font, theme, layout } = look();
   const inRange = (v, min, max, fallback) => (Number.isInteger(v) && v >= min && v <= max ? v : fallback);
   const bgDim = inRange(look().bgDim, 0, 70, 0);
   const bgBlur = inRange(look().bgBlur, 0, 24, 0);
@@ -352,7 +401,7 @@ function render() {
   const mesh = kind === 'mesh' ? meshBackground(background) : null;
   document.documentElement.dataset.theme = theme; // '' = as the browser is
   document.body.classList.toggle('no-titles', state.settings.titles === false);
-  if (dialStyle === 'icon' && state.settings.layout !== 'board') document.body.dataset.dialStyle = 'icon';
+  if (dialStyle === 'icon' && layout !== 'board') document.body.dataset.dialStyle = 'icon';
   else delete document.body.dataset.dialStyle;
   document.body.dataset.bgKind = kind;
   if (notesDialog.open) showNotes(); // e.g. changed on another computer
@@ -399,8 +448,11 @@ function render() {
   $('.swatch.daily').classList.toggle('has-photo', !!dailyPhoto?.image);
   $('.swatch.daily').style.backgroundImage = dailyPhoto?.image ? `url("${dailyPhoto.image}")` : '';
 
+  const shownGroups = visibleNow();
+  if (!shownGroups.some((g) => g.id === state.activeGroup) && shownGroups[0]) state.activeGroup = shownGroups[0].id;
+  renderSpaceSelect();
   const nav = $('#groups');
-  nav.replaceChildren(...state.groups.map((g) => {
+  nav.replaceChildren(...shownGroups.map((g) => {
     const b = document.createElement('button');
     if (g.team) { // the team mark
       b.append(icon('i-team'));
@@ -454,9 +506,11 @@ function render() {
 
   const group = activeGroup();
   const fixed = locked(group);
-  const ownCount = ownGroups(state.groups).length;
+  const own = ownGroups(state.groups);
+  const ownCount = own.length;
   const dialCount = dialsOf(group).length;
-  const sortable = dialCount > 0 && ((ownCount >= 2) || (ownCount === 1 && dialCount >= 10));
+  const sortable = (dialCount > 0 && ((ownCount >= 2) || (ownCount === 1 && dialCount >= 5)))
+    || (ownCount >= 2 && own.reduce((n, g) => n + dialsOf(g).length, 0) >= 2);
   $('#sort-group').hidden = Boolean(group.team) || !sortable; // never on team groups
   const team = state.teams[group.team];
   const searchText = effectiveQuery();
@@ -476,7 +530,7 @@ function render() {
 
   // The board shows the group as it is, filtered in place while the Search box has words in it; not while ticking,
   // and not an empty group's welcome.
-  const board = state.settings.layout === 'board' && !picking && group.dials.length > 0;
+  const board = layout === 'board' && !picking && group.dials.length > 0;
   // Without the add tile (Settings), a site is added from the group's menu, the toolbar button or a page's menu.
   const showAddTile = state.settings.addTile !== false;
   $('#grid').hidden = board;
@@ -489,6 +543,8 @@ function render() {
   else if (fixed) $('#grid').replaceChildren(...items, ...(group.dials.length ? [] : [noMatch(t('teamGroupEmpty'))]));
   else $('#grid').replaceChildren(...items, ...(group.dials.length || group.team ? (showAddTile ? [addTile()] : []) : [welcome()]));
   markPicked($('#grid'), picking && !picking.folder);
+  applyCustomCss();
+  if (!$('#sessions-box').hidden) renderSavedSessions();
   if (folderDialog.open) renderFolder();
   showSelectBar();
   balance();
@@ -1352,7 +1408,7 @@ $('#select-out').addEventListener('click', () => {
 // in it: the page behind can't be clicked then.
 let undoTimer;
 let undoRecord = null;
-function offerUndo(message, record) {
+function offerUndo(message, record, ms = 8000) {
   if (!message) return;
   const bar = $('#undo-bar');
   undoRecord = record;
@@ -1363,7 +1419,7 @@ function offerUndo(message, record) {
   else $('#error').before(bar);
   bar.hidden = false;
   clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => { bar.hidden = true; undoRecord = null; }, 8000);
+  undoTimer = setTimeout(() => { bar.hidden = true; undoRecord = null; }, ms);
 }
 $('#undo-bar button').addEventListener('click', () => {
   const record = undoRecord;
@@ -1373,14 +1429,21 @@ $('#undo-bar button').addEventListener('click', () => {
   if (record?.todoRepeat) {
     const todo = todoById(record.todoRepeat);
     if (todo) { change(todo, { due: record.prevDue }); saveAndRender(); }
+  } else if (record?.kind === 'renameTitles') {
+    if (undoTitleRenames(state, record)) saveAndRender();
   } else if (record?.importedIds) {
     remove(state, record.importedIds);
     state.groups.forEach((g) => prune(g.dials));
     const made = new Set(record.createdGroups || []);
     state.groups = state.groups.filter((g) => !made.has(g.id) || dialsOf(g).length > 0);
     if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
+    if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
     saveAndRender();
-  } else if (record && undo(state, record)) saveAndRender();
+  } else if (record && undo(state, record)) {
+    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
+    if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
+    saveAndRender();
+  }
 });
 
 function noMatch(message = searchNoMatchText(), tag = 'li') {
@@ -1995,15 +2058,16 @@ document.addEventListener('keydown', (e) => {
     state.activeGroup = group.id;
     saveAndRender();
   };
+  const switchable = visibleNow();
   if (/^[1-9]$/.test(e.key)) {
-    const group = state.groups[Number(e.key) - 1];
+    const group = switchable[Number(e.key) - 1];
     if (!group) return;
     e.preventDefault();
     switchGroup(group);
   } else if (e.key === '[' || e.key === ']') {
-    if (state.groups.length < 2) return;
-    const i = state.groups.indexOf(activeGroup());
-    const next = state.groups[(i + (e.key === ']' ? 1 : -1) + state.groups.length) % state.groups.length];
+    if (switchable.length < 2) return;
+    const i = switchable.indexOf(activeGroup());
+    const next = switchable[(i + (e.key === ']' ? 1 : -1) + switchable.length) % switchable.length];
     e.preventDefault();
     switchGroup(next);
   } else if (!e.shiftKey && ['n', 't', 'b'].includes(e.key.toLowerCase())) {
@@ -2037,7 +2101,7 @@ const scrollableBox = (el) => {
   return /(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 1;
 };
 addEventListener('wheel', (e) => {
-  if (state.settings.wheelGroups !== true || state.groups.length < 2) return;
+  if (state.settings.wheelGroups !== true || visibleNow().length < 2) return;
   if (!e.deltaY || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return; // never intercept pinch/Ctrl-wheel zoom or browser shortcuts
   if (query.trim() || document.body.classList.contains('zen')) return;
@@ -2056,8 +2120,9 @@ addEventListener('wheel', (e) => {
   if (now - wheelGroupAt < 240) return;
   wheelGroupAt = now;
   e.preventDefault();
-  const i = state.groups.indexOf(activeGroup());
-  const next = state.groups[(i + (e.deltaY > 0 ? 1 : -1) + state.groups.length) % state.groups.length];
+  const switchable = visibleNow();
+  const i = switchable.indexOf(activeGroup());
+  const next = switchable[(i + (e.deltaY > 0 ? 1 : -1) + switchable.length) % switchable.length];
   if (next) {
     state.activeGroup = next.id;
     saveAndRender();
@@ -2665,16 +2730,18 @@ const groupForm = $('#group-form');
 let editingGroupId = null; // by id, for the same reason as editingId
 let movingIds = null; // a new group for the ticked dials and folders (Selection), which go into it when it is made
 
-function openGroupDialog(group, moving = null) {
+function openGroupDialog(group, moving = null, { expandLook = false } = {}) {
   editingGroupId = group?.id ?? null;
   movingIds = moving;
-  $('#group-heading').textContent = t(group ? 'renameGroup' : 'newGroup');
+  $('#group-heading').textContent = t(group ? (expandLook ? 'groupLookTitle' : 'renameGroup') : 'newGroup');
   $('#delete-group').hidden = !group || !deletable(group);
   groupForm.name.value = group?.name || '';
   // A new group can be a team group of a team the user is an admin of: by default the one being viewed.
   $('#group-team').hidden = Boolean(group) || !adminTeams().length;
   groupForm.team.replaceChildren(new Option(t('onlyMe'), ''), ...adminTeams().map(([id, team]) => new Option(team.name, id)));
   groupForm.team.value = !group && !locked(activeGroup()) && activeGroup().team || '';
+  setupGroupLook(group);
+  $('#group-look-section').open = Boolean(expandLook && group && !group.team);
   groupDialog.returnValue = '';
   groupDialog.showModal();
 }
@@ -2682,18 +2749,33 @@ $('#add-group').addEventListener('click', () => openGroupDialog(null));
 groupDialog.addEventListener('close', () => {
   const moving = movingIds;
   movingIds = null;
-  if (groupDialog.returnValue !== 'save') return;
+  const hadPreview = Boolean(previewGroupLook);
+  previewGroupLook = null;
+  if (groupDialog.returnValue !== 'save') {
+    if (hadPreview) render(); // the unsaved preview leaves with the dialog
+    return;
+  }
   const name = groupForm.name.value.trim();
   if (!name) return;
+  let lookGroup = null;
   if (editingGroupId) {
     const group = state.groups.find((g) => g.id === editingGroupId);
-    if (group) group.name = name; // else it was deleted elsewhere meanwhile
+    if (group) {
+      group.name = name; // else it was deleted elsewhere meanwhile
+      lookGroup = group;
+    }
   } else {
     const group = { id: uid(), name, dials: [], ...(groupForm.team.value && { team: groupForm.team.value }) };
     state.groups.push(group);
+    if (group.team) {
+      if (activeWorkspaceObj()) state.settings.activeWorkspace = ''; // a team group is never part of a Space
+    } else {
+      includeInActiveWorkspace(group.id);
+    }
     if (moving) return moveTicked(moving, group.id, true); // the group being viewed stays on screen
     state.activeGroup = group.id;
   }
+  saveGroupLook(lookGroup);
   saveAndRender();
 });
 // Always asks first, and keeps the user's last own group. A team group goes for everyone in the team. False when the
@@ -2707,6 +2789,8 @@ function deleteGroup(id) {
     : n ? t('confirmDeleteGroup', group.name, plural(n, 'nDials')) : t('confirmDeleteEmptyGroup', group.name);
   if (!confirm(question)) return false;
   state.groups = state.groups.filter((g) => g !== group);
+  if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
+  if (state.settings.groupLooks) delete state.settings.groupLooks[group.id];
   saveAndRender();
   return true;
 }
@@ -2720,16 +2804,19 @@ function openGroupMenu(e, group) {
   e.preventDefault();
   closeContextMenus(groupMenu);
   menuGroupId = group.id;
-  const i = state.groups.indexOf(group);
+  const shown = visibleNow();
+  const vi = shown.findIndex((item) => item.id === group.id);
   const all = dialsOf(group);
   $('#menu-add-dial').hidden = locked(group);
   $('#menu-open-all').hidden = !all.length;
   $('#menu-open-all').textContent = t('openAll', all.length);
   $('#menu-rename').hidden = locked(group);
   $('#menu-delete').hidden = !deletable(group);
-  $('#menu-left').hidden = i === 0;
-  $('#menu-right').hidden = i === state.groups.length - 1;
+  $('#menu-left').hidden = vi <= 0;
+  $('#menu-right').hidden = vi < 0 || vi === shown.length - 1;
   $('#menu-thumbs').hidden = Boolean(group.team) || locked(group);
+  $('#menu-group-look').hidden = Boolean(group.team);
+  $('#menu-cleanup').hidden = Boolean(group.team);
   $('#menu-teams').replaceChildren(...(group.team ? [] : adminTeams()).map(([id, team]) => {
     const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t('copyToTeam', team.name) });
     b.addEventListener('click', () => { groupMenu.hidePopover(); copyToTeam(group, id); });
@@ -2742,9 +2829,14 @@ function openGroupMenu(e, group) {
   groupMenu.querySelector('button:not([hidden])')?.focus();
 }
 function moveGroup(id, by) {
+  const shown = visibleNow();
+  const vi = shown.findIndex((g) => g.id === id);
+  const neighbor = vi >= 0 ? shown[vi + by] : null;
   const i = state.groups.findIndex((g) => g.id === id);
-  if (i < 0 || !state.groups[i + by]) return;
-  state.groups.splice(i + by, 0, ...state.groups.splice(i, 1));
+  if (!neighbor || i < 0) return;
+  const [moving] = state.groups.splice(i, 1);
+  const at = state.groups.findIndex((g) => g.id === neighbor.id);
+  state.groups.splice(at + (by > 0 ? 1 : 0), 0, moving);
   saveAndRender();
 }
 $('#menu-add-dial').addEventListener('click', () => {
@@ -2766,6 +2858,7 @@ function copyToTeam(group, team) {
   const again = (d) => ({ ...d, id: uid(), ...(d.dials && { dials: d.dials.map(again) }) });
   const copy = { ...again(group), team };
   state.groups.push(copy);
+  if (activeWorkspaceObj()) state.settings.activeWorkspace = ''; // team groups sit outside Spaces
   state.activeGroup = copy.id;
   saveAndRender();
 }
@@ -2773,6 +2866,15 @@ $('#menu-rename').addEventListener('click', () => {
   groupMenu.hidePopover();
   const group = state.groups.find((g) => g.id === menuGroupId);
   if (group) openGroupDialog(group);
+});
+$('#menu-group-look').addEventListener('click', () => {
+  groupMenu.hidePopover();
+  const group = state.groups.find((g) => g.id === menuGroupId);
+  if (group && !group.team) openGroupDialog(group, null, { expandLook: true });
+});
+$('#menu-cleanup').addEventListener('click', () => {
+  groupMenu.hidePopover();
+  $('#open-cleanup').click();
 });
 $('#menu-delete').addEventListener('click', () => { groupMenu.hidePopover(); deleteGroup(menuGroupId); });
 // Dismissed by hand: as an "auto" popover, the mouseup ending a right-click on a Mac would close it at once
@@ -2819,7 +2921,9 @@ drawer.addEventListener('dragover', (e) => {
 // The words in the drawer's search box; the Extensions tab hides the box, so what was typed on another tab doesn't
 // filter it.
 const searchedFor = (tab) => (tab === 'extensions' ? '' : $('#drawer-search').value.trim());
+let drawerSeq = 0;
 async function showDrawer() {
+  const seq = ++drawerSeq;
   const tab = drawerTab();
   const query = searchedFor(tab);
   const list = LISTS[tab];
@@ -2827,13 +2931,16 @@ async function showDrawer() {
   $('#drawer-allow').hidden = allowed;
   $('#drawer-search').hidden = !allowed || tab === 'extensions'; // a short list; the box says bookmarks and history
   $('#drawer-allow-text').textContent = t(list.allow);
+  $('#drawer-tabs-session-hint').hidden = tab !== 'tabs';
   $('#drawer-off').hidden = !allowed;
   $('#drawer-off').textContent = t(list.off);
+  $('#sessions-box').hidden = !(tab === 'tabs' && allowed);
+  if (!$('#sessions-box').hidden) renderSavedSessions();
   const items = !allowed ? [] : tab === 'bookmarks' ? await bookmarkList(query)
     : tab === 'history' ? await historyItems(query)
     : tab === 'extensions' ? await extensionItems(query)
     : await tabItems(query);
-  if (tab !== drawerTab() || query !== searchedFor(tab)) return; // changed meanwhile
+  if (seq !== drawerSeq || tab !== drawerTab() || query !== searchedFor(tab)) return; // changed meanwhile
   const firefoxNote = allowed && tab === 'extensions' && firefox
     ? [Object.assign(document.createElement('li'), { className: 'firefox-note', textContent: t('extensionsFirefoxNote') })] : [];
   $('#drawer-list').replaceChildren(...firefoxNote, ...items, ...(allowed && !items.length ? [Object.assign(document.createElement('li'), { className: 'none', textContent: t('drawerEmpty') })] : []));
@@ -3106,6 +3213,7 @@ async function saveWindowTabs() {
   for (let n = 2; names.has(name.toLowerCase()); n++) name = `${base} ${n}`;
   const group = { id: uid(), name, dials: sites };
   state.groups.push(group);
+  includeInActiveWorkspace(group.id);
   state.activeGroup = group.id;
   await saveAndRender();
   drawer.close();
@@ -3890,10 +3998,14 @@ $('.todo-bar').addEventListener('pointerdown', (e) => {
 // the limited preview. Team groups never reach it (render).
 const labelSort = async () => $('#sort-group').setAttribute('aria-label', (await isPaid()) ? t('sortGroup') : `${t('sortGroup')} · ${t('unlockFor')}`);
 labelSort();
-// Suggests a better group for each dial of the group on screen, and moves the ones the user keeps checked. With one
-// group of their own, the targets are new groups named for broad categories instead.
+// Suggests a better place for each dial of the group on screen, or re-groups the dials of every personal group. The
+// user can change every suggested target before the checked suggestions are applied together.
 const sortDialog = $('#sort-dialog');
 let sortingGroup = null;
+let sortingScope = 'current';
+let sortTargetChoices = new Map();
+let sortCreatedNames = new Map();
+let sortReviewPreview = false;
 // Firefox asks before an extension sends browsing activity (manifest: data_collection_permissions.optional); Chrome
 // and Edge have no such permission, and there the Continue or Free preview click is the consent. Kept once granted.
 let askFirefox = false;
@@ -3911,70 +4023,382 @@ function sortAboutText(group, includeFolders = false) {
   return [t('sortAbout', plural(sortableDials(group, includeFolders).length, 'nDials'), group.name), singleOwnGroup() && t('sortSingleNote')].filter(Boolean).join(' ');
 }
 let sortPaid = false;
-const sortRows = () => [$('#sort-include-folders-row'), $('#sort-allow-new-row')];
-const sortOptionValues = () => ({
-  includeFolders: !$('#sort-include-folders-row').hidden && $('#sort-include-folders').checked,
-  allowNew: !$('#sort-allow-new-row').hidden && $('#sort-allow-new').checked,
-});
+const sortScope = () => document.querySelector('input[name="sort-scope"]:checked')?.value || 'current';
+const sortTarget = () => document.querySelector('input[name="sort-target"]:checked')?.value || 'groups';
+const sortAllMode = () => document.querySelector('input[name="sort-all-mode"]:checked')?.value || 'existing';
+const sortRows = () => [$('#sort-scope-row'), $('#sort-target-row'), $('#sort-all-mode-row'), $('#sort-include-folders-row'), $('#sort-allow-new-row')];
+const sortOptionValues = () => {
+  const scope = sortScope();
+  return {
+    scope,
+    regroupMode: sortAllMode(),
+    target: scope === 'all' ? 'groups' : sortTarget(),
+    includeFolders: !$('#sort-include-folders-row').hidden && $('#sort-include-folders').checked,
+    allowNew: !$('#sort-allow-new-row').hidden && $('#sort-allow-new').checked,
+  };
+};
+const sortCount = (group, target, includeFolders, scope = sortScope()) => (scope === 'all'
+  ? allSortableDials(state, includeFolders).length
+  : (target === 'folders' ? loose(group).length : sortableDials(group, includeFolders).length));
 function sortConsentText(group) {
-  const { includeFolders } = sortOptionValues();
-  const count = sortableDials(group, includeFolders).length;
-  const about = sortAboutText(group, includeFolders);
+  const { scope, target, includeFolders } = sortOptionValues();
+  const count = sortCount(group, target, includeFolders, scope);
+  if (scope === 'all') {
+    const about = t('sortAboutAll', plural(count, 'nDials'));
+    return sortPaid
+      ? [about, count > 500 && t('sortLimitNote')].filter(Boolean).join(' ')
+      : [about, t('sortPreviewAllowance'), count > 30 && t('sortPreviewNote')].filter(Boolean).join(' ');
+  }
+  const about = target === 'folders' ? t('sortAboutFolders', plural(count, 'nDials'), group.name) : sortAboutText(group, includeFolders);
   return sortPaid ? about : [about, t('sortPreviewAllowance'), count > 30 && t('sortPreviewNote')].filter(Boolean).join(' ');
 }
-function prepareSortOptions(group) {
-  const folders = group.dials.some((d) => d.dials);
-  $('#sort-include-folders-row').hidden = !folders;
-  $('#sort-include-folders').checked = folders && !loose(group).length;
-  $('#sort-allow-new-row').hidden = ownGroups(state.groups).length < 2;
-  $('#sort-allow-new').checked = false;
-  $('#sort-options').hidden = !sortRows().some((row) => !row.hidden);
-}
-const showSortOptions = (on) => { $('#sort-options').hidden = !on || !sortRows().some((row) => !row.hidden); };
 function updateSortConsent(group) {
-  const { includeFolders } = sortOptionValues();
-  const count = sortableDials(group, includeFolders).length;
+  const { scope, target, includeFolders } = sortOptionValues();
+  const count = sortCount(group, target, includeFolders, scope);
   $('#sort-text').textContent = sortConsentText(group);
   $('#sort-go').disabled = count === 0;
 }
-$('#sort-include-folders').addEventListener('change', () => {
-  const group = state.groups.find((g) => g.id === sortingGroup);
-  if (group) updateSortConsent(group);
-});
-function moveRow({ dial, to, fromFolder }, disabled = false) {
-  const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled });
-  Object.assign(box.dataset, { dial: dial.id, ...(to.create ? { create: 'true', category: to.name } : { group: to.id }) });
+function updateSortOptions(group) {
+  const scope = sortScope();
+  sortingScope = scope;
+  const target = sortTarget();
+  const own = ownGroups(state.groups);
+  const ownCount = own.length;
+  const folderCount = topFolders(group).length;
+  $('#sort-scope-row').hidden = ownCount < 2;
+  $('#sort-scope-current-label').textContent = t('sortScopeCurrent', group.name);
+  $('#sort-heading').textContent = scope === 'all' ? t('sortHeadingAll') : t('sortHeading', group.name);
+  $('#sort-target-row').hidden = scope !== 'current' || loose(group).length === 0;
+  $('#sort-all-mode-row').hidden = scope !== 'all';
+  $('#sort-groups-label').textContent = t(ownCount === 1 ? 'sortMakeGroups' : 'sortIntoGroups');
+  $('#sort-include-folders-row').hidden = scope === 'all'
+    ? !own.some((g) => topFolders(g).length > 0)
+    : target !== 'groups' || !folderCount;
+  const allowRow = $('#sort-allow-new-row');
+  allowRow.hidden = scope === 'all'
+    ? sortAllMode() !== 'existing'
+    : target === 'groups' ? ownCount < 2 : folderCount === 0;
+  $('#sort-allow-new-label').textContent = t(scope === 'current' && target === 'folders' ? 'sortAllowNewFolders' : 'sortAllowNew');
+  $('#sort-options').hidden = !sortRows().some((row) => !row.hidden);
+  updateSortConsent(group);
+}
+const autoIncludeFolders = (scope) => {
+  const own = ownGroups(state.groups);
+  const looseCount = own.reduce((n, g) => n + loose(g).length, 0);
+  const inFolders = own.some((g) => dialsOf(g).length > loose(g).length);
+  if (scope === 'all' && looseCount === 0 && inFolders) $('#sort-include-folders').checked = true;
+};
+function prepareSortOptions(group) {
+  const own = ownGroups(state.groups);
+  const ownCount = own.length;
+  const noLoose = loose(group).length === 0;
+  const all = ownCount >= 2 && dialsOf(group).length === 0;
+  $('#sort-scope-all').checked = all;
+  $('#sort-scope-current').checked = !all;
+  $('#sort-all-mode-existing').checked = true;
+  const intoFolders = !noLoose && (look().layout === 'board' || ownCount === 1);
+  $('#sort-target-folders').checked = intoFolders;
+  $('#sort-target-groups').checked = !intoFolders;
+  $('#sort-include-folders').checked = all ? false : noLoose; // in one group: everything there is sits in a folder
+  autoIncludeFolders(all ? 'all' : 'current');
+  $('#sort-allow-new').checked = false;
+  updateSortOptions(group);
+}
+const showSortOptions = (on) => { $('#sort-options').hidden = !on || !sortRows().some((row) => !row.hidden); };
+for (const input of document.querySelectorAll('input[name="sort-scope"], input[name="sort-target"], input[name="sort-all-mode"], #sort-include-folders, #sort-allow-new')) {
+  input.addEventListener('change', () => {
+    if (input.name === 'sort-scope') autoIncludeFolders(sortScope());
+    const group = state.groups.find((g) => g.id === sortingGroup);
+    if (group) updateSortOptions(group);
+  });
+}
+
+const targetKey = (name) => String(name || '').trim().toLowerCase();
+const singularTargetKind = (targetKind) => (targetKind === 'folders' || targetKind === 'folder' ? 'folder' : 'group');
+const choiceValue = (target, kind) => (target.create ? `new:${targetKey(target.name)}` : `${kind}:${target.id}`);
+// Every target the user may pick for a row: the legal existing targets of the chosen mode, then each new group or
+// folder Jev used in these suggestions once (names that differ only in case are the same target).
+function sortChoicesFor(group, targetKind, moves) {
+  const kind = singularTargetKind(targetKind);
+  const existingTargets = kind === 'folder'
+    ? topFolders(group)
+    : ownGroups(state.groups).filter((target) => sortingScope === 'all' || (target !== group && !locked(target)));
+  const existing = existingTargets.map((target) => ({ kind, id: target.id, name: target.name, create: false, value: `${kind}:${target.id}` }));
+  const created = [];
+  for (const move of moves) {
+    if (!move.to?.create) continue;
+    const key = targetKey(move.to.name);
+    if (!key || created.some((choice) => choice.key === key)) continue;
+    created.push({ kind, id: null, name: move.to.name, create: true, key, value: `new:${key}` });
+  }
+  return { created, all: [...existing, ...created] };
+}
+const createdSortName = (choice) => sortCreatedNames.get(choice.key) || choice.name;
+
+function createSortBucket(choice, readOnly) {
+  const bucket = document.createElement('li');
+  bucket.className = 'sort-bucket';
+  bucket.dataset.bucketKey = choice.value;
+  const head = document.createElement('div');
+  head.className = 'sort-bucket-head';
+  const toggle = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled: readOnly });
+  toggle.className = 'sort-bucket-toggle';
+  toggle.setAttribute('aria-label', choice.name);
+  head.append(toggle);
+  if (choice.create && !readOnly) {
+    const input = Object.assign(document.createElement('input'), { type: 'text', maxLength: 60, value: createdSortName(choice) });
+    input.className = 'sort-bucket-rename';
+    input.dataset.createKey = choice.key;
+    input.setAttribute('aria-label', `${t('sortRenameNew')}: ${choice.name}`);
+    input.title = t('sortRenameNew');
+    input.addEventListener('input', () => {
+      const current = input.value.trim() || choice.name;
+      sortCreatedNames.set(choice.key, current);
+      for (const option of document.querySelectorAll(`#sort-moves option[data-create-key="${CSS.escape(choice.key)}"]`)) {
+        option.textContent = t('sortNewBadge', current);
+      }
+      updateSortRemoveEmpty();
+    });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) e.preventDefault(); });
+    head.append(input);
+  } else {
+    const name = document.createElement('span');
+    name.className = 'sort-bucket-name';
+    name.textContent = choice.create ? t('sortNewBadge', choice.name) : choice.name;
+    name.title = name.textContent;
+    head.append(name);
+  }
+  const count = document.createElement('span');
+  count.className = 'sort-bucket-count';
+  head.append(count);
+  const list = document.createElement('ul');
+  list.className = 'sort-bucket-list';
+  bucket.append(head, list);
+  return bucket;
+}
+
+function ensureSortBucket(choice, readOnly = false) {
+  const found = $(`#sort-moves > .sort-bucket[data-bucket-key="${CSS.escape(choice.value)}"]`);
+  if (found) return found;
+  const bucket = createSortBucket(choice, readOnly);
+  $('#sort-moves').append(bucket);
+  return bucket;
+}
+
+function moveRow({ dial, to, fromGroup, fromFolder }, readOnlyRow, targetKind, choice) {
+  const kind = singularTargetKind(targetKind);
+  const title = dial.title || hostOf(dial.url);
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled: readOnlyRow });
+  box.className = 'sort-row-box';
+  box.dataset.dial = dial.id;
   const name = document.createElement('span');
-  name.textContent = dial.title || hostOf(dial.url);
-  const target = document.createElement('b');
-  target.textContent = `→ ${to.name}`;
+  name.className = 'sort-dial-name';
+  name.textContent = title;
+  name.title = title;
   const label = document.createElement('label');
   label.className = 'check';
   label.append(box, name);
-  if (fromFolder) label.append(Object.assign(document.createElement('small'), { className: 'from-folder', textContent: fromFolder, title: fromFolder }));
-  label.append(target);
   const li = document.createElement('li');
+  li.className = 'sort-move-row';
+  li.dataset.dial = dial.id;
+  li.dataset.fromGroup = fromGroup?.id || sortingGroup;
   li.append(label);
+  const origin = sortingScope === 'all' && fromGroup
+    ? t('sortFromGroup', fromFolder ? `${fromGroup.name} / ${fromFolder}` : fromGroup.name)
+    : fromFolder;
+  if (origin) li.append(Object.assign(document.createElement('small'), { className: 'from-folder', textContent: origin, title: origin }));
+  if (readOnlyRow) {
+    const target = document.createElement('b');
+    target.className = 'sort-target-readonly';
+    target.textContent = `→ ${to.name}`;
+    li.append(target);
+  } else {
+    const select = document.createElement('select');
+    select.className = 'sort-target-select';
+    select.setAttribute('aria-label', t('sortTargetFor', title));
+    const sourceId = fromGroup?.id || sortingGroup;
+    for (const targetChoice of sortTargetChoices.values()) {
+      if (sortingScope === 'all' && kind === 'group' && !targetChoice.create && targetChoice.id === sourceId) continue;
+      const option = new Option(targetChoice.create ? t('sortNewBadge', createdSortName(targetChoice)) : targetChoice.name, targetChoice.value);
+      if (targetChoice.create) option.dataset.createKey = targetChoice.key;
+      select.append(option);
+    }
+    const suggested = choice?.value || choiceValue(to, kind);
+    select.value = sortTargetChoices.has(suggested) && [...select.options].some((option) => option.value === suggested) ? suggested : select.options[0]?.value;
+    li.append(select);
+  }
   return li;
 }
-function applySortMoves() {
-  let moved = false;
-  const made = new Map(); // one new group per category name in this batch
-  for (const box of $('#sort-moves').querySelectorAll('input:checked')) {
-    let groupId = box.dataset.group || '';
-    const category = box.dataset.category || '';
-    if (category) {
-      if (!made.has(category)) {
-        let group = ownGroups(state.groups).find((g) => !locked(g) && g.name.toLowerCase() === category.toLowerCase());
-        if (!group) state.groups.push(group = { id: uid(), name: category, dials: [] });
-        made.set(category, group);
-      }
-      groupId = made.get(category).id;
-    }
-    moved = moveDial(box.dataset.dial, groupId) || moved;
+
+function moveRowToBucket(row, choice) {
+  const oldBucket = row.closest('.sort-bucket');
+  const bucket = ensureSortBucket(choice, false);
+  bucket.querySelector('.sort-bucket-list').append(row);
+  if (oldBucket && oldBucket !== bucket && !oldBucket.querySelector('.sort-move-row')) oldBucket.remove();
+}
+
+const sortBoxes = () => [...$('#sort-moves').querySelectorAll('.sort-row-box')];
+function updateSortBuckets() {
+  for (const bucket of $('#sort-moves').querySelectorAll('.sort-bucket')) {
+    const boxes = [...bucket.querySelectorAll('.sort-row-box')];
+    const checked = boxes.filter((box) => box.checked).length;
+    const toggle = bucket.querySelector('.sort-bucket-toggle');
+    toggle.checked = boxes.length > 0 && checked === boxes.length;
+    toggle.indeterminate = checked > 0 && checked < boxes.length;
+    bucket.querySelector('.sort-bucket-count').textContent = plural(checked, 'nDials');
   }
+}
+function updateSortSelection() {
+  const boxes = sortBoxes();
+  const checked = boxes.filter((box) => box.checked).length;
+  const total = boxes.length;
+  const toggle = $('#sort-toggle-all');
+  toggle.checked = total > 0 && checked === total;
+  toggle.indeterminate = checked > 0 && checked < total;
+  $('#sort-selected-count').textContent = t('sortSelectAll', checked, total);
+  if ($('#sort-go').dataset.action === 'sortApply') $('#sort-go').disabled = checked === 0;
+}
+
+function rowTargetChoice(row) {
+  const select = row.querySelector('.sort-target-select');
+  const choice = select && sortTargetChoices.get(select.value);
+  if (!choice) return null;
+  if (!choice.create) return choice;
+  const input = $(`#sort-moves .sort-bucket-rename[data-create-key="${CSS.escape(choice.key)}"]`);
+  const name = input?.value.trim() || createdSortName(choice);
+  const existing = ownGroups(state.groups).find((g) => targetKey(g.name) === targetKey(name));
+  return existing ? { ...choice, create: false, id: existing.id, name: existing.name } : { ...choice, name };
+}
+
+// Which existing personal groups the checked rows would leave empty. Incoming rows count too: a group whose dials all
+// move out but which receives others is not empty. New target groups count toward the one personal group that remains.
+function updateSortRemoveEmpty() {
+  const row = $('#sort-remove-empty-row');
+  const rows = [...$('#sort-moves').querySelectorAll('.sort-move-row')];
+  if (sortingScope !== 'all' || sortReviewPreview || !rows.length) {
+    row.hidden = true;
+    return;
+  }
+  const own = ownGroups(state.groups);
+  const initial = new Map(own.map((g) => [g.id, dialsOf(g).length]));
+  const counts = new Map(initial);
+  const outgoing = new Set();
+  const created = new Set();
+  for (const item of rows) {
+    if (!item.querySelector('.sort-row-box')?.checked) continue;
+    const source = item.dataset.fromGroup;
+    if (counts.has(source)) {
+      counts.set(source, counts.get(source) - 1);
+      outgoing.add(source);
+    }
+    const target = rowTargetChoice(item);
+    if (!target) continue;
+    if (target.create) created.add(targetKey(target.name));
+    else if (counts.has(target.id)) counts.set(target.id, counts.get(target.id) + 1);
+  }
+  const emptied = own.filter((g) => initial.get(g.id) > 0 && counts.get(g.id) === 0 && outgoing.has(g.id));
+  const remaining = own.length - emptied.length + created.size;
+  if (!emptied.length || remaining < 1) {
+    row.hidden = true;
+    return;
+  }
+  $('#sort-remove-empty-label').textContent = t('sortRemoveEmpty', plural(emptied.length, 'nGroups'), emptied.map((g) => g.name).join(', '));
+  row.hidden = false;
+}
+
+function updateSortReviewState() {
+  updateSortBuckets();
+  updateSortSelection();
+  updateSortRemoveEmpty();
+}
+
+$('#sort-toggle-all').addEventListener('change', (e) => {
+  for (const box of sortBoxes()) box.checked = e.target.checked;
+  updateSortReviewState();
+});
+$('#sort-moves').addEventListener('change', (e) => {
+  if (e.target.matches('.sort-bucket-toggle')) {
+    const bucket = e.target.closest('.sort-bucket');
+    for (const box of bucket.querySelectorAll('.sort-row-box')) box.checked = e.target.checked;
+    updateSortReviewState();
+    return;
+  }
+  if (e.target.matches('.sort-row-box')) {
+    updateSortReviewState();
+    return;
+  }
+  if (e.target.matches('.sort-target-select')) {
+    const row = e.target.closest('.sort-move-row');
+    const choice = sortTargetChoices.get(e.target.value);
+    if (row && choice) moveRowToBucket(row, choice);
+    updateSortReviewState();
+  }
+});
+
+function showSortReview(moves, preview, targetKind) {
+  const group = state.groups.find((g) => g.id === sortingGroup);
+  const kind = singularTargetKind(targetKind);
+  sortReviewPreview = preview;
+  $('#sort-remove-empty').checked = false;
+  $('#sort-remove-empty-row').hidden = true;
+  $('#sort-review-bar').hidden = !moves.length;
+  $('#sort-toggle-all').disabled = preview;
+  if (!moves.length) {
+    $('#sort-moves').replaceChildren();
+    sortTargetChoices = new Map();
+    sortCreatedNames = new Map();
+    updateSortSelection();
+    return;
+  }
+  const { created, all } = sortChoicesFor(group, kind, moves);
+  sortTargetChoices = new Map(all.map((choice) => [choice.value, choice]));
+  sortCreatedNames = new Map(created.map((choice) => [choice.key, choice.name]));
+  const list = $('#sort-moves');
+  list.replaceChildren();
+  const buckets = new Map();
+  for (const move of moves) {
+    const key = choiceValue(move.to, kind);
+    const choice = sortTargetChoices.get(key);
+    if (!choice) continue;
+    if (!buckets.has(key)) {
+      const bucket = createSortBucket(choice, preview);
+      buckets.set(key, bucket);
+      list.append(bucket);
+    }
+    buckets.get(key).querySelector('.sort-bucket-list').append(moveRow(move, preview, kind, choice));
+  }
+  updateSortReviewState();
+}
+
+function applySortMoves() {
+  const entries = [];
+  for (const row of $('#sort-moves').querySelectorAll('.sort-move-row')) {
+    const box = row.querySelector('.sort-row-box');
+    const select = row.querySelector('.sort-target-select');
+    if (!box?.checked || !select) continue;
+    const choice = sortTargetChoices.get(select.value);
+    if (!choice) continue;
+    if (choice.create) {
+      const input = $(`#sort-moves .sort-bucket-rename[data-create-key="${CSS.escape(choice.key)}"]`);
+      entries.push({ dialId: box.dataset.dial, kind: choice.kind, targetId: null, create: true, name: input?.value.trim() || createdSortName(choice) });
+    } else {
+      entries.push({ dialId: box.dataset.dial, kind: choice.kind, targetId: choice.id });
+    }
+  }
+  const removeEmptyGroups = sortingScope === 'all' && !$('#sort-remove-empty-row').hidden && $('#sort-remove-empty').checked;
+  const { record, movedCount, skippedCount, createdGroups } = applySort(state, sortingScope === 'all' ? null : sortingGroup, entries, uid, { removeEmptyGroups });
+  includeInActiveWorkspace(...createdGroups.map((group) => group.id));
+  if (createdGroups.length && activeWorkspaceObj()) state.activeGroup = createdGroups[0].id;
   sortDialog.close();
-  if (moved) saveAndRender();
+  if (movedCount > 0) {
+    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = createdGroups[0]?.id || ownGroups(state.groups)[0]?.id;
+    saveAndRender();
+    offerUndo(skippedCount > 0
+      ? t('sortAppliedSkipped', plural(movedCount, 'nDials'), plural(skippedCount, 'nDials'))
+      : t('sortApplied', plural(movedCount, 'nDials')), record, sortingScope === 'all' ? 15000 : 8000);
+  } else if (skippedCount > 0) {
+    offerUndo(t('sortAllSkipped', plural(skippedCount, 'nDials')), null);
+  }
 }
 
 $('#sort-group').addEventListener('click', async () => {
@@ -3982,11 +4406,14 @@ $('#sort-group').addEventListener('click', async () => {
   sortingGroup = group.id;
   $('#sort-heading').textContent = t('sortHeading', group.name);
   $('#sort-moves').replaceChildren();
+  $('#sort-review-bar').hidden = true;
+  $('#sort-remove-empty').checked = false;
+  $('#sort-remove-empty-row').hidden = true;
+  sortReviewPreview = false;
   sortPaid = await isPaid();
-  prepareSortOptions(group);
   // A free user gets the same consent text first; the preview then shows real suggestions but can't apply them.
-  sortStep(sortConsentText(group), sortPaid ? 'sortContinue' : 'sortPreview');
-  updateSortConsent(group);
+  sortStep('', sortPaid ? 'sortContinue' : 'sortPreview');
+  prepareSortOptions(group);
   sortDialog.showModal();
 });
 
@@ -4010,22 +4437,35 @@ $('#sort-go').addEventListener('click', async (e) => {
   if (!(await allowed)) return;
   button.disabled = true;
   const options = sortOptionValues();
+  sortingScope = options.scope;
   showSortOptions(false);
+  $('#sort-review-bar').hidden = true;
+  $('#sort-remove-empty').checked = false;
+  $('#sort-remove-empty-row').hidden = true;
+  $('#sort-moves').replaceChildren();
   sortStep(t('sortWaiting'));
+  let moves;
+  let error;
   try {
-    const moves = await suggestMoves(state, sortingGroup, { preview, ...options });
-    $('#sort-moves').replaceChildren(...moves.map((m) => moveRow(m, preview)));
-    if (preview) sortStep(t(moves.length ? 'sortPreviewReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), 'unlockFor');
-    else sortStep(t(moves.length ? singleOwnGroup() ? 'sortReviewCategories' : 'sortReview' : singleOwnGroup() ? 'sortNothingCategories' : 'sortNothing'), moves.length ? 'sortApply' : '');
+    moves = await suggestMoves(state, sortingGroup, { preview, ...options });
   } catch (err) {
-    if (preview && err.status === 403) sortStep(t('sortPreviewUsed'), 'unlockFor');
+    error = err;
+  }
+  button.disabled = false;
+  if (error) {
+    if (preview && error.status === 403) sortStep(t('sortPreviewUsed'), 'unlockFor');
     else {
       sortStep(t('sortFailed'), preview ? 'sortPreview' : 'sortContinue');
       showSortOptions(true);
     }
-  } finally {
-    button.disabled = false;
+    return;
   }
+  const single = singleOwnGroup();
+  const nothing = options.scope === 'all' ? 'sortNothing' : options.target === 'folders' ? 'sortNothingFolders' : single ? 'sortNothingCategories' : 'sortNothing';
+  const review = options.scope === 'all' ? 'sortReview' : options.target === 'folders' ? 'sortReviewFolders' : single ? 'sortReviewCategories' : 'sortReview';
+  if (preview) sortStep(t(moves.length ? 'sortPreviewReview' : nothing), 'unlockFor');
+  else sortStep(t(moves.length ? review : nothing), moves.length ? 'sortApply' : '');
+  showSortReview(moves, preview, options.target);
 });
 
 // ---------- settings ----------
@@ -4037,15 +4477,15 @@ const sliders = {
 };
 function syncLookControls() {
   for (const [name, [id, shown]] of Object.entries(sliders)) {
-    $(`#${id}`).value = look()[name];
-    $(`#${id}-out`).textContent = shown(look()[name]);
+    $(`#${id}`).value = baseLook()[name];
+    $(`#${id}-out`).textContent = shown(baseLook()[name]);
   }
   $('#titles-on').checked = state.settings.titles !== false;
   $('#add-tile-on').checked = state.settings.addTile !== false;
-  $('#theme').value = look().theme;
+  $('#theme').value = state.settings.theme || '';
   $('#layout').value = state.settings.layout || 'grid';
-  $('#dial-style').value = look().dialStyle === 'icon' ? 'icon' : 'card';
-  $('#font').value = look().font;
+  $('#dial-style').value = baseLook().dialStyle === 'icon' ? 'icon' : 'card';
+  $('#font').value = baseLook().font;
   $('#bg-color').value = backgroundKind(state.settings.background) === 'color' ? state.settings.background : '#f1f3f6';
   const curPreset = activePreset(state.settings);
   for (const btn of document.querySelectorAll('#look-presets .preset')) btn.setAttribute('aria-pressed', String(btn.dataset.preset === curPreset));
@@ -4065,6 +4505,11 @@ $('#open-settings').addEventListener('click', () => {
   if (!thumbsBusy) $('#thumbs-status').textContent = '';
   if (!sharpAbort) $('#sharp-status').textContent = '';
   $('#unlock-status').textContent = '';
+  $('#custom-css-input').value = state.settings.customCss || '';
+  $('#custom-css-status').textContent = '';
+  $('#custom-css-unlock').hidden = unlocked;
+  $('#import-sort-cta').hidden = true;
+  showSpaces();
   showSyncStatus();
   showCode();
   showBackups();
@@ -4072,11 +4517,13 @@ $('#open-settings').addEventListener('click', () => {
   $('#team-status').textContent = '';
   showTeams();
   chrome.permissions.contains({ permissions: ['history'] }).then((on) => { $('#jump-history').checked = on; });
+  refreshProDiscovery();
   showTab('look');
   settingsDialog.showModal();
 });
 
 function showTab(name) {
+  if (name !== 'look') clearCustomCssPreview();
   $(`#settings-tabs [value="${name}"]`).checked = true;
   for (const section of settingsDialog.querySelectorAll('.section')) section.hidden = section.dataset.tab !== name;
 }
@@ -4266,23 +4713,32 @@ async function showBackups() {
 }
 
 // ---------- Google Drive backup, paid unlock ----------
-// The Unlock tab is the offer and "I already paid"; it goes once this browser has the unlock.
+// The Pro tab is the offer and feature launcher for a free user, and the confirmation and launcher once unlocked.
 const when = (time) => new Date(time).toLocaleString(uiLanguage(), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 // A server may answer with a Last-Modified its own way; if it doesn't parse, show it as it came rather than "Invalid Date".
 const formatFoundTime = (value) => (Number.isNaN(new Date(value).getTime()) ? value : when(value));
 const backupStatus = (text) => { $('#backup-status').textContent = text; };
 const unlockStatus = (text) => { $('#unlock-status').textContent = text; };
 let unlocked = false; // as isPaid last answered, for click handlers that can't wait to ask
+function setUnlocked(paid) {
+  unlocked = Boolean(paid);
+  document.body.dataset.unlocked = unlocked ? 'true' : 'false';
+  $('#unlock-box').hidden = unlocked;
+  $('#pro-unlocked-box').hidden = !unlocked;
+}
+setUnlocked(false);
 let webdavState = null; // cached so a click can synchronously re-request a revoked origin permission
-isPaid().then((paid) => { unlocked = paid; });
+isPaid().then((paid) => { setUnlocked(paid); applyCustomCss(); applyScheduledSpace(); refreshProDiscovery(); });
 
 let webdavCopiesUrl = '';
 async function showPlus() {
   const [drive, webdav, webdavMode] = await Promise.all([getDrive(), getWebDav(), getWebDavMode()]);
   webdavState = webdav;
-  unlocked = await isPaid();
-  $('#settings-tabs [value="unlock"]').parentElement.hidden = unlocked;
+  setUnlocked(await isPaid());
+  $('#settings-tabs [value="unlock"]').parentElement.hidden = false;
   $('#unlock-box').hidden = unlocked;
+  $('#pro-unlocked-box').hidden = !unlocked;
+  refreshProDiscovery();
   const hint = t('backupsHint'); // Chinese and Japanese sentences follow on without a space
   $('#backups-hint').textContent = `${hint}${hint.endsWith('。') ? '' : ' '}${t('backupsKept', COPIES, FULL_COPIES)}`;
   const reconnect = drive?.error === signInNeeded();
@@ -5013,6 +5469,7 @@ async function mergeBookmarkGroups(groups) {
   const { added, groupIds } = mergeImport(state, groups);
   const importedIds = [...ownItemIds()].filter((id) => !before.has(id));
   const createdGroups = groupIds.filter((id) => !beforeGroups.has(id));
+  includeInActiveWorkspace(...createdGroups);
   if (!added) {
     const none = t('nothingToImport');
     if (settingsDialog.open) $('#import-status').textContent = none;
@@ -5024,6 +5481,7 @@ async function mergeBookmarkGroups(groups) {
   const message = t('bookmarksImportDone', plural(added, 'nDials'));
   offerUndo(message, { importedIds, createdGroups });
   if (settingsDialog.open) $('#import-status').textContent = message;
+  updateImportSortCta(added);
   showSharpTip(); // sites that just arrived in bulk may still have small icons
   return added;
 }
@@ -5079,6 +5537,637 @@ $('#bookmark-import-go').addEventListener('click', async () => {
   $('#bookmark-import-dialog').close();
   if (groups.length) await mergeBookmarkGroups(groups);
 });
+
+// ---------- Pro: spaces, library cleanup, saved sessions and looks ----------
+function openUnlockFeature(message) {
+  if (!settingsDialog.open) $('#open-settings').click();
+  showTab('unlock');
+  unlockStatus(message);
+}
+
+// The Pro tab and the update dialog are launchers, not dead-end ads: free users get the same tour with live previews
+// where the feature allows one, paid users land in the feature itself.
+const countCleanupIssues = () => findDuplicates(state).reduce((n, entry) => n + entry.duplicates.length, 0) + findMessyTitles(state, uiLanguage()).length;
+const proActionText = (action) => {
+  if (unlocked || action === 'sessions' || action === 'teams') return t('proActionOpen');
+  if (action === 'cleanup') return t('proActionScan');
+  if (action === 'look') return t('proActionPreview');
+  return t('proActionTry');
+};
+function refreshProDiscovery() {
+  const n = countCleanupIssues();
+  for (const badge of [$('#cleanup-found-badge'), $('#pro-cleanup-badge')]) {
+    badge.hidden = n === 0;
+    badge.textContent = n ? t('cleanupFoundCount', n) : '';
+  }
+  for (const button of document.querySelectorAll('[data-pro-action]')) button.textContent = proActionText(button.dataset.proAction);
+}
+const closeIfOpen = (dialog) => { if (dialog?.open) dialog.close(); };
+function allGroupsSortable(own = ownGroups(state.groups)) {
+  return own.length >= 2 && own.reduce((n, group) => n + dialsOf(group).length, 0) >= 2;
+}
+function groupCanSort(group, ownCount = ownGroups(state.groups).length) {
+  const count = group ? dialsOf(group).length : 0;
+  const current = count > 0 && (ownCount >= 2 || (ownCount === 1 && count >= 5));
+  return Boolean(group && !group.team && (current || allGroupsSortable()));
+}
+async function runProAction(action) {
+  const whatsNewDialog = $('#whats-new-dialog');
+  if (action === 'sort') {
+    closeIfOpen(whatsNewDialog);
+    closeIfOpen(settingsDialog);
+    if (!activeGroupSortable()) {
+      const own = ownGroups(state.groups);
+      const target = own.find((group) => groupCanSort(group, own.length));
+      if (target) {
+        state.activeGroup = target.id;
+        render();
+      } else {
+        if (!settingsDialog.open) $('#open-settings').click();
+        showTab('data');
+        return;
+      }
+    }
+    $('#sort-group').click();
+    return;
+  }
+  if (action === 'cleanup') {
+    closeIfOpen(whatsNewDialog);
+    closeIfOpen(settingsDialog);
+    $('#open-cleanup').click();
+    return;
+  }
+  if (action === 'spaces') {
+    closeIfOpen(whatsNewDialog);
+    if (!settingsDialog.open) $('#open-settings').click();
+    showTab('look');
+    $('#spaces-section').open = true;
+    if (workspaces().length >= MAX_WORKSPACES) $('#spaces-section').focus();
+    else openSpaceDialog();
+    return;
+  }
+  if (action === 'sessions') {
+    closeIfOpen(whatsNewDialog);
+    closeIfOpen(settingsDialog);
+    if (!drawer.open) $('#open-drawer').click();
+    drawer.querySelector('[name=drawer-tab][value=tabs]').checked = true;
+    showDrawer();
+    return;
+  }
+  if (action === 'look') {
+    closeIfOpen(whatsNewDialog);
+    const current = activeGroup();
+    const group = current && !current.team ? current : state.groups.find((item) => !item.team);
+    if (group) {
+      closeIfOpen(settingsDialog);
+      openGroupDialog(group, null, { expandLook: true });
+    } else {
+      if (!settingsDialog.open) $('#open-settings').click();
+      showTab('look');
+      $('#custom-css-section').open = true;
+      $('#custom-css-input').focus();
+    }
+    return;
+  }
+  if (action === 'teams') {
+    closeIfOpen(whatsNewDialog);
+    if (!settingsDialog.open) $('#open-settings').click();
+    showTab('teams');
+  }
+}
+for (const button of document.querySelectorAll('[data-pro-action]')) {
+  button.addEventListener('click', () => runProAction(button.dataset.proAction));
+}
+const workspaces = () => (Array.isArray(state.settings.workspaces) ? state.settings.workspaces : []);
+const spaceDay = () => new Date().toLocaleDateString('sv');
+function manualSpaceToday() {
+  try {
+    const mark = JSON.parse(sessionStorage.getItem('spaceManual') || 'null');
+    return mark?.day === spaceDay() ? mark : null;
+  } catch { return null; }
+}
+function rememberManualSpace(id) {
+  try { sessionStorage.setItem('spaceManual', JSON.stringify({ day: spaceDay(), id })); } catch {}
+}
+function renderSpaceSelect() {
+  const select = $('#space-select');
+  const list = workspaces();
+  select.hidden = !list.length;
+  if (!list.length) { select.replaceChildren(); return; }
+  select.replaceChildren(new Option(t('spaceAll'), ''), ...list.map((ws) => new Option(ws.name, ws.id)));
+  select.value = list.some((ws) => ws.id === state.settings.activeWorkspace) ? state.settings.activeWorkspace : '';
+}
+$('#space-select').addEventListener('change', (e) => {
+  state.settings.activeWorkspace = e.target.value;
+  rememberManualSpace(e.target.value);
+  const visible = visibleNow();
+  if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) state.activeGroup = visible[0].id;
+  saveAndRender();
+});
+function applyScheduledSpace() {
+  if (!unlocked || !workspaces().length || manualSpaceToday()) return;
+  const hit = scheduledWorkspace(workspaces(), new Date());
+  if (!hit || hit.id === state.settings.activeWorkspace) return;
+  state.settings.activeWorkspace = hit.id;
+  const visible = visibleNow();
+  if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) state.activeGroup = visible[0].id;
+  saveAndRender();
+}
+const backgroundChoices = (select) => {
+  const choices = [...document.querySelectorAll('.swatch[data-bg]')].map((sw) => [sw.dataset.bg, sw.getAttribute('data-i18n-title')]).filter(([v, k]) => v && k);
+  select.replaceChildren(new Option(t('groupLookInherit'), ''), ...choices.map(([v, k]) => new Option(t(k), v)));
+};
+async function proUnlocked(message) {
+  setUnlocked(await isPaid());
+  if (!unlocked) openUnlockFeature(message);
+  return unlocked;
+}
+function showSpaces() {
+  const list = workspaces();
+  $('#space-list').replaceChildren(...list.map((ws) => {
+    const li = document.createElement('li');
+    const text = document.createElement('span');
+    const name = Object.assign(document.createElement('span'), { className: 'space-name', textContent: ws.name });
+    const meta = Object.assign(document.createElement('small'), {
+      className: 'space-meta',
+      textContent: [plural(ws.groups.length, 'nGroups'), ws.schedule && `${ws.schedule.start}–${ws.schedule.end}`].filter(Boolean).join(' · '),
+    });
+    text.append(name, meta);
+    const edit = Object.assign(document.createElement('button'), { type: 'button', className: 'btn secondary', textContent: t('edit') });
+    edit.addEventListener('click', () => openSpaceDialog(ws));
+    const del = Object.assign(document.createElement('button'), { type: 'button', className: 'btn danger', textContent: t('spaceDelete') });
+    del.addEventListener('click', () => deleteWorkspace(ws.id));
+    li.append(text, edit, del);
+    return li;
+  }));
+  $('#space-new').disabled = list.length >= MAX_WORKSPACES;
+}
+function deleteWorkspace(id) {
+  state.settings.workspaces = workspaces().filter((ws) => ws.id !== id);
+  if (state.settings.activeWorkspace === id) state.settings.activeWorkspace = '';
+  showSpaces();
+  saveAndRender();
+}
+const spaceDialog = $('#space-dialog');
+let editingSpaceId = null;
+function drawSpaceDays(selected = []) {
+  const picked = new Set(selected);
+  const weekday = new Intl.DateTimeFormat(uiLanguage(), { weekday: 'short' });
+  $('#space-days').replaceChildren(...Array.from({ length: 7 }, (_, day) => {
+    const label = document.createElement('label');
+    label.className = 'day-check';
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox', value: String(day), checked: picked.has(day) });
+    const text = Object.assign(document.createElement('span'), { textContent: weekday.format(new Date(2024, 0, 7 + day)) });
+    label.append(box, text);
+    return label;
+  }));
+}
+async function openSpaceDialog(workspace = null) {
+  setUnlocked(await isPaid());
+  if (!unlocked && !workspace && workspaces().length >= 1) {
+    openUnlockFeature(t('spaceNeedsUnlock'));
+    return;
+  }
+  editingSpaceId = workspace?.id || null;
+  $('#space-name').value = workspace?.name || '';
+  const chosen = new Set(workspace?.groups || (activeGroup() && !activeGroup().team ? [activeGroup().id] : []));
+  $('#space-groups').replaceChildren(...ownGroups(state.groups).map((group) => {
+    const label = document.createElement('label');
+    label.className = 'check choice-line';
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox', value: group.id, checked: chosen.has(group.id) });
+    label.append(box, Object.assign(document.createElement('span'), { textContent: group.name }));
+    return label;
+  }));
+  $('#space-theme').value = workspace?.theme || '';
+  backgroundChoices($('#space-bg'));
+  $('#space-bg').value = workspace?.background || '';
+  $('#space-layout').value = workspace?.layout || '';
+  $('#space-schedule').checked = Boolean(workspace?.schedule);
+  $('#space-schedule-fields').hidden = !workspace?.schedule;
+  $('#space-schedule-status').textContent = !unlocked && workspace?.schedule ? t('spaceScheduleNeedsUnlock') : '';
+  $('#space-schedule-unlock').hidden = unlocked || !workspace?.schedule;
+  drawSpaceDays(workspace?.schedule?.days || []);
+  $('#space-from').value = workspace?.schedule?.start || '09:00';
+  $('#space-to').value = workspace?.schedule?.end || '18:00';
+  $('#space-delete').hidden = !workspace;
+  spaceDialog.returnValue = '';
+  spaceDialog.showModal();
+}
+$('#space-new').addEventListener('click', () => openSpaceDialog());
+$('#space-schedule').addEventListener('change', (e) => {
+  if (!unlocked) {
+    e.target.checked = false;
+    $('#space-schedule-fields').hidden = true;
+    $('#space-schedule-status').textContent = t('spaceScheduleNeedsUnlock');
+    $('#space-schedule-unlock').hidden = false;
+    return;
+  }
+  $('#space-schedule-status').textContent = '';
+  $('#space-schedule-unlock').hidden = true;
+  $('#space-schedule-fields').hidden = !e.target.checked;
+  if (e.target.checked && !$('#space-days input:checked')) {
+    const today = [...document.querySelectorAll('#space-days input')][new Date().getDay()];
+    if (today) today.checked = true;
+  }
+});
+$('#space-schedule-unlock').addEventListener('click', () => {
+  spaceDialog.close();
+  openUnlockFeature(t('spaceScheduleNeedsUnlock'));
+});
+spaceDialog.addEventListener('close', () => {
+  if (spaceDialog.returnValue !== 'save') return;
+  const name = $('#space-name').value.trim();
+  if (!name) return;
+  const existing = workspaces().find((ws) => ws.id === editingSpaceId);
+  const ws = { id: existing?.id || uid(), name, groups: [...document.querySelectorAll('#space-groups input:checked')].map((box) => box.value) };
+  if ($('#space-theme').value) ws.theme = $('#space-theme').value;
+  if ($('#space-bg').value) ws.background = $('#space-bg').value;
+  if ($('#space-layout').value) ws.layout = $('#space-layout').value;
+  if (unlocked && $('#space-schedule').checked) {
+    const days = [...document.querySelectorAll('#space-days input:checked')].map((box) => Number(box.value)).sort((a, b) => a - b);
+    if (days.length) ws.schedule = { days, start: $('#space-from').value || '09:00', end: $('#space-to').value || '18:00' };
+  }
+  const rest = workspaces().filter((item) => item.id !== ws.id);
+  rest.splice(existing ? workspaces().indexOf(existing) : rest.length, 0, ws);
+  state.settings.workspaces = rest;
+  showSpaces();
+  saveAndRender();
+});
+$('#space-delete').addEventListener('click', () => {
+  if (!editingSpaceId) return;
+  const id = editingSpaceId;
+  spaceDialog.close();
+  deleteWorkspace(id);
+});
+
+const cleanupDialog = $('#cleanup-dialog');
+const cleanupTab = () => document.querySelector('[name=cleanup-tab]:checked').value;
+const cleanupEntries = () => ownGroups(state.groups).flatMap((group) => dialsOf(group).map((dial) => ({ dial, groupId: group.id, groupName: group.name, folderPath: folderPathOf(group, dial.id) || '' })));
+let cleanupAbort = null;
+let cleanupBroken = [];
+let cleanupChecked = 0;
+let cleanupCancelled = false;
+function cleanupRow(entry, note = '', title = '') {
+  const label = document.createElement('label');
+  label.className = 'check cleanup-choice';
+  const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, disabled: !unlocked });
+  box.dataset.id = entry.dial.id;
+  const text = document.createElement('span');
+  text.append(Object.assign(document.createElement('b'), { textContent: title || entry.dial.title || hostOf(entry.dial.url) || entry.dial.url }));
+  text.append(Object.assign(document.createElement('small'), { textContent: [entry.groupName, entry.folderPath, note].filter(Boolean).join(' · ') }));
+  label.append(box, text);
+  return label;
+}
+const cleanupListRoot = () => ({ duplicates: '#cleanup-duplicates', titles: '#cleanup-titles', links: '#cleanup-links-list' })[cleanupTab()];
+const cleanupBoxes = () => [...document.querySelectorAll(`${cleanupListRoot()} input[type=checkbox]`)];
+const cleanupCount = (n) => new Intl.NumberFormat(uiLanguage()).format(n);
+function updateCleanupTabCounts() {
+  const counts = {
+    duplicates: findDuplicates(state).reduce((n, entry) => n + entry.duplicates.length, 0),
+    titles: findMessyTitles(state, uiLanguage()).length,
+    links: cleanupBroken.length,
+  };
+  const keys = { duplicates: 'cleanupTabDuplicates', titles: 'cleanupTabTitles', links: 'cleanupTabLinks' };
+  for (const [name, key] of Object.entries(keys)) {
+    const label = document.querySelector(`[name=cleanup-tab][value=${name}]`)?.nextElementSibling;
+    if (label) label.textContent = counts[name] ? `${t(key)} (${cleanupCount(counts[name])})` : t(key);
+  }
+}
+function updateCleanupSelection() {
+  const boxes = cleanupBoxes();
+  const checked = boxes.filter((box) => box.checked).length;
+  const total = boxes.length;
+  const bar = $('#cleanup-review-bar');
+  bar.hidden = total === 0;
+  const toggle = $('#cleanup-toggle-all');
+  toggle.disabled = !unlocked || total === 0;
+  toggle.checked = total > 0 && checked === total;
+  toggle.indeterminate = checked > 0 && checked < total;
+  $('#cleanup-selected-count').textContent = t('sortSelectAll', checked, total);
+  const apply = $('#cleanup-apply');
+  apply.disabled = !apply.hidden && unlocked && total > 0 && checked === 0;
+}
+function updateCleanupCancel() {
+  $('#cleanup-cancel').textContent = t($('#cleanup-apply').hidden ? 'close' : 'cancel');
+}
+function drawCleanupDuplicates() {
+  const found = findDuplicates(state);
+  const rows = [];
+  for (const entry of found) {
+    const card = document.createElement('div');
+    card.className = 'cleanup-entry';
+    const head = document.createElement('p');
+    head.append(Object.assign(document.createElement('b'), { textContent: entry.keep.dial.title || hostOf(entry.keep.dial.url) || entry.keep.dial.url }), ` ${t('cleanupKeepIn', entry.keep.groupName)}`);
+    card.append(head, ...entry.duplicates.map((copy) => cleanupRow(copy, copy.dial.url)));
+    rows.push(card);
+  }
+  $('#cleanup-duplicates').replaceChildren(...(rows.length ? rows : [Object.assign(document.createElement('p'), { className: 'none', textContent: t('cleanupNoDuplicates') })]));
+  const apply = $('#cleanup-apply');
+  apply.hidden = !found.length;
+  apply.textContent = t(unlocked ? 'cleanupRemoveDupes' : 'unlockFor');
+}
+function drawCleanupTitles() {
+  const found = findMessyTitles(state, uiLanguage());
+  const rows = found.map((entry) => cleanupRow(entry, entry.before, entry.after));
+  $('#cleanup-titles').replaceChildren(...(rows.length ? rows : [Object.assign(document.createElement('p'), { className: 'none', textContent: t('cleanupNoMessyTitles') })]));
+  const apply = $('#cleanup-apply');
+  apply.hidden = !found.length;
+  apply.textContent = t(unlocked ? 'cleanupApplyTitles' : 'unlockFor');
+}
+function drawCleanupLinks() {
+  $('#cleanup-links-list').replaceChildren(...cleanupBroken.map((entry) => cleanupRow(entry, `${entry.status || entry.reason}`)));
+  const apply = $('#cleanup-apply');
+  apply.hidden = !cleanupBroken.length;
+  apply.textContent = t(unlocked ? 'cleanupRemoveBroken' : 'unlockFor');
+  if (!cleanupBroken.length && cleanupChecked && !cleanupAbort) $('#cleanup-links-status').textContent = cleanupCancelled ? t('thumbsCancelled') : t('cleanupNoBroken', plural(cleanupChecked, 'nDials'));
+}
+function drawCleanup() {
+  const tab = cleanupTab();
+  for (const name of ['duplicates', 'titles', 'links']) $(`#cleanup-${name}`).hidden = name !== tab;
+  $('#cleanup-status').textContent = '';
+  updateCleanupTabCounts();
+  if (tab === 'duplicates') drawCleanupDuplicates();
+  else if (tab === 'titles') drawCleanupTitles();
+  else drawCleanupLinks();
+  updateCleanupSelection();
+  updateCleanupCancel();
+}
+$('#cleanup-toggle-all').addEventListener('change', (e) => {
+  for (const box of cleanupBoxes()) box.checked = e.target.checked;
+  updateCleanupSelection();
+});
+cleanupDialog.addEventListener('change', (e) => {
+  if (e.target.matches('.cleanup-choice input')) updateCleanupSelection();
+});
+$('#open-cleanup').addEventListener('click', () => {
+  cleanupBroken = [];
+  cleanupChecked = 0;
+  cleanupCancelled = false;
+  $('#cleanup-links-list').replaceChildren();
+  $('#cleanup-links-status').textContent = '';
+  $('#cleanup-links-progress').hidden = true;
+  cleanupDialog.showModal();
+  drawCleanup();
+});
+$('#cleanup-tabs').addEventListener('change', drawCleanup);
+async function finishCleanupRemoval(ids) {
+  if (!ids.length) return;
+  const removing = new Set(ids);
+  const record = remove(state, ids);
+  state.groups.forEach((g) => prune(g.dials));
+  cleanupBroken = cleanupBroken.filter((entry) => !removing.has(entry.dial.id));
+  await saveAndRender();
+  refreshProDiscovery();
+  updateCleanupTabCounts();
+  cleanupDialog.close();
+  offerUndo(t('cleanupRemoved', plural(ids.length, 'nDials')), record);
+}
+async function applyCleanup() {
+  const tab = cleanupTab();
+  if (!unlocked) {
+    cleanupDialog.close();
+    openUnlockFeature(t('proFeatureNeedsUnlock'));
+    return;
+  }
+  if (tab === 'duplicates') {
+    await finishCleanupRemoval([...document.querySelectorAll('#cleanup-duplicates input:checked')].map((box) => box.dataset.id));
+  } else if (tab === 'titles') {
+    const found = findMessyTitles(state, uiLanguage());
+    const chosen = new Set([...document.querySelectorAll('#cleanup-titles input:checked')].map((box) => box.dataset.id));
+    const edits = found.filter((entry) => chosen.has(entry.dial.id)).map((entry) => ({ dialId: entry.dial.id, title: entry.after }));
+    const { record } = applyTitleRenames(state, edits);
+    if (!record.items.length) return;
+    await saveAndRender();
+    refreshProDiscovery();
+    updateCleanupTabCounts();
+    cleanupDialog.close();
+    offerUndo(t('cleanupUpdatedTitles', plural(record.items.length, 'nDials')), record);
+  } else {
+    await finishCleanupRemoval([...document.querySelectorAll('#cleanup-links-list input:checked')].map((box) => box.dataset.id));
+  }
+}
+$('#cleanup-apply').addEventListener('click', applyCleanup);
+async function startCleanupLinks(granted) {
+  if (!(await granted.catch(() => false))) { $('#cleanup-links-status').textContent = t('thumbsNoPermission'); return; }
+  const items = cleanupEntries();
+  const controller = new AbortController();
+  cleanupAbort = controller;
+  cleanupCancelled = false;
+  cleanupBroken = [];
+  cleanupChecked = 0;
+  const go = $('#cleanup-links-go');
+  const stop = $('#cleanup-links-stop');
+  const bar = $('#cleanup-links-progress');
+  go.disabled = true;
+  stop.hidden = false;
+  bar.hidden = false;
+  bar.max = Math.max(1, items.length);
+  bar.value = 0;
+  $('#cleanup-links-status').textContent = t('cleanupChecking', 0, items.length);
+  try {
+    holdHosts();
+    const result = await checkLinks(items, {
+      signal: controller.signal,
+      probe: async (url) => chrome.runtime.sendMessage({ checkLink: url }),
+      onProgress: ({ done, total }) => {
+        bar.max = Math.max(1, total);
+        bar.value = done;
+        bar.setAttribute('aria-valuenow', String(done));
+        $('#cleanup-links-status').textContent = t('cleanupChecking', done, total);
+      },
+    });
+    cleanupBroken = result.broken;
+    cleanupChecked = result.checked;
+    cleanupCancelled = result.cancelled;
+    $('#cleanup-links-status').textContent = result.cancelled ? t('thumbsCancelled') : result.broken.length ? '' : t('cleanupNoBroken', plural(result.checked, 'nDials'));
+    drawCleanup();
+  } catch (err) {
+    $('#cleanup-links-status').textContent = err.message;
+  } finally {
+    cleanupAbort = null;
+    go.disabled = false;
+    stop.hidden = true;
+    await chrome.permissions.remove({ origins: HOSTS }).catch(() => {});
+    await releaseHosts();
+    mendWebDav();
+  }
+}
+$('#cleanup-links-go').addEventListener('click', () => {
+  if (cleanupAbort) return;
+  const granted = chrome.permissions.request({ origins: HOSTS }); // first: within the click, before any await
+  startCleanupLinks(granted);
+});
+$('#cleanup-links-stop').addEventListener('click', () => cleanupAbort?.abort());
+cleanupDialog.addEventListener('close', () => cleanupAbort?.abort());
+function activeGroupSortable() {
+  return groupCanSort(activeGroup());
+}
+const updateImportSortCta = (added) => { $('#import-sort-cta').hidden = !added || !activeGroupSortable(); };
+$('#import-sort-cta').addEventListener('click', () => {
+  $('#import-sort-cta').hidden = true;
+  settingsDialog.close();
+  $('#sort-group').click();
+});
+
+function renderSavedSessions() {
+  const list = $('#session-list');
+  const sessions = Array.isArray(state.settings.savedSessions) ? state.settings.savedSessions : [];
+  if (!sessions.length) {
+    list.replaceChildren(Object.assign(document.createElement('li'), { className: 'none', textContent: t('sessionEmpty') }));
+    return;
+  }
+  const numbers = new Intl.NumberFormat(uiLanguage());
+  list.replaceChildren(...sessions.map((session) => {
+    const li = document.createElement('li');
+    li.className = 'saved-session';
+    const text = document.createElement('span');
+    text.append(Object.assign(document.createElement('b'), { textContent: session.name }), Object.assign(document.createElement('small'), { className: 'session-count', textContent: numbers.format(session.tabs.length) }));
+    const open = Object.assign(document.createElement('button'), { type: 'button', className: 'btn secondary', textContent: t('sessionOpen') });
+    open.addEventListener('click', () => {
+      if (session.tabs.length > 15 && !confirm(t('confirmOpenAll', plural(session.tabs.length, 'nDials')))) return;
+      for (const tab of session.tabs) chrome.tabs.create({ url: tab.url, active: false });
+      drawer.close();
+    });
+    const del = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn', title: t('delete') });
+    del.setAttribute('aria-label', `${t('delete')}: ${session.name}`);
+    del.append(icon('i-trash'));
+    del.addEventListener('click', () => {
+      state.settings.savedSessions = removeSavedSession(state.settings.savedSessions, session.id);
+      saveAndRender().then(renderSavedSessions);
+    });
+    li.append(text, open, del);
+    return li;
+  }));
+}
+$('#session-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!(await proUnlocked(t('sessionNeedsUnlock')))) { drawer.close(); return; }
+  let tabs = [];
+  try { tabs = await chrome.tabs.query({ currentWindow: true }); } catch (err) { showError(err.message); return; }
+  const typed = $('#session-name').value.trim();
+  const name = (typed || new Date().toLocaleString(uiLanguage(), { dateStyle: 'medium', timeStyle: 'short' })).slice(0, 60);
+  const session = captureSession(tabs, { id: uid(), name });
+  if (!session) { showError(t('tabsSessionEmpty'), true); return; }
+  state.settings.savedSessions = addSession(state.settings.savedSessions, session);
+  $('#session-name').value = '';
+  await saveAndRender();
+  renderSavedSessions();
+});
+
+let previewGroupLook = null; // a free user's unsaved per-group look, drawn live while the dialog is open
+let previewCustomCss = null; // a free user's unsaved custom CSS, drawn live in Settings
+let groupLookTouched = {};
+function setupGroupLook(group) {
+  const personal = Boolean(group && !group.team);
+  $('#group-look-section').hidden = !personal;
+  $('#group-look-status').textContent = '';
+  $('#group-look-unlock').hidden = unlocked;
+  groupLookTouched = {};
+  if (!personal) return;
+  backgroundChoices($('#group-look-bg'));
+  const current = state.settings.groupLooks?.[group.id] || {};
+  $('#group-look-theme').value = Object.hasOwn(current, 'theme') ? current.theme : '';
+  $('#group-look-bg').value = current.background || '';
+}
+function groupLookGate() {
+  if (unlocked) return false;
+  if (editingGroupId) {
+    previewGroupLook = { groupId: editingGroupId, theme: $('#group-look-theme').value, background: $('#group-look-bg').value };
+    render(); // a preview only: nothing is saved while the unlock is missing
+  }
+  $('#group-look-status').textContent = t('previewOnlyHint');
+  $('#group-look-unlock').hidden = false;
+  return true;
+}
+for (const [id, key] of [['#group-look-theme', 'theme'], ['#group-look-bg', 'background']]) {
+  $(id).addEventListener('change', () => { groupLookTouched[key] = true; groupLookGate(); });
+}
+$('#group-look-clear').addEventListener('click', () => {
+  $('#group-look-theme').value = '';
+  $('#group-look-bg').value = '';
+  groupLookTouched = { theme: true, background: true };
+  groupLookGate();
+});
+$('#group-look-unlock').addEventListener('click', () => { groupDialog.close(); openUnlockFeature(t('proFeatureNeedsUnlock')); });
+function saveGroupLook(group) {
+  if (!group || group.team || $('#group-look-section').hidden) return;
+  if (!unlocked) {
+    if (Object.keys(groupLookTouched).length) {
+      render(); // the dialog closing already dropped the live preview
+      openUnlockFeature(t('previewOnlyHint'));
+    }
+    return;
+  }
+  const entry = {};
+  if ($('#group-look-theme').value) entry.theme = $('#group-look-theme').value;
+  if ($('#group-look-bg').value) entry.background = $('#group-look-bg').value;
+  state.settings.groupLooks ||= {};
+  if (Object.keys(entry).length) state.settings.groupLooks[group.id] = entry;
+  else delete state.settings.groupLooks[group.id];
+}
+
+function applyCustomCss() {
+  $('#custom-css').textContent = unlocked ? sanitizeCustomCss(state.settings.customCss || '') : (previewCustomCss ?? '');
+}
+function gateCustomCss() {
+  if (unlocked) return false;
+  $('#custom-css-unlock').hidden = false;
+  return true;
+}
+let customCssSaveTimer = null;
+function flushCustomCssSave() {
+  if (!customCssSaveTimer) return;
+  clearTimeout(customCssSaveTimer);
+  customCssSaveTimer = null;
+  saveAndRender();
+}
+function cancelCustomCssSave() {
+  clearTimeout(customCssSaveTimer);
+  customCssSaveTimer = null;
+}
+$('#custom-css-input').addEventListener('input', (e) => {
+  if (!unlocked) {
+    previewCustomCss = sanitizeCustomCss(e.target.value);
+    applyCustomCss(); // live, local and unsaved: state.settings.customCss stays untouched
+    $('#custom-css-status').textContent = previewCustomCss ? t('previewOnlyHint') : '';
+    $('#custom-css-unlock').hidden = false;
+    return;
+  }
+  const clean = sanitizeCustomCss(e.target.value);
+  if (clean) state.settings.customCss = clean;
+  else delete state.settings.customCss;
+  applyCustomCss();
+  cancelCustomCssSave();
+  customCssSaveTimer = setTimeout(() => {
+    customCssSaveTimer = null;
+    saveAndRender();
+  }, 400);
+});
+$('#custom-css-input').addEventListener('change', flushCustomCssSave);
+$('#custom-css-input').addEventListener('blur', flushCustomCssSave);
+$('#custom-css-input').addEventListener('focus', gateCustomCss);
+$('#custom-css-clear').addEventListener('click', () => {
+  if (!unlocked) {
+    $('#custom-css-input').value = '';
+    previewCustomCss = null;
+    applyCustomCss();
+    $('#custom-css-status').textContent = '';
+    return;
+  }
+  $('#custom-css-input').value = '';
+  delete state.settings.customCss;
+  cancelCustomCssSave();
+  saveAndRender();
+});
+function clearCustomCssPreview() {
+  if (unlocked || previewCustomCss === null) return;
+  previewCustomCss = null;
+  $('#custom-css-input').value = state.settings.customCss || '';
+  $('#custom-css-status').textContent = '';
+  applyCustomCss();
+}
+settingsDialog.addEventListener('close', () => { flushCustomCssSave(); clearCustomCssPreview(); });
+$('#custom-css-unlock').addEventListener('click', () => openUnlockFeature(t('proFeatureNeedsUnlock')));
 
 // ---------- batch thumbnail capture ----------
 // The optional host permission is requested synchronously in the click that starts a capture (MV3's user-gesture
@@ -5381,7 +6470,9 @@ async function importText(text) {
     await fetchIcons(groups);
     const only = state.groups.length === 1 ? state.groups[0] : null;
     const emptyHome = only && ownGroups(state.groups).length === 1 && !locked(only) && !dialsOf(only).length ? only : null;
+    const beforeGroups = new Set(state.groups.map((group) => group.id));
     const { added, thumbnails, groupIds } = mergeImport(state, groups);
+    includeInActiveWorkspace(...groupIds.filter((id) => !beforeGroups.has(id)));
     if (emptyHome && groupIds.length && !groupIds.includes(emptyHome.id)) state.groups = state.groups.filter((g) => g !== emptyHome);
     if (groupIds.length) state.activeGroup = groupIds[0];
     const notes = infinityNotes(text).map(clean).filter((html) => !noteBlank(html) && !state.notes.some((n) => n.html === html));
@@ -5398,6 +6489,7 @@ async function importText(text) {
     if (todos.length + ownTodos) status.textContent += `\n${t('importedTodos', plural(todos.length + ownTodos, 'nTodos'))}`;
     const permission = await permissionNote(text);
     if (permission) status.textContent += `\n${permission}`;
+    updateImportSortCta(added);
     showSharpTip(); // sites that just arrived in bulk may still have small icons
   } catch (err) {
     status.textContent = err.message;
@@ -5455,8 +6547,11 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     return;
   }
   if (area === 'local' && changes.paid) {
-    unlocked = Boolean(changes.paid.newValue);
+    setUnlocked(changes.paid.newValue);
     labelSort();
+    applyCustomCss();
+    refreshProDiscovery();
+    if (unlocked) applyScheduledSpace();
   }
   if (area === 'local' && 'hostsHeld' in changes) heldAt = changes.hostsHeld.newValue || 0;
   if (area === 'local' && (changes.paid || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup ran
@@ -5487,7 +6582,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 async function askForRating() {
   if (document.querySelector('dialog[open]')) return false;
-  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open')) return false;
+  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return false;
   const got = await chrome.storage.local.get(['installedAt', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount']);
   const count = got.ratingPromptCount || 0;
   if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || countDials(state) < 3) return false;
@@ -5516,6 +6611,26 @@ $('#rate').addEventListener('toggle', async (e) => {
   if (e.newState !== 'closed') return;
   if (!$('#rate').dataset.snoozing) await chrome.storage.local.set({ ratingPromptDone: true });
   delete $('#rate').dataset.snoozing;
+});
+
+// A quiet update note appears once after an update that brought the Pro suite, ahead of the older one-time tips.
+async function showWhatsNewTip() {
+  const got = await chrome.storage.local.get(['whatsNewPending', 'whatsNewSeen']);
+  if (!shouldShowWhatsNew(got)) return false;
+  if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
+  $('#whats-new-tip').showPopover();
+  return true;
+}
+async function markWhatsNewSeen() {
+  await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID });
+  await chrome.storage.local.remove('whatsNewPending');
+}
+$('#whats-new-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed') markWhatsNewSeen(); });
+$('#whats-new-open').addEventListener('click', async () => {
+  await markWhatsNewSeen();
+  $('#whats-new-tip').hidePopover();
+  refreshProDiscovery();
+  $('#whats-new-dialog').showModal();
 });
 
 // Once there are dials, a tip about Jump when a new tab opens. Closing it, or using Jump, ends it.
@@ -5548,7 +6663,7 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
     mendWebDav(); // once at startup anyway: a tab closed in the middle, or a click that never came
   }
 });
-showJumpTip().then((shown) => shown || showSharpTip());
+showWhatsNewTip().then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip());
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.

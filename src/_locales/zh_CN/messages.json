@@ -547,8 +547,7 @@
     "message": "该副本已不存在。"
   },
   "unlockPitch": {
-    "message": "用 AI 把分组里的网站整理到合适的分组、创建团队与同事共享分组，并支持 Tabdial 的开发。",
-    "description": "Bold first sentence of the paid unlock offer."
+    "message": "解锁 Tabdial Pro 全部 6 项进阶功能（AI 整理、全库体检、场景空间、已保存会话、分组外观与团队），并支持 Tabdial 的持续开发。"
   },
   "unlockTerms": {
     "message": "一次性付费：人民币 ¥29（微信支付），或银行卡 $$9，无需订阅。不满意？30 天内发邮件给我们即可全额退款。",
@@ -1589,7 +1588,7 @@
     "message": "Firefox 仅允许 Tabdial 在此处切换主题。如需启停或移除其他扩展，请打开 about:addons。"
   },
   "sortIncludeFolders": {
-    "message": "同时整理文件夹中的拨号"
+    "message": "同时整理文件夹中的网站"
   },
   "sortAllowNew": {
     "message": "无合适分组时建议新建分组"
@@ -1889,5 +1888,311 @@
   },
   "showAddTile": {
     "message": "显示“添加网站”占位格"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "设计"
+  },
+  "catMusic": {
+    "message": "音乐"
+  },
+  "catGames": {
+    "message": "游戏"
+  },
+  "catLearning": {
+    "message": "学习"
+  },
+  "catTools": {
+    "message": "工具"
+  },
+  "catTravel": {
+    "message": "出行"
+  },
+  "catLife": {
+    "message": "生活"
+  },
+  "sortTargetLegend": {
+    "message": "整理方式"
+  },
+  "sortIntoFolders": {
+    "message": "整理到当前分组的文件夹"
+  },
+  "sortIntoGroups": {
+    "message": "移动到其他分组"
+  },
+  "sortMakeGroups": {
+    "message": "按主题新建分组"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial 可以把“$2”中的 $1 整理进文件夹。为此，它会把这些网站的域名（如 example.com）和标题，以及这个分组里已有文件夹的名称和其中几个网站的域名，发送到 nexuscortex.dev，再由美国的 AI 服务 TypeSafe 给出建议。我们不保存这些内容。你确认之前，不会移动任何网站。"
+  },
+  "sortAllowNewFolders": {
+    "message": "无合适文件夹时建议新建"
+  },
+  "sortReviewFolders": {
+    "message": "这些网站适合放进以下文件夹。不想移动的请取消勾选。"
+  },
+  "sortNothingFolders": {
+    "message": "没有建议：这些网站都没有明显适合的文件夹。"
+  },
+  "sortSelectAll": {
+    "message": "全选（$1/$2）"
+  },
+  "sortTargetFor": {
+    "message": "$1 的目标位置"
+  },
+  "sortNewBadge": {
+    "message": "新建：$1"
+  },
+  "sortRenameNew": {
+    "message": "修改新建名称"
+  },
+  "sortApplied": {
+    "message": "已移动 $1。"
+  },
+  "sortAppliedSkipped": {
+    "message": "已移动 $1（跳过 $2 已存在的网站）。"
+  },
+  "sortAllSkipped": {
+    "message": "已跳过 $1，目标位置中已存在。"
+  },
+  "proFeatureSort": {
+    "message": "AI 智能整理 — 自动将网站归入合适分组或文件夹"
+  },
+  "proFeatureCleanup": {
+    "message": "全库体检清洗 — 清理重复网站、标题瘦身、检测失效链接"
+  },
+  "proFeatureSpaces": {
+    "message": "场景空间 — 分隔工作与个人布局，支持定时自动切换"
+  },
+  "proFeatureSessions": {
+    "message": "已保存会话 — 一键保存当前窗口网页，随时整组重新打开"
+  },
+  "proFeatureLook": {
+    "message": "每分组独立外观与自定义 CSS — 定制每个分组的壁纸与样式"
+  },
+  "proFeatureTeams": {
+    "message": "团队分组 — 与同事共享端到端加密的网站分组"
+  },
+  "cleanupTitle": {
+    "message": "全库体检与清洗"
+  },
+  "cleanupOpen": {
+    "message": "体检与清洗"
+  },
+  "cleanupIntro": {
+    "message": "查找跨分组重复网站、清洗冗长标题或检测失效链接。扫描预览免费，一键应用需解锁。"
+  },
+  "cleanupTabDuplicates": {
+    "message": "重复网站"
+  },
+  "cleanupTabTitles": {
+    "message": "标题瘦身"
+  },
+  "cleanupTabLinks": {
+    "message": "失效链接"
+  },
+  "cleanupNoDuplicates": {
+    "message": "未发现跨分组重复网站。"
+  },
+  "cleanupNoMessyTitles": {
+    "message": "所有网站标题都已经很整洁。"
+  },
+  "cleanupKeepIn": {
+    "message": "保留在「$1」"
+  },
+  "cleanupRemoveDupes": {
+    "message": "清理重复项"
+  },
+  "cleanupApplyTitles": {
+    "message": "应用新标题"
+  },
+  "cleanupCheckLinks": {
+    "message": "开始检测链接"
+  },
+  "cleanupStopCheck": {
+    "message": "停止"
+  },
+  "cleanupChecking": {
+    "message": "正在检测 $1 / $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "由浏览器直接无 Cookie 检测各网站连通性，不经过 nexuscortex.dev。"
+  },
+  "cleanupNoBroken": {
+    "message": "已检测 $1，未发现失效链接。"
+  },
+  "cleanupRemoveBroken": {
+    "message": "删除失效网站"
+  },
+  "cleanupRemoved": {
+    "message": "已移除 $1。"
+  },
+  "cleanupUpdatedTitles": {
+    "message": "已更新 $1 的标题。"
+  },
+  "cleanupImportSort": {
+    "message": "AI 智能整理"
+  },
+  "spacesTitle": {
+    "message": "场景空间"
+  },
+  "spacesHint": {
+    "message": "在工作、个人等不同空间之间切换，各自拥有独立分组、主题、壁纸、布局与定时切换。"
+  },
+  "spaceAll": {
+    "message": "全部分组"
+  },
+  "spaceNew": {
+    "message": "新建空间"
+  },
+  "spaceName": {
+    "message": "空间名称"
+  },
+  "spaceGroups": {
+    "message": "包含的分组"
+  },
+  "spaceSchedule": {
+    "message": "定时自动切换"
+  },
+  "spaceScheduleDays": {
+    "message": "生效日期"
+  },
+  "spaceScheduleFrom": {
+    "message": "开始"
+  },
+  "spaceScheduleTo": {
+    "message": "结束"
+  },
+  "spaceDelete": {
+    "message": "删除空间"
+  },
+  "spaceNeedsUnlock": {
+    "message": "免费版可试用 1 个场景空间。解锁 Pro 可创建最多 10 个空间并开启定时自动切换。"
+  },
+  "sessionsTitle": {
+    "message": "已保存会话"
+  },
+  "sessionSave": {
+    "message": "保存为会话"
+  },
+  "sessionNamePlaceholder": {
+    "message": "会话名称"
+  },
+  "sessionOpen": {
+    "message": "打开"
+  },
+  "sessionEmpty": {
+    "message": "把当前打开的标签页存为可随时重开的会话。"
+  },
+  "sessionNeedsUnlock": {
+    "message": "解锁后即可保存和使用标签页会话。"
+  },
+  "groupLookTitle": {
+    "message": "分组独立外观"
+  },
+  "groupLookInherit": {
+    "message": "跟随全局设置"
+  },
+  "groupLookClear": {
+    "message": "恢复跟随全局"
+  },
+  "customCssTitle": {
+    "message": "自定义 CSS"
+  },
+  "customCssHint": {
+    "message": "在本地自定义颜色、间距与排版。为保护隐私，外部 @import 与 http(s) 链接会被自动移除。"
+  },
+  "customCssClear": {
+    "message": "清空 CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "此功能解锁后可用。"
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro 已解锁"
+  },
+  "proUnlockedNote": {
+    "message": "本浏览器已启用全部 6 项 Pro 功能，点击下方可直接前往使用。"
+  },
+  "proActionTry": {
+    "message": "免费试用"
+  },
+  "proActionScan": {
+    "message": "免费扫描"
+  },
+  "proActionPreview": {
+    "message": "立即预览"
+  },
+  "proActionOpen": {
+    "message": "前往"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "发现 $1 项可清理"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "定时自动切换需解锁 Tabdial Pro 后可用。"
+  },
+  "previewOnlyHint": {
+    "message": "当前为实时预览，解锁 Pro 后永久保存。"
+  },
+  "tabsSessionAllowHint": {
+    "message": "授权后，还可以在这里一键保存和重开标签页会话。"
+  },
+  "whatsNewTip": {
+    "message": "Tabdial 已更新：新增场景空间、全库体检、已保存会话与分组外观。"
+  },
+  "whatsNewOpen": {
+    "message": "看看新功能"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial 新功能"
+  },
+  "whatsNewSubtitle": {
+    "message": "原有免费功能保持不变。以下是本次新增与改进，点击即可试用或预览："
+  },
+  "whatsNewSort": {
+    "message": "AI 智能整理升级 — 支持整理进文件夹或分组、保留匹配项并支持撤销"
+  },
+  "whatsNewDone": {
+    "message": "知道了"
+  },
+  "sortScopeLegend": {
+    "message": "整理范围"
+  },
+  "sortScopeCurrent": {
+    "message": "仅当前分组（$1）"
+  },
+  "sortScopeAll": {
+    "message": "全部个人分组"
+  },
+  "sortHeadingAll": {
+    "message": "整理全部分组"
+  },
+  "sortAllExisting": {
+    "message": "按现有分组重新归类"
+  },
+  "sortAllFresh": {
+    "message": "按标准类别全新重排"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial 可以把全部个人分组中的 $1 重新归类。为此，它会把这些网站的域名（如 example.com）和标题，以及目标分组名称与示例域名，发送到 nexuscortex.dev，再由美国的 AI 服务 TypeSafe 给出建议。团队分组不会参与。我们不保存这些内容。你确认之前，不会移动任何网站。"
+  },
+  "sortLimitNote": {
+    "message": "单次最多整理前 500 个网站。"
+  },
+  "sortRemoveEmpty": {
+    "message": "同时移除搬空的 $1（$2）"
+  },
+  "sortFromGroup": {
+    "message": "来自 $1"
   }
 }

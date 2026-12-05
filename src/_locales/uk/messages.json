@@ -511,7 +511,7 @@
     "message": "Ця копія більше недоступна."
   },
   "unlockPitch": {
-    "message": "Сортуйте сайти групи за допомогою ШІ у відповідні групи, створюйте команди для спільних груп із колегами та підтримуйте розвиток Tabdial."
+    "message": "Відкрийте Tabdial Pro для ШІ-сортування, очищення бібліотеки, Просторів, збережених сесій, оформлення груп і команд та підтримки розробки."
   },
   "unlockTerms": {
     "message": "Один раз $$9, без підписки. Не сподобалося? Напишіть нам протягом 30 днів — повернемо гроші повністю."
@@ -1844,5 +1844,311 @@
   },
   "showAddTile": {
     "message": "Показувати плитку «Додати сайт»"
+  },
+  "catAI": {
+    "message": "ШІ"
+  },
+  "catDesign": {
+    "message": "Дизайн"
+  },
+  "catMusic": {
+    "message": "Музика"
+  },
+  "catGames": {
+    "message": "Ігри"
+  },
+  "catLearning": {
+    "message": "Навчання"
+  },
+  "catTools": {
+    "message": "Інструменти"
+  },
+  "catTravel": {
+    "message": "Подорожі"
+  },
+  "catLife": {
+    "message": "Життя"
+  },
+  "sortTargetLegend": {
+    "message": "Впорядкувати у"
+  },
+  "sortIntoFolders": {
+    "message": "Папки в цій групі"
+  },
+  "sortIntoGroups": {
+    "message": "Інші групи"
+  },
+  "sortMakeGroups": {
+    "message": "Нові групи"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial може впорядкувати $1 у групі «$2» по папках. Для цього він надсилає адреси сайтів (як-от example.com) і їхні назви, а також назви папок цієї групи з кількома їхніми сайтами на nexuscortex.dev, який звертається до ШІ-сервісу TypeSafe у США. Ми нічого з цього не зберігаємо. Нічого не переміститься, доки ви не підтвердите."
+  },
+  "sortAllowNewFolders": {
+    "message": "Пропонувати нові папки, якщо жодна не підходить"
+  },
+  "sortReviewFolders": {
+    "message": "Ці сайти підходять до зазначених папок. Зніміть позначку з тих, які хочете залишити зовні."
+  },
+  "sortNothingFolders": {
+    "message": "Немає пропозицій: жоден із цих сайтів явно не підходить до папки."
+  },
+  "sortSelectAll": {
+    "message": "Вибрати все ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Призначення для $1"
+  },
+  "sortNewBadge": {
+    "message": "Нове: $1"
+  },
+  "sortRenameNew": {
+    "message": "Назви нових груп або папок"
+  },
+  "sortApplied": {
+    "message": "Переміщено: $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Переміщено: $1 (пропущено $2, які вже там)."
+  },
+  "sortAllSkipped": {
+    "message": "Пропущено $1 — уже є в місці призначення."
+  },
+  "proFeatureSort": {
+    "message": "ШІ-впорядкування — розкладайте сайти по групах або папках"
+  },
+  "proFeatureCleanup": {
+    "message": "Очищення — видалення дублікатів, чищення назв і перевірка битих посилань"
+  },
+  "proFeatureSpaces": {
+    "message": "Простори — розділяйте роботу й особисте з перемиканням за розкладом"
+  },
+  "proFeatureSessions": {
+    "message": "Збережені сесії — зберігайте відкриті вкладки й відкривайте в один клік"
+  },
+  "proFeatureLook": {
+    "message": "Фон для кожної групи та власний CSS — налаштуйте вигляд будь-якої групи"
+  },
+  "proFeatureTeams": {
+    "message": "Команди — діліться зашифрованими групами з колегами"
+  },
+  "cleanupTitle": {
+    "message": "Очищення бібліотеки"
+  },
+  "cleanupOpen": {
+    "message": "Перевірити бібліотеку"
+  },
+  "cleanupIntro": {
+    "message": "Знайдіть дублікати між групами, скоротіть довгі назви або перевірте неробочі посилання. Перевірка безкоштовна; застосування доступне після розблокування."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Дублікати"
+  },
+  "cleanupTabTitles": {
+    "message": "Назви"
+  },
+  "cleanupTabLinks": {
+    "message": "Биті посилання"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Дублікатів між групами не знайдено."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Усі назви сайтів уже виглядають охайно."
+  },
+  "cleanupKeepIn": {
+    "message": "Залишити в «$1»"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Видалити дублікати"
+  },
+  "cleanupApplyTitles": {
+    "message": "Оновити назви"
+  },
+  "cleanupCheckLinks": {
+    "message": "Перевірити посилання"
+  },
+  "cleanupStopCheck": {
+    "message": "Зупинити"
+  },
+  "cleanupChecking": {
+    "message": "Перевірка $1 із $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Перевіряє кожен сайт напряму з браузера без cookie. На nexuscortex.dev нічого не надсилається."
+  },
+  "cleanupNoBroken": {
+    "message": "Перевірено $1 — битих посилань не знайдено."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Видалити биті"
+  },
+  "cleanupRemoved": {
+    "message": "Видалено: $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Оновлено: $1."
+  },
+  "cleanupImportSort": {
+    "message": "Впорядкувати з ШІ"
+  },
+  "spacesTitle": {
+    "message": "Простори"
+  },
+  "spacesHint": {
+    "message": "Перемикайтеся між робочим і особистим набором груп, темою, фоном, макетом і розкладом."
+  },
+  "spaceAll": {
+    "message": "Усі групи"
+  },
+  "spaceNew": {
+    "message": "Новий простір"
+  },
+  "spaceName": {
+    "message": "Назва простору"
+  },
+  "spaceGroups": {
+    "message": "Групи в цьому просторі"
+  },
+  "spaceSchedule": {
+    "message": "Автоперемикання"
+  },
+  "spaceScheduleDays": {
+    "message": "Дні"
+  },
+  "spaceScheduleFrom": {
+    "message": "З"
+  },
+  "spaceScheduleTo": {
+    "message": "До"
+  },
+  "spaceDelete": {
+    "message": "Видалити простір"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Безкоштовно доступний 1 простір. Відкрийте Pro для до 10 просторів і розкладу."
+  },
+  "sessionsTitle": {
+    "message": "Збережені сесії"
+  },
+  "sessionSave": {
+    "message": "Зберегти сесію"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Назва сесії"
+  },
+  "sessionOpen": {
+    "message": "Відкрити"
+  },
+  "sessionEmpty": {
+    "message": "Збережіть відкриті вкладки як багаторазову сесію."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Збережені сесії доступні після розблокування."
+  },
+  "groupLookTitle": {
+    "message": "Вигляд групи"
+  },
+  "groupLookInherit": {
+    "message": "Як у загальних налаштуваннях"
+  },
+  "groupLookClear": {
+    "message": "Скинути до загальних"
+  },
+  "customCssTitle": {
+    "message": "Власний CSS"
+  },
+  "customCssHint": {
+    "message": "Налаштовуйте кольори, відступи та шрифти локально. Зовнішні @import і http(s)-посилання видаляються задля приватності."
+  },
+  "customCssClear": {
+    "message": "Очистити CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Ця функція доступна після розблокування."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro активовано"
+  },
+  "proUnlockedNote": {
+    "message": "Усі 6 функцій Pro активні в цьому браузері. Переходьте до будь-якої нижче."
+  },
+  "proActionTry": {
+    "message": "Спробувати"
+  },
+  "proActionScan": {
+    "message": "Перевірити"
+  },
+  "proActionPreview": {
+    "message": "Попередній перегляд"
+  },
+  "proActionOpen": {
+    "message": "Відкрити"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "До очищення: $1"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Автоперемикання за розкладом доступне в Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Лише попередній перегляд — відкрийте Pro, щоб зберегти назавжди."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Після дозволу тут також можна зберігати й відкривати сесії вкладок."
+  },
+  "whatsNewTip": {
+    "message": "Оновлення Tabdial: Простори, очищення бібліотеки, сесії вкладок та оформлення груп."
+  },
+  "whatsNewOpen": {
+    "message": "Що нового"
+  },
+  "whatsNewTitle": {
+    "message": "Що нового в Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Усе безкоштовне залишається безкоштовним. Ось новинки — спробуйте зараз:"
+  },
+  "whatsNewSort": {
+    "message": "Розумніше ШІ-сортування — сортує у папки або групи, зберігає доречне та підтримує скасування"
+  },
+  "whatsNewDone": {
+    "message": "Зрозуміло"
+  },
+  "sortScopeLegend": {
+    "message": "Область"
+  },
+  "sortScopeCurrent": {
+    "message": "Поточна група ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Усі особисті групи"
+  },
+  "sortHeadingAll": {
+    "message": "Сортувати всі групи"
+  },
+  "sortAllExisting": {
+    "message": "Перерозподілити між наявними групами"
+  },
+  "sortAllFresh": {
+    "message": "Перезібрати за стандартними категоріями"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial може перерозподілити $1 між усіма вашими особистими групами. Для цього домени сайтів (як-от example.com), заголовки та назви цільових груп із прикладами надсилаються на nexuscortex.dev, який звертається до ШІ-сервісу TypeSafe у США. Командні групи виключено. Ми нічого не зберігаємо, і нічого не переміщується до вашого підтвердження."
+  },
+  "sortLimitNote": {
+    "message": "За один запуск сортуються лише перші 500 сайтів."
+  },
+  "sortRemoveEmpty": {
+    "message": "Також видалити спорожнілі $1 ($2)"
+  },
+  "sortFromGroup": {
+    "message": "із «$1»"
   }
 }

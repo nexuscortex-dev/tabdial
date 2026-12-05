@@ -499,7 +499,7 @@
     "message": "สำเนานั้นไม่มีแล้ว"
   },
   "unlockPitch": {
-    "message": "ใช้ AI จัดเว็บไซต์ในกลุ่มไปยังกลุ่มที่เหมาะสม สร้างทีมเพื่อแชร์กลุ่มกับเพื่อนร่วมงาน และสนับสนุนการพัฒนา Tabdial"
+    "message": "ปลดล็อก Tabdial Pro เพื่อใช้การจัดเรียงด้วย AI, ล้างคลังเว็บไซต์, สเปซ, เซสชันที่บันทึกไว้, รูปแบบเฉพาะกลุ่ม และทีม พร้อมสนับสนุนการพัฒนา"
   },
   "unlockTerms": {
     "message": "จ่ายครั้งเดียว $$9 ไม่มีการสมัครสมาชิก ไม่พอใจใช่ไหม อีเมลหาเราภายใน 30 วันเพื่อรับเงินคืนเต็มจำนวน"
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "แสดงช่อง “เพิ่มเว็บไซต์”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "ออกแบบ"
+  },
+  "catMusic": {
+    "message": "เพลง"
+  },
+  "catGames": {
+    "message": "เกม"
+  },
+  "catLearning": {
+    "message": "การเรียนรู้"
+  },
+  "catTools": {
+    "message": "เครื่องมือ"
+  },
+  "catTravel": {
+    "message": "ท่องเที่ยว"
+  },
+  "catLife": {
+    "message": "ไลฟ์สไตล์"
+  },
+  "sortTargetLegend": {
+    "message": "จัดระเบียบลงใน"
+  },
+  "sortIntoFolders": {
+    "message": "โฟลเดอร์ในกลุ่มนี้"
+  },
+  "sortIntoGroups": {
+    "message": "กลุ่มอื่น"
+  },
+  "sortMakeGroups": {
+    "message": "สร้างกลุ่มใหม่"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial สามารถจัดระเบียบ $1 ใน \"$2\" ลงในโฟลเดอร์ได้ โดยจะส่งชื่อเว็บไซต์ (เช่น example.com) และชื่อเรื่อง รวมถึงชื่อโฟลเดอร์ในกลุ่มนี้พร้อมตัวอย่างเว็บไซต์บางส่วนไปยัง nexuscortex.dev ซึ่งจะสอบถามบริการ AI ชื่อ TypeSafe ในสหรัฐอเมริกา เราไม่เก็บข้อมูลใดๆ ไว้ และจะไม่ย้ายอะไรจนกว่าคุณจะยืนยัน"
+  },
+  "sortAllowNewFolders": {
+    "message": "แนะนำโฟลเดอร์ใหม่เมื่อไม่มีโฟลเดอร์ที่เหมาะ"
+  },
+  "sortReviewFolders": {
+    "message": "เว็บไซต์เหล่านี้เหมาะกับโฟลเดอร์ต่อไปนี้ ยกเลิกการเลือกรายการที่ไม่ต้องการย้าย"
+  },
+  "sortNothingFolders": {
+    "message": "ไม่มีคำแนะนำ: ไม่มีเว็บไซต์ใดที่เหมาะกับโฟลเดอร์อย่างชัดเจน"
+  },
+  "sortSelectAll": {
+    "message": "เลือกทั้งหมด ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "ปลายทางสำหรับ $1"
+  },
+  "sortNewBadge": {
+    "message": "ใหม่: $1"
+  },
+  "sortRenameNew": {
+    "message": "ตั้งชื่อกลุ่มหรือโฟลเดอร์ใหม่"
+  },
+  "sortApplied": {
+    "message": "ย้าย $1 แล้ว"
+  },
+  "sortAppliedSkipped": {
+    "message": "ย้าย $1 แล้ว (ข้าม $2 ที่มีอยู่แล้ว)"
+  },
+  "sortAllSkipped": {
+    "message": "ข้าม $1 เนื่องจากมีอยู่ในปลายทางแล้ว"
+  },
+  "proFeatureSort": {
+    "message": "จัดระเบียบด้วย AI — จัดเว็บไซต์ลงกลุ่มหรือโฟลเดอร์ที่เหมาะสม"
+  },
+  "proFeatureCleanup": {
+    "message": "ทำความสะอาดคลัง — ลบรายการซ้ำ ปรับชื่อให้กระชับ และตรวจลิงก์เสีย"
+  },
+  "proFeatureSpaces": {
+    "message": "พื้นที่ใช้งาน — แยกชุดงานและส่วนตัวพร้อมสลับอัตโนมัติตามเวลา"
+  },
+  "proFeatureSessions": {
+    "message": "เซสชันที่บันทึก — บันทึกแท็บที่เปิดอยู่และเปิดซ้ำได้ในคลิกเดียว"
+  },
+  "proFeatureLook": {
+    "message": "พื้นหลังแยกตามกลุ่มและ CSS กำหนดเอง — ปรับแต่งสไตล์ได้ทุกกลุ่ม"
+  },
+  "proFeatureTeams": {
+    "message": "ทีม — แชร์กลุ่มเว็บไซต์ที่เข้ารหัสกับเพื่อนร่วมงาน"
+  },
+  "cleanupTitle": {
+    "message": "ทำความสะอาดคลัง"
+  },
+  "cleanupOpen": {
+    "message": "ตรวจสอบคลัง"
+  },
+  "cleanupIntro": {
+    "message": "ค้นหาเว็บไซต์ซ้ำข้ามกลุ่ม ปรับชื่อที่ยาวเกินไป หรือตรวจลิงก์เสีย สแกนดูได้ฟรี ส่วนการนำไปใช้ต้องปลดล็อก"
+  },
+  "cleanupTabDuplicates": {
+    "message": "รายการซ้ำ"
+  },
+  "cleanupTabTitles": {
+    "message": "ปรับชื่อ"
+  },
+  "cleanupTabLinks": {
+    "message": "ลิงก์เสีย"
+  },
+  "cleanupNoDuplicates": {
+    "message": "ไม่พบเว็บไซต์ซ้ำข้ามกลุ่มของคุณ"
+  },
+  "cleanupNoMessyTitles": {
+    "message": "ชื่อเว็บไซต์ทั้งหมดเรียบร้อยดีอยู่แล้ว"
+  },
+  "cleanupKeepIn": {
+    "message": "เก็บไว้ใน \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "ลบรายการซ้ำ"
+  },
+  "cleanupApplyTitles": {
+    "message": "อัปเดตชื่อ"
+  },
+  "cleanupCheckLinks": {
+    "message": "ตรวจสอบลิงก์"
+  },
+  "cleanupStopCheck": {
+    "message": "หยุด"
+  },
+  "cleanupChecking": {
+    "message": "กำลังตรวจ $1 จาก $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "ตรวจแต่ละเว็บไซต์ตรงจากเบราว์เซอร์ของคุณโดยไม่ใช้คุกกี้ ไม่มีการส่งข้อมูลไป nexuscortex.dev"
+  },
+  "cleanupNoBroken": {
+    "message": "ตรวจแล้ว $1 — ไม่พบลิงก์เสีย"
+  },
+  "cleanupRemoveBroken": {
+    "message": "ลบลิงก์เสีย"
+  },
+  "cleanupRemoved": {
+    "message": "ลบ $1 แล้ว"
+  },
+  "cleanupUpdatedTitles": {
+    "message": "อัปเดตชื่อ $1 แล้ว"
+  },
+  "cleanupImportSort": {
+    "message": "จัดระเบียบด้วย AI"
+  },
+  "spacesTitle": {
+    "message": "พื้นที่ใช้งาน"
+  },
+  "spacesHint": {
+    "message": "สลับระหว่างชุดงานและส่วนตัวที่มีกลุ่ม ธีม พื้นหลัง เลย์เอาต์ และเวลาสลับแยกกัน"
+  },
+  "spaceAll": {
+    "message": "ทุกกลุ่ม"
+  },
+  "spaceNew": {
+    "message": "พื้นที่ใหม่"
+  },
+  "spaceName": {
+    "message": "ชื่อพื้นที่"
+  },
+  "spaceGroups": {
+    "message": "กลุ่มในพื้นที่นี้"
+  },
+  "spaceSchedule": {
+    "message": "สลับอัตโนมัติตามเวลา"
+  },
+  "spaceScheduleDays": {
+    "message": "วัน"
+  },
+  "spaceScheduleFrom": {
+    "message": "ตั้งแต่"
+  },
+  "spaceScheduleTo": {
+    "message": "ถึง"
+  },
+  "spaceDelete": {
+    "message": "ลบพื้นที่"
+  },
+  "spaceNeedsUnlock": {
+    "message": "แบบฟรีใช้ได้ 1 สเปซ ปลดล็อก Pro เพื่อสร้างได้สูงสุด 10 สเปซและตั้งเวลาสลับอัตโนมัติ"
+  },
+  "sessionsTitle": {
+    "message": "เซสชันที่บันทึก"
+  },
+  "sessionSave": {
+    "message": "บันทึกเป็นเซสชัน"
+  },
+  "sessionNamePlaceholder": {
+    "message": "ชื่อเซสชัน"
+  },
+  "sessionOpen": {
+    "message": "เปิด"
+  },
+  "sessionEmpty": {
+    "message": "บันทึกแท็บที่เปิดอยู่เป็นเซสชันไว้เปิดซ้ำได้ทุกเมื่อ"
+  },
+  "sessionNeedsUnlock": {
+    "message": "เซสชันที่บันทึกต้องปลดล็อกก่อน"
+  },
+  "groupLookTitle": {
+    "message": "รูปลักษณ์ของกลุ่ม"
+  },
+  "groupLookInherit": {
+    "message": "ใช้ค่าส่วนกลาง"
+  },
+  "groupLookClear": {
+    "message": "รีเซ็ตเป็นค่าส่วนกลาง"
+  },
+  "customCssTitle": {
+    "message": "CSS กำหนดเอง"
+  },
+  "customCssHint": {
+    "message": "ปรับสี ระยะห่าง หรือฟอนต์ในเครื่อง ระบบจะตัด @import และลิงก์ http(s) ภายนอกออกเพื่อความเป็นส่วนตัว"
+  },
+  "customCssClear": {
+    "message": "ล้าง CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "ฟีเจอร์นี้ต้องปลดล็อกก่อน"
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "ปลดล็อก Tabdial Pro แล้ว"
+  },
+  "proUnlockedNote": {
+    "message": "เปิดใช้งานฟีเจอร์ Pro ทั้ง 6 อย่างในเบราว์เซอร์นี้แล้ว กดเปิดใช้งานด้านล่างได้เลย"
+  },
+  "proActionTry": {
+    "message": "ลองใช้ฟรี"
+  },
+  "proActionScan": {
+    "message": "สแกนฟรี"
+  },
+  "proActionPreview": {
+    "message": "ดูตัวอย่าง"
+  },
+  "proActionOpen": {
+    "message": "เปิด"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "พบ $1 รายการที่ควรจัดการ"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "การตั้งเวลาสลับอัตโนมัติเป็นฟีเจอร์ของ Tabdial Pro"
+  },
+  "previewOnlyHint": {
+    "message": "แสดงตัวอย่างชั่วคราวเท่านั้น — ปลดล็อก Pro เพื่อบันทึกถาวร"
+  },
+  "tabsSessionAllowHint": {
+    "message": "เมื่ออนุญาตแล้ว คุณยังสามารถบันทึกและเปิดเซสชันแท็บซ้ำได้ที่นี่"
+  },
+  "whatsNewTip": {
+    "message": "อัปเดต Tabdial แล้ว: เพิ่มสเปซ, ล้างคลังเว็บไซต์, เซสชันที่บันทึกไว้ และรูปแบบเฉพาะกลุ่ม"
+  },
+  "whatsNewOpen": {
+    "message": "ดูฟีเจอร์ใหม่"
+  },
+  "whatsNewTitle": {
+    "message": "มีอะไรใหม่ใน Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "ฟีเจอร์ฟรีเดิมยังคงใช้ฟรีทั้งหมด นี่คือสิ่งใหม่ที่ลองใช้ได้ทันที:"
+  },
+  "whatsNewSort": {
+    "message": "AI จัดเรียงฉลาดขึ้น — จัดลงโฟลเดอร์หรือกลุ่ม คงเว็บที่อยู่ถูกที่ไว้ และเลิกทำได้"
+  },
+  "whatsNewDone": {
+    "message": "รับทราบ"
+  },
+  "sortScopeLegend": {
+    "message": "ขอบเขต"
+  },
+  "sortScopeCurrent": {
+    "message": "เฉพาะกลุ่มปัจจุบัน ($1)"
+  },
+  "sortScopeAll": {
+    "message": "ทุกกลุ่มส่วนตัว"
+  },
+  "sortHeadingAll": {
+    "message": "จัดเรียงทุกกลุ่ม"
+  },
+  "sortAllExisting": {
+    "message": "จัดใหม่เข้ากลุ่มที่มีอยู่"
+  },
+  "sortAllFresh": {
+    "message": "จัดกลุ่มใหม่ตามหมวดหมู่มาตรฐาน"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial สามารถจัดเรียง $1 ใหม่ในทุกกลุ่มส่วนตัวของคุณ โดยจะส่งชื่อโดเมน (เช่น example.com) ชื่อเว็บ และชื่อกลุ่มเป้าหมายพร้อมตัวอย่างไปยัง nexuscortex.dev ซึ่งสอบถามบริการ AI ของ TypeSafe ในสหรัฐฯ กลุ่มทีมจะไม่ถูกรวมไว้ เราไม่เก็บข้อมูลใดๆ และจะไม่ย้ายอะไรจนกว่าคุณจะยืนยัน"
+  },
+  "sortLimitNote": {
+    "message": "จัดเรียงได้สูงสุด 500 เว็บไซต์แรกต่อครั้ง"
+  },
+  "sortRemoveEmpty": {
+    "message": "ลบ $1 ที่ว่างเปล่าออกด้วย ($2)"
+  },
+  "sortFromGroup": {
+    "message": "จาก $1"
   }
 }

@@ -511,7 +511,7 @@
     "message": "Ta kopia nie jest już dostępna."
   },
   "unlockPitch": {
-    "message": "Porządkuj strony w grupie za pomocą AI, przenosząc je do odpowiednich grup, twórz zespoły do udostępniania grup współpracownikom i wspieraj rozwój Tabdial."
+    "message": "Odblokuj Tabdial Pro dla sortowania AI, czyszczenia biblioteki, Przestrzeni, zapisanych sesji, własnego wyglądu i zespołów oraz wesprzyj rozwój."
   },
   "unlockTerms": {
     "message": "Jednorazowo $$9, bez abonamentu. Nie jesteś zadowolony? Napisz do nas w ciągu 30 dni, a zwrócimy całą kwotę."
@@ -1844,5 +1844,311 @@
   },
   "showAddTile": {
     "message": "Pokaż kafelek „Dodaj stronę”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Projektowanie"
+  },
+  "catMusic": {
+    "message": "Muzyka"
+  },
+  "catGames": {
+    "message": "Gry"
+  },
+  "catLearning": {
+    "message": "Nauka"
+  },
+  "catTools": {
+    "message": "Narzędzia"
+  },
+  "catTravel": {
+    "message": "Podróże"
+  },
+  "catLife": {
+    "message": "Styl życia"
+  },
+  "sortTargetLegend": {
+    "message": "Uporządkuj w"
+  },
+  "sortIntoFolders": {
+    "message": "Folderach w tej grupie"
+  },
+  "sortIntoGroups": {
+    "message": "Innych grupach"
+  },
+  "sortMakeGroups": {
+    "message": "Nowych grupach"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial może uporządkować $1 w grupie „$2” w foldery. W tym celu wysyła nazwy stron (np. example.com) i ich tytuły oraz nazwy folderów w tej grupie z kilkoma ich stronami do nexuscortex.dev, które pyta usługę AI TypeSafe w USA. Niczego z tego nie przechowujemy. Nic nie zostanie przeniesione, dopóki nie potwierdzisz."
+  },
+  "sortAllowNewFolders": {
+    "message": "Proponuj nowe foldery, gdy żaden nie pasuje"
+  },
+  "sortReviewFolders": {
+    "message": "Te strony pasują do poniższych folderów. Odznacz te, które chcesz zostawić poza nimi."
+  },
+  "sortNothingFolders": {
+    "message": "Brak propozycji: żadna z tych stron nie pasuje wyraźnie do folderu."
+  },
+  "sortSelectAll": {
+    "message": "Zaznacz wszystko ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Cel dla $1"
+  },
+  "sortNewBadge": {
+    "message": "Nowe: $1"
+  },
+  "sortRenameNew": {
+    "message": "Nazwij nowe grupy lub foldery"
+  },
+  "sortApplied": {
+    "message": "Przeniesiono: $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Przeniesiono: $1 (pominięto $2 już istniejących)."
+  },
+  "sortAllSkipped": {
+    "message": "Pominięto $1, które już są w docelowym miejscu."
+  },
+  "proFeatureSort": {
+    "message": "Sortowanie AI — porządkuj strony w grupach lub folderach"
+  },
+  "proFeatureCleanup": {
+    "message": "Porządki — usuwaj duplikaty, skracaj tytuły i sprawdzaj niedziałające linki"
+  },
+  "proFeatureSpaces": {
+    "message": "Przestrzenie — oddziel pracę od spraw prywatnych z harmonogramem"
+  },
+  "proFeatureSessions": {
+    "message": "Zapisane sesje — zapisuj otwarte karty i otwieraj jednym kliknięciem"
+  },
+  "proFeatureLook": {
+    "message": "Tła dla grup i własny CSS — dostosuj wygląd każdej grupy"
+  },
+  "proFeatureTeams": {
+    "message": "Zespoły — udostępniaj zaszyfrowane grupy współpracownikom"
+  },
+  "cleanupTitle": {
+    "message": "Porządkowanie biblioteki"
+  },
+  "cleanupOpen": {
+    "message": "Sprawdź bibliotekę"
+  },
+  "cleanupIntro": {
+    "message": "Znajdź duplikaty między grupami, skróć długie tytuły lub sprawdź niedziałające linki. Skanowanie jest darmowe; zastosowanie zmian wymaga odblokowania."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplikaty"
+  },
+  "cleanupTabTitles": {
+    "message": "Tytuły"
+  },
+  "cleanupTabLinks": {
+    "message": "Martwe linki"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Nie znaleziono duplikatów między grupami."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Wszystkie tytuły stron wyglądają już czysto."
+  },
+  "cleanupKeepIn": {
+    "message": "Zachowaj w „$1”"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Usuń duplikaty"
+  },
+  "cleanupApplyTitles": {
+    "message": "Zaktualizuj tytuły"
+  },
+  "cleanupCheckLinks": {
+    "message": "Sprawdź linki"
+  },
+  "cleanupStopCheck": {
+    "message": "Zatrzymaj"
+  },
+  "cleanupChecking": {
+    "message": "Sprawdzanie $1 z $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Sprawdza każdą stronę bezpośrednio z przeglądarki bez plików cookie. Nic nie trafia na nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "Sprawdzono $1 — nie znaleziono martwych linków."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Usuń niedziałające"
+  },
+  "cleanupRemoved": {
+    "message": "Usunięto: $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Zaktualizowano: $1."
+  },
+  "cleanupImportSort": {
+    "message": "Uporządkuj z AI"
+  },
+  "spacesTitle": {
+    "message": "Przestrzenie"
+  },
+  "spacesHint": {
+    "message": "Przełączaj między pracą a prywatnymi ustawieniami z własnymi grupami, motywem, tłem, układem i harmonogramem."
+  },
+  "spaceAll": {
+    "message": "Wszystkie grupy"
+  },
+  "spaceNew": {
+    "message": "Nowa przestrzeń"
+  },
+  "spaceName": {
+    "message": "Nazwa przestrzeni"
+  },
+  "spaceGroups": {
+    "message": "Grupy w tej przestrzeni"
+  },
+  "spaceSchedule": {
+    "message": "Automatyczne przełączanie"
+  },
+  "spaceScheduleDays": {
+    "message": "Dni"
+  },
+  "spaceScheduleFrom": {
+    "message": "Od"
+  },
+  "spaceScheduleTo": {
+    "message": "Do"
+  },
+  "spaceDelete": {
+    "message": "Usuń przestrzeń"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Darmowa wersja obejmuje 1 przestrzeń. Odblokuj Pro dla maks. 10 przestrzeni i harmonogramów."
+  },
+  "sessionsTitle": {
+    "message": "Zapisane sesje"
+  },
+  "sessionSave": {
+    "message": "Zapisz jako sesję"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Nazwa sesji"
+  },
+  "sessionOpen": {
+    "message": "Otwórz"
+  },
+  "sessionEmpty": {
+    "message": "Zapisz otwarte karty jako sesję wielokrotnego użytku."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Zapisane sesje są dostępne po odblokowaniu."
+  },
+  "groupLookTitle": {
+    "message": "Wygląd grupy"
+  },
+  "groupLookInherit": {
+    "message": "Użyj ustawienia globalnego"
+  },
+  "groupLookClear": {
+    "message": "Przywróć globalne"
+  },
+  "customCssTitle": {
+    "message": "Własny CSS"
+  },
+  "customCssHint": {
+    "message": "Dostosuj lokalnie kolory, odstępy lub czcionki. Zewnętrzne @import i adresy http(s) są usuwane dla prywatności."
+  },
+  "customCssClear": {
+    "message": "Wyczyść CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Ta funkcja jest dostępna po odblokowaniu."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro jest odblokowany"
+  },
+  "proUnlockedNote": {
+    "message": "Wszystkie 6 funkcji Pro działa w tej przeglądarce. Przejdź do nich poniżej."
+  },
+  "proActionTry": {
+    "message": "Wypróbuj"
+  },
+  "proActionScan": {
+    "message": "Skanuj za darmo"
+  },
+  "proActionPreview": {
+    "message": "Podgląd"
+  },
+  "proActionOpen": {
+    "message": "Otwórz"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 do uporządkowania"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Automatyczne przełączanie według harmonogramu należy do Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Tylko podgląd na żywo — odblokuj Pro, aby zapisać na stałe."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Po zezwoleniu możesz tu też zapisywać i otwierać sesje kart."
+  },
+  "whatsNewTip": {
+    "message": "Aktualizacja Tabdial: Przestrzenie, czyszczenie biblioteki, zapisane sesje i wygląd grup."
+  },
+  "whatsNewOpen": {
+    "message": "Zobacz nowości"
+  },
+  "whatsNewTitle": {
+    "message": "Nowości w Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Wszystko, co darmowe, pozostaje darmowe. Oto nowości — wypróbuj od razu:"
+  },
+  "whatsNewSort": {
+    "message": "Mądrzejsze sortowanie AI — porządkuje w foldery lub grupy, zachowuje pasujące i pozwala cofnąć"
+  },
+  "whatsNewDone": {
+    "message": "Rozumiem"
+  },
+  "sortScopeLegend": {
+    "message": "Zakres"
+  },
+  "sortScopeCurrent": {
+    "message": "Bieżąca grupa ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Wszystkie grupy osobiste"
+  },
+  "sortHeadingAll": {
+    "message": "Sortuj wszystkie grupy"
+  },
+  "sortAllExisting": {
+    "message": "Przypisz ponownie do istniejących grup"
+  },
+  "sortAllFresh": {
+    "message": "Odbuduj według standardowych kategorii"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial może ponownie przypisać $1 między wszystkimi grupami osobistymi. Wysyła domeny (np. example.com), tytuły oraz nazwy grup docelowych z przykładowymi stronami do nexuscortex.dev, który pyta usługę AI TypeSafe w USA. Grupy zespołowe są wykluczone. Nic nie jest zapisywane i nic się nie przenosi przed potwierdzeniem."
+  },
+  "sortLimitNote": {
+    "message": "Jednorazowo sortowanych jest maksymalnie 500 pierwszych stron."
+  },
+  "sortRemoveEmpty": {
+    "message": "Usuń też puste $1 ($2)"
+  },
+  "sortFromGroup": {
+    "message": "z $1"
   }
 }

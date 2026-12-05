@@ -499,7 +499,7 @@
     "message": "Tämä kopio ei ole enää saatavilla."
   },
   "unlockPitch": {
-    "message": "Lajittele ryhmän sivustot oikeisiin ryhmiin tekoälyn avulla, luo tiimejä ryhmien jakamiseen kollegoiden kanssa ja tue Tabdialin kehitystä."
+    "message": "Avaa Tabdial Pro käyttääksesi tekoälylajittelua, kirjaston siivousta, Tiloja, tallennettuja istuntoja, omaa ulkoasua ja tiimejä sekä tukeaksesi kehitystä."
   },
   "unlockTerms": {
     "message": "Kertamaksu $$9, ei tilausta. Etkö ole tyytyväinen? Lähetä meille sähköpostia 30 päivän kuluessa, niin palautamme koko summan."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Näytä ”Lisää sivusto” -ruutu"
+  },
+  "catAI": {
+    "message": "Tekoäly"
+  },
+  "catDesign": {
+    "message": "Muotoilu"
+  },
+  "catMusic": {
+    "message": "Musiikki"
+  },
+  "catGames": {
+    "message": "Pelit"
+  },
+  "catLearning": {
+    "message": "Oppiminen"
+  },
+  "catTools": {
+    "message": "Työkalut"
+  },
+  "catTravel": {
+    "message": "Matkailu"
+  },
+  "catLife": {
+    "message": "Arki"
+  },
+  "sortTargetLegend": {
+    "message": "Järjestä kohteeseen"
+  },
+  "sortIntoFolders": {
+    "message": "Tämän ryhmän kansiot"
+  },
+  "sortIntoGroups": {
+    "message": "Muut ryhmät"
+  },
+  "sortMakeGroups": {
+    "message": "Uudet ryhmät"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial voi järjestää ryhmän \"$2\" $1 kansioihin. Tätä varten se lähettää sivustojen nimet (kuten example.com) ja otsikot sekä tämän ryhmän kansioiden nimet ja muutaman niiden sivuston nexuscortex.dev-palveluun, joka kysyy yhdysvaltalaiselta TypeSafe-tekoälypalvelulta. Emme tallenna tietoja. Mitään ei siirretä ennen vahvistustasi."
+  },
+  "sortAllowNewFolders": {
+    "message": "Ehdota uusia kansioita, jos sopivaa ei löydy"
+  },
+  "sortReviewFolders": {
+    "message": "Nämä sivustot sopivat seuraaviin kansioihin. Poista valinta niistä, joita et halua siirtää."
+  },
+  "sortNothingFolders": {
+    "message": "Ei ehdotuksia: mikään näistä sivustoista ei sovi selvästi kansioon."
+  },
+  "sortSelectAll": {
+    "message": "Valitse kaikki ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Kohde sivustolle $1"
+  },
+  "sortNewBadge": {
+    "message": "Uusi: $1"
+  },
+  "sortRenameNew": {
+    "message": "Nimeä uudet ryhmät tai kansiot"
+  },
+  "sortApplied": {
+    "message": "Siirrettiin $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Siirrettiin $1 ($2 oli jo kohteessa)."
+  },
+  "sortAllSkipped": {
+    "message": "Ohitettiin $1, jotka olivat jo kohteessa."
+  },
+  "proFeatureSort": {
+    "message": "Tekoälylajittelu — järjestä sivustot ryhmiin tai kansioihin"
+  },
+  "proFeatureCleanup": {
+    "message": "Siivous — poista kaksoiskappaleet, siisti otsikot ja tarkista rikkinäiset linkit"
+  },
+  "proFeatureSpaces": {
+    "message": "Tilat — erota työ ja vapaa-aika ajastetulla vaihdolla"
+  },
+  "proFeatureSessions": {
+    "message": "Tallennetut istunnot — tallenna avoimet välilehdet ja avaa yhdellä klikkauksella"
+  },
+  "proFeatureLook": {
+    "message": "Ryhmäkohtaiset taustat ja oma CSS — muokkaa jokaisen ryhmän ilme"
+  },
+  "proFeatureTeams": {
+    "message": "Tiimit — jaa salatut sivustoryhmät kollegoille"
+  },
+  "cleanupTitle": {
+    "message": "Kirjaston siivous"
+  },
+  "cleanupOpen": {
+    "message": "Tarkista kirjasto"
+  },
+  "cleanupIntro": {
+    "message": "Etsi kaksoiskappaleet ryhmien väliltä, siisti pitkät otsikot tai tarkista rikkinäiset linkit. Tarkistus on ilmainen; muutosten teko sisältyy avaukseen."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Kaksoiskappaleet"
+  },
+  "cleanupTabTitles": {
+    "message": "Otsikot"
+  },
+  "cleanupTabLinks": {
+    "message": "Rikkinäiset linkit"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Kaksoiskappaleita ei löytynyt ryhmistäsi."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Kaikki sivustojen otsikot näyttävät jo siisteiltä."
+  },
+  "cleanupKeepIn": {
+    "message": "Säilytä ryhmässä \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "Poista kaksoiskappaleet"
+  },
+  "cleanupApplyTitles": {
+    "message": "Päivitä otsikot"
+  },
+  "cleanupCheckLinks": {
+    "message": "Tarkista linkit"
+  },
+  "cleanupStopCheck": {
+    "message": "Pysäytä"
+  },
+  "cleanupChecking": {
+    "message": "Tarkistetaan $1 / $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Tarkistaa jokaisen sivuston suoraan selaimestasi ilman evästeitä. Mitään ei lähetetä nexuscortex.dev-palveluun."
+  },
+  "cleanupNoBroken": {
+    "message": "Tarkistettiin $1 — rikkinäisiä linkkejä ei löytynyt."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Poista rikkinäiset"
+  },
+  "cleanupRemoved": {
+    "message": "Poistettiin $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Päivitettiin $1."
+  },
+  "cleanupImportSort": {
+    "message": "Järjestä tekoälyllä"
+  },
+  "spacesTitle": {
+    "message": "Tilat"
+  },
+  "spacesHint": {
+    "message": "Vaihda työn ja vapaa-ajan välillä omilla ryhmillä, teemalla, taustalla, asettelulla ja aikataululla."
+  },
+  "spaceAll": {
+    "message": "Kaikki ryhmät"
+  },
+  "spaceNew": {
+    "message": "Uusi tila"
+  },
+  "spaceName": {
+    "message": "Tilan nimi"
+  },
+  "spaceGroups": {
+    "message": "Ryhmät tässä tilassa"
+  },
+  "spaceSchedule": {
+    "message": "Automaattinen vaihto"
+  },
+  "spaceScheduleDays": {
+    "message": "Päivät"
+  },
+  "spaceScheduleFrom": {
+    "message": "Alkaen"
+  },
+  "spaceScheduleTo": {
+    "message": "Asti"
+  },
+  "spaceDelete": {
+    "message": "Poista tila"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Ilmaisversio sisältää 1 tilan. Avaa Pro saadaksesi jopa 10 tilaa ja ajastukset."
+  },
+  "sessionsTitle": {
+    "message": "Tallennetut istunnot"
+  },
+  "sessionSave": {
+    "message": "Tallenna istuntona"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Istunnon nimi"
+  },
+  "sessionOpen": {
+    "message": "Avaa"
+  },
+  "sessionEmpty": {
+    "message": "Tallenna avoimet välilehdet uudelleenkäytettäväksi istunnoksi."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Tallennetut istunnot sisältyvät avaukseen."
+  },
+  "groupLookTitle": {
+    "message": "Ryhmän ulkoasu"
+  },
+  "groupLookInherit": {
+    "message": "Käytä yleistä asetusta"
+  },
+  "groupLookClear": {
+    "message": "Palauta yleiseen"
+  },
+  "customCssTitle": {
+    "message": "Oma CSS"
+  },
+  "customCssHint": {
+    "message": "Muokkaa värejä, välejä tai fontteja paikallisesti. Ulkoiset @import- ja http(s)-osoitteet poistetaan yksityisyyden vuoksi."
+  },
+  "customCssClear": {
+    "message": "Tyhjennä CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Tämä toiminto sisältyy avaukseen."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro on avattu"
+  },
+  "proUnlockedNote": {
+    "message": "Kaikki 6 Pro-ominaisuutta ovat käytössä tässä selaimessa. Siirry niihin alta."
+  },
+  "proActionTry": {
+    "message": "Kokeile ilmaiseksi"
+  },
+  "proActionScan": {
+    "message": "Tarkista ilmaiseksi"
+  },
+  "proActionPreview": {
+    "message": "Esikatsele"
+  },
+  "proActionOpen": {
+    "message": "Avaa"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 siistittävää"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Ajastettu vaihto kuuluu Tabdial Prohon."
+  },
+  "previewOnlyHint": {
+    "message": "Vain esikatselu — avaa Pro tallentaaksesi pysyvästi."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Luvan jälkeen voit myös tallentaa ja avata välilehti-istuntoja täällä."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial päivittyi: Tilat, kirjaston siivous, tallennetut istunnot ja ryhmäkohtainen ulkoasu."
+  },
+  "whatsNewOpen": {
+    "message": "Katso uutuudet"
+  },
+  "whatsNewTitle": {
+    "message": "Uutta Tabdialissa"
+  },
+  "whatsNewSubtitle": {
+    "message": "Kaikki ilmainen pysyy ilmaisena. Tässä uutuudet — kokeile heti:"
+  },
+  "whatsNewSort": {
+    "message": "Älykkäämpi tekoälylajittelu — lajittelee kansioihin tai ryhmiin, säilyttää sopivat ja tukee kumoamista"
+  },
+  "whatsNewDone": {
+    "message": "Selvä"
+  },
+  "sortScopeLegend": {
+    "message": "Laajuus"
+  },
+  "sortScopeCurrent": {
+    "message": "Nykyinen ryhmä ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Kaikki omat ryhmät"
+  },
+  "sortHeadingAll": {
+    "message": "Lajittele kaikki ryhmät"
+  },
+  "sortAllExisting": {
+    "message": "Lajittele uudelleen olemassa oleviin ryhmiin"
+  },
+  "sortAllFresh": {
+    "message": "Rakenna uudelleen vakioluokilla"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial voi lajitella $1 uudelleen kaikkien omien ryhmiesi kesken. Tätä varten sivustojen verkkotunnukset (kuten example.com), otsikot ja kohderyhmien nimet esimerkkeineen lähetetään nexuscortex.dev-palveluun, joka kysyy yhdysvaltalaiselta TypeSafe-tekoälyltä. Tiimiryhmät jätetään ulkopuolelle. Mitään ei tallenneta eikä siirretä ennen vahvistustasi."
+  },
+  "sortLimitNote": {
+    "message": "Yhdellä kerralla lajitellaan enintään ensimmäiset 500 sivustoa."
+  },
+  "sortRemoveEmpty": {
+    "message": "Poista myös tyhjiksi jäävät $1 ($2)"
+  },
+  "sortFromGroup": {
+    "message": "ryhmästä $1"
   }
 }

@@ -499,7 +499,7 @@
     "message": "Ez a másolat már nem érhető el."
   },
   "unlockPitch": {
-    "message": "Rendezze egy csoport oldalait a megfelelő csoportokba MI segítségével, hozzon létre csapatokat a csoportok kollégáival való megosztásához, és támogassa a Tabdial fejlesztését."
+    "message": "Oldd fel a Tabdial Pro-t az AI rendezéshez, könyvtártisztításhoz, Terekhez, mentett munkamenetekhez, egyedi megjelenéshez és csapatokhoz, támogatva a fejlesztést."
   },
   "unlockTerms": {
     "message": "Egyszeri $$9, nincs előfizetés. Nem elégedett? Írjon nekünk 30 napon belül, és a teljes összeget visszatérítjük."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "„Webhely hozzáadása” csempe megjelenítése"
+  },
+  "catAI": {
+    "message": "MI"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Zene"
+  },
+  "catGames": {
+    "message": "Játékok"
+  },
+  "catLearning": {
+    "message": "Tanulás"
+  },
+  "catTools": {
+    "message": "Eszközök"
+  },
+  "catTravel": {
+    "message": "Utazás"
+  },
+  "catLife": {
+    "message": "Életmód"
+  },
+  "sortTargetLegend": {
+    "message": "Rendezés ide"
+  },
+  "sortIntoFolders": {
+    "message": "Mappák ebben a csoportban"
+  },
+  "sortIntoGroups": {
+    "message": "Más csoportok"
+  },
+  "sortMakeGroups": {
+    "message": "Új csoportok"
+  },
+  "sortAboutFolders": {
+    "message": "A Tabdial mappákba rendezheti a(z) „$2” csoport $1 elemét. Ehhez elküldi a webhelyek nevét (pl. example.com) és címét, valamint a csoport mappáinak nevét néhány webhelyükkel együtt a nexuscortex.dev oldalra, amely az egyesült államokbeli TypeSafe MI-szolgáltatást kérdezi meg. Ebből semmit nem őrzünk meg. Semmi nem mozdul, amíg meg nem erősíted."
+  },
+  "sortAllowNewFolders": {
+    "message": "Új mappák javaslata, ha egyik sem illik"
+  },
+  "sortReviewFolders": {
+    "message": "Ezek az oldalak az alábbi mappákba illenek. Vedd ki a pipát azoktól, amelyeket itt hagynál."
+  },
+  "sortNothingFolders": {
+    "message": "Nincs javaslat: egyik oldal sem illik egyértelműen egy mappába."
+  },
+  "sortSelectAll": {
+    "message": "Összes kijelölése ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Cél ehhez: $1"
+  },
+  "sortNewBadge": {
+    "message": "Új: $1"
+  },
+  "sortRenameNew": {
+    "message": "Új csoportok vagy mappák elnevezése"
+  },
+  "sortApplied": {
+    "message": "Áthelyezve: $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Áthelyezve: $1 ($2 már ott volt)."
+  },
+  "sortAllSkipped": {
+    "message": "Kihagyva $1, mert már a célhelyen vannak."
+  },
+  "proFeatureSort": {
+    "message": "MI-rendezés — rendezd oldalaidat csoportokba vagy mappákba"
+  },
+  "proFeatureCleanup": {
+    "message": "Takarítás — duplikátumok törlése, címek tisztítása, hibás linkek ellenőrzése"
+  },
+  "proFeatureSpaces": {
+    "message": "Terek — válaszd külön a munkát és a magánéletet időzített váltással"
+  },
+  "proFeatureSessions": {
+    "message": "Mentett munkamenetek — nyitott lapok mentése és megnyitása egy kattintással"
+  },
+  "proFeatureLook": {
+    "message": "Csoportonkénti háttér és egyéni CSS — szabd testre minden csoportot"
+  },
+  "proFeatureTeams": {
+    "message": "Csapatok — ossz meg titkosított csoportokat kollégáiddal"
+  },
+  "cleanupTitle": {
+    "message": "Gyűjtemény takarítása"
+  },
+  "cleanupOpen": {
+    "message": "Gyűjtemény ellenőrzése"
+  },
+  "cleanupIntro": {
+    "message": "Keress duplikált oldalakat, tisztítsd meg a hosszú címeket vagy ellenőrizd a hibás linkeket. A vizsgálat ingyenes; az alkalmazás a feloldással jár."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplikátumok"
+  },
+  "cleanupTabTitles": {
+    "message": "Címek"
+  },
+  "cleanupTabLinks": {
+    "message": "Hibás linkek"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Nem található duplikált oldal a csoportjaidban."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Minden oldalcím már rendezett."
+  },
+  "cleanupKeepIn": {
+    "message": "Megtartás itt: „$1”"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Duplikátumok törlése"
+  },
+  "cleanupApplyTitles": {
+    "message": "Címek frissítése"
+  },
+  "cleanupCheckLinks": {
+    "message": "Linkek ellenőrzése"
+  },
+  "cleanupStopCheck": {
+    "message": "Leállítás"
+  },
+  "cleanupChecking": {
+    "message": "$1 / $2 ellenőrzése…"
+  },
+  "cleanupLinksHint": {
+    "message": "Közvetlenül a böngésződből ellenőrzi az oldalakat sütik nélkül. Semmi nem megy a nexuscortex.dev oldalra."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 ellenőrizve — nincs hibás link."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Hibásak törlése"
+  },
+  "cleanupRemoved": {
+    "message": "Eltávolítva: $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Frissítve: $1."
+  },
+  "cleanupImportSort": {
+    "message": "Rendezés MI-vel"
+  },
+  "spacesTitle": {
+    "message": "Terek"
+  },
+  "spacesHint": {
+    "message": "Válts munkahelyi és személyes beállítások között saját csoportokkal, témával, háttérrel, elrendezéssel és időzítéssel."
+  },
+  "spaceAll": {
+    "message": "Minden csoport"
+  },
+  "spaceNew": {
+    "message": "Új tér"
+  },
+  "spaceName": {
+    "message": "Tér neve"
+  },
+  "spaceGroups": {
+    "message": "Csoportok ebben a térben"
+  },
+  "spaceSchedule": {
+    "message": "Automatikus váltás"
+  },
+  "spaceScheduleDays": {
+    "message": "Napok"
+  },
+  "spaceScheduleFrom": {
+    "message": "Ettől"
+  },
+  "spaceScheduleTo": {
+    "message": "Eddig"
+  },
+  "spaceDelete": {
+    "message": "Tér törlése"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Az ingyenes verzió 1 teret tartalmaz. Oldd fel a Pro-t akár 10 térhez és időzített váltáshoz."
+  },
+  "sessionsTitle": {
+    "message": "Mentett munkamenetek"
+  },
+  "sessionSave": {
+    "message": "Mentés munkamenetként"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Munkamenet neve"
+  },
+  "sessionOpen": {
+    "message": "Megnyitás"
+  },
+  "sessionEmpty": {
+    "message": "Mentsd el a nyitott lapokat újrahasznosítható munkamenetként."
+  },
+  "sessionNeedsUnlock": {
+    "message": "A mentett munkamenetek a feloldással érhetők el."
+  },
+  "groupLookTitle": {
+    "message": "Csoport megjelenése"
+  },
+  "groupLookInherit": {
+    "message": "Globális beállítás használata"
+  },
+  "groupLookClear": {
+    "message": "Visszaállítás globálisra"
+  },
+  "customCssTitle": {
+    "message": "Egyéni CSS"
+  },
+  "customCssHint": {
+    "message": "Szabd testre a színeket, térközöket vagy betűket helyben. A külső @import és http(s) URL-ek adatvédelmi okból eltávolításra kerülnek."
+  },
+  "customCssClear": {
+    "message": "CSS törlése"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Ez a funkció a feloldással érhető el."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "A Tabdial Pro fel van oldva"
+  },
+  "proUnlockedNote": {
+    "message": "Mind a 6 Pro funkció aktív ebben a böngészőben. Nyisd meg őket közvetlenül alább."
+  },
+  "proActionTry": {
+    "message": "Ingyenes próba"
+  },
+  "proActionScan": {
+    "message": "Ingyenes vizsgálat"
+  },
+  "proActionPreview": {
+    "message": "Előnézet"
+  },
+  "proActionOpen": {
+    "message": "Megnyitás"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 rendezendő"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Az időzített automatikus váltás a Tabdial Pro része."
+  },
+  "previewOnlyHint": {
+    "message": "Csak élő előnézet — oldd fel a Pro-t a végleges mentéshez."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial frissítve: Terek, könyvtártisztítás, mentett munkamenetek és csoportonkénti megjelenés."
+  },
+  "whatsNewOpen": {
+    "message": "Újdonságok"
+  },
+  "whatsNewTitle": {
+    "message": "Újdonságok a Tabdialban"
+  },
+  "whatsNewSubtitle": {
+    "message": "Minden ingyenes funkció ingyenes marad. Nézd meg az újdonságokat és próbáld ki őket:"
+  },
+  "whatsNewSort": {
+    "message": "Okosabb AI rendezés — mappákba vagy csoportokba rendez, megtartja az illeszkedőket és visszavonható"
+  },
+  "whatsNewDone": {
+    "message": "Értem"
+  },
+  "sortScopeLegend": {
+    "message": "Hatókör"
+  },
+  "sortScopeCurrent": {
+    "message": "Aktuális csoport ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Minden személyes csoport"
+  },
+  "sortHeadingAll": {
+    "message": "Összes csoport rendezése"
+  },
+  "sortAllExisting": {
+    "message": "Újrarendezés a meglévő csoportokba"
+  },
+  "sortAllFresh": {
+    "message": "Újraépítés alapértelmezett kategóriákkal"
+  },
+  "sortAboutAll": {
+    "message": "A Tabdial képes újrasorolni $1 elemet az összes személyes csoportod között. Ehhez a domainneveket (pl. example.com), a címeket és a célcsoportok neveit néhány példával elküldi a nexuscortex.dev oldalnak, amely az amerikai TypeSafe AI-szolgáltatást kérdezi meg. A csapatcsoportok kimaradnak. Semmit nem tárolunk, és semmi sem mozdul a megerősítésedig."
+  },
+  "sortLimitNote": {
+    "message": "Egyszerre legfeljebb az első 500 webhely rendezhető."
+  },
+  "sortRemoveEmpty": {
+    "message": "A kiürülő $1 törlése is ($2)"
+  },
+  "sortFromGroup": {
+    "message": "innen: $1"
   }
 }

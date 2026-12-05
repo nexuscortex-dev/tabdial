@@ -499,7 +499,7 @@
     "message": "이 사본은 더 이상 없습니다."
   },
   "unlockPitch": {
-    "message": "AI로 그룹의 사이트를 알맞은 그룹으로 정리하고, 팀을 만들어 동료와 그룹을 공유하며, Tabdial의 개발을 후원할 수 있습니다."
+    "message": "Tabdial Pro를 잠금 해제해 AI 정리, 라이브러리 정리, 스페이스, 저장된 세션, 그룹별 외관, 팀 기능을 사용하고 개발을 응원하세요."
   },
   "unlockTerms": {
     "message": "한 번만 $$9, 구독 없음. 만족하지 않으시면 30일 이내에 이메일을 보내 주세요. 전액 환불해 드립니다."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "“사이트 추가” 타일 표시"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "디자인"
+  },
+  "catMusic": {
+    "message": "음악"
+  },
+  "catGames": {
+    "message": "게임"
+  },
+  "catLearning": {
+    "message": "학습"
+  },
+  "catTools": {
+    "message": "도구"
+  },
+  "catTravel": {
+    "message": "여행"
+  },
+  "catLife": {
+    "message": "라이프스타일"
+  },
+  "sortTargetLegend": {
+    "message": "정리 위치"
+  },
+  "sortIntoFolders": {
+    "message": "이 그룹의 폴더"
+  },
+  "sortIntoGroups": {
+    "message": "다른 그룹"
+  },
+  "sortMakeGroups": {
+    "message": "새 그룹 만들기"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial이 '$2'에 있는 $1을 폴더로 정리할 수 있습니다. 이를 위해 사이트 이름(예: example.com)과 제목, 그리고 이 그룹의 폴더 이름과 각 폴더의 사이트 이름 몇 개를 nexuscortex.dev로 보내고, nexuscortex.dev는 미국의 AI 서비스인 TypeSafe에 묻습니다. 저희는 이 중 어떤 것도 보관하지 않습니다. 확인하기 전에는 아무것도 옮겨지지 않습니다."
+  },
+  "sortAllowNewFolders": {
+    "message": "맞는 폴더가 없으면 새 폴더 제안"
+  },
+  "sortReviewFolders": {
+    "message": "이 사이트들은 아래 폴더에 잘 맞습니다. 옮기지 않을 항목은 체크를 해제하세요."
+  },
+  "sortNothingFolders": {
+    "message": "제안이 없습니다. 폴더에 확실히 맞는 사이트가 없습니다."
+  },
+  "sortSelectAll": {
+    "message": "모두 선택 ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "$1의 이동 위치"
+  },
+  "sortNewBadge": {
+    "message": "새로 만들기: $1"
+  },
+  "sortRenameNew": {
+    "message": "새 그룹 또는 폴더 이름"
+  },
+  "sortApplied": {
+    "message": "$1을 이동했습니다."
+  },
+  "sortAppliedSkipped": {
+    "message": "$1을 이동했습니다 (이미 있는 $2 제외)."
+  },
+  "sortAllSkipped": {
+    "message": "이미 대상에 있어 $1을 건너뛰었습니다."
+  },
+  "proFeatureSort": {
+    "message": "AI 정리 — 사이트를 알맞은 그룹이나 폴더로 자동 정리"
+  },
+  "proFeatureCleanup": {
+    "message": "라이브러리 정리 — 중복 제거, 제목 정리, 깨진 링크 검사"
+  },
+  "proFeatureSpaces": {
+    "message": "스페이스 — 업무용과 개인용 구성을 분리하고 시간에 맞춰 자동 전환"
+  },
+  "proFeatureSessions": {
+    "message": "저장된 세션 — 열려 있는 탭을 저장하고 한 번에 다시 열기"
+  },
+  "proFeatureLook": {
+    "message": "그룹별 배경 및 사용자 CSS — 그룹마다 원하는 스타일 적용"
+  },
+  "proFeatureTeams": {
+    "message": "팀 — 암호화된 사이트 그룹을 동료와 공유"
+  },
+  "cleanupTitle": {
+    "message": "라이브러리 정리"
+  },
+  "cleanupOpen": {
+    "message": "라이브러리 검사"
+  },
+  "cleanupIntro": {
+    "message": "그룹 간 중복 사이트를 찾고, 긴 제목을 정리하거나, 깨진 링크를 검사합니다. 검사는 무료이며 적용은 잠금 해제 후 사용할 수 있습니다."
+  },
+  "cleanupTabDuplicates": {
+    "message": "중복"
+  },
+  "cleanupTabTitles": {
+    "message": "제목 정리"
+  },
+  "cleanupTabLinks": {
+    "message": "깨진 링크"
+  },
+  "cleanupNoDuplicates": {
+    "message": "그룹 간 중복된 사이트가 없습니다."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "모든 사이트 제목이 이미 깔끔합니다."
+  },
+  "cleanupKeepIn": {
+    "message": "'$1'에 유지"
+  },
+  "cleanupRemoveDupes": {
+    "message": "중복 제거"
+  },
+  "cleanupApplyTitles": {
+    "message": "제목 업데이트"
+  },
+  "cleanupCheckLinks": {
+    "message": "링크 검사"
+  },
+  "cleanupStopCheck": {
+    "message": "중지"
+  },
+  "cleanupChecking": {
+    "message": "$2개 중 $1개 검사 중…"
+  },
+  "cleanupLinksHint": {
+    "message": "쿠키 없이 브라우저에서 각 사이트를 직접 확인합니다. nexuscortex.dev로 전송되지 않습니다."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 검사 완료 — 깨진 링크가 없습니다."
+  },
+  "cleanupRemoveBroken": {
+    "message": "깨진 항목 삭제"
+  },
+  "cleanupRemoved": {
+    "message": "$1을 제거했습니다."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1의 제목을 업데이트했습니다."
+  },
+  "cleanupImportSort": {
+    "message": "AI로 정리"
+  },
+  "spacesTitle": {
+    "message": "스페이스"
+  },
+  "spacesHint": {
+    "message": "그룹, 테마, 배경, 레이아웃, 자동 전환 일정이 따로 적용되는 업무/개인 스페이스를 전환합니다."
+  },
+  "spaceAll": {
+    "message": "모든 그룹"
+  },
+  "spaceNew": {
+    "message": "새 스페이스"
+  },
+  "spaceName": {
+    "message": "스페이스 이름"
+  },
+  "spaceGroups": {
+    "message": "포함할 그룹"
+  },
+  "spaceSchedule": {
+    "message": "자동 전환 일정"
+  },
+  "spaceScheduleDays": {
+    "message": "요일"
+  },
+  "spaceScheduleFrom": {
+    "message": "시작"
+  },
+  "spaceScheduleTo": {
+    "message": "종료"
+  },
+  "spaceDelete": {
+    "message": "스페이스 삭제"
+  },
+  "spaceNeedsUnlock": {
+    "message": "무료 버전에서는 스페이스 1개를 체험할 수 있습니다. Pro 잠금 해제로 최대 10개와 예약 전환을 사용하세요."
+  },
+  "sessionsTitle": {
+    "message": "저장된 세션"
+  },
+  "sessionSave": {
+    "message": "세션으로 저장"
+  },
+  "sessionNamePlaceholder": {
+    "message": "세션 이름"
+  },
+  "sessionOpen": {
+    "message": "열기"
+  },
+  "sessionEmpty": {
+    "message": "열려 있는 탭을 다시 열 수 있는 세션으로 저장하세요."
+  },
+  "sessionNeedsUnlock": {
+    "message": "저장된 세션은 잠금 해제 후 사용할 수 있습니다."
+  },
+  "groupLookTitle": {
+    "message": "그룹 외관"
+  },
+  "groupLookInherit": {
+    "message": "전체 설정 따르기"
+  },
+  "groupLookClear": {
+    "message": "전체 설정으로 재설정"
+  },
+  "customCssTitle": {
+    "message": "사용자 CSS"
+  },
+  "customCssHint": {
+    "message": "색상, 간격, 글꼴을 로컬에서 꾸밀 수 있습니다. 개인정보 보호를 위해 외부 @import와 http(s) URL은 제거됩니다."
+  },
+  "customCssClear": {
+    "message": "CSS 지우기"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "이 기능은 잠금 해제 후 사용할 수 있습니다."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro가 잠금 해제되었습니다"
+  },
+  "proUnlockedNote": {
+    "message": "이 브라우저에서 6가지 Pro 기능이 모두 활성화되어 있습니다. 아래에서 바로 이동하세요."
+  },
+  "proActionTry": {
+    "message": "무료 체험"
+  },
+  "proActionScan": {
+    "message": "무료 검사"
+  },
+  "proActionPreview": {
+    "message": "미리보기"
+  },
+  "proActionOpen": {
+    "message": "열기"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "정리 대상 $1개"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "예약 자동 전환은 Tabdial Pro 기능입니다."
+  },
+  "previewOnlyHint": {
+    "message": "실시간 미리보기만 적용됩니다 — 영구 저장하려면 Pro를 잠금 해제하세요."
+  },
+  "tabsSessionAllowHint": {
+    "message": "허용하면 여기서 탭 세션을 저장하고 한 번에 다시 열 수도 있습니다."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial 업데이트: 스페이스, 라이브러리 정리, 저장된 세션, 그룹별 외관이 추가되었습니다."
+  },
+  "whatsNewOpen": {
+    "message": "새 기능 보기"
+  },
+  "whatsNewTitle": {
+    "message": "Tabdial 새 기능"
+  },
+  "whatsNewSubtitle": {
+    "message": "기존 무료 기능은 계속 무료입니다. 새로 추가된 기능을 바로 체험해 보세요:"
+  },
+  "whatsNewSort": {
+    "message": "더 똑똑해진 AI 정리 — 폴더·그룹 분류, 적합한 항목 유지 및 실행 취소 지원"
+  },
+  "whatsNewDone": {
+    "message": "확인"
+  },
+  "sortScopeLegend": {
+    "message": "정리 범위"
+  },
+  "sortScopeCurrent": {
+    "message": "현재 그룹만 ($1)"
+  },
+  "sortScopeAll": {
+    "message": "모든 개인 그룹"
+  },
+  "sortHeadingAll": {
+    "message": "전체 그룹 정리"
+  },
+  "sortAllExisting": {
+    "message": "기존 그룹으로 다시 분류"
+  },
+  "sortAllFresh": {
+    "message": "표준 카테고리로 새로 재구성"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial이 모든 개인 그룹의 $1을(를) 다시 분류합니다. 이를 위해 사이트 도메인(예: example.com), 제목, 대상 그룹 이름과 예시 사이트를 nexuscortex.dev로 보내 미국의 AI 서비스 TypeSafe에 제안을 요청합니다. 팀 그룹은 제외됩니다. 데이터는 저장되지 않으며 확인 전까지 아무것도 이동하지 않습니다."
+  },
+  "sortLimitNote": {
+    "message": "한 번에 최대 처음 500개 사이트만 정리됩니다."
+  },
+  "sortRemoveEmpty": {
+    "message": "비게 되는 $1도 함께 삭제 ($2)"
+  },
+  "sortFromGroup": {
+    "message": "$1에서"
   }
 }

@@ -7,6 +7,7 @@
 <title data-i18n="tabTitle"></title>
 <link rel="stylesheet" href="newtab.css">
 <link rel="stylesheet" href="picksites.css">
+<style id="custom-css"></style>
 <script type="module" src="newtab.js"></script>
 </head>
 <body class="cards-translucent">
@@ -55,6 +56,7 @@
 <header class="bar wrap">
   <button id="open-drawer" class="icon-btn" data-i18n-aria="bookmarksAndHistory"><svg class="i" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   <div class="group-bar">
+    <select id="space-select" class="space-select" data-i18n-aria="spacesTitle" hidden></select>
     <nav id="groups" class="groups" data-i18n-aria="groups"></nav>
     <button id="add-group" class="icon-btn" data-i18n-aria="newGroup"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
     <button id="sort-group" class="icon-btn" data-i18n-aria="sortGroup" hidden><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
@@ -161,14 +163,35 @@
   <button type="button" class="icon-btn" popovertarget="sharp-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
 </aside>
 
+<aside id="whats-new-tip" class="tip" popover="manual" data-i18n-aria="whatsNewTitle">
+  <p data-i18n="whatsNewTip"></p>
+  <button type="button" id="whats-new-open" class="btn" data-i18n="whatsNewOpen"></button>
+  <button type="button" class="icon-btn" popovertarget="whats-new-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+</aside>
+
+<dialog id="whats-new-dialog" closedby="any" aria-labelledby="whats-new-heading">
+  <h2 id="whats-new-heading" data-i18n="whatsNewTitle"></h2>
+  <p class="hint" data-i18n="whatsNewSubtitle"></p>
+  <ul class="pro-feature-list">
+    <li><span class="pro-feature-copy" data-i18n="whatsNewSort"></span><button type="button" class="btn secondary" data-pro-action="sort" data-i18n="proActionTry"></button></li>
+    <li><span class="pro-feature-copy" data-i18n="proFeatureCleanup"></span><button type="button" class="btn secondary" data-pro-action="cleanup" data-i18n="proActionScan"></button></li>
+    <li><span class="pro-feature-copy" data-i18n="proFeatureSpaces"></span><button type="button" class="btn secondary" data-pro-action="spaces" data-i18n="proActionTry"></button></li>
+    <li><span class="pro-feature-copy" data-i18n="proFeatureSessions"></span><button type="button" class="btn secondary" data-pro-action="sessions" data-i18n="proActionOpen"></button></li>
+    <li><span class="pro-feature-copy" data-i18n="proFeatureLook"></span><button type="button" class="btn secondary" data-pro-action="look" data-i18n="proActionPreview"></button></li>
+  </ul>
+  <div class="actions"><button type="button" class="btn" data-close data-i18n="whatsNewDone"></button></div>
+</dialog>
+
 <div id="group-menu" class="menu" popover="manual">
   <button type="button" id="menu-add-dial" data-i18n="addSite"></button>
   <button type="button" id="menu-open-all"></button>
   <button type="button" id="menu-rename" data-i18n="renameGroup"></button>
+  <button type="button" id="menu-group-look" data-i18n="groupLookTitle"></button>
   <button type="button" id="menu-delete" class="danger" data-i18n="deleteGroup"></button>
   <button type="button" id="menu-left" data-i18n="moveLeft"></button>
   <button type="button" id="menu-right" data-i18n="moveRight"></button>
   <button type="button" id="menu-thumbs" data-i18n="thumbsCapture"></button>
+  <button type="button" id="menu-cleanup" data-i18n="cleanupOpen"></button>
   <div id="menu-teams" class="menu-more"></div>
 </div>
 <!-- a card's ⋮ on the board: its dials as icons or as a list; a folder's card also opens the folder or all of its sites -->
@@ -204,8 +227,17 @@
   <input id="drawer-search" type="search" autofocus data-i18n-placeholder="drawerSearch" data-i18n-aria="drawerSearch" autocomplete="off" spellcheck="false">
   <div id="drawer-allow" class="drawer-allow" hidden>
     <p id="drawer-allow-text" class="hint"></p>
+    <p id="drawer-tabs-session-hint" class="hint" data-i18n="tabsSessionAllowHint" hidden></p>
     <button type="button" id="drawer-allow-button" class="btn" data-i18n="allow"></button>
   </div>
+  <section id="sessions-box" aria-labelledby="sessions-heading" hidden>
+    <h2 id="sessions-heading" data-i18n="sessionsTitle"></h2>
+    <form id="session-form" class="session-form">
+      <input id="session-name" type="text" maxlength="60" data-i18n-placeholder="sessionNamePlaceholder" data-i18n-aria="sessionNamePlaceholder" autocomplete="off">
+      <button type="submit" id="session-save" class="btn secondary" data-i18n="sessionSave"></button>
+    </form>
+    <ul id="session-list" class="session-list"></ul>
+  </section>
   <ul id="drawer-list" class="drawer-list"></ul>
   <button type="button" id="drawer-off" class="link-btn" hidden></button>
 </dialog>
@@ -337,11 +369,114 @@
     <h2 id="group-heading"></h2>
     <label class="field"><span data-i18n="name"></span><input name="name" type="text" required autocomplete="off"></label>
     <label class="field" id="group-team"><span data-i18n="groupFor"></span><select name="team"></select></label>
+    <details id="group-look-section" class="look-fine" hidden>
+      <summary><span data-i18n="groupLookTitle"></span><span class="pro-pill" data-i18n="proBadge"></span></summary>
+      <div class="look-fine-body">
+        <label class="field"><span data-i18n="theme"></span>
+          <select id="group-look-theme">
+            <option value="" data-i18n="groupLookInherit"></option>
+            <option value="light" data-i18n="themeLight"></option>
+            <option value="dark" data-i18n="themeDark"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="background"></span>
+          <select id="group-look-bg">
+            <option value="" data-i18n="groupLookInherit"></option>
+          </select>
+        </label>
+        <div class="row">
+          <button type="button" id="group-look-clear" class="btn secondary" data-i18n="groupLookClear"></button>
+          <button type="button" id="group-look-unlock" class="btn secondary" data-i18n="unlockFor" hidden></button>
+        </div>
+        <p id="group-look-status" class="status" role="status"></p>
+      </div>
+    </details>
     <div class="actions">
       <button type="button" id="delete-group" class="btn danger" data-i18n="deleteGroup"></button>
       <span class="spacer"></span>
       <button type="button" class="btn secondary" data-close data-i18n="cancel"></button>
       <button value="save" class="btn" data-i18n="save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="space-dialog" closedby="any" aria-labelledby="space-dialog-heading">
+  <form method="dialog" id="space-form">
+    <h2 id="space-dialog-heading" data-i18n="spacesTitle"></h2>
+    <label class="field"><span data-i18n="spaceName"></span><input id="space-name" type="text" maxlength="40" required autocomplete="off"></label>
+    <fieldset class="field space-groups-field">
+      <legend data-i18n="spaceGroups"></legend>
+      <div id="space-groups" class="check-list"></div>
+    </fieldset>
+    <div class="look-row space-look-row">
+      <label class="field"><span data-i18n="theme"></span>
+        <select id="space-theme">
+          <option value="" data-i18n="groupLookInherit"></option>
+          <option value="light" data-i18n="themeLight"></option>
+          <option value="dark" data-i18n="themeDark"></option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="background"></span>
+        <select id="space-bg">
+          <option value="" data-i18n="groupLookInherit"></option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="layout"></span>
+        <select id="space-layout">
+          <option value="" data-i18n="groupLookInherit"></option>
+          <option value="grid" data-i18n="layoutGrid"></option>
+          <option value="board" data-i18n="layoutBoard"></option>
+        </select>
+      </label>
+    </div>
+    <label class="check space-schedule-check"><input id="space-schedule" type="checkbox"><span data-i18n="spaceSchedule"></span><span class="pro-pill" data-i18n="proBadge"></span></label>
+    <p id="space-schedule-status" class="status" role="status"></p>
+    <button type="button" id="space-schedule-unlock" class="btn secondary" data-i18n="unlockFor" hidden></button>
+    <div id="space-schedule-fields" class="space-schedule-fields" hidden>
+      <span class="field-label" data-i18n="spaceScheduleDays"></span>
+      <div id="space-days" class="space-days"></div>
+      <div class="look-row">
+        <label class="field"><span data-i18n="spaceScheduleFrom"></span><input id="space-from" type="time" value="09:00"></label>
+        <label class="field"><span data-i18n="spaceScheduleTo"></span><input id="space-to" type="time" value="18:00"></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="space-delete" class="btn danger" data-i18n="spaceDelete" hidden></button>
+      <span class="spacer"></span>
+      <button type="button" class="btn secondary" data-close data-i18n="cancel"></button>
+      <button value="save" class="btn" data-i18n="save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cleanup-dialog" closedby="any" aria-labelledby="cleanup-heading">
+  <form method="dialog">
+    <h2 id="cleanup-heading" data-i18n="cleanupTitle"></h2>
+    <div id="cleanup-tabs" class="tabs cleanup-tabs" role="radiogroup" aria-labelledby="cleanup-heading">
+      <label><input type="radio" name="cleanup-tab" value="duplicates" class="vh" checked><span data-i18n="cleanupTabDuplicates"></span></label>
+      <label><input type="radio" name="cleanup-tab" value="titles" class="vh"><span data-i18n="cleanupTabTitles"></span></label>
+      <label><input type="radio" name="cleanup-tab" value="links" class="vh"><span data-i18n="cleanupTabLinks"></span></label>
+    </div>
+    <div id="cleanup-duplicates" class="cleanup-panel"></div>
+    <div id="cleanup-titles" class="cleanup-panel" hidden></div>
+    <div id="cleanup-links" class="cleanup-panel" hidden>
+      <p class="hint" data-i18n="cleanupLinksHint"></p>
+      <div class="row">
+        <button type="button" id="cleanup-links-go" class="btn secondary" data-i18n="cleanupCheckLinks"></button>
+        <button type="button" id="cleanup-links-stop" class="btn secondary" data-i18n="cleanupStopCheck" hidden></button>
+      </div>
+      <progress id="cleanup-links-progress" max="1" value="0" data-i18n-aria="cleanupCheckLinks" hidden></progress>
+      <p id="cleanup-links-status" class="status" role="status"></p>
+      <div id="cleanup-links-list" class="cleanup-list"></div>
+    </div>
+    <div id="cleanup-review-bar" hidden>
+      <label class="check"><input id="cleanup-toggle-all" type="checkbox" checked><span id="cleanup-selected-count"></span></label>
+    </div>
+    <p id="cleanup-status" class="status" role="status"></p>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" id="cleanup-cancel" class="btn secondary" data-close data-i18n="cancel"></button>
+      <button type="button" id="cleanup-apply" class="btn"></button>
     </div>
   </form>
 </dialog>
@@ -365,10 +500,29 @@
     <h2 id="sort-heading"></h2>
     <p id="sort-text" class="hint" aria-live="polite"></p>
     <div id="sort-options" hidden>
+      <fieldset id="sort-scope-row" class="sort-target">
+        <legend data-i18n="sortScopeLegend"></legend>
+        <label class="check"><input id="sort-scope-current" name="sort-scope" value="current" type="radio"><span id="sort-scope-current-label"></span></label>
+        <label class="check"><input id="sort-scope-all" name="sort-scope" value="all" type="radio"><span data-i18n="sortScopeAll"></span></label>
+      </fieldset>
+      <fieldset id="sort-target-row" class="sort-target">
+        <legend data-i18n="sortTargetLegend"></legend>
+        <label class="check"><input id="sort-target-folders" name="sort-target" value="folders" type="radio"><span data-i18n="sortIntoFolders"></span></label>
+        <label class="check"><input id="sort-target-groups" name="sort-target" value="groups" type="radio"><span id="sort-groups-label" data-i18n="sortIntoGroups"></span></label>
+      </fieldset>
+      <fieldset id="sort-all-mode-row" class="sort-target">
+        <legend data-i18n="sortTargetLegend"></legend>
+        <label class="check"><input id="sort-all-mode-existing" name="sort-all-mode" value="existing" type="radio" checked><span data-i18n="sortAllExisting"></span></label>
+        <label class="check"><input id="sort-all-mode-fresh" name="sort-all-mode" value="fresh" type="radio"><span data-i18n="sortAllFresh"></span></label>
+      </fieldset>
       <label class="check" id="sort-include-folders-row"><input id="sort-include-folders" type="checkbox"><span data-i18n="sortIncludeFolders"></span></label>
-      <label class="check" id="sort-allow-new-row"><input id="sort-allow-new" type="checkbox"><span data-i18n="sortAllowNew"></span></label>
+      <label class="check" id="sort-allow-new-row"><input id="sort-allow-new" type="checkbox"><span id="sort-allow-new-label" data-i18n="sortAllowNew"></span></label>
+    </div>
+    <div id="sort-review-bar" hidden>
+      <label class="check"><input id="sort-toggle-all" type="checkbox" checked><span id="sort-selected-count"></span></label>
     </div>
     <ul id="sort-moves" class="moves"></ul>
+    <label class="check sort-remove-empty" id="sort-remove-empty-row" hidden><input id="sort-remove-empty" type="checkbox"><span id="sort-remove-empty-label"></span></label>
     <div class="actions">
       <span class="spacer"></span>
       <button type="button" id="sort-cancel" class="btn secondary" data-close></button>
@@ -414,7 +568,7 @@
       <label><input type="radio" name="tab" value="backups" class="vh"><span data-i18n="backups"></span></label>
       <label><input type="radio" name="tab" value="teams" class="vh"><span data-i18n="teams"></span></label>
       <label><input type="radio" name="tab" value="data" class="vh"><span data-i18n="yourData"></span></label>
-      <label hidden><input type="radio" name="tab" value="unlock" class="vh"><span data-i18n="unlock"></span></label>
+      <label><input type="radio" name="tab" value="unlock" class="vh"><span data-i18n="proTab"></span></label>
     </div>
     <section class="section" data-tab="look">
       <h3 data-i18n="lookPresets"></h3>
@@ -436,6 +590,14 @@
           <span data-i18n="presetBoard"></span>
         </button>
       </div>
+      <details id="spaces-section" class="look-fine" open tabindex="-1">
+        <summary><span data-i18n="spacesTitle"></span><span class="pro-pill" data-i18n="proBadge"></span></summary>
+        <div class="look-fine-body">
+          <p class="hint" data-i18n="spacesHint"></p>
+          <ul id="space-list" class="space-list"></ul>
+          <div class="row"><button type="button" id="space-new" class="btn secondary" data-i18n="spaceNew"></button></div>
+        </div>
+      </details>
       <h3 data-i18n="background"></h3>
       <div class="swatches">
         <button type="button" class="swatch" data-bg="" data-i18n-title="bgDefault" data-i18n-aria="bgDefault"></button>
@@ -564,6 +726,18 @@
         <datalist id="fonts"></datalist>
       </label>
       <p class="hint" data-i18n="fontHint"></p>
+      <details id="custom-css-section" class="look-fine">
+        <summary><span data-i18n="customCssTitle"></span><span class="pro-pill" data-i18n="proBadge"></span></summary>
+        <div class="look-fine-body">
+          <p class="hint" data-i18n="customCssHint"></p>
+          <textarea id="custom-css-input" rows="5" maxlength="4096" spellcheck="false" data-i18n-aria="customCssTitle"></textarea>
+          <div class="row">
+            <button type="button" id="custom-css-clear" class="btn secondary" data-i18n="customCssClear"></button>
+            <button type="button" id="custom-css-unlock" class="btn secondary" data-i18n="unlockFor" hidden></button>
+          </div>
+          <p id="custom-css-status" class="status" role="status"></p>
+        </div>
+      </details>
     </section>
     <section class="section" data-tab="sync">
       <label class="check"><input id="sync-on" type="checkbox"><span data-i18n="syncLabel"></span></label>
@@ -677,6 +851,10 @@
         <button type="button" id="import-bookmarks" class="btn secondary" data-i18n="bookmarksImportButton"></button>
         <button type="button" class="btn secondary add-top-sites" data-i18n="addMostVisited"></button>
       </div>
+      <div class="plus cleanup-box">
+        <p class="hint" data-i18n="cleanupIntro"></p>
+        <div class="row"><button type="button" id="open-cleanup" class="btn secondary" data-i18n="cleanupOpen"></button><span id="cleanup-found-badge" class="cleanup-badge" hidden></span></div>
+      </div>
       <div class="plus thumbs-box">
         <p class="hint" data-i18n="thumbsHint"></p>
         <div class="row">
@@ -702,7 +880,10 @@
         <textarea id="import-text" rows="3" data-i18n-placeholder="pastedText" data-i18n-aria="pastedText"></textarea>
         <div class="row"><button type="button" id="import-paste" class="btn secondary" data-i18n="importPasted"></button></div>
       </details>
-      <p id="import-status" class="status" role="status"></p>
+      <div class="import-result">
+        <p id="import-status" class="status" role="status"></p>
+        <button type="button" id="import-sort-cta" class="btn secondary" data-i18n="cleanupImportSort" hidden></button>
+      </div>
     </section>
     <section class="section" data-tab="unlock">
       <div id="unlock-box" class="plus">
@@ -724,6 +905,18 @@
           </div>
         </details>
       </div>
+      <div id="pro-unlocked-box" class="plus" hidden>
+        <p><b data-i18n="proUnlockedHeading"></b></p>
+        <p class="hint" data-i18n="proUnlockedNote"></p>
+      </div>
+      <ul id="pro-features" class="pro-feature-list">
+        <li><span class="pro-feature-copy" data-i18n="proFeatureSort"></span><button type="button" class="btn secondary" data-pro-action="sort" data-i18n="proActionTry"></button></li>
+        <li><span class="pro-feature-copy"><span data-i18n="proFeatureCleanup"></span><span id="pro-cleanup-badge" class="cleanup-badge" hidden></span></span><button type="button" class="btn secondary" data-pro-action="cleanup" data-i18n="proActionScan"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureSpaces"></span><button type="button" class="btn secondary" data-pro-action="spaces" data-i18n="proActionTry"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureSessions"></span><button type="button" class="btn secondary" data-pro-action="sessions" data-i18n="proActionOpen"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureLook"></span><button type="button" class="btn secondary" data-pro-action="look" data-i18n="proActionPreview"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureTeams"></span><button type="button" class="btn secondary" data-pro-action="teams" data-i18n="proActionOpen"></button></li>
+      </ul>
       <p id="unlock-status" class="status" role="status"></p>
     </section>
     <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><button type="button" id="open-shortcuts" class="link-btn" data-i18n="shortcuts"></button><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>

@@ -535,7 +535,7 @@
     "message": "لم تعد هذه النسخة متاحة."
   },
   "unlockPitch": {
-    "message": "استخدم الذكاء الاصطناعي لترتيب مواقع المجموعة في المجموعات المناسبة، وأنشئ فرقًا لمشاركة المجموعات مع الزملاء، وادعم تطوير Tabdial."
+    "message": "افتح Tabdial Pro للاستفادة من الترتيب بالذكاء الاصطناعي وتنظيف المكتبة والمساحات والجلسات المحفوظة والمظهر المخصص والفرق ودعم التطوير."
   },
   "unlockTerms": {
     "message": "$$9 مرة واحدة، بلا اشتراك. لست راضيًا؟ راسلنا خلال 30 يومًا لاسترداد المبلغ كاملًا."
@@ -1898,5 +1898,311 @@
   },
   "showAddTile": {
     "message": "إظهار مربع «إضافة موقع»"
+  },
+  "catAI": {
+    "message": "الذكاء الاصطناعي"
+  },
+  "catDesign": {
+    "message": "التصميم"
+  },
+  "catMusic": {
+    "message": "الموسيقى"
+  },
+  "catGames": {
+    "message": "الألعاب"
+  },
+  "catLearning": {
+    "message": "التعلّم"
+  },
+  "catTools": {
+    "message": "الأدوات"
+  },
+  "catTravel": {
+    "message": "السفر"
+  },
+  "catLife": {
+    "message": "أسلوب الحياة"
+  },
+  "sortTargetLegend": {
+    "message": "ترتيب في"
+  },
+  "sortIntoFolders": {
+    "message": "مجلدات في هذه المجموعة"
+  },
+  "sortIntoGroups": {
+    "message": "مجموعات أخرى"
+  },
+  "sortMakeGroups": {
+    "message": "مجموعات جديدة"
+  },
+  "sortAboutFolders": {
+    "message": "يمكن لـ Tabdial ترتيب $1 في \"$2\" داخل مجلدات. لذلك يرسل أسماء مواقعها (مثل example.com) وعناوينها، وأسماء المجلدات في هذه المجموعة مع بعض أسماء مواقعها، إلى nexuscortex.dev، الذي يسأل TypeSafe، وهي خدمة ذكاء اصطناعي في الولايات المتحدة. لا نحتفظ بأي شيء من ذلك. لن يُنقل شيء حتى تؤكد."
+  },
+  "sortAllowNewFolders": {
+    "message": "اقتراح مجلدات جديدة عند عدم ملاءمة أي مجلد"
+  },
+  "sortReviewFolders": {
+    "message": "تناسب هذه المواقع المجلدات التالية. ألغِ تحديد ما لا تريد نقله."
+  },
+  "sortNothingFolders": {
+    "message": "لا اقتراحات: لا يناسب أيٌّ من هذه المواقع مجلدًا بوضوح."
+  },
+  "sortSelectAll": {
+    "message": "تحديد الكل ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "الوجهة لـ $1"
+  },
+  "sortNewBadge": {
+    "message": "جديد: $1"
+  },
+  "sortRenameNew": {
+    "message": "تسمية المجموعات أو المجلدات الجديدة"
+  },
+  "sortApplied": {
+    "message": "تم نقل $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "تم نقل $1 (تم تخطي $2 موجودة مسبقًا)."
+  },
+  "sortAllSkipped": {
+    "message": "تم تخطي $1 لوجودها مسبقًا في الوجهة."
+  },
+  "proFeatureSort": {
+    "message": "الترتيب بالذكاء الاصطناعي — نظّم مواقعك في المجموعات أو المجلدات المناسبة"
+  },
+  "proFeatureCleanup": {
+    "message": "تنظيف المكتبة — إزالة المكررات وتهذيب العناوين وفحص الروابط المعطلة"
+  },
+  "proFeatureSpaces": {
+    "message": "المساحات — افصل العمل عن الاستخدام الشخصي مع تبديل مجدول"
+  },
+  "proFeatureSessions": {
+    "message": "الجلسات المحفوظة — احفظ علامات التبويب المفتوحة وأعد فتحها بنقرة"
+  },
+  "proFeatureLook": {
+    "message": "خلفيات لكل مجموعة وCSS مخصص — خصّص مظهر كل مجموعة"
+  },
+  "proFeatureTeams": {
+    "message": "الفرق — شارك مجموعات مشفّرة مع زملائك"
+  },
+  "cleanupTitle": {
+    "message": "تنظيف المكتبة"
+  },
+  "cleanupOpen": {
+    "message": "فحص المكتبة"
+  },
+  "cleanupIntro": {
+    "message": "اعثر على المواقع المكررة بين المجموعات، أو هذّب العناوين الطويلة، أو افحص الروابط المعطلة. الفحص مجاني، والتطبيق يأتي مع الفتح."
+  },
+  "cleanupTabDuplicates": {
+    "message": "المكررات"
+  },
+  "cleanupTabTitles": {
+    "message": "تهذيب العناوين"
+  },
+  "cleanupTabLinks": {
+    "message": "الروابط المعطلة"
+  },
+  "cleanupNoDuplicates": {
+    "message": "لم يُعثر على مواقع مكررة بين مجموعاتك."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "جميع عناوين المواقع مرتّبة بالفعل."
+  },
+  "cleanupKeepIn": {
+    "message": "الاحتفاظ بها في \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "إزالة المكررات"
+  },
+  "cleanupApplyTitles": {
+    "message": "تحديث العناوين"
+  },
+  "cleanupCheckLinks": {
+    "message": "فحص الروابط"
+  },
+  "cleanupStopCheck": {
+    "message": "إيقاف"
+  },
+  "cleanupChecking": {
+    "message": "جارٍ فحص $1 من $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "يفحص كل موقع مباشرةً من متصفحك دون ملفات تعريف ارتباط. لا يُرسل شيء إلى nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "تم فحص $1 — لا توجد روابط معطلة."
+  },
+  "cleanupRemoveBroken": {
+    "message": "إزالة المعطلة"
+  },
+  "cleanupRemoved": {
+    "message": "تمت إزالة $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "تم تحديث $1."
+  },
+  "cleanupImportSort": {
+    "message": "ترتيب بالذكاء الاصطناعي"
+  },
+  "spacesTitle": {
+    "message": "المساحات"
+  },
+  "spacesHint": {
+    "message": "بدّل بين إعدادات العمل والاستخدام الشخصي بمجموعات ومظهر وخلفية وتخطيط وجدول مستقل."
+  },
+  "spaceAll": {
+    "message": "كل المجموعات"
+  },
+  "spaceNew": {
+    "message": "مساحة جديدة"
+  },
+  "spaceName": {
+    "message": "اسم المساحة"
+  },
+  "spaceGroups": {
+    "message": "المجموعات في هذه المساحة"
+  },
+  "spaceSchedule": {
+    "message": "تبديل تلقائي مجدول"
+  },
+  "spaceScheduleDays": {
+    "message": "الأيام"
+  },
+  "spaceScheduleFrom": {
+    "message": "من"
+  },
+  "spaceScheduleTo": {
+    "message": "إلى"
+  },
+  "spaceDelete": {
+    "message": "حذف المساحة"
+  },
+  "spaceNeedsUnlock": {
+    "message": "يتضمن الإصدار المجاني مساحة واحدة. افتح Pro للحصول على ما يصل إلى 10 مساحات والتبديل المجدول."
+  },
+  "sessionsTitle": {
+    "message": "الجلسات المحفوظة"
+  },
+  "sessionSave": {
+    "message": "حفظ كجلسة"
+  },
+  "sessionNamePlaceholder": {
+    "message": "اسم الجلسة"
+  },
+  "sessionOpen": {
+    "message": "فتح"
+  },
+  "sessionEmpty": {
+    "message": "احفظ علامات التبويب المفتوحة كجلسة يمكن إعادة فتحها."
+  },
+  "sessionNeedsUnlock": {
+    "message": "الجلسات المحفوظة تأتي مع الفتح."
+  },
+  "groupLookTitle": {
+    "message": "مظهر المجموعة"
+  },
+  "groupLookInherit": {
+    "message": "استخدام الإعداد العام"
+  },
+  "groupLookClear": {
+    "message": "إعادة للإعداد العام"
+  },
+  "customCssTitle": {
+    "message": "CSS مخصص"
+  },
+  "customCssHint": {
+    "message": "خصّص الألوان والمسافات والخطوط محليًا. تُزال قواعد @import وروابط http(s) الخارجية حفاظًا على الخصوصية."
+  },
+  "customCssClear": {
+    "message": "مسح CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "تأتي هذه الميزة مع الفتح."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "تم فتح Tabdial Pro"
+  },
+  "proUnlockedNote": {
+    "message": "جميع ميزات Pro الست نشطة في هذا المتصفح. انتقل مباشرة إلى أي منها أدناه."
+  },
+  "proActionTry": {
+    "message": "جرّب مجانًا"
+  },
+  "proActionScan": {
+    "message": "افحص مجانًا"
+  },
+  "proActionPreview": {
+    "message": "معاينة"
+  },
+  "proActionOpen": {
+    "message": "فتح"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 للتنظيف"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "التبديل التلقائي المجدول متاح مع Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "معاينة مباشرة فقط — افتح Pro للحفظ الدائم."
+  },
+  "tabsSessionAllowHint": {
+    "message": "بعد السماح، يمكنك أيضًا حفظ جلسات التبويبات وإعادة فتحها من هنا."
+  },
+  "whatsNewTip": {
+    "message": "تحديث Tabdial: المساحات، تنظيف المكتبة، الجلسات المحفوظة، والمظهر المخصص لكل مجموعة."
+  },
+  "whatsNewOpen": {
+    "message": "عرض الجديد"
+  },
+  "whatsNewTitle": {
+    "message": "الجديد في Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "كل ما هو مجاني يبقى مجانيًا. إليك الجديد — جرّبه أو عاينه الآن:"
+  },
+  "whatsNewSort": {
+    "message": "ترتيب أذكى بالذكاء الاصطناعي — يرتب في مجلدات أو مجموعات ويحافظ على المواقع المناسبة مع دعم التراجع"
+  },
+  "whatsNewDone": {
+    "message": "حسناً"
+  },
+  "sortScopeLegend": {
+    "message": "النطاق"
+  },
+  "sortScopeCurrent": {
+    "message": "المجموعة الحالية ($1)"
+  },
+  "sortScopeAll": {
+    "message": "جميع المجموعات الشخصية"
+  },
+  "sortHeadingAll": {
+    "message": "ترتيب جميع المجموعات"
+  },
+  "sortAllExisting": {
+    "message": "إعادة الترتيب ضمن المجموعات الحالية"
+  },
+  "sortAllFresh": {
+    "message": "إعادة البناء وفق الفئات القياسية"
+  },
+  "sortAboutAll": {
+    "message": "يمكن لـ Tabdial إعادة ترتيب $1 عبر جميع مجموعاتك الشخصية. للقيام بذلك، يرسل أسماء النطاقات (مثل example.com) والعناوين وأسماء المجموعات المستهدفة مع أمثلة إلى nexuscortex.dev، الذي يستشير TypeSafe، وهي خدمة ذكاء اصطناعي في الولايات المتحدة. تُستثنى مجموعات الفرق. لا نحتفظ بأي بيانات ولا ينتقل شيء قبل تأكيدك."
+  },
+  "sortLimitNote": {
+    "message": "يتم ترتيب أول 500 موقع فقط في المرة الواحدة."
+  },
+  "sortRemoveEmpty": {
+    "message": "إزالة $1 التي ستصبح فارغة أيضًا ($2)"
+  },
+  "sortFromGroup": {
+    "message": "من $1"
   }
 }

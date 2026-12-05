@@ -499,7 +499,7 @@
     "message": "Bản sao đó không còn nữa."
   },
   "unlockPitch": {
-    "message": "Dùng AI để sắp xếp các trang web trong một nhóm vào đúng nhóm, tạo nhóm làm việc để chia sẻ nhóm với đồng nghiệp và ủng hộ việc phát triển Tabdial."
+    "message": "Mở khóa Tabdial Pro cho sắp xếp AI, dọn thư viện, Không gian, phiên đã lưu, giao diện tùy chỉnh và nhóm làm việc, đồng thời ủng hộ phát triển."
   },
   "unlockTerms": {
     "message": "Trả một lần $$9, không thuê bao. Không hài lòng? Gửi email cho chúng tôi trong vòng 30 ngày để được hoàn tiền đầy đủ."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Hiện ô “Thêm trang web”"
+  },
+  "catAI": {
+    "message": "AI"
+  },
+  "catDesign": {
+    "message": "Thiết kế"
+  },
+  "catMusic": {
+    "message": "Âm nhạc"
+  },
+  "catGames": {
+    "message": "Trò chơi"
+  },
+  "catLearning": {
+    "message": "Học tập"
+  },
+  "catTools": {
+    "message": "Công cụ"
+  },
+  "catTravel": {
+    "message": "Du lịch"
+  },
+  "catLife": {
+    "message": "Đời sống"
+  },
+  "sortTargetLegend": {
+    "message": "Sắp xếp vào"
+  },
+  "sortIntoFolders": {
+    "message": "Thư mục trong nhóm này"
+  },
+  "sortIntoGroups": {
+    "message": "Nhóm khác"
+  },
+  "sortMakeGroups": {
+    "message": "Nhóm mới"
+  },
+  "sortAboutFolders": {
+    "message": "Tabdial có thể sắp xếp $1 trong \"$2\" vào các thư mục. Để làm vậy, tiện ích gửi tên trang web (như example.com) và tiêu đề, cùng tên các thư mục trong nhóm này và vài trang web mẫu của chúng, tới nexuscortex.dev để hỏi TypeSafe, một dịch vụ AI tại Hoa Kỳ. Chúng tôi không lưu giữ dữ liệu này. Không có gì thay đổi cho đến khi bạn xác nhận."
+  },
+  "sortAllowNewFolders": {
+    "message": "Gợi ý thư mục mới khi không có thư mục phù hợp"
+  },
+  "sortReviewFolders": {
+    "message": "Các trang web này phù hợp với những thư mục sau. Bỏ chọn trang bạn muốn giữ bên ngoài."
+  },
+  "sortNothingFolders": {
+    "message": "Không có gợi ý: không có trang web nào thực sự phù hợp với thư mục."
+  },
+  "sortSelectAll": {
+    "message": "Chọn tất cả ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Đích đến cho $1"
+  },
+  "sortNewBadge": {
+    "message": "Mới: $1"
+  },
+  "sortRenameNew": {
+    "message": "Đặt tên nhóm hoặc thư mục mới"
+  },
+  "sortApplied": {
+    "message": "Đã chuyển $1."
+  },
+  "sortAppliedSkipped": {
+    "message": "Đã chuyển $1 (bỏ qua $2 đã có sẵn)."
+  },
+  "sortAllSkipped": {
+    "message": "Đã bỏ qua $1 vì đã có ở đích đến."
+  },
+  "proFeatureSort": {
+    "message": "Sắp xếp bằng AI — đưa trang web vào đúng nhóm hoặc thư mục"
+  },
+  "proFeatureCleanup": {
+    "message": "Dọn dẹp thư viện — xóa trùng lặp, rút gọn tiêu đề và kiểm tra liên kết hỏng"
+  },
+  "proFeatureSpaces": {
+    "message": "Không gian — tách biệt công việc và cá nhân với lịch chuyển tự động"
+  },
+  "proFeatureSessions": {
+    "message": "Phiên đã lưu — lưu các thẻ đang mở và mở lại chỉ với một nhấp chuột"
+  },
+  "proFeatureLook": {
+    "message": "Hình nền riêng theo nhóm & CSS tùy chỉnh — cá nhân hóa từng nhóm"
+  },
+  "proFeatureTeams": {
+    "message": "Nhóm làm việc — chia sẻ nhóm trang web mã hóa với đồng nghiệp"
+  },
+  "cleanupTitle": {
+    "message": "Dọn dẹp thư viện"
+  },
+  "cleanupOpen": {
+    "message": "Kiểm tra thư viện"
+  },
+  "cleanupIntro": {
+    "message": "Tìm trang web trùng lặp giữa các nhóm, rút gọn tiêu đề dài hoặc kiểm tra liên kết hỏng. Quét miễn phí; áp dụng thay đổi đi kèm bản mở khóa."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Trùng lặp"
+  },
+  "cleanupTabTitles": {
+    "message": "Rút gọn tiêu đề"
+  },
+  "cleanupTabLinks": {
+    "message": "Liên kết hỏng"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Không tìm thấy trang web trùng lặp nào giữa các nhóm."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Tất cả tiêu đề trang web đã gọn gàng."
+  },
+  "cleanupKeepIn": {
+    "message": "Giữ lại ở \"$1\""
+  },
+  "cleanupRemoveDupes": {
+    "message": "Xóa mục trùng"
+  },
+  "cleanupApplyTitles": {
+    "message": "Cập nhật tiêu đề"
+  },
+  "cleanupCheckLinks": {
+    "message": "Kiểm tra liên kết"
+  },
+  "cleanupStopCheck": {
+    "message": "Dừng"
+  },
+  "cleanupChecking": {
+    "message": "Đang kiểm tra $1 / $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Kiểm tra từng trang trực tiếp từ trình duyệt không dùng cookie. Không gửi gì tới nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "Đã kiểm tra $1 — không có liên kết hỏng."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Xóa mục hỏng"
+  },
+  "cleanupRemoved": {
+    "message": "Đã xóa $1."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "Đã cập nhật $1."
+  },
+  "cleanupImportSort": {
+    "message": "Sắp xếp bằng AI"
+  },
+  "spacesTitle": {
+    "message": "Không gian"
+  },
+  "spacesHint": {
+    "message": "Chuyển giữa chế độ công việc và cá nhân với nhóm, chủ đề, hình nền, bố cục và lịch riêng."
+  },
+  "spaceAll": {
+    "message": "Tất cả nhóm"
+  },
+  "spaceNew": {
+    "message": "Không gian mới"
+  },
+  "spaceName": {
+    "message": "Tên không gian"
+  },
+  "spaceGroups": {
+    "message": "Nhóm trong không gian này"
+  },
+  "spaceSchedule": {
+    "message": "Lịch tự chuyển"
+  },
+  "spaceScheduleDays": {
+    "message": "Ngày"
+  },
+  "spaceScheduleFrom": {
+    "message": "Từ"
+  },
+  "spaceScheduleTo": {
+    "message": "Đến"
+  },
+  "spaceDelete": {
+    "message": "Xóa không gian"
+  },
+  "spaceNeedsUnlock": {
+    "message": "Bản miễn phí gồm 1 không gian. Mở khóa Pro để tạo tối đa 10 không gian và đặt lịch chuyển tự động."
+  },
+  "sessionsTitle": {
+    "message": "Phiên đã lưu"
+  },
+  "sessionSave": {
+    "message": "Lưu thành phiên"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Tên phiên"
+  },
+  "sessionOpen": {
+    "message": "Mở"
+  },
+  "sessionEmpty": {
+    "message": "Lưu các thẻ đang mở thành phiên có thể mở lại bất cứ lúc nào."
+  },
+  "sessionNeedsUnlock": {
+    "message": "Phiên đã lưu đi kèm bản mở khóa."
+  },
+  "groupLookTitle": {
+    "message": "Giao diện nhóm"
+  },
+  "groupLookInherit": {
+    "message": "Dùng cài đặt chung"
+  },
+  "groupLookClear": {
+    "message": "Đặt lại theo cài đặt chung"
+  },
+  "customCssTitle": {
+    "message": "CSS tùy chỉnh"
+  },
+  "customCssHint": {
+    "message": "Tùy chỉnh màu sắc, khoảng cách hoặc phông chữ cục bộ. Các @import và URL http(s) bên ngoài bị loại bỏ để bảo vệ quyền riêng tư."
+  },
+  "customCssClear": {
+    "message": "Xóa CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Tính năng này đi kèm bản mở khóa."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro đã được mở khóa"
+  },
+  "proUnlockedNote": {
+    "message": "Cả 6 tính năng Pro đều đang hoạt động trên trình duyệt này. Mở nhanh bên dưới."
+  },
+  "proActionTry": {
+    "message": "Dùng thử"
+  },
+  "proActionScan": {
+    "message": "Quét miễn phí"
+  },
+  "proActionPreview": {
+    "message": "Xem trước"
+  },
+  "proActionOpen": {
+    "message": "Mở"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 mục cần dọn"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "Lịch chuyển tự động có trong Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Chỉ xem trước trực tiếp — mở khóa Pro để lưu vĩnh viễn."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Sau khi cấp quyền, bạn cũng có thể lưu và mở lại các phiên tab tại đây."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial đã cập nhật: Không gian, dọn thư viện, phiên đã lưu và giao diện theo nhóm."
+  },
+  "whatsNewOpen": {
+    "message": "Xem tính năng mới"
+  },
+  "whatsNewTitle": {
+    "message": "Có gì mới trong Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "Mọi tính năng miễn phí vẫn luôn miễn phí. Đây là những điểm mới — dùng thử ngay:"
+  },
+  "whatsNewSort": {
+    "message": "Sắp xếp AI thông minh hơn — phân vào thư mục hoặc nhóm, giữ nguyên trang đã đúng chỗ và hỗ trợ hoàn tác"
+  },
+  "whatsNewDone": {
+    "message": "Đã hiểu"
+  },
+  "sortScopeLegend": {
+    "message": "Phạm vi"
+  },
+  "sortScopeCurrent": {
+    "message": "Chỉ nhóm hiện tại ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Tất cả nhóm cá nhân"
+  },
+  "sortHeadingAll": {
+    "message": "Sắp xếp mọi nhóm"
+  },
+  "sortAllExisting": {
+    "message": "Phân loại lại vào các nhóm hiện có"
+  },
+  "sortAllFresh": {
+    "message": "Tạo lại theo danh mục chuẩn"
+  },
+  "sortAboutAll": {
+    "message": "Tabdial có thể sắp xếp lại $1 trên tất cả nhóm cá nhân của bạn. Để làm vậy, tiện ích gửi tên miền (như example.com), tiêu đề và tên nhóm đích kèm vài trang mẫu tới nexuscortex.dev để hỏi dịch vụ AI TypeSafe tại Hoa Kỳ. Nhóm làm việc được loại trừ. Chúng tôi không lưu gì cả và không gì thay đổi cho đến khi bạn xác nhận."
+  },
+  "sortLimitNote": {
+    "message": "Mỗi lần chỉ sắp xếp tối đa 500 trang đầu tiên."
+  },
+  "sortRemoveEmpty": {
+    "message": "Xóa luôn $1 bị trống ($2)"
+  },
+  "sortFromGroup": {
+    "message": "từ $1"
   }
 }

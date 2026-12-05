@@ -499,7 +499,7 @@
     "message": "Essa cópia já não está disponível."
   },
   "unlockPitch": {
-    "message": "Utilize IA para organizar os sites de um grupo nos grupos certos, crie equipas para partilhar grupos com colegas e apoie o desenvolvimento do Tabdial."
+    "message": "Desbloqueie o Tabdial Pro para organizar com IA, limpar a biblioteca, usar Espaços, sessões guardadas, aspeto personalizado e equipas, apoiando o desenvolvimento."
   },
   "unlockTerms": {
     "message": "Pagamento único de $$9, sem subscrição. Não ficou satisfeito? Envie-nos um e-mail no prazo de 30 dias e devolvemos o valor total."
@@ -1817,5 +1817,311 @@
   },
   "showAddTile": {
     "message": "Mostrar o bloco «Adicionar site»"
+  },
+  "catAI": {
+    "message": "IA"
+  },
+  "catDesign": {
+    "message": "Design"
+  },
+  "catMusic": {
+    "message": "Música"
+  },
+  "catGames": {
+    "message": "Jogos"
+  },
+  "catLearning": {
+    "message": "Aprendizagem"
+  },
+  "catTools": {
+    "message": "Ferramentas"
+  },
+  "catTravel": {
+    "message": "Viagens"
+  },
+  "catLife": {
+    "message": "Estilo de vida"
+  },
+  "sortTargetLegend": {
+    "message": "Organizar em"
+  },
+  "sortIntoFolders": {
+    "message": "Pastas neste grupo"
+  },
+  "sortIntoGroups": {
+    "message": "Outros grupos"
+  },
+  "sortMakeGroups": {
+    "message": "Novos grupos"
+  },
+  "sortAboutFolders": {
+    "message": "O Tabdial pode organizar $1 em «$2» em pastas. Para isso, envia o nome dos sites (como example.com) e os títulos, juntamente com os nomes das pastas deste grupo e alguns dos respetivos sites, para nexuscortex.dev, que consulta a TypeSafe, um serviço de IA nos Estados Unidos. Não guardamos nada. Nada é movido até confirmar."
+  },
+  "sortAllowNewFolders": {
+    "message": "Sugerir novas pastas quando nenhuma se adequar"
+  },
+  "sortReviewFolders": {
+    "message": "Estes atalhos adequam-se a estas pastas. Desmarque os que pretende deixar de fora."
+  },
+  "sortNothingFolders": {
+    "message": "Sem sugestões: nenhum destes sites se adequa claramente a uma pasta."
+  },
+  "sortSelectAll": {
+    "message": "Selecionar tudo ($1/$2)"
+  },
+  "sortTargetFor": {
+    "message": "Destino para $1"
+  },
+  "sortNewBadge": {
+    "message": "Novo: $1"
+  },
+  "sortRenameNew": {
+    "message": "Dar nome aos novos grupos ou pastas"
+  },
+  "sortApplied": {
+    "message": "$1 movido(s)."
+  },
+  "sortAppliedSkipped": {
+    "message": "$1 movido(s) ($2 já existentes)."
+  },
+  "sortAllSkipped": {
+    "message": "$1 ignorado(s) por já existirem no destino."
+  },
+  "proFeatureSort": {
+    "message": "Organizar com IA — coloque os sites nos grupos ou pastas certos"
+  },
+  "proFeatureCleanup": {
+    "message": "Limpeza — remova duplicados, limpe títulos e verifique ligações partidas"
+  },
+  "proFeatureSpaces": {
+    "message": "Espaços — separe trabalho e pessoal com troca agendada"
+  },
+  "proFeatureSessions": {
+    "message": "Sessões guardadas — guarde separadores abertos e reabra num clique"
+  },
+  "proFeatureLook": {
+    "message": "Fundos por grupo e CSS personalizado — adapte cada grupo"
+  },
+  "proFeatureTeams": {
+    "message": "Equipas — partilhe grupos encriptados com colegas"
+  },
+  "cleanupTitle": {
+    "message": "Limpeza da biblioteca"
+  },
+  "cleanupOpen": {
+    "message": "Verificar biblioteca"
+  },
+  "cleanupIntro": {
+    "message": "Encontre sites duplicados entre grupos, limpe títulos longos ou verifique ligações partidas. A análise é gratuita; aplicar alterações faz parte do desbloqueio."
+  },
+  "cleanupTabDuplicates": {
+    "message": "Duplicados"
+  },
+  "cleanupTabTitles": {
+    "message": "Títulos"
+  },
+  "cleanupTabLinks": {
+    "message": "Ligações partidas"
+  },
+  "cleanupNoDuplicates": {
+    "message": "Não foram encontrados sites duplicados nos seus grupos."
+  },
+  "cleanupNoMessyTitles": {
+    "message": "Todos os títulos já parecem limpos."
+  },
+  "cleanupKeepIn": {
+    "message": "Manter em «$1»"
+  },
+  "cleanupRemoveDupes": {
+    "message": "Remover duplicados"
+  },
+  "cleanupApplyTitles": {
+    "message": "Atualizar títulos"
+  },
+  "cleanupCheckLinks": {
+    "message": "Verificar ligações"
+  },
+  "cleanupStopCheck": {
+    "message": "Parar"
+  },
+  "cleanupChecking": {
+    "message": "A verificar $1 de $2…"
+  },
+  "cleanupLinksHint": {
+    "message": "Verifica cada site diretamente no navegador sem cookies. Nada é enviado para nexuscortex.dev."
+  },
+  "cleanupNoBroken": {
+    "message": "$1 verificado(s) — sem ligações partidas."
+  },
+  "cleanupRemoveBroken": {
+    "message": "Remover partidas"
+  },
+  "cleanupRemoved": {
+    "message": "$1 removido(s)."
+  },
+  "cleanupUpdatedTitles": {
+    "message": "$1 atualizado(s)."
+  },
+  "cleanupImportSort": {
+    "message": "Organizar com IA"
+  },
+  "spacesTitle": {
+    "message": "Espaços"
+  },
+  "spacesHint": {
+    "message": "Alterne entre trabalho e pessoal com grupos, tema, fundo, disposição e horário próprios."
+  },
+  "spaceAll": {
+    "message": "Todos os grupos"
+  },
+  "spaceNew": {
+    "message": "Novo espaço"
+  },
+  "spaceName": {
+    "message": "Nome do espaço"
+  },
+  "spaceGroups": {
+    "message": "Grupos neste espaço"
+  },
+  "spaceSchedule": {
+    "message": "Troca automática"
+  },
+  "spaceScheduleDays": {
+    "message": "Dias"
+  },
+  "spaceScheduleFrom": {
+    "message": "Das"
+  },
+  "spaceScheduleTo": {
+    "message": "Às"
+  },
+  "spaceDelete": {
+    "message": "Eliminar espaço"
+  },
+  "spaceNeedsUnlock": {
+    "message": "A versão gratuita inclui 1 espaço. Desbloqueie o Pro para até 10 espaços e mudança agendada."
+  },
+  "sessionsTitle": {
+    "message": "Sessões guardadas"
+  },
+  "sessionSave": {
+    "message": "Guardar como sessão"
+  },
+  "sessionNamePlaceholder": {
+    "message": "Nome da sessão"
+  },
+  "sessionOpen": {
+    "message": "Abrir"
+  },
+  "sessionEmpty": {
+    "message": "Guarde os separadores abertos como uma sessão reutilizável."
+  },
+  "sessionNeedsUnlock": {
+    "message": "As sessões guardadas fazem parte do desbloqueio."
+  },
+  "groupLookTitle": {
+    "message": "Aspeto do grupo"
+  },
+  "groupLookInherit": {
+    "message": "Usar definição global"
+  },
+  "groupLookClear": {
+    "message": "Repor global"
+  },
+  "customCssTitle": {
+    "message": "CSS personalizado"
+  },
+  "customCssHint": {
+    "message": "Personalize cores, espaçamento ou tipografia localmente. @import e URLs http(s) externos são removidos por privacidade."
+  },
+  "customCssClear": {
+    "message": "Limpar CSS"
+  },
+  "proFeatureNeedsUnlock": {
+    "message": "Esta funcionalidade faz parte do desbloqueio."
+  },
+  "proTab": {
+    "message": "Pro"
+  },
+  "proUnlockedHeading": {
+    "message": "Tabdial Pro está desbloqueado"
+  },
+  "proUnlockedNote": {
+    "message": "As 6 funcionalidades Pro estão ativas neste navegador. Aceda diretamente abaixo."
+  },
+  "proActionTry": {
+    "message": "Experimentar"
+  },
+  "proActionScan": {
+    "message": "Analisar grátis"
+  },
+  "proActionPreview": {
+    "message": "Pré-visualizar"
+  },
+  "proActionOpen": {
+    "message": "Abrir"
+  },
+  "proBadge": {
+    "message": "Pro"
+  },
+  "cleanupFoundCount": {
+    "message": "$1 por limpar"
+  },
+  "spaceScheduleNeedsUnlock": {
+    "message": "A mudança agendada faz parte do Tabdial Pro."
+  },
+  "previewOnlyHint": {
+    "message": "Apenas pré-visualização — desbloqueie o Pro para guardar permanentemente."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Depois de permitir, também pode guardar e reabrir sessões de separadores aqui."
+  },
+  "whatsNewTip": {
+    "message": "Tabdial atualizado: Espaços, limpeza, sessões guardadas e aspeto por grupo."
+  },
+  "whatsNewOpen": {
+    "message": "Ver novidades"
+  },
+  "whatsNewTitle": {
+    "message": "Novidades no Tabdial"
+  },
+  "whatsNewSubtitle": {
+    "message": "O que é gratuito continua gratuito. Veja o que há de novo e experimente:"
+  },
+  "whatsNewSort": {
+    "message": "Organização com IA melhorada — organiza em pastas ou grupos, mantém o que já encaixa e permite anular"
+  },
+  "whatsNewDone": {
+    "message": "Percebi"
+  },
+  "sortScopeLegend": {
+    "message": "Âmbito"
+  },
+  "sortScopeCurrent": {
+    "message": "Grupo atual ($1)"
+  },
+  "sortScopeAll": {
+    "message": "Todos os grupos pessoais"
+  },
+  "sortHeadingAll": {
+    "message": "Organizar todos os grupos"
+  },
+  "sortAllExisting": {
+    "message": "Reorganizar nos grupos existentes"
+  },
+  "sortAllFresh": {
+    "message": "Reconstruir com categorias padrão"
+  },
+  "sortAboutAll": {
+    "message": "O Tabdial pode reorganizar $1 entre todos os seus grupos pessoais. Para isso, envia os domínios (como example.com), os títulos e os nomes dos grupos de destino com sites de exemplo para nexuscortex.dev, que consulta o TypeSafe, um serviço de IA nos EUA. Os grupos de equipa ficam excluídos. Nada é guardado e nada muda até confirmar."
+  },
+  "sortLimitNote": {
+    "message": "Apenas os primeiros 500 sites são organizados de cada vez."
+  },
+  "sortRemoveEmpty": {
+    "message": "Remover também $1 que ficarem vazios ($2)"
+  },
+  "sortFromGroup": {
+    "message": "de $1"
   }
 }
