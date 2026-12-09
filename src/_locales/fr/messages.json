@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial visuel pour le nouvel onglet",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – Speed Dial & Gestionnaire d’onglets"
   },
   "appDesc": {
-    "message": "Favoris visuels du nouvel onglet : vos sites en groupes et dossiers, sauvegardés chaque jour. Ni sponsor, ni compte, ni abonnement.",
-    "description": "Short store description, max 132 characters."
+    "message": "Speed dial et gestionnaire d’onglets : cartes de tâches, gain de RAM et synthèses IA citées. BYOK gratuit, sans abonnement."
   },
   "actionTitle": {
     "message": "Ajouter cette page à Tabdial",
@@ -547,7 +545,7 @@
     "message": "Cette copie n'est plus disponible."
   },
   "unlockPitch": {
-    "message": "Débloquez Tabdial Pro pour le tri IA, le nettoyage, les Espaces, les sessions enregistrées, l’apparence personnalisée et les équipes, tout en soutenant le développement."
+    "message": "Débloquez Tabdial Pro : 2 000 crédits IA cloud sans expiration (200 synthèses ou 2 000 classements IA), tri IA, nettoyage, Espaces, sessions enregistrées, styles par groupe et Équipes."
   },
   "unlockTerms": {
     "message": "Paiement unique de 9 $$, sans abonnement. Pas satisfait ? Écrivez-nous dans les 30 jours pour être intégralement remboursé.",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro est débloqué"
   },
   "proUnlockedNote": {
-    "message": "Les 6 fonctions Pro sont actives dans ce navigateur. Accédez-y directement ci-dessous."
+    "message": "Toutes les fonctions Pro sont actives dans ce navigateur. Accédez directement à chacune ci-dessous."
   },
   "proActionTry": {
     "message": "Essayer"
@@ -2148,22 +2146,19 @@
     "message": "Une fois autorisé, vous pouvez aussi enregistrer et rouvrir des sessions d’onglets ici."
   },
   "whatsNewTip": {
-    "message": "Tabdial mis à jour : Espaces, nettoyage, sessions enregistrées et apparence par groupe."
+    "message": "Nouveaux cartes Living Workspace et briefings IA — votre speed dial classique reste intact."
   },
   "whatsNewOpen": {
-    "message": "Voir les nouveautés"
+    "message": "Aperçu 30 s"
   },
   "whatsNewTitle": {
-    "message": "Nouveautés de Tabdial"
+    "message": "Trop d’onglets ? Transformez-les en bureau vivant en 1 seconde"
   },
   "whatsNewSubtitle": {
-    "message": "Tout ce qui est gratuit reste gratuit. Découvrez les nouveautés et essayez-les :"
-  },
-  "whatsNewSort": {
-    "message": "Tri IA amélioré — trie par dossiers ou groupes, garde ce qui convient déjà et permet d’annuler"
+    "message": "100 crédits IA cloud offerts sans compte · Votre propre clé API gratuite à vie"
   },
   "whatsNewDone": {
-    "message": "Compris"
+    "message": "Rester sur le cadran classique"
   },
   "sortScopeLegend": {
     "message": "Portée"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "de $1"
+  },
+  "viewSwitch": {
+    "message": "Vue d’accueil"
+  },
+  "viewWorkspace": {
+    "message": "Espace de travail"
+  },
+  "viewClassic": {
+    "message": "Classique"
+  },
+  "workspaceTitle": {
+    "message": "Espace de travail vivant"
+  },
+  "restoreAll": {
+    "message": "Tout restaurer"
+  },
+  "briefConsentTitle": {
+    "message": "Générer une synthèse IA ?"
+  },
+  "briefConsentText": {
+    "message": "Les titres, adresses et textes extraits des pages de cette carte sont envoyés pour générer la synthèse (10 crédits IA cloud, ou gratuit avec votre clé API). Rien n'est conservé ni utilisé pour l'entraînement."
+  },
+  "briefUseByok": {
+    "message": "Utiliser ma propre clé API"
+  },
+  "briefContinue": {
+    "message": "Continuer"
+  },
+  "byokTitle": {
+    "message": "IA cloud et clé API personnelle"
+  },
+  "byokHint": {
+    "message": "Votre propre clé API (facultatif, gratuit). Votre clé reste uniquement dans ce navigateur et n'est ni synchronisée ni sauvegardée."
+  },
+  "byokProvider": {
+    "message": "Fournisseur"
+  },
+  "byokBaseUrl": {
+    "message": "URL de base"
+  },
+  "byokModel": {
+    "message": "Modèle"
+  },
+  "byokApiKey": {
+    "message": "Clé API"
+  },
+  "byokClear": {
+    "message": "Effacer"
+  },
+  "quickStash": {
+    "message": "Réserve rapide"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organisez vos onglets ouverts en cartes de tâches vivantes en 1 seconde"
+  },
+  "liveTabsCount": {
+    "message": "$1 onglets ouverts prêts à être organisés en cartes de tâches"
+  },
+  "liveTabsTry": {
+    "message": "Essayer maintenant"
+  },
+  "collapseTabs": {
+    "message": "Organiser en cartes"
+  },
+  "removePage": {
+    "message": "Retirer cette page"
+  },
+  "stackNotePlaceholder": {
+    "message": "Une note rapide pour cette tâche…"
+  },
+  "addStep": {
+    "message": "Ajouter aux tâches de cette carte"
+  },
+  "briefGenerating": {
+    "message": "Lecture de ce groupe…"
+  },
+  "briefEmpty": {
+    "message": "Générez une synthèse concise de ces pages."
+  },
+  "briefFailed": {
+    "message": "Impossible de générer la synthèse."
+  },
+  "briefStop": {
+    "message": "Arrêter"
+  },
+  "briefCopy": {
+    "message": "Copier la synthèse"
+  },
+  "briefCopied": {
+    "message": "Copié"
+  },
+  "briefRegenerate": {
+    "message": "Régénérer"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Poser une question de suivi…"
+  },
+  "briefSend": {
+    "message": "Envoyer"
+  },
+  "pinStack": {
+    "message": "Épingler cette carte de tâche"
+  },
+  "unpinStack": {
+    "message": "Désépingler cette carte de tâche"
+  },
+  "deleteStack": {
+    "message": "Supprimer cette carte de tâche"
+  },
+  "stackPages": {
+    "message": "$1 pages · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 ouverts"
+  },
+  "stackLess": {
+    "message": "Afficher moins"
+  },
+  "stackMore": {
+    "message": "+$1 autres"
+  },
+  "sleepStack": {
+    "message": "Mettre de côté"
+  },
+  "continueScene": {
+    "message": "Reprendre la scène"
+  },
+  "notesAction": {
+    "message": "Notes"
+  },
+  "workspaceGuideTitle": {
+    "message": "Vos onglets, vivants en tâches"
+  },
+  "workspaceGuideText": {
+    "message": "Rangez vos onglets ouverts dans de belles cartes de tâches. Gardez le contexte, les notes, les tâches et une synthèse IA — puis rouvrez toute la scène au besoin."
+  },
+  "workspaceGuideAction": {
+    "message": "Organiser mes onglets ouverts en 1 seconde"
+  },
+  "workspaceGuideClassic": {
+    "message": "Passer à l’accès rapide classique"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Personnalisé"
+  },
+  "byokInvalid": {
+    "message": "Vérifiez l’URL de base, le modèle et la clé API. HTTPS est requis hors de localhost."
+  },
+  "byokSaved": {
+    "message": "Enregistré uniquement dans ce navigateur."
+  },
+  "byokCleared": {
+    "message": "Effacé."
+  },
+  "briefAction": {
+    "message": "Lire ce groupe"
+  },
+  "briefFollowupHeading": {
+    "message": "Suivi"
+  },
+  "proCloudQuota": {
+    "message": "Crédits IA cloud : $1 / $2 (synthèse 10 · groupe 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocole"
+  },
+  "byokProtocol_openai": {
+    "message": "Compatible OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Le service de synthèse IA est inaccessible pour le moment. Vérifiez votre réseau ; si vous utilisez votre propre clé API, vérifiez aussi la clé et le point de terminaison."
+  },
+  "briefFillByok": {
+    "message": "Ajouter votre propre clé API"
+  },
+  "briefRetry": {
+    "message": "Réessayer"
+  },
+  "briefQuotaFree": {
+    "message": "$1 crédits gratuits restants"
+  },
+  "briefQuotaPack": {
+    "message": "$1 crédits IA restants"
+  },
+  "briefQuotaByok": {
+    "message": "Votre clé"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Fermer les onglets ouverts de cette carte (libère $1 Mo)"
+  },
+  "sleepUndo": {
+    "message": "$1 onglets rangés · $2 Mo libérés"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Basculé vers l’Espace de travail — revenez au mode Classique à tout moment en haut à droite."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 crédits IA (5 $$)"
+  },
+  "briefPackHint": {
+    "message": "Sans Pro requis. Sans expiration (~500 synthèses ou 5 000 classements IA). Ou utilisez votre propre clé API ci-dessous gratuitement."
+  },
+  "briefUnlockPro": {
+    "message": "Débloquer Pro (9 $$, 2 000 crédits)"
+  },
+  "briefPackRestored": {
+    "message": "Solde de crédits IA cloud restauré ($1 restants)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 onglets ouverts dans cette fenêtre ($2 nouveaux)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 onglets de tâche ouverts dans cette fenêtre"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Libère $1 Mo · Annuler sous 15 s"
+  },
+  "organizeAndReclaim": {
+    "message": "Organiser et ranger"
+  },
+  "organizeOnly": {
+    "message": "Organiser sans fermer"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Ranger $1 onglets"
+  },
+  "reopenRemaining": {
+    "message": "Ouvrir les autres pages"
+  },
+  "briefNoBodyNotice": {
+    "message": "Ces pages sont fermées et nécessitent une connexion ou un chargement dynamique : aucun texte n'a été lu (aucun crédit utilisé)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Ces pages sont ouvertes, mais leur texte principal charge encore ou se trouve dans un cadre protégé (aucun crédit utilisé)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 crédits IA restants (les synthèses demandent $2 ; vous pouvez encore lancer $1 classements IA)."
+  },
+  "briefOpenAndRead": {
+    "message": "Ouvrir les pages et lire"
+  },
+  "briefTitleOnly": {
+    "message": "Résumer les titres seuls"
+  },
+  "briefOpeningTabs": {
+    "message": "Ouverture des pages pour lire le texte…"
+  },
+  "briefWaitingTabs": {
+    "message": "En attente du chargement des pages…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 page(s) sur $2 lue(s) ($3 titre seul)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Ouvrir les manquantes et relire"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Ranger $1 onglets ouverts"
+  },
+  "whatsNewStep1": {
+    "message": "1. Ranger les onglets en cartes"
+  },
+  "whatsNewStep2": {
+    "message": "2. Mettre en veille · annulation instantanée"
+  },
+  "whatsNewStep3": {
+    "message": "3. Synthèse IA en un clic"
+  },
+  "whatsNewPlayPause": {
+    "message": "Lire ou mettre en pause la démo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Solde et clé API"
+  },
+  "whatsNewActionTry": {
+    "message": "Découvrir Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Terminer et archiver"
+  },
+  "restoreStack": {
+    "message": "Restaurer"
+  },
+  "stackArchivedUndo": {
+    "message": "« $1 » archivée"
+  },
+  "stackArchivedAt": {
+    "message": "Archivée $1"
+  },
+  "archiveSummary": {
+    "message": "Archives · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "Inactif 7 j → archivé · cartes simples effacées après 30 j"
+  },
+  "archiveClearAll": {
+    "message": "Vider les archives"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Supprimer toutes les cartes archivées, y compris leurs notes et synthèses IA ?"
+  },
+  "workspaceShowMore": {
+    "message": "Afficher $1 de plus"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Bureau dégagé"
+  },
+  "workspaceAllClearText": {
+    "message": "Toutes vos cartes sont archivées ci-dessous. Organisez vos onglets à tout moment."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 onglets ouverts ici · rangez-les ensuite pour libérer $2 Mo"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 onglets ouverts — rangez-les en carte de tâche et briefing IA en 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Ranger $1 onglets"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Speed dial classique intact · Bascule à tout moment"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Cadeau Pro : 2 000 crédits IA cloud sans expiration débloqués (200 synthèses ou 2 000 classements IA)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Annulation 15 s (groupes d’onglets inclus)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 crédits IA offerts · BYOK 4 protocoles gratuit"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Local d’abord · Ni stocké ni entraîné"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organiser $1 onglets (rangez-les pour libérer $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace et briefings IA — regrouper vos onglets en cartes et générer des synthèses citées"
+  },
+  "aiClusterAction": {
+    "message": "Classer avec l'IA"
+  },
+  "aiClusterStash": {
+    "message": "Séparer avec l'IA"
+  },
+  "aiClusterAuto": {
+    "message": "Classer la réserve automatiquement avec l'IA"
+  },
+  "aiClusterWorking": {
+    "message": "Classement par l'IA…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Envoyer les domaines et titres pour le regroupement IA ?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Seuls les domaines, titres de page et noms de cartes existants sont envoyés pour le classement sémantique (1 crédit IA cloud, ou gratuit avec votre clé API). Paramètres d'URL, cookies et contenu ne quittent jamais le navigateur et ne sont ni stockés ni utilisés pour l'entraînement."
+  },
+  "aiClusterDone": {
+    "message": "L'IA a organisé $1 cartes de tâches"
+  },
+  "aiClusterFailed": {
+    "message": "Le regroupement IA est temporairement indisponible. Veuillez réessayer."
+  },
+  "aiClusterContinue": {
+    "message": "Continuer"
   }
 }

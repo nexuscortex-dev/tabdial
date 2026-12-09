@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial visivo per la nuova scheda",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – Speed Dial e Gestore schede"
   },
   "appDesc": {
-    "message": "Selezione rapida nella nuova scheda: i tuoi siti in gruppi e cartelle, salvati ogni giorno. Niente sponsor, account o abbonamenti.",
-    "description": "Short store description, max 132 characters."
+    "message": "Speed dial e gestore schede: raggruppa in schede, risparmia RAM e crea sintesi IA con fonti. BYOK gratis, nessun abbonamento."
   },
   "actionTitle": {
     "message": "Aggiungi questa pagina a Tabdial",
@@ -547,7 +545,7 @@
     "message": "Questa copia non è più disponibile."
   },
   "unlockPitch": {
-    "message": "Sblocca Tabdial Pro per ordinamento IA, pulizia libreria, Spazi, sessioni salvate, aspetto personalizzato e team, sostenendo lo sviluppo."
+    "message": "Sblocca Tabdial Pro: 2.000 crediti IA cloud senza scadenza (200 sintesi o 2.000 raggruppamenti IA), ordinamento IA, pulizia libreria, Spazi, sessioni salvate, stili per gruppo e Team."
   },
   "unlockTerms": {
     "message": "$$9 una tantum, nessun abbonamento. Non ti convince? Scrivici via email entro 30 giorni per un rimborso completo.",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro è sbloccato"
   },
   "proUnlockedNote": {
-    "message": "Tutte e 6 le funzioni Pro sono attive in questo browser. Aprilo subito qui sotto."
+    "message": "Tutte le funzioni Pro sono attive in questo browser. Aprile direttamente qui sotto."
   },
   "proActionTry": {
     "message": "Prova gratis"
@@ -2148,22 +2146,19 @@
     "message": "Dopo l’autorizzazione, puoi anche salvare e riaprire sessioni di schede qui."
   },
   "whatsNewTip": {
-    "message": "Tabdial aggiornato: Spazi, pulizia libreria, sessioni salvate e aspetto per gruppo."
+    "message": "Nuove schede Living Workspace e briefing IA — la tua selezione rapida classica resta intatta."
   },
   "whatsNewOpen": {
-    "message": "Vedi novità"
+    "message": "Anteprima 30 s"
   },
   "whatsNewTitle": {
-    "message": "Novità in Tabdial"
+    "message": "Troppe schede? Trasformale in una scrivania viva in 1 secondo"
   },
   "whatsNewSubtitle": {
-    "message": "Tutto ciò che è gratis resta gratis. Ecco le novità — provale subito:"
-  },
-  "whatsNewSort": {
-    "message": "Ordinamento IA migliorato — organizza in cartelle o gruppi, mantiene ciò che è già al posto giusto e permette di annullare"
+    "message": "100 crediti IA cloud gratuiti senza account · La tua chiave API gratis per sempre"
   },
   "whatsNewDone": {
-    "message": "Capito"
+    "message": "Resta sulla vista classica"
   },
   "sortScopeLegend": {
     "message": "Ambito"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "da $1"
+  },
+  "viewSwitch": {
+    "message": "Vista iniziale"
+  },
+  "viewWorkspace": {
+    "message": "Spazio di lavoro"
+  },
+  "viewClassic": {
+    "message": "Classico"
+  },
+  "workspaceTitle": {
+    "message": "Spazio di lavoro vivo"
+  },
+  "restoreAll": {
+    "message": "Ripristina tutto"
+  },
+  "briefConsentTitle": {
+    "message": "Generare una sintesi IA?"
+  },
+  "briefConsentText": {
+    "message": "Titoli, indirizzi e testo estratto delle pagine di questa scheda vengono inviati per creare la sintesi (10 crediti IA cloud, o gratis con la tua chiave API). Mai archiviati né usati per addestramento."
+  },
+  "briefUseByok": {
+    "message": "Usa la mia chiave API"
+  },
+  "briefContinue": {
+    "message": "Continua"
+  },
+  "byokTitle": {
+    "message": "IA cloud e chiave API personale"
+  },
+  "byokHint": {
+    "message": "La tua chiave API (facoltativa, gratuita). La chiave resta solo in questo browser e non viene mai sincronizzata né inclusa nei backup."
+  },
+  "byokProvider": {
+    "message": "Fornitore"
+  },
+  "byokBaseUrl": {
+    "message": "URL di base"
+  },
+  "byokModel": {
+    "message": "Modello"
+  },
+  "byokApiKey": {
+    "message": "Chiave API"
+  },
+  "byokClear": {
+    "message": "Cancella"
+  },
+  "quickStash": {
+    "message": "Raccolta rapida"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organizza le schede aperte in schede attività vive in 1 secondo"
+  },
+  "liveTabsCount": {
+    "message": "$1 schede aperte pronte da organizzare in schede attività"
+  },
+  "liveTabsTry": {
+    "message": "Provalo ora"
+  },
+  "collapseTabs": {
+    "message": "Organizza in schede"
+  },
+  "removePage": {
+    "message": "Rimuovi questa pagina"
+  },
+  "stackNotePlaceholder": {
+    "message": "Una nota rapida per questa attività…"
+  },
+  "addStep": {
+    "message": "Aggiungi alle attività di questa scheda"
+  },
+  "briefGenerating": {
+    "message": "Lettura del gruppo…"
+  },
+  "briefEmpty": {
+    "message": "Genera una sintesi concisa di queste pagine."
+  },
+  "briefFailed": {
+    "message": "Impossibile generare la sintesi."
+  },
+  "briefStop": {
+    "message": "Ferma"
+  },
+  "briefCopy": {
+    "message": "Copia sintesi"
+  },
+  "briefCopied": {
+    "message": "Copiato"
+  },
+  "briefRegenerate": {
+    "message": "Rigenera"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Fai una domanda di approfondimento…"
+  },
+  "briefSend": {
+    "message": "Invia"
+  },
+  "pinStack": {
+    "message": "Fissa scheda attività"
+  },
+  "unpinStack": {
+    "message": "Sblocca scheda attività"
+  },
+  "deleteStack": {
+    "message": "Elimina scheda attività"
+  },
+  "stackPages": {
+    "message": "$1 pagine · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 aperte"
+  },
+  "stackLess": {
+    "message": "Mostra meno"
+  },
+  "stackMore": {
+    "message": "+$1 altre"
+  },
+  "sleepStack": {
+    "message": "Metti via"
+  },
+  "continueScene": {
+    "message": "Riprendi scena"
+  },
+  "notesAction": {
+    "message": "Note"
+  },
+  "workspaceGuideTitle": {
+    "message": "Le tue schede, vive come attività"
+  },
+  "workspaceGuideText": {
+    "message": "Raccogli le schede aperte in schede attività ordinate. Conserva contesto, note, attività e sintesi IA — poi riapri l’intera scena quando ti serve."
+  },
+  "workspaceGuideAction": {
+    "message": "Ordina le mie schede aperte in 1 secondo"
+  },
+  "workspaceGuideClassic": {
+    "message": "Passa alla composizione rapida classica"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Personalizzato"
+  },
+  "byokInvalid": {
+    "message": "Controlla URL di base, modello e chiave API. HTTPS è obbligatorio fuori da localhost."
+  },
+  "byokSaved": {
+    "message": "Salvato solo in questo browser."
+  },
+  "byokCleared": {
+    "message": "Cancellato."
+  },
+  "briefAction": {
+    "message": "Leggi questo gruppo"
+  },
+  "briefFollowupHeading": {
+    "message": "Approfondimento"
+  },
+  "proCloudQuota": {
+    "message": "Crediti IA cloud: $1 / $2 (sintesi 10 · gruppo 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocollo"
+  },
+  "byokProtocol_openai": {
+    "message": "Compatibile OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Il servizio di sintesi IA non è raggiungibile al momento. Controlla la rete; se usi una tua chiave API, verifica chiave ed endpoint."
+  },
+  "briefFillByok": {
+    "message": "Aggiungi la tua chiave API"
+  },
+  "briefRetry": {
+    "message": "Riprova"
+  },
+  "briefQuotaFree": {
+    "message": "$1 crediti gratuiti rimasti"
+  },
+  "briefQuotaPack": {
+    "message": "$1 crediti IA rimasti"
+  },
+  "briefQuotaByok": {
+    "message": "La tua chiave"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Chiudi le schede aperte di questa scheda (libera $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 schede messe a riposo · $2 MB liberati"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Passato a Spazio di lavoro — torna a Classico in qualsiasi momento in alto a destra."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 crediti IA ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro non richiesto. Senza scadenza (~500 sintesi o 5.000 raggruppamenti IA). Oppure aggiungi la tua chiave API qui sotto gratis."
+  },
+  "briefUnlockPro": {
+    "message": "Sblocca Pro ($$9, 2.000 crediti)"
+  },
+  "briefPackRestored": {
+    "message": "Saldo crediti IA cloud ripristinato ($1 rimasti)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 schede aperte in questa finestra ($2 nuove)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 schede di attività aperte in questa finestra"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Libera $1 MB · Annulla entro 15 s"
+  },
+  "organizeAndReclaim": {
+    "message": "Ordina e riponi"
+  },
+  "organizeOnly": {
+    "message": "Solo ordina"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Riponi $1 schede"
+  },
+  "reopenRemaining": {
+    "message": "Apri le altre pagine"
+  },
+  "briefNoBodyNotice": {
+    "message": "Queste pagine sono chiuse e richiedono accesso o caricamento dinamico, quindi nessun testo è stato letto (nessun credito usato)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Queste pagine sono aperte, ma il testo principale sta ancora caricando o è in un frame protetto (nessun credito usato)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 crediti IA rimasti (le sintesi richiedono $2; puoi ancora eseguire $1 raggruppamenti IA)."
+  },
+  "briefOpenAndRead": {
+    "message": "Apri pagine e leggi"
+  },
+  "briefTitleOnly": {
+    "message": "Riassumi solo i titoli"
+  },
+  "briefOpeningTabs": {
+    "message": "Apertura delle pagine per leggere il testo…"
+  },
+  "briefWaitingTabs": {
+    "message": "In attesa del caricamento delle pagine…"
+  },
+  "briefPartialCoverage": {
+    "message": "Lette $1 pagine su $2 ($3 solo titolo)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Apri mancanti e rileggi"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Riponi $1 schede aperte"
+  },
+  "whatsNewStep1": {
+    "message": "1. Ordina le schede in carte"
+  },
+  "whatsNewStep2": {
+    "message": "2. Metti a riposo · annulla subito"
+  },
+  "whatsNewStep3": {
+    "message": "3. Riepilogo IA in un clic"
+  },
+  "whatsNewPlayPause": {
+    "message": "Riproduci o metti in pausa la demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Quota e chiave API"
+  },
+  "whatsNewActionTry": {
+    "message": "Esplora Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Completa e archivia"
+  },
+  "restoreStack": {
+    "message": "Ripristina"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” archiviata"
+  },
+  "stackArchivedAt": {
+    "message": "Archiviata $1"
+  },
+  "archiveSummary": {
+    "message": "Archivio · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "Inattive 7 g → archivio · schede semplici rimosse dopo 30 g"
+  },
+  "archiveClearAll": {
+    "message": "Svuota archivio"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Eliminare tutte le schede archiviate, incluse note e sintesi IA?"
+  },
+  "workspaceShowMore": {
+    "message": "Mostra altri $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Scrivania libera"
+  },
+  "workspaceAllClearText": {
+    "message": "Tutte le schede sono archiviate qui sotto. Organizza nuove schede quando vuoi."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 schede aperte qui · organizza e metti a riposo per liberare $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 schede aperte — raccoglile in una card attiva e briefing IA in 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Ordina $1 schede"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Selezione classica intatta · Cambia quando vuoi"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Omaggio Pro: 2.000 crediti IA cloud senza scadenza sbloccati (200 sintesi o 2.000 raggruppamenti IA)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Ripristino 15 s (inclusi gruppi schede)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 crediti IA gratis · BYOK 4 protocolli gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Prima in locale · Mai salvato o addestrato"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organizza $1 schede (riponile per liberare $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace e briefing IA — raccogli le schede aperte in card e genera sintesi con fonti"
+  },
+  "aiClusterAction": {
+    "message": "Organizza con IA"
+  },
+  "aiClusterStash": {
+    "message": "Dividi con IA"
+  },
+  "aiClusterAuto": {
+    "message": "Classifica automaticamente con IA"
+  },
+  "aiClusterWorking": {
+    "message": "Organizzazione con IA…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Inviare domini e titoli per il raggruppamento IA?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Per il raggruppamento semantico vengono inviati solo domini, titoli e nomi delle schede esistenti (1 credito IA cloud, o gratis con la tua chiave API). Parametri URL, cookie e testo delle pagine non lasciano mai il browser né vengono archiviati o usati per addestramento."
+  },
+  "aiClusterDone": {
+    "message": "L'IA ha organizzato $1 carte attività"
+  },
+  "aiClusterFailed": {
+    "message": "Il raggruppamento IA non è al momento disponibile. Riprova più tardi."
+  },
+  "aiClusterContinue": {
+    "message": "Continua"
   }
 }

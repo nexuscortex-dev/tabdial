@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – візуальні закладки й експрес-панель для нової вкладки"
+    "message": "Tabdial – Швидкий набір і менеджер вкладок"
   },
   "appDesc": {
-    "message": "Експрес-панель у новій вкладці: ваші сайти в групах і теках, копія щодня. Без спонсорських посилань, облікового запису й підписки."
+    "message": "Швидкий набір і менеджер вкладок: картки завдань, економія RAM та ШІ-зведення з джерелами. Свій ключ безкоштовно, без підписок."
   },
   "actionTitle": {
     "message": "Додати цю сторінку в Tabdial"
@@ -511,7 +511,7 @@
     "message": "Ця копія більше недоступна."
   },
   "unlockPitch": {
-    "message": "Відкрийте Tabdial Pro для ШІ-сортування, очищення бібліотеки, Просторів, збережених сесій, оформлення груп і команд та підтримки розробки."
+    "message": "Розблокуйте Tabdial Pro: 2 000 безстрокових хмарних AI-кредитів (200 зведень або 2 000 AI-групувань), AI-сортування, очищення бібліотеки, Простори, збережені сесії, оформлення груп і Команди."
   },
   "unlockTerms": {
     "message": "Один раз $$9, без підписки. Не сподобалося? Напишіть нам протягом 30 днів — повернемо гроші повністю."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro активовано"
   },
   "proUnlockedNote": {
-    "message": "Усі 6 функцій Pro активні в цьому браузері. Переходьте до будь-якої нижче."
+    "message": "Усі функції Pro активні в цьому браузері. Переходьте до будь-якої з них нижче."
   },
   "proActionTry": {
     "message": "Спробувати"
@@ -2104,22 +2104,19 @@
     "message": "Після дозволу тут також можна зберігати й відкривати сесії вкладок."
   },
   "whatsNewTip": {
-    "message": "Оновлення Tabdial: Простори, очищення бібліотеки, сесії вкладок та оформлення груп."
+    "message": "Живі картки задач та ШІ-зведення — ваша класична панель швидкого доступу не змінилася."
   },
   "whatsNewOpen": {
-    "message": "Що нового"
+    "message": "Прев’ю 30 с"
   },
   "whatsNewTitle": {
-    "message": "Що нового в Tabdial"
+    "message": "Забагато вкладок? Живий робочий стіл за 1 секунду"
   },
   "whatsNewSubtitle": {
-    "message": "Усе безкоштовне залишається безкоштовним. Ось новинки — спробуйте зараз:"
-  },
-  "whatsNewSort": {
-    "message": "Розумніше ШІ-сортування — сортує у папки або групи, зберігає доречне та підтримує скасування"
+    "message": "100 безкоштовних хмарних AI-кредитів без входу · Власний API-ключ назавжди безкоштовно"
   },
   "whatsNewDone": {
-    "message": "Зрозуміло"
+    "message": "Залишити класичний вигляд"
   },
   "sortScopeLegend": {
     "message": "Область"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "із «$1»"
+  },
+  "viewSwitch": {
+    "message": "Головний вигляд"
+  },
+  "viewWorkspace": {
+    "message": "Робочий простір"
+  },
+  "viewClassic": {
+    "message": "Класичний"
+  },
+  "workspaceTitle": {
+    "message": "Живий робочий простір"
+  },
+  "restoreAll": {
+    "message": "Відновити все"
+  },
+  "briefConsentTitle": {
+    "message": "Створити ШІ-зведення?"
+  },
+  "briefConsentText": {
+    "message": "Заголовки, адреси та витягнутий текст сторінок цієї картки надсилаються для створення зведення (10 хмарних AI-кредитів або безкоштовно з власним API-ключем). Ніколи не зберігаються і не використовуються для навчання."
+  },
+  "briefUseByok": {
+    "message": "Використати власний API-ключ"
+  },
+  "briefContinue": {
+    "message": "Продовжити"
+  },
+  "byokTitle": {
+    "message": "Хмарний ШІ та власний API-ключ"
+  },
+  "byokHint": {
+    "message": "Власний API-ключ (необов'язково, безкоштовно). Ключ зберігається лише в цьому браузері та ніколи не синхронізується й не потрапляє до резервних копій."
+  },
+  "byokProvider": {
+    "message": "Провайдер"
+  },
+  "byokBaseUrl": {
+    "message": "Базовий URL"
+  },
+  "byokModel": {
+    "message": "Модель"
+  },
+  "byokApiKey": {
+    "message": "API-ключ"
+  },
+  "byokClear": {
+    "message": "Очистити"
+  },
+  "quickStash": {
+    "message": "Швидка стопка"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Зберіть відкриті вкладки в живі картки завдань за 1 секунду"
+  },
+  "liveTabsCount": {
+    "message": "$1 відкритих вкладок готові до впорядкування в картки завдань"
+  },
+  "liveTabsTry": {
+    "message": "Спробувати"
+  },
+  "collapseTabs": {
+    "message": "Зібрати в картки"
+  },
+  "removePage": {
+    "message": "Прибрати сторінку"
+  },
+  "stackNotePlaceholder": {
+    "message": "Коротка нотатка для цього завдання…"
+  },
+  "addStep": {
+    "message": "Додати до справ цієї картки"
+  },
+  "briefGenerating": {
+    "message": "Читаємо цю групу…"
+  },
+  "briefEmpty": {
+    "message": "Створіть стисле зведення цих сторінок."
+  },
+  "briefFailed": {
+    "message": "Не вдалося створити зведення."
+  },
+  "briefStop": {
+    "message": "Зупинити"
+  },
+  "briefCopy": {
+    "message": "Копіювати зведення"
+  },
+  "briefCopied": {
+    "message": "Скопійовано"
+  },
+  "briefRegenerate": {
+    "message": "Створити знову"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Поставити уточнювальне запитання…"
+  },
+  "briefSend": {
+    "message": "Надіслати"
+  },
+  "pinStack": {
+    "message": "Закріпити картку завдання"
+  },
+  "unpinStack": {
+    "message": "Відкріпити картку завдання"
+  },
+  "deleteStack": {
+    "message": "Видалити картку завдання"
+  },
+  "stackPages": {
+    "message": "Стор.: $1 · $2"
+  },
+  "stackOpenNow": {
+    "message": "Відкрито: $1"
+  },
+  "stackLess": {
+    "message": "Згорнути"
+  },
+  "stackMore": {
+    "message": "Ще +$1"
+  },
+  "sleepStack": {
+    "message": "Прибрати"
+  },
+  "continueScene": {
+    "message": "Відновити сцену"
+  },
+  "notesAction": {
+    "message": "Нотатки"
+  },
+  "workspaceGuideTitle": {
+    "message": "Вкладки оживають як завдання"
+  },
+  "workspaceGuideText": {
+    "message": "Зберіть відкриті вкладки в охайні картки завдань. Збережіть контекст, нотатки, справи та ШІ-зведення — а потім поверніть всю робочу сцену одним кліком."
+  },
+  "workspaceGuideAction": {
+    "message": "Впорядкувати відкриті вкладки за 1 секунду"
+  },
+  "workspaceGuideClassic": {
+    "message": "Перемкнути на класичну експрес-панель"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Власний"
+  },
+  "byokInvalid": {
+    "message": "Перевірте базовий URL, модель і API-ключ. Поза localhost потрібен HTTPS."
+  },
+  "byokSaved": {
+    "message": "Збережено лише в цьому браузері."
+  },
+  "byokCleared": {
+    "message": "Очищено."
+  },
+  "briefAction": {
+    "message": "Прочитати групу"
+  },
+  "briefFollowupHeading": {
+    "message": "Уточнення"
+  },
+  "proCloudQuota": {
+    "message": "Хмарні AI-кредити: $1 / $2 (зведення 10 · група 1)"
+  },
+  "byokProtocol": {
+    "message": "Протокол"
+  },
+  "byokProtocol_openai": {
+    "message": "Сумісний з OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Сервіс ШІ-зведень зараз недоступний. Перевірте мережу; якщо використовуєте власний API-ключ, перевірте ключ і адресу."
+  },
+  "briefFillByok": {
+    "message": "Додати власний API-ключ"
+  },
+  "briefRetry": {
+    "message": "Повторити"
+  },
+  "briefQuotaFree": {
+    "message": "Залишилось $1 безкоштовних кредитів"
+  },
+  "briefQuotaPack": {
+    "message": "Залишилось $1 AI-кредитів"
+  },
+  "briefQuotaByok": {
+    "message": "Власний ключ"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Закрити відкриті вкладки цієї картки (звільнить $1 МБ)"
+  },
+  "sleepUndo": {
+    "message": "Згорнуто $1 вкладок · звільнено $2 МБ"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Перемкнуто на Робочий простір — повернутися до Класичного можна будь-коли праворуч угорі."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-кредитів ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro не потрібен. Без терміну дії (~500 зведень або 5 000 AI-групувань). Або додайте власний API-ключ нижче безкоштовно."
+  },
+  "briefUnlockPro": {
+    "message": "Розблокувати Pro ($$9, 2 000 кредитів)"
+  },
+  "briefPackRestored": {
+    "message": "Баланс хмарних AI-кредитів відновлено (залишилось $1)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "У цьому вікні відкрито $1 вкладок ($2 нових)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "У цьому вікні відкрито $1 вкладок завдань"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Звільнить $1 МБ · скасування 15 с"
+  },
+  "organizeAndReclaim": {
+    "message": "Упорядкувати й згорнути"
+  },
+  "organizeOnly": {
+    "message": "Лише упорядкувати"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Згорнути $1 вкладок"
+  },
+  "reopenRemaining": {
+    "message": "Відкрити решту сторінок"
+  },
+  "briefNoBodyNotice": {
+    "message": "Ці сторінки закриті й вимагають входу або динамічного завантаження, тому текст не вдалося прочитати (кредити не списано)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Ці сторінки відкриті, але основний текст ще завантажується або міститься в захищеному фреймі (кредити не списано)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Залишилось $1 AI-кредитів (для зведення потрібно $2; ви ще можете виконати $1 AI-групувань)."
+  },
+  "briefOpenAndRead": {
+    "message": "Відкрити сторінки й прочитати"
+  },
+  "briefTitleOnly": {
+    "message": "Зведення лише за заголовками"
+  },
+  "briefOpeningTabs": {
+    "message": "Відкриваємо сторінки для читання тексту…"
+  },
+  "briefWaitingTabs": {
+    "message": "Очікування завершення завантаження сторінок…"
+  },
+  "briefPartialCoverage": {
+    "message": "Прочитано $1 із $2 сторінок ($3 лише за заголовком)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Відкрити решту й перечитати"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Згорнути $1 відкритих вкладок"
+  },
+  "whatsNewStep1": {
+    "message": "1. Вкладки у живі картки"
+  },
+  "whatsNewStep2": {
+    "message": "2. Згорнути в сон · миттєве скасування"
+  },
+  "whatsNewStep3": {
+    "message": "3. ШІ-зведення в один клік"
+  },
+  "whatsNewPlayPause": {
+    "message": "Відтворити або призупинити демо"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Ліміт і API-ключ"
+  },
+  "whatsNewActionTry": {
+    "message": "Перейти до живого столу"
+  },
+  "archiveStack": {
+    "message": "Завершити й в архів"
+  },
+  "restoreStack": {
+    "message": "Повернути на стіл"
+  },
+  "stackArchivedUndo": {
+    "message": "«$1» в архіві"
+  },
+  "stackArchivedAt": {
+    "message": "В архіві · $1"
+  },
+  "archiveSummary": {
+    "message": "Архів · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 дн. без дій → архів · прості картки очищаються за 30 дн."
+  },
+  "archiveClearAll": {
+    "message": "Очистити архів"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Видалити всі архівні картки, включно з нотатками та ШІ-зведеннями?"
+  },
+  "workspaceShowMore": {
+    "message": "Показати ще $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Стіл чистий"
+  },
+  "workspaceAllClearText": {
+    "message": "Усі картки в архіві нижче. Відновіть будь-яку або зберіть нові вкладки."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Зараз відкрито $1 вкладок · після збору можна звільнити $2 МБ"
+  },
+  "whatsNewTipLive": {
+    "message": "Відкрито вкладок: $1 — зберіть їх у живу картку та ШІ-зведення за 1 с"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Зібрати $1 вкл."
+  },
+  "whatsNewKeepClassic": {
+    "message": "Класична сітка без змін · Перемикайтеся будь-коли"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Подарунок для Pro: відкрито 2 000 безстрокових хмарних AI-кредитів (200 зведень або 2 000 AI-групувань)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Скасування 15 с (із групами вкладок)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 AI-кредитів безкоштовно · Власний ключ (4 протоколи)"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Локально · Без збереження й навчання"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Зібрати $1 вкладок (згортання звільнить $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Живий стіл і ШІ-зведення — збирайте відкриті вкладки в картки задач і створюйте таблиці з джерелами"
+  },
+  "aiClusterAction": {
+    "message": "Розкласти з ШІ"
+  },
+  "aiClusterStash": {
+    "message": "Розбити з ШІ"
+  },
+  "aiClusterAuto": {
+    "message": "Авторозбір буфера через ШІ"
+  },
+  "aiClusterWorking": {
+    "message": "ШІ групує…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Надіслати домени й заголовки вкладок для групування ШІ?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Для змістового групування надсилаються лише домени, заголовки сторінок і наявні назви карток (1 хмарний AI-кредит або безкоштовно з власним API-ключем). Параметри URL, cookie та текст сторінок ніколи не залишають браузер."
+  },
+  "aiClusterDone": {
+    "message": "ШІ розподілив на $1 карток завдань"
+  },
+  "aiClusterFailed": {
+    "message": "Групування ШІ тимчасово недоступне. Спробуйте пізніше."
+  },
+  "aiClusterContinue": {
+    "message": "Продовжити"
   }
 }

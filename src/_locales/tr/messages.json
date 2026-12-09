@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Yeni Sekme için Görsel Hızlı Erişim (Speed Dial)"
+    "message": "Tabdial – Hızlı Erişim, Sekme Yöneticisi"
   },
   "appDesc": {
-    "message": "Yeni sekmeniz için hızlı erişim: siteleriniz gruplarda ve klasörlerde, her gün yedeklenir. Sponsorlu içerik, hesap, abonelik yok."
+    "message": "Hızlı erişim ve sekme yöneticisi: sekmeleri kartlara topla, RAM kazan ve kaynaklı AI özetleri al. BYOK ücretsiz, aboneliksiz."
   },
   "actionTitle": {
     "message": "Bu sayfayı Tabdial'a ekle"
@@ -499,7 +499,7 @@
     "message": "Bu kopya artık yok."
   },
   "unlockPitch": {
-    "message": "Yapay zeka sıralama, kütüphane temizliği, Alanlar, kayıtlı oturumlar, özel görünüm ve ekipler için Tabdial Pro kilidini açın ve geliştirmeyi destekleyin."
+    "message": "Tabdial Pro kilidini açın: süresiz 2.000 bulut YZ kredisi (200 özet veya 2.000 YZ gruplaması), YZ Sıralama, kütüphane temizliği, Alanlar, kayıtlı oturumlar, grup görünümleri ve Ekipler."
   },
   "unlockTerms": {
     "message": "Tek seferlik $$9, abonelik yok. Memnun kalmadınız mı? 30 gün içinde bize e-posta gönderin, paranızın tamamını iade edelim."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro açık"
   },
   "proUnlockedNote": {
-    "message": "6 Pro özelliğinin tümü bu tarayıcıda etkin. Aşağıdan doğrudan açabilirsiniz."
+    "message": "Tüm Pro özellikleri bu tarayıcıda etkin. Aşağıdan istediğiniz özelliğe doğrudan geçin."
   },
   "proActionTry": {
     "message": "Ücretsiz dene"
@@ -2077,22 +2077,19 @@
     "message": "İzin verdikten sonra sekme oturumlarını da buradan kaydedip yeniden açabilirsiniz."
   },
   "whatsNewTip": {
-    "message": "Tabdial güncellendi: Alanlar, kütüphane temizliği, kayıtlı oturumlar ve grup görünümü."
+    "message": "Yeni Living Workspace görev kartları ve YZ özetleri — klasik hızlı erişiminiz olduğu gibi duruyor."
   },
   "whatsNewOpen": {
-    "message": "Yenilikleri gör"
+    "message": "30 sn önizleme"
   },
   "whatsNewTitle": {
-    "message": "Tabdial yenilikleri"
+    "message": "Sekmeler taştı mı? 1 saniyede canlı çalışma masasına toplayın"
   },
   "whatsNewSubtitle": {
-    "message": "Ücretsiz olan her şey ücretsiz kalır. Yenilikleri hemen deneyin:"
-  },
-  "whatsNewSort": {
-    "message": "Daha akıllı yapay zeka sıralama — klasör veya gruplara ayırır, uyanları korur ve geri almayı destekler"
+    "message": "Oturum açmadan 100 ücretsiz bulut YZ kredisi · Kendi API anahtarınız sonsuza dek ücretsiz"
   },
   "whatsNewDone": {
-    "message": "Anladım"
+    "message": "Klasik görünümde kal"
   },
   "sortScopeLegend": {
     "message": "Kapsam"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "$1 grubundan"
+  },
+  "viewSwitch": {
+    "message": "Ana görünüm"
+  },
+  "viewWorkspace": {
+    "message": "Çalışma Alanı"
+  },
+  "viewClassic": {
+    "message": "Klasik"
+  },
+  "workspaceTitle": {
+    "message": "Canlı çalışma alanı"
+  },
+  "restoreAll": {
+    "message": "Tümünü geri yükle"
+  },
+  "briefConsentTitle": {
+    "message": "Yapay zeka özeti oluşturulsun mu?"
+  },
+  "briefConsentText": {
+    "message": "Özet oluşturmak için bu karttaki sayfaların başlıkları, adresleri ve çıkarılan metni gönderilir (10 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). Asla saklanmaz ve eğitim için kullanılmaz."
+  },
+  "briefUseByok": {
+    "message": "Kendi API anahtarımı kullan"
+  },
+  "briefContinue": {
+    "message": "Devam et"
+  },
+  "byokTitle": {
+    "message": "Bulut AI ve kendi API anahtarınız"
+  },
+  "byokHint": {
+    "message": "Kendi API anahtarınız (isteğe bağlı, ücretsiz). Anahtarınız yalnızca bu tarayıcıda kalır; asla senkronize edilmez veya yedeklere eklenmez."
+  },
+  "byokProvider": {
+    "message": "Sağlayıcı"
+  },
+  "byokBaseUrl": {
+    "message": "Temel URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API anahtarı"
+  },
+  "byokClear": {
+    "message": "Temizle"
+  },
+  "quickStash": {
+    "message": "Hızlı yığın"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Açık sekmeleri 1 saniyede canlı görev kartlarına dönüştürün"
+  },
+  "liveTabsCount": {
+    "message": "$1 açık sekme görev kartlarına düzenlenmeye hazır"
+  },
+  "liveTabsTry": {
+    "message": "Şimdi dene"
+  },
+  "collapseTabs": {
+    "message": "Kartlara düzenle"
+  },
+  "removePage": {
+    "message": "Bu sayfayı kaldır"
+  },
+  "stackNotePlaceholder": {
+    "message": "Bu görev için kısa bir not…"
+  },
+  "addStep": {
+    "message": "Bu kartın yapılacaklarına ekle"
+  },
+  "briefGenerating": {
+    "message": "Bu grup okunuyor…"
+  },
+  "briefEmpty": {
+    "message": "Bu sayfaların kısa bir özetini oluşturun."
+  },
+  "briefFailed": {
+    "message": "Özet oluşturulamadı."
+  },
+  "briefStop": {
+    "message": "Durdur"
+  },
+  "briefCopy": {
+    "message": "Özeti kopyala"
+  },
+  "briefCopied": {
+    "message": "Kopyalandı"
+  },
+  "briefRegenerate": {
+    "message": "Yeniden oluştur"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Takip sorusu sor…"
+  },
+  "briefSend": {
+    "message": "Gönder"
+  },
+  "pinStack": {
+    "message": "Görev kartını sabitle"
+  },
+  "unpinStack": {
+    "message": "Görev kartı sabitlemesini kaldır"
+  },
+  "deleteStack": {
+    "message": "Görev kartını sil"
+  },
+  "stackPages": {
+    "message": "$1 sayfa · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 açık"
+  },
+  "stackLess": {
+    "message": "Daha az göster"
+  },
+  "stackMore": {
+    "message": "+$1 daha"
+  },
+  "sleepStack": {
+    "message": "Topla"
+  },
+  "continueScene": {
+    "message": "Sahneye devam et"
+  },
+  "notesAction": {
+    "message": "Notlar"
+  },
+  "workspaceGuideTitle": {
+    "message": "Sekmeleriniz görev olarak canlansın"
+  },
+  "workspaceGuideText": {
+    "message": "Açık sekmelerinizi düzenli görev kartlarına toplayın. Bağlamını, notlarını, yapılacaklarını ve yapay zeka özetini koruyun — gerektiğinde tüm sahneyi tek tıkla geri getirin."
+  },
+  "workspaceGuideAction": {
+    "message": "Açık sekmelerimi 1 saniyede düzenle"
+  },
+  "workspaceGuideClassic": {
+    "message": "Klasik hızlı erişime geç"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Özel"
+  },
+  "byokInvalid": {
+    "message": "Temel URL, model ve API anahtarını kontrol edin. localhost dışında HTTPS gereklidir."
+  },
+  "byokSaved": {
+    "message": "Yalnızca bu tarayıcıda kaydedildi."
+  },
+  "byokCleared": {
+    "message": "Temizlendi."
+  },
+  "briefAction": {
+    "message": "Bu grubu oku"
+  },
+  "briefFollowupHeading": {
+    "message": "Takip"
+  },
+  "proCloudQuota": {
+    "message": "Bulut Yapay Zeka kredisi: $1 / $2 (özet 10 · grup 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat uyumlu (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Yapay zeka özeti hizmetine şu anda ulaşılamıyor. Ağınızı kontrol edin; kendi API anahtarınızı kullanıyorsanız anahtarı ve uç noktayı da kontrol edin."
+  },
+  "briefFillByok": {
+    "message": "Kendi API anahtarınızı ekleyin"
+  },
+  "briefRetry": {
+    "message": "Tekrar dene"
+  },
+  "briefQuotaFree": {
+    "message": "$1 ücretsiz kredi kaldı"
+  },
+  "briefQuotaPack": {
+    "message": "$1 YZ kredisi kaldı"
+  },
+  "briefQuotaByok": {
+    "message": "Kendi anahtarınız"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Bu karttaki açık sekmeleri kapat ($1 MB boşaltır)"
+  },
+  "sleepUndo": {
+    "message": "$1 sekme toplandı · $2 MB açıldı"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Çalışma Alanına geçildi — sağ üstten istediğiniz zaman Klasik görünüme dönebilirsiniz."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 YZ kredisi ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro gerekmez. Süresiz (~500 özet veya 5.000 YZ gruplaması). Veya aşağıdan kendi API anahtarınızı ücretsiz ekleyin."
+  },
+  "briefUnlockPro": {
+    "message": "Pro kilidini aç ($$9, 2.000 kredi)"
+  },
+  "briefPackRestored": {
+    "message": "Bulut YZ kredi bakiyesi geri yüklendi ($1 kredi kaldı)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "Bu pencerede $1 açık sekme ($2 yeni)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "Bu pencerede $1 açık görev sekmesi"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "$1 MB tasarruf · 15 sn geri al"
+  },
+  "organizeAndReclaim": {
+    "message": "Düzenle ve kaldır"
+  },
+  "organizeOnly": {
+    "message": "Sadece düzenle"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 sekmeyi kaldır"
+  },
+  "reopenRemaining": {
+    "message": "Kalan sayfaları aç"
+  },
+  "briefNoBodyNotice": {
+    "message": "Bu sayfalar kapalı ve oturum açma veya dinamik yükleme gerektiriyor, bu yüzden metin okunamadı (kredi düşülmedi)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Bu sayfalar açık ancak ana metin hâlâ yükleniyor veya korumalı bir çerçevede (kredi düşülmedi)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 YZ kredisi kaldı (özetler $2 gerektirir; yine de $1 YZ gruplaması çalıştırabilirsiniz)."
+  },
+  "briefOpenAndRead": {
+    "message": "Sayfaları aç ve oku"
+  },
+  "briefTitleOnly": {
+    "message": "Yalnızca başlıkları özetle"
+  },
+  "briefOpeningTabs": {
+    "message": "Metni okumak için sayfalar açılıyor…"
+  },
+  "briefWaitingTabs": {
+    "message": "Sayfaların yüklenmesi bekleniyor…"
+  },
+  "briefPartialCoverage": {
+    "message": "$2 sayfadan $1 tanesi okundu ($3 yalnızca başlık)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Eksikleri aç ve yeniden oku"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Açılan $1 sekmeyi kaldır"
+  },
+  "whatsNewStep1": {
+    "message": "1. Sekmeleri kartlarda topla"
+  },
+  "whatsNewStep2": {
+    "message": "2. Uykuya al · anında geri al"
+  },
+  "whatsNewStep3": {
+    "message": "3. Tek tıkla yapay zeka özeti"
+  },
+  "whatsNewPlayPause": {
+    "message": "Demoyu oynat veya duraklat"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Kota ve API anahtarı"
+  },
+  "whatsNewActionTry": {
+    "message": "Living Workspace’e geç"
+  },
+  "archiveStack": {
+    "message": "Tamamla ve arşivle"
+  },
+  "restoreStack": {
+    "message": "Geri yükle"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” arşivlendi"
+  },
+  "stackArchivedAt": {
+    "message": "Arşivlendi · $1"
+  },
+  "archiveSummary": {
+    "message": "Arşiv · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 gün boşta → arşiv · notsuz kartlar 30 gün sonra temizlenir"
+  },
+  "archiveClearAll": {
+    "message": "Arşivi temizle"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Notlar ve YZ özetleri dahil tüm arşivlenmiş kartlar silinsin mi?"
+  },
+  "workspaceShowMore": {
+    "message": "$1 tane daha göster"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Çalışma alanı temiz"
+  },
+  "workspaceAllClearText": {
+    "message": "Tüm kartlar aşağıdaki arşivde. İstediğiniz zaman geri yükleyin veya yeni sekmeleri düzenleyin."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Burada $1 açık sekme · düzenleyip toplayarak $2 MB açın"
+  },
+  "whatsNewTipLive": {
+    "message": "Bu pencerede $1 sekme açık — 1 sn’de görev kartına ve YZ özetine dönüştürün"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 sekmeyi topla"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klasik görünüm korundu · İstediğiniz an dönün"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro teşekkürü: süresiz 2.000 bulut YZ kredisi açıldı (200 özet veya 2.000 YZ gruplaması)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 sn kayıpsız geri alma (sekme gruplarıyla)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 ücretsiz YZ kredisi · 4 protokollü BYOK ücretsiz"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Önce yerel · İçerik saklanmaz ve eğitilmez"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 sekmeyi düzenle (toplayınca $2 MB açılır)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace ve YZ özetleri — açık sekmeleri görev kartlarında toplayın ve kaynaklı özetler alın"
+  },
+  "aiClusterAction": {
+    "message": "Yapay zeka ile düzenle"
+  },
+  "aiClusterStash": {
+    "message": "Yapay zeka ile ayır"
+  },
+  "aiClusterAuto": {
+    "message": "Hızlı depoyu yapay zeka ile otomatik ayır"
+  },
+  "aiClusterWorking": {
+    "message": "Yapay zeka düzenliyor…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Yapay zeka gruplaması için alan adları ve başlıklar gönderilsin mi?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Anlamsal gruplama için yalnızca alan adları, sayfa başlıkları ve mevcut kart adları gönderilir (1 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). URL parametreleri, çerezler ve sayfa metni tarayıcıdan asla çıkmaz."
+  },
+  "aiClusterDone": {
+    "message": "Yapay zeka $1 görev kartına ayırdı"
+  },
+  "aiClusterFailed": {
+    "message": "Yapay zeka gruplaması geçici olarak kullanılamıyor. Lütfen tekrar deneyin."
+  },
+  "aiClusterContinue": {
+    "message": "Devam et"
   }
 }

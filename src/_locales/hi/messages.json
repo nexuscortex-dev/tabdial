@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – नए टैब के लिए विज़ुअल स्पीड डायल"
+    "message": "Tabdial – स्पीड डायल, टैब मैनेजर व नया टैब"
   },
   "appDesc": {
-    "message": "नए टैब के लिए स्पीड डायल: आपकी साइटें ग्रुप और फ़ोल्डर में, हर दिन बैकअप। कोई स्पॉन्सर्ड चीज़ नहीं, कोई खाता नहीं, कोई सदस्यता नहीं।"
+    "message": "नए टैब के लिए स्पीड डायल व टैब मैनेजर: टैब समेटें, RAM बचाएं व स्रोत सहित AI सारांश पाएं। अपनी कुंजी मुफ्त, कोई सब्सक्रिप्शन नहीं।"
   },
   "actionTitle": {
     "message": "यह पेज Tabdial में जोड़ें"
@@ -499,7 +499,7 @@
     "message": "वह कॉपी अब उपलब्ध नहीं है।"
   },
   "unlockPitch": {
-    "message": "AI सॉर्ट, लाइब्रेरी सफ़ाई, स्पेसेज़, सेव्ड सेशन, कस्टम लुक और टीम के लिए Tabdial Pro अनलॉक करें और विकास में सहयोग करें।"
+    "message": "Tabdial Pro अनलॉक करें: 2,000 कभी न खत्म होने वाले क्लाउड AI क्रेडिट (200 ब्रीफ़ या 2,000 AI ग्रुपिंग), AI सॉर्ट, लाइब्रेरी क्लीनअप, स्पेस, सेव्ड सेशन, ग्रुप लुक और टीम्स।"
   },
   "unlockTerms": {
     "message": "एक बार $$9, कोई सदस्यता नहीं। पसंद नहीं आया? 30 दिनों के अंदर हमें ईमेल करें, पूरा पैसा वापस मिलेगा।"
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro अनलॉक है"
   },
   "proUnlockedNote": {
-    "message": "इस ब्राउज़र में सभी 6 Pro सुविधाएँ सक्रिय हैं। नीचे से सीधे खोलें।"
+    "message": "इस ब्राउज़र में सभी Pro सुविधाएँ सक्रिय हैं। नीचे किसी भी सुविधा पर सीधे जाएँ।"
   },
   "proActionTry": {
     "message": "मुफ़्त आज़माएँ"
@@ -2077,22 +2077,19 @@
     "message": "अनुमति देने के बाद आप यहाँ टैब सेशन भी सहेज और फिर से खोल सकते हैं।"
   },
   "whatsNewTip": {
-    "message": "Tabdial अपडेट हुआ: स्पेसेज़, लाइब्रेरी सफ़ाई, सेव्ड सेशन और ग्रुप-वार लुक।"
+    "message": "नए Living Workspace टास्क कार्ड और AI ब्रीफ़ — आपका क्लासिक स्पीड डायल वैसा ही सुरक्षित है।"
   },
   "whatsNewOpen": {
-    "message": "नया क्या है देखें"
+    "message": "30 सेकंड प्रीव्यू"
   },
   "whatsNewTitle": {
-    "message": "Tabdial में नया क्या है"
+    "message": "बहुत सारे टैब? 1 सेकंड में उन्हें लाइव वर्कस्पेस बनाएँ"
   },
   "whatsNewSubtitle": {
-    "message": "जो मुफ़्त है वह मुफ़्त ही रहेगा। नई सुविधाएँ तुरंत आज़माएँ:"
-  },
-  "whatsNewSort": {
-    "message": "बेहतर AI सॉर्ट — फ़ोल्डर या ग्रुप में बाँटे, सही साइटें वहीं रखे और पूर्ववत करने दे"
+    "message": "बिना साइन-इन 100 मुफ़्त क्लाउड AI क्रेडिट · अपनी API कुंजी हमेशा मुफ़्त"
   },
   "whatsNewDone": {
-    "message": "ठीक है"
+    "message": "क्लासिक डायल पर रहें"
   },
   "sortScopeLegend": {
     "message": "दायरा"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "$1 से"
+  },
+  "viewSwitch": {
+    "message": "होम व्यू"
+  },
+  "viewWorkspace": {
+    "message": "वर्कस्पेस"
+  },
+  "viewClassic": {
+    "message": "क्लासिक"
+  },
+  "workspaceTitle": {
+    "message": "जीवंत वर्कस्पेस"
+  },
+  "restoreAll": {
+    "message": "सभी पुनर्स्थापित करें"
+  },
+  "briefConsentTitle": {
+    "message": "AI ब्रीफ़ बनाएँ?"
+  },
+  "briefConsentText": {
+    "message": "ब्रीफ़ बनाने के लिए इस कार्ड के पेजों के शीर्षक, पते और निकाला गया टेक्स्ट भेजा जाता है (10 क्लाउड AI क्रेडिट, या अपनी API कुंजी से मुफ़्त)। इन्हें कभी सहेजा या ट्रेनिंग में उपयोग नहीं किया जाता।"
+  },
+  "briefUseByok": {
+    "message": "मेरी अपनी API कुंजी उपयोग करें"
+  },
+  "briefContinue": {
+    "message": "जारी रखें"
+  },
+  "byokTitle": {
+    "message": "क्लाउड AI और अपनी API कुंजी"
+  },
+  "byokHint": {
+    "message": "अपनी API कुंजी (वैकल्पिक, मुफ़्त)। आपकी कुंजी केवल इस ब्राउज़र में रहती है और कभी सिंक या बैकअप में शामिल नहीं होती।"
+  },
+  "byokProvider": {
+    "message": "प्रदाता"
+  },
+  "byokBaseUrl": {
+    "message": "बेस URL"
+  },
+  "byokModel": {
+    "message": "मॉडल"
+  },
+  "byokApiKey": {
+    "message": "API कुंजी"
+  },
+  "byokClear": {
+    "message": "साफ़ करें"
+  },
+  "quickStash": {
+    "message": "त्वरित संग्रह"
+  },
+  "liveTabsIntro": {
+    "message": "✦ खुले टैब्स को 1 सेकंड में जीवंत टास्क कार्ड्स में व्यवस्थित करें"
+  },
+  "liveTabsCount": {
+    "message": "$1 खुले टैब टास्क कार्ड्स में व्यवस्थित करने के लिए तैयार"
+  },
+  "liveTabsTry": {
+    "message": "अभी आज़माएँ"
+  },
+  "collapseTabs": {
+    "message": "कार्ड्स में व्यवस्थित करें"
+  },
+  "removePage": {
+    "message": "यह पेज हटाएँ"
+  },
+  "stackNotePlaceholder": {
+    "message": "इस कार्य के लिए त्वरित नोट…"
+  },
+  "addStep": {
+    "message": "इस कार्ड के टू-डू में जोड़ें"
+  },
+  "briefGenerating": {
+    "message": "इस समूह को पढ़ा जा रहा है…"
+  },
+  "briefEmpty": {
+    "message": "इन पेजों का संक्षिप्त ब्रीफ़ बनाएँ।"
+  },
+  "briefFailed": {
+    "message": "ब्रीफ़ नहीं बनाया जा सका।"
+  },
+  "briefStop": {
+    "message": "रोकें"
+  },
+  "briefCopy": {
+    "message": "ब्रीफ़ कॉपी करें"
+  },
+  "briefCopied": {
+    "message": "कॉपी हो गया"
+  },
+  "briefRegenerate": {
+    "message": "फिर से बनाएँ"
+  },
+  "briefFollowPlaceholder": {
+    "message": "अनुवर्ती प्रश्न पूछें…"
+  },
+  "briefSend": {
+    "message": "भेजें"
+  },
+  "pinStack": {
+    "message": "कार्य कार्ड पिन करें"
+  },
+  "unpinStack": {
+    "message": "कार्य कार्ड अनपिन करें"
+  },
+  "deleteStack": {
+    "message": "कार्य कार्ड हटाएँ"
+  },
+  "stackPages": {
+    "message": "$1 पेज · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 खुले हैं"
+  },
+  "stackLess": {
+    "message": "कम दिखाएँ"
+  },
+  "stackMore": {
+    "message": "+$1 और"
+  },
+  "sleepStack": {
+    "message": "समेट कर रखें"
+  },
+  "continueScene": {
+    "message": "सीन फिर शुरू करें"
+  },
+  "notesAction": {
+    "message": "नोट्स"
+  },
+  "workspaceGuideTitle": {
+    "message": "आपके टैब, कार्यों की तरह जीवंत"
+  },
+  "workspaceGuideText": {
+    "message": "खुले टैब्स को सुंदर कार्य कार्ड्स में समेटें। उनका संदर्भ, नोट्स, टू-डू और AI ब्रीफ़ सुरक्षित रखें — और ज़रूरत पड़ने पर पूरा सीन वापस लाएँ।"
+  },
+  "workspaceGuideAction": {
+    "message": "1 सेकंड में मेरे खुले टैब व्यवस्थित करें"
+  },
+  "workspaceGuideClassic": {
+    "message": "क्लासिक स्पीड डायल पर जाएँ"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "कस्टम"
+  },
+  "byokInvalid": {
+    "message": "बेस URL, मॉडल और API कुंजी जाँचें। localhost के बाहर HTTPS आवश्यक है।"
+  },
+  "byokSaved": {
+    "message": "केवल इस ब्राउज़र में सहेजा गया।"
+  },
+  "byokCleared": {
+    "message": "साफ़ किया गया।"
+  },
+  "briefAction": {
+    "message": "यह समूह पढ़ें"
+  },
+  "briefFollowupHeading": {
+    "message": "अनुवर्ती"
+  },
+  "proCloudQuota": {
+    "message": "क्लाउड AI क्रेडिट: $1 / $2 (ब्रीफ़ 10 · ग्रुप 1)"
+  },
+  "byokProtocol": {
+    "message": "प्रोटोकॉल"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat संगत (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "अभी AI ब्रीफ़ सेवा से संपर्क नहीं हो पा रहा है। अपना नेटवर्क जाँचें; यदि आप अपनी API कुंजी उपयोग कर रहे हैं, तो कुंजी और एंडपॉइंट भी जाँचें।"
+  },
+  "briefFillByok": {
+    "message": "अपनी API कुंजी जोड़ें"
+  },
+  "briefRetry": {
+    "message": "पुनः प्रयास करें"
+  },
+  "briefQuotaFree": {
+    "message": "$1 मुफ़्त क्रेडिट बचे"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI क्रेडिट बचे"
+  },
+  "briefQuotaByok": {
+    "message": "आपकी कुंजी"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "इस कार्ड के खुले टैब बंद करें ($1 MB मेमोरी मुक्त होगी)"
+  },
+  "sleepUndo": {
+    "message": "$1 टैब समेटे गए · $2 MB बचाया"
+  },
+  "workspaceSwitchedHint": {
+    "message": "वर्कस्पेस पर स्विच किया गया — ऊपर दाईं ओर से कभी भी क्लासिक पर वापस जाएँ।"
+  },
+  "buyBriefPack": {
+    "message": "+5,000 AI क्रेडिट ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro ज़रूरी नहीं। कभी एक्सपायर नहीं होता (~500 ब्रीफ़ या 5,000 AI ग्रुपिंग)। या नीचे अपनी खुद की API कुंजी मुफ़्त जोड़ें।"
+  },
+  "briefUnlockPro": {
+    "message": "Pro अनलॉक करें ($$9, 2,000 क्रेडिट)"
+  },
+  "briefPackRestored": {
+    "message": "क्लाउड AI बैलेंस बहाल हुआ ($1 क्रेडिट बचे)।"
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "इस विंडो में $1 टैब खुले हैं ($2 नए)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "इस विंडो में $1 कार्य टैब खुले हैं"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "$1 MB बचेगा · 15 सेकंड में पूर्ववत करें"
+  },
+  "organizeAndReclaim": {
+    "message": "व्यवस्थित करें और समेटें"
+  },
+  "organizeOnly": {
+    "message": "केवल व्यवस्थित करें"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 टैब समेटें"
+  },
+  "reopenRemaining": {
+    "message": "शेष पेज खोलें"
+  },
+  "briefNoBodyNotice": {
+    "message": "ये पेज बंद हैं और लॉगिन या डायनामिक लोडिंग मांगते हैं, इसलिए कोई टेक्स्ट नहीं पढ़ा गया (कोई क्रेडिट खर्च नहीं हुआ)।"
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "ये पेज खुले हैं, लेकिन मुख्य टेक्स्ट अभी लोड हो रहा है या सुरक्षित फ़्रेम में है (कोई क्रेडिट खर्च नहीं हुआ)।"
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI क्रेडिट बचे हैं (ब्रीफ़ के लिए $2 चाहिए; आप अभी भी $1 AI ग्रुपिंग चला सकते हैं)।"
+  },
+  "briefOpenAndRead": {
+    "message": "पेज खोलें और पढ़ें"
+  },
+  "briefTitleOnly": {
+    "message": "केवल शीर्षकों का सारांश"
+  },
+  "briefOpeningTabs": {
+    "message": "पूरा पाठ पढ़ने के लिए पेज खोले जा रहे हैं…"
+  },
+  "briefWaitingTabs": {
+    "message": "पेज लोड होने की प्रतीक्षा की जा रही है…"
+  },
+  "briefPartialCoverage": {
+    "message": "$2 में से $1 पेज पढ़े गए ($3 केवल शीर्षक)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "छूटे पेज खोलें और फिर पढ़ें"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "खोले गए $1 टैब समेटें"
+  },
+  "whatsNewStep1": {
+    "message": "1. टैब को टास्क कार्ड में समेटें"
+  },
+  "whatsNewStep2": {
+    "message": "2. स्लीप में रखें · तुरंत वापस लाएँ"
+  },
+  "whatsNewStep3": {
+    "message": "3. एक क्लिक में AI सारांश"
+  },
+  "whatsNewPlayPause": {
+    "message": "डेमो चलाएँ या रोकें"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "कोटा और API Key"
+  },
+  "whatsNewActionTry": {
+    "message": "Living Workspace देखें"
+  },
+  "archiveStack": {
+    "message": "पूर्ण और संग्रहित करें"
+  },
+  "restoreStack": {
+    "message": "डेस्क पर वापस लाएँ"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” संग्रहित हुआ"
+  },
+  "stackArchivedAt": {
+    "message": "संग्रहित · $1"
+  },
+  "archiveSummary": {
+    "message": "संग्रह · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 दिन निष्क्रिय → संग्रह · सामान्य कार्ड 30 दिन में हटते हैं"
+  },
+  "archiveClearAll": {
+    "message": "संग्रह खाली करें"
+  },
+  "confirmArchiveClearAll": {
+    "message": "क्या सभी संग्रहीत कार्ड हटाएं, जिनमें उनके नोट्स और AI सारांश भी शामिल हैं?"
+  },
+  "workspaceShowMore": {
+    "message": "$1 और दिखाएँ"
+  },
+  "workspaceAllClearTitle": {
+    "message": "डेस्क साफ़ है"
+  },
+  "workspaceAllClearText": {
+    "message": "सभी कार्ड नीचे संग्रह में हैं। कभी भी वापस लाएँ या नए टैब व्यवस्थित करें।"
+  },
+  "workspaceGuideEstimate": {
+    "message": "यहाँ $1 टैब खुले हैं · व्यवस्थित कर समेटने से $2 MB बचेगा"
+  },
+  "whatsNewTipLive": {
+    "message": "इस विंडो में $1 टैब खुले हैं — 1 सेकंड में टास्क कार्ड और AI ब्रीफ़ में समेटें"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 टैब समेटें"
+  },
+  "whatsNewKeepClassic": {
+    "message": "क्लासिक स्पीड डायल अपरिवर्तित · कभी भी बदलें"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro धन्यवाद उपहार: 2,000 कभी न खत्म होने वाले क्लाउड AI क्रेडिट अनलॉक (200 ब्रीफ़ या 2,000 AI ग्रुपिंग)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 सेकंड पूर्ववत (टैब ग्रुप सहित)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 मुफ़्त AI क्रेडिट · 4-प्रोटोकॉल BYOK मुफ़्त"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 लोकल-फ़र्स्ट · टेक्स्ट न सेव होता न ट्रेन"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 टैब व्यवस्थित करें (समेटने पर $2 MB मुक्त)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace और AI ब्रीफ़ — खुले टैब को टास्क कार्ड में समेटें और स्रोत-युक्त तुलना पाएँ"
+  },
+  "aiClusterAction": {
+    "message": "AI से व्यवस्थित करें"
+  },
+  "aiClusterStash": {
+    "message": "AI से कार्ड में बाँटें"
+  },
+  "aiClusterAuto": {
+    "message": "क्विक स्टैश को AI से स्वतः वर्गीकृत करें"
+  },
+  "aiClusterWorking": {
+    "message": "AI व्यवस्थित कर रहा है…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "AI समूहन के लिए डोमेन और शीर्षक भेजें?"
+  },
+  "aiClusterConsentBody": {
+    "message": "अर्थपूर्ण ग्रुपिंग के लिए केवल डोमेन, पेज शीर्षक और मौजूदा कार्ड नाम भेजे जाते हैं (1 क्लाउड AI क्रेडिट, या अपनी API कुंजी से मुफ़्त)। URL पैरामीटर, कुकीज़ और पेज टेक्स्ट ब्राउज़र से बाहर नहीं जाते।"
+  },
+  "aiClusterDone": {
+    "message": "AI ने $1 टास्क कार्ड में व्यवस्थित किया"
+  },
+  "aiClusterFailed": {
+    "message": "AI समूहन अस्थायी रूप से अनुपलब्ध है। कृपया फिर प्रयास करें।"
+  },
+  "aiClusterContinue": {
+    "message": "जारी रखें"
   }
 }

@@ -7,6 +7,7 @@
 <title data-i18n="tabTitle"></title>
 <link rel="stylesheet" href="newtab.css">
 <link rel="stylesheet" href="picksites.css">
+<link rel="stylesheet" href="workspace.css">
 <style id="custom-css"></style>
 <script type="module" src="newtab.js"></script>
 </head>
@@ -62,6 +63,10 @@
     <button id="sort-group" class="icon-btn" data-i18n-aria="sortGroup" hidden><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
     <button id="select" class="icon-btn select-btn" aria-pressed="false" data-i18n-aria="select" data-i18n-title="selectHint" hidden><svg class="i" aria-hidden="true"><use href="#i-select"/></svg></button>
   </div>
+  <div id="view-switch" class="view-switch" role="group" data-i18n-aria="viewSwitch">
+    <button type="button" data-view="workspace" data-i18n="viewWorkspace"></button>
+    <button type="button" data-view="classic" data-i18n="viewClassic"></button>
+  </div>
   <button id="open-todo" class="icon-btn" aria-pressed="false" data-i18n-aria="todos"><svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg></button>
   <button id="open-notes" class="icon-btn" data-i18n-aria="notes"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></button>
   <button id="toggle-zen" class="icon-btn" aria-pressed="false" data-i18n-aria="shortcutZen"><svg class="i" aria-hidden="true"><use href="#i-zen"/></svg></button>
@@ -85,12 +90,31 @@
     <button type="button" class="inline-settings" data-inline-settings="search" data-i18n-title="searchSettings" data-i18n-aria="searchSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <ul id="search-extra" class="search-extra" data-i18n-aria="searchExtra" hidden></ul>
   </div>
+  <div id="live-tabs-bar" class="live-tabs-bar" hidden></div>
+  <section id="workspace" class="workspace" data-i18n-aria="workspaceTitle" hidden>
+    <div id="workspace-stacks" class="workspace-stacks"></div>
+    <div id="workspace-more" class="workspace-more" hidden></div>
+    <section id="workspace-archive" class="workspace-archive" hidden></section>
+  </section>
   <p id="team-note" class="team-note" hidden></p>
   <ol id="grid" class="grid" data-i18n-aria="speedDials"></ol>
   <p id="photo-credit" class="photo-credit" hidden><a id="photo-link" target="_blank"></a> · <a id="photo-license" target="_blank"></a></p>
   <!-- Settings › Layout › Board: the group's folders as open cards (newtab.js) -->
   <div id="board" class="board" hidden></div>
 </main>
+
+<div id="workspace-dock" class="workspace-dock" hidden></div>
+<div id="stack-undo" class="stack-undo" role="status" hidden><span></span><button type="button" class="btn secondary" data-i18n="restoreAll"></button></div>
+
+<dialog id="brief-consent-dialog" class="brief-consent" closedby="any" aria-labelledby="brief-consent-title">
+  <h2 id="brief-consent-title" data-i18n="briefConsentTitle"></h2>
+  <p data-i18n="briefConsentText"></p>
+  <div class="actions">
+    <button type="button" id="brief-consent-cancel" class="btn secondary" data-i18n="cancel"></button>
+    <button type="button" id="brief-consent-byok" class="btn secondary" data-i18n="briefUseByok"></button>
+    <button type="button" id="brief-consent-ok" class="btn" data-i18n="briefContinue"></button>
+  </div>
+</dialog>
 
 <div id="search-engine-menu" class="menu search-engine-menu" popover="auto" role="menu" data-i18n-aria="searchEngineChoose"></div>
 
@@ -163,23 +187,64 @@
   <button type="button" class="icon-btn" popovertarget="sharp-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
 </aside>
 
-<aside id="whats-new-tip" class="tip" popover="manual" data-i18n-aria="whatsNewTitle">
-  <p data-i18n="whatsNewTip"></p>
-  <button type="button" id="whats-new-open" class="btn" data-i18n="whatsNewOpen"></button>
+<aside id="whats-new-tip" class="tip whats-new-tip" popover="manual" data-i18n-aria="whatsNewTitle">
+  <span class="wn-tip-badge"><span aria-hidden="true">✦</span> <span data-i18n="whatsNewBadge"></span></span>
+  <p id="whats-new-tip-text" data-i18n="whatsNewTip"></p>
+  <button type="button" id="whats-new-organize" class="btn wn-tip-primary" hidden></button>
+  <button type="button" id="whats-new-open" class="btn secondary wn-tip-preview" data-i18n="whatsNewOpen"></button>
   <button type="button" class="icon-btn" popovertarget="whats-new-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
 </aside>
 
-<dialog id="whats-new-dialog" closedby="any" aria-labelledby="whats-new-heading">
-  <h2 id="whats-new-heading" data-i18n="whatsNewTitle"></h2>
-  <p class="hint" data-i18n="whatsNewSubtitle"></p>
-  <ul class="pro-feature-list">
-    <li><span class="pro-feature-copy" data-i18n="whatsNewSort"></span><button type="button" class="btn secondary" data-pro-action="sort" data-i18n="proActionTry"></button></li>
-    <li><span class="pro-feature-copy" data-i18n="proFeatureCleanup"></span><button type="button" class="btn secondary" data-pro-action="cleanup" data-i18n="proActionScan"></button></li>
-    <li><span class="pro-feature-copy" data-i18n="proFeatureSpaces"></span><button type="button" class="btn secondary" data-pro-action="spaces" data-i18n="proActionTry"></button></li>
-    <li><span class="pro-feature-copy" data-i18n="proFeatureSessions"></span><button type="button" class="btn secondary" data-pro-action="sessions" data-i18n="proActionOpen"></button></li>
-    <li><span class="pro-feature-copy" data-i18n="proFeatureLook"></span><button type="button" class="btn secondary" data-pro-action="look" data-i18n="proActionPreview"></button></li>
-  </ul>
-  <div class="actions"><button type="button" class="btn" data-close data-i18n="whatsNewDone"></button></div>
+<dialog id="whats-new-dialog" class="whats-new-dialog" closedby="any" aria-labelledby="whats-new-heading">
+  <div class="wn-hero">
+    <div class="wn-hero-top">
+      <span class="wn-hero-side">
+        <span class="wn-badge"><span class="wn-spark" aria-hidden="true">✦</span> <span data-i18n="whatsNewBadge"></span></span>
+        <span class="wn-keep-pill" data-i18n="whatsNewKeepClassic"></span>
+      </span>
+      <button type="button" class="icon-btn wn-close" data-close data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <h2 id="whats-new-heading" data-i18n="whatsNewTitle"></h2>
+    <p id="wn-sub-free" class="wn-sub" data-i18n="whatsNewSubtitle"></p>
+    <p id="wn-pro-gift" class="wn-pro-gift" data-i18n="whatsNewProGift" hidden></p>
+  </div>
+
+  <div class="wn-video-stage">
+    <div class="wn-video-frame">
+      <video id="wn-demo-video" class="wn-video" muted loop playsinline preload="none" data-i18n-aria="whatsNewTitle"></video>
+      <button type="button" id="wn-play-toggle" class="wn-play-btn" data-i18n-aria="whatsNewPlayPause" aria-pressed="true">
+        <svg class="wn-play-icon wn-icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg>
+        <svg class="wn-play-icon wn-icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.4v9.2c0 .8.9 1.3 1.6.9l6.5-4.6c.6-.4.6-1.3 0-1.8L6.6 2.5c-.7-.4-1.6.1-1.6.9z"/></svg>
+      </button>
+    </div>
+    <div class="wn-steps">
+      <button type="button" class="wn-step" data-wn-step="0">
+        <span class="wn-step-label" data-i18n="whatsNewStep1"></span>
+        <span class="wn-step-bar" aria-hidden="true"><span class="wn-step-fill"></span></span>
+      </button>
+      <button type="button" class="wn-step" data-wn-step="1">
+        <span class="wn-step-label" data-i18n="whatsNewStep2"></span>
+        <span class="wn-step-bar" aria-hidden="true"><span class="wn-step-fill"></span></span>
+      </button>
+      <button type="button" class="wn-step" data-wn-step="2">
+        <span class="wn-step-label" data-i18n="whatsNewStep3"></span>
+        <span class="wn-step-bar" aria-hidden="true"><span class="wn-step-fill"></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="wn-trust">
+    <span class="wn-trust-pill" data-i18n="whatsNewTrust1"></span>
+    <span class="wn-trust-pill" data-i18n="whatsNewTrust2"></span>
+    <span class="wn-trust-pill" data-i18n="whatsNewTrust3"></span>
+  </div>
+
+  <div class="actions wn-actions">
+    <button type="button" class="btn secondary" data-pro-action="byok" data-i18n="whatsNewActionByok"></button>
+    <span class="spacer"></span>
+    <button type="button" id="wn-stay-btn" class="btn secondary" data-close data-i18n="whatsNewDone"></button>
+    <button type="button" id="wn-primary-cta" class="btn wn-cta"><span aria-hidden="true">✦</span> <span id="wn-primary-cta-label" data-i18n="whatsNewActionTry"></span></button>
+  </div>
 </dialog>
 
 <div id="group-menu" class="menu" popover="manual">
@@ -888,8 +953,10 @@
     <section class="section" data-tab="unlock">
       <div id="unlock-box" class="plus">
         <p><b data-i18n="unlockPitch"></b> <span data-i18n="unlockTerms"></span></p>
-        <div class="row">
+        <div class="row unlock-action-row">
           <button type="button" id="unlock" class="btn" data-i18n="unlockFor"></button>
+        </div>
+        <div class="row">
           <a class="hint" data-web="terms/" target="_blank" data-i18n="terms"></a>
         </div>
         <details>
@@ -910,6 +977,7 @@
         <p class="hint" data-i18n="proUnlockedNote"></p>
       </div>
       <ul id="pro-features" class="pro-feature-list">
+        <li><span class="pro-feature-copy" data-i18n="proFeatureWorkspace"></span><button type="button" class="btn secondary" data-pro-action="whatsnew" data-i18n="whatsNewOpen"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureSort"></span><button type="button" class="btn secondary" data-pro-action="sort" data-i18n="proActionTry"></button></li>
         <li><span class="pro-feature-copy"><span data-i18n="proFeatureCleanup"></span><span id="pro-cleanup-badge" class="cleanup-badge" hidden></span></span><button type="button" class="btn secondary" data-pro-action="cleanup" data-i18n="proActionScan"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureSpaces"></span><button type="button" class="btn secondary" data-pro-action="spaces" data-i18n="proActionTry"></button></li>
@@ -917,6 +985,27 @@
         <li><span class="pro-feature-copy" data-i18n="proFeatureLook"></span><button type="button" class="btn secondary" data-pro-action="look" data-i18n="proActionPreview"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureTeams"></span><button type="button" class="btn secondary" data-pro-action="teams" data-i18n="proActionOpen"></button></li>
       </ul>
+      <section id="byok-card" class="plus byok-card" aria-labelledby="byok-heading">
+        <h3 id="byok-heading" data-i18n="byokTitle"></h3>
+        <div id="pro-entitlement" class="pro-entitlement" hidden>
+          <p id="pro-quota" class="hint" hidden></p>
+          <div id="pro-pack-box" hidden>
+            <p class="hint" data-i18n="briefPackHint"></p>
+            <div class="row"><button type="button" id="buy-brief-pack" class="btn secondary" data-i18n="buyBriefPack"></button></div>
+          </div>
+        </div>
+        <p class="hint" data-i18n="byokHint"></p>
+        <label class="field"><span data-i18n="byokProvider"></span><select id="byok-provider"></select></label>
+        <label class="field"><span data-i18n="byokProtocol"></span><select id="byok-protocol"></select></label>
+        <label class="field"><span data-i18n="byokBaseUrl"></span><input id="byok-base" type="url" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span data-i18n="byokModel"></span><input id="byok-model" type="text" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span data-i18n="byokApiKey"></span><input id="byok-key" type="password" autocomplete="off" spellcheck="false"></label>
+        <div class="row">
+          <button type="button" id="byok-save" class="btn secondary" data-i18n="save"></button>
+          <button type="button" id="byok-clear" class="btn secondary" data-i18n="byokClear"></button>
+        </div>
+        <p id="byok-status" class="status" role="status"></p>
+      </section>
       <p id="unlock-status" class="status" role="status"></p>
     </section>
     <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><button type="button" id="open-shortcuts" class="link-btn" data-i18n="shortcuts"></button><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>

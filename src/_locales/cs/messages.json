@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – rychlá volba s náhledy pro novou kartu"
+    "message": "Tabdial – Rychlá volba, správce karet, nový panel"
   },
   "appDesc": {
-    "message": "Rychlá volba pro novou kartu: vaše weby ve skupinách a složkách, každý den zálohované. Nic sponzorovaného, bez účtu a předplatného."
+    "message": "Rychlá volba a správce karet: seskupte karty, šetřete RAM a získejte AI souhrny se zdroji. Vlastní klíč zdarma, bez předplatného."
   },
   "actionTitle": {
     "message": "Přidat tuto stránku do Tabdial"
@@ -511,7 +511,7 @@
     "message": "Tato kopie už není k dispozici."
   },
   "unlockPitch": {
-    "message": "Odemkněte Tabdial Pro pro AI třídění, úklid knihovny, Prostory, uložené relace, vlastní vzhled a týmy a podpořte vývoj."
+    "message": "Odemkněte Tabdial Pro: 2 000 nevypršejících cloudových AI kreditů (200 přehledů nebo 2 000 AI seskupení), AI řazení, kontrolu knihovny, Prostory, uložené relace, vzhledy skupin a Týmy."
   },
   "unlockTerms": {
     "message": "Jednorázově $$9, bez předplatného. Nejste spokojeni? Napište nám do 30 dnů a vrátíme vám celou částku."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro je odemčený"
   },
   "proUnlockedNote": {
-    "message": "Všech 6 funkcí Pro je v tomto prohlížeči aktivních. Otevřete je níže."
+    "message": "Všechny funkce Pro jsou v tomto prohlížeči aktivní. Níže můžete rovnou přejít na kteroukoli z nich."
   },
   "proActionTry": {
     "message": "Vyzkoušet"
@@ -2104,22 +2104,19 @@
     "message": "Po povolení zde můžete také ukládat a znovu otevírat relace panelů."
   },
   "whatsNewTip": {
-    "message": "Tabdial byl aktualizován: Prostory, úklid knihovny, uložené relace a vzhled skupin."
+    "message": "Nové karty Living Workspace a AI souhrny — váš klasický rychlý přístup zůstává beze změny."
   },
   "whatsNewOpen": {
-    "message": "Zobrazit novinky"
+    "message": "30s ukázka"
   },
   "whatsNewTitle": {
-    "message": "Novinky v Tabdialu"
+    "message": "Příliš mnoho karet? Proměňte je v živý pracovní stůl za 1 sekundu"
   },
   "whatsNewSubtitle": {
-    "message": "Vše zdarma zůstává zdarma. Podívejte se na novinky a hned je vyzkoušejte:"
-  },
-  "whatsNewSort": {
-    "message": "Chytřejší AI třídění — třídí do složek i skupin, ponechá správně zařazené a umí krok zpět"
+    "message": "100 bezplatných cloudových AI kreditů bez přihlášení · Vlastní API klíč navždy zdarma"
   },
   "whatsNewDone": {
-    "message": "Rozumím"
+    "message": "Zůstat u klasického zobrazení"
   },
   "sortScopeLegend": {
     "message": "Rozsah"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "z $1"
+  },
+  "viewSwitch": {
+    "message": "Domovské zobrazení"
+  },
+  "viewWorkspace": {
+    "message": "Pracovní plocha"
+  },
+  "viewClassic": {
+    "message": "Klasické"
+  },
+  "workspaceTitle": {
+    "message": "Živá pracovní plocha"
+  },
+  "restoreAll": {
+    "message": "Obnovit vše"
+  },
+  "briefConsentTitle": {
+    "message": "Vytvořit AI přehled?"
+  },
+  "briefConsentText": {
+    "message": "Názvy, adresy a extrahovaný text stránek v této kartě se odešlou pro vytvoření přehledu (10 cloudových AI kreditů, nebo zdarma s vlastním API klíčem). Nikdy se neukládají ani nepoužívají k trénování."
+  },
+  "briefUseByok": {
+    "message": "Použít vlastní API klíč"
+  },
+  "briefContinue": {
+    "message": "Pokračovat"
+  },
+  "byokTitle": {
+    "message": "Cloudové AI a vlastní API klíč"
+  },
+  "byokHint": {
+    "message": "Vlastní API klíč (volitelné, zdarma). Klíč zůstává jen v tomto prohlížeči a nikdy se nesynchronizuje ani nezálohuje."
+  },
+  "byokProvider": {
+    "message": "Poskytovatel"
+  },
+  "byokBaseUrl": {
+    "message": "Základní URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API klíč"
+  },
+  "byokClear": {
+    "message": "Vymazat"
+  },
+  "quickStash": {
+    "message": "Rychlá odkládárna"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Uspořádejte otevřené karty do živých karet úkolů za 1 sekundu"
+  },
+  "liveTabsCount": {
+    "message": "$1 otevřených karet připravených k uspořádání do karet úkolů"
+  },
+  "liveTabsTry": {
+    "message": "Vyzkoušet"
+  },
+  "collapseTabs": {
+    "message": "Uspořádat do karet"
+  },
+  "removePage": {
+    "message": "Odebrat tuto stránku"
+  },
+  "stackNotePlaceholder": {
+    "message": "Krátká poznámka k tomuto úkolu…"
+  },
+  "addStep": {
+    "message": "Přidat do úkolů této karty"
+  },
+  "briefGenerating": {
+    "message": "Čtu tuto sadu…"
+  },
+  "briefEmpty": {
+    "message": "Vytvořit stručný přehled těchto stránek."
+  },
+  "briefFailed": {
+    "message": "Přehled se nepodařilo vytvořit."
+  },
+  "briefStop": {
+    "message": "Zastavit"
+  },
+  "briefCopy": {
+    "message": "Kopírovat přehled"
+  },
+  "briefCopied": {
+    "message": "Zkopírováno"
+  },
+  "briefRegenerate": {
+    "message": "Znovu vygenerovat"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Zeptejte se dál…"
+  },
+  "briefSend": {
+    "message": "Odeslat"
+  },
+  "pinStack": {
+    "message": "Připnout kartu úkolu"
+  },
+  "unpinStack": {
+    "message": "Odepnout kartu úkolu"
+  },
+  "deleteStack": {
+    "message": "Smazat kartu úkolu"
+  },
+  "stackPages": {
+    "message": "$1 stránek · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 otevřeno"
+  },
+  "stackLess": {
+    "message": "Zobrazit méně"
+  },
+  "stackMore": {
+    "message": "+$1 dalších"
+  },
+  "sleepStack": {
+    "message": "Uspat karty"
+  },
+  "continueScene": {
+    "message": "Obnovit scénu"
+  },
+  "notesAction": {
+    "message": "Poznámky"
+  },
+  "workspaceGuideTitle": {
+    "message": "Vaše karty jako živé úkoly"
+  },
+  "workspaceGuideText": {
+    "message": "Uložte otevřené karty do přehledných karet úkolů. Uchovejte jejich kontext, poznámky, úkoly i AI přehled — a kdykoli celou scénu jedním kliknutím obnovte."
+  },
+  "workspaceGuideAction": {
+    "message": "Uspořádat otevřené karty za 1 sekundu"
+  },
+  "workspaceGuideClassic": {
+    "message": "Přepnout na klasickou rychlou volbu"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Vlastní"
+  },
+  "byokInvalid": {
+    "message": "Zkontrolujte základní URL, model a API klíč. Mimo localhost je vyžadováno HTTPS."
+  },
+  "byokSaved": {
+    "message": "Uloženo pouze v tomto prohlížeči."
+  },
+  "byokCleared": {
+    "message": "Vymazáno."
+  },
+  "briefAction": {
+    "message": "Přečíst tuto skupinu"
+  },
+  "briefFollowupHeading": {
+    "message": "Navazující dotaz"
+  },
+  "proCloudQuota": {
+    "message": "Cloudové AI kredity: $1 / $2 (přehled 10 · skupina 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat kompatibilní (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Služba AI přehledů je momentálně nedostupná. Zkontrolujte připojení; pokud používáte vlastní API klíč, ověřte klíč i koncový bod."
+  },
+  "briefFillByok": {
+    "message": "Přidat vlastní API klíč"
+  },
+  "briefRetry": {
+    "message": "Zkusit znovu"
+  },
+  "briefQuotaFree": {
+    "message": "Zbývá $1 bezplatných kreditů"
+  },
+  "briefQuotaPack": {
+    "message": "Zbývá $1 AI kreditů"
+  },
+  "briefQuotaByok": {
+    "message": "Vlastní klíč"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Zavřít otevřené karty v této kartě (uvolní $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Uspáno $1 panelů · uvolněno $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Přepnuto na Pracovní plochu — vpravo nahoře se můžete kdykoli vrátit na Klasické zobrazení."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI kreditů ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Bez nutnosti Pro. Nikdy nevyprší (~500 přehledů nebo 5 000 AI seskupení). Nebo přidejte vlastní API klíč níže zdarma."
+  },
+  "briefUnlockPro": {
+    "message": "Odemknout Pro ($$9, 2 000 kreditů)"
+  },
+  "briefPackRestored": {
+    "message": "Zůstatek cloudových AI kreditů obnoven (zbývá $1)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 otevřených karet v tomto okně ($2 nových)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 otevřených karet úkolů v tomto okně"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Uvolní $1 MB · 15 s zpět"
+  },
+  "organizeAndReclaim": {
+    "message": "Uspořádat a schovat"
+  },
+  "organizeOnly": {
+    "message": "Jen uspořádat"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Schovat $1 karet"
+  },
+  "reopenRemaining": {
+    "message": "Otevřít zbývající stránky"
+  },
+  "briefNoBodyNotice": {
+    "message": "Tyto stránky jsou zavřené a vyžadují přihlášení nebo dynamické načítání, takže nebyl přečten žádný text (nebyly strženy žádné kredity)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Tyto stránky jsou otevřené, ale hlavní text se stále načítá nebo je v chráněném rámci (nebyly strženy žádné kredity)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Zbývá $1 AI kreditů (přehled vyžaduje $2; stále můžete spustit $1 AI seskupení)."
+  },
+  "briefOpenAndRead": {
+    "message": "Otevřít stránky a přečíst"
+  },
+  "briefTitleOnly": {
+    "message": "Shrnout jen názvy"
+  },
+  "briefOpeningTabs": {
+    "message": "Otevírám stránky pro přečtení textu…"
+  },
+  "briefWaitingTabs": {
+    "message": "Čekání na dokončení načítání stránek…"
+  },
+  "briefPartialCoverage": {
+    "message": "Přečteno $1 z $2 stránek ($3 jen název)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Otevřít chybějící a přečíst znovu"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Schovat $1 otevřených karet"
+  },
+  "whatsNewStep1": {
+    "message": "1. Srovnejte karty do úkolů"
+  },
+  "whatsNewStep2": {
+    "message": "2. Uspání · okamžité vrácení"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI přehled jedním kliknutím"
+  },
+  "whatsNewPlayPause": {
+    "message": "Přehrát nebo pozastavit ukázku"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Limit a API klíč"
+  },
+  "whatsNewActionTry": {
+    "message": "Zobrazit Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Dokončit a archivovat"
+  },
+  "restoreStack": {
+    "message": "Obnovit"
+  },
+  "stackArchivedUndo": {
+    "message": "Archivováno „$1“"
+  },
+  "stackArchivedAt": {
+    "message": "Archivováno $1"
+  },
+  "archiveSummary": {
+    "message": "Archiv · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 dní nečinnosti → archiv · prosté karty se smažou po 30 dnech"
+  },
+  "archiveClearAll": {
+    "message": "Vyprázdnit archiv"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Smazat všechny archivované karty včetně poznámek a AI souhrnů?"
+  },
+  "workspaceShowMore": {
+    "message": "Zobrazit další ($1)"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Čistý stůl"
+  },
+  "workspaceAllClearText": {
+    "message": "Všechny karty jsou v archivu níže. Kdykoli je obnovte nebo uspořádejte nové panely."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Otevřeno $1 panelů · uspořádejte a uspěte pro uvolnění $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "Otevřeno $1 karet — sbalte je do karty úkolu a AI souhrnu za 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Uspořádat $1 karet"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klasická mřížka beze změny · Kdykoli přepnete zpět"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Dárek pro Pro: odemčeno 2 000 nevypršejících cloudových AI kreditů (200 přehledů nebo 2 000 AI seskupení)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s zpět (včetně skupin karet)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 AI kreditů zdarma · BYOK (4 protokoly) zdarma"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokálně · Bez ukládání a trénování"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Uspořádat $1 karet (sklizením uvolníte $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace a AI souhrny — sbalte otevřené karty do úkolů a generujte přehledy se zdroji"
+  },
+  "aiClusterAction": {
+    "message": "Roztřídit pomocí AI"
+  },
+  "aiClusterStash": {
+    "message": "Rozdělit pomocí AI"
+  },
+  "aiClusterAuto": {
+    "message": "Automaticky třídit rychlé uložení pomocí AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI třídí…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Odeslat domény a názvy karet pro seskupení pomocí AI?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Pro sémantické seskupení se odesílají jen domény, názvy stránek a existující názvy karet (1 cloudový AI kredit, nebo zdarma s vlastním API klíčem). Parametry URL, cookies ani text stránek prohlížeč neopouštějí a neukládají se."
+  },
+  "aiClusterDone": {
+    "message": "AI roztřídila do $1 karet úkolů"
+  },
+  "aiClusterFailed": {
+    "message": "Seskupení pomocí AI je dočasně nedostupné. Zkuste to prosím znovu."
+  },
+  "aiClusterContinue": {
+    "message": "Pokračovat"
   }
 }

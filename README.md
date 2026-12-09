@@ -1,6 +1,6 @@
 # Tabdial
 
-A speed dial for the new tab page of Chrome, Edge and Firefox: your sites as a grid of thumbnails, in groups and folders.
+A speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: your sites as a grid of thumbnails in groups and folders, plus local task cards and on-demand AI briefs.
 
 [Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce) ·
 [Edge](https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde) ·
@@ -63,15 +63,18 @@ Only if you use it:
 | Get sharper icons | When you click it (and, once you have, when you add a site in Chrome or Edge): each dial's site is asked for its page and one large icon, by the background script and without cookies; the icon is kept in the dial. Nothing goes to nexuscortex.dev. Uses the same optional access to all sites, given back when the job ends. | `hires.js`, `background.js` |
 | Check broken links (Library cleanup) | When you click Check links in Settings > Your data > Library cleanup: the background script sends no-cookie, no-referrer HEAD (or GET when required) requests directly to each personal dial's URL to flag broken links, discards any response body, and sends nothing to nexuscortex.dev. Uses the same optional access to all sites, given back immediately when the check ends or is stopped. | `cleanup.js`, `background.js` |
 | Toolbar button and page menu | "Add page to Tabdial" keeps the address and title of the page you are on and a picture of its visible part (unless you turn the picture off); "Add link to Tabdial" keeps a link's address. Kept in the browser; nothing is sent. | `background.js`, `popup.js` |
-| Tabs tab (in the drawer) | Lists the window's open tabs and recently closed ones on your computer once you click Allow there (optional `tabs` and `sessions`), and lets you save the window's web tabs as a group or as a named local session. Read on your computer; it goes nowhere. | `newtab.js`, `sessions.js` |
+| Tabs tab (in the drawer) & Living Workspace | Lists the window's open tabs and recently closed ones on your computer once you click Allow there (optional `tabs`, `tabGroups` and `sessions`), lets you save the window's web tabs as a group or named local session, or clusters open tabs into local task cards (`tabdialStacks`) and tucks them away with 15s lossless undo (preserving native tab group names, colors and collapsed state). Read and stored locally; nothing is sent unless you explicitly run AI features below. | `newtab.js`, `sessions.js`, `stacks.js`, `workspace.js` |
+| AI tab grouping (optional, off by default) | Only when you click "AI smart group" / "AI split into cards" or turn on "Auto AI split" (and after a one-time transparency confirmation + Firefox `browsingActivity` & `authenticationInfo` consent in cloud mode): sends only tab hostnames, titles, existing card names, UI language and the random purchase id to nexuscortex.dev (1 credit per run from the shared cloud AI credit pool) or directly to your own BYOK AI endpoint. Never sends URL paths, query parameters, cookies or page text, and nothing is stored or used for training. | `cluster.js`, `brief.js`, `workspace.js` |
+| AI briefs ("Read this group", on demand) | Only when you click "Read this group" on a task card (after the one-time transparency confirmation + Firefox `browsingActivity`, `websiteContent` & `authenticationInfo` consent in cloud mode, or with your own API key): extracts visible article text for up to 15 pages in that single card via no-cookie fetch or exact-origin `scripting`, and releases newly granted `scripting` and exact-origin host access in `finally` right after extraction. Sends titles, URLs and extracted text solely to nexuscortex.dev (10 credits per brief; nothing stored or used for training, only an atomic credit counter in D1) or directly to your configured BYOK endpoint (API key stays in local storage only; non-CORS endpoints such as DeepSeek/localhost/Custom ask only for their own origin). | `extract.js`, `brief.js`, `workspace.js` |
+| What's New demo videos | Lazy-loaded only when you open the What's New preview dialog. English plays the bundled local clip with zero network requests; `zh`, `ru`, `ja` and `de` make a plain GET to `/tabdial/whatsnew/v1-<lang>.*` on nexuscortex.dev with no identifiers or cookies (falling back to bundled English on failure). | `whatsnew.js` |
 | To-do reminders | A to-do with a due time: at that time the browser shows a notification with its text, once you allowed notifications at "Add a time". Nothing is sent. | `background.js`, `todos.js` |
 
 The [privacy policy](https://nexuscortex.dev/tabdial/privacy/) says what the site keeps of each.
 
-**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows) and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management`, `notifications`, `tabs` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect (kept until you disconnect), and all sites for "Capture missing thumbnails", "Get sharper icons" and "Check broken links" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and the optional site access.)
+**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows) and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management`, `notifications`, `tabs`, `tabGroups`, `scripting` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect or a non-CORS BYOK AI endpoint you save (removed when disconnected/cleared), exact page origins for on-demand AI brief extraction (removed together with `scripting` immediately in `finally`), and all sites for "Capture missing thumbnails", "Get sharper icons" and "Check broken links" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and optional site access; 1.0.0 adds optional `tabGroups` and `scripting`.)
 ## What is not here
 
-The server side of nexuscortex.dev (sync codes, teams, Sort, purchases, weather, photo of the day, the moving background clips) is not in this repository. What it receives is what the code here sends.
+The server side of nexuscortex.dev (sync codes, teams, Sort, cloud AI briefs & tab grouping, purchases, weather, photo of the day, moving background clips and localized What's New clips) is not in this repository. What it receives is what the code here sends.
 
 ## License
 
@@ -94,7 +97,7 @@ Open an issue, or write to support@nexuscortex.dev.
 
 ## 中文
 
-Tabdial 是 Chrome、Edge、Firefox 的新标签页扩展：把常用网站排成带缩略图的网格，可以分组、建文件夹。
+Tabdial 是 Chrome、Edge、Firefox 的新标签页快速拨号与标签工作区扩展：把常用网站排成带缩略图的网格（支持分组与文件夹），并提供本地任务卡与按需网页 AI 简报。
 
 **这里有什么。** `src/` 就是上传到商店的扩展本身：普通的 JavaScript，没有构建步骤，没有压缩混淆，没有第三方库。每个上架的版本在这里有一个标签（如 `v0.4.1`），两个版本之间改了什么，对比两个标签就能看到。
 
@@ -131,11 +134,14 @@ Tabdial 是 Chrome、Edge、Firefox 的新标签页扩展：把常用网站排�
   - 获取高清图标（`hires.js`、`background.js`）：你点了才开始（用过一次后，在 Chrome、Edge 里新增网站时也会取那一个）；由后台脚本向每个网站请求它的页面和一个大图标，不带 Cookie，图标存进该网站；不经过 nexuscortex.dev。用的是同一个可选的“所有网站”访问权限，取完即交还。
   - 失效链接检测（`cleanup.js`、`background.js`）：你在“设置 > 你的数据 > 体检与清洗”里点“开始检测链接”才开始；由后台脚本直接向每个个人网站发送不带 Cookie、不带来源页的 HEAD（必要时回退为 GET）请求检测死链并丢弃正文；不经过 nexuscortex.dev。用的是同一个可选的“所有网站”访问权限，测完或停止即交还。
   - 工具栏按钮和网页右键菜单（`background.js`、`popup.js`）：“添加此页”保存当前页面的地址、标题和可见部分的截图（截图可关），“添加链接”只保存链接地址；都存在浏览器里，什么也不发出去。
-  - 抽屉里的“标签页”页签（`newtab.js`、`sessions.js`）：你点“允许”后申请可选的 `tabs` 和 `sessions` 权限，在本机列出当前窗口打开的和最近关闭的标签页，并支持将当前窗口网页存为分组或本地已保存会话；只在本机读，不发出去。
+  - 抽屉里的“标签页”页签与活桌面任务卡（`newtab.js`、`sessions.js`、`stacks.js`、`workspace.js`）：你点“允许”或点整理标签后申请可选的 `tabs`、`tabGroups` 和 `sessions` 权限，在本机列出并按本地规则把当前窗口标签整理成任务卡（`tabdialStacks`），支持收拢释放内存与 15 秒无损撤销（保留原生标签组名称、颜色与折叠状态）；仅在本机读取和保存，不发出去。
+  - 可选 AI 标签归类（默认关闭；`cluster.js`、`brief.js`）：仅当你手动点击“AI 智能归类 / AI 拆成任务卡”或开启“自动 AI 拆分”开关，并在云端模式下完成一次性透明确认（Firefox 同步请求 `browsingActivity` 与 `authenticationInfo`）后，才把标签域名、标题、现有卡片名、界面语言与随机购买号发给 nexuscortex.dev（共享云端 AI 点数池，每次 1 点）或直连你的自带 API Key 端点；绝不发送路径、查询参数、Cookie 或正文，且不存储不用于训练。
+  - 按需 AI 简报（“读懂这组”；`extract.js`、`brief.js`）：仅当你点击某张任务卡的“读懂这组”，并在云端模式下完成一次性透明确认（Firefox 同步请求 `browsingActivity`、`websiteContent` 与 `authenticationInfo`）或配置自有 API Key 后，按需提取该卡前 15 页正文（无 Cookie 抓取或精确单域 `scripting`，提取结束立即在 `finally` 中交还新增的 `scripting` 与单域权限），仅发送给 nexuscortex.dev（每次 10 点，不存储正文也不用于训练，仅在 D1 记原子点数）或直连你配置的 BYOK 端点（API Key 仅存本地存储；非 CORS 端点如 DeepSeek / localhost / 自定义仅申请该单一域名权限）。
+  - 1.0 新特性演示视频（`whatsnew.js`）：仅在你打开演示弹窗时按需加载；英文直接播放随包内置视频零联网，中/俄/日/德语向 nexuscortex.dev 的 `/tabdial/whatsnew/v1-<语言>.*` 发纯 GET 请求（不带 Cookie 或任何标识，失败即回退内置英文）。
 
 网站对每一项保留什么，见[隐私政策](https://nexuscortex.dev/tabdial/zh-cn/privacy/)。
 
-**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search`、`contextMenus`（网页右键菜单里的“添加到 Tabdial”）和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications`、`tabs`、`sessions` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。访问网站的权限也是可选的，只在点击时申请：连接 WebDAV 时只申请那一台服务器的地址（断开连接即交还），“批量截取缺失缩略图”、“获取高清图标”和“失效链接检测”申请所有网站（任务结束即交还）。（0.11.0 新增 `contextMenus`、`tabs`、`sessions` 和可选的网站访问权限。）
-**这里没有什么。** nexuscortex.dev 的服务端（同步码、团队、Sort、购买、天气、每日图片、动态背景视频）不在这个仓库里。它能收到的，就是这里的代码发出去的。
+**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search`、`contextMenus`（网页右键菜单里的“添加到 Tabdial”）和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications`、`tabs`、`tabGroups`、`scripting`、`sessions` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。访问网站的权限也是可选的，只在点击时申请：连接 WebDAV 或保存非 CORS 的自带 API Key 端点时只申请那一台服务器的地址（断开/清空即交还），按需 AI 简报提取时仅申请该卡片页面的精确域名（提取结束随 `scripting` 立即交还），“批量截取缺失缩略图”、“获取高清图标”和“失效链接检测”申请所有网站（任务结束即交还）。（0.11.0 新增 `contextMenus`、`tabs`、`sessions` 和可选的网站访问权限；1.0.0 新增可选的 `tabGroups` 与 `scripting`。）
+**这里没有什么。** nexuscortex.dev 的服务端（同步码、团队、Sort、云端 AI 简报与标签归类、购买、天气、每日图片、动态背景视频与多语言演示视频）不在这个仓库里。它能收到的，就是这里的代码发出去的。
 
 **许可。** 版权归 NEXUSCORTEX LLC 所有，代码以 [GPL-3.0](LICENSE) 发布。以下资源不在其内：“Tabdial”这个名字和图标（改过的版本请换名字和图标再发布）；`src/sites/icons/` 里的内置网站图标为各网站自有品牌标志（取自网站本身或 CC0 的 `simple-icons`），仅用于在用户新标签页离线识别网站，商标归各自权利人所有；`src/photos/` 里的背景照片来自 Unsplash，适用 [Unsplash License](https://unsplash.com/license)；`src/live/` 里的动态背景缩略图截自维基共享资源的视频，各按原视频的许可（公有领域、CC0、CC BY 3.0、CC BY-SA 4.0）；作者见上面的英文部分。

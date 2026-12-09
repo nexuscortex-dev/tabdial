@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – 新しいタブのビジュアル スピードダイヤル",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – スピードダイヤル・タブ管理・新しいタブ"
   },
   "appDesc": {
-    "message": "新しいタブ用のスピードダイヤル。サイトをグループとフォルダにまとめ、メモと ToDo もすぐ横に。毎日バックアップ、スポンサー枠なし、アカウント不要、サブスクなし。",
-    "description": "Short store description, max 132 characters."
+    "message": "新しいタブのスピードダイヤル＆タブ管理。開いたタブをタスクカードに整理してメモリ解放、引用付き AI 要約もワンクリック。自分の API キー無料、毎日バックアップ、サブスクなし。"
   },
   "actionTitle": {
     "message": "このページを Tabdial に追加",
@@ -547,7 +545,7 @@
     "message": "そのコピーはもう利用できません。"
   },
   "unlockPitch": {
-    "message": "Tabdial Pro をアンロックして、AI 整理・ライブラリ診断・スペース・保存済みセッション・グループ別外観・チーム機能を使い、開発を支援しましょう。"
+    "message": "Tabdial Pro をアンロック：無期限のクラウド AI 2,000 クレジット（要約 200回 または AI分類 2,000回）、AI 整理、ライブラリ診断、スペース、保存済みセッション、グループ外観、チーム機能。"
   },
   "unlockTerms": {
     "message": "$$9 の買い切りで、サブスクリプションではありません。ご満足いただけない場合は、30日以内にメールでご連絡いただければ全額返金します。",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro はアンロック済みです"
   },
   "proUnlockedNote": {
-    "message": "このブラウザで全 6 種類の Pro 機能が有効です。下からすぐ開けます。"
+    "message": "このブラウザではすべての Pro 機能が有効です。下からすぐ開けます。"
   },
   "proActionTry": {
     "message": "無料で試す"
@@ -2148,22 +2146,19 @@
     "message": "許可すると、開いているタブをセッションとして保存・復元できます。"
   },
   "whatsNewTip": {
-    "message": "Tabdial が更新されました：スペース、ライブラリ診断、保存済みセッション、グループ別外観を追加。"
+    "message": "リビングワークスペースと複数ページ AI ブリーフが登場。従来のスピードダイヤルはそのままです。"
   },
   "whatsNewOpen": {
-    "message": "新機能を見る"
+    "message": "30秒プレビュー"
   },
   "whatsNewTitle": {
-    "message": "Tabdial の新機能"
+    "message": "増えすぎたタブを、1 秒で生きた作業台へ"
   },
   "whatsNewSubtitle": {
-    "message": "これまでの無料機能はそのまま無料です。新機能を今すぐお試しいただけます："
-  },
-  "whatsNewSort": {
-    "message": "AI 整理が進化 — フォルダやグループへ整理、適切なサイトを維持、元に戻すに対応"
+    "message": "サインイン不要で 100 AI クレジット無料 · 自分の API キーはずっと無料"
   },
   "whatsNewDone": {
-    "message": "了解"
+    "message": "従来の画面のままにする"
   },
   "sortScopeLegend": {
     "message": "整理範囲"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "$1 から"
+  },
+  "viewSwitch": {
+    "message": "ホーム表示"
+  },
+  "viewWorkspace": {
+    "message": "ワークスペース"
+  },
+  "viewClassic": {
+    "message": "クラシック"
+  },
+  "workspaceTitle": {
+    "message": "リビングワークスペース"
+  },
+  "restoreAll": {
+    "message": "すべて復元"
+  },
+  "briefConsentTitle": {
+    "message": "AI 要約を作成しますか？"
+  },
+  "briefConsentText": {
+    "message": "要約を作成するため、このカードのページタイトル・URL・抽出した本文を送信します（クラウド 10 クレジット消費／自分の API キーなら無料）。保存や学習には一切使用しません。"
+  },
+  "briefUseByok": {
+    "message": "自分の API キーを使う"
+  },
+  "briefContinue": {
+    "message": "続行"
+  },
+  "byokTitle": {
+    "message": "クラウド AI と自分の API キー"
+  },
+  "byokHint": {
+    "message": "自分の API キー（任意・無料）。キーはこのブラウザ内のみに保存され、同期やバックアップには含まれません。"
+  },
+  "byokProvider": {
+    "message": "プロバイダー"
+  },
+  "byokBaseUrl": {
+    "message": "ベース URL"
+  },
+  "byokModel": {
+    "message": "モデル"
+  },
+  "byokApiKey": {
+    "message": "API キー"
+  },
+  "byokClear": {
+    "message": "クリア"
+  },
+  "quickStash": {
+    "message": "クイック保管"
+  },
+  "liveTabsIntro": {
+    "message": "✦ 開いているタブを 1 秒で生きたタスクカードに整理"
+  },
+  "liveTabsCount": {
+    "message": "未整理の開いているタブ $1 件をタスクカードにまとめられます"
+  },
+  "liveTabsTry": {
+    "message": "今すぐ試す"
+  },
+  "collapseTabs": {
+    "message": "カードに整理"
+  },
+  "removePage": {
+    "message": "このページを外す"
+  },
+  "stackNotePlaceholder": {
+    "message": "このタスクのメモ…"
+  },
+  "addStep": {
+    "message": "このカードの ToDo に追加"
+  },
+  "briefGenerating": {
+    "message": "このグループを読み込んでいます…"
+  },
+  "briefEmpty": {
+    "message": "これらのページの簡潔な要約を作成します。"
+  },
+  "briefFailed": {
+    "message": "要約を作成できませんでした。"
+  },
+  "briefStop": {
+    "message": "停止"
+  },
+  "briefCopy": {
+    "message": "要約をコピー"
+  },
+  "briefCopied": {
+    "message": "コピーしました"
+  },
+  "briefRegenerate": {
+    "message": "再生成"
+  },
+  "briefFollowPlaceholder": {
+    "message": "続けて質問する…"
+  },
+  "briefSend": {
+    "message": "送信"
+  },
+  "pinStack": {
+    "message": "タスクカードを固定"
+  },
+  "unpinStack": {
+    "message": "固定を解除"
+  },
+  "deleteStack": {
+    "message": "タスクカードを削除"
+  },
+  "stackPages": {
+    "message": "$1 ページ · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 件開いています"
+  },
+  "stackLess": {
+    "message": "折りたたむ"
+  },
+  "stackMore": {
+    "message": "+$1 件を表示"
+  },
+  "sleepStack": {
+    "message": "しまう"
+  },
+  "continueScene": {
+    "message": "作業を再開"
+  },
+  "notesAction": {
+    "message": "メモ"
+  },
+  "workspaceGuideTitle": {
+    "message": "タブをタスクとして活かす"
+  },
+  "workspaceGuideText": {
+    "message": "開いているタブをタスクカードにまとめて整理。文脈・メモ・ToDo・AI 要約を残したまま、必要なときにワンクリックで作業状態を復元できます。"
+  },
+  "workspaceGuideAction": {
+    "message": "開いているタブを 1 秒で整理"
+  },
+  "workspaceGuideClassic": {
+    "message": "クラシックなスピードダイヤルに切り替え"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "カスタム"
+  },
+  "byokInvalid": {
+    "message": "ベース URL・モデル・API キーを確認してください。localhost 以外は HTTPS が必要です。"
+  },
+  "byokSaved": {
+    "message": "このブラウザにのみ保存しました。"
+  },
+  "byokCleared": {
+    "message": "クリアしました。"
+  },
+  "briefAction": {
+    "message": "このグループを読む"
+  },
+  "briefFollowupHeading": {
+    "message": "追加の質問"
+  },
+  "proCloudQuota": {
+    "message": "クラウド AI 残高：$1 / $2 クレジット（要約 10・分類 1）"
+  },
+  "byokProtocol": {
+    "message": "プロトコル"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat 互換 (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "現在 AI 要約サービスに接続できません。ネットワークを確認してください。ご自身の API キーをお使いの場合はキーとエンドポイントもご確認ください。"
+  },
+  "briefFillByok": {
+    "message": "自分の API キーを設定"
+  },
+  "briefRetry": {
+    "message": "再試行"
+  },
+  "briefQuotaFree": {
+    "message": "無料クレジット残り $1"
+  },
+  "briefQuotaPack": {
+    "message": "AI クレジット残り $1"
+  },
+  "briefQuotaByok": {
+    "message": "自分のキー"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "このカードの開いているタブを閉じる（約 $1 MB 解放）"
+  },
+  "sleepUndo": {
+    "message": "$1 件のタブをスリープ · 約 $2 MB 解放"
+  },
+  "workspaceSwitchedHint": {
+    "message": "ワークスペースに切り替えました — 右上からいつでもクラシックに戻せます。"
+  },
+  "buyBriefPack": {
+    "message": "+5,000 AI クレジット ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro 不要・無期限（要約 約500回 または AI分類 5,000回）。下の設定から自分の API キーを無料で使うこともできます。"
+  },
+  "briefUnlockPro": {
+    "message": "Pro をアンロック ($$9・2,000 クレジット付き)"
+  },
+  "briefPackRestored": {
+    "message": "クラウド AI 残高を復元しました（残り $1 クレジット）。"
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "このウィンドウに $1 個のタブが開いています（うち未整理 $2 個）"
+  },
+  "workspaceTrackedOpen": {
+    "message": "このウィンドウにタスクのタブが $1 個開いています"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "約 $1 MB 解放 · 15 秒以内なら元に戻せます"
+  },
+  "organizeAndReclaim": {
+    "message": "整理してしまう"
+  },
+  "organizeOnly": {
+    "message": "開いたまま整理"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 個のタブをしまう"
+  },
+  "reopenRemaining": {
+    "message": "残りのページを開く"
+  },
+  "briefNoBodyNotice": {
+    "message": "これらのページは閉じており、ログインや動的読み込みが必要なため本文を取得できませんでした（クレジット未消費）。"
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "ページは開いていますが、本文が読み込み中または保護されたフレーム内にあるため取得できませんでした（クレジット未消費）。"
+  },
+  "briefInsufficientCredits": {
+    "message": "残り $1 クレジット（要約には $2 必要ですが、AI 分類はまだ $1 回使えます）。"
+  },
+  "briefOpenAndRead": {
+    "message": "ページを開いて本文を読む"
+  },
+  "briefTitleOnly": {
+    "message": "タイトルのみで要約"
+  },
+  "briefOpeningTabs": {
+    "message": "ページを開いて本文を読み込んでいます…"
+  },
+  "briefWaitingTabs": {
+    "message": "ページの読み込み完了を待っています…"
+  },
+  "briefPartialCoverage": {
+    "message": "$2 ページ中 $1 ページの本文を取得（$3 ページはタイトルのみ）"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "未取得ページを開いて再要約"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "開いた $1 個のタブをしまう"
+  },
+  "whatsNewStep1": {
+    "message": "1. タブを一瞬でタスクカード化"
+  },
+  "whatsNewStep2": {
+    "message": "2. スリープ収納・即時復元"
+  },
+  "whatsNewStep3": {
+    "message": "3. グループ全体をAI要約"
+  },
+  "whatsNewPlayPause": {
+    "message": "デモを再生または一時停止"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "残数と API キー"
+  },
+  "whatsNewActionTry": {
+    "message": "リビングワークスペースを見る"
+  },
+  "archiveStack": {
+    "message": "完了してアーカイブ"
+  },
+  "restoreStack": {
+    "message": "デスクに戻す"
+  },
+  "stackArchivedUndo": {
+    "message": "「$1」をアーカイブしました"
+  },
+  "stackArchivedAt": {
+    "message": "アーカイブ済み · $1"
+  },
+  "archiveSummary": {
+    "message": "アーカイブ · $1 件"
+  },
+  "archiveRetentionHint": {
+    "message": "7日未使用で自動アーカイブ · 30日後にメモなしカードを整理"
+  },
+  "archiveClearAll": {
+    "message": "アーカイブを空にする"
+  },
+  "confirmArchiveClearAll": {
+    "message": "メモや AI 要約を含め、アーカイブ済みのカードをすべて削除しますか？"
+  },
+  "workspaceShowMore": {
+    "message": "残り $1 件を表示"
+  },
+  "workspaceAllClearTitle": {
+    "message": "デスクはすっきりしています"
+  },
+  "workspaceAllClearText": {
+    "message": "すべてのカードは下のアーカイブにあります。いつでも復元・新規整理できます。"
+  },
+  "workspaceGuideEstimate": {
+    "message": "現在 $1 件のタブが開いています · 整理してまとめると $2 MB 解放"
+  },
+  "whatsNewTipLive": {
+    "message": "現在 $1 個のタブが開いています — 1 秒でタスクカード＆AI ブリーフに整理"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 個のタブを整理"
+  },
+  "whatsNewKeepClassic": {
+    "message": "従来のスピードダイヤルは不変 · いつでも切替可能"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro ユーザー特典：無期限クラウド AI 2,000 クレジット付与済み（要約 200回／分類 2,000回）"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ タブグループごと 15 秒無損失で元に戻せる"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 AI クレジット無料 · 4プロトコル BYOK 無料"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 ローカル優先 · 本文の保存・学習なし"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 個のタブを整理（片付けると $2 MB 解放）"
+  },
+  "proFeatureWorkspace": {
+    "message": "リビングワークスペース＆AI ブリーフ — 開いたタブをタスクカードに収納し引用付き比較表を生成"
+  },
+  "aiClusterAction": {
+    "message": "AI で自動分類"
+  },
+  "aiClusterStash": {
+    "message": "AI でタスク分け"
+  },
+  "aiClusterAuto": {
+    "message": "一時保管を AI で自動分類"
+  },
+  "aiClusterWorking": {
+    "message": "AI が分類中…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "AI 分類のためドメインとタイトルを送信しますか？"
+  },
+  "aiClusterConsentBody": {
+    "message": "意味による分類のため、ドメイン・タイトル・既存カード名のみを送信します（クラウド 1 クレジット消費／自分の API キーなら無料）。URL パラメータ・Cookie・本文は送信せず、保存や学習にも使いません。"
+  },
+  "aiClusterDone": {
+    "message": "AI が $1 枚のタスクカードに整理しました"
+  },
+  "aiClusterFailed": {
+    "message": "AI 分類は一時的に利用できません。しばらくしてからお試しください。"
+  },
+  "aiClusterContinue": {
+    "message": "続行"
   }
 }

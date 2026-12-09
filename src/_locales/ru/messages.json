@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – визуальные закладки и экспресс-панель для новой вкладки"
+    "message": "Tabdial – Быстрый набор и менеджер вкладок"
   },
   "appDesc": {
-    "message": "Экспресс-панель в новой вкладке: ваши сайты в группах и папках, копия каждый день. Без спонсорских ссылок, аккаунта и подписки."
+    "message": "Быстрый набор и менеджер вкладок: карточки задач, экономия RAM и ИИ-сводки со ссылками. Свой ключ бесплатно, без подписок."
   },
   "actionTitle": {
     "message": "Добавить эту страницу в Tabdial"
@@ -511,7 +511,7 @@
     "message": "Эта копия больше недоступна."
   },
   "unlockPitch": {
-    "message": "Откройте Tabdial Pro для ИИ-сортировки, очистки библиотеки, Пространств, сохранённых сессий, оформления групп и команд, а также чтобы поддержать разработку."
+    "message": "Откройте Tabdial Pro: 2 000 бессрочных облачных AI-кредитов (200 сводок или 2 000 AI-группировок), AI-сортировка, очистка библиотеки, Пространства, сохранённые сессии, оформление групп и Команды."
   },
   "unlockTerms": {
     "message": "Один раз $$9, без подписки. Не понравилось? Напишите нам в течение 30 дней — вернём деньги полностью."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro активирован"
   },
   "proUnlockedNote": {
-    "message": "Все 6 функций Pro активны в этом браузере. Перейдите к любой из них ниже."
+    "message": "Все функции Pro активны в этом браузере. Переходите к любой из них ниже."
   },
   "proActionTry": {
     "message": "Попробовать"
@@ -2104,22 +2104,19 @@
     "message": "После разрешения здесь также можно сохранять и открывать сессии вкладок."
   },
   "whatsNewTip": {
-    "message": "Обновление Tabdial: Пространства, очистка библиотеки, сессии вкладок и оформление групп."
+    "message": "Живые карточки задач и ИИ-сводки по вкладкам — классическая панель осталась прежней."
   },
   "whatsNewOpen": {
-    "message": "Что нового"
+    "message": "Превью 30 с"
   },
   "whatsNewTitle": {
-    "message": "Что нового в Tabdial"
+    "message": "Слишком много вкладок? Живой рабочий стол за 1 секунду"
   },
   "whatsNewSubtitle": {
-    "message": "Всё бесплатное остаётся бесплатным. Вот что появилось — попробуйте прямо сейчас:"
-  },
-  "whatsNewSort": {
-    "message": "Умнее ИИ-сортировка — раскладывает по папкам и группам, оставляет подходящее и поддерживает отмену"
+    "message": "100 бесплатных облачных AI-кредитов без входа · Свой API-ключ бесплатно навсегда"
   },
   "whatsNewDone": {
-    "message": "Понятно"
+    "message": "Остаться на классике"
   },
   "sortScopeLegend": {
     "message": "Область"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "из «$1»"
+  },
+  "viewSwitch": {
+    "message": "Главный экран"
+  },
+  "viewWorkspace": {
+    "message": "Рабочее место"
+  },
+  "viewClassic": {
+    "message": "Классика"
+  },
+  "workspaceTitle": {
+    "message": "Живое рабочее место"
+  },
+  "restoreAll": {
+    "message": "Восстановить все"
+  },
+  "briefConsentTitle": {
+    "message": "Создать ИИ-сводку?"
+  },
+  "briefConsentText": {
+    "message": "Заголовки, адреса и извлечённый текст страниц этой карточки отправляются для создания сводки (10 AI-кредитов в облаке или бесплатно со своим API-ключом). Данные не сохраняются и не используются для обучения."
+  },
+  "briefUseByok": {
+    "message": "Использовать свой API-ключ"
+  },
+  "briefContinue": {
+    "message": "Продолжить"
+  },
+  "byokTitle": {
+    "message": "Облачный ИИ и свой API-ключ"
+  },
+  "byokHint": {
+    "message": "Свой API-ключ (необязательно, бесплатно). Ключ хранится только в этом браузере и никогда не синхронизируется и не попадает в резервные копии."
+  },
+  "byokProvider": {
+    "message": "Провайдер"
+  },
+  "byokBaseUrl": {
+    "message": "Базовый URL"
+  },
+  "byokModel": {
+    "message": "Модель"
+  },
+  "byokApiKey": {
+    "message": "API-ключ"
+  },
+  "byokClear": {
+    "message": "Очистить"
+  },
+  "quickStash": {
+    "message": "Быстрая стопка"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Соберите открытые вкладки в живые карточки задач за 1 секунду"
+  },
+  "liveTabsCount": {
+    "message": "$1 открытых вкладок готовы к сборке в карточки задач"
+  },
+  "liveTabsTry": {
+    "message": "Попробовать"
+  },
+  "collapseTabs": {
+    "message": "Собрать в карточки"
+  },
+  "removePage": {
+    "message": "Убрать страницу"
+  },
+  "stackNotePlaceholder": {
+    "message": "Короткая заметка к этой задаче…"
+  },
+  "addStep": {
+    "message": "Добавить в дела этой карточки"
+  },
+  "briefGenerating": {
+    "message": "Читаем эту группу…"
+  },
+  "briefEmpty": {
+    "message": "Создайте краткую сводку по этим страницам."
+  },
+  "briefFailed": {
+    "message": "Не удалось создать сводку."
+  },
+  "briefStop": {
+    "message": "Остановить"
+  },
+  "briefCopy": {
+    "message": "Копировать сводку"
+  },
+  "briefCopied": {
+    "message": "Скопировано"
+  },
+  "briefRegenerate": {
+    "message": "Пересоздать"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Задать уточняющий вопрос…"
+  },
+  "briefSend": {
+    "message": "Отправить"
+  },
+  "pinStack": {
+    "message": "Закрепить карточку задачи"
+  },
+  "unpinStack": {
+    "message": "Открепить карточку задачи"
+  },
+  "deleteStack": {
+    "message": "Удалить карточку задачи"
+  },
+  "stackPages": {
+    "message": "Стр.: $1 · $2"
+  },
+  "stackOpenNow": {
+    "message": "Открыто: $1"
+  },
+  "stackLess": {
+    "message": "Свернуть"
+  },
+  "stackMore": {
+    "message": "Ещё +$1"
+  },
+  "sleepStack": {
+    "message": "Убрать в сон"
+  },
+  "continueScene": {
+    "message": "Вернуть сцену"
+  },
+  "notesAction": {
+    "message": "Заметки"
+  },
+  "workspaceGuideTitle": {
+    "message": "Вкладки оживают как задачи"
+  },
+  "workspaceGuideText": {
+    "message": "Соберите открытые вкладки в аккуратные карточки задач. Сохраните контекст, заметки, дела и ИИ-сводку — а затем верните всю рабочую сцену в один клик."
+  },
+  "workspaceGuideAction": {
+    "message": "Разобрать открытые вкладки за 1 секунду"
+  },
+  "workspaceGuideClassic": {
+    "message": "Переключиться на классическую экспресс-панель"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Свой"
+  },
+  "byokInvalid": {
+    "message": "Проверьте базовый URL, модель и API-ключ. Вне localhost требуется HTTPS."
+  },
+  "byokSaved": {
+    "message": "Сохранено только в этом браузере."
+  },
+  "byokCleared": {
+    "message": "Очищено."
+  },
+  "briefAction": {
+    "message": "Прочесть группу"
+  },
+  "briefFollowupHeading": {
+    "message": "Уточнение"
+  },
+  "proCloudQuota": {
+    "message": "Облачные AI-кредиты: $1 / $2 (сводка 10 · группа 1)"
+  },
+  "byokProtocol": {
+    "message": "Протокол"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat совместимый (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Сервис ИИ-сводок сейчас недоступен. Проверьте сеть; если используете свой API-ключ, проверьте ключ и адрес."
+  },
+  "briefFillByok": {
+    "message": "Добавить свой API-ключ"
+  },
+  "briefRetry": {
+    "message": "Повторить"
+  },
+  "briefQuotaFree": {
+    "message": "Осталось $1 бесплатных кредитов"
+  },
+  "briefQuotaPack": {
+    "message": "Осталось $1 AI-кредитов"
+  },
+  "briefQuotaByok": {
+    "message": "Свой ключ"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Закрыть открытые вкладки этой карточки (освободит $1 МБ)"
+  },
+  "sleepUndo": {
+    "message": "Свёрнуто $1 вкладок · освобождено $2 МБ"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Включено Рабочее место — вернуться к Классике можно в любой момент справа вверху."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-кредитов ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro не требуется. Без срока действия (~500 сводок или 5 000 AI-группировок). Или добавьте свой API-ключ ниже бесплатно."
+  },
+  "briefUnlockPro": {
+    "message": "Открыть Pro ($$9, 2 000 кредитов)"
+  },
+  "briefPackRestored": {
+    "message": "Баланс облачных AI-кредитов восстановлен (осталось $1)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "В этом окне открыто $1 вкладок ($2 новых)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "В этом окне открыто $1 вкладок задач"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Освободит $1 МБ · отмена 15 с"
+  },
+  "organizeAndReclaim": {
+    "message": "Разобрать и свернуть"
+  },
+  "organizeOnly": {
+    "message": "Только разобрать"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Свернуть $1 вкладок"
+  },
+  "reopenRemaining": {
+    "message": "Открыть остальные страницы"
+  },
+  "briefNoBodyNotice": {
+    "message": "Эти страницы закрыты и требуют входа или динамической загрузки, поэтому текст не удалось прочитать (кредиты не списаны)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Эти страницы открыты, но основной текст ещё загружается или находится в защищённом фрейме (кредиты не списаны)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Осталось $1 AI-кредитов (для сводки нужно $2; ещё можно выполнить $1 AI-группировок)."
+  },
+  "briefOpenAndRead": {
+    "message": "Открыть страницы и прочитать"
+  },
+  "briefTitleOnly": {
+    "message": "Сводка только по заголовкам"
+  },
+  "briefOpeningTabs": {
+    "message": "Открываем страницы для чтения текста…"
+  },
+  "briefWaitingTabs": {
+    "message": "Ожидание завершения загрузки страниц…"
+  },
+  "briefPartialCoverage": {
+    "message": "Прочитано $1 из $2 страниц ($3 только по заголовку)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Открыть остальные и перечитать"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Свернуть $1 открытых вкладок"
+  },
+  "whatsNewStep1": {
+    "message": "1. Вкладки в живые карточки"
+  },
+  "whatsNewStep2": {
+    "message": "2. Свернуть в сон · мгновенный откат"
+  },
+  "whatsNewStep3": {
+    "message": "3. ИИ-сводка в один клик"
+  },
+  "whatsNewPlayPause": {
+    "message": "Воспроизвести или приостановить демо"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Лимит и API-ключ"
+  },
+  "whatsNewActionTry": {
+    "message": "Открыть живой стол"
+  },
+  "archiveStack": {
+    "message": "Завершить и в архив"
+  },
+  "restoreStack": {
+    "message": "Вернуть на стол"
+  },
+  "stackArchivedUndo": {
+    "message": "«$1» в архиве"
+  },
+  "stackArchivedAt": {
+    "message": "В архиве · $1"
+  },
+  "archiveSummary": {
+    "message": "Архив · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 дн. без действий → архив · пустые удаляются через 30 дн."
+  },
+  "archiveClearAll": {
+    "message": "Очистить архив"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Удалить все архивные карточки, включая заметки и ИИ-сводки?"
+  },
+  "workspaceShowMore": {
+    "message": "Показать ещё $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Стол чист"
+  },
+  "workspaceAllClearText": {
+    "message": "Все карточки в архиве ниже. Восстановите любую или соберите новые вкладки."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Сейчас открыто $1 вкладок · после сборки можно освободить $2 МБ"
+  },
+  "whatsNewTipLive": {
+    "message": "Открыто вкладок: $1 — соберите их в живую карточку и ИИ-сводку за 1 с"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Собрать $1 вкл."
+  },
+  "whatsNewKeepClassic": {
+    "message": "Классическая сетка без изменений · Переключение в 1 клик"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Подарок для Pro: открыто 2 000 бессрочных облачных AI-кредитов (200 сводок или 2 000 AI-группировок)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Отмена 15 с (включая группы вкладок)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 AI-кредитов бесплатно · Свой ключ (4 протокола)"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Локально · Без хранения и обучения"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Собрать $1 вкладок (свёртывание освободит $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Живой стол и ИИ-сводки — собирайте вкладки в карточки задач и получайте таблицы со ссылками"
+  },
+  "aiClusterAction": {
+    "message": "Разложить с ИИ"
+  },
+  "aiClusterStash": {
+    "message": "Разбить с ИИ"
+  },
+  "aiClusterAuto": {
+    "message": "Авторазбор буфера через ИИ"
+  },
+  "aiClusterWorking": {
+    "message": "ИИ группирует…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Отправить домены и заголовки вкладок для группировки ИИ?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Для смысловой группировки отправляются только домены, заголовки вкладок и названия карточек (1 облачный AI-кредит или бесплатно со своим API-ключом). Параметры URL, cookie и текст страниц не покидают браузер, не сохраняются и не используются для обучения."
+  },
+  "aiClusterDone": {
+    "message": "ИИ распределил по $1 карточкам задач"
+  },
+  "aiClusterFailed": {
+    "message": "Группировка ИИ временно недоступна. Попробуйте позже."
+  },
+  "aiClusterContinue": {
+    "message": "Продолжить"
   }
 }

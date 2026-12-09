@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Visuele Speed Dial voor je nieuwe tabblad"
+    "message": "Tabdial – Speed Dial, Tabbladbeheer & Nieuw tab"
   },
   "appDesc": {
-    "message": "Speed dial voor je nieuwe tabblad: je sites in groepen en mappen, elke dag geback-upt. Niets gesponsord, geen account of abonnement."
+    "message": "Speed dial & tabbladbeheer: groepeer in kaarten, bespaar RAM en maak AI-samenvattingen met bronnen. Gratis BYOK, geen abo."
   },
   "actionTitle": {
     "message": "Deze pagina toevoegen aan Tabdial"
@@ -499,7 +499,7 @@
     "message": "Die kopie is niet meer beschikbaar."
   },
   "unlockPitch": {
-    "message": "Ontgrendel Tabdial Pro voor AI-sorteren, bibliotheek opschonen, Ruimtes, opgeslagen sessies, eigen uiterlijk en teams, en steun de ontwikkeling."
+    "message": "Ontgrendel Tabdial Pro: 2.000 cloud AI-credits zonder vervaldatum (200 samenvattingen of 2.000 AI-groeperingen), AI-sortering, opruiming, Werkruimtes, opgeslagen sessies, groepsstijlen en Teams."
   },
   "unlockTerms": {
     "message": "Eenmalig $$9, geen abonnement. Niet tevreden? Mail ons binnen 30 dagen en je krijgt alles terug."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro is ontgrendeld"
   },
   "proUnlockedNote": {
-    "message": "Alle 6 Pro-functies zijn actief in deze browser. Open ze direct hieronder."
+    "message": "Alle Pro-functies zijn actief in deze browser. Ga hieronder direct naar een functie."
   },
   "proActionTry": {
     "message": "Gratis proberen"
@@ -2077,22 +2077,19 @@
     "message": "Na toestemming kun je hier ook tabbladsessies opslaan en heropenen."
   },
   "whatsNewTip": {
-    "message": "Tabdial bijgewerkt: Ruimtes, bibliotheek opschonen, opgeslagen sessies en eigen uiterlijk."
+    "message": "Nieuwe Living Workspace-takenkaarten & AI-samenvattingen — je klassieke snelkiezer blijft ongewijzigd."
   },
   "whatsNewOpen": {
-    "message": "Bekijk wat nieuw is"
+    "message": "30s-voorbeeld"
   },
   "whatsNewTitle": {
-    "message": "Nieuw in Tabdial"
+    "message": "Te veel tabbladen? Maak er in 1 seconde een levend werkblad van"
   },
   "whatsNewSubtitle": {
-    "message": "Alles wat gratis is blijft gratis. Dit is nieuw — probeer het meteen:"
-  },
-  "whatsNewSort": {
-    "message": "Slimmer AI-sorteren — sorteert in mappen of groepen, behoudt wat past en kan ongedaan worden gemaakt"
+    "message": "100 gratis cloud AI-credits zonder account · Eigen API-sleutel voor altijd gratis"
   },
   "whatsNewDone": {
-    "message": "Begrepen"
+    "message": "Op klassiek overzicht blijven"
   },
   "sortScopeLegend": {
     "message": "Bereik"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "uit $1"
+  },
+  "viewSwitch": {
+    "message": "Startweergave"
+  },
+  "viewWorkspace": {
+    "message": "Werkruimte"
+  },
+  "viewClassic": {
+    "message": "Klassiek"
+  },
+  "workspaceTitle": {
+    "message": "Levende werkruimte"
+  },
+  "restoreAll": {
+    "message": "Alles herstellen"
+  },
+  "briefConsentTitle": {
+    "message": "AI-samenvatting maken?"
+  },
+  "briefConsentText": {
+    "message": "Titels, adressen en geëxtraheerde tekst van de pagina's in deze kaart worden verzonden voor de samenvatting (10 cloud AI-credits, of gratis met je eigen API-sleutel). Nooit opgeslagen of gebruikt voor training."
+  },
+  "briefUseByok": {
+    "message": "Mijn eigen API-sleutel gebruiken"
+  },
+  "briefContinue": {
+    "message": "Doorgaan"
+  },
+  "byokTitle": {
+    "message": "Cloud-AI en eigen API-sleutel"
+  },
+  "byokHint": {
+    "message": "Eigen API-sleutel (optioneel, gratis). Je sleutel blijft alleen in deze browser en wordt nooit gesynchroniseerd of opgenomen in back-ups."
+  },
+  "byokProvider": {
+    "message": "Provider"
+  },
+  "byokBaseUrl": {
+    "message": "Basis-URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API-sleutel"
+  },
+  "byokClear": {
+    "message": "Wissen"
+  },
+  "quickStash": {
+    "message": "Snelle stapel"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Orden open tabbladen in 1 seconde tot levende taakkaarten"
+  },
+  "liveTabsCount": {
+    "message": "$1 open tabbladen klaar om in taakkaarten te ordenen"
+  },
+  "liveTabsTry": {
+    "message": "Nu proberen"
+  },
+  "collapseTabs": {
+    "message": "Ordenen in kaarten"
+  },
+  "removePage": {
+    "message": "Deze pagina verwijderen"
+  },
+  "stackNotePlaceholder": {
+    "message": "Een korte notitie voor deze taak…"
+  },
+  "addStep": {
+    "message": "Toevoegen aan de taken van deze kaart"
+  },
+  "briefGenerating": {
+    "message": "Deze groep wordt gelezen…"
+  },
+  "briefEmpty": {
+    "message": "Maak een beknopte samenvatting van deze pagina’s."
+  },
+  "briefFailed": {
+    "message": "De samenvatting kon niet worden gemaakt."
+  },
+  "briefStop": {
+    "message": "Stoppen"
+  },
+  "briefCopy": {
+    "message": "Samenvatting kopiëren"
+  },
+  "briefCopied": {
+    "message": "Gekopieerd"
+  },
+  "briefRegenerate": {
+    "message": "Opnieuw maken"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Stel een vervolgvraag…"
+  },
+  "briefSend": {
+    "message": "Verzenden"
+  },
+  "pinStack": {
+    "message": "Taakkaart vastzetten"
+  },
+  "unpinStack": {
+    "message": "Taakkaart losmaken"
+  },
+  "deleteStack": {
+    "message": "Taakkaart verwijderen"
+  },
+  "stackPages": {
+    "message": "$1 pagina’s · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 open"
+  },
+  "stackLess": {
+    "message": "Minder tonen"
+  },
+  "stackMore": {
+    "message": "+$1 meer"
+  },
+  "sleepStack": {
+    "message": "Opbergen"
+  },
+  "continueScene": {
+    "message": "Scène hervatten"
+  },
+  "notesAction": {
+    "message": "Notities"
+  },
+  "workspaceGuideTitle": {
+    "message": "Je tabbladen, levend als taken"
+  },
+  "workspaceGuideText": {
+    "message": "Berg je open tabbladen op in overzichtelijke taakkaarten. Bewaar context, notities, taken en een AI-samenvatting — en haal de hele scène terug wanneer je die nodig hebt."
+  },
+  "workspaceGuideAction": {
+    "message": "Open tabbladen in 1 seconde ordenen"
+  },
+  "workspaceGuideClassic": {
+    "message": "Overschakelen naar klassieke snelkiezer"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Aangepast"
+  },
+  "byokInvalid": {
+    "message": "Controleer de basis-URL, het model en de API-sleutel. Buiten localhost is HTTPS vereist."
+  },
+  "byokSaved": {
+    "message": "Alleen in deze browser opgeslagen."
+  },
+  "byokCleared": {
+    "message": "Gewist."
+  },
+  "briefAction": {
+    "message": "Lees deze groep"
+  },
+  "briefFollowupHeading": {
+    "message": "Vervolgvraag"
+  },
+  "proCloudQuota": {
+    "message": "Cloud AI-credits: $1 / $2 (samenvatting 10 · groep 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat-compatibel (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "De AI-samenvattingsservice is nu niet bereikbaar. Controleer je netwerk; als je een eigen API-sleutel gebruikt, controleer ook sleutel en eindpunt."
+  },
+  "briefFillByok": {
+    "message": "Eigen API-sleutel toevoegen"
+  },
+  "briefRetry": {
+    "message": "Opnieuw proberen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 gratis credits over"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-credits over"
+  },
+  "briefQuotaByok": {
+    "message": "Eigen sleutel"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Open tabbladen in deze kaart sluiten (maakt $1 MB vrij)"
+  },
+  "sleepUndo": {
+    "message": "$1 tabbladen opgeborgen · $2 MB vrijgemaakt"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Overgeschakeld naar Werkruimte — rechtsboven kun je altijd terug naar Klassiek."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 AI-credits ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Geen Pro vereist. Verloopt nooit (~500 samenvattingen of 5.000 AI-groeperingen). Of gebruik hieronder gratis je eigen API-sleutel."
+  },
+  "briefUnlockPro": {
+    "message": "Pro ontgrendelen ($$9, 2.000 credits)"
+  },
+  "briefPackRestored": {
+    "message": "Cloud AI-saldo hersteld ($1 credits over)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 open tabbladen in dit venster ($2 nieuw)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 taaktabbladen open in dit venster"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Bespaart $1 MB · 15 s ongedaan maken"
+  },
+  "organizeAndReclaim": {
+    "message": "Ordenen & opbergen"
+  },
+  "organizeOnly": {
+    "message": "Alleen ordenen"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 tabbladen opbergen"
+  },
+  "reopenRemaining": {
+    "message": "Overige pagina's openen"
+  },
+  "briefNoBodyNotice": {
+    "message": "Deze pagina's zijn gesloten en vereisen inloggen of dynamisch laden, dus er is geen tekst gelezen (geen credits verbruikt)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Deze pagina's zijn open, maar de hoofdtekst laadt nog of staat in een beveiligd frame (geen credits verbruikt)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-credits over (samenvattingen kosten $2; je kunt nog $1 AI-groeperingen uitvoeren)."
+  },
+  "briefOpenAndRead": {
+    "message": "Pagina's openen en lezen"
+  },
+  "briefTitleOnly": {
+    "message": "Alleen titels samenvatten"
+  },
+  "briefOpeningTabs": {
+    "message": "Pagina's openen om tekst te lezen…"
+  },
+  "briefWaitingTabs": {
+    "message": "Wachten tot de pagina's zijn geladen…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 van $2 pagina's gelezen ($3 alleen titel)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Ontbrekende openen en opnieuw lezen"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "$1 geopende tabbladen opbergen"
+  },
+  "whatsNewStep1": {
+    "message": "1. Orden tabbladen in kaarten"
+  },
+  "whatsNewStep2": {
+    "message": "2. In slaapstand · direct ongedaan maken"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI-samenvatting in één klik"
+  },
+  "whatsNewPlayPause": {
+    "message": "Demo afspelen of pauzeren"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Tegoed & API-sleutel"
+  },
+  "whatsNewActionTry": {
+    "message": "Living Workspace bekijken"
+  },
+  "archiveStack": {
+    "message": "Voltooien & archiveren"
+  },
+  "restoreStack": {
+    "message": "Herstellen"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” gearchiveerd"
+  },
+  "stackArchivedAt": {
+    "message": "Gearchiveerd $1"
+  },
+  "archiveSummary": {
+    "message": "Archief · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d inactief → archief · losse kaarten weg na 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Archief legen"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Alle gearchiveerde kaarten verwijderen, inclusief notities en AI-samenvattingen?"
+  },
+  "workspaceShowMore": {
+    "message": "Toon nog $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Werkplek leeg"
+  },
+  "workspaceAllClearText": {
+    "message": "Alle kaarten staan hieronder in het archief. Orden nieuwe tabbladen wanneer je wilt."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 open tabbladen hier · orden en berg op om $2 MB vrij te maken"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 tabbladen open — bundel in 1 sec. tot takenkaart & AI-samenvatting"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 tabbladen ordenen"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassieke snelkiezer ongewijzigd · Altijd wisselen"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-bedankje: 2.000 cloud AI-credits zonder vervaldatum ontgrendeld (200 samenvattingen of 2.000 AI-groeperingen)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15s ongedaan maken (incl. tabgroepen)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 gratis AI-credits · 4-protocol BYOK gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokaal eerst · Nooit opgeslagen of getraind"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 tabbladen ordenen (opbergen bespaart $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & AI-samenvattingen — bundel open tabbladen in takenkaarten en stream samenvattingen met bronnen"
+  },
+  "aiClusterAction": {
+    "message": "Ordenen met AI"
+  },
+  "aiClusterStash": {
+    "message": "Splitsen met AI"
+  },
+  "aiClusterAuto": {
+    "message": "Snelle opslag automatisch met AI ordenen"
+  },
+  "aiClusterWorking": {
+    "message": "Bezig met AI-ordening…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Domeinen en titels verzenden voor AI-groepering?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Alleen domeinen, paginatitels en bestaande kaartnamen worden verzonden voor semantische groepering (1 cloud AI-credit, of gratis met je eigen API-sleutel). URL-parameters, cookies en paginatekst verlaten je browser nooit."
+  },
+  "aiClusterDone": {
+    "message": "AI heeft geordend in $1 taakkaarten"
+  },
+  "aiClusterFailed": {
+    "message": "AI-groepering is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+  },
+  "aiClusterContinue": {
+    "message": "Doorgaan"
   }
 }

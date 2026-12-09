@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial visual para la nueva pestaña",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – Speed Dial, Gestor de pestañas"
   },
   "appDesc": {
-    "message": "Marcación rápida en tu nueva pestaña: tus sitios en grupos y carpetas, con copia diaria. Sin patrocinios, cuenta ni suscripción.",
-    "description": "Short store description, max 132 characters."
+    "message": "Speed dial y gestor de pestañas: agrupa en tarjetas, ahorra RAM y obtén resúmenes IA con citas. BYOK gratis, sin suscripción."
   },
   "actionTitle": {
     "message": "Guardar esta página en Tabdial",
@@ -547,7 +545,7 @@
     "message": "Esa copia ya no está disponible."
   },
   "unlockPitch": {
-    "message": "Desbloquea Tabdial Pro para usar orden con IA, limpieza, Espacios, sesiones guardadas, diseño personalizado y equipos, y apoyar el desarrollo."
+    "message": "Desbloquea Tabdial Pro: 2.000 créditos IA en la nube sin caducidad (200 resúmenes o 2.000 agrupaciones IA), ordenación IA, limpieza, Espacios, sesiones guardadas, estilos por grupo y Equipos."
   },
   "unlockTerms": {
     "message": "Pago único de $$9, sin suscripción. ¿No te convence? Escríbenos por correo en un plazo de 30 días y te devolvemos todo el dinero.",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro está desbloqueado"
   },
   "proUnlockedNote": {
-    "message": "Las 6 funciones Pro están activas en este navegador. Abre cualquiera abajo."
+    "message": "Todas las funciones Pro están activas en este navegador. Accede directamente a cualquiera abajo."
   },
   "proActionTry": {
     "message": "Probar gratis"
@@ -2148,22 +2146,19 @@
     "message": "Al conceder permiso, también podrás guardar y reabrir sesiones de pestañas aquí."
   },
   "whatsNewTip": {
-    "message": "Tabdial actualizado: Espacios, limpieza, sesiones guardadas y apariencia por grupo."
+    "message": "Nuevas tarjetas Living Workspace y resúmenes IA — tu marcación rápida clásica sigue intacta."
   },
   "whatsNewOpen": {
-    "message": "Ver novedades"
+    "message": "Vista previa 30 s"
   },
   "whatsNewTitle": {
-    "message": "Novedades en Tabdial"
+    "message": "¿Demasiadas pestañas? Conviértelas en tu mesa viva en 1 segundo"
   },
   "whatsNewSubtitle": {
-    "message": "Lo gratuito sigue siendo gratuito. Esto es lo nuevo — pruébalo ahora:"
-  },
-  "whatsNewSort": {
-    "message": "Orden con IA mejorado — organiza en carpetas o grupos, conserva lo que encaja y permite deshacer"
+    "message": "100 créditos IA en la nube gratis sin registro · Tu propia clave API gratis para siempre"
   },
   "whatsNewDone": {
-    "message": "Entendido"
+    "message": "Seguir en vista clásica"
   },
   "sortScopeLegend": {
     "message": "Alcance"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "de $1"
+  },
+  "viewSwitch": {
+    "message": "Vista inicial"
+  },
+  "viewWorkspace": {
+    "message": "Espacio de trabajo"
+  },
+  "viewClassic": {
+    "message": "Clásico"
+  },
+  "workspaceTitle": {
+    "message": "Espacio de trabajo vivo"
+  },
+  "restoreAll": {
+    "message": "Restaurar todo"
+  },
+  "briefConsentTitle": {
+    "message": "¿Generar un resumen con IA?"
+  },
+  "briefConsentText": {
+    "message": "Se envían los títulos, direcciones y texto extraído de las páginas de esta tarjeta para generar el resumen (10 créditos IA en la nube o gratis con tu propia clave API). Nunca se guardan ni se usan para entrenar."
+  },
+  "briefUseByok": {
+    "message": "Usar mi propia clave API"
+  },
+  "briefContinue": {
+    "message": "Continuar"
+  },
+  "byokTitle": {
+    "message": "IA en la nube y clave API propia"
+  },
+  "byokHint": {
+    "message": "Tu propia clave API (opcional, gratis). Tu clave permanece solo en este navegador y nunca se sincroniza ni se incluye en copias de seguridad."
+  },
+  "byokProvider": {
+    "message": "Proveedor"
+  },
+  "byokBaseUrl": {
+    "message": "URL base"
+  },
+  "byokModel": {
+    "message": "Modelo"
+  },
+  "byokApiKey": {
+    "message": "Clave API"
+  },
+  "byokClear": {
+    "message": "Borrar"
+  },
+  "quickStash": {
+    "message": "Reserva rápida"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organiza tus pestañas abiertas en tarjetas de tareas vivas en 1 segundo"
+  },
+  "liveTabsCount": {
+    "message": "$1 pestañas abiertas listas para organizar en tarjetas de tareas"
+  },
+  "liveTabsTry": {
+    "message": "Pruébalo ahora"
+  },
+  "collapseTabs": {
+    "message": "Organizar en tarjetas"
+  },
+  "removePage": {
+    "message": "Quitar esta página"
+  },
+  "stackNotePlaceholder": {
+    "message": "Una nota rápida para esta tarea…"
+  },
+  "addStep": {
+    "message": "Añadir a las tareas de esta tarjeta"
+  },
+  "briefGenerating": {
+    "message": "Leyendo este grupo…"
+  },
+  "briefEmpty": {
+    "message": "Genera un resumen conciso de estas páginas."
+  },
+  "briefFailed": {
+    "message": "No se pudo generar el resumen."
+  },
+  "briefStop": {
+    "message": "Detener"
+  },
+  "briefCopy": {
+    "message": "Copiar resumen"
+  },
+  "briefCopied": {
+    "message": "Copiado"
+  },
+  "briefRegenerate": {
+    "message": "Regenerar"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Haz una pregunta de seguimiento…"
+  },
+  "briefSend": {
+    "message": "Enviar"
+  },
+  "pinStack": {
+    "message": "Fijar tarjeta de tarea"
+  },
+  "unpinStack": {
+    "message": "Desfijar tarjeta de tarea"
+  },
+  "deleteStack": {
+    "message": "Eliminar tarjeta de tarea"
+  },
+  "stackPages": {
+    "message": "$1 páginas · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 abiertas"
+  },
+  "stackLess": {
+    "message": "Mostrar menos"
+  },
+  "stackMore": {
+    "message": "+$1 más"
+  },
+  "sleepStack": {
+    "message": "Guardar"
+  },
+  "continueScene": {
+    "message": "Retomar escena"
+  },
+  "notesAction": {
+    "message": "Notas"
+  },
+  "workspaceGuideTitle": {
+    "message": "Tus pestañas, vivas como tareas"
+  },
+  "workspaceGuideText": {
+    "message": "Guarda tus pestañas abiertas en tarjetas de tareas claras. Conserva su contexto, notas, tareas y un resumen con IA — y recupera toda la escena cuando la necesites."
+  },
+  "workspaceGuideAction": {
+    "message": "Ordenar mis pestañas abiertas en 1 segundo"
+  },
+  "workspaceGuideClassic": {
+    "message": "Cambiar al marcador rápido clásico"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Personalizado"
+  },
+  "byokInvalid": {
+    "message": "Revisa la URL base, el modelo y la clave API. Se requiere HTTPS fuera de localhost."
+  },
+  "byokSaved": {
+    "message": "Guardado solo en este navegador."
+  },
+  "byokCleared": {
+    "message": "Borrado."
+  },
+  "briefAction": {
+    "message": "Leer este grupo"
+  },
+  "briefFollowupHeading": {
+    "message": "Seguimiento"
+  },
+  "proCloudQuota": {
+    "message": "Créditos IA en la nube: $1 / $2 (resumen 10 · grupo 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocolo"
+  },
+  "byokProtocol_openai": {
+    "message": "Compatible con OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "No se puede conectar con el servicio de resúmenes IA ahora mismo. Comprueba tu red; si usas tu propia clave API, verifica la clave y el punto de conexión."
+  },
+  "briefFillByok": {
+    "message": "Añadir tu propia clave API"
+  },
+  "briefRetry": {
+    "message": "Reintentar"
+  },
+  "briefQuotaFree": {
+    "message": "Quedan $1 créditos gratis"
+  },
+  "briefQuotaPack": {
+    "message": "Quedan $1 créditos de IA"
+  },
+  "briefQuotaByok": {
+    "message": "Tu clave"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Cerrar las pestañas abiertas de esta tarjeta (libera $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 pestañas recogidas · $2 MB liberados"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Cambiado a Espacio de trabajo — vuelve a Clásico cuando quieras arriba a la derecha."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 créditos de IA ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Sin Pro necesario. Nunca caduca (~500 resúmenes o 5.000 agrupaciones IA). O usa tu propia clave API abajo gratis."
+  },
+  "briefUnlockPro": {
+    "message": "Desbloquear Pro ($$9, 2.000 créditos)"
+  },
+  "briefPackRestored": {
+    "message": "Saldo de IA en la nube restaurado ($1 créditos restantes)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 pestañas abiertas en esta ventana ($2 nuevas)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 pestañas de tareas abiertas en esta ventana"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Libera $1 MB · 15 s para deshacer"
+  },
+  "organizeAndReclaim": {
+    "message": "Organizar y guardar"
+  },
+  "organizeOnly": {
+    "message": "Solo organizar"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Guardar $1 pestañas"
+  },
+  "reopenRemaining": {
+    "message": "Abrir páginas restantes"
+  },
+  "briefNoBodyNotice": {
+    "message": "Estas páginas están cerradas y requieren inicio de sesión o carga dinámica, así que no se leyó texto (no se gastaron créditos)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Estas páginas están abiertas, pero el texto principal sigue cargando o está en un marco protegido (no se gastaron créditos)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Quedan $1 créditos de IA (los resúmenes usan $2; aún puedes hacer $1 agrupaciones con IA)."
+  },
+  "briefOpenAndRead": {
+    "message": "Abrir páginas y leer"
+  },
+  "briefTitleOnly": {
+    "message": "Resumir solo títulos"
+  },
+  "briefOpeningTabs": {
+    "message": "Abriendo páginas para leer el texto…"
+  },
+  "briefWaitingTabs": {
+    "message": "Esperando a que las páginas terminen de cargar…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 de $2 páginas leídas ($3 solo título)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Abrir faltantes y releer"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Guardar $1 pestañas abiertas"
+  },
+  "whatsNewStep1": {
+    "message": "1. Organiza pestañas en tarjetas"
+  },
+  "whatsNewStep2": {
+    "message": "2. Guarda en reposo · deshacer al instante"
+  },
+  "whatsNewStep3": {
+    "message": "3. Resumen IA en un clic"
+  },
+  "whatsNewPlayPause": {
+    "message": "Reproducir o pausar la demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Saldo y clave API"
+  },
+  "whatsNewActionTry": {
+    "message": "Ver Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Completar y archivar"
+  },
+  "restoreStack": {
+    "message": "Restaurar"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” archivada"
+  },
+  "stackArchivedAt": {
+    "message": "Archivada $1"
+  },
+  "archiveSummary": {
+    "message": "Archivadas · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d sin uso → archivo · tarjetas simples se borran a los 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Vaciar archivo"
+  },
+  "confirmArchiveClearAll": {
+    "message": "¿Eliminar todas las tarjetas archivadas, incluidas sus notas y resúmenes IA?"
+  },
+  "workspaceShowMore": {
+    "message": "Mostrar $1 más"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Escritorio despejado"
+  },
+  "workspaceAllClearText": {
+    "message": "Todas las tarjetas están archivadas abajo. Organiza pestañas cuando quieras."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 pestañas abiertas aquí · organízalas y recógelas para liberar $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 pestañas abiertas — ordénalas en tarjeta viva y resumen IA en 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Ordenar $1 pestañas"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Marcación clásica intacta · Cambia cuando quieras"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Regalo Pro: 2.000 créditos IA en la nube sin caducidad activados (200 resúmenes o 2.000 agrupaciones IA)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Deshacer en 15 s (con grupos de pestañas)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 créditos IA gratis · BYOK de 4 protocolos gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Local primero · Sin guardar ni entrenar"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organizar $1 pestañas (guárdalas para liberar $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace y resúmenes IA — agrupa pestañas abiertas en tarjetas y genera tablas comparativas citadas"
+  },
+  "aiClusterAction": {
+    "message": "Organizar con IA"
+  },
+  "aiClusterStash": {
+    "message": "Dividir con IA"
+  },
+  "aiClusterAuto": {
+    "message": "Clasificar reserva automáticamente con IA"
+  },
+  "aiClusterWorking": {
+    "message": "Organizando con IA…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "¿Enviar dominios y títulos para agrupar con IA?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Solo se envían dominios, títulos y nombres de tarjetas existentes para agrupar por tema (1 crédito IA en la nube o gratis con tu propia clave API). Parámetros de URL, cookies y texto nunca salen del navegador ni se guardan o usan para entrenar."
+  },
+  "aiClusterDone": {
+    "message": "La IA organizó $1 tarjetas de tareas"
+  },
+  "aiClusterFailed": {
+    "message": "La agrupación con IA no está disponible en este momento. Inténtalo de nuevo."
+  },
+  "aiClusterContinue": {
+    "message": "Continuar"
   }
 }

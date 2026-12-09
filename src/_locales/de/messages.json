@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial mit Vorschaubildern für den neuen Tab",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – Speed Dial, Tab-Manager & Neuer Tab"
   },
   "appDesc": {
-    "message": "Schnellwahl für den neuen Tab: Ihre Websites in Gruppen und Ordnern, täglich gesichert. Nichts Gesponsertes, kein Konto, kein Abo.",
-    "description": "Short store description, max 132 characters."
+    "message": "Speed Dial & Tab-Manager: Tabs in Karten ordnen, RAM sparen & KI-Kurzberichte mit Quellen. Eigener Key gratis, kein Abo."
   },
   "actionTitle": {
     "message": "Diese Seite zu Tabdial hinzufügen",
@@ -547,7 +545,7 @@
     "message": "Diese Kopie ist nicht mehr verfügbar."
   },
   "unlockPitch": {
-    "message": "Schalte Tabdial Pro für KI-Sortierung, Bibliotheks-Check, Bereiche, gespeicherte Sitzungen, individuelle Optik und Teams frei und unterstütze die Entwicklung."
+    "message": "Tabdial Pro freischalten: 2.000 unbefristete Cloud-KI-Punkte (200 Berichte oder 2.000 KI-Gruppierungen), KI-Sortierung, Bibliotheks-Check, Arbeitsbereiche, gespeicherte Sitzungen, Gruppen-Designs und Teams."
   },
   "unlockTerms": {
     "message": "Einmalig $$9, kein Abo. Nicht zufrieden? Schreiben Sie uns innerhalb von 30 Tagen eine E-Mail und Sie erhalten den vollen Betrag zurück.",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro ist freigeschaltet"
   },
   "proUnlockedNote": {
-    "message": "Alle 6 Pro-Funktionen sind in diesem Browser aktiv. Direkt unten öffnen."
+    "message": "Alle Pro-Funktionen sind in diesem Browser aktiv. Springe unten direkt zu jeder Funktion."
   },
   "proActionTry": {
     "message": "Gratis testen"
@@ -2148,22 +2146,19 @@
     "message": "Nach der Freigabe kannst du hier auch Tab-Sitzungen speichern und wieder öffnen."
   },
   "whatsNewTip": {
-    "message": "Tabdial aktualisiert: Bereiche, Bibliotheks-Check, gespeicherte Sitzungen und eigene Optik."
+    "message": "Neu: Living-Workspace-Karten & KI-Briefings — Ihr klassisches Speed Dial bleibt unverändert."
   },
   "whatsNewOpen": {
-    "message": "Neuheiten ansehen"
+    "message": "30-Sek.-Vorschau"
   },
   "whatsNewTitle": {
-    "message": "Neu in Tabdial"
+    "message": "Zu viele Tabs? In 1 Sekunde zum aufgeräumten Arbeitsplatz"
   },
   "whatsNewSubtitle": {
-    "message": "Alles Kostenlose bleibt kostenlos. Das ist neu — direkt testen oder ansehen:"
-  },
-  "whatsNewSort": {
-    "message": "Bessere KI-Sortierung — sortiert in Ordner oder Gruppen, behält Passendes und lässt sich rückgängig machen"
+    "message": "100 gratis Cloud-KI-Punkte ohne Anmeldung · Eigener API-Schlüssel dauerhaft kostenlos"
   },
   "whatsNewDone": {
-    "message": "Verstanden"
+    "message": "Beim Klassik-Dial bleiben"
   },
   "sortScopeLegend": {
     "message": "Bereich"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "aus $1"
+  },
+  "viewSwitch": {
+    "message": "Startansicht"
+  },
+  "viewWorkspace": {
+    "message": "Arbeitsfläche"
+  },
+  "viewClassic": {
+    "message": "Klassisch"
+  },
+  "workspaceTitle": {
+    "message": "Lebendige Arbeitsfläche"
+  },
+  "restoreAll": {
+    "message": "Alle wiederherstellen"
+  },
+  "briefConsentTitle": {
+    "message": "KI-Kurzbericht erstellen?"
+  },
+  "briefConsentText": {
+    "message": "Titel, Adressen und extrahierter Text der Seiten dieser Karte werden zur Erstellung des Berichts gesendet (10 Cloud-KI-Punkte oder kostenlos mit eigenem API-Schlüssel). Nichts wird gespeichert oder zum Training genutzt."
+  },
+  "briefUseByok": {
+    "message": "Eigenen API-Schlüssel verwenden"
+  },
+  "briefContinue": {
+    "message": "Weiter"
+  },
+  "byokTitle": {
+    "message": "Cloud-KI & eigener API-Schlüssel"
+  },
+  "byokHint": {
+    "message": "Eigener API-Schlüssel (optional, kostenlos). Ihr Schlüssel bleibt nur in diesem Browser und wird weder synchronisiert noch gesichert."
+  },
+  "byokProvider": {
+    "message": "Anbieter"
+  },
+  "byokBaseUrl": {
+    "message": "Basis-URL"
+  },
+  "byokModel": {
+    "message": "Modell"
+  },
+  "byokApiKey": {
+    "message": "API-Schlüssel"
+  },
+  "byokClear": {
+    "message": "Leeren"
+  },
+  "quickStash": {
+    "message": "Schnellablage"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Offene Tabs in 1 Sekunde in lebendige Aufgabenkarten ordnen"
+  },
+  "liveTabsCount": {
+    "message": "$1 offene Tabs bereit zum Ordnen in Aufgabenkarten"
+  },
+  "liveTabsTry": {
+    "message": "Jetzt testen"
+  },
+  "collapseTabs": {
+    "message": "In Karten ordnen"
+  },
+  "removePage": {
+    "message": "Diese Seite entfernen"
+  },
+  "stackNotePlaceholder": {
+    "message": "Kurze Notiz zu dieser Aufgabe…"
+  },
+  "addStep": {
+    "message": "Zu den Aufgaben dieser Karte hinzufügen"
+  },
+  "briefGenerating": {
+    "message": "Lese diese Gruppe…"
+  },
+  "briefEmpty": {
+    "message": "Erstelle einen kompakten Kurzbericht dieser Seiten."
+  },
+  "briefFailed": {
+    "message": "Der Kurzbericht konnte nicht erstellt werden."
+  },
+  "briefStop": {
+    "message": "Stoppen"
+  },
+  "briefCopy": {
+    "message": "Bericht kopieren"
+  },
+  "briefCopied": {
+    "message": "Kopiert"
+  },
+  "briefRegenerate": {
+    "message": "Neu erstellen"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Rückfrage stellen…"
+  },
+  "briefSend": {
+    "message": "Senden"
+  },
+  "pinStack": {
+    "message": "Aufgabenkarte anpinnen"
+  },
+  "unpinStack": {
+    "message": "Aufgabenkarte lösen"
+  },
+  "deleteStack": {
+    "message": "Aufgabenkarte löschen"
+  },
+  "stackPages": {
+    "message": "$1 Seiten · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 offen"
+  },
+  "stackLess": {
+    "message": "Weniger anzeigen"
+  },
+  "stackMore": {
+    "message": "+$1 weitere"
+  },
+  "sleepStack": {
+    "message": "Weglegen"
+  },
+  "continueScene": {
+    "message": "Szene fortsetzen"
+  },
+  "notesAction": {
+    "message": "Notizen"
+  },
+  "workspaceGuideTitle": {
+    "message": "Deine Tabs, lebendig als Aufgaben"
+  },
+  "workspaceGuideText": {
+    "message": "Lege geöffnete Tabs in übersichtlichen Aufgabenkarten ab. Behalte Kontext, Notizen, Aufgaben und einen KI-Kurzbericht — und hol die ganze Szene bei Bedarf zurück."
+  },
+  "workspaceGuideAction": {
+    "message": "Offene Tabs in 1 Sekunde ordnen"
+  },
+  "workspaceGuideClassic": {
+    "message": "Zur klassischen Kurzwahl wechseln"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Benutzerdefiniert"
+  },
+  "byokInvalid": {
+    "message": "Prüfe Basis-URL, Modell und API-Schlüssel. Außerhalb von localhost ist HTTPS erforderlich."
+  },
+  "byokSaved": {
+    "message": "Nur in diesem Browser gespeichert."
+  },
+  "byokCleared": {
+    "message": "Gelöscht."
+  },
+  "briefAction": {
+    "message": "Diese Gruppe lesen"
+  },
+  "briefFollowupHeading": {
+    "message": "Rückfrage"
+  },
+  "proCloudQuota": {
+    "message": "Cloud-KI-Punkte: $1 / $2 (Bericht 10 · Gruppe 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokoll"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Der KI-Kurzbericht-Dienst ist derzeit nicht erreichbar. Prüfe deine Verbindung; wenn du einen eigenen API-Schlüssel nutzt, prüfe Schlüssel und Endpunkt."
+  },
+  "briefFillByok": {
+    "message": "Eigenen API-Schlüssel hinzufügen"
+  },
+  "briefRetry": {
+    "message": "Erneut versuchen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 Gratis-Punkte übrig"
+  },
+  "briefQuotaPack": {
+    "message": "$1 KI-Punkte übrig"
+  },
+  "briefQuotaByok": {
+    "message": "Eigener Schlüssel"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Offene Tabs dieser Karte schließen (gibt $1 MB frei)"
+  },
+  "sleepUndo": {
+    "message": "$1 Tabs weggelegt · $2 MB freigegeben"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Zur Arbeitsfläche gewechselt — oben rechts jederzeit zurück zu Klassisch."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 KI-Punkte ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Kein Pro nötig. Läuft nie ab (~500 Berichte oder 5.000 KI-Gruppierungen). Oder eigenen API-Schlüssel unten kostenlos nutzen."
+  },
+  "briefUnlockPro": {
+    "message": "Pro freischalten ($$9, 2.000 Punkte)"
+  },
+  "briefPackRestored": {
+    "message": "Cloud-KI-Guthaben wiederhergestellt ($1 Punkte übrig)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 offene Tabs in diesem Fenster ($2 neu)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 Aufgaben-Tabs in diesem Fenster offen"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Spart $1 MB · 15 s Rückgängig"
+  },
+  "organizeAndReclaim": {
+    "message": "Ordnen & weglegen"
+  },
+  "organizeOnly": {
+    "message": "Nur ordnen"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 Tabs weglegen"
+  },
+  "reopenRemaining": {
+    "message": "Übrige Seiten öffnen"
+  },
+  "briefNoBodyNotice": {
+    "message": "Diese Seiten sind geschlossen und erfordern Anmeldung oder dynamisches Laden, daher wurde kein Text gelesen (keine Punkte verbraucht)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Diese Seiten sind offen, aber der Haupttext lädt noch oder liegt in einem geschützten Frame (keine Punkte verbraucht)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Noch $1 KI-Punkte übrig (Berichte benötigen $2; $1 KI-Gruppierungen sind weiter möglich)."
+  },
+  "briefOpenAndRead": {
+    "message": "Seiten öffnen & lesen"
+  },
+  "briefTitleOnly": {
+    "message": "Nur Titel zusammenfassen"
+  },
+  "briefOpeningTabs": {
+    "message": "Seiten werden zum Lesen geöffnet…"
+  },
+  "briefWaitingTabs": {
+    "message": "Warte auf das vollständige Laden der Seiten…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 von $2 Seiten gelesen ($3 nur Titel)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Fehlende öffnen & neu lesen"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "$1 geöffnete Tabs weglegen"
+  },
+  "whatsNewStep1": {
+    "message": "1. Tabs als Karten ordnen"
+  },
+  "whatsNewStep2": {
+    "message": "2. Parken · sofort rückgängig"
+  },
+  "whatsNewStep3": {
+    "message": "3. KI-Überblick mit einem Klick"
+  },
+  "whatsNewPlayPause": {
+    "message": "Demo abspielen oder pausieren"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Kontingent & API-Key"
+  },
+  "whatsNewActionTry": {
+    "message": "Living Workspace ansehen"
+  },
+  "archiveStack": {
+    "message": "Abschließen & archivieren"
+  },
+  "restoreStack": {
+    "message": "Wiederherstellen"
+  },
+  "stackArchivedUndo": {
+    "message": "„$1“ archiviert"
+  },
+  "stackArchivedAt": {
+    "message": "Archiviert $1"
+  },
+  "archiveSummary": {
+    "message": "Archiviert · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "Nach 7 T. inaktiv archiviert · einfache Karten nach 30 T. entfernt"
+  },
+  "archiveClearAll": {
+    "message": "Archiv leeren"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Alle archivierten Karten löschen, einschließlich Notizen und KI-Briefings?"
+  },
+  "workspaceShowMore": {
+    "message": "$1 weitere anzeigen"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Schreibtisch frei"
+  },
+  "workspaceAllClearText": {
+    "message": "Alle Karten liegen unten im Archiv. Organisiere jederzeit neue Tabs."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 offene Tabs hier · nach dem Sortieren weglegen spart $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 Tabs offen — in 1 Sek. als Aufgabenkarte bündeln & KI-Briefing erstellen"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 Tabs ordnen"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassisches Speed Dial unverändert · Jederzeit wechselbar"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-Dankeschön: 2.000 unbefristete Cloud-KI-Punkte freigeschaltet (200 Berichte oder 2.000 KI-Gruppierungen)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 Sek. Rückgängig (inkl. Tabgruppen)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 KI-Punkte gratis · 4-Protokoll-BYOK kostenlos"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokal zuerst · Kein Speichern oder Training"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 Tabs ordnen (durch Weglegen $2 MB sparen)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & KI-Briefings — offene Tabs in Aufgabenkarten bündeln und Vergleichs-Briefings streamen"
+  },
+  "aiClusterAction": {
+    "message": "Mit KI sortieren"
+  },
+  "aiClusterStash": {
+    "message": "Mit KI aufteilen"
+  },
+  "aiClusterAuto": {
+    "message": "Ablage automatisch mit KI sortieren"
+  },
+  "aiClusterWorking": {
+    "message": "KI sortiert…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Domains und Titel für die KI-Gruppierung senden?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Für die semantische Gruppierung werden nur Domains, Seitentitel und vorhandene Kartennamen gesendet (1 Cloud-KI-Punkt oder kostenlos mit eigenem API-Schlüssel). URL-Parameter, Cookies und Seitentext verlassen den Browser nie und werden weder gespeichert noch zum Training genutzt."
+  },
+  "aiClusterDone": {
+    "message": "KI hat in $1 Aufgabenkarten sortiert"
+  },
+  "aiClusterFailed": {
+    "message": "KI-Gruppierung ist vorübergehend nicht verfügbar. Bitte später erneut versuchen."
+  },
+  "aiClusterContinue": {
+    "message": "Fortfahren"
   }
 }

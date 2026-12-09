@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – visuelt hurtigvalg (Speed Dial) for ny fane"
+    "message": "Tabdial – Speed Dial, fanebehandler & ny fane"
   },
   "appDesc": {
-    "message": "Hurtigvalg for ny fane: nettstedene dine i grupper og mapper, med kopi hver dag. Ikke noe sponset, ingen konto, intet abonnement."
+    "message": "Speed dial og fanebehandler: samle faner i kort, spar RAM og få AI-sammendrag med kilder. Gratis BYOK, ingen abonnement."
   },
   "actionTitle": {
     "message": "Legg til siden i Tabdial"
@@ -499,7 +499,7 @@
     "message": "Den kopien finnes ikke lenger."
   },
   "unlockPitch": {
-    "message": "Lås opp Tabdial Pro for AI-sortering, opprydding, Rom, lagrede økter, eget utseende og team, og støtt utviklingen."
+    "message": "Lås opp Tabdial Pro: 2 000 utløpsfrie sky-AI-poeng (200 sammendrag eller 2 000 AI-grupperinger), AI-sortering, opprydding, Rom, lagrede økter, gruppestiler og Team."
   },
   "unlockTerms": {
     "message": "Engangsbeløp på $$9, intet abonnement. Ikke fornøyd? Send oss en e-post innen 30 dager, så får du alle pengene tilbake."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro er låst opp"
   },
   "proUnlockedNote": {
-    "message": "Alle 6 Pro-funksjoner er aktive i denne nettleseren. Åpne dem rett nedenfor."
+    "message": "Alle Pro-funksjoner er aktive i denne nettleseren. Gå rett til hvilken som helst nedenfor."
   },
   "proActionTry": {
     "message": "Prøv gratis"
@@ -2077,22 +2077,19 @@
     "message": "Når du tillater dette, kan du også lagre og åpne faneøkter her."
   },
   "whatsNewTip": {
-    "message": "Tabdial oppdatert: Rom, opprydding, lagrede økter og utseende per gruppe."
+    "message": "Nye Living Workspace-oppgavekort og AI-sammendrag — ditt klassiske hurtigvalg er uendret."
   },
   "whatsNewOpen": {
-    "message": "Se hva som er nytt"
+    "message": "30 s forhåndsvisning"
   },
   "whatsNewTitle": {
-    "message": "Nytt i Tabdial"
+    "message": "For mange faner? Gjør dem til en levende arbeidsbenk på 1 sekund"
   },
   "whatsNewSubtitle": {
-    "message": "Alt som er gratis forblir gratis. Her er nyhetene — prøv dem med én gang:"
-  },
-  "whatsNewSort": {
-    "message": "Smartere AI-sortering — sorterer i mapper eller grupper, beholder det som passer og støtter angre"
+    "message": "100 gratis sky-AI-poeng uten innlogging · Din egen API-nøkkel gratis for alltid"
   },
   "whatsNewDone": {
-    "message": "Skjønner"
+    "message": "Bli i klassisk visning"
   },
   "sortScopeLegend": {
     "message": "Omfang"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "fra $1"
+  },
+  "viewSwitch": {
+    "message": "Startvisning"
+  },
+  "viewWorkspace": {
+    "message": "Arbeidsområde"
+  },
+  "viewClassic": {
+    "message": "Klassisk"
+  },
+  "workspaceTitle": {
+    "message": "Levende arbeidsområde"
+  },
+  "restoreAll": {
+    "message": "Gjenopprett alle"
+  },
+  "briefConsentTitle": {
+    "message": "Lage AI-sammendrag?"
+  },
+  "briefConsentText": {
+    "message": "Titler, adresser og uttrukket tekst fra sidene i dette kortet sendes for å lage sammendraget (10 sky-AI-poeng eller gratis med egen API-nøkkel). Lagres aldri og brukes ikke til trening."
+  },
+  "briefUseByok": {
+    "message": "Bruk min egen API-nøkkel"
+  },
+  "briefContinue": {
+    "message": "Fortsett"
+  },
+  "byokTitle": {
+    "message": "Sky-AI og egen API-nøkkel"
+  },
+  "byokHint": {
+    "message": "Egen API-nøkkel (valgfritt, gratis). Nøkkelen blir bare i denne nettleseren og synkroniseres eller sikkerhetskopieres aldri."
+  },
+  "byokProvider": {
+    "message": "Leverandør"
+  },
+  "byokBaseUrl": {
+    "message": "Base-URL"
+  },
+  "byokModel": {
+    "message": "Modell"
+  },
+  "byokApiKey": {
+    "message": "API-nøkkel"
+  },
+  "byokClear": {
+    "message": "Tøm"
+  },
+  "quickStash": {
+    "message": "Hurtigbunke"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organiser åpne faner i levende oppgavekort på 1 sekund"
+  },
+  "liveTabsCount": {
+    "message": "$1 åpne faner klare til å organiseres i oppgavekort"
+  },
+  "liveTabsTry": {
+    "message": "Prøv nå"
+  },
+  "collapseTabs": {
+    "message": "Organiser i kort"
+  },
+  "removePage": {
+    "message": "Fjern denne siden"
+  },
+  "stackNotePlaceholder": {
+    "message": "Et kort notat for denne oppgaven…"
+  },
+  "addStep": {
+    "message": "Legg til i kortets oppgaver"
+  },
+  "briefGenerating": {
+    "message": "Leser denne gruppen…"
+  },
+  "briefEmpty": {
+    "message": "Lag et kort sammendrag av disse sidene."
+  },
+  "briefFailed": {
+    "message": "Kunne ikke lage sammendraget."
+  },
+  "briefStop": {
+    "message": "Stopp"
+  },
+  "briefCopy": {
+    "message": "Kopier sammendrag"
+  },
+  "briefCopied": {
+    "message": "Kopiert"
+  },
+  "briefRegenerate": {
+    "message": "Lag på nytt"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Still et oppfølgingsspørsmål…"
+  },
+  "briefSend": {
+    "message": "Send"
+  },
+  "pinStack": {
+    "message": "Fest oppgavekort"
+  },
+  "unpinStack": {
+    "message": "Løsne oppgavekort"
+  },
+  "deleteStack": {
+    "message": "Slett oppgavekort"
+  },
+  "stackPages": {
+    "message": "$1 sider · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 åpne"
+  },
+  "stackLess": {
+    "message": "Vis færre"
+  },
+  "stackMore": {
+    "message": "+$1 flere"
+  },
+  "sleepStack": {
+    "message": "Legg bort"
+  },
+  "continueScene": {
+    "message": "Fortsett scene"
+  },
+  "notesAction": {
+    "message": "Notater"
+  },
+  "workspaceGuideTitle": {
+    "message": "Fanene dine, levende som oppgaver"
+  },
+  "workspaceGuideText": {
+    "message": "Samle åpne faner i ryddige oppgavekort. Behold kontekst, notater, oppgaver og AI-sammendrag — og hent hele scenen tilbake når du trenger den."
+  },
+  "workspaceGuideAction": {
+    "message": "Rydd åpne faner på 1 sekund"
+  },
+  "workspaceGuideClassic": {
+    "message": "Bytt til klassisk hurtigvalg"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Tilpasset"
+  },
+  "byokInvalid": {
+    "message": "Sjekk base-URL, modell og API-nøkkel. HTTPS kreves utenfor localhost."
+  },
+  "byokSaved": {
+    "message": "Kun lagret i denne nettleseren."
+  },
+  "byokCleared": {
+    "message": "Tømt."
+  },
+  "briefAction": {
+    "message": "Les denne gruppen"
+  },
+  "briefFollowupHeading": {
+    "message": "Oppfølging"
+  },
+  "proCloudQuota": {
+    "message": "Sky-AI-poeng: $1 / $2 (sammendrag 10 · gruppe 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokoll"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat-kompatibel (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "AI-sammendragstjenesten kan ikke nås akkurat nå. Sjekk nettverket; bruker du egen API-nøkkel, sjekk også nøkkel og endepunkt."
+  },
+  "briefFillByok": {
+    "message": "Legg til egen API-nøkkel"
+  },
+  "briefRetry": {
+    "message": "Prøv igjen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 gratis poeng igjen"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-poeng igjen"
+  },
+  "briefQuotaByok": {
+    "message": "Egen nøkkel"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Lukk åpne faner i dette kortet (frigjør $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 faner lagt i hvile · $2 MB frigjort"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Byttet til Arbeidsområde — bytt tilbake til Klassisk når som helst øverst til høyre."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-poeng ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Krever ikke Pro. Utløper aldri (~500 sammendrag eller 5 000 AI-grupperinger). Eller legg til din egen API-nøkkel gratis nedenfor."
+  },
+  "briefUnlockPro": {
+    "message": "Lås opp Pro ($$9, 2 000 poeng)"
+  },
+  "briefPackRestored": {
+    "message": "Sky-AI-saldo gjenopprettet ($1 poeng igjen)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 åpne faner i dette vinduet ($2 nye)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 oppgavefaner åpne i dette vinduet"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Frigjør $1 MB · 15 s angre"
+  },
+  "organizeAndReclaim": {
+    "message": "Rydd og legg bort"
+  },
+  "organizeOnly": {
+    "message": "Bare organiser"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Legg bort $1 faner"
+  },
+  "reopenRemaining": {
+    "message": "Åpne gjenværende sider"
+  },
+  "briefNoBodyNotice": {
+    "message": "Disse sidene er lukket og krever innlogging eller dynamisk lasting, så ingen tekst ble lest (ingen poeng brukt)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Disse sidene er åpne, men hovedteksten laster fortsatt eller ligger i en beskyttet ramme (ingen poeng brukt)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-poeng igjen (sammendrag krever $2; du kan fortsatt kjøre $1 AI-grupperinger)."
+  },
+  "briefOpenAndRead": {
+    "message": "Åpne sider og les"
+  },
+  "briefTitleOnly": {
+    "message": "Oppsummer bare titler"
+  },
+  "briefOpeningTabs": {
+    "message": "Åpner sider for å lese tekst…"
+  },
+  "briefWaitingTabs": {
+    "message": "Venter på at sidene skal bli ferdig lastet…"
+  },
+  "briefPartialCoverage": {
+    "message": "Leste $1 av $2 sider ($3 kun tittel)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Åpne manglende og les på nytt"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Legg bort $1 åpnede faner"
+  },
+  "whatsNewStep1": {
+    "message": "1. Samle faner i kort"
+  },
+  "whatsNewStep2": {
+    "message": "2. Sett i hvile · angre umiddelbart"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI-oppsummering med ett klikk"
+  },
+  "whatsNewPlayPause": {
+    "message": "Spill av eller sett demo på pause"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Kvote og API-nøkkel"
+  },
+  "whatsNewActionTry": {
+    "message": "Se Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Fullfør og arkiver"
+  },
+  "restoreStack": {
+    "message": "Gjenopprett"
+  },
+  "stackArchivedUndo": {
+    "message": "Arkiverte «$1»"
+  },
+  "stackArchivedAt": {
+    "message": "Arkivert $1"
+  },
+  "archiveSummary": {
+    "message": "Arkiv · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d inaktiv → arkiv · enkle kort fjernes etter 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Tøm arkiv"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Slette alle arkiverte kort, inkludert notater og AI-sammendrag?"
+  },
+  "workspaceShowMore": {
+    "message": "Vis $1 til"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Ryddig skrivebord"
+  },
+  "workspaceAllClearText": {
+    "message": "Alle kort ligger i arkivet nedenfor. Gjenopprett når som helst eller samle nye faner."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 åpne faner her · organiser og hvil for å frigjøre $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 faner åpne — samle dem til oppgavekort og AI-sammendrag på 1 sek"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Rydd $1 faner"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassisk visning uendret · Bytt tilbake når som helst"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-takk: 2 000 utløpsfrie sky-AI-poeng låst opp (200 sammendrag eller 2 000 AI-grupperinger)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s angre (inkl. fanegrupper)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 gratis AI-poeng · 4-protokoll BYOK gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokalt først · Aldri lagret eller trent"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organiser $1 faner (rydd bort for å frigjøre $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace og AI-sammendrag — samle åpne faner i oppgavekort og strøm kildebelagte oversikter"
+  },
+  "aiClusterAction": {
+    "message": "Organiser med AI"
+  },
+  "aiClusterStash": {
+    "message": "Del opp med AI"
+  },
+  "aiClusterAuto": {
+    "message": "Klassifiser hurtiglager automatisk med AI"
+  },
+  "aiClusterWorking": {
+    "message": "Organiserer med AI…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Sende domener og titler for AI-gruppering?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Bare domener, sidetitler og eksisterende kortnavn sendes for semantisk gruppering (1 sky-AI-poeng eller gratis med egen API-nøkkel). URL-parametere, informasjonskapsler og sidetekst forlater aldri nettleseren."
+  },
+  "aiClusterDone": {
+    "message": "AI organiserte i $1 oppgavekort"
+  },
+  "aiClusterFailed": {
+    "message": "AI-gruppering er midlertidig utilgjengelig. Prøv igjen senere."
+  },
+  "aiClusterContinue": {
+    "message": "Fortsett"
   }
 }

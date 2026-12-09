@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – szybkie wybieranie i wizualne zakładki w nowej karcie"
+    "message": "Tabdial – Szybkie wybieranie i menedżer kart"
   },
   "appDesc": {
-    "message": "Szybkie wybieranie w nowej karcie: Twoje strony w grupach i folderach, kopia co dzień. Bez sponsorów, konta i abonamentu."
+    "message": "Szybkie wybieranie i menedżer kart: grupuj karty, oszczędzaj RAM i twórz podsumowania AI ze źródłami. BYOK gratis, bez abonamentu."
   },
   "actionTitle": {
     "message": "Dodaj tę stronę do Tabdial"
@@ -511,7 +511,7 @@
     "message": "Ta kopia nie jest już dostępna."
   },
   "unlockPitch": {
-    "message": "Odblokuj Tabdial Pro dla sortowania AI, czyszczenia biblioteki, Przestrzeni, zapisanych sesji, własnego wyglądu i zespołów oraz wesprzyj rozwój."
+    "message": "Odblokuj Tabdial Pro: 2 000 bezterminowych kredytów AI w chmurze (200 podsumowań lub 2 000 grupowań AI), sortowanie AI, czyszczenie biblioteki, Przestrzenie, zapisane sesje, wyglądy grup i Zespoły."
   },
   "unlockTerms": {
     "message": "Jednorazowo $$9, bez abonamentu. Nie jesteś zadowolony? Napisz do nas w ciągu 30 dni, a zwrócimy całą kwotę."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro jest odblokowany"
   },
   "proUnlockedNote": {
-    "message": "Wszystkie 6 funkcji Pro działa w tej przeglądarce. Przejdź do nich poniżej."
+    "message": "Wszystkie funkcje Pro są aktywne w tej przeglądarce. Przejdź do dowolnej poniżej."
   },
   "proActionTry": {
     "message": "Wypróbuj"
@@ -2104,22 +2104,19 @@
     "message": "Po zezwoleniu możesz tu też zapisywać i otwierać sesje kart."
   },
   "whatsNewTip": {
-    "message": "Aktualizacja Tabdial: Przestrzenie, czyszczenie biblioteki, zapisane sesje i wygląd grup."
+    "message": "Nowe karty Living Workspace i podsumowania AI — Twój klasyczny ekran pozostaje bez zmian."
   },
   "whatsNewOpen": {
-    "message": "Zobacz nowości"
+    "message": "Podgląd 30 s"
   },
   "whatsNewTitle": {
-    "message": "Nowości w Tabdial"
+    "message": "Za dużo kart? Zamień je w żywe biurko w 1 sekundę"
   },
   "whatsNewSubtitle": {
-    "message": "Wszystko, co darmowe, pozostaje darmowe. Oto nowości — wypróbuj od razu:"
-  },
-  "whatsNewSort": {
-    "message": "Mądrzejsze sortowanie AI — porządkuje w foldery lub grupy, zachowuje pasujące i pozwala cofnąć"
+    "message": "100 darmowych kredytów AI w chmurze bez logowania · Własny klucz API na zawsze za darmo"
   },
   "whatsNewDone": {
-    "message": "Rozumiem"
+    "message": "Zostań przy klasycznym widoku"
   },
   "sortScopeLegend": {
     "message": "Zakres"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "z $1"
+  },
+  "viewSwitch": {
+    "message": "Widok główny"
+  },
+  "viewWorkspace": {
+    "message": "Przestrzeń robocza"
+  },
+  "viewClassic": {
+    "message": "Klasyczny"
+  },
+  "workspaceTitle": {
+    "message": "Żywa przestrzeń robocza"
+  },
+  "restoreAll": {
+    "message": "Przywróć wszystko"
+  },
+  "briefConsentTitle": {
+    "message": "Wygenerować podsumowanie AI?"
+  },
+  "briefConsentText": {
+    "message": "Tytuły, adresy i wyodrębniony tekst stron z tej karty są wysyłane w celu wygenerowania podsumowania (10 kredytów AI w chmurze lub za darmo z własnym kluczem API). Dane nie są zapisywane ani używane do trenowania."
+  },
+  "briefUseByok": {
+    "message": "Użyj własnego klucza API"
+  },
+  "briefContinue": {
+    "message": "Kontynuuj"
+  },
+  "byokTitle": {
+    "message": "Chmurowe AI i własny klucz API"
+  },
+  "byokHint": {
+    "message": "Własny klucz API (opcjonalnie, bezpłatnie). Klucz zostaje wyłącznie w tej przeglądarce i nigdy nie jest synchronizowany ani zapisywany w kopiach zapasowych."
+  },
+  "byokProvider": {
+    "message": "Dostawca"
+  },
+  "byokBaseUrl": {
+    "message": "Bazowy URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "Klucz API"
+  },
+  "byokClear": {
+    "message": "Wyczyść"
+  },
+  "quickStash": {
+    "message": "Szybki schowek"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Uporządkuj otwarte karty w żywe karty zadań w 1 sekundę"
+  },
+  "liveTabsCount": {
+    "message": "$1 otwartych kart gotowych do uporządkowania w karty zadań"
+  },
+  "liveTabsTry": {
+    "message": "Wypróbuj teraz"
+  },
+  "collapseTabs": {
+    "message": "Uporządkuj w karty"
+  },
+  "removePage": {
+    "message": "Usuń tę stronę"
+  },
+  "stackNotePlaceholder": {
+    "message": "Krótka notatka do tego zadania…"
+  },
+  "addStep": {
+    "message": "Dodaj do zadań tej karty"
+  },
+  "briefGenerating": {
+    "message": "Czytanie tej grupy…"
+  },
+  "briefEmpty": {
+    "message": "Wygeneruj zwięzłe podsumowanie tych stron."
+  },
+  "briefFailed": {
+    "message": "Nie udało się wygenerować podsumowania."
+  },
+  "briefStop": {
+    "message": "Zatrzymaj"
+  },
+  "briefCopy": {
+    "message": "Kopiuj podsumowanie"
+  },
+  "briefCopied": {
+    "message": "Skopiowano"
+  },
+  "briefRegenerate": {
+    "message": "Wygeneruj ponownie"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Zadaj kolejne pytanie…"
+  },
+  "briefSend": {
+    "message": "Wyślij"
+  },
+  "pinStack": {
+    "message": "Przypnij kartę zadania"
+  },
+  "unpinStack": {
+    "message": "Odepnij kartę zadania"
+  },
+  "deleteStack": {
+    "message": "Usuń kartę zadania"
+  },
+  "stackPages": {
+    "message": "$1 stron · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 otwarte"
+  },
+  "stackLess": {
+    "message": "Pokaż mniej"
+  },
+  "stackMore": {
+    "message": "+$1 więcej"
+  },
+  "sleepStack": {
+    "message": "Schowaj"
+  },
+  "continueScene": {
+    "message": "Wznów scenę"
+  },
+  "notesAction": {
+    "message": "Notatki"
+  },
+  "workspaceGuideTitle": {
+    "message": "Twoje karty jako żywe zadania"
+  },
+  "workspaceGuideText": {
+    "message": "Schowaj otwarte karty do przejrzystych kart zadań. Zachowaj ich kontekst, notatki, zadania i podsumowanie AI — a potem przywróć całą scenę jednym kliknięciem."
+  },
+  "workspaceGuideAction": {
+    "message": "Uporządkuj otwarte karty w 1 sekundę"
+  },
+  "workspaceGuideClassic": {
+    "message": "Przełącz na klasyczne szybkie wybieranie"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Własny"
+  },
+  "byokInvalid": {
+    "message": "Sprawdź bazowy URL, model i klucz API. Poza localhost wymagany jest HTTPS."
+  },
+  "byokSaved": {
+    "message": "Zapisano tylko w tej przeglądarce."
+  },
+  "byokCleared": {
+    "message": "Wyczyszczono."
+  },
+  "briefAction": {
+    "message": "Przeczytaj tę grupę"
+  },
+  "briefFollowupHeading": {
+    "message": "Dalsze pytanie"
+  },
+  "proCloudQuota": {
+    "message": "Kredyty AI w chmurze: $1 / $2 (podsumowanie 10 · grupa 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokół"
+  },
+  "byokProtocol_openai": {
+    "message": "Zgodny z OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Usługa podsumowań AI jest teraz niedostępna. Sprawdź sieć; jeśli używasz własnego klucza API, sprawdź też klucz i punkt końcowy."
+  },
+  "briefFillByok": {
+    "message": "Dodaj własny klucz API"
+  },
+  "briefRetry": {
+    "message": "Ponów"
+  },
+  "briefQuotaFree": {
+    "message": "Pozostało $1 darmowych kredytów"
+  },
+  "briefQuotaPack": {
+    "message": "Pozostało $1 kredytów AI"
+  },
+  "briefQuotaByok": {
+    "message": "Własny klucz"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Zamknij otwarte karty z tej karty (zwalnia $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Uśpiono $1 kart · zwolniono $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Przełączono na Przestrzeń roboczą — w każdej chwili wrócisz do Klasycznego w prawym górnym rogu."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 kredytów AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Nie wymaga Pro. Bez terminu ważności (~500 podsumowań lub 5 000 grupowań AI). Możesz też dodać własny klucz API poniżej za darmo."
+  },
+  "briefUnlockPro": {
+    "message": "Odblokuj Pro ($$9, 2 000 kredytów)"
+  },
+  "briefPackRestored": {
+    "message": "Przywrócono saldo AI w chmurze (pozostało $1 kredytów)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 otwartych kart w tym oknie ($2 nowych)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 otwartych kart zadań w tym oknie"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Zwalnia $1 MB · 15 s na cofnięcie"
+  },
+  "organizeAndReclaim": {
+    "message": "Uporządkuj i schowaj"
+  },
+  "organizeOnly": {
+    "message": "Tylko uporządkuj"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Schowaj $1 kart"
+  },
+  "reopenRemaining": {
+    "message": "Otwórz pozostałe strony"
+  },
+  "briefNoBodyNotice": {
+    "message": "Te strony są zamknięte i wymagają logowania lub dynamicznego ładowania, więc nie odczytano treści (nie zużyto kredytów)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Te strony są otwarte, ale główna treść nadal się ładuje lub znajduje się w chronionej ramce (nie zużyto kredytów)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Pozostało $1 kredytów AI (podsumowanie wymaga $2; nadal możesz wykonać $1 grupowań AI)."
+  },
+  "briefOpenAndRead": {
+    "message": "Otwórz strony i przeczytaj"
+  },
+  "briefTitleOnly": {
+    "message": "Podsumuj tylko tytuły"
+  },
+  "briefOpeningTabs": {
+    "message": "Otwieranie stron w celu odczytu treści…"
+  },
+  "briefWaitingTabs": {
+    "message": "Oczekiwanie na załadowanie stron…"
+  },
+  "briefPartialCoverage": {
+    "message": "Odczytano $1 z $2 stron ($3 tylko tytuły)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Otwórz brakujące i odczytaj ponownie"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Schowaj $1 otwartych kart"
+  },
+  "whatsNewStep1": {
+    "message": "1. Zmień karty w zadania"
+  },
+  "whatsNewStep2": {
+    "message": "2. Uśpij · natychmiastowe cofnięcie"
+  },
+  "whatsNewStep3": {
+    "message": "3. Podsumowanie AI jednym kliknięciem"
+  },
+  "whatsNewPlayPause": {
+    "message": "Odtwórz lub wstrzymaj demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Limit i klucz API"
+  },
+  "whatsNewActionTry": {
+    "message": "Zobacz Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Zakończ i zarchiwizuj"
+  },
+  "restoreStack": {
+    "message": "Przywróć"
+  },
+  "stackArchivedUndo": {
+    "message": "Zarchiwizowano „$1”"
+  },
+  "stackArchivedAt": {
+    "message": "W archiwum · $1"
+  },
+  "archiveSummary": {
+    "message": "Archiwum · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 dni bez ruchu → archiwum · zwykłe znikają po 30 dniach"
+  },
+  "archiveClearAll": {
+    "message": "Wyczyść archiwum"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Usunąć wszystkie zarchiwizowane karty, łącznie z notatkami i podsumowaniami AI?"
+  },
+  "workspaceShowMore": {
+    "message": "Pokaż jeszcze $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Czyste biurko"
+  },
+  "workspaceAllClearText": {
+    "message": "Wszystkie karty są w archiwum poniżej. W każdej chwili przywróć lub uporządkuj nowe."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 otwartych kart · uporządkuj i uśpij, aby zwolnić $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "Otwarte karty: $1 — uporządkuj w kartę zadania i skrót AI w 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Uporządkuj $1 kart"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klasyczna siatka bez zmian · Przełącz w każdej chwili"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Prezent Pro: odblokowano 2 000 bezterminowych kredytów AI w chmurze (200 podsumowań lub 2 000 grupowań AI)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Cofanie przez 15 s (z grupami kart)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 darmowych kredytów AI · BYOK (4 protokoły) za darmo"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokalnie · Bez zapisu treści i trenowania"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Uporządkuj $1 kart (zwinięcie zwolni $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace i skróty AI — zbieraj otwarte karty w zadania i generuj tabele ze źródłami"
+  },
+  "aiClusterAction": {
+    "message": "Uporządkuj z AI"
+  },
+  "aiClusterStash": {
+    "message": "Podziel z AI"
+  },
+  "aiClusterAuto": {
+    "message": "Automatycznie klasyfikuj schowek przez AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI porządkuje…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Wysłać domeny i tytuły kart do grupowania AI?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Do grupowania semantycznego wysyłane są wyłącznie domeny, tytuły stron i nazwy istniejących kart (1 kredyt AI w chmurze lub za darmo z własnym kluczem API). Parametry URL, pliki cookie i treść stron nigdy nie opuszczają przeglądarki."
+  },
+  "aiClusterDone": {
+    "message": "AI utworzyło $1 kart zadań"
+  },
+  "aiClusterFailed": {
+    "message": "Grupowanie AI jest tymczasowo niedostępne. Spróbuj ponownie."
+  },
+  "aiClusterContinue": {
+    "message": "Kontynuuj"
   }
 }

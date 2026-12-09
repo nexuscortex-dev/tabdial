@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – الاتصال السريع المرئي لعلامة التبويب الجديدة"
+    "message": "Tabdial – طلب سريع ومدير تبويبات وتبويب جديد"
   },
   "appDesc": {
-    "message": "اتصال سريع لعلامة التبويب الجديدة: مواقعك في مجموعات ومجلدات، مع نسخة احتياطية يومية. بلا محتوى مموّل ولا حساب ولا اشتراك."
+    "message": "طلب سريع ومدير تبويبات للتبويب الجديد: نظّم التبويبات ووفّر الذاكرة واحصل على ملخصات AI موثقة. مفتاحك مجاني، بلا اشتراك."
   },
   "actionTitle": {
     "message": "إضافة هذه الصفحة إلى Tabdial"
@@ -535,7 +535,7 @@
     "message": "لم تعد هذه النسخة متاحة."
   },
   "unlockPitch": {
-    "message": "افتح Tabdial Pro للاستفادة من الترتيب بالذكاء الاصطناعي وتنظيف المكتبة والمساحات والجلسات المحفوظة والمظهر المخصص والفرق ودعم التطوير."
+    "message": "افتح Tabdial Pro للحصول على 2,000 نقطة AI سحابية بلا انتهاء صلاحية (200 ملخص أو 2,000 تجميع ذكي)، والترتيب الذكي وتنظيف المكتبة والمساحات والجلسات المحفوظة والمظاهر والفرق."
   },
   "unlockTerms": {
     "message": "$$9 مرة واحدة، بلا اشتراك. لست راضيًا؟ راسلنا خلال 30 يومًا لاسترداد المبلغ كاملًا."
@@ -2128,7 +2128,7 @@
     "message": "تم فتح Tabdial Pro"
   },
   "proUnlockedNote": {
-    "message": "جميع ميزات Pro الست نشطة في هذا المتصفح. انتقل مباشرة إلى أي منها أدناه."
+    "message": "جميع ميزات Pro مفعّلة في هذا المتصفح. انتقل مباشرةً إلى أي منها أدناه."
   },
   "proActionTry": {
     "message": "جرّب مجانًا"
@@ -2158,22 +2158,19 @@
     "message": "بعد السماح، يمكنك أيضًا حفظ جلسات التبويبات وإعادة فتحها من هنا."
   },
   "whatsNewTip": {
-    "message": "تحديث Tabdial: المساحات، تنظيف المكتبة، الجلسات المحفوظة، والمظهر المخصص لكل مجموعة."
+    "message": "بطاقات مساحة العمل الحية وملخصات الذكاء الاصطناعي — شبكتك الكلاسيكية كما هي تماماً."
   },
   "whatsNewOpen": {
-    "message": "عرض الجديد"
+    "message": "معاينة 30 ث"
   },
   "whatsNewTitle": {
-    "message": "الجديد في Tabdial"
+    "message": "تبويبات كثيرة؟ حوّلها إلى مكتب عمل حي في ثانية واحدة"
   },
   "whatsNewSubtitle": {
-    "message": "كل ما هو مجاني يبقى مجانيًا. إليك الجديد — جرّبه أو عاينه الآن:"
-  },
-  "whatsNewSort": {
-    "message": "ترتيب أذكى بالذكاء الاصطناعي — يرتب في مجلدات أو مجموعات ويحافظ على المواقع المناسبة مع دعم التراجع"
+    "message": "100 نقطة AI سحابية مجاناً بلا تسجيل · مفتاح API الخاص بك مجاني للأبد"
   },
   "whatsNewDone": {
-    "message": "حسناً"
+    "message": "البقاء على الوضع الكلاسيكي"
   },
   "sortScopeLegend": {
     "message": "النطاق"
@@ -2204,5 +2201,398 @@
   },
   "sortFromGroup": {
     "message": "من $1"
+  },
+  "viewSwitch": {
+    "message": "عرض الصفحة الرئيسية"
+  },
+  "viewWorkspace": {
+    "message": "مساحة العمل"
+  },
+  "viewClassic": {
+    "message": "كلاسيكي"
+  },
+  "workspaceTitle": {
+    "message": "مساحة العمل الحية"
+  },
+  "restoreAll": {
+    "message": "استعادة الكل"
+  },
+  "briefConsentTitle": {
+    "message": "إنشاء ملخص بالذكاء الاصطناعي؟"
+  },
+  "briefConsentText": {
+    "message": "يتم إرسال عناوين وروابط والنص المستخرج لصفحات هذه البطاقة لإنشاء الملخص (10 نقاط سحابية أو مجاناً بمفتاح API الخاص بك). لا تُحفظ ولا تُستخدم للتدريب."
+  },
+  "briefUseByok": {
+    "message": "استخدام مفتاح API الخاص بي"
+  },
+  "briefContinue": {
+    "message": "متابعة"
+  },
+  "byokTitle": {
+    "message": "الذكاء الاصطناعي السحابي ومفتاح API الخاص بك"
+  },
+  "byokHint": {
+    "message": "مفتاح API الخاص بك (اختياري ومجاني). يبقى مفتاحك في هذا المتصفح فقط ولا تتم مزامنته أو تضمينه في النسخ الاحتياطية أبدًا."
+  },
+  "byokProvider": {
+    "message": "المزوّد"
+  },
+  "byokBaseUrl": {
+    "message": "عنوان URL الأساسي"
+  },
+  "byokModel": {
+    "message": "النموذج"
+  },
+  "byokApiKey": {
+    "message": "مفتاح API"
+  },
+  "byokClear": {
+    "message": "مسح"
+  },
+  "quickStash": {
+    "message": "حفظ سريع"
+  },
+  "liveTabsIntro": {
+    "message": "✦ نظّم علامات التبويب المفتوحة في بطاقات مهام حية خلال ثانية واحدة"
+  },
+  "liveTabsCount": {
+    "message": "$1 من علامات التبويب المفتوحة جاهزة للتنظيم في بطاقات مهام"
+  },
+  "liveTabsTry": {
+    "message": "جرّبه الآن"
+  },
+  "collapseTabs": {
+    "message": "تنظيم في بطاقات"
+  },
+  "removePage": {
+    "message": "إزالة هذه الصفحة"
+  },
+  "stackNotePlaceholder": {
+    "message": "ملاحظة سريعة لهذه المهمة…"
+  },
+  "addStep": {
+    "message": "إضافة إلى مهام هذه البطاقة"
+  },
+  "briefGenerating": {
+    "message": "جارٍ قراءة هذه المجموعة…"
+  },
+  "briefEmpty": {
+    "message": "أنشئ ملخصًا موجزًا لهذه الصفحات."
+  },
+  "briefFailed": {
+    "message": "تعذّر إنشاء الملخص."
+  },
+  "briefStop": {
+    "message": "إيقاف"
+  },
+  "briefCopy": {
+    "message": "نسخ الملخص"
+  },
+  "briefCopied": {
+    "message": "تم النسخ"
+  },
+  "briefRegenerate": {
+    "message": "إعادة الإنشاء"
+  },
+  "briefFollowPlaceholder": {
+    "message": "اطرح سؤال متابعة…"
+  },
+  "briefSend": {
+    "message": "إرسال"
+  },
+  "pinStack": {
+    "message": "تثبيت بطاقة المهمة"
+  },
+  "unpinStack": {
+    "message": "إلغاء تثبيت البطاقة"
+  },
+  "deleteStack": {
+    "message": "حذف بطاقة المهمة"
+  },
+  "stackPages": {
+    "message": "$1 صفحات · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 مفتوحة"
+  },
+  "stackLess": {
+    "message": "عرض أقل"
+  },
+  "stackMore": {
+    "message": "+$1 إضافية"
+  },
+  "sleepStack": {
+    "message": "طيّ وإخفاء"
+  },
+  "continueScene": {
+    "message": "استئناف المشهد"
+  },
+  "notesAction": {
+    "message": "الملاحظات"
+  },
+  "workspaceGuideTitle": {
+    "message": "علامات تبويبك، حيّة كمهام"
+  },
+  "workspaceGuideText": {
+    "message": "اطوِ علامات التبويب المفتوحة في بطاقات مهام أنيقة. احتفظ بسياقها وملاحظاتها ومهامها وملخص AI — ثم استعد المشهد كاملًا متى احتجت إليه."
+  },
+  "workspaceGuideAction": {
+    "message": "تنظيم تبويباتي المفتوحة في ثانية واحدة"
+  },
+  "workspaceGuideClassic": {
+    "message": "التبديل إلى الطلب السريع الكلاسيكي"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "مخصّص"
+  },
+  "byokInvalid": {
+    "message": "تحقق من عنوان URL الأساسي والنموذج ومفتاح API. يلزم HTTPS خارج localhost."
+  },
+  "byokSaved": {
+    "message": "حُفظ في هذا المتصفح فقط."
+  },
+  "byokCleared": {
+    "message": "تم المسح."
+  },
+  "briefAction": {
+    "message": "قراءة هذه المجموعة"
+  },
+  "briefFollowupHeading": {
+    "message": "متابعة"
+  },
+  "proCloudQuota": {
+    "message": "رصيد الذكاء الاصطناعي السحابي: $1 / $2 (ملخص 10 · تجميع 1)"
+  },
+  "byokProtocol": {
+    "message": "البروتوكول"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat متوافق (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "تعذّر الاتصال بخدمة ملخصات الذكاء الاصطناعي حاليًا. تحقق من الشبكة؛ وإذا كنت تستخدم مفتاحك الخاص فتحقق من المفتاح ونقطة النهاية."
+  },
+  "briefFillByok": {
+    "message": "إضافة مفتاح API الخاص بك"
+  },
+  "briefRetry": {
+    "message": "إعادة المحاولة"
+  },
+  "briefQuotaFree": {
+    "message": "متبقي $1 نقطة مجانية"
+  },
+  "briefQuotaPack": {
+    "message": "متبقي $1 نقطة AI"
+  },
+  "briefQuotaByok": {
+    "message": "مفتاحك الخاص"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "إغلاق علامات التبويب المفتوحة في هذه البطاقة (يوفر $1 ميجابايت)"
+  },
+  "sleepUndo": {
+    "message": "تم طي $1 تبويب · تحرير $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "تم التبديل إلى مساحة العمل — يمكنك العودة إلى الوضع الكلاسيكي في أي وقت من الأعلى."
+  },
+  "buyBriefPack": {
+    "message": "+5,000 نقطة AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "لا يتطلب Pro. لا تنتهي صلاحيتها (~500 ملخص أو 5,000 تجميع ذكي). أو أضف مفتاح API الخاص بك أدناه مجاناً."
+  },
+  "briefUnlockPro": {
+    "message": "فتح Pro ($$9، 2,000 نقطة)"
+  },
+  "briefPackRestored": {
+    "message": "تمت استعادة رصيد الذكاء الاصطناعي السحابي (متبقي $1 نقطة)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 علامة تبويب مفتوحة في هذه النافذة ($2 جديدة)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 علامة تبويب مهام مفتوحة في هذه النافذة"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "يوفر $1 م.ب · تراجع خلال 15 ثانية"
+  },
+  "organizeAndReclaim": {
+    "message": "تنظيم وطي التبويبات"
+  },
+  "organizeOnly": {
+    "message": "تنظيم فقط"
+  },
+  "reclaimTrackedTabs": {
+    "message": "طي $1 علامة تبويب"
+  },
+  "reopenRemaining": {
+    "message": "فتح الصفحات المتبقية"
+  },
+  "briefNoBodyNotice": {
+    "message": "هذه الصفحات مغلقة وتتطلب تسجيل الدخول أو التحميل الديناميكي، لذا لم يُقرأ أي نص (لم تُخصم نقاط)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "هذه الصفحات مفتوحة لكن النص الرئيسي لا يزال قيد التحميل أو داخل إطار محمي (لم تُخصم نقاط)."
+  },
+  "briefInsufficientCredits": {
+    "message": "متبقي $1 نقطة AI (الملخص يحتاج $2؛ لا يزال بإمكانك تشغيل $1 تجميعات ذكية)."
+  },
+  "briefOpenAndRead": {
+    "message": "فتح الصفحات وقراءة النص"
+  },
+  "briefTitleOnly": {
+    "message": "تلخيص العناوين فقط"
+  },
+  "briefOpeningTabs": {
+    "message": "جارٍ فتح الصفحات لقراءة النص الكامل…"
+  },
+  "briefWaitingTabs": {
+    "message": "في انتظار اكتمال تحميل الصفحات…"
+  },
+  "briefPartialCoverage": {
+    "message": "تمت قراءة $1 من $2 صفحات ($3 بالعنوان فقط)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "فتح الصفحات الناقصة وإعادة القراءة"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "طي $1 علامة تبويب مفتوحة"
+  },
+  "whatsNewStep1": {
+    "message": "1. نظّم التبويبات في بطاقات"
+  },
+  "whatsNewStep2": {
+    "message": "2. وضع السكون · تراجع فوري"
+  },
+  "whatsNewStep3": {
+    "message": "3. ملخص ذكاء اصطناعي بنقرة واحدة"
+  },
+  "whatsNewPlayPause": {
+    "message": "تشغيل أو إيقاف العرض مؤقتًا"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "الرصيد ومفتاح API"
+  },
+  "whatsNewActionTry": {
+    "message": "استكشاف مساحة العمل الحية"
+  },
+  "archiveStack": {
+    "message": "إتمام وأرشفة"
+  },
+  "restoreStack": {
+    "message": "استعادة إلى السطح"
+  },
+  "stackArchivedUndo": {
+    "message": "تمت أرشفة «$1»"
+  },
+  "stackArchivedAt": {
+    "message": "مؤرشفة $1"
+  },
+  "archiveSummary": {
+    "message": "الأرشيف · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "أرشفة تلقائية بعد 7 أيام · حذف البطاقات العادية بعد 30 يوماً"
+  },
+  "archiveClearAll": {
+    "message": "مسح الأرشيف"
+  },
+  "confirmArchiveClearAll": {
+    "message": "هل تريد حذف كل البطاقات المؤرشفة، بما فيها الملاحظات وملخصات الذكاء الاصطناعي؟"
+  },
+  "workspaceShowMore": {
+    "message": "عرض $1 إضافية"
+  },
+  "workspaceAllClearTitle": {
+    "message": "مساحة العمل صافية"
+  },
+  "workspaceAllClearText": {
+    "message": "جميع البطاقات محفوظة في الأرشيف أدناه ويمكنك استعادتها أو تنظيم تبويبات جديدة في أي وقت."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 تبويب مفتوح هنا · نظّمها ثم اطوها لتحرير $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 علامات تبويب مفتوحة — اجمعها في بطاقة مهمة وملخص ذكي خلال ثانية"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "تنظيم $1 تبويبات"
+  },
+  "whatsNewKeepClassic": {
+    "message": "الشبكة الكلاسيكية دون تغيير · بدّل متى شئت"
+  },
+  "whatsNewProGift": {
+    "message": "✦ هدية لمشتركي Pro: تم فتح 2,000 نقطة AI سحابية بلا انتهاء صلاحية (200 ملخص أو 2,000 تجميع ذكي)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ تراجع خلال 15 ث (مع مجموعات التبويب)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 نقطة AI مجانية · BYOK مجاني (4 بروتوكولات)"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 محلي أولاً · لا يُحفظ النص ولا يُدرَّب عليه"
+  },
+  "whatsNewActionOrganize": {
+    "message": "نظّم $1 علامة تبويب الآن (اطوها لتحرير $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "مساحة العمل الحية وملخصات الذكاء الاصطناعي — اجمع التبويبات المفتوحة في بطاقات مهام وأنشئ جداول موثقة"
+  },
+  "aiClusterAction": {
+    "message": "تنظيم بالذكاء الاصطناعي"
+  },
+  "aiClusterStash": {
+    "message": "تقسيم بالذكاء الاصطناعي"
+  },
+  "aiClusterAuto": {
+    "message": "تصنيف الحفظ السريع تلقائيًا بالذكاء الاصطناعي"
+  },
+  "aiClusterWorking": {
+    "message": "جارٍ التنظيم بالذكاء الاصطناعي…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "إرسال نطاقات وعناوين التبويبات للتصنيف بالذكاء الاصطناعي؟"
+  },
+  "aiClusterConsentBody": {
+    "message": "يتم إرسال النطاقات وعناوين الصفحات وأسماء البطاقات الحالية فقط للتجميع الدلالي (نقطة سحابية واحدة أو مجاناً بمفتاح API الخاص بك). لا تغادر معاملات الروابط أو ملفات الارتباط أو محتوى الصفحات متصفحك أبداً ولا تُحفظ أو تُستخدم للتدريب."
+  },
+  "aiClusterDone": {
+    "message": "رتّب الذكاء الاصطناعي $1 بطاقات مهام"
+  },
+  "aiClusterFailed": {
+    "message": "التصنيف بالذكاء الاصطناعي غير متاح مؤقتًا. يرجى المحاولة لاحقًا."
+  },
+  "aiClusterContinue": {
+    "message": "متابعة"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – สปีดไดอัลแบบภาพสำหรับแท็บใหม่"
+    "message": "Tabdial – สปีดไดอัลและตัวจัดการแท็บ"
   },
   "appDesc": {
-    "message": "สปีดไดอัลสำหรับแท็บใหม่: เว็บไซต์ของคุณจัดเป็นกลุ่มและโฟลเดอร์ สำรองทุกวัน ไม่มีโฆษณาแฝง ไม่ต้องมีบัญชี ไม่มีการสมัครสมาชิก"
+    "message": "สปีดไดอัลและตัวจัดการแท็บ: จัดกลุ่มแท็บเป็นการ์ดงาน ประหยัด RAM พร้อมสรุป AI มีแหล่งอ้างอิง ใช้คีย์เองฟรี ไม่มีรายเดือน"
   },
   "actionTitle": {
     "message": "เพิ่มหน้านี้ลงใน Tabdial"
@@ -499,7 +499,7 @@
     "message": "สำเนานั้นไม่มีแล้ว"
   },
   "unlockPitch": {
-    "message": "ปลดล็อก Tabdial Pro เพื่อใช้การจัดเรียงด้วย AI, ล้างคลังเว็บไซต์, สเปซ, เซสชันที่บันทึกไว้, รูปแบบเฉพาะกลุ่ม และทีม พร้อมสนับสนุนการพัฒนา"
+    "message": "ปลดล็อก Tabdial Pro: 2,000 เครดิต AI คลาวด์ไม่มีวันหมดอายุ (200 สรุป หรือจัดกลุ่ม AI 2,000 ครั้ง), AI จัดระเบียบ, ล้างคลัง, พื้นที่ทำงาน, เซสชันที่บันทึก, ธีมกลุ่ม และทีม"
   },
   "unlockTerms": {
     "message": "จ่ายครั้งเดียว $$9 ไม่มีการสมัครสมาชิก ไม่พอใจใช่ไหม อีเมลหาเราภายใน 30 วันเพื่อรับเงินคืนเต็มจำนวน"
@@ -2047,7 +2047,7 @@
     "message": "ปลดล็อก Tabdial Pro แล้ว"
   },
   "proUnlockedNote": {
-    "message": "เปิดใช้งานฟีเจอร์ Pro ทั้ง 6 อย่างในเบราว์เซอร์นี้แล้ว กดเปิดใช้งานด้านล่างได้เลย"
+    "message": "ฟีเจอร์ Pro ทั้งหมดเปิดใช้งานในเบราว์เซอร์นี้แล้ว เลือกเปิดได้จากด้านล่างทันที"
   },
   "proActionTry": {
     "message": "ลองใช้ฟรี"
@@ -2077,22 +2077,19 @@
     "message": "เมื่ออนุญาตแล้ว คุณยังสามารถบันทึกและเปิดเซสชันแท็บซ้ำได้ที่นี่"
   },
   "whatsNewTip": {
-    "message": "อัปเดต Tabdial แล้ว: เพิ่มสเปซ, ล้างคลังเว็บไซต์, เซสชันที่บันทึกไว้ และรูปแบบเฉพาะกลุ่ม"
+    "message": "ใหม่ การ์ดงาน Living Workspace และสรุป AI — หน้าปัดด่วนแบบคลาสสิกของคุณยังเหมือนเดิมทุกประการ"
   },
   "whatsNewOpen": {
-    "message": "ดูฟีเจอร์ใหม่"
+    "message": "ดูตัวอย่าง 30 วิ"
   },
   "whatsNewTitle": {
-    "message": "มีอะไรใหม่ใน Tabdial"
+    "message": "เปิดแท็บเยอะแค่ไหน ก็รวบเป็นโต๊ะทำงานมีชีวิตใน 1 วินาที"
   },
   "whatsNewSubtitle": {
-    "message": "ฟีเจอร์ฟรีเดิมยังคงใช้ฟรีทั้งหมด นี่คือสิ่งใหม่ที่ลองใช้ได้ทันที:"
-  },
-  "whatsNewSort": {
-    "message": "AI จัดเรียงฉลาดขึ้น — จัดลงโฟลเดอร์หรือกลุ่ม คงเว็บที่อยู่ถูกที่ไว้ และเลิกทำได้"
+    "message": "ฟรี 100 เครดิต AI คลาวด์ไม่ต้องลงชื่อเข้าใช้ · ใช้คีย์ API ของคุณเองฟรีตลอดไป"
   },
   "whatsNewDone": {
-    "message": "รับทราบ"
+    "message": "อยู่หน้าคลาสสิกต่อ"
   },
   "sortScopeLegend": {
     "message": "ขอบเขต"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "จาก $1"
+  },
+  "viewSwitch": {
+    "message": "มุมมองหน้าแรก"
+  },
+  "viewWorkspace": {
+    "message": "พื้นที่ทำงาน"
+  },
+  "viewClassic": {
+    "message": "คลาสสิก"
+  },
+  "workspaceTitle": {
+    "message": "พื้นที่ทำงานแบบมีชีวิต"
+  },
+  "restoreAll": {
+    "message": "กู้คืนทั้งหมด"
+  },
+  "briefConsentTitle": {
+    "message": "สร้างสรุปด้วย AI หรือไม่?"
+  },
+  "briefConsentText": {
+    "message": "ส่งชื่อหน้า ลิงก์ และข้อความที่ดึงได้ของการ์ดนี้เพื่อสร้างบทสรุป (ใช้ 10 เครดิตคลาวด์ หรือฟรีด้วยคีย์ API ของคุณเอง) ไม่บันทึกและไม่นำไปฝึกโมเดล"
+  },
+  "briefUseByok": {
+    "message": "ใช้คีย์ API ของฉันเอง"
+  },
+  "briefContinue": {
+    "message": "ดำเนินการต่อ"
+  },
+  "byokTitle": {
+    "message": "AI บนคลาวด์และคีย์ API ของคุณ"
+  },
+  "byokHint": {
+    "message": "API Key ของคุณเอง (ไม่บังคับ ฟรี) คีย์จะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ซิงก์และไม่รวมอยู่ในไฟล์สำรอง"
+  },
+  "byokProvider": {
+    "message": "ผู้ให้บริการ"
+  },
+  "byokBaseUrl": {
+    "message": "Base URL"
+  },
+  "byokModel": {
+    "message": "โมเดล"
+  },
+  "byokApiKey": {
+    "message": "คีย์ API"
+  },
+  "byokClear": {
+    "message": "ล้าง"
+  },
+  "quickStash": {
+    "message": "เก็บด่วน"
+  },
+  "liveTabsIntro": {
+    "message": "✦ จัดระเบียบแท็บที่เปิดอยู่เป็นการ์ดงานมีชีวิตใน 1 วินาที"
+  },
+  "liveTabsCount": {
+    "message": "มี $1 แท็บที่เปิดอยู่พร้อมจัดเป็นการ์ดงาน"
+  },
+  "liveTabsTry": {
+    "message": "ลองเลย"
+  },
+  "collapseTabs": {
+    "message": "จัดเป็นการ์ด"
+  },
+  "removePage": {
+    "message": "นำหน้านี้ออก"
+  },
+  "stackNotePlaceholder": {
+    "message": "จดโน้ตสั้น ๆ สำหรับงานนี้…"
+  },
+  "addStep": {
+    "message": "เพิ่มลงในรายการสิ่งที่ต้องทำของการ์ดนี้"
+  },
+  "briefGenerating": {
+    "message": "กำลังอ่านกลุ่มนี้…"
+  },
+  "briefEmpty": {
+    "message": "สร้างสรุปกระชับของหน้าเหล่านี้"
+  },
+  "briefFailed": {
+    "message": "ไม่สามารถสร้างสรุปได้"
+  },
+  "briefStop": {
+    "message": "หยุด"
+  },
+  "briefCopy": {
+    "message": "คัดลอกสรุป"
+  },
+  "briefCopied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "briefRegenerate": {
+    "message": "สร้างใหม่"
+  },
+  "briefFollowPlaceholder": {
+    "message": "ถามคำถามเพิ่มเติม…"
+  },
+  "briefSend": {
+    "message": "ส่ง"
+  },
+  "pinStack": {
+    "message": "ปักหมุดการ์ดงานนี้"
+  },
+  "unpinStack": {
+    "message": "เลิกปักหมุดการ์ดงานนี้"
+  },
+  "deleteStack": {
+    "message": "ลบการ์ดงานนี้"
+  },
+  "stackPages": {
+    "message": "$1 หน้า · $2"
+  },
+  "stackOpenNow": {
+    "message": "เปิดอยู่ $1 หน้า"
+  },
+  "stackLess": {
+    "message": "แสดงน้อยลง"
+  },
+  "stackMore": {
+    "message": "อีก +$1 หน้า"
+  },
+  "sleepStack": {
+    "message": "เก็บพักไว้"
+  },
+  "continueScene": {
+    "message": "เปิดชุดงานต่อ"
+  },
+  "notesAction": {
+    "message": "โน้ต"
+  },
+  "workspaceGuideTitle": {
+    "message": "เปลี่ยนแท็บให้มีชีวิตเป็นงาน"
+  },
+  "workspaceGuideText": {
+    "message": "จัดแท็บที่เปิดอยู่ให้เป็นการ์ดงานอย่างเป็นระเบียบ เก็บบริบท โน้ต รายการสิ่งที่ต้องทำ และสรุปด้วย AI ไว้ครบ แล้วเรียกคืนทั้งชุดงานได้ทุกเมื่อ"
+  },
+  "workspaceGuideAction": {
+    "message": "จัดระเบียบแท็บที่เปิดอยู่ใน 1 วินาที"
+  },
+  "workspaceGuideClassic": {
+    "message": "สลับไปยังหน้าปัดด่วนแบบคลาสสิก"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "กำหนดเอง"
+  },
+  "byokInvalid": {
+    "message": "โปรดตรวจสอบ Base URL โมเดล และคีย์ API ต้องใช้ HTTPS นอก localhost"
+  },
+  "byokSaved": {
+    "message": "บันทึกไว้เฉพาะในเบราว์เซอร์นี้เท่านั้น"
+  },
+  "byokCleared": {
+    "message": "ล้างแล้ว"
+  },
+  "briefAction": {
+    "message": "อ่านกลุ่มนี้"
+  },
+  "briefFollowupHeading": {
+    "message": "ถามต่อ"
+  },
+  "proCloudQuota": {
+    "message": "เครดิต AI คลาวด์: $1 / $2 (สรุป 10 · จัดกลุ่ม 1)"
+  },
+  "byokProtocol": {
+    "message": "โปรโตคอล"
+  },
+  "byokProtocol_openai": {
+    "message": "รองรับ OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "ไม่สามารถเชื่อมต่อบริการสรุปด้วย AI ได้ในขณะนี้ โปรดตรวจสอบเครือข่าย หากใช้คีย์ API ของตัวเองโปรดตรวจสอบคีย์และปลายทางด้วย"
+  },
+  "briefFillByok": {
+    "message": "เพิ่มคีย์ API ของคุณเอง"
+  },
+  "briefRetry": {
+    "message": "ลองอีกครั้ง"
+  },
+  "briefQuotaFree": {
+    "message": "เหลือ $1 เครดิตฟรี"
+  },
+  "briefQuotaPack": {
+    "message": "เหลือ $1 เครดิต AI"
+  },
+  "briefQuotaByok": {
+    "message": "คีย์ของคุณ"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "ปิดแท็บที่เปิดอยู่ในการ์ดนี้ (คืนพื้นที่ $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "พักเก็บ $1 แท็บ · คืนหน่วยความจำ $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "สลับไปยังพื้นที่ทำงานแล้ว — สลับกลับเป็นแบบคลาสสิกได้ทุกเมื่อที่มุมขวาบน"
+  },
+  "buyBriefPack": {
+    "message": "+5,000 เครดิต AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "ไม่ต้องมี Pro ไม่มีวันหมดอายุ (~500 สรุป หรือจัดกลุ่ม AI 5,000 ครั้ง) หรือใช้คีย์ API ของคุณเองด้านล่างฟรี"
+  },
+  "briefUnlockPro": {
+    "message": "ปลดล็อก Pro ($$9, 2,000 เครดิต)"
+  },
+  "briefPackRestored": {
+    "message": "กู้คืนยอดเครดิต AI คลาวด์แล้ว (เหลือ $1 เครดิต)"
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "มีแท็บเปิดอยู่ในหน้าต่างนี้ $1 แท็บ (ใหม่ $2 แท็บ)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "มีแท็บงานเปิดอยู่ในหน้าต่างนี้ $1 แท็บ"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "ประหยัด $1 MB · เลิกทำได้ใน 15 วินาที"
+  },
+  "organizeAndReclaim": {
+    "message": "จัดกลุ่มและเก็บแท็บ"
+  },
+  "organizeOnly": {
+    "message": "จัดกลุ่มอย่างเดียว"
+  },
+  "reclaimTrackedTabs": {
+    "message": "เก็บ $1 แท็บ"
+  },
+  "reopenRemaining": {
+    "message": "เปิดหน้าที่เหลือ"
+  },
+  "briefNoBodyNotice": {
+    "message": "หน้าเหล่านี้ปิดอยู่และต้องเข้าสู่ระบบหรือโหลดแบบไดนามิก จึงยังอ่านเนื้อหาไม่ได้ (ไม่หักเครดิต)"
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "หน้าเหล่านี้เปิดอยู่ แต่เนื้อหาหลักกำลังโหลดหรืออยู่ในเฟรมที่ป้องกันไว้ (ไม่หักเครดิต)"
+  },
+  "briefInsufficientCredits": {
+    "message": "เหลือ $1 เครดิต AI (สรุปใช้ $2 เครดิต แต่ยังจัดกลุ่ม AI ได้อีก $1 ครั้ง)"
+  },
+  "briefOpenAndRead": {
+    "message": "เปิดหน้าเว็บและอ่านเนื้อหา"
+  },
+  "briefTitleOnly": {
+    "message": "สรุปจากชื่อเรื่องเท่านั้น"
+  },
+  "briefOpeningTabs": {
+    "message": "กำลังเปิดหน้าเว็บเพื่ออ่านเนื้อหา…"
+  },
+  "briefWaitingTabs": {
+    "message": "กำลังรอให้หน้าเว็บโหลดเสร็จ…"
+  },
+  "briefPartialCoverage": {
+    "message": "อ่านเนื้อหาแล้ว $1 จาก $2 หน้า ($3 หน้าใช้เฉพาะชื่อเรื่อง)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "เปิดหน้าที่ขาดและอ่านใหม่"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "เก็บ $1 แท็บที่เปิดไว้"
+  },
+  "whatsNewStep1": {
+    "message": "1. จัดแท็บเป็นการ์ดงาน"
+  },
+  "whatsNewStep2": {
+    "message": "2. พักแท็บ · ย้อนกลับได้ทันที"
+  },
+  "whatsNewStep3": {
+    "message": "3. สรุป AI ในคลิกเดียว"
+  },
+  "whatsNewPlayPause": {
+    "message": "เล่นหรือหยุดตัวอย่างชั่วคราว"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "โควตาและ API Key"
+  },
+  "whatsNewActionTry": {
+    "message": "ลองดู Living Workspace"
+  },
+  "archiveStack": {
+    "message": "เสร็จสิ้นและเก็บเข้าคลัง"
+  },
+  "restoreStack": {
+    "message": "กู้คืนขึ้นโต๊ะ"
+  },
+  "stackArchivedUndo": {
+    "message": "เก็บ “$1” เข้าคลังแล้ว"
+  },
+  "stackArchivedAt": {
+    "message": "เก็บเข้าคลัง · $1"
+  },
+  "archiveSummary": {
+    "message": "คลังเก็บ · $1 ใบ"
+  },
+  "archiveRetentionHint": {
+    "message": "ไม่ได้แตะ 7 วัน → เก็บเข้าคลัง · ลบการ์ดทั่วไปหลัง 30 วัน"
+  },
+  "archiveClearAll": {
+    "message": "ล้างคลังเก็บ"
+  },
+  "confirmArchiveClearAll": {
+    "message": "ลบการ์ดที่เก็บเข้าคลังทั้งหมด รวมถึงโน้ตและสรุปด้วย AI ไหม"
+  },
+  "workspaceShowMore": {
+    "message": "แสดงอีก $1 รายการ"
+  },
+  "workspaceAllClearTitle": {
+    "message": "โต๊ะทำงานโล่งแล้ว"
+  },
+  "workspaceAllClearText": {
+    "message": "การ์ดทั้งหมดถูกเก็บไว้ในคลังด้านล่าง กู้คืนหรือจัดแท็บใหม่ได้ทุกเมื่อ"
+  },
+  "workspaceGuideEstimate": {
+    "message": "เปิดอยู่ $1 แท็บในหน้าต่างนี้ · จัดระเบียบแล้วพักเก็บเพื่อคืน $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "เปิดอยู่ $1 แท็บ — รวบเป็นการ์ดงานและสรุป AI ได้ใน 1 วินาที"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "จัดระเบียบ $1 แท็บ"
+  },
+  "whatsNewKeepClassic": {
+    "message": "หน้าคลาสสิกไม่เปลี่ยน · สลับกลับได้ทุกเมื่อ"
+  },
+  "whatsNewProGift": {
+    "message": "✦ ของขวัญสำหรับ Pro: ปลดล็อก 2,000 เครดิต AI คลาวด์ไม่มีวันหมดอายุแล้ว (200 สรุป หรือจัดกลุ่ม AI 2,000 ครั้ง)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ กู้คืนครบใน 15 วิ (รวมกลุ่มแท็บ)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ ฟรี 100 เครดิต AI · BYOK 4 โปรโตคอลฟรี"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 เก็บในเครื่องก่อน · ไม่เก็บเนื้อหาไม่ฝึกโมเดล"
+  },
+  "whatsNewActionOrganize": {
+    "message": "จัดระเบียบ $1 แท็บ (พับเก็บช่วยคืนแรม $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace และสรุป AI — รวบแท็บที่เปิดเป็นการ์ดงานเพื่อคืนแรมและสร้างตารางเปรียบเทียบพร้อมอ้างอิง"
+  },
+  "aiClusterAction": {
+    "message": "จัดกลุ่มด้วย AI"
+  },
+  "aiClusterStash": {
+    "message": "แยกเป็นการ์ดด้วย AI"
+  },
+  "aiClusterAuto": {
+    "message": "ให้ AI จัดกลุ่มที่พักแท็บอัตโนมัติ"
+  },
+  "aiClusterWorking": {
+    "message": "AI กำลังจัดกลุ่ม…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "ส่งโดเมนและชื่อแท็บเพื่อจัดกลุ่มด้วย AI หรือไม่?"
+  },
+  "aiClusterConsentBody": {
+    "message": "ส่งเฉพาะโดเมน ชื่อหน้า และชื่อการ์ดที่มีอยู่เพื่อจัดกลุ่มตามความหมาย (ใช้ 1 เครดิตคลาวด์ หรือฟรีด้วยคีย์ API ของคุณเอง) พารามิเตอร์ URL คุกกี้ และเนื้อหาหน้าไม่เคยออกจากเบราว์เซอร์"
+  },
+  "aiClusterDone": {
+    "message": "AI จัดกลุ่มเป็น $1 การ์ดงานแล้ว"
+  },
+  "aiClusterFailed": {
+    "message": "การจัดกลุ่มด้วย AI ไม่พร้อมใช้งานชั่วคราว กรุณาลองใหม่ภายหลัง"
+  },
+  "aiClusterContinue": {
+    "message": "ดำเนินการต่อ"
   }
 }

@@ -1,9 +1,12 @@
 // Puts on the theme, the font and the background picked in Settings before newtab.js has read them (it keeps this copy current),
 // so a new tab doesn't show the default ones first. An uploaded picture is too big to copy, so it still comes a moment later.
 try {
-  const lift = Number(localStorage.getItem('lift')); // newtab.js balance(): the page sits a bit lower at once
-  if (Number.isFinite(lift) && lift >= 0) document.documentElement.style.setProperty('--lift', `${lift}px`);
   const paint = JSON.parse(localStorage.getItem('paint'));
+  if (paint?.homeView === 'workspace') document.body.dataset.homeView = 'workspace';
+  if (paint?.homeView !== 'workspace') {
+    const lift = Number(localStorage.getItem('lift')); // newtab.js balance(): the classic page sits a bit lower at once
+    if (Number.isFinite(lift) && lift >= 0) document.documentElement.style.setProperty('--lift', `${lift}px`);
+  }
   const root = document.documentElement;
   if (paint?.theme) root.dataset.theme = paint.theme;
   if (paint?.font) root.style.setProperty('--font', `"${paint.font}"`);

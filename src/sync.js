@@ -219,6 +219,7 @@ const LOOK = {
   todoOn: (v) => typeof v === 'boolean', // the to-do card shown (newtab.js)
   todoAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1), // where: 0 to 1 across the room the window leaves
   layout: (v) => ['grid', 'board'].includes(v), // the board: a group's folders as open cards (newtab.js)
+  homeView: (v) => ['workspace', 'classic'].includes(v), // Tabdial 1.0's living workspace, or the classic speed dial
   dialStyle: (v) => ['card', 'icon'].includes(v),
   bgDim: (v) => Number.isInteger(v) && v >= 0 && v <= 70,
   bgBlur: (v) => Number.isInteger(v) && v >= 0 && v <= 24,

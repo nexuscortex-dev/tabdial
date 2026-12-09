@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – rýchla voľba s náhľadmi pre novú kartu"
+    "message": "Tabdial – Rýchla voľba, správca kariet"
   },
   "appDesc": {
-    "message": "Rýchla voľba pre novú kartu: vaše weby v skupinách a priečinkoch, každý deň zálohované. Nič sponzorované, bez účtu a predplatného."
+    "message": "Rýchla voľba a správca kariet: zoskupte karty, ušetrite RAM a získajte AI súhrny so zdrojmi. BYOK zadarmo, bez predplatného."
   },
   "actionTitle": {
     "message": "Pridať túto stránku do Tabdial"
@@ -511,7 +511,7 @@
     "message": "Táto kópia už nie je k dispozícii."
   },
   "unlockPitch": {
-    "message": "Odomknite Tabdial Pro pre AI triedenie, čistenie knižnice, Priestory, uložené relácie, vlastný vzhľad a tímy a podporte vývoj."
+    "message": "Odomknite Tabdial Pro: 2 000 nevypršujúcich cloudových AI kreditov (200 prehľadov alebo 2 000 AI zoskupení), AI triedenie, čistenie knižnice, Priestory, uložené relácie, vzhľady skupín a Tímy."
   },
   "unlockTerms": {
     "message": "Jednorazovo $$9, bez predplatného. Nie ste spokojní? Napíšte nám do 30 dní a vrátime vám celú sumu."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro je odomknutý"
   },
   "proUnlockedNote": {
-    "message": "Všetkých 6 funkcií Pro je v tomto prehliadači aktívnych. Otvorte ich nižšie."
+    "message": "Všetky funkcie Pro sú v tomto prehliadači aktívne. Nižšie môžete rovno prejsť na ktorúkoľvek z nich."
   },
   "proActionTry": {
     "message": "Vyskúšať"
@@ -2104,22 +2104,19 @@
     "message": "Po povolení tu môžete aj ukladať a znova otvárať relácie kariet."
   },
   "whatsNewTip": {
-    "message": "Tabdial je aktualizovaný: Priestory, čistenie knižnice, uložené relácie a vzhľad skupín."
+    "message": "Nové karty Living Workspace a AI súhrny — váš klasický rýchly prístup zostáva bez zmeny."
   },
   "whatsNewOpen": {
-    "message": "Zobraziť novinky"
+    "message": "30 s ukážka"
   },
   "whatsNewTitle": {
-    "message": "Novinky v Tabdiale"
+    "message": "Príliš veľa kariet? Premeňte ich na živý pracovný stôl za 1 sekundu"
   },
   "whatsNewSubtitle": {
-    "message": "Všetko zadarmo zostáva zadarmo. Pozrite si novinky a hneď ich vyskúšajte:"
-  },
-  "whatsNewSort": {
-    "message": "Múdrejšie AI triedenie — triedi do priečinkov aj skupín, ponechá vhodné a podporuje vrátenie späť"
+    "message": "100 bezplatných cloudových AI kreditov bez prihlásenia · Vlastný API kľúč navždy zadarmo"
   },
   "whatsNewDone": {
-    "message": "Rozumiem"
+    "message": "Zostať v klasickom zobrazení"
   },
   "sortScopeLegend": {
     "message": "Rozsah"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "z $1"
+  },
+  "viewSwitch": {
+    "message": "Domovské zobrazenie"
+  },
+  "viewWorkspace": {
+    "message": "Pracovná plocha"
+  },
+  "viewClassic": {
+    "message": "Klasické"
+  },
+  "workspaceTitle": {
+    "message": "Živá pracovná plocha"
+  },
+  "restoreAll": {
+    "message": "Obnoviť všetko"
+  },
+  "briefConsentTitle": {
+    "message": "Vytvoriť AI prehľad?"
+  },
+  "briefConsentText": {
+    "message": "Názvy, adresy a extrahovaný text stránok v tejto karte sa odošlú na vytvorenie prehľadu (10 cloudových AI kreditov alebo zadarmo s vlastným API kľúčom). Nikdy sa neukladajú ani nepoužívajú na trénovanie."
+  },
+  "briefUseByok": {
+    "message": "Použiť vlastný API kľúč"
+  },
+  "briefContinue": {
+    "message": "Pokračovať"
+  },
+  "byokTitle": {
+    "message": "Cloudové AI a vlastný API kľúč"
+  },
+  "byokHint": {
+    "message": "Vlastný API kľúč (voliteľné, zadarmo). Kľúč zostáva len v tomto prehliadači a nikdy sa nesynchronizuje ani nezálohuje."
+  },
+  "byokProvider": {
+    "message": "Poskytovateľ"
+  },
+  "byokBaseUrl": {
+    "message": "Základná URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API kľúč"
+  },
+  "byokClear": {
+    "message": "Vymazať"
+  },
+  "quickStash": {
+    "message": "Rýchla odkladačka"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Usporiadajte otvorené karty do živých kariet úloh za 1 sekundu"
+  },
+  "liveTabsCount": {
+    "message": "$1 otvorených kariet pripravených na usporiadanie do kariet úloh"
+  },
+  "liveTabsTry": {
+    "message": "Vyskúšať"
+  },
+  "collapseTabs": {
+    "message": "Usporiadať do kariet"
+  },
+  "removePage": {
+    "message": "Odobrať túto stránku"
+  },
+  "stackNotePlaceholder": {
+    "message": "Krátka poznámka k tejto úlohe…"
+  },
+  "addStep": {
+    "message": "Pridať do úloh tejto karty"
+  },
+  "briefGenerating": {
+    "message": "Čítam túto skupinu…"
+  },
+  "briefEmpty": {
+    "message": "Vytvorte stručný prehľad týchto stránok."
+  },
+  "briefFailed": {
+    "message": "Prehľad sa nepodarilo vytvoriť."
+  },
+  "briefStop": {
+    "message": "Zastaviť"
+  },
+  "briefCopy": {
+    "message": "Kopírovať prehľad"
+  },
+  "briefCopied": {
+    "message": "Skopírované"
+  },
+  "briefRegenerate": {
+    "message": "Znova vygenerovať"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Položiť nadväzujúcu otázku…"
+  },
+  "briefSend": {
+    "message": "Odoslať"
+  },
+  "pinStack": {
+    "message": "Pripnúť kartu úlohy"
+  },
+  "unpinStack": {
+    "message": "Odopnúť kartu úlohy"
+  },
+  "deleteStack": {
+    "message": "Zmazať kartu úlohy"
+  },
+  "stackPages": {
+    "message": "$1 stránok · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 otvorených"
+  },
+  "stackLess": {
+    "message": "Zobraziť menej"
+  },
+  "stackMore": {
+    "message": "+$1 ďalších"
+  },
+  "sleepStack": {
+    "message": "Uspať karty"
+  },
+  "continueScene": {
+    "message": "Obnoviť scénu"
+  },
+  "notesAction": {
+    "message": "Poznámky"
+  },
+  "workspaceGuideTitle": {
+    "message": "Vaše karty ako živé úlohy"
+  },
+  "workspaceGuideText": {
+    "message": "Uložte otvorené karty do prehľadných kariet úloh. Uchovajte kontext, poznámky, úlohy aj AI prehľad — a kedykoľvek celú scénu jedným kliknutím obnovte."
+  },
+  "workspaceGuideAction": {
+    "message": "Usporiadať otvorené karty za 1 sekundu"
+  },
+  "workspaceGuideClassic": {
+    "message": "Prepnúť na klasickú rýchlu voľbu"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Vlastný"
+  },
+  "byokInvalid": {
+    "message": "Skontrolujte základnú URL, model a API kľúč. Mimo localhostu je potrebné HTTPS."
+  },
+  "byokSaved": {
+    "message": "Uložené len v tomto prehliadači."
+  },
+  "byokCleared": {
+    "message": "Vymazané."
+  },
+  "briefAction": {
+    "message": "Prečítať túto skupinu"
+  },
+  "briefFollowupHeading": {
+    "message": "Nadväzujúca otázka"
+  },
+  "proCloudQuota": {
+    "message": "Cloudové AI kredity: $1 / $2 (prehľad 10 · skupina 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat kompatibilný (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Služba AI prehľadov je momentálne nedostupná. Skontrolujte pripojenie; ak používate vlastný API kľúč, overte kľúč aj koncový bod."
+  },
+  "briefFillByok": {
+    "message": "Pridať vlastný API kľúč"
+  },
+  "briefRetry": {
+    "message": "Skúsiť znova"
+  },
+  "briefQuotaFree": {
+    "message": "Zostáva $1 bezplatných kreditov"
+  },
+  "briefQuotaPack": {
+    "message": "Zostáva $1 AI kreditov"
+  },
+  "briefQuotaByok": {
+    "message": "Vlastný kľúč"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Zavrieť otvorené karty v tejto karte (uvoľní $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Uspaných $1 kariet · uvoľnených $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Prepnuté na Pracovnú plochu — vpravo hore sa môžete kedykoľvek vrátiť na Klasické zobrazenie."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI kreditov ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Bez potreby Pro. Nikdy nevyprší (~500 prehľadov alebo 5 000 AI zoskupení). Alebo pridajte vlastný API kľúč nižšie zadarmo."
+  },
+  "briefUnlockPro": {
+    "message": "Odomknúť Pro ($$9, 2 000 kreditov)"
+  },
+  "briefPackRestored": {
+    "message": "Zostatok cloudových AI kreditov obnovený (zostáva $1)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 otvorených kariet v tomto okne ($2 nových)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 otvorených kariet úloh v tomto okne"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Uvoľní $1 MB · 15 s späť"
+  },
+  "organizeAndReclaim": {
+    "message": "Usporiadať a schovať"
+  },
+  "organizeOnly": {
+    "message": "Len usporiadať"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Schovať $1 kariet"
+  },
+  "reopenRemaining": {
+    "message": "Otvoriť zvyšné stránky"
+  },
+  "briefNoBodyNotice": {
+    "message": "Tieto stránky sú zatvorené a vyžadujú prihlásenie alebo dynamické načítanie, takže sa nenačítal žiadny text (nestrhli sa žiadne kredity)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Tieto stránky sú otvorené, ale hlavný text sa stále načítava alebo je v chránenom rámci (nestrhli sa žiadne kredity)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Zostáva $1 AI kreditov (prehľad vyžaduje $2; stále môžete spustiť $1 AI zoskupení)."
+  },
+  "briefOpenAndRead": {
+    "message": "Otvoriť stránky a prečítať"
+  },
+  "briefTitleOnly": {
+    "message": "Zhrnúť len názvy"
+  },
+  "briefOpeningTabs": {
+    "message": "Otváram stránky na prečítanie textu…"
+  },
+  "briefWaitingTabs": {
+    "message": "Čaká sa na dokončenie načítania stránok…"
+  },
+  "briefPartialCoverage": {
+    "message": "Prečítaných $1 z $2 stránok ($3 len názov)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Otvoriť chýbajúce a prečítať znova"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Schovať $1 otvorených kariet"
+  },
+  "whatsNewStep1": {
+    "message": "1. Zoraďte karty do úloh"
+  },
+  "whatsNewStep2": {
+    "message": "2. Uspanie · okamžité vrátenie"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI prehľad jedným kliknutím"
+  },
+  "whatsNewPlayPause": {
+    "message": "Prehrať alebo pozastaviť ukážku"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Limit a API kľúč"
+  },
+  "whatsNewActionTry": {
+    "message": "Zobraziť Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Dokončiť a archivovať"
+  },
+  "restoreStack": {
+    "message": "Obnoviť"
+  },
+  "stackArchivedUndo": {
+    "message": "Archivované „$1“"
+  },
+  "stackArchivedAt": {
+    "message": "Archivované $1"
+  },
+  "archiveSummary": {
+    "message": "Archív · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 dní nečinnosti → archív · jednoduché karty sa zmažú po 30 dňoch"
+  },
+  "archiveClearAll": {
+    "message": "Vyprázdniť archív"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Odstrániť všetky archivované karty vrátane poznámok a AI súhrnov?"
+  },
+  "workspaceShowMore": {
+    "message": "Zobraziť ďalšie ($1)"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Čistý stôl"
+  },
+  "workspaceAllClearText": {
+    "message": "Všetky karty sú v archíve nižšie. Kedykoľvek ich obnovte alebo usporiadajte nové."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Otvorených $1 kariet · usporiadajte a uspite pre uvoľnenie $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "Otvorených $1 kariet — zbaľte ich do karty úlohy a AI súhrnu za 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Usporiadať $1 kariet"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klasická mriežka bez zmeny · Kedykoľvek prepnete späť"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Darček pre Pro: odomknutých 2 000 nevypršujúcich cloudových AI kreditov (200 prehľadov alebo 2 000 AI zoskupení)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s späť (vrátane skupín kariet)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 AI kreditov zadarmo · BYOK (4 protokoly) zadarmo"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokálne · Bez ukladania a trénovania"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Usporiadať $1 kariet (skrytím uvoľníte $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace a AI súhrny — zbaľte otvorené karty do úloh a generujte prehľady so zdrojmi"
+  },
+  "aiClusterAction": {
+    "message": "Roztriediť pomocou AI"
+  },
+  "aiClusterStash": {
+    "message": "Rozdeliť pomocou AI"
+  },
+  "aiClusterAuto": {
+    "message": "Automaticky triediť rýchle uloženie pomocou AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI triedi…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Odoslať domény a názvy kariet na zoskupenie pomocou AI?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Na sémantické zoskupenie sa odosielajú len domény, názvy stránok a existujúce názvy kariet (1 cloudový AI kredit alebo zadarmo s vlastným API kľúčom). Parametre URL, cookies ani text stránok neopúšťajú prehliadač."
+  },
+  "aiClusterDone": {
+    "message": "AI roztriedila do $1 kariet úloh"
+  },
+  "aiClusterFailed": {
+    "message": "Zoskupenie pomocou AI je dočasne nedostupné. Skúste to znova."
+  },
+  "aiClusterContinue": {
+    "message": "Pokračovať"
   }
 }

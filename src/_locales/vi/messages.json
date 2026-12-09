@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Quay số nhanh trực quan cho thẻ mới"
+    "message": "Tabdial – Quay số nhanh & Quản lý tab"
   },
   "appDesc": {
-    "message": "Quay số nhanh cho thẻ mới: trang web xếp theo nhóm và thư mục, sao lưu hằng ngày. Không tài trợ, không tài khoản, không thuê bao."
+    "message": "Quay số nhanh & quản lý tab: gom tab thành thẻ việc, tiết kiệm RAM và tóm tắt AI có trích dẫn. Key riêng miễn phí, không thuê bao."
   },
   "actionTitle": {
     "message": "Thêm trang này vào Tabdial"
@@ -499,7 +499,7 @@
     "message": "Bản sao đó không còn nữa."
   },
   "unlockPitch": {
-    "message": "Mở khóa Tabdial Pro cho sắp xếp AI, dọn thư viện, Không gian, phiên đã lưu, giao diện tùy chỉnh và nhóm làm việc, đồng thời ủng hộ phát triển."
+    "message": "Mở khóa Tabdial Pro: 2.000 tín dụng AI đám mây không hết hạn (200 bản tóm tắt hoặc 2.000 lần nhóm AI), AI Sắp xếp, dọn thư viện, Không gian, phiên đã lưu, giao diện nhóm và Nhóm làm việc."
   },
   "unlockTerms": {
     "message": "Trả một lần $$9, không thuê bao. Không hài lòng? Gửi email cho chúng tôi trong vòng 30 ngày để được hoàn tiền đầy đủ."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro đã được mở khóa"
   },
   "proUnlockedNote": {
-    "message": "Cả 6 tính năng Pro đều đang hoạt động trên trình duyệt này. Mở nhanh bên dưới."
+    "message": "Tất cả tính năng Pro đã hoạt động trên trình duyệt này. Mở nhanh bất kỳ tính năng nào bên dưới."
   },
   "proActionTry": {
     "message": "Dùng thử"
@@ -2077,22 +2077,19 @@
     "message": "Sau khi cấp quyền, bạn cũng có thể lưu và mở lại các phiên tab tại đây."
   },
   "whatsNewTip": {
-    "message": "Tabdial đã cập nhật: Không gian, dọn thư viện, phiên đã lưu và giao diện theo nhóm."
+    "message": "Thẻ tác vụ Living Workspace & tóm tắt AI mới — bảng quay số cổ điển của bạn vẫn nguyên vẹn."
   },
   "whatsNewOpen": {
-    "message": "Xem tính năng mới"
+    "message": "Xem thử 30 giây"
   },
   "whatsNewTitle": {
-    "message": "Có gì mới trong Tabdial"
+    "message": "Quá nhiều thẻ mở? Gom thành bàn làm việc sống động trong 1 giây"
   },
   "whatsNewSubtitle": {
-    "message": "Mọi tính năng miễn phí vẫn luôn miễn phí. Đây là những điểm mới — dùng thử ngay:"
-  },
-  "whatsNewSort": {
-    "message": "Sắp xếp AI thông minh hơn — phân vào thư mục hoặc nhóm, giữ nguyên trang đã đúng chỗ và hỗ trợ hoàn tác"
+    "message": "Tặng 100 tín dụng AI đám mây không cần đăng nhập · Khóa API riêng miễn phí mãi mãi"
   },
   "whatsNewDone": {
-    "message": "Đã hiểu"
+    "message": "Giữ giao diện cổ điển"
   },
   "sortScopeLegend": {
     "message": "Phạm vi"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "từ $1"
+  },
+  "viewSwitch": {
+    "message": "Chế độ trang chủ"
+  },
+  "viewWorkspace": {
+    "message": "Không gian làm việc"
+  },
+  "viewClassic": {
+    "message": "Cổ điển"
+  },
+  "workspaceTitle": {
+    "message": "Không gian làm việc sống động"
+  },
+  "restoreAll": {
+    "message": "Khôi phục tất cả"
+  },
+  "briefConsentTitle": {
+    "message": "Tạo bản tóm tắt AI?"
+  },
+  "briefConsentText": {
+    "message": "Tiêu đề, địa chỉ và nội dung trích xuất của các trang trong thẻ này sẽ được gửi để tạo bản tóm tắt (10 tín dụng AI đám mây hoặc miễn phí với khóa API riêng). Không bao giờ lưu trữ hay dùng để huấn luyện."
+  },
+  "briefUseByok": {
+    "message": "Dùng khóa API của riêng tôi"
+  },
+  "briefContinue": {
+    "message": "Tiếp tục"
+  },
+  "byokTitle": {
+    "message": "AI đám mây & khóa API riêng"
+  },
+  "byokHint": {
+    "message": "API Key của riêng bạn (tùy chọn, miễn phí). Khóa chỉ lưu trong trình duyệt này, không bao giờ đồng bộ hay sao lưu."
+  },
+  "byokProvider": {
+    "message": "Nhà cung cấp"
+  },
+  "byokBaseUrl": {
+    "message": "URL cơ sở"
+  },
+  "byokModel": {
+    "message": "Mô hình"
+  },
+  "byokApiKey": {
+    "message": "Khóa API"
+  },
+  "byokClear": {
+    "message": "Xóa"
+  },
+  "quickStash": {
+    "message": "Lưu nhanh"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Gom các tab đang mở thành thẻ công việc sống động trong 1 giây"
+  },
+  "liveTabsCount": {
+    "message": "$1 tab đang mở sẵn sàng gom thành thẻ công việc"
+  },
+  "liveTabsTry": {
+    "message": "Dùng thử ngay"
+  },
+  "collapseTabs": {
+    "message": "Gom thành thẻ"
+  },
+  "removePage": {
+    "message": "Bỏ trang này"
+  },
+  "stackNotePlaceholder": {
+    "message": "Ghi chú nhanh cho tác vụ này…"
+  },
+  "addStep": {
+    "message": "Thêm vào việc cần làm của thẻ này"
+  },
+  "briefGenerating": {
+    "message": "Đang đọc nhóm này…"
+  },
+  "briefEmpty": {
+    "message": "Tạo bản tóm tắt ngắn gọn cho các trang này."
+  },
+  "briefFailed": {
+    "message": "Không thể tạo bản tóm tắt."
+  },
+  "briefStop": {
+    "message": "Dừng"
+  },
+  "briefCopy": {
+    "message": "Sao chép tóm tắt"
+  },
+  "briefCopied": {
+    "message": "Đã sao chép"
+  },
+  "briefRegenerate": {
+    "message": "Tạo lại"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Hỏi thêm…"
+  },
+  "briefSend": {
+    "message": "Gửi"
+  },
+  "pinStack": {
+    "message": "Ghim thẻ tác vụ"
+  },
+  "unpinStack": {
+    "message": "Bỏ ghim thẻ tác vụ"
+  },
+  "deleteStack": {
+    "message": "Xóa thẻ tác vụ"
+  },
+  "stackPages": {
+    "message": "$1 trang · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 đang mở"
+  },
+  "stackLess": {
+    "message": "Thu gọn"
+  },
+  "stackMore": {
+    "message": "+$1 trang nữa"
+  },
+  "sleepStack": {
+    "message": "Thu gọn"
+  },
+  "continueScene": {
+    "message": "Tiếp tục phiên"
+  },
+  "notesAction": {
+    "message": "Ghi chú"
+  },
+  "workspaceGuideTitle": {
+    "message": "Biến các thẻ mở thành tác vụ sống"
+  },
+  "workspaceGuideText": {
+    "message": "Gom các thẻ đang mở thành thẻ tác vụ gọn gàng. Giữ nguyên ngữ cảnh, ghi chú, việc cần làm và bản tóm tắt AI — rồi mở lại toàn bộ phiên làm việc khi cần."
+  },
+  "workspaceGuideAction": {
+    "message": "Sắp xếp các thẻ đang mở trong 1 giây"
+  },
+  "workspaceGuideClassic": {
+    "message": "Chuyển sang quay số nhanh cổ điển"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Tùy chỉnh"
+  },
+  "byokInvalid": {
+    "message": "Hãy kiểm tra URL cơ sở, mô hình và khóa API. Bắt buộc dùng HTTPS ngoài localhost."
+  },
+  "byokSaved": {
+    "message": "Chỉ lưu trong trình duyệt này."
+  },
+  "byokCleared": {
+    "message": "Đã xóa."
+  },
+  "briefAction": {
+    "message": "Đọc nhóm này"
+  },
+  "briefFollowupHeading": {
+    "message": "Hỏi tiếp"
+  },
+  "proCloudQuota": {
+    "message": "Tín dụng AI đám mây: $1 / $2 (tóm tắt 10 · nhóm 1)"
+  },
+  "byokProtocol": {
+    "message": "Giao thức"
+  },
+  "byokProtocol_openai": {
+    "message": "Tương thích OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Hiện không thể kết nối dịch vụ tóm tắt AI. Hãy kiểm tra mạng; nếu dùng khóa API riêng, hãy kiểm tra khóa và điểm cuối."
+  },
+  "briefFillByok": {
+    "message": "Thêm khóa API của riêng bạn"
+  },
+  "briefRetry": {
+    "message": "Thử lại"
+  },
+  "briefQuotaFree": {
+    "message": "Còn $1 tín dụng miễn phí"
+  },
+  "briefQuotaPack": {
+    "message": "Còn $1 tín dụng AI"
+  },
+  "briefQuotaByok": {
+    "message": "Khóa của bạn"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Đóng các tab đang mở trong thẻ này (giải phóng $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Đã thu gọn $1 tab · giải phóng $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Đã chuyển sang Không gian làm việc — có thể quay lại Cổ điển bất cứ lúc nào ở góc trên bên phải."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 tín dụng AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Không cần Pro. Không bao giờ hết hạn (~500 bản tóm tắt hoặc 5.000 lần nhóm AI). Hoặc dùng khóa API riêng miễn phí bên dưới."
+  },
+  "briefUnlockPro": {
+    "message": "Mở khóa Pro ($$9, 2.000 tín dụng)"
+  },
+  "briefPackRestored": {
+    "message": "Đã khôi phục số dư AI đám mây (còn $1 tín dụng)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "Có $1 tab đang mở trong cửa sổ này ($2 tab mới)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "Có $1 tab công việc đang mở trong cửa sổ này"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Giải phóng $1 MB · Hoàn tác trong 15 giây"
+  },
+  "organizeAndReclaim": {
+    "message": "Sắp xếp & thu gọn"
+  },
+  "organizeOnly": {
+    "message": "Chỉ sắp xếp"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Thu gọn $1 tab"
+  },
+  "reopenRemaining": {
+    "message": "Mở các trang còn lại"
+  },
+  "briefNoBodyNotice": {
+    "message": "Các trang này đang đóng và cần đăng nhập hoặc tải động nên chưa đọc được nội dung (không trừ tín dụng)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Các trang này đang mở nhưng nội dung chính vẫn đang tải hoặc nằm trong khung được bảo vệ (không trừ tín dụng)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Còn $1 tín dụng AI (tóm tắt cần $2; bạn vẫn có thể chạy $1 lần nhóm AI)."
+  },
+  "briefOpenAndRead": {
+    "message": "Mở trang & đọc nội dung"
+  },
+  "briefTitleOnly": {
+    "message": "Chỉ tóm tắt theo tiêu đề"
+  },
+  "briefOpeningTabs": {
+    "message": "Đang mở trang để đọc toàn văn…"
+  },
+  "briefWaitingTabs": {
+    "message": "Đang chờ các trang tải xong…"
+  },
+  "briefPartialCoverage": {
+    "message": "Đã đọc $1/$2 trang ($3 trang chỉ có tiêu đề)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Mở trang thiếu & đọc lại"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Thu gọn $1 tab vừa mở"
+  },
+  "whatsNewStep1": {
+    "message": "1. Gom tab thành thẻ tác vụ"
+  },
+  "whatsNewStep2": {
+    "message": "2. Tạm ngủ · hoàn tác tức thì"
+  },
+  "whatsNewStep3": {
+    "message": "3. Tóm tắt AI chỉ một chạm"
+  },
+  "whatsNewPlayPause": {
+    "message": "Phát hoặc tạm dừng bản xem trước"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Hạn mức & API Key"
+  },
+  "whatsNewActionTry": {
+    "message": "Xem Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Hoàn tất & lưu trữ"
+  },
+  "restoreStack": {
+    "message": "Khôi phục"
+  },
+  "stackArchivedUndo": {
+    "message": "Đã lưu trữ “$1”"
+  },
+  "stackArchivedAt": {
+    "message": "Lưu trữ $1"
+  },
+  "archiveSummary": {
+    "message": "Lưu trữ · $1 thẻ"
+  },
+  "archiveRetentionHint": {
+    "message": "7 ngày không dùng → lưu trữ · thẻ thường tự dọn sau 30 ngày"
+  },
+  "archiveClearAll": {
+    "message": "Dọn lưu trữ"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Xóa mọi thẻ đã lưu trữ, bao gồm cả ghi chú và tóm tắt AI?"
+  },
+  "workspaceShowMore": {
+    "message": "Hiện thêm $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Bàn làm việc gọn gàng"
+  },
+  "workspaceAllClearText": {
+    "message": "Mọi thẻ đã được lưu trữ bên dưới. Bạn có thể khôi phục hoặc gom tab mới bất cứ lúc nào."
+  },
+  "workspaceGuideEstimate": {
+    "message": "Đang mở $1 tab · gom gọn rồi thu lại để giải phóng $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "Đang mở $1 thẻ — gom thành thẻ tác vụ & tóm tắt AI chỉ trong 1 giây"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Gom gọn $1 thẻ"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Giao diện cổ điển giữ nguyên · Chuyển lại bất cứ lúc nào"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Quà tri ân Pro: đã mở khóa 2.000 tín dụng AI đám mây không hết hạn (200 bản tóm tắt hoặc 2.000 lần nhóm AI)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Hoàn tác 15 giây (gồm cả nhóm thẻ)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ Tặng 100 tín dụng AI · BYOK 4 giao thức miễn phí"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Ưu tiên cục bộ · Không lưu hay huấn luyện"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Sắp xếp $1 tab (thu gọn để giải phóng $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & tóm tắt AI — gom thẻ đang mở thành thẻ tác vụ giải phóng RAM và tạo bảng so sánh có trích dẫn"
+  },
+  "aiClusterAction": {
+    "message": "Phân loại bằng AI"
+  },
+  "aiClusterStash": {
+    "message": "Tách thẻ bằng AI"
+  },
+  "aiClusterAuto": {
+    "message": "Tự động phân loại kho tạm bằng AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI đang phân loại…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Gửi tên miền và tiêu đề tab để AI phân nhóm?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Chỉ gửi tên miền, tiêu đề trang và tên thẻ hiện có để gom nhóm theo ngữ nghĩa (1 tín dụng AI đám mây hoặc miễn phí với khóa API riêng). Tham số URL, cookie và nội dung trang không bao giờ rời khỏi trình duyệt."
+  },
+  "aiClusterDone": {
+    "message": "AI đã sắp xếp thành $1 thẻ tác vụ"
+  },
+  "aiClusterFailed": {
+    "message": "Phân nhóm bằng AI tạm thời không khả dụng. Vui lòng thử lại."
+  },
+  "aiClusterContinue": {
+    "message": "Tiếp tục"
   }
 }

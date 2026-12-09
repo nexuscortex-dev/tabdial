@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – 新分頁視覺化快速撥號"
+    "message": "Tabdial – 快速撥號、分頁管理與新分頁"
   },
   "appDesc": {
-    "message": "新分頁快速撥號：網站按分組和資料夾排好，每天自動備份。沒有贊助內容，無需帳號，沒有訂閱。"
+    "message": "新分頁快速撥號與分頁管理：一鍵收合分頁成任務卡釋放記憶體，整組網頁產出附引用 AI 簡報；自備 Key 永久免費、每日備份、無訂閱。"
   },
   "actionTitle": {
     "message": "將此頁面新增到 Tabdial"
@@ -499,7 +499,7 @@
     "message": "該副本已不存在。"
   },
   "unlockPitch": {
-    "message": "解鎖 Tabdial Pro 全部 6 項進階功能（AI 整理、全庫體檢、場景空間、已儲存工作階段、分組外觀與團隊），並支持 Tabdial 持續開發。"
+    "message": "解鎖 Tabdial Pro：含 2,000 永不過期雲端 AI 點數（約 200 次簡報或 2,000 次 AI 分組），以及 AI 整理、全庫體檢、場景空間、已儲存工作階段、分組外觀與團隊全部進階功能。"
   },
   "unlockTerms": {
     "message": "一次性付費 $$9，無需訂閱。不滿意？30 天內發郵件給我們即可全額退款。"
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro 已解鎖"
   },
   "proUnlockedNote": {
-    "message": "此瀏覽器已啟用全部 6 項 Pro 功能，點選下方即可直接前往使用。"
+    "message": "全部 Pro 進階功能已在此瀏覽器啟用，可在下方直接開啟使用。"
   },
   "proActionTry": {
     "message": "免費試用"
@@ -2077,22 +2077,19 @@
     "message": "授權後，也可在這裡一鍵儲存與重開分頁工作階段。"
   },
   "whatsNewTip": {
-    "message": "Tabdial 已更新：新增場景空間、全庫體檢、已儲存工作階段與分組外觀。"
+    "message": "新增活桌面任務卡與整組網頁 AI 簡報，經典九宮格分毫未改。"
   },
   "whatsNewOpen": {
-    "message": "看看新功能"
+    "message": "30 秒看效果"
   },
   "whatsNewTitle": {
-    "message": "Tabdial 新功能"
+    "message": "分頁開再多，1 秒收成活工作台"
   },
   "whatsNewSubtitle": {
-    "message": "原有免費功能維持不變。以下是本次新增與改進，點選即可試用或預覽："
-  },
-  "whatsNewSort": {
-    "message": "AI 智慧整理升級 — 支援整理至資料夾或分組、保留符合項目並支援復原"
+    "message": "免登入送 100 雲端 AI 點（10 次簡報或 100 次分組）· 自有 Key 永久免費"
   },
   "whatsNewDone": {
-    "message": "知道了"
+    "message": "先留在經典撥號盤"
   },
   "sortScopeLegend": {
     "message": "整理範圍"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "來自 $1"
+  },
+  "viewSwitch": {
+    "message": "主頁視圖"
+  },
+  "viewWorkspace": {
+    "message": "活桌面"
+  },
+  "viewClassic": {
+    "message": "經典"
+  },
+  "workspaceTitle": {
+    "message": "活任務桌面"
+  },
+  "restoreAll": {
+    "message": "全部恢復"
+  },
+  "briefConsentTitle": {
+    "message": "產生 AI 簡報？"
+  },
+  "briefConsentText": {
+    "message": "為產生簡報，會傳送此任務卡網頁的標題、網址與提純正文（雲端消耗 10 點，自有 API Key 永久免費）；不儲存也不用於訓練。"
+  },
+  "briefUseByok": {
+    "message": "改用自帶 API Key"
+  },
+  "briefContinue": {
+    "message": "繼續產生"
+  },
+  "byokTitle": {
+    "message": "雲端 AI 與自備 API Key"
+  },
+  "byokHint": {
+    "message": "自備 API Key（選用，免費）。你的金鑰只保存在此瀏覽器中，絕不同步，也不會包含在備份裡。"
+  },
+  "byokProvider": {
+    "message": "服務商"
+  },
+  "byokBaseUrl": {
+    "message": "Base URL"
+  },
+  "byokModel": {
+    "message": "模型"
+  },
+  "byokApiKey": {
+    "message": "API Key"
+  },
+  "byokClear": {
+    "message": "清除"
+  },
+  "quickStash": {
+    "message": "快速暫存"
+  },
+  "liveTabsIntro": {
+    "message": "✦ 1 秒把目前開啟分頁整理成活任務卡"
+  },
+  "liveTabsCount": {
+    "message": "目前有 $1 個未歸整分頁可整理成任務卡"
+  },
+  "liveTabsTry": {
+    "message": "立即體驗"
+  },
+  "collapseTabs": {
+    "message": "1 秒整理成任務卡"
+  },
+  "removePage": {
+    "message": "移出此網頁"
+  },
+  "stackNotePlaceholder": {
+    "message": "為這個任務留一條輕筆記…"
+  },
+  "addStep": {
+    "message": "加入本卡待辦"
+  },
+  "briefGenerating": {
+    "message": "正在讀懂這組…"
+  },
+  "briefEmpty": {
+    "message": "產生這組網頁的精煉簡報。"
+  },
+  "briefFailed": {
+    "message": "簡報產生失敗。"
+  },
+  "briefStop": {
+    "message": "停止"
+  },
+  "briefCopy": {
+    "message": "複製簡報"
+  },
+  "briefCopied": {
+    "message": "已複製"
+  },
+  "briefRegenerate": {
+    "message": "重新產生"
+  },
+  "briefFollowPlaceholder": {
+    "message": "繼續追問…"
+  },
+  "briefSend": {
+    "message": "傳送"
+  },
+  "pinStack": {
+    "message": "置頂任務卡"
+  },
+  "unpinStack": {
+    "message": "取消置頂"
+  },
+  "deleteStack": {
+    "message": "刪除任務卡"
+  },
+  "stackPages": {
+    "message": "$1 個網頁 · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 已開啟"
+  },
+  "stackLess": {
+    "message": "收合"
+  },
+  "stackMore": {
+    "message": "+$1 更多"
+  },
+  "sleepStack": {
+    "message": "收攏休眠"
+  },
+  "continueScene": {
+    "message": "繼續現場"
+  },
+  "notesAction": {
+    "message": "筆記"
+  },
+  "workspaceGuideTitle": {
+    "message": "讓分頁活成任務"
+  },
+  "workspaceGuideText": {
+    "message": "把目前開啟的分頁收攏成漂亮任務卡，保留現場、筆記、待辦與 AI 簡報；需要時一鍵恢復整個工作現場。"
+  },
+  "workspaceGuideAction": {
+    "message": "1 秒整理我目前開啟的分頁"
+  },
+  "workspaceGuideClassic": {
+    "message": "切換到經典九宮格"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "自訂"
+  },
+  "byokInvalid": {
+    "message": "請檢查 Base URL、模型與 API Key。除 localhost 外必須使用 HTTPS。"
+  },
+  "byokSaved": {
+    "message": "已僅儲存在此瀏覽器。"
+  },
+  "byokCleared": {
+    "message": "已清除。"
+  },
+  "briefAction": {
+    "message": "讀懂這組"
+  },
+  "briefFollowupHeading": {
+    "message": "追問"
+  },
+  "proCloudQuota": {
+    "message": "雲端 AI 剩餘 $1 / $2 點（簡報 10 點 · 分組 1 點）"
+  },
+  "byokProtocol": {
+    "message": "協定"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat 相容（/chat/completions）"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "暫時連不上雲端簡報服務。請檢查網路；如果你使用自帶 Key，也請確認 Key 與介面可用。"
+  },
+  "briefFillByok": {
+    "message": "填寫自帶 API Key"
+  },
+  "briefRetry": {
+    "message": "重試"
+  },
+  "briefQuotaFree": {
+    "message": "免費剩餘 $1 點"
+  },
+  "briefQuotaPack": {
+    "message": "雲端剩餘 $1 點"
+  },
+  "briefQuotaByok": {
+    "message": "自帶 Key"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses（/responses）"
+  },
+  "sleepStackHint": {
+    "message": "關閉本卡已開分頁（預計釋放 $1 MB）"
+  },
+  "sleepUndo": {
+    "message": "已收攏休眠 $1 個分頁 · 預計釋放 $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "已切到活桌面，右上角可隨時切回經典九宮格。"
+  },
+  "buyBriefPack": {
+    "message": "+5,000 AI 點（$$5）"
+  },
+  "briefPackHint": {
+    "message": "無需 Pro，永不過期（約 500 次簡報或 5,000 次 AI 分組）；也可在下方免費填寫自有 API Key。"
+  },
+  "briefUnlockPro": {
+    "message": "解鎖 Pro（$$9，含 2,000 點）"
+  },
+  "briefPackRestored": {
+    "message": "已恢復雲端 AI 額度（剩餘 $1 點）。"
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "目前視窗開著 $1 個分頁（含 $2 個未歸整）"
+  },
+  "workspaceTrackedOpen": {
+    "message": "目前視窗有 $1 個任務分頁開著"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "回收預計釋放 $1 MB · 15 秒內可復原"
+  },
+  "organizeAndReclaim": {
+    "message": "一鍵整理並回收"
+  },
+  "organizeOnly": {
+    "message": "僅整理不關閉"
+  },
+  "reclaimTrackedTabs": {
+    "message": "一鍵回收 $1 個分頁"
+  },
+  "reopenRemaining": {
+    "message": "補開剩餘網頁"
+  },
+  "briefNoBodyNotice": {
+    "message": "這組頁面已休眠且需登入或動態載入，暫未讀取到正文（本次未扣 AI 點數）。"
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "這些頁面已開啟，但正文仍在載入或位於受保護的內嵌區域，暫未讀取到正文（本次未扣 AI 點數）。"
+  },
+  "briefInsufficientCredits": {
+    "message": "目前剩餘 $1 點（產生簡報需 $2 點，仍可用於 $1 次 AI 分組）。"
+  },
+  "briefOpenAndRead": {
+    "message": "開啟頁面並讀取正文"
+  },
+  "briefTitleOnly": {
+    "message": "僅依標題整理"
+  },
+  "briefOpeningTabs": {
+    "message": "正在開啟頁面並讀取正文…"
+  },
+  "briefWaitingTabs": {
+    "message": "正在等待頁面載入完成…"
+  },
+  "briefPartialCoverage": {
+    "message": "已讀取 $1/$2 頁正文（$3 頁僅參考標題）"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "開啟缺失頁並重讀"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "收攏剛開啟的 $1 頁"
+  },
+  "whatsNewStep1": {
+    "message": "1. 一鍵整理成活任務卡"
+  },
+  "whatsNewStep2": {
+    "message": "2. 收攏休眠 · 無損復原"
+  },
+  "whatsNewStep3": {
+    "message": "3. 整組網頁出 AI 簡報"
+  },
+  "whatsNewPlayPause": {
+    "message": "播放或暫停示範"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "查看額度 / 自帶 Key"
+  },
+  "whatsNewActionTry": {
+    "message": "切換到活桌面看看"
+  },
+  "archiveStack": {
+    "message": "完成並封存"
+  },
+  "restoreStack": {
+    "message": "恢復至桌面"
+  },
+  "stackArchivedUndo": {
+    "message": "已封存「$1」"
+  },
+  "stackArchivedAt": {
+    "message": "已封存 · $1"
+  },
+  "archiveSummary": {
+    "message": "歷史封存 · $1 張"
+  },
+  "archiveRetentionHint": {
+    "message": "7 天未動自動封存 · 30 天後清理無筆記舊卡"
+  },
+  "archiveClearAll": {
+    "message": "清空封存"
+  },
+  "confirmArchiveClearAll": {
+    "message": "刪除所有已封存任務卡（包括其中的筆記和 AI 簡報）？"
+  },
+  "workspaceShowMore": {
+    "message": "展開其餘 $1 張"
+  },
+  "workspaceAllClearTitle": {
+    "message": "桌面已清空"
+  },
+  "workspaceAllClearText": {
+    "message": "所有任務卡皆已收進下方歷史封存，隨時可還原或整理新分頁。"
+  },
+  "workspaceGuideEstimate": {
+    "message": "目前視窗開著 $1 個分頁 · 整理後可一鍵收攏釋放 $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "目前視窗開著 $1 個分頁：1 秒收成活任務卡，還能一鍵出 AI 簡報"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "一鍵整理 $1 個分頁"
+  },
+  "whatsNewKeepClassic": {
+    "message": "經典九宮格分毫未改 · 右上角隨時切回"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro 老用戶專屬禮遇：已解鎖 2,000 永不過期雲端 AI 點（200 次簡報或 2,000 次分組）"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 秒含分頁群組無損復原"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 送 100 AI 點 · 4 協定自有 Key 免費"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 本機優先 · 不存內文不訓練"
+  },
+  "whatsNewActionOrganize": {
+    "message": "1 秒整理目前 $1 個分頁（收合可釋放 $2 MB）"
+  },
+  "proFeatureWorkspace": {
+    "message": "活桌面與 AI 簡報 — 把零散分頁收成任務卡釋放記憶體，一鍵產生帶引用對比簡報"
+  },
+  "aiClusterAction": {
+    "message": "AI 智慧歸類"
+  },
+  "aiClusterStash": {
+    "message": "AI 拆成任務卡"
+  },
+  "aiClusterAuto": {
+    "message": "快速暫存自動走 AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI 正在歸類…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "傳送分頁網域與標題進行 AI 歸類？"
+  },
+  "aiClusterConsentBody": {
+    "message": "僅傳送網站網域、標題與現有卡片名稱進行語意分組（雲端消耗 1 點，自有 API Key 永久免費）；絕不傳送網址路徑參數、Cookie 或網頁正文，不儲存也不用於訓練。"
+  },
+  "aiClusterDone": {
+    "message": "AI 已歸類為 $1 張任務卡"
+  },
+  "aiClusterFailed": {
+    "message": "AI 歸類暫時無法使用，請稍後再試。"
+  },
+  "aiClusterContinue": {
+    "message": "繼續"
   }
 }

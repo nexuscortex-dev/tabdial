@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – visuelt hurtigopkald (Speed Dial) til ny fane"
+    "message": "Tabdial – Speed Dial, fane-manager & ny fane"
   },
   "appDesc": {
-    "message": "Hurtigopkald til ny fane: dine websteder i grupper og mapper, med kopi hver dag. Intet sponsoreret, ingen konto, intet abonnement."
+    "message": "Speed dial og fane-manager: saml faner i kort, spar RAM og få AI-resuméer med kilder. Gratis BYOK, intet abonnement."
   },
   "actionTitle": {
     "message": "Føj siden til Tabdial"
@@ -499,7 +499,7 @@
     "message": "Den kopi findes ikke længere."
   },
   "unlockPitch": {
-    "message": "Lås Tabdial Pro op for AI-sortering, biblioteksoprydning, Rum, gemte sessioner, eget udseende og teams, og støt udviklingen."
+    "message": "Lås op for Tabdial Pro: 2.000 cloud AI-point uden udløb (200 resuméer eller 2.000 AI-grupperinger), AI-sortering, oprydning, Rum, gemte sessioner, gruppe-temaer og Teams."
   },
   "unlockTerms": {
     "message": "Engangsbeløb på $$9, intet abonnement. Ikke tilfreds? Skriv til os inden for 30 dage, så får du alle pengene tilbage."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro er låst op"
   },
   "proUnlockedNote": {
-    "message": "Alle 6 Pro-funktioner er aktive i denne browser. Åbn dem direkte nedenfor."
+    "message": "Alle Pro-funktioner er aktive i denne browser. Gå direkte til en af dem nedenfor."
   },
   "proActionTry": {
     "message": "Prøv gratis"
@@ -2077,22 +2077,19 @@
     "message": "Når det er tilladt, kan du også gemme og genåbne fanesessioner her."
   },
   "whatsNewTip": {
-    "message": "Tabdial opdateret: Rum, oprydning, gemte sessioner og udseende pr. gruppe."
+    "message": "Nye Living Workspace-opgavekort & AI-resuméer — din klassiske hurtigstart er uændret."
   },
   "whatsNewOpen": {
-    "message": "Se nyheder"
+    "message": "30 sek. smugkig"
   },
   "whatsNewTitle": {
-    "message": "Nyt i Tabdial"
+    "message": "For mange faner? Gør dem til et levende skrivebord på 1 sekund"
   },
   "whatsNewSubtitle": {
-    "message": "Alt gratis forbliver gratis. Her er nyhederne — prøv dem med det samme:"
-  },
-  "whatsNewSort": {
-    "message": "Klogere AI-sortering — sorterer i mapper eller grupper, beholder det der passer og kan fortrydes"
+    "message": "100 gratis cloud AI-point uden login · Din egen API-nøgle gratis for altid"
   },
   "whatsNewDone": {
-    "message": "Forstået"
+    "message": "Bliv på klassisk visning"
   },
   "sortScopeLegend": {
     "message": "Omfang"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "fra $1"
+  },
+  "viewSwitch": {
+    "message": "Startvisning"
+  },
+  "viewWorkspace": {
+    "message": "Arbejdsområde"
+  },
+  "viewClassic": {
+    "message": "Klassisk"
+  },
+  "workspaceTitle": {
+    "message": "Levende arbejdsområde"
+  },
+  "restoreAll": {
+    "message": "Gendan alle"
+  },
+  "briefConsentTitle": {
+    "message": "Generer et AI-resumé?"
+  },
+  "briefConsentText": {
+    "message": "Titler, adresser og udtrukket tekst fra siderne i dette kort sendes for at lave resuméet (10 cloud AI-point eller gratis med din egen API-nøgle). Gemmes aldrig og bruges ikke til træning."
+  },
+  "briefUseByok": {
+    "message": "Brug min egen API-nøgle"
+  },
+  "briefContinue": {
+    "message": "Fortsæt"
+  },
+  "byokTitle": {
+    "message": "Cloud-AI og egen API-nøgle"
+  },
+  "byokHint": {
+    "message": "Egen API-nøgle (valgfrit, gratis). Din nøgle bliver kun i denne browser og synkroniseres eller sikkerhedskopieres aldrig."
+  },
+  "byokProvider": {
+    "message": "Udbyder"
+  },
+  "byokBaseUrl": {
+    "message": "Base-URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API-nøgle"
+  },
+  "byokClear": {
+    "message": "Ryd"
+  },
+  "quickStash": {
+    "message": "Hurtig bunke"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organiser åbne faner i levende opgavekort på 1 sekund"
+  },
+  "liveTabsCount": {
+    "message": "$1 åbne faner klar til at blive organiseret i opgavekort"
+  },
+  "liveTabsTry": {
+    "message": "Prøv nu"
+  },
+  "collapseTabs": {
+    "message": "Organiser i kort"
+  },
+  "removePage": {
+    "message": "Fjern denne side"
+  },
+  "stackNotePlaceholder": {
+    "message": "En hurtig note til denne opgave…"
+  },
+  "addStep": {
+    "message": "Føj til kortets opgaver"
+  },
+  "briefGenerating": {
+    "message": "Læser denne gruppe…"
+  },
+  "briefEmpty": {
+    "message": "Lav et kort resumé af disse sider."
+  },
+  "briefFailed": {
+    "message": "Resuméet kunne ikke genereres."
+  },
+  "briefStop": {
+    "message": "Stop"
+  },
+  "briefCopy": {
+    "message": "Kopiér resumé"
+  },
+  "briefCopied": {
+    "message": "Kopieret"
+  },
+  "briefRegenerate": {
+    "message": "Generer igen"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Stil et opfølgende spørgsmål…"
+  },
+  "briefSend": {
+    "message": "Send"
+  },
+  "pinStack": {
+    "message": "Fastgør opgavekort"
+  },
+  "unpinStack": {
+    "message": "Frigør opgavekort"
+  },
+  "deleteStack": {
+    "message": "Slet opgavekort"
+  },
+  "stackPages": {
+    "message": "$1 sider · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 åbne"
+  },
+  "stackLess": {
+    "message": "Vis færre"
+  },
+  "stackMore": {
+    "message": "+$1 flere"
+  },
+  "sleepStack": {
+    "message": "Gem væk"
+  },
+  "continueScene": {
+    "message": "Genoptag scene"
+  },
+  "notesAction": {
+    "message": "Noter"
+  },
+  "workspaceGuideTitle": {
+    "message": "Dine faner, levende som opgaver"
+  },
+  "workspaceGuideText": {
+    "message": "Saml dine åbne faner i overskuelige opgavekort. Behold kontekst, noter, opgaver og AI-resumé — og hent hele scenen tilbage, når du har brug for den."
+  },
+  "workspaceGuideAction": {
+    "message": "Ryd op i åbne faner på 1 sekund"
+  },
+  "workspaceGuideClassic": {
+    "message": "Skift til klassisk hurtigvalg"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Tilpasset"
+  },
+  "byokInvalid": {
+    "message": "Tjek base-URL, model og API-nøgle. HTTPS er påkrævet uden for localhost."
+  },
+  "byokSaved": {
+    "message": "Kun gemt i denne browser."
+  },
+  "byokCleared": {
+    "message": "Ryddet."
+  },
+  "briefAction": {
+    "message": "Læs denne gruppe"
+  },
+  "briefFollowupHeading": {
+    "message": "Opfølgning"
+  },
+  "proCloudQuota": {
+    "message": "Cloud AI-point: $1 / $2 (resumé 10 · gruppe 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat-kompatibel (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "AI-resumétjenesten kan ikke nås lige nu. Tjek dit netværk; hvis du bruger egen API-nøgle, så tjek også nøgle og endpoint."
+  },
+  "briefFillByok": {
+    "message": "Tilføj din egen API-nøgle"
+  },
+  "briefRetry": {
+    "message": "Prøv igen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 gratis point tilbage"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-point tilbage"
+  },
+  "briefQuotaByok": {
+    "message": "Egen nøgle"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Luk åbne faner i dette kort (frigør $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 faner lagt i dvale · $2 MB frigjort"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Skiftede til Arbejdsområde — skift tilbage til Klassisk når som helst øverst til højre."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 AI-point ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Intet Pro påkrævet. Udløber aldrig (~500 resuméer eller 5.000 AI-grupperinger). Eller tilføj din egen API-nøgle gratis nedenfor."
+  },
+  "briefUnlockPro": {
+    "message": "Lås op for Pro ($$9, 2.000 point)"
+  },
+  "briefPackRestored": {
+    "message": "Cloud AI-saldo gendannet ($1 point tilbage)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 åbne faner i dette vindue ($2 nye)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 opgavefaner åbne i dette vindue"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Frigør $1 MB · 15 s fortryd"
+  },
+  "organizeAndReclaim": {
+    "message": "Organiser og gem væk"
+  },
+  "organizeOnly": {
+    "message": "Kun organiser"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Gem $1 faner væk"
+  },
+  "reopenRemaining": {
+    "message": "Åbn resterende sider"
+  },
+  "briefNoBodyNotice": {
+    "message": "Disse sider er lukkede og kræver login eller dynamisk indlæsning, så ingen tekst blev læst (ingen point brugt)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Disse sider er åbne, men hovedteksten indlæses stadig eller ligger i en beskyttet ramme (ingen point brugt)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-point tilbage (resuméer bruger $2; du kan stadig køre $1 AI-grupperinger)."
+  },
+  "briefOpenAndRead": {
+    "message": "Åbn sider og læs"
+  },
+  "briefTitleOnly": {
+    "message": "Opsummer kun titler"
+  },
+  "briefOpeningTabs": {
+    "message": "Åbner sider for at læse tekst…"
+  },
+  "briefWaitingTabs": {
+    "message": "Venter på, at siderne er færdigindlæst…"
+  },
+  "briefPartialCoverage": {
+    "message": "Læste $1 af $2 sider ($3 kun titel)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Åbn manglende og læs igen"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Gem $1 åbnede faner væk"
+  },
+  "whatsNewStep1": {
+    "message": "1. Saml faner i kort"
+  },
+  "whatsNewStep2": {
+    "message": "2. Sæt i dvale · fortryd med det samme"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI-overblik med ét klik"
+  },
+  "whatsNewPlayPause": {
+    "message": "Afspil eller sæt demo på pause"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Saldo og API-nøgle"
+  },
+  "whatsNewActionTry": {
+    "message": "Se Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Fuldfør og arkivér"
+  },
+  "restoreStack": {
+    "message": "Gendan"
+  },
+  "stackArchivedUndo": {
+    "message": "Arkiverede “$1”"
+  },
+  "stackArchivedAt": {
+    "message": "Arkiveret $1"
+  },
+  "archiveSummary": {
+    "message": "Arkiv · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d inaktiv → arkiv · simple kort ryddes efter 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Ryd arkiv"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Slet alle arkiverede kort, inklusive noter og AI-oversigter?"
+  },
+  "workspaceShowMore": {
+    "message": "Vis $1 flere"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Ryddet skrivebord"
+  },
+  "workspaceAllClearText": {
+    "message": "Alle kort er arkiveret herunder. Gendan når som helst eller organisér nye faner."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 åbne faner her · organisér og læg i dvale for at frigøre $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 faner åbne — saml dem i et opgavekort og AI-resumé på 1 sek."
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Saml $1 faner"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassisk visning uændret · Skift tilbage når som helst"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-tak: 2.000 udløbsfrie cloud AI-point låst op (200 resuméer eller 2.000 AI-grupperinger)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s fortryd (inkl. fanegrupper)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 gratis AI-point · 4-protokol BYOK gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokalt først · Aldrig gemt eller trænet"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organisér $1 faner (fold sammen og frigør $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & AI-resuméer — saml åbne faner i opgavekort og få kildehenviste oversigter"
+  },
+  "aiClusterAction": {
+    "message": "Organisér med AI"
+  },
+  "aiClusterStash": {
+    "message": "Opdel med AI"
+  },
+  "aiClusterAuto": {
+    "message": "Klassificér hurtig gem automatisk med AI"
+  },
+  "aiClusterWorking": {
+    "message": "Organiserer med AI…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Send domæner og titler til AI-gruppering?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Kun domæner, sidetitler og eksisterende kortnavne sendes til semantisk gruppering (1 cloud AI-point eller gratis med din egen API-nøgle). URL-parametre, cookies og sidetekst forlader aldrig browseren og gemmes aldrig."
+  },
+  "aiClusterDone": {
+    "message": "AI organiserede i $1 opgavekort"
+  },
+  "aiClusterFailed": {
+    "message": "AI-gruppering er midlertidigt utilgængelig. Prøv igen senere."
+  },
+  "aiClusterContinue": {
+    "message": "Fortsæt"
   }
 }

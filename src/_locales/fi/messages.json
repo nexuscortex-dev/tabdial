@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – visuaalinen pikavalinta (Speed Dial) uuteen välilehteen"
+    "message": "Tabdial – Pikavalinta, välilehtihallinta"
   },
   "appDesc": {
-    "message": "Pikavalinta uuteen välilehteen: sivustosi ryhmissä ja kansioissa, varmuuskopio joka päivä. Ei sponsoroitua, ei tiliä, ei tilausta."
+    "message": "Pikavalinta ja välilehtihallinta: ryhmittele kortteihin, säästä RAMia ja tee AI-tiivistelmiä. Oma avain ilmainen, ei tilausta."
   },
   "actionTitle": {
     "message": "Lisää tämä sivu Tabdialiin"
@@ -499,7 +499,7 @@
     "message": "Tämä kopio ei ole enää saatavilla."
   },
   "unlockPitch": {
-    "message": "Avaa Tabdial Pro käyttääksesi tekoälylajittelua, kirjaston siivousta, Tiloja, tallennettuja istuntoja, omaa ulkoasua ja tiimejä sekä tukeaksesi kehitystä."
+    "message": "Avaa Tabdial Pro: 2 000 vanhenematonta pilvi-AI-krediittiä (200 tiivistelmää tai 2 000 AI-ryhmittelyä), AI-lajittelu, kirjaston siivous, Tilat, tallennetut istunnot, ryhmäteemat ja Tiimit."
   },
   "unlockTerms": {
     "message": "Kertamaksu $$9, ei tilausta. Etkö ole tyytyväinen? Lähetä meille sähköpostia 30 päivän kuluessa, niin palautamme koko summan."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro on avattu"
   },
   "proUnlockedNote": {
-    "message": "Kaikki 6 Pro-ominaisuutta ovat käytössä tässä selaimessa. Siirry niihin alta."
+    "message": "Kaikki Pro-ominaisuudet ovat käytössä tässä selaimessa. Siirry suoraan mihin tahansa alla."
   },
   "proActionTry": {
     "message": "Kokeile ilmaiseksi"
@@ -2077,22 +2077,19 @@
     "message": "Luvan jälkeen voit myös tallentaa ja avata välilehti-istuntoja täällä."
   },
   "whatsNewTip": {
-    "message": "Tabdial päivittyi: Tilat, kirjaston siivous, tallennetut istunnot ja ryhmäkohtainen ulkoasu."
+    "message": "Uudet Living Workspace -tehtäväkortit ja AI-tiivistelmät — klassinen pikavalintasi pysyy ennallaan."
   },
   "whatsNewOpen": {
-    "message": "Katso uutuudet"
+    "message": "30 s esikatselu"
   },
   "whatsNewTitle": {
-    "message": "Uutta Tabdialissa"
+    "message": "Liikaa välilehtiä? Kokoa ne eläväksi työpöydäksi 1 sekunnissa"
   },
   "whatsNewSubtitle": {
-    "message": "Kaikki ilmainen pysyy ilmaisena. Tässä uutuudet — kokeile heti:"
-  },
-  "whatsNewSort": {
-    "message": "Älykkäämpi tekoälylajittelu — lajittelee kansioihin tai ryhmiin, säilyttää sopivat ja tukee kumoamista"
+    "message": "100 ilmaista pilvi-AI-krediittiä ilman kirjautumista · Oma API-avain aina ilmainen"
   },
   "whatsNewDone": {
-    "message": "Selvä"
+    "message": "Pysy klassisessa näkymässä"
   },
   "sortScopeLegend": {
     "message": "Laajuus"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "ryhmästä $1"
+  },
+  "viewSwitch": {
+    "message": "Aloitusnäkymä"
+  },
+  "viewWorkspace": {
+    "message": "Työtila"
+  },
+  "viewClassic": {
+    "message": "Perinteinen"
+  },
+  "workspaceTitle": {
+    "message": "Elävä työtila"
+  },
+  "restoreAll": {
+    "message": "Palauta kaikki"
+  },
+  "briefConsentTitle": {
+    "message": "Luodaanko tekoälytiivistelmä?"
+  },
+  "briefConsentText": {
+    "message": "Tämän kortin sivujen otsikot, osoitteet ja poimittu teksti lähetetään tiivistelmän luomiseksi (10 pilvi-AI-krediittiä tai ilmaiseksi omalla API-avaimella). Tietoja ei tallenneta eikä käytetä koulutukseen."
+  },
+  "briefUseByok": {
+    "message": "Käytä omaa API-avainta"
+  },
+  "briefContinue": {
+    "message": "Jatka"
+  },
+  "byokTitle": {
+    "message": "Pilvitekoäly ja oma API-avain"
+  },
+  "byokHint": {
+    "message": "Oma API-avain (valinnainen, maksuton). Avain pysyy vain tässä selaimessa eikä sitä synkronoida tai varmuuskopioida."
+  },
+  "byokProvider": {
+    "message": "Palveluntarjoaja"
+  },
+  "byokBaseUrl": {
+    "message": "Perus-URL"
+  },
+  "byokModel": {
+    "message": "Malli"
+  },
+  "byokApiKey": {
+    "message": "API-avain"
+  },
+  "byokClear": {
+    "message": "Tyhjennä"
+  },
+  "quickStash": {
+    "message": "Pikakasa"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Järjestä avoimet välilehdet eläviksi tehtäväkorteiksi sekunnissa"
+  },
+  "liveTabsCount": {
+    "message": "$1 avointa välilehteä valmiina järjestettäväksi tehtäväkorteiksi"
+  },
+  "liveTabsTry": {
+    "message": "Kokeile nyt"
+  },
+  "collapseTabs": {
+    "message": "Järjestä korteiksi"
+  },
+  "removePage": {
+    "message": "Poista tämä sivu"
+  },
+  "stackNotePlaceholder": {
+    "message": "Pikamuistiinpano tälle tehtävälle…"
+  },
+  "addStep": {
+    "message": "Lisää tämän kortin tehtäviin"
+  },
+  "briefGenerating": {
+    "message": "Luetaan tätä ryhmää…"
+  },
+  "briefEmpty": {
+    "message": "Luo tiivis yhteenveto näistä sivuista."
+  },
+  "briefFailed": {
+    "message": "Tiivistelmää ei voitu luoda."
+  },
+  "briefStop": {
+    "message": "Pysäytä"
+  },
+  "briefCopy": {
+    "message": "Kopioi tiivistelmä"
+  },
+  "briefCopied": {
+    "message": "Kopioitu"
+  },
+  "briefRegenerate": {
+    "message": "Luo uudelleen"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Kysy jatkokysymys…"
+  },
+  "briefSend": {
+    "message": "Lähetä"
+  },
+  "pinStack": {
+    "message": "Kiinnitä tehtäväkortti"
+  },
+  "unpinStack": {
+    "message": "Poista kortin kiinnitys"
+  },
+  "deleteStack": {
+    "message": "Poista tehtäväkortti"
+  },
+  "stackPages": {
+    "message": "$1 sivua · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 auki"
+  },
+  "stackLess": {
+    "message": "Näytä vähemmän"
+  },
+  "stackMore": {
+    "message": "+$1 lisää"
+  },
+  "sleepStack": {
+    "message": "Siirrä talteen"
+  },
+  "continueScene": {
+    "message": "Jatka näkymää"
+  },
+  "notesAction": {
+    "message": "Muistiinpanot"
+  },
+  "workspaceGuideTitle": {
+    "message": "Välilehtesi elävinä tehtävinä"
+  },
+  "workspaceGuideText": {
+    "message": "Kokoa avoimet välilehdet selkeiksi tehtäväkorteiksi. Säilytä konteksti, muistiinpanot, tehtävät ja tekoälytiivistelmä — ja palauta koko tilanne yhdellä klikkauksella."
+  },
+  "workspaceGuideAction": {
+    "message": "Järjestä avoimet välilehdet sekunnissa"
+  },
+  "workspaceGuideClassic": {
+    "message": "Vaihda perinteiseen pikavalintaan"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Mukautettu"
+  },
+  "byokInvalid": {
+    "message": "Tarkista perus-URL, malli ja API-avain. HTTPS vaaditaan localhostin ulkopuolella."
+  },
+  "byokSaved": {
+    "message": "Tallennettu vain tähän selaimeen."
+  },
+  "byokCleared": {
+    "message": "Tyhjennetty."
+  },
+  "briefAction": {
+    "message": "Lue tämä ryhmä"
+  },
+  "briefFollowupHeading": {
+    "message": "Jatkokysymys"
+  },
+  "proCloudQuota": {
+    "message": "Pilvi-AI-krediitit: $1 / $2 (tiivistelmä 10 · ryhmä 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokolla"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat -yhteensopiva (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Tekoälytiivistelmäpalveluun ei saada yhteyttä juuri nyt. Tarkista verkkoyhteys; jos käytät omaa API-avainta, tarkista myös avain ja päätepiste."
+  },
+  "briefFillByok": {
+    "message": "Lisää oma API-avain"
+  },
+  "briefRetry": {
+    "message": "Yritä uudelleen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 ilmaista krediittiä jäljellä"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-krediittiä jäljellä"
+  },
+  "briefQuotaByok": {
+    "message": "Oma avain"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Sulje tämän kortin avoimet välilehdet (vapauttaa $1 Mt)"
+  },
+  "sleepUndo": {
+    "message": "$1 välilehteä levossa · $2 MB vapautettu"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Vaihdettiin Työtilaan — vaihda takaisin Perinteiseen milloin vain oikeasta yläkulmasta."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-krediittiä ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Prota ei tarvita. Ei vanhene koskaan (~500 tiivistelmää tai 5 000 AI-ryhmittelyä). Tai lisää oma API-avain alle ilmaiseksi."
+  },
+  "briefUnlockPro": {
+    "message": "Avaa Pro ($$9, 2 000 krediittiä)"
+  },
+  "briefPackRestored": {
+    "message": "Pilvi-AI-saldo palautettu ($1 krediittiä jäljellä)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 avointa välilehteä tässä ikkunassa ($2 uutta)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 tehtävävälilehteä auki tässä ikkunassa"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Vapauttaa $1 Mt · 15 s kumoa"
+  },
+  "organizeAndReclaim": {
+    "message": "Järjestä ja sulje"
+  },
+  "organizeOnly": {
+    "message": "Vain järjestä"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Sulje $1 välilehteä"
+  },
+  "reopenRemaining": {
+    "message": "Avaa loput sivut"
+  },
+  "briefNoBodyNotice": {
+    "message": "Nämä sivut on suljettu ja ne vaativat kirjautumisen tai dynaamisen latauksen, joten tekstiä ei luettu (krediittejä ei kulunut)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Nämä sivut ovat auki, mutta pääteksti latautuu yhä tai on suojatussa kehyksessä (krediittejä ei kulunut)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-krediittiä jäljellä (tiivistelmä vaatii $2; voit yhä tehdä $1 AI-ryhmittelyä)."
+  },
+  "briefOpenAndRead": {
+    "message": "Avaa sivut ja lue"
+  },
+  "briefTitleOnly": {
+    "message": "Tiivistä vain otsikot"
+  },
+  "briefOpeningTabs": {
+    "message": "Avataan sivuja tekstin lukemista varten…"
+  },
+  "briefWaitingTabs": {
+    "message": "Odotetaan sivujen latautumista…"
+  },
+  "briefPartialCoverage": {
+    "message": "Luettu $1/$2 sivua ($3 vain otsikko)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Avaa puuttuvat ja lue uudelleen"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Sulje $1 avattua välilehteä"
+  },
+  "whatsNewStep1": {
+    "message": "1. Järjestä välilehdet korteiksi"
+  },
+  "whatsNewStep2": {
+    "message": "2. Laita lepotilaan · kumoa heti"
+  },
+  "whatsNewStep3": {
+    "message": "3. Tekoälytiivistelmä yhdellä klikkauksella"
+  },
+  "whatsNewPlayPause": {
+    "message": "Toista tai keskeytä esittely"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Kiintiö ja API-avain"
+  },
+  "whatsNewActionTry": {
+    "message": "Tutustu Living Workspaceen"
+  },
+  "archiveStack": {
+    "message": "Valmis ja arkistoi"
+  },
+  "restoreStack": {
+    "message": "Palauta"
+  },
+  "stackArchivedUndo": {
+    "message": "Arkistoitiin ”$1”"
+  },
+  "stackArchivedAt": {
+    "message": "Arkistoitu $1"
+  },
+  "archiveSummary": {
+    "message": "Arkisto · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 pv käyttämättä → arkisto · tavalliset kortit poistuvat 30 pv:ssä"
+  },
+  "archiveClearAll": {
+    "message": "Tyhjennä arkisto"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Poistetaanko kaikki arkistoidut kortit, mukaan lukien muistiinpanot ja AI-tiivistelmät?"
+  },
+  "workspaceShowMore": {
+    "message": "Näytä $1 lisää"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Työpöytä tyhjä"
+  },
+  "workspaceAllClearText": {
+    "message": "Kaikki kortit ovat arkistossa alla. Palauta milloin vain tai järjestä uusia välilehtiä."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 avointa välilehteä · järjestä ja lepää vapauttaaksesi $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 välilehteä auki — kokoa tehtäväkortiksi ja AI-tiivistelmäksi 1 sekunnissa"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Järjestä $1 välilehteä"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassinen näkymä ennallaan · Vaihda milloin vain"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-kiitoslahja: 2 000 vanhenematonta pilvi-AI-krediittiä avattu (200 tiivistelmää tai 2 000 AI-ryhmittelyä)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s kumous (myös välilehtiryhmät)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 ilmaista AI-krediittiä · 4 protokollan BYOK ilmainen"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Paikallinen ensin · Ei tallennusta tai koulutusta"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Järjestä $1 välilehteä (piilottamalla vapautuu $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace ja AI-tiivistelmät — kokoa avoimet välilehdet korteiksi ja luo lähdeviitatut vertailut"
+  },
+  "aiClusterAction": {
+    "message": "Järjestä tekoälyllä"
+  },
+  "aiClusterStash": {
+    "message": "Jaa tekoälyllä"
+  },
+  "aiClusterAuto": {
+    "message": "Luokittele pikatalletus automaattisesti tekoälyllä"
+  },
+  "aiClusterWorking": {
+    "message": "Tekoäly järjestää…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Lähetetäänkö verkkotunnukset ja otsikot tekoälyryhmittelyyn?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Vain verkkotunnukset, sivujen otsikot ja olemassa olevien korttien nimet lähetetään ryhmittelyyn (1 pilvi-AI-krediitti tai ilmaiseksi omalla API-avaimella). URL-parametrit, evästeet ja sivuteksti eivät poistu selaimesta."
+  },
+  "aiClusterDone": {
+    "message": "Tekoäly järjesti $1 tehtäväkortiksi"
+  },
+  "aiClusterFailed": {
+    "message": "Tekoälyryhmittely ei ole tilapäisesti käytettävissä. Yritä uudelleen."
+  },
+  "aiClusterContinue": {
+    "message": "Jatka"
   }
 }

@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Visual Speed Dial for New Tab",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – Speed Dial, Tab Manager & New Tab"
   },
   "appDesc": {
-    "message": "A speed dial for your new tab: your sites in groups and folders, backed up daily. Nothing sponsored, no account, no subscription.",
-    "description": "Short store description, max 132 characters."
+    "message": "Speed dial & tab manager for your new tab: group tabs into task cards, save RAM & stream cited AI briefs. Free BYOK, no subs."
   },
   "actionTitle": {
     "message": "Add this page to Tabdial",
@@ -601,7 +599,7 @@
     "message": "That copy is no longer available."
   },
   "unlockPitch": {
-    "message": "Unlock Tabdial Pro for AI Sort, library cleanup, Spaces, saved sessions, custom looks, Teams, and to support Tabdial's development."
+    "message": "Unlock Tabdial Pro for 2,000 never-expiring cloud AI credits (200 briefs or 2,000 AI groupings), AI Sort, library cleanup, Spaces, saved sessions, custom looks, and Teams."
   },
   "unlockTerms": {
     "message": "One-time $$9, no subscription. Not happy? Email us within 30 days for a full refund.",
@@ -2379,7 +2377,7 @@
     "message": "Tabdial Pro is unlocked"
   },
   "proUnlockedNote": {
-    "message": "All 6 Pro features are active in this browser. Jump straight to any of them below."
+    "message": "All Pro features are active in this browser. Jump straight to any of them below."
   },
   "proActionTry": {
     "message": "Try free"
@@ -2409,22 +2407,19 @@
     "message": "Once allowed, you can also save and reopen tab sessions here."
   },
   "whatsNewTip": {
-    "message": "Tabdial updated: Spaces, library cleanup, saved sessions, and custom looks."
+    "message": "New Living Workspace task cards & multi-page AI briefs — your classic speed dial stays untouched."
   },
   "whatsNewOpen": {
-    "message": "See what's new"
+    "message": "30s preview"
   },
   "whatsNewTitle": {
-    "message": "What's new in Tabdial"
+    "message": "Too many tabs? Turn them into a living desk in 1 second"
   },
   "whatsNewSubtitle": {
-    "message": "Everything free stays free. Here is what's new — try or preview right away."
-  },
-  "whatsNewSort": {
-    "message": "Smarter AI Sort — sorts into folders or groups, keeps sites that already fit, and supports undo"
+    "message": "100 free cloud AI credits with no sign-in · Bring your own API key free forever"
   },
   "whatsNewDone": {
-    "message": "Got it"
+    "message": "Stay on classic dial"
   },
   "sortScopeLegend": {
     "message": "Scope"
@@ -2455,5 +2450,398 @@
   },
   "sortFromGroup": {
     "message": "from $1"
+  },
+  "viewSwitch": {
+    "message": "Home view"
+  },
+  "viewWorkspace": {
+    "message": "Workspace"
+  },
+  "viewClassic": {
+    "message": "Classic"
+  },
+  "workspaceTitle": {
+    "message": "Living workspace"
+  },
+  "restoreAll": {
+    "message": "Restore all"
+  },
+  "briefConsentTitle": {
+    "message": "Generate an AI brief?"
+  },
+  "briefConsentText": {
+    "message": "The titles, addresses and extracted text of the pages in this stack are sent to generate the brief (10 cloud AI credits, or free with your own API key). Never stored or used for training."
+  },
+  "briefUseByok": {
+    "message": "Use my own API key"
+  },
+  "briefContinue": {
+    "message": "Continue"
+  },
+  "byokTitle": {
+    "message": "Cloud AI & own API key"
+  },
+  "byokHint": {
+    "message": "Own API key (optional, free). Your key stays in this browser only and is never synced or included in backups."
+  },
+  "byokProvider": {
+    "message": "Provider"
+  },
+  "byokBaseUrl": {
+    "message": "Base URL"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "API key"
+  },
+  "byokClear": {
+    "message": "Clear"
+  },
+  "quickStash": {
+    "message": "Quick stash"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organize open tabs into living task cards in 1 second"
+  },
+  "liveTabsCount": {
+    "message": "$1 open tabs ready to organize into task cards"
+  },
+  "liveTabsTry": {
+    "message": "Try it now"
+  },
+  "collapseTabs": {
+    "message": "Organize into cards"
+  },
+  "removePage": {
+    "message": "Remove this page"
+  },
+  "stackNotePlaceholder": {
+    "message": "A quick note for this task…"
+  },
+  "addStep": {
+    "message": "Add to this card’s to-dos"
+  },
+  "briefGenerating": {
+    "message": "Reading this stack…"
+  },
+  "briefEmpty": {
+    "message": "Generate a concise brief of these pages."
+  },
+  "briefFailed": {
+    "message": "The brief could not be generated."
+  },
+  "briefStop": {
+    "message": "Stop"
+  },
+  "briefCopy": {
+    "message": "Copy brief"
+  },
+  "briefCopied": {
+    "message": "Copied"
+  },
+  "briefRegenerate": {
+    "message": "Regenerate"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Ask a follow-up…"
+  },
+  "briefSend": {
+    "message": "Send"
+  },
+  "pinStack": {
+    "message": "Pin this task card"
+  },
+  "unpinStack": {
+    "message": "Unpin this task card"
+  },
+  "deleteStack": {
+    "message": "Delete this task card"
+  },
+  "stackPages": {
+    "message": "$1 pages · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 open"
+  },
+  "stackLess": {
+    "message": "Show less"
+  },
+  "stackMore": {
+    "message": "+$1 more"
+  },
+  "sleepStack": {
+    "message": "Tuck away"
+  },
+  "continueScene": {
+    "message": "Resume scene"
+  },
+  "notesAction": {
+    "message": "Notes"
+  },
+  "workspaceGuideTitle": {
+    "message": "Your tabs, alive as tasks"
+  },
+  "workspaceGuideText": {
+    "message": "Tuck the tabs you have open into beautiful task cards. Keep their context, notes, to-dos and an AI brief—then bring the whole scene back when you need it."
+  },
+  "workspaceGuideAction": {
+    "message": "Tidy my open tabs in 1 second"
+  },
+  "workspaceGuideClassic": {
+    "message": "Switch to the classic speed dial"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Custom"
+  },
+  "byokInvalid": {
+    "message": "Check the base URL, model and API key. HTTPS is required outside localhost."
+  },
+  "byokSaved": {
+    "message": "Saved in this browser only."
+  },
+  "byokCleared": {
+    "message": "Cleared."
+  },
+  "briefAction": {
+    "message": "Read this group"
+  },
+  "briefFollowupHeading": {
+    "message": "Follow-up"
+  },
+  "proCloudQuota": {
+    "message": "Cloud AI credits: $1 / $2 (brief 10 · group 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocol"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "The AI brief service cannot be reached right now. Check your network; if you use your own API key, check the key and endpoint too."
+  },
+  "briefFillByok": {
+    "message": "Add your own API key"
+  },
+  "briefRetry": {
+    "message": "Retry"
+  },
+  "briefQuotaFree": {
+    "message": "$1 free credits left"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI credits left"
+  },
+  "briefQuotaByok": {
+    "message": "Your key"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Close open tabs in this card (frees $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Tucked $1 tabs away · freed $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Switched to Workspace — switch back to Classic anytime at the top right."
+  },
+  "buyBriefPack": {
+    "message": "+5,000 AI credits ($$5)"
+  },
+  "briefPackHint": {
+    "message": "No Pro required. Never expires (~500 briefs or 5,000 AI groupings). Or add your own API key below for free."
+  },
+  "briefUnlockPro": {
+    "message": "Unlock Pro ($$9, 2,000 credits)"
+  },
+  "briefPackRestored": {
+    "message": "Cloud AI balance restored ($1 credits left)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 open tabs in this window ($2 new)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 task tabs open in this window"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Frees $1 MB · 15s undo"
+  },
+  "organizeAndReclaim": {
+    "message": "Organize & tuck away"
+  },
+  "organizeOnly": {
+    "message": "Organize only"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Tuck away $1 tabs"
+  },
+  "reopenRemaining": {
+    "message": "Open remaining pages"
+  },
+  "briefNoBodyNotice": {
+    "message": "These pages are closed and need sign-in or dynamic loading, so no page text was read (no credits used)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "These pages are open, but their main text is still loading or inside a protected embedded frame (no credits used)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI credits left (briefs use $2; you can still run $1 AI groupings)."
+  },
+  "briefOpenAndRead": {
+    "message": "Open pages & read"
+  },
+  "briefTitleOnly": {
+    "message": "Summarize titles only"
+  },
+  "briefOpeningTabs": {
+    "message": "Opening pages to read full text…"
+  },
+  "briefWaitingTabs": {
+    "message": "Waiting for pages to finish loading…"
+  },
+  "briefPartialCoverage": {
+    "message": "Read $1 of $2 pages ($3 title-only)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Open missing & reread"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Tuck away $1 opened tabs"
+  },
+  "whatsNewStep1": {
+    "message": "1. Organize tabs into cards"
+  },
+  "whatsNewStep2": {
+    "message": "2. Tuck away · instant undo"
+  },
+  "whatsNewStep3": {
+    "message": "3. One-click AI brief"
+  },
+  "whatsNewPlayPause": {
+    "message": "Play or pause demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Quota & API key"
+  },
+  "whatsNewActionTry": {
+    "message": "Switch to Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Complete & archive"
+  },
+  "restoreStack": {
+    "message": "Restore to desk"
+  },
+  "stackArchivedUndo": {
+    "message": "Archived “$1”"
+  },
+  "stackArchivedAt": {
+    "message": "Archived $1"
+  },
+  "archiveSummary": {
+    "message": "Archived · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "Idle 7d → archived · plain cards clear after 30d"
+  },
+  "archiveClearAll": {
+    "message": "Clear archive"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Delete all archived cards, including their notes and AI briefs?"
+  },
+  "workspaceShowMore": {
+    "message": "Show $1 more"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Desk clear"
+  },
+  "workspaceAllClearText": {
+    "message": "All task cards are archived below. Organize open tabs anytime to start a new one."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 open tabs here · organize & tuck away to free $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 tabs open in this window — tidy into a living task card & AI brief in 1s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Organize $1 tabs"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Classic speed dial untouched · Switch back anytime"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro thank-you gift: 2,000 never-expiring cloud AI credits unlocked (200 briefs or 2,000 AI groupings)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15s lossless undo (with tab groups)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 free AI credits · 4-protocol BYOK free"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Local-first · Never stored or trained"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organize $1 open tabs (tuck away to free $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & AI briefs — tidy open tabs into task cards and stream cited briefs"
+  },
+  "aiClusterAction": {
+    "message": "Organize with AI"
+  },
+  "aiClusterStash": {
+    "message": "Split with AI"
+  },
+  "aiClusterAuto": {
+    "message": "Auto-classify stash with AI"
+  },
+  "aiClusterWorking": {
+    "message": "Organizing with AI…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Send tab domains & titles for AI grouping?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Only site domains, page titles, and existing card names are sent for semantic grouping (1 cloud AI credit, or free with your own API key). URL parameters, cookies, and page text never leave your browser and are never stored or trained on."
+  },
+  "aiClusterDone": {
+    "message": "AI organized into $1 task cards"
+  },
+  "aiClusterFailed": {
+    "message": "AI grouping is temporarily unavailable. Please try again."
+  },
+  "aiClusterContinue": {
+    "message": "Continue"
   }
 }

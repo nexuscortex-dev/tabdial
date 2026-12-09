@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Apelare rapidă vizuală (Speed Dial) pentru fila nouă"
+    "message": "Tabdial – Speed Dial și Manager de file"
   },
   "appDesc": {
-    "message": "Apelare rapidă în fila nouă: site-urile tale în grupuri și dosare, cu copie zilnică. Nimic sponsorizat, fără cont, fără abonament."
+    "message": "Speed dial și manager de file: grupează filele în carduri, economisește RAM și fă rezumate AI cu surse. BYOK gratis, fără abonament."
   },
   "actionTitle": {
     "message": "Adaugă această pagină în Tabdial"
@@ -511,7 +511,7 @@
     "message": "Copia nu mai este disponibilă."
   },
   "unlockPitch": {
-    "message": "Deblochează Tabdial Pro pentru sortare AI, curățarea bibliotecii, Spații, sesiuni salvate, aspect personalizat și echipe, susținând dezvoltarea."
+    "message": "Deblochează Tabdial Pro: 2.000 credite AI cloud fără expirare (200 sinteze sau 2.000 grupări AI), sortare AI, curățare, Spații, sesiuni salvate, stiluri de grup și Echipe."
   },
   "unlockTerms": {
     "message": "O singură plată de $$9, fără abonament. Nu ești mulțumit? Scrie-ne în 30 de zile și îți returnăm toți banii."
@@ -2074,7 +2074,7 @@
     "message": "Tabdial Pro este deblocat"
   },
   "proUnlockedNote": {
-    "message": "Toate cele 6 funcții Pro sunt active în acest browser. Deschide oricare mai jos."
+    "message": "Toate funcțiile Pro sunt active în acest browser. Deschide direct oricare mai jos."
   },
   "proActionTry": {
     "message": "Încearcă gratuit"
@@ -2104,22 +2104,19 @@
     "message": "După acordarea permisiunii, poți salva și redeschide sesiuni de file aici."
   },
   "whatsNewTip": {
-    "message": "Tabdial actualizat: Spații, curățare bibliotecă, sesiuni salvate și aspect per grup."
+    "message": "Carduri noi Living Workspace și sinteze AI — apelarea rapidă clasică rămâne neschimbată."
   },
   "whatsNewOpen": {
-    "message": "Vezi noutățile"
+    "message": "Previzualizare 30 s"
   },
   "whatsNewTitle": {
-    "message": "Noutăți în Tabdial"
+    "message": "Prea multe file? Transformă-le într-un birou viu în 1 secundă"
   },
   "whatsNewSubtitle": {
-    "message": "Tot ce este gratuit rămâne gratuit. Iată noutățile — încearcă-le acum:"
-  },
-  "whatsNewSort": {
-    "message": "Sortare AI mai inteligentă — organizează în dosare sau grupuri, păstrează ce se potrivește și permite anularea"
+    "message": "100 credite AI cloud gratuite fără cont · Propria cheie API gratuită mereu"
   },
   "whatsNewDone": {
-    "message": "Am înțeles"
+    "message": "Rămâi la modul clasic"
   },
   "sortScopeLegend": {
     "message": "Domeniu"
@@ -2150,5 +2147,398 @@
   },
   "sortFromGroup": {
     "message": "din $1"
+  },
+  "viewSwitch": {
+    "message": "Vedere principală"
+  },
+  "viewWorkspace": {
+    "message": "Spațiu de lucru"
+  },
+  "viewClassic": {
+    "message": "Clasic"
+  },
+  "workspaceTitle": {
+    "message": "Spațiu de lucru viu"
+  },
+  "restoreAll": {
+    "message": "Restaurează tot"
+  },
+  "briefConsentTitle": {
+    "message": "Generezi o sinteză AI?"
+  },
+  "briefConsentText": {
+    "message": "Titlurile, adresele și textul extras al paginilor din acest card sunt trimise pentru generarea sintezei (10 credite AI cloud sau gratuit cu propria cheie API). Nu sunt stocate și nu se folosesc pentru antrenare."
+  },
+  "briefUseByok": {
+    "message": "Folosește cheia mea API"
+  },
+  "briefContinue": {
+    "message": "Continuă"
+  },
+  "byokTitle": {
+    "message": "AI în cloud și cheie API proprie"
+  },
+  "byokHint": {
+    "message": "Propria cheie API (opțional, gratuit). Cheia rămâne doar în acest browser și nu este niciodată sincronizată sau inclusă în copii de rezervă."
+  },
+  "byokProvider": {
+    "message": "Furnizor"
+  },
+  "byokBaseUrl": {
+    "message": "URL de bază"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "Cheie API"
+  },
+  "byokClear": {
+    "message": "Șterge"
+  },
+  "quickStash": {
+    "message": "Stivă rapidă"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organizează filele deschise în carduri vii de sarcini în 1 secundă"
+  },
+  "liveTabsCount": {
+    "message": "$1 file deschise gata de organizat în carduri de sarcini"
+  },
+  "liveTabsTry": {
+    "message": "Încearcă acum"
+  },
+  "collapseTabs": {
+    "message": "Organizează în carduri"
+  },
+  "removePage": {
+    "message": "Elimină această pagină"
+  },
+  "stackNotePlaceholder": {
+    "message": "O notă rapidă pentru această sarcină…"
+  },
+  "addStep": {
+    "message": "Adaugă la sarcinile acestui card"
+  },
+  "briefGenerating": {
+    "message": "Se citește acest grup…"
+  },
+  "briefEmpty": {
+    "message": "Generează o sinteză concisă a acestor pagini."
+  },
+  "briefFailed": {
+    "message": "Sinteza nu a putut fi generată."
+  },
+  "briefStop": {
+    "message": "Oprește"
+  },
+  "briefCopy": {
+    "message": "Copiază sinteza"
+  },
+  "briefCopied": {
+    "message": "Copiat"
+  },
+  "briefRegenerate": {
+    "message": "Regenerează"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Pune o întrebare suplimentară…"
+  },
+  "briefSend": {
+    "message": "Trimite"
+  },
+  "pinStack": {
+    "message": "Fixează cardul de sarcină"
+  },
+  "unpinStack": {
+    "message": "Anulează fixarea cardului"
+  },
+  "deleteStack": {
+    "message": "Șterge cardul de sarcină"
+  },
+  "stackPages": {
+    "message": "$1 pagini · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 deschise"
+  },
+  "stackLess": {
+    "message": "Afișează mai puțin"
+  },
+  "stackMore": {
+    "message": "+$1 în plus"
+  },
+  "sleepStack": {
+    "message": "Strânge"
+  },
+  "continueScene": {
+    "message": "Reia scena"
+  },
+  "notesAction": {
+    "message": "Note"
+  },
+  "workspaceGuideTitle": {
+    "message": "Filele tale, vii ca sarcini"
+  },
+  "workspaceGuideText": {
+    "message": "Strânge filele deschise în carduri de sarcini ordonate. Păstrează contextul, notele, sarcinile și sinteza AI — apoi readu toată scena oricând ai nevoie."
+  },
+  "workspaceGuideAction": {
+    "message": "Ordonează filele deschise în 1 secundă"
+  },
+  "workspaceGuideClassic": {
+    "message": "Comută la apelarea rapidă clasică"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Personalizat"
+  },
+  "byokInvalid": {
+    "message": "Verifică URL-ul de bază, modelul și cheia API. În afara localhost este necesar HTTPS."
+  },
+  "byokSaved": {
+    "message": "Salvat doar în acest browser."
+  },
+  "byokCleared": {
+    "message": "Șters."
+  },
+  "briefAction": {
+    "message": "Citește acest grup"
+  },
+  "briefFollowupHeading": {
+    "message": "Continuare"
+  },
+  "proCloudQuota": {
+    "message": "Credite AI cloud: $1 / $2 (sinteză 10 · grup 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocol"
+  },
+  "byokProtocol_openai": {
+    "message": "Compatibil OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Serviciul de sinteze AI nu poate fi contactat acum. Verifică rețeaua; dacă folosești propria cheie API, verifică și cheia și endpoint-ul."
+  },
+  "briefFillByok": {
+    "message": "Adaugă propria cheie API"
+  },
+  "briefRetry": {
+    "message": "Încearcă din nou"
+  },
+  "briefQuotaFree": {
+    "message": "$1 credite gratuite rămase"
+  },
+  "briefQuotaPack": {
+    "message": "$1 credite AI rămase"
+  },
+  "briefQuotaByok": {
+    "message": "Cheia ta"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Închide filele deschise din acest card (eliberează $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 file strânse · $2 MB eliberați"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Comutat la Spațiul de lucru — poți reveni oricând la Clasic din dreapta sus."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 credite AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Nu necesită Pro. Nu expiră niciodată (~500 sinteze sau 5.000 grupări AI). Sau adaugă gratuit propria cheie API mai jos."
+  },
+  "briefUnlockPro": {
+    "message": "Deblochează Pro ($$9, 2.000 credite)"
+  },
+  "briefPackRestored": {
+    "message": "Sold AI cloud restaurat ($1 credite rămase)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 file deschise în această fereastră ($2 noi)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 file de sarcini deschise în această fereastră"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Eliberează $1 MB · 15 s anulare"
+  },
+  "organizeAndReclaim": {
+    "message": "Organizează și strânge"
+  },
+  "organizeOnly": {
+    "message": "Doar organizează"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Strânge $1 file"
+  },
+  "reopenRemaining": {
+    "message": "Deschide paginile rămase"
+  },
+  "briefNoBodyNotice": {
+    "message": "Aceste pagini sunt închise și necesită autentificare sau încărcare dinamică, deci nu s-a citit text (fără credite consumate)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Aceste pagini sunt deschise, dar textul principal încă se încarcă sau este într-un cadru protejat (fără credite consumate)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 credite AI rămase (sintezele necesită $2; poți rula încă $1 grupări AI)."
+  },
+  "briefOpenAndRead": {
+    "message": "Deschide paginile și citește"
+  },
+  "briefTitleOnly": {
+    "message": "Rezumă doar titlurile"
+  },
+  "briefOpeningTabs": {
+    "message": "Se deschid paginile pentru a citi textul…"
+  },
+  "briefWaitingTabs": {
+    "message": "Se așteaptă finalizarea încărcării paginilor…"
+  },
+  "briefPartialCoverage": {
+    "message": "Citite $1 din $2 pagini ($3 doar titlu)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Deschide cele lipsă și recitește"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Strânge $1 file deschise"
+  },
+  "whatsNewStep1": {
+    "message": "1. Organizează filele în carduri"
+  },
+  "whatsNewStep2": {
+    "message": "2. Pune în repaus · anulare instantanee"
+  },
+  "whatsNewStep3": {
+    "message": "3. Rezumat AI dintr-un clic"
+  },
+  "whatsNewPlayPause": {
+    "message": "Redă sau pune pe pauză demonstrația"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Cotă și cheie API"
+  },
+  "whatsNewActionTry": {
+    "message": "Vezi Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Finalizează și arhivează"
+  },
+  "restoreStack": {
+    "message": "Restaurează"
+  },
+  "stackArchivedUndo": {
+    "message": "„$1” arhivat"
+  },
+  "stackArchivedAt": {
+    "message": "Arhivat $1"
+  },
+  "archiveSummary": {
+    "message": "Arhivă · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 zile inactiv → arhivă · cardurile simple se șterg la 30 zile"
+  },
+  "archiveClearAll": {
+    "message": "Golește arhiva"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Ștergi toate cardurile arhivate, inclusiv notele și rezumatele AI?"
+  },
+  "workspaceShowMore": {
+    "message": "Afișează încă $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Birou curat"
+  },
+  "workspaceAllClearText": {
+    "message": "Toate cardurile sunt în arhiva de mai jos. Restaurează sau organizează file noi oricând."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 file deschise aici · organizează și strânge pentru a elibera $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 file deschise — strânge-le în card de lucru și sinteză AI în 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Organizează $1 file"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Grila clasică neschimbată · Comută oricând"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Cadou Pro: 2.000 credite AI cloud fără expirare deblocate (200 sinteze sau 2.000 grupări AI)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Anulare 15 s (inclusiv grupuri de file)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 credite AI gratuite · BYOK 4 protocoale gratuit"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Local întâi · Nestocat și neantrenat"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organizează $1 file (strângerea eliberează $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace și sinteze AI — grupează filele deschise în carduri și generează tabele cu surse"
+  },
+  "aiClusterAction": {
+    "message": "Organizează cu AI"
+  },
+  "aiClusterStash": {
+    "message": "Împarte cu AI"
+  },
+  "aiClusterAuto": {
+    "message": "Clasifică automat rezerva cu AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI organizează…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Trimiți domeniile și titlurile pentru gruparea AI?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Se trimit doar domeniile, titlurile paginilor și numele cardurilor existente pentru grupare semantică (1 credit AI cloud sau gratuit cu propria cheie API). Parametrii URL, cookie-urile și textul paginilor nu părăsesc niciodată browserul."
+  },
+  "aiClusterDone": {
+    "message": "AI a organizat în $1 carduri de sarcini"
+  },
+  "aiClusterFailed": {
+    "message": "Gruparea AI este temporar indisponibilă. Încearcă din nou."
+  },
+  "aiClusterContinue": {
+    "message": "Continuă"
   }
 }

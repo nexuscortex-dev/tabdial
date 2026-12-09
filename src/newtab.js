@@ -5,7 +5,7 @@ import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSyn
 import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, togglePin, noteToMarkdown } from './notes.js';
 import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
 import { readOnly, refreshTeams, fetchTeamPictures, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
-import { isPaid, checkPaid, recheckPaid, hasAskedToPay, openPaymentPage, unlockWithKey } from './pay.js';
+import { isPaid, recheckPaid, hasAskedToPay, openPaymentPage, getEntitlementCached, unlockWithKey, refreshEntitlement, hasAnyPurchase } from './pay.js';
 import { suggestMoves, loose, sortableDials, allSortableDials, topFolders, folderOf as folderPathOf } from './sort.js';
 import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress } from './select.js';
 import { jumpList, jump, matching, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
@@ -30,7 +30,9 @@ import { bookmarkFolderToGroup, listImportableBookmarkFolders, validBookmarkUrl 
 import { pickSites } from './picksites.js';
 import { catalog } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
-import { WHATS_NEW_ID, shouldShowWhatsNew } from './whatsnew.js';
+import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
+import { initWorkspace, preloadWorkspace, renderWorkspace } from './workspace.js';
+import { loadStacks, saveStacks, upsertStacks, cachedStacks } from './stacks.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -66,8 +68,13 @@ for (const copy of document.querySelectorAll('.pro-feature-copy')) {
   copy.replaceChildren(head, desc);
 }
 
-let state = await load();
-let siteCatalogOpen = (await chrome.storage.local.get('siteCatalogOpen')).siteCatalogOpen === true;
+const [loadedState, catalogOpen] = await Promise.all([
+  load(),
+  chrome.storage.local.get('siteCatalogOpen'),
+  preloadWorkspace().catch(() => {}),
+]);
+let state = loadedState;
+let siteCatalogOpen = catalogOpen.siteCatalogOpen === true;
 
 const activeWorkspaceObj = () => (Array.isArray(state.settings.workspaces) ? state.settings.workspaces : []).find((ws) => ws.id === state.settings.activeWorkspace) || null;
 // A personal group made inside the active Space joins it at once; team groups never do (Spaces list personal groups only).
@@ -423,7 +430,6 @@ function render() {
   const { backgroundColor: color, backgroundImage: image } = bgLayer.style; // for paint.js
   const painted = kind === 'live' ? { color, image: `url("${posterOf(background)}")`, tone: document.body.dataset.tone } // its sharp still is too big to copy
     : !['image', 'daily', 'video'].includes(kind) && { color, image, tone: document.body.dataset.tone };
-  try { localStorage.setItem('paint', JSON.stringify({ theme, font, bgDim, bgBlur, cardOpacity, bgKind: kind, dialStyle: document.body.dataset.dialStyle || '', ...(painted && { bgLayer: painted }) })); } catch {}
   drawCredit(kind, background);
   drawMoving(background);
   if (kind === 'daily' && !photoAsked) freshPhoto(); // picked here or on another computer
@@ -547,6 +553,13 @@ function render() {
   if (!$('#sessions-box').hidden) renderSavedSessions();
   if (folderDialog.open) renderFolder();
   showSelectBar();
+  renderWorkspace();
+  try {
+    localStorage.setItem('paint', JSON.stringify({
+      theme, font, bgDim, bgBlur, cardOpacity, bgKind: kind, dialStyle: document.body.dataset.dialStyle || '',
+      homeView: document.body.dataset.homeView === 'workspace' && cachedStacks().length > 0 ? 'workspace' : 'classic', ...(painted && { bgLayer: painted }),
+    }));
+  } catch {}
   balance();
   clearClock(); // the lift moved the clock: a card that steps aside from it is placed again
   if (before) glide(before);
@@ -595,11 +608,15 @@ function glide(before) {
 // page by less than half of it. The lift is remembered (paint.js) so a new tab opens with it already in place.
 // While the Search box has words in it, nothing moves.
 function balance() {
-  if (effectiveQuery().trim()) return;
   const root = document.documentElement;
+  if (document.body.dataset.homeView === 'workspace') {
+    root.style.setProperty('--lift', '0px');
+    return;
+  }
+  if (effectiveQuery().trim()) return;
   root.style.setProperty('--lift', '0px');
   const main = document.querySelector('main');
-  const last = [...main.children].reverse().find((el) => el.id !== 'photo-credit' && el.getClientRects().length && el.getBoundingClientRect().height > 0);
+  const last = [...main.children].reverse().find((el) => el.id !== 'photo-credit' && getComputedStyle(el).position !== 'fixed' && el.getClientRects().length && el.getBoundingClientRect().height > 0);
   if (!last) return;
   const spare = innerHeight - (last.getBoundingClientRect().bottom + scrollY) - parseFloat(getComputedStyle(main).paddingBottom);
   const lift = Math.round(Math.min(Math.max(0, spare) * 0.4, innerHeight * 0.22));
@@ -2907,6 +2924,8 @@ async function removeDrawerPermissions(tab) {
   if (tab !== 'tabs') return chrome.permissions.remove({ permissions: permissionsOf(LISTS[tab]) });
   await chrome.permissions.remove({ permissions: ['tabs'] });
   await chrome.permissions.remove({ permissions: ['sessions'] }).catch(() => {});
+  await chrome.permissions.remove({ permissions: ['tabGroups'] }).catch(() => {});
+  await chrome.storage.local.remove('tabdialTabGroupsAsked').catch(() => {});
 }
 const drawerTab = () => drawer.querySelector('[name=drawer-tab]:checked').value;
 
@@ -4513,6 +4532,7 @@ $('#open-settings').addEventListener('click', () => {
   showSyncStatus();
   showCode();
   showBackups();
+  showPlus();
   refreshPaid();
   $('#team-status').textContent = '';
   showTeams();
@@ -4727,14 +4747,38 @@ function setUnlocked(paid) {
   $('#pro-unlocked-box').hidden = !unlocked;
 }
 setUnlocked(false);
+
+let lastEntitlementRemaining = null;
+let hasPurchaseCached = false;
+function rememberEntitlement(entitlement) {
+  const remaining = entitlement?.cloudAi?.remaining;
+  lastEntitlementRemaining = Number.isFinite(remaining) ? remaining : null;
+  hasPurchaseCached = hasAnyPurchase(entitlement);
+}
+
+async function renderProEntitlement() {
+  const entitlement = await getEntitlementCached().catch(() => null);
+  if (!entitlement) return;
+  rememberEntitlement(entitlement);
+  const cloud = entitlement.cloudAi;
+  const quota = $('#pro-quota');
+  const showQuota = Boolean(cloud && Number.isFinite(cloud.remaining) && Number.isFinite(cloud.limit));
+  const showPack = Boolean(entitlement.packAvailable && (!unlocked || (cloud && Number.isFinite(cloud.remaining) && cloud.remaining <= 200)));
+  quota.hidden = !showQuota;
+  quota.textContent = showQuota ? t('proCloudQuota', String(cloud.remaining), String(cloud.limit)) : '';
+  $('#pro-pack-box').hidden = !showPack;
+  $('#pro-entitlement').hidden = !showQuota && !showPack;
+}
 let webdavState = null; // cached so a click can synchronously re-request a revoked origin permission
 isPaid().then((paid) => { setUnlocked(paid); applyCustomCss(); applyScheduledSpace(); refreshProDiscovery(); });
+getEntitlementCached().then(rememberEntitlement).catch(() => {});
 
 let webdavCopiesUrl = '';
 async function showPlus() {
   const [drive, webdav, webdavMode] = await Promise.all([getDrive(), getWebDav(), getWebDavMode()]);
   webdavState = webdav;
   setUnlocked(await isPaid());
+  await renderProEntitlement();
   $('#settings-tabs [value="unlock"]').parentElement.hidden = false;
   $('#unlock-box').hidden = unlocked;
   $('#pro-unlocked-box').hidden = !unlocked;
@@ -4802,7 +4846,7 @@ async function showWebDavCopies() {
           if (!(await granted)) return;
           if (!confirm(t('confirmWebDavRestore'))) return;
           const backup = await readWebDavBackup(name);
-          const { added, thumbnails } = applyBackupText(backup);
+          const { added, thumbnails } = await applyBackupText(backup);
           await saveAndRender();
           await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
           if ($('#webdav-history').open) showWebDavCopies();
@@ -4821,12 +4865,39 @@ $('#webdav-history').addEventListener('toggle', () => { if ($('#webdav-history')
 // Back from the payment page, ask again. Only users who opened it have a purchase id to ask about. Stripe's notice can
 // take a minute to arrive, so for a while after opening the page, Settings also asks every 10 seconds.
 let paymentOpenedAt = 0;
+let pendingCheckout = null;
+let refreshingPaid = false;
+let paidRefreshedAt = 0;
+const pendingCheckoutActive = () => Boolean(pendingCheckout) && Date.now() - paymentOpenedAt < 15 * 60e3;
 async function refreshPaid() {
-  if (!(await isPaid()) && (await hasAskedToPay()) && (await checkPaid().catch(() => false))) unlockStatus(t('unlocked'));
-  showPlus();
+  if (refreshingPaid) return;
+  refreshingPaid = true;
+  try {
+    const asked = await hasAskedToPay();
+    if (asked && (pendingCheckoutActive() || (settingsDialog.open && !(await isPaid()))) && Date.now() - paidRefreshedAt >= 1500) {
+      paidRefreshedAt = Date.now();
+      const beforePaid = pendingCheckout?.beforePaid ?? unlocked;
+      const beforeRemaining = pendingCheckout ? pendingCheckout.beforeRemaining : lastEntitlementRemaining;
+      const after = await refreshEntitlement().catch(() => null);
+      if (after) {
+        if (!beforePaid && after.paid) {
+          unlockStatus(t('unlocked'));
+          pendingCheckout = null;
+        } else if (after.cloudAi?.period === 'pack' && Number.isFinite(after.cloudAi.remaining)
+          && (beforeRemaining === null ? after.cloudAi.remaining > 0 : after.cloudAi.remaining > beforeRemaining)) {
+          unlockStatus(t('briefPackRestored', String(after.cloudAi.remaining)));
+          pendingCheckout = null;
+        }
+      }
+    }
+    if (settingsDialog.open) await showPlus();
+  } finally {
+    refreshingPaid = false;
+  }
 }
-window.addEventListener('focus', () => { if (settingsDialog.open) refreshPaid(); });
-setInterval(() => { if (settingsDialog.open && Date.now() - paymentOpenedAt < 15 * 60e3) refreshPaid(); }, 10_000);
+window.addEventListener('focus', () => { refreshPaid(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPaid(); });
+setInterval(() => { if (!document.hidden && Date.now() - paymentOpenedAt < 15 * 60e3 && (pendingCheckout || settingsDialog.open)) refreshPaid(); }, 10_000);
 
 // For buttons that talk to a server: no double clicks, and the outcome goes to the status line of the button's tab.
 async function run(button, work, status = backupStatus) {
@@ -4842,21 +4913,36 @@ async function run(button, work, status = backupStatus) {
 }
 // Unlocking sends nexuscortex.dev the purchase id, a license key or a Google ID token: Firefox asks first, like Sort.
 const SIGN_IN = { data_collection: ['authenticationInfo'] };
-$('#unlock').addEventListener('click', (e) => {
+async function startCheckout(plan, allowed = askFirefox ? chrome.permissions.request(SIGN_IN) : true) {
+  if (!(await allowed)) return;
+  paymentOpenedAt = Date.now();
+  paidRefreshedAt = 0;
+  pendingCheckout = {
+    plan: plan === 'pack_500' ? 'pack_500' : 'pro',
+    beforePaid: unlocked,
+    beforeRemaining: lastEntitlementRemaining,
+  };
+  await openPaymentPage(plan);
+}
+function openCheckout(plan, buttonEl = null) {
   const allowed = askFirefox ? chrome.permissions.request(SIGN_IN) : true; // first: within the click
-  run(e.currentTarget, async () => {
-    if (!(await allowed)) return;
-    await openPaymentPage();
-    paymentOpenedAt = Date.now();
-  }, unlockStatus);
-});
+  const checkout = () => startCheckout(plan, allowed);
+  if (buttonEl) return run(buttonEl, checkout, unlockStatus);
+  return checkout();
+}
+const showClaimedEntitlement = (entitlement) => {
+  if (entitlement?.paid) unlockStatus(t('unlocked'));
+  else if (hasAnyPurchase(entitlement)) unlockStatus(t('briefPackRestored', String(entitlement.cloudAi?.remaining ?? 0)));
+};
+$('#unlock').addEventListener('click', (e) => openCheckout('', e.currentTarget));
+$('#buy-brief-pack').addEventListener('click', (e) => openCheckout('pack_500', e.currentTarget));
 $('#license-unlock').addEventListener('click', (e) => {
   const allowed = askFirefox ? chrome.permissions.request(SIGN_IN) : true; // first: within the click
   run(e.currentTarget, async () => {
     if (!(await allowed)) return;
-    await unlockWithKey($('#license-key').value);
+    const entitlement = await unlockWithKey($('#license-key').value);
     $('#license-key').value = '';
-    unlockStatus(t('unlocked'));
+    showClaimedEntitlement(entitlement);
   }, unlockStatus);
 });
 // "Sign in with Google" under "I already paid": the account that paid unlocks this browser and connects Drive.
@@ -4864,14 +4950,14 @@ $('#account-signin').addEventListener('click', (e) => {
   const granted = chrome.permissions.request({ permissions: identity(), ...(askFirefox && SIGN_IN) }); // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
-    await connectDrive(true);
-    unlockStatus(t('unlocked'));
+    const entitlement = await connectDrive(true);
+    showClaimedEntitlement(entitlement);
   }, unlockStatus);
 });
 // Connecting Drive is between the browser and Google; only a browser with the unlock also tells nexuscortex.dev the
 // account (drive.js), which Firefox asks about first.
 $('#drive-connect').addEventListener('click', (e) => {
-  const granted = chrome.permissions.request({ permissions: identity(), ...(askFirefox && unlocked && SIGN_IN) }); // first: it needs this click
+  const granted = chrome.permissions.request({ permissions: identity(), ...(askFirefox && (unlocked || hasPurchaseCached) && SIGN_IN) }); // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
     await connectDrive();
@@ -4886,19 +4972,20 @@ $('#drive-now').addEventListener('click', (e) => run(e.currentTarget, async () =
 
 // A backup file in Tabdial's export format, wherever it was read from: merge its dials and thumbnails, take its
 // background, layout, notes and to-dos, and say how much came in. Drive and WebDAV restores share this so they can't drift.
-function applyBackupText(text) {
+async function applyBackupText(text) {
   const { added, thumbnails } = mergeImport(state, parseImport(text));
-  const { settings } = JSON.parse(text);
+  const { settings, stacks: backupStacks } = JSON.parse(text);
   if (typeof settings?.background === 'string') state.settings.background = settings.background; // an uploaded picture too
   takeNotesAndTodos(text);
   Object.assign(state.settings, lookOf(settings));
+  if (Array.isArray(backupStacks)) await saveStacks((existing) => upsertStacks(existing, backupStacks));
   return { added, thumbnails };
 }
 
 $('#drive-restore').addEventListener('click', (e) => run(e.currentTarget, async () => {
   if (!confirm(t('confirmDriveRestore'))) return;
   const text = await readDriveBackup();
-  const { added, thumbnails } = applyBackupText(text);
+  const { added, thumbnails } = await applyBackupText(text);
   await saveAndRender();
   await backUpToDrive(true); // the backup now holds this computer's dials too, and daily backups go on from here
   backupStatus([t('driveRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(text)].filter(Boolean).join('\n'));
@@ -5056,7 +5143,7 @@ $('#webdav-restore').addEventListener('click', (e) => {
     if (!(await granted)) return;
     if (!confirm(t('confirmWebDavRestore'))) return;
     const text = await readWebDavBackup();
-    const { added, thumbnails } = applyBackupText(text);
+    const { added, thumbnails } = await applyBackupText(text);
     await saveAndRender();
     await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
     if ($('#webdav-history').open) showWebDavCopies();
@@ -5560,7 +5647,11 @@ function refreshProDiscovery() {
     badge.hidden = n === 0;
     badge.textContent = n ? t('cleanupFoundCount', n) : '';
   }
-  for (const button of document.querySelectorAll('[data-pro-action]')) button.textContent = proActionText(button.dataset.proAction);
+  for (const button of document.querySelectorAll('[data-pro-action]')) {
+    if (['sort', 'cleanup', 'spaces', 'sessions', 'look', 'teams'].includes(button.dataset.proAction)) {
+      button.textContent = proActionText(button.dataset.proAction);
+    }
+  }
 }
 const closeIfOpen = (dialog) => { if (dialog?.open) dialog.close(); };
 function allGroupsSortable(own = ownGroups(state.groups)) {
@@ -5633,6 +5724,22 @@ async function runProAction(action) {
     closeIfOpen(whatsNewDialog);
     if (!settingsDialog.open) $('#open-settings').click();
     showTab('teams');
+    return;
+  }
+  if (action === 'whatsnew') {
+    closeIfOpen(settingsDialog);
+    await openWhatsNewShowcase();
+    return;
+  }
+  if (action === 'workspace') {
+    closeIfOpen(whatsNewDialog);
+    closeIfOpen(settingsDialog);
+    workspaceApi?.openWorkspace?.();
+    return;
+  }
+  if (action === 'byok') {
+    closeIfOpen(whatsNewDialog);
+    openByokSettings();
   }
 }
 for (const button of document.querySelectorAll('[data-pro-action]')) {
@@ -6428,7 +6535,8 @@ dialForm.addEventListener('submit', (e) => {
 });
 
 $('#export').addEventListener('click', async () => {
-  const blob = new Blob([exportState(state, await historyOn())], { type: 'application/json' });
+  const stacksRecord = await loadStacks();
+  const blob = new Blob([exportState(state, await historyOn(), stacksRecord.stacks)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `tabdial-${new Date().toISOString().slice(0, 10)}.json`;
@@ -6480,6 +6588,10 @@ async function importText(text) {
     const todos = infinityTodos(text).filter((x) => !state.todos.some((y) => y.text === x.text));
     for (const { text: words, done } of todos) state.todos.push({ ...newTodo(words, posBefore(state.todos)), done });
     const [ownNotes, ownTodos] = takeNotesAndTodos(text); // a Tabdial export's own
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed?.app === 'tabdial' && Array.isArray(parsed.stacks)) await saveStacks((existing) => upsertStacks(existing, parsed.stacks));
+    } catch {}
     await saveAndRender();
     status.textContent = added && thumbnails ? t('importedAndRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails'))
       : added ? t('imported', plural(added, 'nDials'))
@@ -6553,8 +6665,12 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     refreshProDiscovery();
     if (unlocked) applyScheduledSpace();
   }
+  if (area === 'local' && (changes.paid || changes.entitlement)) {
+    const entitlement = await getEntitlementCached().catch(() => null);
+    if (entitlement) rememberEntitlement(entitlement);
+  }
   if (area === 'local' && 'hostsHeld' in changes) heldAt = changes.hostsHeld.newValue || 0;
-  if (area === 'local' && (changes.paid || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup ran
+  if (area === 'local' && (changes.paid || changes.entitlement || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup or entitlement refresh ran
   if (area !== 'local' || !changes.tabdial) return;
   if (changes.tabdial.newValue?.rev === state.rev || loadSaved(changes.tabdial.newValue?.rev)) return; // our own save
   state = await load();
@@ -6618,19 +6734,184 @@ async function showWhatsNewTip() {
   const got = await chrome.storage.local.get(['whatsNewPending', 'whatsNewSeen']);
   if (!shouldShowWhatsNew(got)) return false;
   if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
+  const { count = 0 } = await workspaceApi?.countWindowTabs?.() || {};
+  const live = count >= 2;
+  $('#whats-new-tip-text').textContent = live ? t('whatsNewTipLive', String(count)) : t('whatsNewTip');
+  const organize = $('#whats-new-organize');
+  organize.hidden = !live;
+  if (live) organize.textContent = t('whatsNewOrganizeNow', String(count));
   $('#whats-new-tip').showPopover();
+  workspaceApi?.refreshLiveBar?.();
   return true;
 }
 async function markWhatsNewSeen() {
   await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID });
   await chrome.storage.local.remove('whatsNewPending');
 }
-$('#whats-new-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed') markWhatsNewSeen(); });
-$('#whats-new-open').addEventListener('click', async () => {
-  await markWhatsNewSeen();
+let resetWhatsNewShowcase = () => {};
+let startWhatsNewShowcase = () => {};
+function wireWhatsNewShowcase() {
+  const dialog = $('#whats-new-dialog');
+  const video = $('#wn-demo-video');
+  if (!dialog || !video) return;
+  const playToggle = $('#wn-play-toggle');
+  const steps = [...dialog.querySelectorAll('[data-wn-step]')]
+    .sort((a, b) => Number(a.dataset.wnStep) - Number(b.dataset.wnStep));
+
+  const syncPlayToggle = () => {
+    playToggle?.setAttribute('aria-pressed', String(!video.paused && !video.ended));
+  };
+  const syncSteps = () => {
+    const current = whatsNewStepAt(video.currentTime, video.duration);
+    steps.forEach((step, position) => {
+      const active = position === current.index;
+      const done = position < current.index;
+      step.classList.toggle('is-active', active);
+      step.classList.toggle('is-done', done);
+      if (active) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+      const fill = step.querySelector('.wn-step-fill');
+      if (fill) fill.style.transform = `scaleX(${done ? 1 : active ? current.progress : 0})`;
+    });
+  };
+  let asset = null;
+  const fallBackToLocalVideo = () => {
+    if (!asset?.remote || video.dataset.fellBack === '1') return;
+    video.dataset.fellBack = '1';
+    video.poster = asset.fallbackPoster;
+    video.src = asset.fallbackSrc;
+    video.load();
+    if (dialog.open) video.play().catch(() => {});
+  };
+  video.addEventListener('error', fallBackToLocalVideo);
+  const bindVideo = () => {
+    if (video.dataset.bound === '1') return;
+    asset = whatsNewVideoFor(uiLanguage());
+    video.poster = asset.poster;
+    video.src = asset.src;
+    video.dataset.bound = '1';
+    video.preload = 'metadata';
+    if (asset.remote) {
+      const posterProbe = new Image();
+      posterProbe.onerror = () => { video.poster = asset.fallbackPoster; };
+      posterProbe.src = asset.poster;
+    }
+    video.load();
+  };
+  const playVideo = () => {
+    bindVideo();
+    video.play().catch(() => {});
+    syncPlayToggle();
+    syncSteps();
+  };
+  const pauseVideo = () => {
+    video.pause();
+    syncPlayToggle();
+    syncSteps();
+  };
+  const toggleVideo = () => {
+    if (video.paused || video.ended) playVideo();
+    else pauseVideo();
+  };
+
+  playToggle?.addEventListener('click', toggleVideo);
+  video.addEventListener('click', toggleVideo);
+  for (const step of steps) {
+    step.addEventListener('click', () => {
+      const index = Number(step.dataset.wnStep);
+      const beat = WHATS_NEW_BEATS[index] ?? 0;
+      bindVideo();
+      const end = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : beat;
+      try { video.currentTime = Math.min(beat, end); } catch {}
+      playVideo();
+    });
+  }
+  for (const event of ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked']) video.addEventListener(event, syncSteps);
+  for (const event of ['play', 'pause', 'ended']) {
+    video.addEventListener(event, () => {
+      syncPlayToggle();
+      syncSteps();
+    });
+  }
+  dialog.addEventListener('close', () => {
+    video.pause();
+    try { video.currentTime = 0; } catch {}
+    syncPlayToggle();
+    syncSteps();
+  });
+
+  resetWhatsNewShowcase = () => {
+    video.pause();
+    try { video.currentTime = 0; } catch {}
+    syncPlayToggle();
+    syncSteps();
+  };
+  startWhatsNewShowcase = () => {
+    bindVideo();
+    syncPlayToggle();
+    syncSteps();
+    if (!dialog.open) return;
+    try { video.currentTime = 0; } catch {}
+    video.play().catch(() => {});
+  };
+  resetWhatsNewShowcase();
+}
+wireWhatsNewShowcase();
+
+async function refreshWhatsNewCta() {
+  const cta = $('#wn-primary-cta');
+  const label = $('#wn-primary-cta-label');
+  if (!cta || !label) return;
+  let count = 0;
+  let mb = 0;
+  try {
+    const live = await workspaceApi?.countWindowTabs?.();
+    count = Number.isFinite(live?.count) ? live.count : 0;
+    mb = Number.isFinite(live?.mb) ? live.mb : 0;
+  } catch {}
+  if (count >= 2) {
+    cta.dataset.wnMode = 'organize';
+    label.textContent = t('whatsNewActionOrganize', String(count), `~${mb}`);
+  } else {
+    cta.dataset.wnMode = 'workspace';
+    label.textContent = t('whatsNewActionTry');
+  }
+}
+
+async function openWhatsNewShowcase() {
+  const paid = unlocked || await isPaid();
+  $('#wn-pro-gift').hidden = !paid;
+  $('#wn-sub-free').hidden = paid;
+  $('#wn-stay-btn').textContent = t(document.body.dataset.homeView === 'workspace' ? 'close' : 'whatsNewDone');
+  await refreshWhatsNewCta();
+  resetWhatsNewShowcase();
+  const dialog = $('#whats-new-dialog');
+  if (!dialog.open) dialog.showModal();
+  startWhatsNewShowcase();
+}
+
+$('#wn-primary-cta').addEventListener('click', (e) => {
+  if (e.currentTarget.dataset.wnMode === 'organize') {
+    workspaceApi?.organizeFromGesture?.();
+    closeIfOpen($('#whats-new-dialog'));
+    closeIfOpen(settingsDialog);
+    return;
+  }
+  runProAction('workspace');
+});
+
+$('#whats-new-tip').addEventListener('toggle', (e) => {
+  if (e.newState !== 'closed') return;
+  markWhatsNewSeen().then(() => workspaceApi?.refreshLiveBar?.(), () => {});
+});
+$('#whats-new-open').addEventListener('click', () => {
   $('#whats-new-tip').hidePopover();
-  refreshProDiscovery();
-  $('#whats-new-dialog').showModal();
+  openWhatsNewShowcase();
+});
+$('#whats-new-organize').addEventListener('click', () => {
+  workspaceApi?.organizeFromGesture?.();
+  $('#whats-new-tip').hidePopover();
+  markWhatsNewSeen().then(() => workspaceApi?.refreshLiveBar?.(), () => {});
 });
 
 // Once there are dials, a tip about Jump when a new tab opens. Closing it, or using Jump, ends it.
@@ -6646,6 +6927,21 @@ chrome.storage.local.get(['videoPoster', 'livePoster']).then(({ videoPoster: p, 
   videoPoster = typeof p === 'string' ? p : '';
   livePoster ??= typeof l?.bg === 'string' && typeof l.image === 'string' ? l : null; // unless one was made meanwhile
   if (isMoving(state.settings.background)) render();
+});
+function openByokSettings() {
+  if (!settingsDialog.open) $('#open-settings').click();
+  showTab('unlock');
+  $('#byok-card')?.scrollIntoView({ block: 'center' });
+  requestAnimationFrame(() => $('#byok-key')?.focus());
+}
+const workspaceApi = initWorkspace({
+  getState: () => state,
+  saveAndRender,
+  renderOnly: render,
+  openAddSite: () => openDialDialog(null),
+  openCheckout: (plan) => startCheckout(plan),
+  openByokSettings,
+  openShowcase: () => openWhatsNewShowcase(),
 });
 render();
 tick();

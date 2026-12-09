@@ -4,8 +4,9 @@
 // Sign-in is launchWebAuthFlow on Chrome and Edge alike (Edge has no getAuthToken). The daily run renews the token
 // without a window (prompt=none); if Google wants the user again, Settings asks them to reconnect.
 import { exportState, historyOn } from './import.js';
-import { isPaid, linkGoogleAccount } from './pay.js';
+import { hasAnyPurchase, hasPurchase, linkGoogleAccount } from './pay.js';
 import { t } from './i18n.js';
+import { loadStacks } from './stacks.js';
 
 // OAuth client ("Web application") from Google Cloud, with https://<extension id>.chromiumapp.org/ as redirect URIs.
 // `npm run zip` refuses to package while CLIENT_ID is still the placeholder from package.json's check.
@@ -21,6 +22,10 @@ export const signInNeeded = () => t('driveSignInAgain');
 // Firefox can't make identity optional, so its build asks for it at install (package.json `zip:firefox`).
 export const identity = () => (chrome.runtime.getManifest().optional_permissions?.includes('identity') ? ['identity'] : []);
 
+async function backupRevision(tabdial, stacksRecord) {
+  return stacksRecord.stacks.length ? `${tabdial.rev}:${stacksRecord.rev}` : tabdial.rev;
+}
+
 export const getDrive = async () => (await chrome.storage.local.get('drive')).drive || null;
 const updateDrive = async (changes) => chrome.storage.local.set({ drive: { ...await getDrive(), ...changes } });
 
@@ -29,7 +34,7 @@ function ok(res) {
   return res;
 }
 
-async function signIn(interactive, account) {
+async function signIn(interactive, account, { link = true } = {}) {
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.search = new URLSearchParams({
     client_id: CLIENT_ID,
@@ -61,9 +66,9 @@ async function signIn(interactive, account) {
   const expiresAt = Date.now() + (Number(params.get('expires_in')) - 60) * 1000;
   await chrome.storage.session.set({ driveToken: { token, expiresAt } });
   const idToken = params.get('id_token');
-  // A browser with the unlock tells nexuscortex.dev which Google account it backs up to: that is how the buyer's
-  // other browsers unlock ("I already paid"). Without the unlock, a sign-in goes to Google alone.
-  if (await isPaid()) await linkGoogleAccount(idToken).catch(() => {}); // the next sign-in tells it again
+  // A browser with Pro or a brief pack tells nexuscortex.dev which Google account it backs up to: that is how the
+  // buyer's other browsers restore it ("I already paid"). Without a purchase, a sign-in goes to Google alone.
+  if (link && await hasPurchase()) await linkGoogleAccount(idToken).catch(() => {}); // the next sign-in tells it again
   return { token, idToken };
 }
 
@@ -102,10 +107,12 @@ async function findBackup(interactive) {
 export async function connectDrive(unlock = false) {
   const before = await getDrive(); // set when reconnecting: the file this computer already writes is not "from elsewhere"
   await chrome.storage.session.remove('driveToken');
-  const { idToken } = await signIn(true);
-  if (unlock && !(await isPaid())) {
+  const { idToken } = await signIn(true, undefined, { link: !unlock });
+  let entitlement = null;
+  if (unlock) {
     try {
-      if (!(await linkGoogleAccount(idToken))) throw new Error(t('accountNotPaid'));
+      entitlement = await linkGoogleAccount(idToken);
+      if (!hasAnyPurchase(entitlement)) throw new Error(t('accountNotPaid'));
     } catch (err) {
       // The Drive this browser already backs up to, if any, stays as it was
       await (before ? chrome.storage.session.remove('driveToken') : disconnectDrive());
@@ -121,6 +128,7 @@ export async function connectDrive(unlock = false) {
   } });
   await scheduleDrive();
   if (!found) await backUpToDrive(true);
+  return entitlement;
 }
 
 // Replace the backup file with everything stored now. A resumable upload, because thumbnails and a background image
@@ -137,8 +145,9 @@ export async function backUpToDrive(interactive = false) {
         { method: 'POST', headers: JSON_TYPE, body: JSON.stringify({ name: FILE_NAME, mimeType: 'application/json' }) }, interactive);
     }
     const upload = ok(res).headers.get('Location');
-    const file = await ok(await driveFetch(upload, { method: 'PUT', body: exportState(tabdial, await historyOn()) }, interactive)).json();
-    await updateDrive({ fileId: file.id, lastAt: Date.now(), rev: tabdial.rev, found: '', error: '' });
+    const stacksRecord = await loadStacks();
+    const file = await ok(await driveFetch(upload, { method: 'PUT', body: exportState(tabdial, await historyOn(), stacksRecord.stacks) }, interactive)).json();
+    await updateDrive({ fileId: file.id, lastAt: Date.now(), rev: await backupRevision(tabdial, stacksRecord), found: '', error: '' });
   } catch (err) {
     await updateDrive({ error: err.message });
     throw err;
@@ -150,7 +159,8 @@ export async function backUpToDrive(interactive = false) {
 export async function backUpIfDue() {
   const [drive, { tabdial }] = [await getDrive(), await chrome.storage.local.get('tabdial')];
   if (!drive || drive.found || drive.error === signInNeeded()) return;
-  if (Date.now() - drive.lastAt < DAY || drive.rev === tabdial?.rev) return;
+  const stacksRecord = await loadStacks();
+  if (Date.now() - drive.lastAt < DAY || drive.rev === (tabdial ? await backupRevision(tabdial, stacksRecord) : undefined)) return;
   await backUpToDrive();
 }
 

@@ -2,6 +2,7 @@
 import { uid, normalizeUrl, shortTitle } from './store.js';
 import { addMissing, dialsOf, ownGroups } from './merge.js';
 import { t } from './i18n.js';
+import { sanitizeStacks } from './stacks.js';
 
 // Every parser returns [{ name, dials: [{ url, title, image }] }] or null if the text isn't its format. Among a group's
 // dials, a folder is { name, dials }, with dials and folders in it. A dial can come with its site's `icon`: a picture, or a link the page fetches
@@ -237,8 +238,9 @@ function parseBookmarks(text) {
 
 // The user's own groups: team groups are the team's (also for the Drive backup, which is this file).
 // `jumpHistory`: whether Jump looked in the browsing history on the computer that made the file (permissionNote).
-export function exportState(state, jumpHistory = false) {
+export function exportState(state, jumpHistory = false, stacks = []) {
   const item = ({ name, dials, url, title, image, icon }) => (dials ? { name, dials: dials.map(item) } : { url, title, image, icon });
+  const cleanStacks = sanitizeStacks(stacks);
   return JSON.stringify({
     app: 'tabdial',
     exportedAt: new Date().toISOString(),
@@ -247,6 +249,7 @@ export function exportState(state, jumpHistory = false) {
     notes: state.notes,
     todos: state.todos,
     jumpHistory,
+    ...(cleanStacks.length && { stacks: cleanStacks }),
   }, null, 2);
 }
 

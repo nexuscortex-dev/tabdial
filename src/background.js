@@ -11,6 +11,7 @@ import { captureTab } from './thumbs.js';
 import { siteIcon } from './hires.js';
 import { checkLink } from './cleanup.js';
 import { WHATS_NEW_ID } from './whatsnew.js';
+import { fetchPageText } from './extract.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
 // an empty folder behind, apart from the one a move is just about to fill.
@@ -285,6 +286,14 @@ chrome.runtime.onMessage.addListener(({ addTab: tab, ...options }, sender, respo
 // "Get sharper icons" (hires.js): the asks of a dial's site run here, not on the new tab page — a fetch a page
 // makes lets Chromium preload whatever the response's Link header names, with the site's cookies; a service
 // worker's fetch preloads nothing. The page rasterizes an SVG answer itself (a worker has no Image).
+// AI briefs (workspace.js): fetch a public page without cookies here, where Chromium never preloads its linked
+// resources with the page's cookies. The answer goes back only to this extension's own pages.
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (typeof message?.fetchPageText !== 'string' || sender?.id !== chrome.runtime.id) return;
+  fetchPageText(message.fetchPageText).then(respond, () => respond({ ok: false, reason: 'network' }));
+  return true;
+});
+
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (typeof message?.siteIcon !== 'string' || sender.id !== chrome.runtime.id) return;
   siteIcon(message.siteIcon).then((icon) => respond({ icon }), () => respond({ icon: '' }));
@@ -296,5 +305,6 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   checkLink(message.checkLink).then(respond, () => respond({ ok: false, status: 0, reason: 'network' }));
   return true;
 });
+
 // Unpacked builds only (store installs get an update_url): lets the e2e test drive the toolbar path.
 if (!chrome.runtime.getManifest().update_url) globalThis.addTab = addTab;

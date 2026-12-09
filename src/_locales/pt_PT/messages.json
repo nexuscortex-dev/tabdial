@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Marcação rápida visual (Speed Dial) para o novo separador"
+    "message": "Tabdial – Speed Dial e Gestor de Separadores"
   },
   "appDesc": {
-    "message": "Marcação rápida no novo separador: os seus sites em grupos e pastas, com cópia diária. Nada patrocinado, sem conta, sem subscrição."
+    "message": "Speed dial e gestor de separadores: agrupe em cartões, poupe RAM e crie resumos IA com fontes. BYOK grátis, sem subscrição."
   },
   "actionTitle": {
     "message": "Adicionar esta página ao Tabdial"
@@ -499,7 +499,7 @@
     "message": "Essa cópia já não está disponível."
   },
   "unlockPitch": {
-    "message": "Desbloqueie o Tabdial Pro para organizar com IA, limpar a biblioteca, usar Espaços, sessões guardadas, aspeto personalizado e equipas, apoiando o desenvolvimento."
+    "message": "Desbloqueie o Tabdial Pro: 2 000 créditos de IA na nuvem sem validade (200 resumos ou 2 000 agrupamentos IA), ordenação IA, limpeza, Espaços, sessões guardadas, estilos por grupo e Equipas."
   },
   "unlockTerms": {
     "message": "Pagamento único de $$9, sem subscrição. Não ficou satisfeito? Envie-nos um e-mail no prazo de 30 dias e devolvemos o valor total."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro está desbloqueado"
   },
   "proUnlockedNote": {
-    "message": "As 6 funcionalidades Pro estão ativas neste navegador. Aceda diretamente abaixo."
+    "message": "Todas as funcionalidades Pro estão ativas neste navegador. Aceda diretamente a qualquer uma abaixo."
   },
   "proActionTry": {
     "message": "Experimentar"
@@ -2077,22 +2077,19 @@
     "message": "Depois de permitir, também pode guardar e reabrir sessões de separadores aqui."
   },
   "whatsNewTip": {
-    "message": "Tabdial atualizado: Espaços, limpeza, sessões guardadas e aspeto por grupo."
+    "message": "Novos cartões Living Workspace e resumos IA — a sua marcação rápida clássica mantém-se intacta."
   },
   "whatsNewOpen": {
-    "message": "Ver novidades"
+    "message": "Pré-visualizar 30 s"
   },
   "whatsNewTitle": {
-    "message": "Novidades no Tabdial"
+    "message": "Demasiados separadores? Crie uma secretária viva em 1 segundo"
   },
   "whatsNewSubtitle": {
-    "message": "O que é gratuito continua gratuito. Veja o que há de novo e experimente:"
-  },
-  "whatsNewSort": {
-    "message": "Organização com IA melhorada — organiza em pastas ou grupos, mantém o que já encaixa e permite anular"
+    "message": "100 créditos de IA na nuvem grátis sem conta · A sua própria chave de API grátis para sempre"
   },
   "whatsNewDone": {
-    "message": "Percebi"
+    "message": "Manter vista clássica"
   },
   "sortScopeLegend": {
     "message": "Âmbito"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "de $1"
+  },
+  "viewSwitch": {
+    "message": "Vista inicial"
+  },
+  "viewWorkspace": {
+    "message": "Espaço de trabalho"
+  },
+  "viewClassic": {
+    "message": "Clássico"
+  },
+  "workspaceTitle": {
+    "message": "Espaço de trabalho vivo"
+  },
+  "restoreAll": {
+    "message": "Restaurar tudo"
+  },
+  "briefConsentTitle": {
+    "message": "Gerar um resumo com IA?"
+  },
+  "briefConsentText": {
+    "message": "Os títulos, endereços e texto extraído das páginas deste cartão são enviados para gerar o resumo (10 créditos de IA na nuvem, ou gratuito com a sua chave de API). Nunca guardados nem usados para treino."
+  },
+  "briefUseByok": {
+    "message": "Usar a minha chave API"
+  },
+  "briefContinue": {
+    "message": "Continuar"
+  },
+  "byokTitle": {
+    "message": "IA na nuvem e chave de API própria"
+  },
+  "byokHint": {
+    "message": "A sua própria chave de API (opcional, grátis). A chave permanece apenas neste navegador e nunca é sincronizada nem incluída em cópias de segurança."
+  },
+  "byokProvider": {
+    "message": "Fornecedor"
+  },
+  "byokBaseUrl": {
+    "message": "URL base"
+  },
+  "byokModel": {
+    "message": "Modelo"
+  },
+  "byokApiKey": {
+    "message": "Chave API"
+  },
+  "byokClear": {
+    "message": "Limpar"
+  },
+  "quickStash": {
+    "message": "Guarda rápida"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Organize os separadores abertos em cartões de tarefas vivos em 1 segundo"
+  },
+  "liveTabsCount": {
+    "message": "$1 separadores abertos prontos a organizar em cartões de tarefas"
+  },
+  "liveTabsTry": {
+    "message": "Experimentar agora"
+  },
+  "collapseTabs": {
+    "message": "Organizar em cartões"
+  },
+  "removePage": {
+    "message": "Remover esta página"
+  },
+  "stackNotePlaceholder": {
+    "message": "Uma nota rápida para esta tarefa…"
+  },
+  "addStep": {
+    "message": "Adicionar às tarefas deste cartão"
+  },
+  "briefGenerating": {
+    "message": "A ler este grupo…"
+  },
+  "briefEmpty": {
+    "message": "Gere um resumo conciso destas páginas."
+  },
+  "briefFailed": {
+    "message": "Não foi possível gerar o resumo."
+  },
+  "briefStop": {
+    "message": "Parar"
+  },
+  "briefCopy": {
+    "message": "Copiar resumo"
+  },
+  "briefCopied": {
+    "message": "Copiado"
+  },
+  "briefRegenerate": {
+    "message": "Gerar novamente"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Fazer uma pergunta de seguimento…"
+  },
+  "briefSend": {
+    "message": "Enviar"
+  },
+  "pinStack": {
+    "message": "Fixar cartão de tarefa"
+  },
+  "unpinStack": {
+    "message": "Desafixar cartão de tarefa"
+  },
+  "deleteStack": {
+    "message": "Eliminar cartão de tarefa"
+  },
+  "stackPages": {
+    "message": "$1 páginas · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 abertos"
+  },
+  "stackLess": {
+    "message": "Mostrar menos"
+  },
+  "stackMore": {
+    "message": "+$1 mais"
+  },
+  "sleepStack": {
+    "message": "Guardar"
+  },
+  "continueScene": {
+    "message": "Retomar cena"
+  },
+  "notesAction": {
+    "message": "Notas"
+  },
+  "workspaceGuideTitle": {
+    "message": "Os seus separadores, vivos como tarefas"
+  },
+  "workspaceGuideText": {
+    "message": "Guarde os separadores abertos em cartões de tarefa organizados. Mantenha o contexto, notas, tarefas e um resumo com IA — e recupere toda a cena quando precisar."
+  },
+  "workspaceGuideAction": {
+    "message": "Organizar os separadores abertos em 1 segundo"
+  },
+  "workspaceGuideClassic": {
+    "message": "Mudar para a marcação rápida clássica"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Personalizado"
+  },
+  "byokInvalid": {
+    "message": "Verifique o URL base, o modelo e a chave API. HTTPS é obrigatório fora de localhost."
+  },
+  "byokSaved": {
+    "message": "Guardado apenas neste navegador."
+  },
+  "byokCleared": {
+    "message": "Limpo."
+  },
+  "briefAction": {
+    "message": "Ler este grupo"
+  },
+  "briefFollowupHeading": {
+    "message": "Seguimento"
+  },
+  "proCloudQuota": {
+    "message": "Créditos de IA na nuvem: $1 / $2 (resumo 10 · grupo 1)"
+  },
+  "byokProtocol": {
+    "message": "Protocolo"
+  },
+  "byokProtocol_openai": {
+    "message": "Compatível com OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Não foi possível contactar o serviço de resumos com IA agora. Verifique a rede; se usar a sua chave API, verifique também a chave e o endpoint."
+  },
+  "briefFillByok": {
+    "message": "Adicionar a sua chave API"
+  },
+  "briefRetry": {
+    "message": "Tentar novamente"
+  },
+  "briefQuotaFree": {
+    "message": "$1 créditos gratuitos restantes"
+  },
+  "briefQuotaPack": {
+    "message": "$1 créditos de IA restantes"
+  },
+  "briefQuotaByok": {
+    "message": "A sua chave"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Fechar separadores abertos deste cartão (liberta $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 separadores guardados · $2 MB libertados"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Mudou para Espaço de trabalho — volte para Clássico a qualquer momento no canto superior direito."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 créditos de IA ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Sem Pro necessário. Sem validade (~500 resumos ou 5 000 agrupamentos IA). Ou use a sua própria chave de API abaixo gratuitamente."
+  },
+  "briefUnlockPro": {
+    "message": "Desbloquear Pro ($$9, 2 000 créditos)"
+  },
+  "briefPackRestored": {
+    "message": "Saldo de créditos de IA restaurado ($1 restantes)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 separadores abertos nesta janela ($2 novos)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 separadores de tarefas abertos nesta janela"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Liberta $1 MB · 15 s para anular"
+  },
+  "organizeAndReclaim": {
+    "message": "Organizar e recolher"
+  },
+  "organizeOnly": {
+    "message": "Apenas organizar"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Recolher $1 separadores"
+  },
+  "reopenRemaining": {
+    "message": "Abrir páginas restantes"
+  },
+  "briefNoBodyNotice": {
+    "message": "Estas páginas estão fechadas e requerem início de sessão ou carregamento dinâmico, pelo que nenhum texto foi lido (nenhum crédito usado)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Estas páginas estão abertas, mas o texto principal ainda está a carregar ou numa moldura protegida (nenhum crédito usado)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Restam $1 créditos de IA (resumos usam $2; ainda pode fazer $1 agrupamentos com IA)."
+  },
+  "briefOpenAndRead": {
+    "message": "Abrir páginas e ler"
+  },
+  "briefTitleOnly": {
+    "message": "Resumir apenas títulos"
+  },
+  "briefOpeningTabs": {
+    "message": "A abrir páginas para ler o texto…"
+  },
+  "briefWaitingTabs": {
+    "message": "A aguardar que as páginas terminem de carregar…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 de $2 páginas lidas ($3 só título)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Abrir em falta e reler"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Recolher $1 separadores abertos"
+  },
+  "whatsNewStep1": {
+    "message": "1. Organize separadores em cartões"
+  },
+  "whatsNewStep2": {
+    "message": "2. Guardar em pausa · anular de imediato"
+  },
+  "whatsNewStep3": {
+    "message": "3. Resumo IA num clique"
+  },
+  "whatsNewPlayPause": {
+    "message": "Reproduzir ou pausar a demonstração"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Saldo e chave API"
+  },
+  "whatsNewActionTry": {
+    "message": "Explorar Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Concluir e arquivar"
+  },
+  "restoreStack": {
+    "message": "Restaurar"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” arquivado"
+  },
+  "stackArchivedAt": {
+    "message": "Arquivado $1"
+  },
+  "archiveSummary": {
+    "message": "Arquivo · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d sem uso → arquivo · cartões simples limpam após 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Limpar arquivo"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Eliminar todos os cartões arquivados, incluindo notas e resumos de IA?"
+  },
+  "workspaceShowMore": {
+    "message": "Mostrar mais $1"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Secretária livre"
+  },
+  "workspaceAllClearText": {
+    "message": "Todos os cartões estão arquivados abaixo. Organize separadores quando quiser."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 separadores abertos aqui · organize e guarde para libertar $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 separadores abertos — arrume num cartão vivo e resumo IA em 1 s"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Organizar $1 separadores"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Grelha clássica intacta · Mude quando quiser"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Oferta Pro: 2 000 créditos de IA na nuvem sem validade desbloqueados (200 resumos ou 2 000 agrupamentos IA)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Anular em 15 s (inclui grupos)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 créditos de IA grátis · BYOK 4 protocolos grátis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Local primeiro · Sem guardar nem treinar"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Organizar $1 separadores (recolha para libertar $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace e resumos IA — agrupe separadores abertos em cartões e gere resumos com citações"
+  },
+  "aiClusterAction": {
+    "message": "Organizar com IA"
+  },
+  "aiClusterStash": {
+    "message": "Dividir com IA"
+  },
+  "aiClusterAuto": {
+    "message": "Classificar reserva automaticamente com IA"
+  },
+  "aiClusterWorking": {
+    "message": "A organizar com IA…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Enviar domínios e títulos para agrupar com IA?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Apenas domínios, títulos e nomes de cartões existentes são enviados para agrupamento semântico (1 crédito de IA na nuvem, ou gratuito com a sua chave de API). Parâmetros de URL, cookies e texto nunca saem do navegador nem são guardados ou usados para treino."
+  },
+  "aiClusterDone": {
+    "message": "A IA organizou em $1 cartões de tarefa"
+  },
+  "aiClusterFailed": {
+    "message": "O agrupamento por IA está temporariamente indisponível. Tente novamente."
+  },
+  "aiClusterContinue": {
+    "message": "Continuar"
   }
 }

@@ -1,11 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – 新标签页可视化快速拨号",
-    "description": "Store and browser name, max 75 characters. Keep the brand Tabdial."
+    "message": "Tabdial – 快速拨号、标签管理与新标签页"
   },
   "appDesc": {
-    "message": "新标签页快速拨号：网站按分组和文件夹排好，每天自动备份。没有赞助内容，无需账号，没有订阅。",
-    "description": "Short store description, max 132 characters."
+    "message": "新标签页快速拨号与标签管理：一键收拢标签成任务卡释放内存，整组网页出带引用 AI 简报；自带 Key 永久免费、每日备份、无订阅。"
   },
   "actionTitle": {
     "message": "将此页面添加到 Tabdial",
@@ -547,11 +545,11 @@
     "message": "该副本已不存在。"
   },
   "unlockPitch": {
-    "message": "解锁 Tabdial Pro 全部 6 项进阶功能（AI 整理、全库体检、场景空间、已保存会话、分组外观与团队），并支持 Tabdial 的持续开发。"
+    "message": "解锁 Tabdial Pro：含 2,000 永不过期云端 AI 点数（约 200 次简报或 2,000 次 AI 分组），以及 AI 整理、全库体检、场景空间、已保存会话、分组外观与团队全部进阶功能。"
   },
   "unlockTerms": {
-    "message": "一次性付费：人民币 ¥29（微信支付），或银行卡 $$9，无需订阅。不满意？30 天内发邮件给我们即可全额退款。",
-    "description": "Follows unlockPitch. Chinese browsers get a choice of yuan (CN_PAY in wrangler.toml, ¥29, CNY_PRICE in purchases.js) or card ($9) when they pay; change this with either. $$9 shows as $9."
+    "message": "一次性付费 ¥29，无需订阅。不满意？30 天内发邮件给我们即可全额退款。",
+    "description": "Follows unlockPitch. Shows the yuan price (CN_PAY in wrangler.toml, ¥29, CNY_PRICE in purchases.js); the payment page keeps a subtle international-card link for users outside mainland China."
   },
   "unlockFor": {
     "message": "¥29 解锁",
@@ -2118,7 +2116,7 @@
     "message": "Tabdial Pro 已解锁"
   },
   "proUnlockedNote": {
-    "message": "本浏览器已启用全部 6 项 Pro 功能，点击下方可直接前往使用。"
+    "message": "全部 Pro 进阶功能已在此浏览器激活，可在下方直接打开使用。"
   },
   "proActionTry": {
     "message": "免费试用"
@@ -2148,22 +2146,19 @@
     "message": "授权后，还可以在这里一键保存和重开标签页会话。"
   },
   "whatsNewTip": {
-    "message": "Tabdial 已更新：新增场景空间、全库体检、已保存会话与分组外观。"
+    "message": "新增活桌面任务卡与整组网页 AI 简报，经典九宫格分毫未改。"
   },
   "whatsNewOpen": {
-    "message": "看看新功能"
+    "message": "30 秒看效果"
   },
   "whatsNewTitle": {
-    "message": "Tabdial 新功能"
+    "message": "标签开再多，1 秒收成活工作台"
   },
   "whatsNewSubtitle": {
-    "message": "原有免费功能保持不变。以下是本次新增与改进，点击即可试用或预览："
-  },
-  "whatsNewSort": {
-    "message": "AI 智能整理升级 — 支持整理进文件夹或分组、保留匹配项并支持撤销"
+    "message": "免登录送 100 云端 AI 点（10 次简报或 100 次分组）· 自有 Key 永久免费"
   },
   "whatsNewDone": {
-    "message": "知道了"
+    "message": "先留在经典拨号盘"
   },
   "sortScopeLegend": {
     "message": "整理范围"
@@ -2194,5 +2189,398 @@
   },
   "sortFromGroup": {
     "message": "来自 $1"
+  },
+  "viewSwitch": {
+    "message": "主页视图"
+  },
+  "viewWorkspace": {
+    "message": "活桌面"
+  },
+  "viewClassic": {
+    "message": "经典"
+  },
+  "workspaceTitle": {
+    "message": "活任务桌面"
+  },
+  "restoreAll": {
+    "message": "全部恢复"
+  },
+  "briefConsentTitle": {
+    "message": "生成 AI 简报？"
+  },
+  "briefConsentText": {
+    "message": "为生成简报，会发送当前这组网页的标题、地址与提纯正文（云端消耗 10 点，自带 API Key 永久免费）；不存储、不用于训练。"
+  },
+  "briefUseByok": {
+    "message": "改用自带 API Key"
+  },
+  "briefContinue": {
+    "message": "继续生成"
+  },
+  "byokTitle": {
+    "message": "云端 AI 与自带 API Key"
+  },
+  "byokHint": {
+    "message": "自带 API Key（可选，免费）。你的 Key 只保存在此浏览器中，绝不同步，也不会包含在备份里。"
+  },
+  "byokProvider": {
+    "message": "服务商"
+  },
+  "byokBaseUrl": {
+    "message": "Base URL"
+  },
+  "byokModel": {
+    "message": "模型"
+  },
+  "byokApiKey": {
+    "message": "API Key"
+  },
+  "byokClear": {
+    "message": "清除"
+  },
+  "quickStash": {
+    "message": "快速暂存"
+  },
+  "liveTabsIntro": {
+    "message": "✦ 1 秒把当前打开标签整理成活任务卡"
+  },
+  "liveTabsCount": {
+    "message": "当前有 $1 个未归整标签可整理成任务卡"
+  },
+  "liveTabsTry": {
+    "message": "立即体验"
+  },
+  "collapseTabs": {
+    "message": "1 秒整理成任务卡"
+  },
+  "removePage": {
+    "message": "移出此网页"
+  },
+  "stackNotePlaceholder": {
+    "message": "给这个任务留一条轻笔记…"
+  },
+  "addStep": {
+    "message": "加入本卡待办"
+  },
+  "briefGenerating": {
+    "message": "正在读懂这组…"
+  },
+  "briefEmpty": {
+    "message": "生成这组网页的精炼简报。"
+  },
+  "briefFailed": {
+    "message": "简报生成失败。"
+  },
+  "briefStop": {
+    "message": "停止"
+  },
+  "briefCopy": {
+    "message": "复制简报"
+  },
+  "briefCopied": {
+    "message": "已复制"
+  },
+  "briefRegenerate": {
+    "message": "重新生成"
+  },
+  "briefFollowPlaceholder": {
+    "message": "继续追问…"
+  },
+  "briefSend": {
+    "message": "发送"
+  },
+  "pinStack": {
+    "message": "置顶任务卡"
+  },
+  "unpinStack": {
+    "message": "取消置顶"
+  },
+  "deleteStack": {
+    "message": "删除任务卡"
+  },
+  "stackPages": {
+    "message": "$1 个网页 · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 已打开"
+  },
+  "stackLess": {
+    "message": "收起"
+  },
+  "stackMore": {
+    "message": "+$1 更多"
+  },
+  "sleepStack": {
+    "message": "收拢休眠"
+  },
+  "continueScene": {
+    "message": "继续现场"
+  },
+  "notesAction": {
+    "message": "笔记"
+  },
+  "workspaceGuideTitle": {
+    "message": "让标签页活成任务"
+  },
+  "workspaceGuideText": {
+    "message": "把当前打开的标签收拢成漂亮任务卡，保留现场、笔记、待办与 AI 简报；需要时一键恢复整个工作现场。"
+  },
+  "workspaceGuideAction": {
+    "message": "1 秒整理我当前打开的标签"
+  },
+  "workspaceGuideClassic": {
+    "message": "切换到经典九宫格"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "自定义"
+  },
+  "byokInvalid": {
+    "message": "请检查 Base URL、模型与 API Key。除 localhost 外必须使用 HTTPS。"
+  },
+  "byokSaved": {
+    "message": "已仅保存在此浏览器。"
+  },
+  "byokCleared": {
+    "message": "已清除。"
+  },
+  "briefAction": {
+    "message": "读懂这组"
+  },
+  "briefFollowupHeading": {
+    "message": "追问"
+  },
+  "proCloudQuota": {
+    "message": "云端 AI 剩余 $1 / $2 点（简报 10 点 · 分组 1 点）"
+  },
+  "byokProtocol": {
+    "message": "协议"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat 兼容（/chat/completions）"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "暂时连不上云端简报服务。请检查网络；如果你使用自带 Key，也请确认 Key 与接口可用。"
+  },
+  "briefFillByok": {
+    "message": "填写自带 API Key"
+  },
+  "briefRetry": {
+    "message": "重试"
+  },
+  "briefQuotaFree": {
+    "message": "免费剩余 $1 点"
+  },
+  "briefQuotaPack": {
+    "message": "云端剩余 $1 点"
+  },
+  "briefQuotaByok": {
+    "message": "自带 Key"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses（/responses）"
+  },
+  "sleepStackHint": {
+    "message": "关闭本卡已开标签（预计释放 $1 MB）"
+  },
+  "sleepUndo": {
+    "message": "已收拢休眠 $1 个标签 · 预计释放 $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "已切到活桌面，右上角可随时切回经典拨号盘。"
+  },
+  "buyBriefPack": {
+    "message": "¥19 加购 5,000 AI 点"
+  },
+  "briefPackHint": {
+    "message": "无需 Pro，永不过期（约 500 次简报或 5,000 次 AI 分组）；也可在下方免费填自带 API Key。"
+  },
+  "briefUnlockPro": {
+    "message": "¥29 解锁 Pro（含 2,000 点）"
+  },
+  "briefPackRestored": {
+    "message": "已恢复云端 AI 额度（剩余 $1 点）。"
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "当前窗口开着 $1 个标签（含 $2 个未归整）"
+  },
+  "workspaceTrackedOpen": {
+    "message": "当前窗口有 $1 个任务标签开着"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "回收预计释放 $1 MB · 15 秒可撤销"
+  },
+  "organizeAndReclaim": {
+    "message": "一键整理并回收"
+  },
+  "organizeOnly": {
+    "message": "仅整理不关闭"
+  },
+  "reclaimTrackedTabs": {
+    "message": "一键回收 $1 个标签"
+  },
+  "reopenRemaining": {
+    "message": "补开剩余网页"
+  },
+  "briefNoBodyNotice": {
+    "message": "这组页面已休眠且需登录或动态渲染，暂未读取到正文（本次未扣 AI 点数）。"
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "这些页面已打开，但正文仍在加载或位于受保护的内嵌区域，暂未读取到正文（本次未扣 AI 点数）。"
+  },
+  "briefInsufficientCredits": {
+    "message": "当前剩余 $1 点（生成简报需 $2 点，仍可用于 $1 次 AI 分组）。"
+  },
+  "briefOpenAndRead": {
+    "message": "打开页面并读取正文"
+  },
+  "briefTitleOnly": {
+    "message": "仅按标题梳理"
+  },
+  "briefOpeningTabs": {
+    "message": "正在打开页面并读取正文…"
+  },
+  "briefWaitingTabs": {
+    "message": "正在等待页面加载完成…"
+  },
+  "briefPartialCoverage": {
+    "message": "已读取 $1/$2 页正文（$3 页仅参考标题）"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "打开缺失页并重读"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "收拢刚打开的 $1 页"
+  },
+  "whatsNewStep1": {
+    "message": "1. 一键整理成活任务卡"
+  },
+  "whatsNewStep2": {
+    "message": "2. 收拢休眠 · 无损撤销"
+  },
+  "whatsNewStep3": {
+    "message": "3. 整组网页出 AI 简报"
+  },
+  "whatsNewPlayPause": {
+    "message": "播放或暂停演示"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "查看额度 / 自带 Key"
+  },
+  "whatsNewActionTry": {
+    "message": "切换到活桌面看看"
+  },
+  "archiveStack": {
+    "message": "完成并归档"
+  },
+  "restoreStack": {
+    "message": "恢复到桌面"
+  },
+  "stackArchivedUndo": {
+    "message": "已归档「$1」"
+  },
+  "stackArchivedAt": {
+    "message": "已归档 · $1"
+  },
+  "archiveSummary": {
+    "message": "历史归档 · $1 张"
+  },
+  "archiveRetentionHint": {
+    "message": "7 天未动自动归档 · 30 天后清理无笔记旧卡"
+  },
+  "archiveClearAll": {
+    "message": "清空归档"
+  },
+  "confirmArchiveClearAll": {
+    "message": "删除所有已归档任务卡（包括其中的笔记和 AI 简报）？"
+  },
+  "workspaceShowMore": {
+    "message": "展开其余 $1 张"
+  },
+  "workspaceAllClearTitle": {
+    "message": "桌面已清空"
+  },
+  "workspaceAllClearText": {
+    "message": "所有任务卡都已收进下方历史归档，随时可还原或整理新标签。"
+  },
+  "workspaceGuideEstimate": {
+    "message": "当前窗口开着 $1 个标签 · 整理后可一键收拢释放 $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "当前窗口开着 $1 个标签：1 秒收成活任务卡，还能一键出 AI 简报"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "一键整理 $1 个标签"
+  },
+  "whatsNewKeepClassic": {
+    "message": "经典九宫格分毫未改 · 右上角随时切回"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro 老用户专属礼遇：已解锁 2,000 永不过期云端 AI 点（200 次简报或 2,000 次分组）"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 秒含标签组无损撤销"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 送 100 AI 点 · 4 协议自带 Key 免费"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 本地优先 · 不存正文不训练"
+  },
+  "whatsNewActionOrganize": {
+    "message": "1 秒整理当前 $1 个标签（收拢可释放 $2 MB）"
+  },
+  "proFeatureWorkspace": {
+    "message": "活桌面与 AI 简报 — 把零散标签收成任务卡释放内存，一键生成带引用对比简报"
+  },
+  "aiClusterAction": {
+    "message": "AI 智能归类"
+  },
+  "aiClusterStash": {
+    "message": "AI 拆成任务卡"
+  },
+  "aiClusterAuto": {
+    "message": "快速暂存自动走 AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI 正在归类…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "发送标签域名和标题进行 AI 归类？"
+  },
+  "aiClusterConsentBody": {
+    "message": "仅发送网页域名、标题与现有卡片名用于语义分组（云端消耗 1 点，自带 API Key 永久免费）；绝不发送 URL 路径参数、Cookie 或网页正文，不保存也不用于训练。"
+  },
+  "aiClusterDone": {
+    "message": "AI 已归类为 $1 张任务卡"
+  },
+  "aiClusterFailed": {
+    "message": "AI 归类暂时不可用，请稍后重试。"
+  },
+  "aiClusterContinue": {
+    "message": "继续"
   }
 }

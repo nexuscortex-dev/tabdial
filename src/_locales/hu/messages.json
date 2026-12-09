@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – vizuális gyorstárcsázó az új lapon"
+    "message": "Tabdial – Gyorshívó, lapkezelő és új lap"
   },
   "appDesc": {
-    "message": "Gyorstárcsázó az új lapon: oldalai csoportokban és mappákban, naponta mentve. Nincs szponzorált tartalom, fiók vagy előfizetés."
+    "message": "Gyorshívó és lapkezelő: rendezd a lapokat kártyákba, spórolj RAM-ot és kérj forrásos AI-összegzést. BYOK ingyen, előfizetés nélkül."
   },
   "actionTitle": {
     "message": "Oldal hozzáadása a Tabdialhoz"
@@ -499,7 +499,7 @@
     "message": "Ez a másolat már nem érhető el."
   },
   "unlockPitch": {
-    "message": "Oldd fel a Tabdial Pro-t az AI rendezéshez, könyvtártisztításhoz, Terekhez, mentett munkamenetekhez, egyedi megjelenéshez és csapatokhoz, támogatva a fejlesztést."
+    "message": "Oldd fel a Tabdial Prót: 2 000 lejárat nélküli felhő AI-kredit (200 összefoglaló vagy 2 000 AI-csoportosítás), AI rendezés, könyvtár-ellenőrzés, Munkaterek, mentett munkamenetek, csoport-kinézetek és Csapatok."
   },
   "unlockTerms": {
     "message": "Egyszeri $$9, nincs előfizetés. Nem elégedett? Írjon nekünk 30 napon belül, és a teljes összeget visszatérítjük."
@@ -2047,7 +2047,7 @@
     "message": "A Tabdial Pro fel van oldva"
   },
   "proUnlockedNote": {
-    "message": "Mind a 6 Pro funkció aktív ebben a böngészőben. Nyisd meg őket közvetlenül alább."
+    "message": "Minden Pro funkció aktív ebben a böngészőben. Ugorj bármelyikhez közvetlenül alább."
   },
   "proActionTry": {
     "message": "Ingyenes próba"
@@ -2077,22 +2077,19 @@
     "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
   },
   "whatsNewTip": {
-    "message": "Tabdial frissítve: Terek, könyvtártisztítás, mentett munkamenetek és csoportonkénti megjelenés."
+    "message": "Új Living Workspace feladatkártyák és AI-összegzések — a klasszikus gyorshívó változatlan."
   },
   "whatsNewOpen": {
-    "message": "Újdonságok"
+    "message": "30 mp bemutató"
   },
   "whatsNewTitle": {
-    "message": "Újdonságok a Tabdialban"
+    "message": "Túl sok nyitott lap? Élő munkaasztal 1 másodperc alatt"
   },
   "whatsNewSubtitle": {
-    "message": "Minden ingyenes funkció ingyenes marad. Nézd meg az újdonságokat és próbáld ki őket:"
-  },
-  "whatsNewSort": {
-    "message": "Okosabb AI rendezés — mappákba vagy csoportokba rendez, megtartja az illeszkedőket és visszavonható"
+    "message": "100 ingyenes felhő AI-kredit bejelentkezés nélkül · Saját API-kulcs örökre ingyen"
   },
   "whatsNewDone": {
-    "message": "Értem"
+    "message": "Maradok a klasszikus nézetnél"
   },
   "sortScopeLegend": {
     "message": "Hatókör"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "innen: $1"
+  },
+  "viewSwitch": {
+    "message": "Kezdőnézet"
+  },
+  "viewWorkspace": {
+    "message": "Munkatér"
+  },
+  "viewClassic": {
+    "message": "Klasszikus"
+  },
+  "workspaceTitle": {
+    "message": "Élő munkatér"
+  },
+  "restoreAll": {
+    "message": "Összes visszaállítása"
+  },
+  "briefConsentTitle": {
+    "message": "AI-összefoglaló készítése?"
+  },
+  "briefConsentText": {
+    "message": "Az összefoglalóhoz a kártya oldalainak címei, URL-jei és kinyert szövege kerül elküldésre (10 felhő AI-kredit, vagy ingyenes saját API-kulccsal). Soha nem tároljuk és nem használjuk tanításra."
+  },
+  "briefUseByok": {
+    "message": "Saját API-kulcs használata"
+  },
+  "briefContinue": {
+    "message": "Folytatás"
+  },
+  "byokTitle": {
+    "message": "Felhő AI és saját API-kulcs"
+  },
+  "byokHint": {
+    "message": "Saját API-kulcs (opcionális, ingyenes). A kulcs csak ebben a böngészőben marad, soha nem szinkronizálódik és nem kerül biztonsági mentésbe."
+  },
+  "byokProvider": {
+    "message": "Szolgáltató"
+  },
+  "byokBaseUrl": {
+    "message": "Alap URL"
+  },
+  "byokModel": {
+    "message": "Modell"
+  },
+  "byokApiKey": {
+    "message": "API-kulcs"
+  },
+  "byokClear": {
+    "message": "Törlés"
+  },
+  "quickStash": {
+    "message": "Gyors gyűjtő"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Rendezd a nyitott lapokat élő feladatkártyákba 1 másodperc alatt"
+  },
+  "liveTabsCount": {
+    "message": "$1 nyitott lap készen áll a feladatkártyákba rendezésre"
+  },
+  "liveTabsTry": {
+    "message": "Próbáld ki"
+  },
+  "collapseTabs": {
+    "message": "Rendezés kártyákba"
+  },
+  "removePage": {
+    "message": "Oldal eltávolítása"
+  },
+  "stackNotePlaceholder": {
+    "message": "Gyors jegyzet ehhez a feladathoz…"
+  },
+  "addStep": {
+    "message": "Hozzáadás a kártya teendőihez"
+  },
+  "briefGenerating": {
+    "message": "Csoport olvasása…"
+  },
+  "briefEmpty": {
+    "message": "Készíts tömör összefoglalót ezekről az oldalakról."
+  },
+  "briefFailed": {
+    "message": "Nem sikerült elkészíteni az összefoglalót."
+  },
+  "briefStop": {
+    "message": "Leállítás"
+  },
+  "briefCopy": {
+    "message": "Összefoglaló másolása"
+  },
+  "briefCopied": {
+    "message": "Másolva"
+  },
+  "briefRegenerate": {
+    "message": "Újragenerálás"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Kérdezz rá tovább…"
+  },
+  "briefSend": {
+    "message": "Küldés"
+  },
+  "pinStack": {
+    "message": "Feladatkártya rögzítése"
+  },
+  "unpinStack": {
+    "message": "Rögzítés feloldása"
+  },
+  "deleteStack": {
+    "message": "Feladatkártya törlése"
+  },
+  "stackPages": {
+    "message": "$1 oldal · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 nyitva"
+  },
+  "stackLess": {
+    "message": "Kevesebb"
+  },
+  "stackMore": {
+    "message": "+$1 további"
+  },
+  "sleepStack": {
+    "message": "Elrakás"
+  },
+  "continueScene": {
+    "message": "Jelenet folytatása"
+  },
+  "notesAction": {
+    "message": "Jegyzetek"
+  },
+  "workspaceGuideTitle": {
+    "message": "A lapjaid, feladatként életre kelve"
+  },
+  "workspaceGuideText": {
+    "message": "Rendezd nyitott lapjaidat átlátható feladatkártyákba. Őrizd meg a kontextust, jegyzeteket, teendőket és az AI-összefoglalót — majd nyisd vissza az egész munkakörnyezetet, amikor kell."
+  },
+  "workspaceGuideAction": {
+    "message": "Nyitott lapok rendezése 1 másodperc alatt"
+  },
+  "workspaceGuideClassic": {
+    "message": "Váltás a klasszikus gyorshívóra"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Egyéni"
+  },
+  "byokInvalid": {
+    "message": "Ellenőrizd az alap URL-t, a modellt és az API-kulcsot. A localhost kivételével HTTPS szükséges."
+  },
+  "byokSaved": {
+    "message": "Csak ebben a böngészőben mentve."
+  },
+  "byokCleared": {
+    "message": "Törölve."
+  },
+  "briefAction": {
+    "message": "Csoport elolvasása"
+  },
+  "briefFollowupHeading": {
+    "message": "További kérdés"
+  },
+  "proCloudQuota": {
+    "message": "Felhő AI-kreditek: $1 / $2 (összefoglaló 10 · csoport 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokoll"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat kompatibilis (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Az AI-összefoglaló szolgáltatás most nem érhető el. Ellenőrizd a hálózatot; saját API-kulcs esetén a kulcsot és a végpontot is."
+  },
+  "briefFillByok": {
+    "message": "Saját API-kulcs megadása"
+  },
+  "briefRetry": {
+    "message": "Újra"
+  },
+  "briefQuotaFree": {
+    "message": "$1 ingyenes kredit maradt"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-kredit maradt"
+  },
+  "briefQuotaByok": {
+    "message": "Saját kulcs"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "A kártya nyitott lapjainak bezárása ($1 MB felszabadítása)"
+  },
+  "sleepUndo": {
+    "message": "$1 lap eltéve · $2 MB felszabadítva"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Átváltva a Munkatérre — a jobb felső sarokban bármikor visszaválthatsz Klasszikusra."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-kredit ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Pro nem szükséges. Soha nem jár le (~500 összefoglaló vagy 5 000 AI-csoportosítás). Vagy add meg saját API-kulcsod lent ingyen."
+  },
+  "briefUnlockPro": {
+    "message": "Pro feloldása ($$9, 2 000 kredit)"
+  },
+  "briefPackRestored": {
+    "message": "Felhő AI-egyenleg visszaállítva ($1 kredit maradt)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 nyitott lap ebben az ablakban ($2 új)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 nyitott feladatlap ebben az ablakban"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "$1 MB felszabadítása · 15 mp visszavonás"
+  },
+  "organizeAndReclaim": {
+    "message": "Rendezés és eltevés"
+  },
+  "organizeOnly": {
+    "message": "Csak rendezés"
+  },
+  "reclaimTrackedTabs": {
+    "message": "$1 lap eltevése"
+  },
+  "reopenRemaining": {
+    "message": "Maradék oldalak megnyitása"
+  },
+  "briefNoBodyNotice": {
+    "message": "Ezek az oldalak be vannak zárva és bejelentkezést vagy dinamikus betöltést igényelnek, így nem sikerült szöveget olvasni (nem vontunk le kreditet)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Ezek az oldalak nyitva vannak, de a fő szöveg még töltődik vagy védett keretben van (nem vontunk le kreditet)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-kredit maradt (az összefoglaló $2 kreditet kér; még $1 AI-csoportosítást futtathatsz)."
+  },
+  "briefOpenAndRead": {
+    "message": "Oldalak megnyitása és olvasás"
+  },
+  "briefTitleOnly": {
+    "message": "Csak címek összegzése"
+  },
+  "briefOpeningTabs": {
+    "message": "Oldalak megnyitása a szöveg olvasásához…"
+  },
+  "briefWaitingTabs": {
+    "message": "Várakozás az oldalak betöltődésére…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 / $2 oldal elolvasva ($3 csak cím)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Hiányzók megnyitása és újraolvasás"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "$1 megnyitott lap eltevése"
+  },
+  "whatsNewStep1": {
+    "message": "1. Lapok rendezése kártyákba"
+  },
+  "whatsNewStep2": {
+    "message": "2. Alvó mód · azonnali visszavonás"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI-összefoglaló egy kattintással"
+  },
+  "whatsNewPlayPause": {
+    "message": "Bemutató lejátszása vagy szüneteltetése"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Keret és API-kulcs"
+  },
+  "whatsNewActionTry": {
+    "message": "Living Workspace megnyitása"
+  },
+  "archiveStack": {
+    "message": "Kész és archiválás"
+  },
+  "restoreStack": {
+    "message": "Visszaállítás"
+  },
+  "stackArchivedUndo": {
+    "message": "„$1” archiválva"
+  },
+  "stackArchivedAt": {
+    "message": "Archiválva: $1"
+  },
+  "archiveSummary": {
+    "message": "Archívum · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 nap tétlenség → archívum · egyszerű kártyák 30 nap után törlődnek"
+  },
+  "archiveClearAll": {
+    "message": "Archívum ürítése"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Törli az összes archivált kártyát, beleértve a jegyzeteket és az AI-összefoglalókat?"
+  },
+  "workspaceShowMore": {
+    "message": "További $1 megjelenítése"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Tiszta asztal"
+  },
+  "workspaceAllClearText": {
+    "message": "Minden kártya lent az archívumban található. Bármikor visszaállítható."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 nyitott lap itt · rendezd és tedd el, hogy $2 MB szabaduljon fel"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 nyitott lap — rendezze feladatkártyába és AI-összegzésbe 1 mp alatt"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "$1 lap rendezése"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klasszikus rács változatlan · Bármikor visszaváltható"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro köszönetajándék: 2 000 lejárat nélküli felhő AI-kredit feloldva (200 összefoglaló vagy 2 000 AI-csoportosítás)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 mp visszavonás (lapcsoportokkal)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 ingyenes AI-kredit · 4 protokollos BYOK ingyen"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Helyi első · Nincs tárolás vagy tanítás"
+  },
+  "whatsNewActionOrganize": {
+    "message": "$1 lap rendezése (elrejtéssel $2 MB szabadítható fel)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace és AI-összegzések — rendezze a nyitott lapokat kártyákba és kérjen forrásos összegzést"
+  },
+  "aiClusterAction": {
+    "message": "Rendezés AI-val"
+  },
+  "aiClusterStash": {
+    "message": "Szétbontás AI-val"
+  },
+  "aiClusterAuto": {
+    "message": "Gyors tároló automatikus AI-rendezése"
+  },
+  "aiClusterWorking": {
+    "message": "AI rendezi…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Elküldjük a domaineket és címeket AI-csoportosításhoz?"
+  },
+  "aiClusterConsentBody": {
+    "message": "A szemantikus csoportosításhoz csak domainek, oldalcímek és meglévő kártyanevek kerülnek elküldésre (1 felhő AI-kredit, vagy ingyenes saját API-kulccsal). URL-paraméterek, sütik és oldalszöveg soha nem hagyják el a böngészőt."
+  },
+  "aiClusterDone": {
+    "message": "Az AI $1 feladatkártyába rendezte"
+  },
+  "aiClusterFailed": {
+    "message": "Az AI-csoportosítás átmenetileg nem érhető el. Próbáld újra később."
+  },
+  "aiClusterContinue": {
+    "message": "Folytatás"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Οπτική γρήγορη πρόσβαση (Speed Dial) για νέα καρτέλα"
+    "message": "Tabdial – Ταχεία κλήση & Διαχειριστής καρτελών"
   },
   "appDesc": {
-    "message": "Γρήγορη πρόσβαση στη νέα καρτέλα: ιστότοποι σε ομάδες και φακέλους, με αντίγραφο κάθε μέρα. Χωρίς χορηγίες, λογαριασμό ή συνδρομή."
+    "message": "Ταχεία κλήση και διαχειριστής καρτελών: οργάνωση σε κάρτες, εξοικονόμηση RAM και AI περιλήψεις με πηγές. Χωρίς συνδρομή."
   },
   "actionTitle": {
     "message": "Προσθήκη αυτής της σελίδας στο Tabdial"
@@ -499,7 +499,7 @@
     "message": "Αυτό το αντίγραφο δεν είναι πλέον διαθέσιμο."
   },
   "unlockPitch": {
-    "message": "Ξεκλειδώστε το Tabdial Pro για ταξινόμηση AI, καθαρισμό βιβλιοθήκης, Χώρους, αποθηκευμένες συνεδρίες, προσαρμοσμένη εμφάνιση και ομάδες, στηρίζοντας την ανάπτυξη."
+    "message": "Ξεκλειδώστε το Tabdial Pro: 2.000 μονάδες AI cloud χωρίς λήξη (200 συνόψεις ή 2.000 ομαδοποιήσεις AI), ταξινόμηση AI, καθαρισμός, Χώροι, αποθηκευμένες συνεδρίες, εμφανίσεις ομάδων και Ομάδες."
   },
   "unlockTerms": {
     "message": "Εφάπαξ $$9, χωρίς συνδρομή. Δεν είστε ικανοποιημένοι; Στείλτε μας email μέσα σε 30 ημέρες για πλήρη επιστροφή χρημάτων."
@@ -2047,7 +2047,7 @@
     "message": "Το Tabdial Pro είναι ξεκλειδωμένο"
   },
   "proUnlockedNote": {
-    "message": "Και οι 6 λειτουργίες Pro είναι ενεργές σε αυτό το πρόγραμμα περιήγησης. Ανοίξτε τες παρακάτω."
+    "message": "Όλες οι λειτουργίες Pro είναι ενεργές σε αυτό το πρόγραμμα περιήγησης. Μεταβείτε απευθείας σε οποιαδήποτε παρακάτω."
   },
   "proActionTry": {
     "message": "Δωρεάν δοκιμή"
@@ -2077,22 +2077,19 @@
     "message": "Μόλις επιτραπεί, μπορείτε επίσης να αποθηκεύετε και να ανοίγετε συνεδρίες καρτελών εδώ."
   },
   "whatsNewTip": {
-    "message": "Ενημέρωση Tabdial: Χώροι, καθαρισμός βιβλιοθήκης, αποθηκευμένες συνεδρίες και εμφάνιση ομάδων."
+    "message": "Νέες κάρτες Living Workspace & συνόψεις AI — η κλασική γρήγορη κλήση μένει ανέπαφη."
   },
   "whatsNewOpen": {
-    "message": "Δείτε τι νέο υπάρχει"
+    "message": "Προεπισκόπηση 30 δ."
   },
   "whatsNewTitle": {
-    "message": "Τι νέο υπάρχει στο Tabdial"
+    "message": "Πάρα πολλές καρτέλες; Ζωντανό γραφείο σε 1 δευτερόλεπτο"
   },
   "whatsNewSubtitle": {
-    "message": "Ό,τι είναι δωρεάν παραμένει δωρεάν. Δείτε τις νέες λειτουργίες και δοκιμάστε τες:"
-  },
-  "whatsNewSort": {
-    "message": "Εξυπνότερη ταξινόμηση AI — ταξινομεί σε φακέλους ή ομάδες, κρατά όσα ταιριάζουν και υποστηρίζει αναίρεση"
+    "message": "100 δωρεάν μονάδες AI cloud χωρίς σύνδεση · Το δικό σας κλειδί API δωρεάν για πάντα"
   },
   "whatsNewDone": {
-    "message": "Εντάξει"
+    "message": "Παραμονή στην κλασική προβολή"
   },
   "sortScopeLegend": {
     "message": "Εύρος"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "από $1"
+  },
+  "viewSwitch": {
+    "message": "Αρχική προβολή"
+  },
+  "viewWorkspace": {
+    "message": "Χώρος εργασίας"
+  },
+  "viewClassic": {
+    "message": "Κλασικό"
+  },
+  "workspaceTitle": {
+    "message": "Ζωντανός χώρος εργασίας"
+  },
+  "restoreAll": {
+    "message": "Επαναφορά όλων"
+  },
+  "briefConsentTitle": {
+    "message": "Δημιουργία σύνοψης AI;"
+  },
+  "briefConsentText": {
+    "message": "Οι τίτλοι, οι διευθύνσεις και το εξαγμένο κείμενο των σελίδων αυτής της κάρτας αποστέλλονται για τη δημιουργία σύνοψης (10 μονάδες AI cloud ή δωρεάν με το δικό σας κλειδί API). Δεν αποθηκεύονται ούτε χρησιμοποιούνται για εκπαίδευση."
+  },
+  "briefUseByok": {
+    "message": "Χρήση δικού μου κλειδιού API"
+  },
+  "briefContinue": {
+    "message": "Συνέχεια"
+  },
+  "byokTitle": {
+    "message": "Cloud AI και δικό σας API key"
+  },
+  "byokHint": {
+    "message": "Δικό σας κλειδί API (προαιρετικό, δωρεάν). Το κλειδί μένει μόνο σε αυτό το πρόγραμμα περιήγησης και δεν συγχρονίζεται ούτε περιλαμβάνεται σε αντίγραφα ασφαλείας."
+  },
+  "byokProvider": {
+    "message": "Πάροχος"
+  },
+  "byokBaseUrl": {
+    "message": "Βασικό URL"
+  },
+  "byokModel": {
+    "message": "Μοντέλο"
+  },
+  "byokApiKey": {
+    "message": "Κλειδί API"
+  },
+  "byokClear": {
+    "message": "Εκκαθάριση"
+  },
+  "quickStash": {
+    "message": "Γρήγορη στοίβα"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Οργανώστε τις ανοιχτές καρτέλες σε ζωντανές κάρτες εργασιών σε 1 δευτερόλεπτο"
+  },
+  "liveTabsCount": {
+    "message": "$1 ανοιχτές καρτέλες έτοιμες για οργάνωση σε κάρτες εργασιών"
+  },
+  "liveTabsTry": {
+    "message": "Δοκιμάστε τώρα"
+  },
+  "collapseTabs": {
+    "message": "Οργάνωση σε κάρτες"
+  },
+  "removePage": {
+    "message": "Αφαίρεση σελίδας"
+  },
+  "stackNotePlaceholder": {
+    "message": "Μια γρήγορη σημείωση για αυτή την εργασία…"
+  },
+  "addStep": {
+    "message": "Προσθήκη στις εργασίες της κάρτας"
+  },
+  "briefGenerating": {
+    "message": "Ανάγνωση ομάδας…"
+  },
+  "briefEmpty": {
+    "message": "Δημιουργήστε μια συνοπτική περίληψη αυτών των σελίδων."
+  },
+  "briefFailed": {
+    "message": "Αποτυχία δημιουργίας σύνοψης."
+  },
+  "briefStop": {
+    "message": "Διακοπή"
+  },
+  "briefCopy": {
+    "message": "Αντιγραφή σύνοψης"
+  },
+  "briefCopied": {
+    "message": "Αντιγράφηκε"
+  },
+  "briefRegenerate": {
+    "message": "Επαναδημιουργία"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Κάντε μια ερώτηση συνέχειας…"
+  },
+  "briefSend": {
+    "message": "Αποστολή"
+  },
+  "pinStack": {
+    "message": "Καρφίτσωμα κάρτας εργασίας"
+  },
+  "unpinStack": {
+    "message": "Ξεκαρφίτσωμα κάρτας εργασίας"
+  },
+  "deleteStack": {
+    "message": "Διαγραφή κάρτας εργασίας"
+  },
+  "stackPages": {
+    "message": "$1 σελίδες · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 ανοιχτές"
+  },
+  "stackLess": {
+    "message": "Λιγότερα"
+  },
+  "stackMore": {
+    "message": "+$1 ακόμη"
+  },
+  "sleepStack": {
+    "message": "Μάζεμα"
+  },
+  "continueScene": {
+    "message": "Συνέχιση σκηνής"
+  },
+  "notesAction": {
+    "message": "Σημειώσεις"
+  },
+  "workspaceGuideTitle": {
+    "message": "Οι καρτέλες σας, ζωντανές ως εργασίες"
+  },
+  "workspaceGuideText": {
+    "message": "Μαζέψτε τις ανοιχτές καρτέλες σε όμορφες κάρτες εργασίας. Κρατήστε το πλαίσιο, τις σημειώσεις, τις εργασίες και μια σύνοψη AI — και επαναφέρετε όλη τη σκηνή όποτε τη χρειαστείτε."
+  },
+  "workspaceGuideAction": {
+    "message": "Οργάνωση ανοιχτών καρτελών σε 1 δευτερόλεπτο"
+  },
+  "workspaceGuideClassic": {
+    "message": "Μετάβαση στην κλασική ταχεία κλήση"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Προσαρμοσμένο"
+  },
+  "byokInvalid": {
+    "message": "Ελέγξτε το βασικό URL, το μοντέλο και το κλειδί API. Απαιτείται HTTPS εκτός localhost."
+  },
+  "byokSaved": {
+    "message": "Αποθηκεύτηκε μόνο σε αυτό το πρόγραμμα περιήγησης."
+  },
+  "byokCleared": {
+    "message": "Εκκαθαρίστηκε."
+  },
+  "briefAction": {
+    "message": "Ανάγνωση ομάδας"
+  },
+  "briefFollowupHeading": {
+    "message": "Συνέχεια"
+  },
+  "proCloudQuota": {
+    "message": "Μονάδες AI cloud: $1 / $2 (σύνοψη 10 · ομάδα 1)"
+  },
+  "byokProtocol": {
+    "message": "Πρωτόκολλο"
+  },
+  "byokProtocol_openai": {
+    "message": "Συμβατό OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Η υπηρεσία συνόψεων AI δεν είναι διαθέσιμη αυτή τη στιγμή. Ελέγξτε το δίκτυο· αν χρησιμοποιείτε δικό σας κλειδί API, ελέγξτε το κλειδί και το endpoint."
+  },
+  "briefFillByok": {
+    "message": "Προσθήκη δικού σας κλειδιού API"
+  },
+  "briefRetry": {
+    "message": "Δοκιμή ξανά"
+  },
+  "briefQuotaFree": {
+    "message": "Απομένουν $1 δωρεάν μονάδες"
+  },
+  "briefQuotaPack": {
+    "message": "Απομένουν $1 μονάδες AI"
+  },
+  "briefQuotaByok": {
+    "message": "Δικό σας κλειδί"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Κλείσιμο ανοιχτών καρτελών αυτής της κάρτας (ελευθερώνει $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "Μαζεύτηκαν $1 καρτέλες · $2 MB ελεύθερα"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Έγινε εναλλαγή στον Χώρο εργασίας — επιστρέψτε στο Κλασικό ανά πάσα στιγμή πάνω δεξιά."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 μονάδες AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Δεν απαιτείται Pro. Δεν λήγουν ποτέ (~500 συνόψεις ή 5.000 ομαδοποιήσεις AI). Ή προσθέστε το δικό σας κλειδί API δωρεάν παρακάτω."
+  },
+  "briefUnlockPro": {
+    "message": "Ξεκλείδωμα Pro ($$9, 2.000 μονάδες)"
+  },
+  "briefPackRestored": {
+    "message": "Το υπόλοιπο AI cloud επαναφέρθηκε ($1 μονάδες)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 ανοιχτές καρτέλες σε αυτό το παράθυρο ($2 νέες)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 καρτέλες εργασιών ανοιχτές σε αυτό το παράθυρο"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Ελευθερώνει $1 MB · αναίρεση 15 δευτ."
+  },
+  "organizeAndReclaim": {
+    "message": "Οργάνωση και μάζεμα"
+  },
+  "organizeOnly": {
+    "message": "Μόνο οργάνωση"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Μάζεμα $1 καρτελών"
+  },
+  "reopenRemaining": {
+    "message": "Άνοιγμα υπόλοιπων σελίδων"
+  },
+  "briefNoBodyNotice": {
+    "message": "Αυτές οι σελίδες είναι κλειστές και απαιτούν σύνδεση ή δυναμική φόρτωση, οπότε δεν διαβάστηκε κείμενο (δεν χρεώθηκαν μονάδες)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Αυτές οι σελίδες είναι ανοιχτές, αλλά το κύριο κείμενο φορτώνει ακόμη ή βρίσκεται σε προστατευμένο πλαίσιο (δεν χρεώθηκαν μονάδες)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Απομένουν $1 μονάδες AI (οι συνόψεις απαιτούν $2· μπορείτε ακόμη να εκτελέσετε $1 ομαδοποιήσεις AI)."
+  },
+  "briefOpenAndRead": {
+    "message": "Άνοιγμα σελίδων και ανάγνωση"
+  },
+  "briefTitleOnly": {
+    "message": "Σύνοψη μόνο από τίτλους"
+  },
+  "briefOpeningTabs": {
+    "message": "Άνοιγμα σελίδων για ανάγνωση κειμένου…"
+  },
+  "briefWaitingTabs": {
+    "message": "Αναμονή ολοκλήρωσης φόρτωσης σελίδων…"
+  },
+  "briefPartialCoverage": {
+    "message": "Διαβάστηκαν $1 από $2 σελίδες ($3 μόνο τίτλος)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Άνοιγμα υπολοίπων και επανάληψη"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Μάζεμα $1 ανοιγμένων καρτελών"
+  },
+  "whatsNewStep1": {
+    "message": "1. Οργάνωση καρτελών σε κάρτες"
+  },
+  "whatsNewStep2": {
+    "message": "2. Αναστολή · άμεση αναίρεση"
+  },
+  "whatsNewStep3": {
+    "message": "3. Σύνοψη AI με ένα κλικ"
+  },
+  "whatsNewPlayPause": {
+    "message": "Αναπαραγωγή ή παύση επίδειξης"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Υπόλοιπο & API key"
+  },
+  "whatsNewActionTry": {
+    "message": "Δείτε το Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Ολοκλήρωση και αρχειοθέτηση"
+  },
+  "restoreStack": {
+    "message": "Επαναφορά"
+  },
+  "stackArchivedUndo": {
+    "message": "Αρχειοθετήθηκε «$1»"
+  },
+  "stackArchivedAt": {
+    "message": "Αρχειοθετήθηκε $1"
+  },
+  "archiveSummary": {
+    "message": "Αρχείο · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 ημ. αδράνεια → αρχείο · απλές κάρτες διαγράφονται σε 30 ημ."
+  },
+  "archiveClearAll": {
+    "message": "Εκκαθάριση αρχείου"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Διαγραφή όλων των αρχειοθετημένων καρτών, μαζί με σημειώσεις και περιλήψεις AI;"
+  },
+  "workspaceShowMore": {
+    "message": "Εμφάνιση $1 ακόμα"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Καθαρή επιφάνεια"
+  },
+  "workspaceAllClearText": {
+    "message": "Όλες οι κάρτες βρίσκονται στο αρχείο παρακάτω. Επαναφέρετε ή οργανώστε νέες καρτέλες."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 ανοιχτές καρτέλες εδώ · οργανώστε και μαζέψτε για $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 ανοιχτές καρτέλες — οργανώστε τες σε κάρτα εργασίας & σύνοψη AI σε 1 δευτ."
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Οργάνωση $1 καρτελών"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Κλασική προβολή ανέπαφη · Εναλλαγή ανά πάσα στιγμή"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Δώρο Pro: ξεκλειδώθηκαν 2.000 μονάδες AI cloud χωρίς λήξη (200 συνόψεις ή 2.000 ομαδοποιήσεις AI)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Αναίρεση 15 δ. (με ομάδες καρτελών)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 δωρεάν μονάδες AI · Δωρεάν BYOK 4 πρωτοκόλλων"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Τοπικά πρώτα · Χωρίς αποθήκευση ή εκπαίδευση"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Οργάνωση $1 καρτελών (με σύμπτυξη ελευθερώνετε $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & συνόψεις AI — ομαδοποιήστε ανοιχτές καρτέλες και δημιουργήστε πίνακες με πηγές"
+  },
+  "aiClusterAction": {
+    "message": "Οργάνωση με AI"
+  },
+  "aiClusterStash": {
+    "message": "Διαχωρισμός με AI"
+  },
+  "aiClusterAuto": {
+    "message": "Αυτόματη ταξινόμηση με AI"
+  },
+  "aiClusterWorking": {
+    "message": "Οργάνωση με AI…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Αποστολή τομέων και τίτλων για ομαδοποίηση με AI;"
+  },
+  "aiClusterConsentBody": {
+    "message": "Αποστέλλονται μόνο τομείς, τίτλοι σελίδων και υπάρχοντα ονόματα καρτών για σημασιολογική ομαδοποίηση (1 μονάδα AI cloud ή δωρεάν με το δικό σας κλειδί API). Παράμετροι URL, cookies και κείμενο σελίδων δεν φεύγουν ποτέ από το πρόγραμμα περιήγησης."
+  },
+  "aiClusterDone": {
+    "message": "Η AI οργάνωσε $1 κάρτες εργασιών"
+  },
+  "aiClusterFailed": {
+    "message": "Η ομαδοποίηση AI δεν είναι προσωρινά διαθέσιμη. Δοκιμάστε ξανά."
+  },
+  "aiClusterContinue": {
+    "message": "Συνέχεια"
   }
 }

@@ -9,6 +9,7 @@ import { mergeNotes } from './notes.js';
 import { lookOf, NEW_LOOK } from './sync.js';
 import * as todos from './todos.js';
 import { t } from './i18n.js';
+import { loadStacks } from './stacks.js';
 
 const FILE_NAME = 'Tabdial backup.json';
 const SYNC_FILE_NAME = 'Tabdial-sync.json';
@@ -17,6 +18,7 @@ const DAY = 864e5;
 const SYNC_INTERVAL = 60e3;
 const SYNC_APP = 'tabdial-webdav-sync';
 const COPY_NAME = /^Tabdial-\d{4}-\d{2}-\d{2}\.json$/;
+const backupRevision = (tabdial, stacksRecord) => (stacksRecord.stacks.length ? `${tabdial.rev}:${stacksRecord.rev}` : tabdial.rev);
 
 /** The number of dated WebDAV backup copies kept, newest first. */
 export const MAX_WEBDAV_COPIES = 7;
@@ -264,10 +266,11 @@ export async function backUpToWebDav(date = new Date()) {
   const fingerprint = webdavFingerprint(webdav);
   try {
     if (!(await chrome.permissions.contains({ origins: [webdav.originPattern] }))) throw new Error(t('webdavPermissionMissing'));
-    const body = exportState(tabdial, await historyOn());
+    const stacksRecord = await loadStacks();
+    const body = exportState(tabdial, await historyOn(), stacksRecord.stacks);
     const auth = basicAuth(webdav.username, webdav.password);
     await putBackup(webdav, body, auth);
-    const changes = { lastAt: Date.now(), rev: tabdial.rev, found: '', error: '' };
+    const changes = { lastAt: Date.now(), rev: backupRevision(tabdial, stacksRecord), found: '', error: '' };
     if (directoryAddress(webdav)) {
       const name = copyName(date);
       await putBackup(webdav, body, auth, copyUrl(webdav, name));
@@ -286,7 +289,8 @@ export async function backUpToWebDav(date = new Date()) {
 export async function backUpWebDavIfDue() {
   const [webdav, { tabdial }] = [await getWebDav(), await chrome.storage.local.get('tabdial')];
   if (!webdav || webdav.mode === 'sync' || webdav.found || [t('webdavAuthFailed'), t('webdavPermissionMissing')].includes(webdav.error)) return;
-  if (Date.now() - webdav.lastAt < DAY || webdav.rev === tabdial?.rev) return;
+  const stacksRecord = await loadStacks();
+  if (Date.now() - webdav.lastAt < DAY || webdav.rev === (tabdial ? backupRevision(tabdial, stacksRecord) : undefined)) return;
   await backUpToWebDav();
 }
 

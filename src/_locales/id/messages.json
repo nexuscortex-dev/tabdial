@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial Visual untuk Tab Baru"
+    "message": "Tabdial – Speed Dial, Pengelola Tab & Tab Baru"
   },
   "appDesc": {
-    "message": "Speed dial untuk tab baru: situs Anda dalam grup dan folder, dicadangkan setiap hari. Tanpa konten bersponsor, akun, atau langganan."
+    "message": "Speed dial & pengelola tab: rapikan tab ke kartu tugas, hemat RAM & ringkasan AI bersumber. BYOK gratis, tanpa langganan."
   },
   "actionTitle": {
     "message": "Tambahkan halaman ini ke Tabdial"
@@ -499,7 +499,7 @@
     "message": "Salinan itu sudah tidak tersedia."
   },
   "unlockPitch": {
-    "message": "Buka kunci Tabdial Pro untuk sortir AI, pembersihan pustaka, Ruang, sesi tersimpan, tampilan khusus, dan tim, sekaligus mendukung pengembangan."
+    "message": "Buka Tabdial Pro: 2.000 kredit AI cloud tanpa kedaluwarsa (200 ringkasan atau 2.000 pengelompokan AI), AI Sort, pembersihan pustaka, Ruang, sesi tersimpan, tampilan grup, dan Tim."
   },
   "unlockTerms": {
     "message": "Sekali bayar $$9, tanpa langganan. Tidak puas? Kirim email kepada kami dalam 30 hari untuk pengembalian dana penuh."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro sudah terbuka"
   },
   "proUnlockedNote": {
-    "message": "Semua 6 fitur Pro aktif di peramban ini. Buka langsung di bawah."
+    "message": "Semua fitur Pro aktif di browser ini. Langsung buka fitur mana pun di bawah."
   },
   "proActionTry": {
     "message": "Coba gratis"
@@ -2077,22 +2077,19 @@
     "message": "Setelah diizinkan, Anda juga bisa menyimpan dan membuka ulang sesi tab di sini."
   },
   "whatsNewTip": {
-    "message": "Tabdial diperbarui: Ruang, pembersihan pustaka, sesi tersimpan, dan tampilan per grup."
+    "message": "Kartu tugas Living Workspace & ringkasan AI baru — panggilan cepat klasik Anda tetap utuh."
   },
   "whatsNewOpen": {
-    "message": "Lihat yang baru"
+    "message": "Pratinjau 30 dtk"
   },
   "whatsNewTitle": {
-    "message": "Yang baru di Tabdial"
+    "message": "Kebanyakan tab? Ubah jadi meja kerja hidup dalam 1 detik"
   },
   "whatsNewSubtitle": {
-    "message": "Semua yang gratis tetap gratis. Ini yang baru — coba atau pratinjau sekarang:"
-  },
-  "whatsNewSort": {
-    "message": "Sortir AI lebih pintar — rapikan ke folder atau grup, pertahankan yang sudah cocok, dan bisa dibatalkan"
+    "message": "100 kredit AI cloud gratis tanpa login · Kunci API sendiri gratis selamanya"
   },
   "whatsNewDone": {
-    "message": "Mengerti"
+    "message": "Tetap di tampilan klasik"
   },
   "sortScopeLegend": {
     "message": "Cakupan"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "dari $1"
+  },
+  "viewSwitch": {
+    "message": "Tampilan beranda"
+  },
+  "viewWorkspace": {
+    "message": "Ruang Kerja"
+  },
+  "viewClassic": {
+    "message": "Klasik"
+  },
+  "workspaceTitle": {
+    "message": "Ruang kerja hidup"
+  },
+  "restoreAll": {
+    "message": "Pulihkan semua"
+  },
+  "briefConsentTitle": {
+    "message": "Buat ringkasan AI?"
+  },
+  "briefConsentText": {
+    "message": "Judul, alamat, dan teks hasil ekstraksi halaman di kartu ini dikirim untuk membuat ringkasan (10 kredit AI cloud, atau gratis dengan kunci API sendiri). Tidak pernah disimpan atau dipakai melatih model."
+  },
+  "briefUseByok": {
+    "message": "Pakai kunci API sendiri"
+  },
+  "briefContinue": {
+    "message": "Lanjutkan"
+  },
+  "byokTitle": {
+    "message": "AI Cloud & kunci API sendiri"
+  },
+  "byokHint": {
+    "message": "API Key sendiri (opsional, gratis). Kunci Anda hanya disimpan di browser ini dan tidak pernah disinkronkan atau disertakan dalam cadangan."
+  },
+  "byokProvider": {
+    "message": "Penyedia"
+  },
+  "byokBaseUrl": {
+    "message": "URL dasar"
+  },
+  "byokModel": {
+    "message": "Model"
+  },
+  "byokApiKey": {
+    "message": "Kunci API"
+  },
+  "byokClear": {
+    "message": "Hapus"
+  },
+  "quickStash": {
+    "message": "Simpan cepat"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Rapikan tab terbuka menjadi kartu tugas hidup dalam 1 detik"
+  },
+  "liveTabsCount": {
+    "message": "$1 tab terbuka siap dirapikan menjadi kartu tugas"
+  },
+  "liveTabsTry": {
+    "message": "Coba sekarang"
+  },
+  "collapseTabs": {
+    "message": "Rapikan jadi kartu"
+  },
+  "removePage": {
+    "message": "Hapus halaman ini"
+  },
+  "stackNotePlaceholder": {
+    "message": "Catatan singkat untuk tugas ini…"
+  },
+  "addStep": {
+    "message": "Tambahkan ke daftar tugas kartu ini"
+  },
+  "briefGenerating": {
+    "message": "Membaca grup ini…"
+  },
+  "briefEmpty": {
+    "message": "Buat ringkasan singkat dari halaman-halaman ini."
+  },
+  "briefFailed": {
+    "message": "Ringkasan tidak dapat dibuat."
+  },
+  "briefStop": {
+    "message": "Berhenti"
+  },
+  "briefCopy": {
+    "message": "Salin ringkasan"
+  },
+  "briefCopied": {
+    "message": "Disalin"
+  },
+  "briefRegenerate": {
+    "message": "Buat ulang"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Ajukan pertanyaan lanjutan…"
+  },
+  "briefSend": {
+    "message": "Kirim"
+  },
+  "pinStack": {
+    "message": "Sematkan kartu tugas"
+  },
+  "unpinStack": {
+    "message": "Lepas sematan kartu tugas"
+  },
+  "deleteStack": {
+    "message": "Hapus kartu tugas"
+  },
+  "stackPages": {
+    "message": "$1 halaman · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 terbuka"
+  },
+  "stackLess": {
+    "message": "Tampilkan lebih sedikit"
+  },
+  "stackMore": {
+    "message": "+$1 lainnya"
+  },
+  "sleepStack": {
+    "message": "Simpan & tutup"
+  },
+  "continueScene": {
+    "message": "Lanjutkan suasana"
+  },
+  "notesAction": {
+    "message": "Catatan"
+  },
+  "workspaceGuideTitle": {
+    "message": "Tab Anda, hidup sebagai tugas"
+  },
+  "workspaceGuideText": {
+    "message": "Simpan tab terbuka ke kartu tugas yang rapi. Pertahankan konteks, catatan, daftar tugas, dan ringkasan AI — lalu buka kembali seluruh suasananya saat dibutuhkan."
+  },
+  "workspaceGuideAction": {
+    "message": "Rapikan tab terbuka dalam 1 detik"
+  },
+  "workspaceGuideClassic": {
+    "message": "Beralih ke panggilan cepat klasik"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Kustom"
+  },
+  "byokInvalid": {
+    "message": "Periksa URL dasar, model, dan kunci API. HTTPS wajib di luar localhost."
+  },
+  "byokSaved": {
+    "message": "Disimpan hanya di browser ini."
+  },
+  "byokCleared": {
+    "message": "Dihapus."
+  },
+  "briefAction": {
+    "message": "Baca grup ini"
+  },
+  "briefFollowupHeading": {
+    "message": "Lanjutan"
+  },
+  "proCloudQuota": {
+    "message": "Kredit AI cloud: $1 / $2 (ringkasan 10 · grup 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokol"
+  },
+  "byokProtocol_openai": {
+    "message": "Kompatibel OpenAI Chat (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Layanan ringkasan AI tidak dapat dijangkau saat ini. Periksa jaringan Anda; jika memakai kunci API sendiri, periksa kunci dan endpoint-nya."
+  },
+  "briefFillByok": {
+    "message": "Tambahkan kunci API sendiri"
+  },
+  "briefRetry": {
+    "message": "Coba lagi"
+  },
+  "briefQuotaFree": {
+    "message": "Sisa $1 kredit gratis"
+  },
+  "briefQuotaPack": {
+    "message": "Sisa $1 kredit AI"
+  },
+  "briefQuotaByok": {
+    "message": "Kunci sendiri"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Tutup tab terbuka di kartu ini (hemat $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 tab ditidurkan · hemat $2 MB"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Beralih ke Ruang Kerja — kembali ke Klasik kapan saja di kanan atas."
+  },
+  "buyBriefPack": {
+    "message": "+5.000 kredit AI ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Tanpa Pro. Tidak pernah kedaluwarsa (~500 ringkasan atau 5.000 pengelompokan AI). Atau pakai kunci API sendiri gratis di bawah."
+  },
+  "briefUnlockPro": {
+    "message": "Buka Pro ($$9, 2.000 kredit)"
+  },
+  "briefPackRestored": {
+    "message": "Saldo AI cloud dipulihkan (sisa $1 kredit)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 tab terbuka di jendela ini ($2 baru)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 tab tugas terbuka di jendela ini"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Hemat $1 MB · 15 dtk urungkan"
+  },
+  "organizeAndReclaim": {
+    "message": "Atur & simpan"
+  },
+  "organizeOnly": {
+    "message": "Atur saja"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Simpan $1 tab"
+  },
+  "reopenRemaining": {
+    "message": "Buka halaman tersisa"
+  },
+  "briefNoBodyNotice": {
+    "message": "Halaman ini tertutup dan memerlukan login atau pemuatan dinamis, sehingga teks tidak terbaca (tidak ada kredit terpakai)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Halaman ini terbuka, tetapi teks utama masih dimuat atau berada dalam bingkai terproteksi (tidak ada kredit terpakai)."
+  },
+  "briefInsufficientCredits": {
+    "message": "Sisa $1 kredit AI (ringkasan butuh $2; Anda masih bisa menjalankan $1 pengelompokan AI)."
+  },
+  "briefOpenAndRead": {
+    "message": "Buka halaman & baca"
+  },
+  "briefTitleOnly": {
+    "message": "Ringkas judul saja"
+  },
+  "briefOpeningTabs": {
+    "message": "Membuka halaman untuk membaca teks…"
+  },
+  "briefWaitingTabs": {
+    "message": "Menunggu halaman selesai dimuat…"
+  },
+  "briefPartialCoverage": {
+    "message": "$1 dari $2 halaman terbaca ($3 hanya judul)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Buka yang kurang & baca ulang"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Simpan $1 tab yang dibuka"
+  },
+  "whatsNewStep1": {
+    "message": "1. Rapikan tab jadi kartu tugas"
+  },
+  "whatsNewStep2": {
+    "message": "2. Tidurkan · batalkan seketika"
+  },
+  "whatsNewStep3": {
+    "message": "3. Ringkasan AI sekali klik"
+  },
+  "whatsNewPlayPause": {
+    "message": "Putar atau jeda demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Kuota & kunci API"
+  },
+  "whatsNewActionTry": {
+    "message": "Lihat Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Selesai & arsipkan"
+  },
+  "restoreStack": {
+    "message": "Pulihkan"
+  },
+  "stackArchivedUndo": {
+    "message": "“$1” diarsipkan"
+  },
+  "stackArchivedAt": {
+    "message": "Diarsipkan $1"
+  },
+  "archiveSummary": {
+    "message": "Arsip · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 hr diam → arsip · kartu biasa dibersihkan setelah 30 hr"
+  },
+  "archiveClearAll": {
+    "message": "Kosongkan arsip"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Hapus semua kartu yang diarsipkan, termasuk catatan dan ringkasan AI di dalamnya?"
+  },
+  "workspaceShowMore": {
+    "message": "Tampilkan $1 lainnya"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Meja bersih"
+  },
+  "workspaceAllClearText": {
+    "message": "Semua kartu ada di arsip bawah. Pulihkan kapan saja atau rapikan tab baru."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 tab terbuka di sini · rapikan lalu tidurkan untuk hemat $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 tab terbuka — rapikan jadi kartu tugas & ringkasan AI dalam 1 detik"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Rapikan $1 tab"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Tampilan klasik tetap utuh · Ganti kapan saja"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Hadiah Pro: 2.000 kredit AI cloud tanpa kedaluwarsa aktif (200 ringkasan atau 2.000 pengelompokan AI)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ Urungkan 15 dtk (termasuk grup tab)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 kredit AI gratis · BYOK 4 protokol gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Utamakan lokal · Tidak disimpan atau dilatih"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Rapikan $1 tab (simpan untuk bebaskan $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & ringkasan AI — kumpulkan tab terbuka ke kartu tugas dan buat tabel perbandingan bersumber"
+  },
+  "aiClusterAction": {
+    "message": "Kelompokkan dengan AI"
+  },
+  "aiClusterStash": {
+    "message": "Pecah dengan AI"
+  },
+  "aiClusterAuto": {
+    "message": "Otomatis klasifikasi simpanan cepat dengan AI"
+  },
+  "aiClusterWorking": {
+    "message": "AI sedang mengelompokkan…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Kirim domain dan judul tab untuk pengelompokan AI?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Hanya domain, judul halaman, dan nama kartu yang ada yang dikirim untuk pengelompokan semantik (1 kredit AI cloud, atau gratis dengan kunci API sendiri). Parameter URL, cookie, dan isi halaman tidak pernah meninggalkan browser."
+  },
+  "aiClusterDone": {
+    "message": "AI mengelompokkan menjadi $1 kartu tugas"
+  },
+  "aiClusterFailed": {
+    "message": "Pengelompokan AI sedang tidak tersedia. Silakan coba lagi."
+  },
+  "aiClusterContinue": {
+    "message": "Lanjutkan"
   }
 }

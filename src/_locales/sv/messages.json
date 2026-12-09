@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – visuellt snabbval (Speed Dial) för ny flik"
+    "message": "Tabdial – Snabbval, flikhanterare & ny flik"
   },
   "appDesc": {
-    "message": "Snabbval för nya fliken: webbplatser i grupper och mappar, säkerhetskopia varje dag. Inget sponsrat, inget konto eller abonnemang."
+    "message": "Snabbval och flikhanterare: samla flikar i kort, spara RAM och få AI-sammanfattningar med källor. Gratis BYOK, inget abonnemang."
   },
   "actionTitle": {
     "message": "Lägg till sidan i Tabdial"
@@ -499,7 +499,7 @@
     "message": "Den kopian finns inte längre."
   },
   "unlockPitch": {
-    "message": "Lås upp Tabdial Pro för AI-sortering, biblioteksstädning, Rum, sparade sessioner, eget utseende och team, samt stöd utvecklingen."
+    "message": "Lås upp Tabdial Pro: 2 000 utgångsfria moln-AI-poäng (200 sammanfattningar eller 2 000 AI-grupperingar), AI-sortering, städning, Utrymmen, sparade sessioner, gruppstilar och Team."
   },
   "unlockTerms": {
     "message": "Engångsbelopp $$9, inget abonnemang. Inte nöjd? Mejla oss inom 30 dagar så får du alla pengar tillbaka."
@@ -2047,7 +2047,7 @@
     "message": "Tabdial Pro är upplåst"
   },
   "proUnlockedNote": {
-    "message": "Alla 6 Pro-funktioner är aktiva i denna webbläsare. Öppna dem direkt nedan."
+    "message": "Alla Pro-funktioner är aktiva i den här webbläsaren. Hoppa direkt till valfri funktion nedan."
   },
   "proActionTry": {
     "message": "Prova gratis"
@@ -2077,22 +2077,19 @@
     "message": "När du tillåter kan du även spara och öppna fliksessioner här."
   },
   "whatsNewTip": {
-    "message": "Tabdial uppdaterat: Rum, biblioteksstädning, sparade sessioner och utseende per grupp."
+    "message": "Nya Living Workspace-kort & AI-sammanfattningar — din klassiska snabbvalssida är orörd."
   },
   "whatsNewOpen": {
-    "message": "Se nyheter"
+    "message": "30 s förhandsvisning"
   },
   "whatsNewTitle": {
-    "message": "Nytt i Tabdial"
+    "message": "För många flikar? Gör dem till ett levande skrivbord på 1 sekund"
   },
   "whatsNewSubtitle": {
-    "message": "Allt som är gratis förblir gratis. Här är nyheterna — prova direkt:"
-  },
-  "whatsNewSort": {
-    "message": "Smartare AI-sortering — sorterar i mappar eller grupper, behåller det som passar och går att ångra"
+    "message": "100 gratis moln-AI-poäng utan inloggning · Din egen API-nyckel gratis för alltid"
   },
   "whatsNewDone": {
-    "message": "Uppfattat"
+    "message": "Stanna i klassisk vy"
   },
   "sortScopeLegend": {
     "message": "Omfattning"
@@ -2123,5 +2120,398 @@
   },
   "sortFromGroup": {
     "message": "från $1"
+  },
+  "viewSwitch": {
+    "message": "Startvy"
+  },
+  "viewWorkspace": {
+    "message": "Arbetsyta"
+  },
+  "viewClassic": {
+    "message": "Klassisk"
+  },
+  "workspaceTitle": {
+    "message": "Levande arbetsyta"
+  },
+  "restoreAll": {
+    "message": "Återställ alla"
+  },
+  "briefConsentTitle": {
+    "message": "Skapa AI-sammanfattning?"
+  },
+  "briefConsentText": {
+    "message": "Titlar, adresser och utdragen text från sidorna i detta kort skickas för att skapa sammanfattningen (10 moln-AI-poäng eller gratis med din egen API-nyckel). Lagras aldrig och används inte för träning."
+  },
+  "briefUseByok": {
+    "message": "Använd min egen API-nyckel"
+  },
+  "briefContinue": {
+    "message": "Fortsätt"
+  },
+  "byokTitle": {
+    "message": "Moln-AI och egen API-nyckel"
+  },
+  "byokHint": {
+    "message": "Egen API-nyckel (valfritt, gratis). Din nyckel stannar bara i den här webbläsaren och synkas eller säkerhetskopieras aldrig."
+  },
+  "byokProvider": {
+    "message": "Leverantör"
+  },
+  "byokBaseUrl": {
+    "message": "Bas-URL"
+  },
+  "byokModel": {
+    "message": "Modell"
+  },
+  "byokApiKey": {
+    "message": "API-nyckel"
+  },
+  "byokClear": {
+    "message": "Rensa"
+  },
+  "quickStash": {
+    "message": "Snabbhög"
+  },
+  "liveTabsIntro": {
+    "message": "✦ Ordna öppna flikar i levande uppgiftskort på 1 sekund"
+  },
+  "liveTabsCount": {
+    "message": "$1 öppna flikar redo att ordnas i uppgiftskort"
+  },
+  "liveTabsTry": {
+    "message": "Prova nu"
+  },
+  "collapseTabs": {
+    "message": "Ordna i kort"
+  },
+  "removePage": {
+    "message": "Ta bort den här sidan"
+  },
+  "stackNotePlaceholder": {
+    "message": "En snabb anteckning för den här uppgiften…"
+  },
+  "addStep": {
+    "message": "Lägg till i kortets att göra"
+  },
+  "briefGenerating": {
+    "message": "Läser den här gruppen…"
+  },
+  "briefEmpty": {
+    "message": "Skapa en kort sammanfattning av de här sidorna."
+  },
+  "briefFailed": {
+    "message": "Det gick inte att skapa sammanfattningen."
+  },
+  "briefStop": {
+    "message": "Stoppa"
+  },
+  "briefCopy": {
+    "message": "Kopiera sammanfattning"
+  },
+  "briefCopied": {
+    "message": "Kopierat"
+  },
+  "briefRegenerate": {
+    "message": "Skapa igen"
+  },
+  "briefFollowPlaceholder": {
+    "message": "Ställ en följdfråga…"
+  },
+  "briefSend": {
+    "message": "Skicka"
+  },
+  "pinStack": {
+    "message": "Fäst uppgiftskort"
+  },
+  "unpinStack": {
+    "message": "Lossa uppgiftskort"
+  },
+  "deleteStack": {
+    "message": "Ta bort uppgiftskort"
+  },
+  "stackPages": {
+    "message": "$1 sidor · $2"
+  },
+  "stackOpenNow": {
+    "message": "$1 öppna"
+  },
+  "stackLess": {
+    "message": "Visa färre"
+  },
+  "stackMore": {
+    "message": "+$1 till"
+  },
+  "sleepStack": {
+    "message": "Lägg undan"
+  },
+  "continueScene": {
+    "message": "Återuppta scen"
+  },
+  "notesAction": {
+    "message": "Anteckningar"
+  },
+  "workspaceGuideTitle": {
+    "message": "Dina flikar, levande som uppgifter"
+  },
+  "workspaceGuideText": {
+    "message": "Samla dina öppna flikar i prydliga uppgiftskort. Behåll sammanhang, anteckningar, att göra och AI-sammanfattning — och öppna hela scenen igen när du behöver den."
+  },
+  "workspaceGuideAction": {
+    "message": "Ordna mina öppna flikar på 1 sekund"
+  },
+  "workspaceGuideClassic": {
+    "message": "Byt till klassisk snabbvalssida"
+  },
+  "byokPreset_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_openai": {
+    "message": "OpenAI (GPT-6 Luna)"
+  },
+  "byokPreset_deepseek": {
+    "message": "DeepSeek"
+  },
+  "byokPreset_openrouter": {
+    "message": "OpenRouter"
+  },
+  "byokPreset_custom": {
+    "message": "Anpassad"
+  },
+  "byokInvalid": {
+    "message": "Kontrollera bas-URL, modell och API-nyckel. HTTPS krävs utanför localhost."
+  },
+  "byokSaved": {
+    "message": "Sparat endast i den här webbläsaren."
+  },
+  "byokCleared": {
+    "message": "Rensat."
+  },
+  "briefAction": {
+    "message": "Läs den här gruppen"
+  },
+  "briefFollowupHeading": {
+    "message": "Följdfråga"
+  },
+  "proCloudQuota": {
+    "message": "Moln-AI-poäng: $1 / $2 (sammanfattning 10 · grupp 1)"
+  },
+  "byokProtocol": {
+    "message": "Protokoll"
+  },
+  "byokProtocol_openai": {
+    "message": "OpenAI Chat-kompatibel (/chat/completions)"
+  },
+  "byokProtocol_anthropic": {
+    "message": "Claude (Anthropic)"
+  },
+  "byokProtocol_gemini": {
+    "message": "Google Gemini"
+  },
+  "byokPreset_anthropic": {
+    "message": "Claude (Haiku 5.5)"
+  },
+  "briefNetworkError": {
+    "message": "Tjänsten för AI-sammanfattningar kan inte nås just nu. Kontrollera nätverket; om du använder egen API-nyckel, kontrollera även nyckel och slutpunkt."
+  },
+  "briefFillByok": {
+    "message": "Lägg till egen API-nyckel"
+  },
+  "briefRetry": {
+    "message": "Försök igen"
+  },
+  "briefQuotaFree": {
+    "message": "$1 gratis poäng kvar"
+  },
+  "briefQuotaPack": {
+    "message": "$1 AI-poäng kvar"
+  },
+  "briefQuotaByok": {
+    "message": "Egen nyckel"
+  },
+  "byokProtocol_openai_responses": {
+    "message": "OpenAI Responses (/responses)"
+  },
+  "sleepStackHint": {
+    "message": "Stäng öppna flikar i det här kortet (frigör $1 MB)"
+  },
+  "sleepUndo": {
+    "message": "$1 flikar lagda i vila · $2 MB frigjort"
+  },
+  "workspaceSwitchedHint": {
+    "message": "Bytte till Arbetsyta — byt tillbaka till Klassisk när som helst uppe till höger."
+  },
+  "buyBriefPack": {
+    "message": "+5 000 AI-poäng ($$5)"
+  },
+  "briefPackHint": {
+    "message": "Kräver inte Pro. Går aldrig ut (~500 sammanfattningar eller 5 000 AI-grupperingar). Eller lägg till din egen API-nyckel gratis nedan."
+  },
+  "briefUnlockPro": {
+    "message": "Lås upp Pro ($$9, 2 000 poäng)"
+  },
+  "briefPackRestored": {
+    "message": "Moln-AI-saldo återställt ($1 poäng kvar)."
+  },
+  "workspaceLiveTabsMixed": {
+    "message": "$1 öppna flikar i det här fönstret ($2 nya)"
+  },
+  "workspaceTrackedOpen": {
+    "message": "$1 uppgiftsflikar öppna i det här fönstret"
+  },
+  "workspaceReclaimEstimate": {
+    "message": "Frigör $1 MB · 15 s ångra"
+  },
+  "organizeAndReclaim": {
+    "message": "Ordna och stäng"
+  },
+  "organizeOnly": {
+    "message": "Bara ordna"
+  },
+  "reclaimTrackedTabs": {
+    "message": "Stäng $1 flikar"
+  },
+  "reopenRemaining": {
+    "message": "Öppna återstående sidor"
+  },
+  "briefNoBodyNotice": {
+    "message": "Dessa sidor är stängda och kräver inloggning eller dynamisk inläsning, så ingen text kunde läsas (inga poäng användes)."
+  },
+  "briefNoBodyOpenNotice": {
+    "message": "Dessa sidor är öppna, men huvudtexten laddas fortfarande eller finns i en skyddad ram (inga poäng användes)."
+  },
+  "briefInsufficientCredits": {
+    "message": "$1 AI-poäng kvar (sammanfattningar kräver $2; du kan fortfarande köra $1 AI-grupperingar)."
+  },
+  "briefOpenAndRead": {
+    "message": "Öppna sidor och läs"
+  },
+  "briefTitleOnly": {
+    "message": "Sammanfatta bara titlar"
+  },
+  "briefOpeningTabs": {
+    "message": "Öppnar sidor för att läsa text…"
+  },
+  "briefWaitingTabs": {
+    "message": "Väntar på att sidorna ska laddas klart…"
+  },
+  "briefPartialCoverage": {
+    "message": "Läste $1 av $2 sidor ($3 bara titel)"
+  },
+  "briefOpenMissingAndReread": {
+    "message": "Öppna saknade och läs om"
+  },
+  "briefTuckOpenedTabs": {
+    "message": "Stäng $1 öppnade flikar"
+  },
+  "whatsNewStep1": {
+    "message": "1. Samla flikar i kort"
+  },
+  "whatsNewStep2": {
+    "message": "2. Lägg i vila · ångra direkt"
+  },
+  "whatsNewStep3": {
+    "message": "3. AI-sammanfattning med ett klick"
+  },
+  "whatsNewPlayPause": {
+    "message": "Spela upp eller pausa demo"
+  },
+  "whatsNewBadge": {
+    "message": "Tabdial 1.0"
+  },
+  "whatsNewActionByok": {
+    "message": "Saldo & API-nyckel"
+  },
+  "whatsNewActionTry": {
+    "message": "Visa Living Workspace"
+  },
+  "archiveStack": {
+    "message": "Slutför och arkivera"
+  },
+  "restoreStack": {
+    "message": "Återställ"
+  },
+  "stackArchivedUndo": {
+    "message": "Arkiverade ”$1”"
+  },
+  "stackArchivedAt": {
+    "message": "Arkiverad $1"
+  },
+  "archiveSummary": {
+    "message": "Arkiv · $1"
+  },
+  "archiveRetentionHint": {
+    "message": "7 d inaktiv → arkiv · enkla kort rensas efter 30 d"
+  },
+  "archiveClearAll": {
+    "message": "Rensa arkiv"
+  },
+  "confirmArchiveClearAll": {
+    "message": "Ta bort alla arkiverade kort, inklusive anteckningar och AI-sammanfattningar?"
+  },
+  "workspaceShowMore": {
+    "message": "Visa $1 till"
+  },
+  "workspaceAllClearTitle": {
+    "message": "Rent skrivbord"
+  },
+  "workspaceAllClearText": {
+    "message": "Alla kort finns i arkivet nedan. Återställ när du vill eller organisera nya flikar."
+  },
+  "workspaceGuideEstimate": {
+    "message": "$1 öppna flikar här · organisera och vila för att frigöra $2 MB"
+  },
+  "whatsNewTipLive": {
+    "message": "$1 flikar öppna — samla till uppgiftskort & AI-översikt på 1 sek"
+  },
+  "whatsNewOrganizeNow": {
+    "message": "Ordna $1 flikar"
+  },
+  "whatsNewKeepClassic": {
+    "message": "Klassisk vy orörd · Växla tillbaka när som helst"
+  },
+  "whatsNewProGift": {
+    "message": "✦ Pro-tackgåva: 2 000 utgångsfria moln-AI-poäng upplåsta (200 sammanfattningar eller 2 000 AI-grupperingar)"
+  },
+  "whatsNewTrust1": {
+    "message": "⚡ 15 s ångra (inkl. flikgrupper)"
+  },
+  "whatsNewTrust2": {
+    "message": "✦ 100 gratis AI-poäng · 4-protokolls BYOK gratis"
+  },
+  "whatsNewTrust3": {
+    "message": "🔒 Lokalt först · Aldrig sparat eller tränat"
+  },
+  "whatsNewActionOrganize": {
+    "message": "Ordna $1 flikar (vik ihop för att frigöra $2 MB)"
+  },
+  "proFeatureWorkspace": {
+    "message": "Living Workspace & AI-översikter — samla öppna flikar i kort och strömma källhänvisade jämförelser"
+  },
+  "aiClusterAction": {
+    "message": "Ordna med AI"
+  },
+  "aiClusterStash": {
+    "message": "Dela upp med AI"
+  },
+  "aiClusterAuto": {
+    "message": "Klassificera snabblager automatiskt med AI"
+  },
+  "aiClusterWorking": {
+    "message": "Ordnar med AI…"
+  },
+  "aiClusterConsentTitle": {
+    "message": "Skicka domäner och titlar för AI-gruppering?"
+  },
+  "aiClusterConsentBody": {
+    "message": "Endast domäner, sidtitlar och befintliga kortnamn skickas för semantisk gruppering (1 moln-AI-poäng eller gratis med din egen API-nyckel). URL-parametrar, cookies och sidtext lämnar aldrig webbläsaren."
+  },
+  "aiClusterDone": {
+    "message": "AI ordnade i $1 uppgiftskort"
+  },
+  "aiClusterFailed": {
+    "message": "AI-gruppering är tillfälligt otillgänglig. Försök igen senare."
+  },
+  "aiClusterContinue": {
+    "message": "Fortsätt"
   }
 }

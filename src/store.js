@@ -9,6 +9,7 @@ import { addMissing, countDials, dialsOf, fillImages, itemsIn, normalizeUrl, own
 export { normalizeUrl };
 import { publishTeams, readOnly, sendTeamPictures } from './team.js';
 import { t } from './i18n.js';
+import { loadStacks, sanitizeStacks, saveStacks } from './stacks.js';
 
 const KEY = 'tabdial';
 
@@ -129,7 +130,7 @@ export async function sendLook(state) {
 // team group is published first (the site's version replaces it if another admin saved in between); what went wrong
 // there is thrown once the save is stored.
 async function store(state, alsoStore) {
-  await backUpOncePerDay();
+  await ensureDailyBackup();
   const [problem] = await publishTeams(state);
   const { savedRev } = await chrome.storage.local.get('savedRev');
   if (savedRev && savedRev !== state.rev) await keepAdditionsFromElsewhere(state);
@@ -192,13 +193,41 @@ export const COPIES = 90;
 export const FULL_COPIES = 7;
 export const BEFORE_RESTORE = 'before-restore';
 
-async function backUpOncePerDay() {
+const dailyBackups = new WeakMap();
+const dailyBackupEntry = () => {
+  const area = chrome.storage.local;
+  if (!dailyBackups.has(area)) dailyBackups.set(area, { day: '', inFlight: null });
+  return dailyBackups.get(area);
+};
+
+export async function ensureDailyBackup() {
+  const entry = dailyBackupEntry();
   const day = new Date().toLocaleDateString('sv'); // YYYY-MM-DD, local time
-  const { backups = [] } = await chrome.storage.local.get('backups');
-  if (backups.some((b) => b.day === day)) return; // also covers a clock or time zone moving back a day
-  const { [KEY]: current } = await chrome.storage.local.get(KEY); // read the full data only once a day
-  const own = personal(current);
-  if (countDials(own)) await keepBackup(day, own, backups);
+  if (entry.day === day) return;
+  if (entry.inFlight) return entry.inFlight;
+  const work = (async () => {
+    try {
+      const { backups = [] } = await chrome.storage.local.get('backups');
+      if (backups.some((b) => b.day === day)) { // also covers a clock or time zone moving back a day
+        entry.day = day;
+        return;
+      }
+      const { [KEY]: current } = await chrome.storage.local.get(KEY); // read the full data only once a day
+      const firstRun = emptyState();
+      firstRun.activeGroup = firstRun.groups[0].id;
+      const own = personal(current) || firstRun;
+      const stacksRecord = await loadStacks().catch(() => ({ stacks: [] }));
+      const cleanStacks = sanitizeStacks(stacksRecord.stacks || []);
+      if (countDials(own) || cleanStacks.length) {
+        await keepBackup(day, { ...own, stacks: cleanStacks }, backups);
+        entry.day = day;
+      }
+    } finally {
+      entry.inFlight = null;
+    }
+  })();
+  entry.inFlight = work;
+  return work;
 }
 
 const personal = (state) => state && { ...state, groups: ownGroups(state.groups), teams: undefined };
@@ -228,11 +257,18 @@ export async function restoreBackup(state, day) {
   const key = `backup:${day}`;
   const { [key]: backup, backups = [], [KEY]: current } = await chrome.storage.local.get([key, 'backups', KEY]);
   if (!backup) throw new Error(t('copyGone'));
-  if (countDials(personal(current))) await keepBackup(BEFORE_RESTORE, personal(current), backups);
+  const firstRun = emptyState();
+  firstRun.activeGroup = firstRun.groups[0].id;
+  const ownCurrent = personal(current) || firstRun;
+  const stacksRecord = await loadStacks().catch(() => ({ stacks: [] }));
+  const cleanStacks = sanitizeStacks(stacksRecord.stacks || []);
+  if (countDials(ownCurrent) || cleanStacks.length) await keepBackup(BEFORE_RESTORE, { ...ownCurrent, stacks: cleanStacks }, backups);
   const own = ownGroups(backup.groups); // copies from before 0.3 never had team groups, but a group of their own
   fillImages(own, state.groups);
   state.groups = withTeamGroups(state.groups, own);
   state.activeGroup = backup.activeGroup;
+  const restoredStacks = Array.isArray(backup.stacks) ? backup.stacks : backup.settings?.stacks;
+  if (Array.isArray(restoredStacks)) await saveStacks(() => sanitizeStacks(restoredStacks));
 }
 
 // ---------- dials ----------
