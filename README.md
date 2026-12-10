@@ -1,17 +1,30 @@
 # Tabdial
 
-A speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: your sites as a grid of thumbnails in groups and folders, plus local task cards and on-demand AI briefs.
+A local-first speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: organize your sites in groups and nested folders, turn open tab clutter into local task cards to free RAM, and stream cited AI briefs across a whole group (free BYOK including Ollama, or 100 free cloud credits, no subscription).
 
-[Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce) ·
+[Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce?utm_source=github&utm_campaign=readme) ·
 [Edge](https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde) ·
-[Firefox](https://addons.mozilla.org/firefox/addon/tabdial/) ·
-[Site and guide](https://nexuscortex.dev/tabdial/) ·
+[Firefox](https://addons.mozilla.org/firefox/addon/tabdial/?utm_source=github&utm_campaign=readme) ·
+[Site & 15s demo video](https://nexuscortex.dev/tabdial/) ·
 [Privacy policy](https://nexuscortex.dev/tabdial/privacy/) ·
 [中文](#中文)
 
+![Tabdial Living Workspace — open tabs grouped into local task cards with one-click tuck-away and 15s lossless restore](https://nexuscortex.dev/tabdial/guide/workspace.webp)
+
+![Tabdial AI Brief — cited comparison table with hoverable source previews across a group of pages](https://nexuscortex.dev/tabdial/guide/brief.webp)
+
+> **Watch the 15-second demo:** [v1-en.mp4](https://nexuscortex.dev/tabdial/whatsnew/v1-en.mp4) · **Classic speed dial view:** [home.webp](https://nexuscortex.dev/tabdial/guide/home.webp)
+
+## Key engineering choices
+
+- **Zero build step, zero runtime dependencies.** `src/` is plain ES-module JavaScript — no bundler, no minifier, no third-party libraries. Every store release is tagged here (`v1.0.0`) so you can `git diff` between versions or compare your installed extension byte-for-byte.
+- **No required host permissions.** Installing Tabdial asks for no access to your websites, history, bookmarks, or open tabs. Everything sensitive is an optional permission requested only on click. When you run an on-demand AI brief, Tabdial requests only the exact origins of that card's first 15 pages (plus `scripting` when open pages are extracted) and revokes them immediately in `finally` when extraction finishes.
+- **Offline-first tab clustering + opt-in AI & free BYOK.** Local clustering (`src/stacks.js`) runs offline in 0 ms using native tab groups, GitHub/GitLab repositories, eTLD+1 root domains, and a bundled 469-site category pack (`src/sites/`). AI tab grouping and multi-page AI briefs (`src/extract.js`, `src/brief.js`) are strictly opt-in and support free BYOK across OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, and local Ollama / custom endpoints (API keys stay in `chrome.storage.local` only).
+- **No account, no ads, no subscription.** Unlimited dials, groups, nested folders, Board view, notes, to-dos, 90 daily local backups, Google Drive backup, WebDAV backup & two-way sync, and E2EE cross-browser sync codes (AES-GCM-256 via HKDF-SHA-256, key never leaves the browser) are free. An optional one-time US$9 Pro unlock (no subscription) adds 2,000 never-expiring cloud AI credits, full AI Sort, scheduled Spaces, Library cleanup fixes, saved tab sessions, custom CSS, and encrypted Teams.
+
 ## What is here
 
-`src/` is the extension as the stores get it: plain JavaScript, no build step, no minifier, no libraries. Each version sent to the stores has a tag here (`v0.4.1`), so what changed between two versions is a `git diff` between two tags.
+`src/` is the extension as the stores get it: plain JavaScript, no build step, no minifier, no libraries. Each version sent to the stores has a tag here (`v1.0.0`), so what changed between two versions is a `git diff` between two tags.
 
 ## Checking a store package against this repository
 
@@ -72,6 +85,7 @@ Only if you use it:
 The [privacy policy](https://nexuscortex.dev/tabdial/privacy/) says what the site keeps of each.
 
 **Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows) and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management`, `notifications`, `tabs`, `tabGroups`, `scripting` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect or a non-CORS BYOK AI endpoint you save (removed when disconnected/cleared), exact page origins for on-demand AI brief extraction (removed together with `scripting` immediately in `finally`), and all sites for "Capture missing thumbnails", "Get sharper icons" and "Check broken links" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and optional site access; 1.0.0 adds optional `tabGroups` and `scripting`.)
+
 ## What is not here
 
 The server side of nexuscortex.dev (sync codes, teams, Sort, cloud AI briefs & tab grouping, purchases, weather, photo of the day, moving background clips and localized What's New clips) is not in this repository. What it receives is what the code here sends.
@@ -97,9 +111,9 @@ Open an issue, or write to support@nexuscortex.dev.
 
 ## 中文
 
-Tabdial 是 Chrome、Edge、Firefox 的新标签页快速拨号与标签工作区扩展：把常用网站排成带缩略图的网格（支持分组与文件夹），并提供本地任务卡与按需网页 AI 简报。
+Tabdial 是 Chrome、Edge、Firefox 的本地优先新标签页快速拨号与标签工作区扩展：常用网站按分组与多层文件夹排列，支持一键把打开的标签整理成活桌面任务卡释放内存，并对整组网页按需生成带引用出处的 AI 简报（自带 Key 含本地 Ollama 永久免费，免登录送 100 云端试用点，无订阅）。
 
-**这里有什么。** `src/` 就是上传到商店的扩展本身：普通的 JavaScript，没有构建步骤，没有压缩混淆，没有第三方库。每个上架的版本在这里有一个标签（如 `v0.4.1`），两个版本之间改了什么，对比两个标签就能看到。
+**这里有什么。** `src/` 就是上传到商店的扩展本身：普通的 JavaScript，没有构建步骤，没有压缩混淆，没有第三方库。每个上架的版本在这里有一个标签（如 `v1.0.0`），两个版本之间改了什么，对比两个标签就能看到。
 
 **怎么核对商店里的包。** 把浏览器装好的包解开，和同版本的标签对比：
 
