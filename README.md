@@ -1,6 +1,6 @@
 # Tabdial
 
-A local-first speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: organize your sites in groups and nested folders, turn open tab clutter into local task cards to free RAM, and stream cited AI briefs across a whole group (free BYOK including local `localhost` endpoints, or 100 free cloud credits, no subscription).
+A local-first speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: organize your sites in groups and nested folders, turn open tab clutter into local task cards to free RAM, and stream cited AI briefs across a whole group (free BYOK, or 100 free cloud credits, no subscription).
 
 [Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce?utm_source=github&utm_campaign=readme) ·
 [Edge](https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde) ·
@@ -19,7 +19,7 @@ A local-first speed dial and tab workspace for the new tab page of Chrome, Edge 
 
 - **Zero build step, zero runtime dependencies.** `src/` is the extension exactly as the stores receive it: plain ES-module JavaScript — no bundler, no minifier, no third-party libraries. Every store release is tagged here (`v1.0.0`), so what changed between two versions is a `git diff` between two tags.
 - **No required host permissions.** Installing Tabdial asks for no access to your websites, history, bookmarks, or open tabs. Everything sensitive is an optional permission requested only on click. When you run an on-demand AI brief, Tabdial requests only the exact origins of that card's first 15 pages (plus `scripting` when open pages are extracted) and revokes them immediately in `finally` when extraction finishes.
-- **Offline-first tab clustering + opt-in AI & free BYOK.** Local clustering (`src/stacks.js`) runs offline in 0 ms using native tab groups, GitHub/GitLab repositories, eTLD+1 root domains, and a bundled 469-site category pack (`src/sites/`). AI tab grouping and multi-page AI briefs (`src/extract.js`, `src/brief.js`) are strictly opt-in and support free BYOK across OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, or custom / local OpenAI-compatible endpoints on `localhost` (e.g. Ollama via `Custom` with any placeholder key; API keys stay in `chrome.storage.local` only).
+- **Offline-first tab clustering + opt-in AI & free BYOK.** Local clustering (`src/stacks.js`) runs offline in 0 ms using native tab groups, GitHub/GitLab repositories, eTLD+1 root domains, and a bundled 469-site category pack (`src/sites/`). AI tab grouping and multi-page AI briefs (`src/workspace.js`, `src/extract.js`, `src/brief.js`) are strictly opt-in and support free BYOK across OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, or custom OpenAI-compatible HTTPS endpoints (API keys stay in `chrome.storage.local` only).
 - **No account, no ads, no subscription.** Unlimited dials, groups, nested folders, Board view, notes, to-dos, 90 daily local backups, Google Drive backup, WebDAV backup & two-way sync, and E2EE cross-browser sync codes (AES-GCM-256 via HKDF-SHA-256, key never leaves the browser) are free. An optional one-time US$9 Pro unlock (no subscription) adds 2,000 never-expiring cloud AI credits, full AI Sort, scheduled Spaces, Library cleanup fixes, saved tab sessions, custom CSS, and encrypted Teams.
 
 ## Checking a store package against this repository
@@ -40,7 +40,7 @@ In Chrome and Edge a copy loaded this way has another extension id, so Google re
 
 ## What leaves the browser
 
-Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (only for the Drive backup), to your own WebDAV server if you connect one, to your configured BYOK AI provider (presets in `brief.js` for OpenAI, Anthropic, Gemini, DeepSeek and OpenRouter, or your own endpoint), to your dials' or task card's sites (in Firefox for site icons; in any browser when you ask for sharper icons, missing thumbnails, broken-link checks, or on-demand AI brief extraction), and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every hardcoded address.
+Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (for Drive backup and optional Google sign-in unlock), to your own WebDAV server if you connect one, to your configured BYOK AI provider (presets in `brief.js` for OpenAI, Anthropic, Gemini, DeepSeek and OpenRouter, or your own endpoint), to your dials' or task card's sites (in Firefox for site icons; in any browser when you ask for sharper icons, missing thumbnails, broken-link checks, or on-demand AI brief extraction), and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every hardcoded address.
 
 Without you turning anything on:
 
@@ -61,7 +61,7 @@ Only if you use it:
 | Weather (off until you turn it on) | The town name you type, then the picked place's coordinates, go to nexuscortex.dev, which asks OpenStreetMap (Nominatim) and MET Norway. In Firefox only after you allow location information. | `weather.js` |
 | Photo of the day (a background you can pick) | Once a day a request for Wikimedia Commons' Picture of the Day goes to nexuscortex.dev; nothing about you goes with it. | `daily.js` |
 | Moving backgrounds (a background you can pick) | Picking one of the six clips downloads it once from nexuscortex.dev (`/tabdial/live/<name>.webm`); nothing about you goes with the request, and the browser keeps it. A video of your own stays on the computer: it is not synced, backed up or exported. | `live.js` |
-| The unlock | A random purchase id (made the first time you open the payment page, enter a license key, sign in with Google to unlock, or try Sort's free preview; opening Settings once an id exists checks `/api/tabdial/paid`), a license key or, if you unlock by signing in with Google, a Google ID token goes to nexuscortex.dev. The payment itself is on Stripe. | `pay.js` |
+| The unlock | A random purchase id (made the first time you open the payment page, enter a license key, sign in with Google to unlock, or try Sort's free preview; opening Settings once an id exists—and once a day on new tab open while Pro or a credit pack is active, to reflect refunds; never for free browsers—checks `/api/tabdial/paid`), a license key or, if you unlock by signing in with Google, a Google ID token goes to nexuscortex.dev. The payment itself is on Stripe. | `pay.js`, `newtab.js` |
 | Most visited sites | When you click Add your most visited sites (on the install page, on an empty group, or in Settings): asks for optional `topSites`, reads the list once in your browser to add them as dials, and gives the permission right back. Nothing is sent. | `store.js`, `welcome.js` |
 | Jump with browsing history | Read on your computer; it goes nowhere. | `jump.js` |
 | The bookmarks and history drawer | The browser's bookmarks and the last week's history, once you click Allow there: read on your computer; they go nowhere. | `newtab.js` |
@@ -80,7 +80,7 @@ Only if you use it:
 
 The [privacy policy](https://nexuscortex.dev/tabdial/privacy/) says what the site keeps of each.
 
-**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows) and `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting). `topSites`, `identity`, `history`, `bookmarks`, `management`, `notifications`, `tabs`, `tabGroups`, `scripting` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect or a non-CORS BYOK AI endpoint you save (removed when disconnected/cleared), exact page origins for on-demand AI brief extraction (removed together with `scripting` immediately in `finally`), and all sites for "Capture missing thumbnails", "Get sharper icons" and "Check broken links" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and optional site access; 1.0.0 adds optional `tabGroups` and `scripting`.)
+**Permissions.** `manifest.json` asks at install only for what asks you nothing: `storage`, `unlimitedStorage`, `favicon` (Chrome, Edge), `activeTab`, `alarms`, `search`, `contextMenus` (the "Add page to Tabdial" and "Add link to Tabdial" menu rows), `fontSettings` (Chrome, Edge: the list of installed fonts for Settings > Appearance > Font; Tabdial changes no font setting), and in Firefox `identity` (required in the Firefox package, prompts for nothing at install). `topSites`, `identity` (Chrome, Edge), `history`, `bookmarks`, `management`, `notifications`, `tabs`, `tabGroups`, `scripting` and `sessions` are optional: requested only when you click the feature that needs them, and given back as soon as it finishes or when you turn it off. Access to websites is optional too and asked only from a click: one origin for the WebDAV server you connect or a non-CORS BYOK AI endpoint you save (removed when disconnected/cleared), exact page origins for on-demand AI brief extraction (removed together with `scripting` immediately in `finally`), and all sites for "Capture missing thumbnails", "Get sharper icons" and "Check broken links" (given back when the job ends). (0.11.0 adds `contextMenus`, `tabs`, `sessions` and optional site access; 1.0.0 adds optional `tabGroups` and `scripting`.)
 
 ## What is not here
 
@@ -107,7 +107,7 @@ Open an issue, or write to support@nexuscortex.dev.
 
 ## 中文
 
-Tabdial 是 Chrome、Edge、Firefox 的本地优先新标签页快速拨号与标签工作区扩展：常用网站按分组与多层文件夹排列，支持一键把打开的标签整理成活桌面任务卡释放内存，并对整组网页按需生成带引用出处的 AI 简报（自带 Key 含本地 Ollama 永久免费，免登录送 100 云端试用点，无订阅）。
+Tabdial 是 Chrome、Edge、Firefox 的本地优先新标签页快速拨号与标签工作区扩展：常用网站按分组与多层文件夹排列，支持一键把打开的标签整理成活桌面任务卡释放内存，并对整组网页按需生成带引用出处的 AI 简报（自带 Key 永久免费，免登录送 100 云端试用点，无订阅）。
 
 **这里有什么。** `src/` 就是上传到商店的扩展本身：普通的 JavaScript，没有构建步骤，没有压缩混淆，没有第三方库。每个上架的版本在这里有一个标签（如 `v1.0.0`），两个版本之间改了什么，对比两个标签就能看到。
 
@@ -132,7 +132,7 @@ Tabdial 是 Chrome、Edge、Firefox 的本地优先新标签页快速拨号与�
   - 天气（默认关）：你输入的城市名、之后选定地点的坐标，发给 nexuscortex.dev，由它去问 OpenStreetMap（Nominatim）和 MET Norway。Firefox 里要你先允许分享位置信息。
   - 每日图片（可选的背景）：每天向 nexuscortex.dev 请求一次维基共享资源的每日图片，不带任何关于你的信息。
   - 动态背景（可选的背景）：选中六段视频之一时，从 nexuscortex.dev 下载一次（`/tabdial/live/<名称>.webm`），请求里不带任何关于你的信息，之后存在浏览器里。你自己的视频只留在本机，不同步、不备份、不导出。
-  - 解锁（`pay.js`）：第一次打开付款页、输入许可密钥、用 Google 登录解锁或试用整理免费预览时，会生成一个随机购买号（有购买号后打开设置会查 `/api/tabdial/paid`）；购买号、许可密钥，或用 Google 登录解锁时的 Google ID token 发给 nexuscortex.dev；付款在 Stripe 上完成。
+  - 解锁（`pay.js`、`newtab.js`）：第一次打开付款页、输入许可密钥、用 Google 登录解锁或试用整理免费预览时，会生成一个随机购买号（有购买号后打开设置会查 `/api/tabdial/paid`；已解锁 Pro 或持有付费点数包的浏览器每天打开新标签页也会复核一次以便响应退款，免费用户零请求）；购买号、许可密钥，或用 Google 登录解锁时的 Google ID token 发给 nexuscortex.dev；付款在 Stripe 上完成。
   - 最常访问的网站（`store.js`、`welcome.js`）：你在安装页、空分组或设置里点“添加最常访问的网站”时，申请可选的 `topSites` 权限，在浏览器里读一次并添加为网站，随即交还权限；什么也不发出去。
   - Jump 读浏览记录：只在本机读，不发出去。
   - 书签和浏览记录抽屉：你在抽屉里点“允许”后，读浏览器的书签和最近一周的浏览记录，只在本机读，不发出去。
@@ -151,7 +151,7 @@ Tabdial 是 Chrome、Edge、Firefox 的本地优先新标签页快速拨号与�
 
 网站对每一项保留什么，见[隐私政策](https://nexuscortex.dev/tabdial/zh-cn/privacy/)。
 
-**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search`、`contextMenus`（网页右键菜单里的“添加到 Tabdial”）和 `fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置）。`topSites`、`identity`、`history`、`bookmarks`、`management`、`notifications`、`tabs`、`tabGroups`、`scripting`、`sessions` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。访问网站的权限也是可选的，只在点击时申请：连接 WebDAV 或保存非 CORS 的自带 API Key 端点时只申请那一台服务器的地址（断开/清空即交还），按需 AI 简报提取时仅申请该卡片页面的精确域名（提取结束随 `scripting` 立即交还），“批量截取缺失缩略图”、“获取高清图标”和“失效链接检测”申请所有网站（任务结束即交还）。（0.11.0 新增 `contextMenus`、`tabs`、`sessions` 和可选的网站访问权限；1.0.0 新增可选的 `tabGroups` 与 `scripting`。）
+**权限。** 安装时只要不需要你确认的权限：`storage`、`unlimitedStorage`、`favicon`（Chrome、Edge）、`activeTab`、`alarms`、`search`、`contextMenus`（网页右键菜单里的“添加到 Tabdial”）、`fontSettings`（Chrome、Edge：为“设置 > 外观 > 字体”列出电脑上装的字体，不改任何字体设置），以及 Firefox 包中的 `identity`（安装时不弹权限提示）。`topSites`、`identity`（Chrome、Edge）、`history`、`bookmarks`、`management`、`notifications`、`tabs`、`tabGroups`、`scripting`、`sessions` 是可选权限：只在你点到需要它的功能时才申请，用完或关掉功能就交还。访问网站的权限也是可选的，只在点击时申请：连接 WebDAV 或保存非 CORS 的自带 API Key 端点时只申请那一台服务器的地址（断开/清空即交还），按需 AI 简报提取时仅申请该卡片页面的精确域名（提取结束随 `scripting` 立即交还），“批量截取缺失缩略图”、“获取高清图标”和“失效链接检测”申请所有网站（任务结束即交还）。（0.11.0 新增 `contextMenus`、`tabs`、`sessions` 和可选的网站访问权限；1.0.0 新增可选的 `tabGroups` 与 `scripting`。）
 **这里没有什么。** nexuscortex.dev 的服务端（同步码、团队、Sort、云端 AI 简报与标签归类、购买、天气、每日图片、动态背景视频与多语言演示视频）不在这个仓库里。它能收到的，就是这里的代码发出去的。
 
 **许可。** 版权归 NEXUSCORTEX LLC 所有，代码以 [GPL-3.0](LICENSE) 发布。以下资源不在其内：“Tabdial”这个名字和图标（改过的版本请换名字和图标再发布）；`src/sites/icons/` 里的内置网站图标为各网站自有品牌标志（取自网站本身或 CC0 的 `simple-icons`），仅用于在用户新标签页离线识别网站，商标归各自权利人所有；`src/photos/` 里的背景照片来自 Unsplash，适用 [Unsplash License](https://unsplash.com/license)；`src/live/` 里的动态背景缩略图截自维基共享资源的视频，各按原视频的许可（公有领域、CC0、CC BY 3.0、CC BY-SA 4.0）；作者见上面的英文部分。
