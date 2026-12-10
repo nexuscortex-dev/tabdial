@@ -1,6 +1,6 @@
 # Tabdial
 
-A local-first speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: organize your sites in groups and nested folders, turn open tab clutter into local task cards to free RAM, and stream cited AI briefs across a whole group (free BYOK including Ollama, or 100 free cloud credits, no subscription).
+A local-first speed dial and tab workspace for the new tab page of Chrome, Edge and Firefox: organize your sites in groups and nested folders, turn open tab clutter into local task cards to free RAM, and stream cited AI briefs across a whole group (free BYOK including local `localhost` endpoints, or 100 free cloud credits, no subscription).
 
 [Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce?utm_source=github&utm_campaign=readme) ·
 [Edge](https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde) ·
@@ -9,22 +9,18 @@ A local-first speed dial and tab workspace for the new tab page of Chrome, Edge 
 [Privacy policy](https://nexuscortex.dev/tabdial/privacy/) ·
 [中文](#中文)
 
-![Tabdial Living Workspace — open tabs grouped into local task cards with one-click tuck-away and 15s lossless restore](https://nexuscortex.dev/tabdial/guide/workspace.webp)
-
-![Tabdial AI Brief — cited comparison table with hoverable source previews across a group of pages](https://nexuscortex.dev/tabdial/guide/brief.webp)
+| Living Workspace (local task cards) | Cited AI brief ([watch 15s demo →](https://nexuscortex.dev/tabdial/whatsnew/v1-en.mp4)) |
+|---|---|
+| ![Tabdial Living Workspace — open tabs grouped into local task cards with one-click tuck-away and 15s lossless restore](https://nexuscortex.dev/tabdial/guide/workspace.webp) | [![Tabdial AI Brief — cited comparison table with hoverable source previews across a group of pages](https://nexuscortex.dev/tabdial/whatsnew/v1-en-poster.webp)](https://nexuscortex.dev/tabdial/whatsnew/v1-en.mp4) |
 
 > **Watch the 15-second demo:** [v1-en.mp4](https://nexuscortex.dev/tabdial/whatsnew/v1-en.mp4) · **Classic speed dial view:** [home.webp](https://nexuscortex.dev/tabdial/guide/home.webp)
 
 ## Key engineering choices
 
-- **Zero build step, zero runtime dependencies.** `src/` is plain ES-module JavaScript — no bundler, no minifier, no third-party libraries. Every store release is tagged here (`v1.0.0`) so you can `git diff` between versions or compare your installed extension byte-for-byte.
+- **Zero build step, zero runtime dependencies.** `src/` is the extension exactly as the stores receive it: plain ES-module JavaScript — no bundler, no minifier, no third-party libraries. Every store release is tagged here (`v1.0.0`), so what changed between two versions is a `git diff` between two tags.
 - **No required host permissions.** Installing Tabdial asks for no access to your websites, history, bookmarks, or open tabs. Everything sensitive is an optional permission requested only on click. When you run an on-demand AI brief, Tabdial requests only the exact origins of that card's first 15 pages (plus `scripting` when open pages are extracted) and revokes them immediately in `finally` when extraction finishes.
-- **Offline-first tab clustering + opt-in AI & free BYOK.** Local clustering (`src/stacks.js`) runs offline in 0 ms using native tab groups, GitHub/GitLab repositories, eTLD+1 root domains, and a bundled 469-site category pack (`src/sites/`). AI tab grouping and multi-page AI briefs (`src/extract.js`, `src/brief.js`) are strictly opt-in and support free BYOK across OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, and local Ollama / custom endpoints (API keys stay in `chrome.storage.local` only).
+- **Offline-first tab clustering + opt-in AI & free BYOK.** Local clustering (`src/stacks.js`) runs offline in 0 ms using native tab groups, GitHub/GitLab repositories, eTLD+1 root domains, and a bundled 469-site category pack (`src/sites/`). AI tab grouping and multi-page AI briefs (`src/extract.js`, `src/brief.js`) are strictly opt-in and support free BYOK across OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, or custom / local OpenAI-compatible endpoints on `localhost` (e.g. Ollama via `Custom` with any placeholder key; API keys stay in `chrome.storage.local` only).
 - **No account, no ads, no subscription.** Unlimited dials, groups, nested folders, Board view, notes, to-dos, 90 daily local backups, Google Drive backup, WebDAV backup & two-way sync, and E2EE cross-browser sync codes (AES-GCM-256 via HKDF-SHA-256, key never leaves the browser) are free. An optional one-time US$9 Pro unlock (no subscription) adds 2,000 never-expiring cloud AI credits, full AI Sort, scheduled Spaces, Library cleanup fixes, saved tab sessions, custom CSS, and encrypted Teams.
-
-## What is here
-
-`src/` is the extension as the stores get it: plain JavaScript, no build step, no minifier, no libraries. Each version sent to the stores has a tag here (`v1.0.0`), so what changed between two versions is a `git diff` between two tags.
 
 ## Checking a store package against this repository
 
@@ -44,7 +40,7 @@ In Chrome and Edge a copy loaded this way has another extension id, so Google re
 
 ## What leaves the browser
 
-Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (only for the Drive backup), to your own WebDAV server if you connect one, to your dials' own sites (in Firefox for their icons; in any browser when you ask for sharper icons or for missing thumbnails), and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every address.
+Dials, thumbnails and settings are kept in the browser's own storage (`store.js`). There are no ads, analytics or tracking. The code talks to nexuscortex.dev, to Google (only for the Drive backup), to your own WebDAV server if you connect one, to your configured BYOK AI provider (presets in `brief.js` for OpenAI, Anthropic, Gemini, DeepSeek and OpenRouter, or your own endpoint), to your dials' or task card's sites (in Firefox for site icons; in any browser when you ask for sharper icons, missing thumbnails, broken-link checks, or on-demand AI brief extraction), and to Infinity New Tab's icon servers when you import one of its backups; `grep -rn "https://" src/*.js` lists every hardcoded address.
 
 Without you turning anything on:
 
