@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – สปีดไดอัลและตัวจัดการแท็บ"
+    "message": "Tabdial – ตัวจัดการแท็บ AI และสปีดไดอัล"
   },
   "appDesc": {
     "message": "สปีดไดอัลและตัวจัดการแท็บ: จัดกลุ่มแท็บเป็นการ์ดงาน ประหยัด RAM พร้อมสรุป AI มีแหล่งอ้างอิง ใช้คีย์เองฟรี ไม่มีรายเดือน"
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "ไว้ทีหลัง",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial ใช้งานได้ดีสำหรับคุณไหม?"
+  },
+  "rateYes": {
+    "message": "ดีมากเลย"
+  },
+  "rateNo": {
+    "message": "ปรับปรุงได้อีก"
+  },
+  "rateFeedbackPrompt": {
+    "message": "ขอบคุณ — บอกเราได้ว่าควรปรับปรุงตรงไหน"
+  },
+  "rateSendFeedback": {
+    "message": "ส่งข้อเสนอแนะ"
   },
   "welcomeTryWeather": {
     "message": "เปิดสภาพอากาศ"

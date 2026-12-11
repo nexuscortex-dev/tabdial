@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Швидкий набір і менеджер вкладок"
+    "message": "Tabdial – ШІ-менеджер вкладок і швидкий набір"
   },
   "appDesc": {
     "message": "Швидкий набір і менеджер вкладок: картки завдань, економія RAM та ШІ-зведення з джерелами. Свій ключ безкоштовно, без підписок."
@@ -1440,6 +1440,21 @@
   "rateLater": {
     "message": "Пізніше",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Вам зручно користуватися Tabdial?"
+  },
+  "rateYes": {
+    "message": "Так, чудово"
+  },
+  "rateNo": {
+    "message": "Можна краще"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Дякуємо — розкажіть, що ми можемо покращити."
+  },
+  "rateSendFeedback": {
+    "message": "Надіслати відгук"
   },
   "welcomeTryWeather": {
     "message": "Увімкніть погоду"

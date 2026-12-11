@@ -13,7 +13,7 @@ import {
   applyStackLifecycle,
 } from './stacks.js';
 import { extractPageTextInTab } from './extract.js';
-import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBriefBlocks, tokenizeCitations, formatSourceLocation } from './brief.js';
+import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBriefBlocks, tokenizeCitations, formatSourceLocation, resolveFollowupContext } from './brief.js';
 import { purchaseId, noteBriefQuota } from './pay.js';
 import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, applyClusterResult, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
@@ -1303,6 +1303,7 @@ async function reopenStackTabs(stack, openMatch, tabs = stack.tabs) {
         updateOpenIndicators();
       }
     }
+    if (created.length) hooks?.onRatingMoment?.();
     return created;
   } finally {
     reopeningStackIds.delete(stack.id);
@@ -2077,6 +2078,7 @@ function renderBriefPanel(panel, stack) {
     }
   }
 
+  let feedbackBanner = null;
   if (run?.error?.code === 'no_body') {
     const notice = el('div', 'brief-notice');
     notice.append(document.createTextNode(run.error.message || t('briefNoBodyNotice')));
@@ -2101,7 +2103,7 @@ function renderBriefPanel(panel, stack) {
     titleOnly.addEventListener('click', () => beginBriefFlow(stack, run.error.regenerate, run.error.question, { allowTitleOnly: true }));
     actions.append(titleOnly);
     notice.append(actions);
-    panel.append(notice);
+    feedbackBanner = notice;
   } else if (run?.error) {
     const error = el('div', 'brief-error');
     const friendly = friendlyBriefFailure(run.error, run.provider);
@@ -2145,8 +2147,10 @@ function renderBriefPanel(panel, stack) {
       actions.append(byok);
       error.append(actions);
     }
-    panel.append(error);
+    feedbackBanner = error;
   }
+  const followFeedback = Boolean(feedbackBanner && run?.question);
+  if (feedbackBanner && !followFeedback) panel.append(feedbackBanner);
   if (status.textContent || quota) panel.append(head);
   if (coverage) panel.append(coverage);
   panel.append(stream);
@@ -2186,6 +2190,7 @@ function renderBriefPanel(panel, stack) {
     }
   }
   panel.append(controls);
+  if (followFeedback) panel.append(feedbackBanner);
   const form = el('form', 'brief-follow');
   const input = document.createElement('input');
   input.placeholder = t('briefFollowPlaceholder');
@@ -2208,6 +2213,7 @@ const briefOptionsOf = (options = {}) => ({
   allowTitleOnly: options?.allowTitleOnly === true,
   reopenMissing: options?.reopenMissing === true,
   reopenUrls: Array.isArray(options?.reopenUrls) ? [...new Set(options.reopenUrls.filter((url) => typeof url === 'string' && url))] : [],
+  reuseSources: Array.isArray(options?.reuseSources) && options.reuseSources.length ? options.reuseSources.map((source) => ({ ...source })) : null,
 });
 
 function showBriefConsent(stack, regenerate, question, options = {}, byokAccess = null) {
@@ -2239,7 +2245,7 @@ function wireBriefConsent() {
     const accessRequest = latest ? briefAccessRequest(latest, matches(), !byokCached, {
       forceScripting: options.reopenMissing,
       includeTabs: options.reopenMissing,
-      allowTitleOnly: options.allowTitleOnly,
+      allowTitleOnly: options.allowTitleOnly || Boolean(options.reuseSources),
     }) : null;
     pendingBriefConsent = null;
     briefConsentCached = true;
@@ -2261,10 +2267,22 @@ function wireBriefConsent() {
 
 function beginBriefFlow(stack, regenerate = false, question = '', options = {}) {
   const latest = stacks().find((item) => item.id === stack.id) || stack;
-  if (briefRuns.get(latest.id) && !briefRuns.get(latest.id).done) return;
+  const previousRun = briefRuns.get(latest.id) || null;
+  if (previousRun && !previousRun.done) return;
   const briefOptions = briefOptionsOf(options);
+  if (question) {
+    const followup = resolveFollowupContext({
+      stack: latest,
+      previousRun,
+      question,
+      options: briefOptions,
+      urlKeyOf: tabKey,
+    });
+    briefOptions.allowTitleOnly = followup.allowTitleOnly;
+    if (!briefOptions.reuseSources && followup.reuseSources) briefOptions.reuseSources = followup.reuseSources;
+  }
   if (briefOptions.reopenMissing && !briefOptions.reopenUrls.length) {
-    const currentSources = briefRuns.get(latest.id)?.sources || latest.brief?.sources;
+    const currentSources = previousRun?.sources || latest.brief?.sources;
     briefOptions.reopenUrls = reopenableEntriesOf(latest, currentSources, matches()).map((entry) => entry.url);
   }
   // This request is the first browser-API step of the click path; beginBriefFlow itself is never awaited before it.
@@ -2278,7 +2296,7 @@ function beginBriefFlow(stack, regenerate = false, question = '', options = {}) 
   const accessRequest = briefAccessRequest(latest, matches(), !byokCached, {
     forceScripting: briefOptions.reopenMissing,
     includeTabs: briefOptions.reopenMissing,
-    allowTitleOnly: briefOptions.allowTitleOnly,
+    allowTitleOnly: briefOptions.allowTitleOnly || Boolean(briefOptions.reuseSources),
   });
   startBrief(latest, regenerate, question, accessRequest, briefOptions, byokAccess);
 }
@@ -2287,7 +2305,7 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
   if (briefRuns.get(stack.id) && !briefRuns.get(stack.id).done) return;
   const briefOptions = briefOptionsOf(options);
   const controller = new AbortController();
-  const run = { text: '', done: false, controller, sources: [], question, draftQuestion: question, error: null, provider: '', remaining: null, tier: null, period: null, statusText: '', openedTabIds: [] };
+  const run = { text: '', done: false, controller, sources: [], titleOnly: briefOptions.allowTitleOnly, question, draftQuestion: question, error: null, provider: '', remaining: null, tier: null, period: null, statusText: '', openedTabIds: [] };
   run.retry = () => beginBriefFlow(stack, regenerate, question, briefOptions);
   briefRuns.set(stack.id, run);
   const panel = briefPanelEl(stack.id);
@@ -2325,7 +2343,8 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
         if (openedPanel) renderBriefPanel(openedPanel, stack);
       }
     }
-    if (!briefOptions.allowTitleOnly) {
+    const skipExtraction = briefOptions.allowTitleOnly || Boolean(briefOptions.reuseSources);
+    if (!skipExtraction) {
       if (!openTabsRefreshed) await refreshOpenTabsNow();
       const openNow = matches().openByUrl;
       const loadingTargets = briefTabsOf(stack).flatMap((entry) => {
@@ -2352,7 +2371,9 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
       if (retryPanel) renderBriefPanel(retryPanel, stack);
     };
     let sources;
-    if (briefOptions.allowTitleOnly) {
+    if (briefOptions.reuseSources) {
+      sources = briefOptions.reuseSources;
+    } else if (briefOptions.allowTitleOnly) {
       sources = (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry, position) => ({ index: position + 1, url: entry.url, title: entry.title || hostOf(entry.url), text: '', partial: true }));
     } else {
       try {
@@ -2435,6 +2456,7 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
         brief: { text: result.text, at: Date.now(), sources: sources.map(({ index, url, title, partial }) => ({ index, url, title, partial })) },
       }), { redraw: false });
     }
+    hooks?.onRatingMoment?.();
   } catch (err) {
     run.done = true;
     if (err?.name !== 'AbortError') {

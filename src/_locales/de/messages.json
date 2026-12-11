@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Tab-Manager & Neuer Tab"
+    "message": "Tabdial – KI Tab-Manager & Speed Dial"
   },
   "appDesc": {
     "message": "Speed Dial & Tab-Manager: Tabs in Karten ordnen, RAM sparen & KI-Kurzberichte mit Quellen. Eigener Key gratis, kein Abo."
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "Später",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Läuft Tabdial gut für Sie?"
+  },
+  "rateYes": {
+    "message": "Ja, super"
+  },
+  "rateNo": {
+    "message": "Geht besser"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Danke — sagen Sie uns gern, was wir verbessern können."
+  },
+  "rateSendFeedback": {
+    "message": "Feedback senden"
   },
   "welcomeTryWeather": {
     "message": "Schalten Sie das Wetter ein"

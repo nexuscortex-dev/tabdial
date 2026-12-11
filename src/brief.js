@@ -666,3 +666,39 @@ export function tokenizeCitations(text) {
   flush();
   return tokens;
 }
+
+// Decides whether a follow-up can reuse the readable sources already extracted for the same card tabs in this
+// session, or inherit title-only mode from an existing title-only brief, without re-triggering a zero-body gate.
+export function resolveFollowupContext({
+  stack,
+  previousRun = null,
+  question = '',
+  options = {},
+  urlKeyOf = (url) => String(url || ''),
+} = {}) {
+  const allowTitleOnly = options?.allowTitleOnly === true;
+  const reopenMissing = options?.reopenMissing === true;
+  if (!question || reopenMissing || allowTitleOnly) {
+    return { allowTitleOnly, reuseSources: null };
+  }
+  const tabs = Array.isArray(stack?.tabs) ? stack.tabs : [];
+  const prevSources = Array.isArray(previousRun?.sources) ? previousRun.sources : [];
+  const sameTabs = tabs.length > 0
+    && prevSources.length === tabs.length
+    && prevSources.every((source, index) => urlKeyOf(source?.url) === urlKeyOf(tabs[index]?.url));
+  const hasReadableCached = sameTabs && prevSources.some(
+    (source) => !source?.partial && typeof source?.text === 'string' && source.text.trim().length > 0,
+  );
+  if (hasReadableCached) {
+    return { allowTitleOnly: false, reuseSources: prevSources.map((source) => ({ ...source })) };
+  }
+  const savedSources = Array.isArray(stack?.brief?.sources) ? stack.brief.sources : [];
+  const savedTitleOnly = Boolean(stack?.brief?.text) && (
+    previousRun?.titleOnly === true
+    || (savedSources.length > 0 && savedSources.every((source) => source?.partial === true))
+  );
+  if (savedTitleOnly) {
+    return { allowTitleOnly: true, reuseSources: null };
+  }
+  return { allowTitleOnly: false, reuseSources: null };
+}

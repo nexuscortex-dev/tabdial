@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Tabbladbeheer & Nieuw tab"
+    "message": "Tabdial – AI-tabbladbeheer & Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial & tabbladbeheer: groepeer in kaarten, bespaar RAM en maak AI-samenvattingen met bronnen. Gratis BYOK, geen abo."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Later",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Werkt Tabdial fijn voor je?"
+  },
+  "rateYes": {
+    "message": "Ja, heel fijn"
+  },
+  "rateNo": {
+    "message": "Kan beter"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Bedankt — laat ons weten wat we kunnen verbeteren."
+  },
+  "rateSendFeedback": {
+    "message": "Feedback sturen"
   },
   "welcomeTryWeather": {
     "message": "Zet het weer aan"

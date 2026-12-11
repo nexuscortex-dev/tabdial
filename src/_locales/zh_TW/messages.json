@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – 快速撥號、分頁管理與新分頁"
+    "message": "Tabdial – AI 分頁管理、快速撥號與新分頁"
   },
   "appDesc": {
     "message": "新分頁快速撥號與分頁管理：一鍵收合分頁成任務卡釋放記憶體，整組網頁產出附引用 AI 簡報；自備 Key 永久免費、每日備份、無訂閱。"
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "稍後再說",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial 用起來順手嗎？"
+  },
+  "rateYes": {
+    "message": "很順手"
+  },
+  "rateNo": {
+    "message": "有待改進"
+  },
+  "rateFeedbackPrompt": {
+    "message": "感謝回饋——告訴我們哪裡可以做得更好。"
+  },
+  "rateSendFeedback": {
+    "message": "傳送回饋"
   },
   "welcomeTryWeather": {
     "message": "開啟天氣"

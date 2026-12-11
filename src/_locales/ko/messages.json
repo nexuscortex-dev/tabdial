@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – 스피드 다이얼·탭 관리자·새 탭"
+    "message": "Tabdial – AI 탭 관리자·스피드 다이얼"
   },
   "appDesc": {
     "message": "새 탭용 스피드 다이얼 & 탭 관리자: 열린 탭을 작업 카드로 정리해 메모리 절약, 출처 포함 AI 요약까지. 자체 API 키 무료, 매일 백업, 구독 없음."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "나중에",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial을 잘 사용하고 계신가요?"
+  },
+  "rateYes": {
+    "message": "네, 좋아요"
+  },
+  "rateNo": {
+    "message": "개선이 필요해요"
+  },
+  "rateFeedbackPrompt": {
+    "message": "감사합니다. 개선할 점을 알려주세요."
+  },
+  "rateSendFeedback": {
+    "message": "피드백 보내기"
   },
   "welcomeTryWeather": {
     "message": "날씨를 켜세요"

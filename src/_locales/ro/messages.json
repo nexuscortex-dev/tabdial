@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial și Manager de file"
+    "message": "Tabdial – Manager de file AI și Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial și manager de file: grupează filele în carduri, economisește RAM și fă rezumate AI cu surse. BYOK gratis, fără abonament."
@@ -1440,6 +1440,21 @@
   "rateLater": {
     "message": "Mai târziu",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Îți merge bine Tabdial?"
+  },
+  "rateYes": {
+    "message": "Da, excelent"
+  },
+  "rateNo": {
+    "message": "Se poate mai bine"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Mulțumim — spune-ne ce putem îmbunătăți."
+  },
+  "rateSendFeedback": {
+    "message": "Trimite feedback"
   },
   "welcomeTryWeather": {
     "message": "Porniți vremea"

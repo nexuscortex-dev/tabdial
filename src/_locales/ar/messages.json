@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – طلب سريع ومدير تبويبات وتبويب جديد"
+    "message": "Tabdial – مدير تبويبات بالذكاء الاصطناعي وطلب سريع"
   },
   "appDesc": {
     "message": "طلب سريع ومدير تبويبات للتبويب الجديد: نظّم التبويبات ووفّر الذاكرة واحصل على ملخصات AI موثقة. مفتاحك مجاني، بلا اشتراك."
@@ -1494,6 +1494,21 @@
   "rateLater": {
     "message": "في وقت لاحق",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "هل يعمل Tabdial بسلاسة معك؟"
+  },
+  "rateYes": {
+    "message": "نعم، رائع"
+  },
+  "rateNo": {
+    "message": "يمكن تحسينه"
+  },
+  "rateFeedbackPrompt": {
+    "message": "شكرًا لملاحظتك — أخبرنا بما يمكننا تحسينه."
+  },
+  "rateSendFeedback": {
+    "message": "إرسال ملاحظات"
   },
   "welcomeTryWeather": {
     "message": "قم بتشغيل الطقس"

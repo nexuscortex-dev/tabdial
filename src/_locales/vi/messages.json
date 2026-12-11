@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Quay số nhanh & Quản lý tab"
+    "message": "Tabdial – Quản lý tab AI & Quay số nhanh"
   },
   "appDesc": {
     "message": "Quay số nhanh & quản lý tab: gom tab thành thẻ việc, tiết kiệm RAM và tóm tắt AI có trích dẫn. Key riêng miễn phí, không thuê bao."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Để sau",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial có hoạt động tốt với bạn không?"
+  },
+  "rateYes": {
+    "message": "Có, rất thích"
+  },
+  "rateNo": {
+    "message": "Cần cải thiện"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Cảm ơn bạn — hãy cho chúng tôi biết cần cải thiện gì."
+  },
+  "rateSendFeedback": {
+    "message": "Gửi phản hồi"
   },
   "welcomeTryWeather": {
     "message": "Bật thời tiết"

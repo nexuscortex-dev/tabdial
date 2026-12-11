@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Gyorshívó, lapkezelő és új lap"
+    "message": "Tabdial – AI lapkezelő és gyorshívó"
   },
   "appDesc": {
     "message": "Gyorshívó és lapkezelő: rendezd a lapokat kártyákba, spórolj RAM-ot és kérj forrásos AI-összegzést. BYOK ingyen, előfizetés nélkül."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Később",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Jól működik számodra a Tabdial?"
+  },
+  "rateYes": {
+    "message": "Igen, szuper"
+  },
+  "rateNo": {
+    "message": "Lehetne jobb"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Köszönjük — írd meg, min javíthatnánk."
+  },
+  "rateSendFeedback": {
+    "message": "Visszajelzés küldése"
   },
   "welcomeTryWeather": {
     "message": "Kapcsolja be az időjárást"

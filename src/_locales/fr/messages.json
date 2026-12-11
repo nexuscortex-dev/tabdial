@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial & Gestionnaire d’onglets"
+    "message": "Tabdial – Gestionnaire d’onglets IA & Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial et gestionnaire d’onglets : cartes de tâches, gain de RAM et synthèses IA citées. BYOK gratuit, sans abonnement."
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "Plus tard",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial vous convient-il bien ?"
+  },
+  "rateYes": {
+    "message": "Oui, super"
+  },
+  "rateNo": {
+    "message": "Peut mieux faire"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Merci — dites-nous ce que nous pouvons améliorer."
+  },
+  "rateSendFeedback": {
+    "message": "Envoyer un retour"
   },
   "welcomeTryWeather": {
     "message": "Activer la météo"

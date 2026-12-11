@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Быстрый набор и менеджер вкладок"
+    "message": "Tabdial – ИИ-менеджер вкладок и быстрый набор"
   },
   "appDesc": {
     "message": "Быстрый набор и менеджер вкладок: карточки задач, экономия RAM и ИИ-сводки со ссылками. Свой ключ бесплатно, без подписок."
@@ -1440,6 +1440,21 @@
   "rateLater": {
     "message": "Позже",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Вам удобно пользоваться Tabdial?"
+  },
+  "rateYes": {
+    "message": "Да, отлично"
+  },
+  "rateNo": {
+    "message": "Можно лучше"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Спасибо — расскажите, что можно улучшить."
+  },
+  "rateSendFeedback": {
+    "message": "Написать нам"
   },
   "welcomeTryWeather": {
     "message": "Включите погоду"

@@ -170,9 +170,20 @@
 </div>
 
 <aside id="rate" class="tip" popover="manual" data-i18n-aria="rateTabdial">
-  <p data-i18n="ratePrompt"></p>
-  <a id="rate-link" class="btn" target="_blank" data-i18n="rateTabdial"></a>
-  <button type="button" id="rate-later" class="btn secondary" data-i18n="rateLater"></button>
+  <div id="rate-step-ask">
+    <p data-i18n="rateAsk"></p>
+    <button type="button" id="rate-yes" class="btn" data-i18n="rateYes"></button>
+    <button type="button" id="rate-no" class="btn secondary" data-i18n="rateNo"></button>
+  </div>
+  <div id="rate-step-review" hidden>
+    <p data-i18n="ratePrompt"></p>
+    <a id="rate-link" class="btn" target="_blank" data-i18n="rateTabdial"></a>
+    <button type="button" id="rate-later" class="btn secondary" data-i18n="rateLater"></button>
+  </div>
+  <div id="rate-step-feedback" hidden>
+    <p data-i18n="rateFeedbackPrompt"></p>
+    <a id="rate-feedback-link" class="btn" data-i18n="rateSendFeedback"></a>
+  </div>
   <button type="button" class="icon-btn" popovertarget="rate" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
 </aside>
 
@@ -1008,7 +1019,7 @@
       </section>
       <p id="unlock-status" class="status" role="status"></p>
     </section>
-    <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><button type="button" id="open-shortcuts" class="link-btn" data-i18n="shortcuts"></button><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>
+    <div class="actions"><a class="hint" data-web="guide/" target="_blank" data-i18n="howToUse"></a><button type="button" id="open-shortcuts" class="link-btn" data-i18n="shortcuts"></button><a id="settings-rate-link" class="hint" target="_blank" data-i18n="rateTabdial"></a><span class="spacer"></span><button value="close" class="btn" autofocus data-i18n="done"></button></div>
   </form>
 </dialog>
 <!-- Selection (newtab.js): over the page, or inside the open folder while it is the folder's -->

@@ -118,6 +118,7 @@ body[data-tone="light"] .bar > .icon-btn:not(:hover, :focus-visible, [aria-press
   @starting-style { opacity: 0; transform: translateY(8px); }
 }
 .tip p { margin: 0; font-size: 13px; font-weight: 500; }
+.tip > div:not([hidden]) { display: contents; } /* the rating prompt's steps: one pill row whichever step shows */
 .tip .btn { flex: none; padding: 6px 14px; font-size: 13px; border-radius: 999px; text-decoration: none; }
 @media (max-width: 480px) { .tip { flex-wrap: wrap; padding: 12px 6px 6px 16px; } .tip p { flex: 1 0 100%; } }
 
@@ -622,7 +623,7 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
    accent link from the generic details summary style) */
 .dial-more-body { display: grid; gap: 18px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.actions { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 .spacer { flex: 1; }
 
 .btn {

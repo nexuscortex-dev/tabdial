@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Gestor de pestañas"
+    "message": "Tabdial – Gestor de pestañas IA y Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial y gestor de pestañas: agrupa en tarjetas, ahorra RAM y obtén resúmenes IA con citas. BYOK gratis, sin suscripción."
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "Más tarde",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "¿Te funciona bien Tabdial?"
+  },
+  "rateYes": {
+    "message": "Sí, me encanta"
+  },
+  "rateNo": {
+    "message": "Puede mejorar"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Gracias — cuéntanos qué podemos mejorar."
+  },
+  "rateSendFeedback": {
+    "message": "Enviar comentarios"
   },
   "welcomeTryWeather": {
     "message": "Activar el tiempo"

@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Szybkie wybieranie i menedżer kart"
+    "message": "Tabdial – Menedżer kart AI i szybkie wybieranie"
   },
   "appDesc": {
     "message": "Szybkie wybieranie i menedżer kart: grupuj karty, oszczędzaj RAM i twórz podsumowania AI ze źródłami. BYOK gratis, bez abonamentu."
@@ -1440,6 +1440,21 @@
   "rateLater": {
     "message": "Później",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Czy Tabdial dobrze Ci się sprawdza?"
+  },
+  "rateYes": {
+    "message": "Tak, świetnie"
+  },
+  "rateNo": {
+    "message": "Może być lepiej"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Dzięki — napisz, co możemy poprawić."
+  },
+  "rateSendFeedback": {
+    "message": "Wyślij opinię"
   },
   "welcomeTryWeather": {
     "message": "Włącz pogodę"

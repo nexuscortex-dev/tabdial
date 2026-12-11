@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Pikavalinta, välilehtihallinta"
+    "message": "Tabdial – AI-välilehtihallinta & pikavalinta"
   },
   "appDesc": {
     "message": "Pikavalinta ja välilehtihallinta: ryhmittele kortteihin, säästä RAMia ja tee AI-tiivistelmiä. Oma avain ilmainen, ei tilausta."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Myöhemmin",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Toimiiko Tabdial sinulle hyvin?"
+  },
+  "rateYes": {
+    "message": "Kyllä, loistavasti"
+  },
+  "rateNo": {
+    "message": "Voisi olla parempi"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Kiitos — kerro, mitä voisimme parantaa."
+  },
+  "rateSendFeedback": {
+    "message": "Lähetä palautetta"
   },
   "welcomeTryWeather": {
     "message": "Ota sää käyttöön"

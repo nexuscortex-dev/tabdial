@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Rychlá volba, správce karet, nový panel"
+    "message": "Tabdial – AI správce karet a rychlá volba"
   },
   "appDesc": {
     "message": "Rychlá volba a správce karet: seskupte karty, šetřete RAM a získejte AI souhrny se zdroji. Vlastní klíč zdarma, bez předplatného."
@@ -1440,6 +1440,21 @@
   "rateLater": {
     "message": "Později",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Funguje vám Tabdial dobře?"
+  },
+  "rateYes": {
+    "message": "Ano, skvěle"
+  },
+  "rateNo": {
+    "message": "Šlo by to lépe"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Díky — napište nám, co můžeme zlepšit."
+  },
+  "rateSendFeedback": {
+    "message": "Poslat zpětnou vazbu"
   },
   "welcomeTryWeather": {
     "message": "Zapněte počasí"

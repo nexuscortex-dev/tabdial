@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Snabbval, flikhanterare & ny flik"
+    "message": "Tabdial – AI-flikhanterare & snabbval"
   },
   "appDesc": {
     "message": "Snabbval och flikhanterare: samla flikar i kort, spara RAM och få AI-sammanfattningar med källor. Gratis BYOK, inget abonnemang."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Senare",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Fungerar Tabdial bra för dig?"
+  },
+  "rateYes": {
+    "message": "Ja, jättebra"
+  },
+  "rateNo": {
+    "message": "Kan bli bättre"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Tack — berätta gärna vad vi kan förbättra."
+  },
+  "rateSendFeedback": {
+    "message": "Skicka feedback"
   },
   "welcomeTryWeather": {
     "message": "Slå på vädret"

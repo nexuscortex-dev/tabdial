@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – 快速拨号、标签管理与新标签页"
+    "message": "Tabdial – AI 标签管理、快速拨号与新标签页"
   },
   "appDesc": {
     "message": "新标签页快速拨号与标签管理：一键收拢标签成任务卡释放内存，整组网页出带引用 AI 简报；自带 Key 永久免费、每日备份、无订阅。"
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "以后再说",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial 用着顺手吗？"
+  },
+  "rateYes": {
+    "message": "很顺手"
+  },
+  "rateNo": {
+    "message": "有待改进"
+  },
+  "rateFeedbackPrompt": {
+    "message": "感谢反馈——告诉我们哪里可以做得更好。"
+  },
+  "rateSendFeedback": {
+    "message": "发送反馈"
   },
   "welcomeTryWeather": {
     "message": "开启天气"

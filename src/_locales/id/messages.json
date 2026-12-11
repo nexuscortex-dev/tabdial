@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Pengelola Tab & Tab Baru"
+    "message": "Tabdial – Pengelola Tab AI & Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial & pengelola tab: rapikan tab ke kartu tugas, hemat RAM & ringkasan AI bersumber. BYOK gratis, tanpa langganan."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Nanti",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Apakah Tabdial berjalan dengan baik?"
+  },
+  "rateYes": {
+    "message": "Ya, suka sekali"
+  },
+  "rateNo": {
+    "message": "Bisa lebih baik"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Terima kasih — beri tahu apa yang bisa kami tingkatkan."
+  },
+  "rateSendFeedback": {
+    "message": "Kirim masukan"
   },
   "welcomeTryWeather": {
     "message": "Nyalakan cuaca"

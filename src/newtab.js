@@ -6678,9 +6678,10 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 });
 
 // ---------- one-time prompts ----------
-// Asked after the user has just finished something (a new dial, a batch capture, sync or a backup connection, a restore),
-// once the install is three days old and holds three sites — never when a new tab opens. "Later" gives one more chance
-// a week later; a second later, closing, or rating ends it.
+// Asked after the user has just finished something (a new dial, a batch capture, sync or a backup connection, a restore,
+// a finished AI brief, a reopened task card), once the install is three days old and holds three sites or a task card —
+// never when a new tab opens. The first step asks whether Tabdial works well: yes leads to the store's reviews, no to a
+// feedback email. "Later" or closing gives another chance after 7 or 14 days; a second one, or answering, ends it.
 let ratePending = false;
 function queueMomentRating() {
   if (document.querySelector('dialog[open]')) {
@@ -6696,37 +6697,63 @@ for (const dialog of document.querySelectorAll('dialog')) {
     askForRating();
   });
 }
+// Rate on the store Tabdial came from (Edge can also install from the Chrome Web Store); the store sets update_url.
+function storeReviewUrl() {
+  const fromEdgeStore = /edge\.microsoft\.com/.test(chrome.runtime.getManifest().update_url || '');
+  // Firefox: the listing's slug is set to "tabdial" on addons.mozilla.org.
+  return location.protocol === 'moz-extension:' ? 'https://addons.mozilla.org/firefox/addon/tabdial/reviews/'
+    : fromEdgeStore ? `https://microsoftedge.microsoft.com/addons/detail/${chrome.runtime.id}`
+    : `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
+}
 async function askForRating() {
-  if (document.querySelector('dialog[open]')) return false;
+  if (document.querySelector('dialog[open]') || $('#rate').matches(':popover-open')) return false;
   if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return false;
   const got = await chrome.storage.local.get(['installedAt', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount']);
   const count = got.ratingPromptCount || 0;
-  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || countDials(state) < 3) return false;
+  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || (countDials(state) < 3 && cachedStacks().length === 0)) return false;
   if (!got.installedAt || Date.now() - got.installedAt < 3 * 864e5) return false;
-  // Rate on the store Tabdial came from (Edge can also install from the Chrome Web Store); the store sets update_url.
-  const fromEdgeStore = /edge\.microsoft\.com/.test(chrome.runtime.getManifest().update_url || '');
-  // Firefox: the listing's slug is set to "tabdial" on addons.mozilla.org.
-  $('#rate-link').href = location.protocol === 'moz-extension:' ? 'https://addons.mozilla.org/firefox/addon/tabdial/reviews/'
-    : fromEdgeStore ? `https://microsoftedge.microsoft.com/addons/detail/${chrome.runtime.id}`
-    : `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
+  $('#rate-step-ask').hidden = false;
+  $('#rate-step-review').hidden = true;
+  $('#rate-step-feedback').hidden = true;
+  $('#rate-link').href = storeReviewUrl();
+  $('#rate-feedback-link').href = 'mailto:support@nexuscortex.dev?subject=' + encodeURIComponent('Tabdial ' + chrome.runtime.getManifest().version + ' feedback');
   $('#rate').showPopover();
   return true;
 }
-$('#rate-link').addEventListener('click', async () => {
-  await chrome.storage.local.set({ ratingPromptDone: true });
-  $('#rate').hidePopover();
+$('#settings-rate-link').href = storeReviewUrl();
+$('#settings-rate-link').addEventListener('click', () => chrome.storage.local.set({ ratingPromptDone: true }));
+$('#rate-yes').addEventListener('click', () => {
+  $('#rate-step-ask').hidden = true;
+  $('#rate-step-review').hidden = false;
 });
-$('#rate-later').addEventListener('click', async () => {
+$('#rate-no').addEventListener('click', () => {
+  $('#rate-step-ask').hidden = true;
+  $('#rate-step-feedback').hidden = false;
+});
+for (const link of [$('#rate-link'), $('#rate-feedback-link')]) {
+  link.addEventListener('click', async () => {
+    $('#rate').dataset.answered = '1';
+    await chrome.storage.local.set({ ratingPromptDone: true });
+    $('#rate').hidePopover();
+  });
+}
+// Another chance after `days`; the second time ends it.
+async function snoozeRating(days) {
   const { ratingPromptCount = 0 } = await chrome.storage.local.get('ratingPromptCount');
   const count = ratingPromptCount + 1;
+  await chrome.storage.local.set({ ratingSnoozeUntil: Date.now() + days * 864e5, ratingPromptCount: count, ...(count >= 2 && { ratingPromptDone: true }) });
+}
+$('#rate-later').addEventListener('click', async () => {
   $('#rate').dataset.snoozing = '1';
   $('#rate').hidePopover();
-  await chrome.storage.local.set({ ratingSnoozeUntil: Date.now() + 7 * 864e5, ratingPromptCount: count, ...(count >= 2 && { ratingPromptDone: true }) });
+  await snoozeRating(7);
 });
 $('#rate').addEventListener('toggle', async (e) => {
   if (e.newState !== 'closed') return;
-  if (!$('#rate').dataset.snoozing) await chrome.storage.local.set({ ratingPromptDone: true });
+  const { snoozing, answered } = $('#rate').dataset;
   delete $('#rate').dataset.snoozing;
+  delete $('#rate').dataset.answered;
+  if (!snoozing && !answered) await snoozeRating(14);
 });
 
 // A quiet update note appears once after an update that brought the Pro suite, ahead of the older one-time tips.
@@ -6942,6 +6969,7 @@ const workspaceApi = initWorkspace({
   openCheckout: (plan) => startCheckout(plan),
   openByokSettings,
   openShowcase: () => openWhatsNewShowcase(),
+  onRatingMoment: () => queueMomentRating(),
 });
 render();
 tick();

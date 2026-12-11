@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial e Gestore schede"
+    "message": "Tabdial – Gestore schede IA e Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial e gestore schede: raggruppa in schede, risparmia RAM e crea sintesi IA con fonti. BYOK gratis, nessun abbonamento."
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "Più tardi",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Ti trovi bene con Tabdial?"
+  },
+  "rateYes": {
+    "message": "Sì, benissimo"
+  },
+  "rateNo": {
+    "message": "Può migliorare"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Grazie — dicci cosa possiamo migliorare."
+  },
+  "rateSendFeedback": {
+    "message": "Invia feedback"
   },
   "welcomeTryWeather": {
     "message": "Attiva il meteo"

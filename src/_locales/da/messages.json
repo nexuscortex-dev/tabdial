@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, fane-manager & ny fane"
+    "message": "Tabdial – AI fane-manager & Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial og fane-manager: saml faner i kort, spar RAM og få AI-resuméer med kilder. Gratis BYOK, intet abonnement."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Senere",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Fungerer Tabdial godt for dig?"
+  },
+  "rateYes": {
+    "message": "Ja, rigtig godt"
+  },
+  "rateNo": {
+    "message": "Kunne være bedre"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Tak — fortæl os gerne, hvad vi kan forbedre."
+  },
+  "rateSendFeedback": {
+    "message": "Send feedback"
   },
   "welcomeTryWeather": {
     "message": "Tænd for vejret"

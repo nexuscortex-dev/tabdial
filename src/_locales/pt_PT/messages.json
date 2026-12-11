@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial e Gestor de Separadores"
+    "message": "Tabdial – Gestor de Separadores IA e Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial e gestor de separadores: agrupe em cartões, poupe RAM e crie resumos IA com fontes. BYOK grátis, sem subscrição."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Mais tarde",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "O Tabdial está a funcionar bem para si?"
+  },
+  "rateYes": {
+    "message": "Sim, ótimo"
+  },
+  "rateNo": {
+    "message": "Pode melhorar"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Obrigado — diga-nos o que podemos melhorar."
+  },
+  "rateSendFeedback": {
+    "message": "Enviar feedback"
   },
   "welcomeTryWeather": {
     "message": "Ativar a previsão do tempo"

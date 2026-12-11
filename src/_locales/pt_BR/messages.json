@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Gerenciador de Abas"
+    "message": "Tabdial – Gerenciador de Abas IA e Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial e gerenciador de abas: agrupe em cartões, economize RAM e gere resumos IA com fontes. BYOK grátis, sem assinatura."
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "Mais tarde",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "O Tabdial está funcionando bem para você?"
+  },
+  "rateYes": {
+    "message": "Sim, adoro"
+  },
+  "rateNo": {
+    "message": "Pode melhorar"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Obrigado — conte o que podemos melhorar."
+  },
+  "rateSendFeedback": {
+    "message": "Enviar feedback"
   },
   "welcomeTryWeather": {
     "message": "Ativar a previsão do tempo"

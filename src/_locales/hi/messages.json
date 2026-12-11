@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – स्पीड डायल, टैब मैनेजर व नया टैब"
+    "message": "Tabdial – AI टैब मैनेजर और स्पीड डायल"
   },
   "appDesc": {
     "message": "नए टैब के लिए स्पीड डायल व टैब मैनेजर: टैब समेटें, RAM बचाएं व स्रोत सहित AI सारांश पाएं। अपनी कुंजी मुफ्त, कोई सब्सक्रिप्शन नहीं।"
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "बाद में",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "क्या Tabdial आपके लिए अच्छा काम कर रहा है?"
+  },
+  "rateYes": {
+    "message": "हाँ, बहुत बढ़िया"
+  },
+  "rateNo": {
+    "message": "बेहतर हो सकता है"
+  },
+  "rateFeedbackPrompt": {
+    "message": "धन्यवाद — हमें बताएं कि क्या सुधार किया जा सकता है।"
+  },
+  "rateSendFeedback": {
+    "message": "फ़ीडबैक भेजें"
   },
   "welcomeTryWeather": {
     "message": "मौसम चालू करें"

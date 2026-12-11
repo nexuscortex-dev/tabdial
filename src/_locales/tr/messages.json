@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Hızlı Erişim, Sekme Yöneticisi"
+    "message": "Tabdial – AI Sekme Yöneticisi ve Hızlı Erişim"
   },
   "appDesc": {
     "message": "Hızlı erişim ve sekme yöneticisi: sekmeleri kartlara topla, RAM kazan ve kaynaklı AI özetleri al. BYOK ücretsiz, aboneliksiz."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Daha sonra",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial sizin için iyi çalışıyor mu?"
+  },
+  "rateYes": {
+    "message": "Evet, harika"
+  },
+  "rateNo": {
+    "message": "Daha iyi olabilir"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Teşekkürler — neleri geliştirebileceğimizi yazın."
+  },
+  "rateSendFeedback": {
+    "message": "Geri bildirim gönder"
   },
   "welcomeTryWeather": {
     "message": "Hava durumunu aç"

@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Ταχεία κλήση & Διαχειριστής καρτελών"
+    "message": "Tabdial – AI Διαχειριστής καρτελών & Ταχεία κλήση"
   },
   "appDesc": {
     "message": "Ταχεία κλήση και διαχειριστής καρτελών: οργάνωση σε κάρτες, εξοικονόμηση RAM και AI περιλήψεις με πηγές. Χωρίς συνδρομή."
@@ -1413,6 +1413,21 @@
   "rateLater": {
     "message": "Αργότερα",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Σας εξυπηρετεί καλά το Tabdial;"
+  },
+  "rateYes": {
+    "message": "Ναι, πολύ"
+  },
+  "rateNo": {
+    "message": "Μπορεί καλύτερα"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Ευχαριστούμε — πείτε μας τι μπορούμε να βελτιώσουμε."
+  },
+  "rateSendFeedback": {
+    "message": "Αποστολή σχολίων"
   },
   "welcomeTryWeather": {
     "message": "Ενεργοποιήστε τον καιρό"

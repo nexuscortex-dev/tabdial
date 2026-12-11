@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – Speed Dial, Tab Manager & New Tab"
+    "message": "Tabdial – AI Tab Manager & Speed Dial"
   },
   "appDesc": {
     "message": "Speed dial & tab manager for your new tab: group tabs into task cards, save RAM & stream cited AI briefs. Free BYOK, no subs."
@@ -1679,6 +1679,21 @@
   "rateLater": {
     "message": "Later",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Is Tabdial working well for you?"
+  },
+  "rateYes": {
+    "message": "Yes, love it"
+  },
+  "rateNo": {
+    "message": "Could be better"
+  },
+  "rateFeedbackPrompt": {
+    "message": "Thanks — tell us what we can improve."
+  },
+  "rateSendFeedback": {
+    "message": "Send feedback"
   },
   "welcomeTryWeather": {
     "message": "Turn on the weather"

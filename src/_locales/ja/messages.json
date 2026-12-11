@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Tabdial – スピードダイヤル・タブ管理・新しいタブ"
+    "message": "Tabdial – AI タブ管理・スピードダイヤル"
   },
   "appDesc": {
     "message": "新しいタブのスピードダイヤル＆タブ管理。開いたタブをタスクカードに整理してメモリ解放、引用付き AI 要約もワンクリック。自分の API キー無料、毎日バックアップ、サブスクなし。"
@@ -1482,6 +1482,21 @@
   "rateLater": {
     "message": "後で",
     "description": "Button in the rating prompt: ask again later."
+  },
+  "rateAsk": {
+    "message": "Tabdial の使い心地はいかがですか？"
+  },
+  "rateYes": {
+    "message": "快適です"
+  },
+  "rateNo": {
+    "message": "改善してほしい"
+  },
+  "rateFeedbackPrompt": {
+    "message": "ありがとうございます。改善点があれば教えてください。"
+  },
+  "rateSendFeedback": {
+    "message": "フィードバックを送る"
   },
   "welcomeTryWeather": {
     "message": "天気をオンにする"
