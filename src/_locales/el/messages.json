@@ -688,13 +688,13 @@
     "message": "Προσθήκη των πιο συχνών ιστότοπων"
   },
   "importFormatsHint": {
-    "message": "Η εισαγωγή δέχεται αρχεία Tabdial και αρχεία εξαγωγής από Speed Dial 2, Group Speed Dial, speed-dial.net και Yet Another Speed Dial, καθώς και την εξαγωγή JSON του Toby, το αρχείο αντιγράφου του Infinity New Tab και τους σελιδοδείκτες που εξάγει το πρόγραμμα περιήγησης (αρχείο HTML)."
+    "message": "Η εισαγωγή δέχεται αρχεία Tabdial και εξαγωγές από OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab και σελιδοδείκτες προγράμματος περιήγησης (HTML)."
   },
   "guides": {
     "message": "Οδηγοί βήμα προς βήμα:"
   },
   "fvdPaste": {
-    "message": "Έρχεστε από το FVD Speed Dial; Επικολλήστε το κείμενο εξαγωγής του"
+    "message": "Μεταβαίνετε από το FVD Speed Dial ή το OneTab; Επικολλήστε το κείμενο εξαγωγής"
   },
   "pastedText": {
     "message": "Επικολλήστε το κείμενο εξαγωγής"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Συνέχεια"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 καρτέλες · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Μετατρέψτε τις ανοιχτές καρτέλες σε κάρτες εργασιών και συνόψεις AI"
+  },
+  "popupAiBrief": {
+    "message": "Σύνοψη AI"
   }
 }

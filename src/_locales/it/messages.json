@@ -748,7 +748,7 @@
     "message": "Aggiungi i siti più visitati"
   },
   "importFormatsHint": {
-    "message": "L'importazione accetta file di Tabdial e file esportati da Speed Dial 2, Group Speed Dial, speed-dial.net e Yet Another Speed Dial, oltre all'esportazione JSON di Toby, al file di backup di Infinity New Tab e ai segnalibri esportati dal tuo browser (un file HTML).",
+    "message": "Accetta file Tabdial ed esportazioni da OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab e segnalibri del browser (HTML).",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -756,7 +756,7 @@
     "description": "Followed by links named Speed Dial 2 and FVD Speed Dial."
   },
   "fvdPaste": {
-    "message": "Arrivi da FVD Speed Dial? Incollane il testo esportato"
+    "message": "Arrivi da FVD Speed Dial o OneTab? Incolla il testo esportato"
   },
   "pastedText": {
     "message": "Incolla il testo esportato"
@@ -2597,5 +2597,14 @@
   },
   "aiClusterContinue": {
     "message": "Continua"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 schede · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Trasforma le schede aperte in schede attività e riepiloghi IA"
+  },
+  "popupAiBrief": {
+    "message": "Riepilogo IA"
   }
 }

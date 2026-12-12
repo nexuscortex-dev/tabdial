@@ -748,7 +748,7 @@
     "message": "Añadir los sitios más visitados"
   },
   "importFormatsHint": {
-    "message": "Puedes importar archivos de Tabdial y archivos exportados de Speed Dial 2, Group Speed Dial, speed-dial.net y Yet Another Speed Dial, además de la exportación JSON de Toby, el archivo de copia de seguridad de Infinity New Tab y los marcadores que exporta tu navegador (un archivo HTML).",
+    "message": "Acepta archivos de Tabdial y exportaciones de OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab y marcadores del navegador (HTML).",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -756,7 +756,7 @@
     "description": "Followed by links named Speed Dial 2 and FVD Speed Dial."
   },
   "fvdPaste": {
-    "message": "¿Vienes de FVD Speed Dial? Pega su texto exportado"
+    "message": "¿Vienes de FVD Speed Dial o OneTab? Pega el texto exportado"
   },
   "pastedText": {
     "message": "Pega el texto exportado"
@@ -2597,5 +2597,14 @@
   },
   "aiClusterContinue": {
     "message": "Continuar"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 pestañas · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Convierte tus pestañas en tarjetas de tareas y resúmenes con IA"
+  },
+  "popupAiBrief": {
+    "message": "Resumen IA"
   }
 }

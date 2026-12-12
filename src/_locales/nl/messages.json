@@ -688,13 +688,13 @@
     "message": "Meest bezochte sites toevoegen"
   },
   "importFormatsHint": {
-    "message": "Importeren werkt met Tabdial-bestanden en exportbestanden van Speed Dial 2, Group Speed Dial, speed-dial.net en Yet Another Speed Dial, plus de JSON-export van Toby, het back-upbestand van Infinity New Tab en de bladwijzers die je browser exporteert (een HTML-bestand)."
+    "message": "Accepteert Tabdial-bestanden en exports van OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab en browserbladwijzers (HTML)."
   },
   "guides": {
     "message": "Stapsgewijze handleidingen:"
   },
   "fvdPaste": {
-    "message": "Overstappen van FVD Speed Dial? Plak de exporttekst"
+    "message": "Overstappen van FVD Speed Dial of OneTab? Plak de geëxporteerde tekst"
   },
   "pastedText": {
     "message": "Geëxporteerde tekst plakken"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Doorgaan"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 tabs · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Zet open tabbladen om in taakkaarten en AI-samenvattingen"
+  },
+  "popupAiBrief": {
+    "message": "AI-samenvatting"
   }
 }

@@ -17,6 +17,7 @@ import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBr
 import { purchaseId, noteBriefQuota } from './pay.js';
 import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, applyClusterResult, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
+import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS } from './popup-workspace.js';
 
 const $ = (sel) => document.querySelector(sel);
 const svgIcon = (name) => {
@@ -3007,6 +3008,35 @@ async function runLifecycleSweep() {
   await mutateStacks((stored) => applyStackLifecycle(stored, { openStackIds }).stacks);
 }
 
+async function takePopupIntent() {
+  for (const area of [chrome.storage?.session, chrome.storage?.local]) {
+    if (!area?.get) continue;
+    const stored = await area.get(POPUP_INTENT_KEY).catch(() => null);
+    const intent = stored?.[POPUP_INTENT_KEY];
+    if (!intent) continue;
+    await area.remove?.(POPUP_INTENT_KEY)?.catch?.(() => {});
+    return intent;
+  }
+  return null;
+}
+
+async function consumePopupIntent() {
+  try {
+    const intent = await takePopupIntent();
+    if (!intent || typeof intent !== 'object' || !(Date.now() - Number(intent.at) <= POPUP_INTENT_TTL_MS)) return;
+    const action = intent.action;
+    if (!['open', 'organize', 'organize_reclaim', 'brief'].includes(action)) return;
+    setView('workspace');
+    if (action === 'open') return;
+    const hasTabs = await chrome.permissions?.contains?.({ permissions: ['tabs'] }).catch(() => false);
+    if (!hasTabs) return;
+    await organizeOpenTabs({ reclaim: action === 'organize_reclaim' });
+    if (action !== 'brief') return;
+    const stack = activeWorkspaceStacks()[0];
+    if (stack?.tabs?.length) briefButtonClick(stack);
+  } catch {}
+}
+
 export function initWorkspace(options) {
   hooks = options;
   clearDismissedClassicLiveBar();
@@ -3028,7 +3058,7 @@ export function initWorkspace(options) {
   loading.then(async () => {
     if (!stacksReady) hooks.renderOnly?.();
     if (await initialOpenQuery) await runLifecycleSweep();
-  }).catch(() => {});
+  }).catch(() => {}).then(consumePopupIntent);
   return {
     render: renderWorkspace,
     refreshLiveBar,

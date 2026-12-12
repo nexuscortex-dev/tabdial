@@ -688,13 +688,13 @@
     "message": "Thêm các trang truy cập nhiều nhất"
   },
   "importFormatsHint": {
-    "message": "Có thể nhập tệp Tabdial và tệp xuất từ Speed Dial 2, Group Speed Dial, speed-dial.net và Yet Another Speed Dial, cùng tệp JSON xuất từ Toby, tệp sao lưu của Infinity New Tab và dấu trang do trình duyệt xuất ra (tệp HTML)."
+    "message": "Hỗ trợ nhập tệp Tabdial và tệp xuất từ OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab cùng dấu trang trình duyệt (HTML)."
   },
   "guides": {
     "message": "Hướng dẫn từng bước:"
   },
   "fvdPaste": {
-    "message": "Chuyển từ FVD Speed Dial sang? Dán văn bản xuất của nó"
+    "message": "Chuyển từ FVD Speed Dial hoặc OneTab? Dán văn bản đã xuất"
   },
   "pastedText": {
     "message": "Dán văn bản đã xuất"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Tiếp tục"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 thẻ · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Biến các thẻ đang mở thành thẻ công việc và tóm tắt AI"
+  },
+  "popupAiBrief": {
+    "message": "Tóm tắt AI"
   }
 }

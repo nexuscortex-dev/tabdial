@@ -700,13 +700,13 @@
     "message": "Pridať najnavštevovanejšie weby"
   },
   "importFormatsHint": {
-    "message": "Import prijíma súbory Tabdial a exportné súbory zo Speed Dial 2, Group Speed Dial, speed-dial.net a Yet Another Speed Dial, ďalej export JSON z Toby, záložný súbor Infinity New Tab a záložky exportované z prehliadača (súbor HTML)."
+    "message": "Import prijíma súbory Tabdial a exporty z OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab a záložky prehliadača (HTML)."
   },
   "guides": {
     "message": "Návody krok za krokom:"
   },
   "fvdPaste": {
-    "message": "Prechádzate z FVD Speed Dial? Vložte text jeho exportu"
+    "message": "Prechádzate z FVD Speed Dial alebo OneTab? Vložte exportovaný text"
   },
   "pastedText": {
     "message": "Vložte exportovaný text"
@@ -2555,5 +2555,14 @@
   },
   "aiClusterContinue": {
     "message": "Pokračovať"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 kariet · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Premeňte otvorené karty na karty úloh a AI prehľady"
+  },
+  "popupAiBrief": {
+    "message": "AI prehľad"
   }
 }

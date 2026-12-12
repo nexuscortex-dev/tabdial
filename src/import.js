@@ -8,7 +8,7 @@ import { sanitizeStacks } from './stacks.js';
 // dials, a folder is { name, dials }, with dials and folders in it. A dial can come with its site's `icon`: a picture, or a link the page fetches
 // once before the dials are merged in (newtab.js fetchIcons). Formats of other speed dials are documented in
 // docs/import-formats.md.
-const parsers = [parseTabdial, parseFvd, parseSpeedDial2, parseGroupSpeedDial, parseSpeedDialNet, parseToby, parseYasd, parseInfinity, parseBookmarks];
+const parsers = [parseTabdial, parseFvd, parseSpeedDial2, parseGroupSpeedDial, parseSpeedDialNet, parseToby, parseYasd, parseInfinity, parseSessionBuddy, parseBookmarks, parseOneTab];
 
 // Thrown for problems the user should see as-is; anything else means "not this format".
 class ImportError extends Error {}
@@ -234,6 +234,55 @@ function parseBookmarks(text) {
   }
   const dials = (d) => (d.dials ? d.dials.flatMap(dials) : [d]);
   return [{ ...loose, dials: loose.dials.filter((d) => !d.dials) }, ...loose.dials.filter((d) => d.dials)].filter((g) => dials(g).length);
+}
+
+// A web address only: chrome://, about:, file:, javascript: and the like are never dials.
+const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S/i.test(u.trim()) ? u.trim() : '');
+const dial = (tab) => (httpUrl(tab?.url) ? [{ url: httpUrl(tab.url), title: String(tab.title || '').trim(), image: '' }] : []); // favIconUrl is no thumbnail
+
+// Session Buddy (.json, v3 and v4): {sessions: [{name, windows: [{tabs}]}]} or {collections: [{title, folders, windows, tabs}]},
+// or a bare array of sessions. Each session or collection becomes a group, its windows' tabs flattened in order; a named folder
+// (v4) becomes a folder. One without a name is the only one in the file ("Imported") or "Session N".
+const SB_BODY = ['windows', 'folders', 'tabs'];
+const isSession = (s) => Array.isArray(s?.windows) && s.windows.some((w) => Array.isArray(w?.tabs));
+function parseSessionBuddy(data) {
+  if (!data || typeof data !== 'object') return null;
+  const hasBody = (s) => SB_BODY.some((k) => Array.isArray(s?.[k]));
+  const list = Array.isArray(data) ? (data.some(isSession) ? data : null)
+    : data.app || data.lists || data.dials ? null
+    : Array.isArray(data.sessions) && data.sessions.some((s) => isSession(s) || Array.isArray(s?.tabs)) ? data.sessions
+    : Array.isArray(data.collections) && data.collections.some(hasBody) ? data.collections
+    : null;
+  if (!list) return null;
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const itemsOf = (s) => [
+    ...[...arr(s.windows).flatMap((w) => arr(w?.tabs)), ...arr(s.tabs), ...arr(s.links)].flatMap(dial),
+    ...arr(s.folders).flatMap((f) => {
+      const name = String(f?.name || f?.title || '').trim();
+      const inner = f && typeof f === 'object' ? itemsOf(f) : [];
+      return !name ? inner : inner.length ? [{ name, dials: inner }] : [];
+    }),
+  ];
+  const groups = list.filter((s) => s && typeof s === 'object').map((s, i) => ({ name: String(s.name || s.title || '').trim(), dials: itemsOf(s), i })).filter((g) => g.dials.length);
+  return groups.map(({ i, ...g }) => ({ ...g, name: g.name || (list.length > 1 ? `Session ${i + 1}` : t('importedGroup')) }));
+}
+
+// OneTab (export text): a group per run of lines, a blank line between groups, each line "address | title" (the title may
+// hold more "|"). Lines of the browser's own pages (chrome://…) are left out. Any other line means it isn't OneTab's text.
+const ONETAB_LINE = /^(\S+)(?:\s+\|(.*))?$/;
+const ONETAB_SKIP = /^(?:[a-z][a-z\d+.-]*:\/\/|(?:about|chrome|edge|moz-extension|file|javascript|data|view-source):)/i;
+function parseOneTab(text) {
+  if (typeof text !== 'string' || /^\s*</.test(text) || /<!DOCTYPE/i.test(text)) return null;
+  const blocks = [[]];
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) { if (blocks.at(-1).length) blocks.push([]); continue; }
+    const [, address, title = ''] = line.match(ONETAB_LINE) || [];
+    if (!address || !ONETAB_SKIP.test(address)) return null;
+    blocks.at(-1).push(...dial({ url: address, title }));
+  }
+  const groups = blocks.filter((b) => b.length);
+  return groups.map((dials, i) => ({ name: groups.length > 1 ? `OneTab ${i + 1}` : 'OneTab', dials }));
 }
 
 // The user's own groups: team groups are the team's (also for the Drive backup, which is this file).

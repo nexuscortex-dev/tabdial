@@ -700,13 +700,13 @@
     "message": "Adaugă site-urile cele mai vizitate"
   },
   "importFormatsHint": {
-    "message": "Importul acceptă fișiere Tabdial și fișiere de export din Speed Dial 2, Group Speed Dial, speed-dial.net și Yet Another Speed Dial, plus exportul JSON din Toby, fișierul de rezervă din Infinity New Tab și marcajele exportate de browser (un fișier HTML)."
+    "message": "Importul acceptă fișiere Tabdial și exporturi din OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab și marcajele browserului (HTML)."
   },
   "guides": {
     "message": "Ghiduri pas cu pas:"
   },
   "fvdPaste": {
-    "message": "Treci de la FVD Speed Dial? Lipește textul exportat"
+    "message": "Te muți de la FVD Speed Dial sau OneTab? Lipește textul exportat"
   },
   "pastedText": {
     "message": "Lipește textul exportat"
@@ -2555,5 +2555,14 @@
   },
   "aiClusterContinue": {
     "message": "Continuă"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 file · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Transformă filele deschise în carduri de sarcini și rezumate AI"
+  },
+  "popupAiBrief": {
+    "message": "Rezumat AI"
   }
 }

@@ -688,13 +688,13 @@
     "message": "Lägg till mest besökta webbplatser"
   },
   "importFormatsHint": {
-    "message": "Import tar emot Tabdial-filer och exportfiler från Speed Dial 2, Group Speed Dial, speed-dial.net och Yet Another Speed Dial, plus Tobys JSON-export, säkerhetskopian från Infinity New Tab och bokmärkena din webbläsare exporterar (en HTML-fil)."
+    "message": "Import stöder Tabdial-filer och exporter från OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab samt webbläsarbokmärken (HTML)."
   },
   "guides": {
     "message": "Steg-för-steg-guider:"
   },
   "fvdPaste": {
-    "message": "Byter du från FVD Speed Dial? Klistra in dess exporttext"
+    "message": "Byter du från FVD Speed Dial eller OneTab? Klistra in exporterad text"
   },
   "pastedText": {
     "message": "Klistra in exporterad text"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Fortsätt"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 flikar · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Förvandla öppna flikar till uppgiftskort och AI-sammanfattningar"
+  },
+  "popupAiBrief": {
+    "message": "AI-sammanfattning"
   }
 }

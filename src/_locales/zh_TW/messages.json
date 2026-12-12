@@ -688,13 +688,13 @@
     "message": "新增最常訪問的網站"
   },
   "importFormatsHint": {
-    "message": "支援匯入 Tabdial 檔案，以及 Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial 的匯出檔案，以及 Toby 匯出的 JSON 檔案、Infinity New Tab 的備份檔案和瀏覽器匯出的書籤（HTML 檔案）。"
+    "message": "支援匯入 Tabdial 檔案，以及 OneTab（.txt）、Session Buddy（JSON）、Toby（JSON）、Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial、Infinity 新分頁的匯出檔案與瀏覽器書籤（HTML）。"
   },
   "guides": {
     "message": "分步指南："
   },
   "fvdPaste": {
-    "message": "從 FVD Speed Dial 遷移？貼上它匯出的文本"
+    "message": "從 FVD Speed Dial 或 OneTab 轉移？貼上匯出的文字"
   },
   "pastedText": {
     "message": "貼上匯出的文本"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "繼續"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 個分頁 · 省 $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "將開啟的分頁整理成任務卡與 AI 簡報"
+  },
+  "popupAiBrief": {
+    "message": "AI 簡報"
   }
 }

@@ -688,13 +688,13 @@
     "message": "सबसे ज़्यादा देखी गई साइटें जोड़ें"
   },
   "importFormatsHint": {
-    "message": "इंपोर्ट में Tabdial फ़ाइलें और Speed Dial 2, Group Speed Dial, speed-dial.net और Yet Another Speed Dial की एक्सपोर्ट फ़ाइलें, साथ ही Toby का JSON एक्सपोर्ट, Infinity New Tab की बैकअप फ़ाइल और आपके ब्राउज़र से एक्सपोर्ट किए गए बुकमार्क (एक HTML फ़ाइल) चलते हैं।"
+    "message": "आयात Tabdial फ़ाइलों के साथ OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab और ब्राउज़र बुकमार्क (HTML) स्वीकार करता है।"
   },
   "guides": {
     "message": "चरण-दर-चरण गाइड:"
   },
   "fvdPaste": {
-    "message": "FVD Speed Dial से आ रहे हैं? उसका एक्सपोर्ट टेक्स्ट चिपकाएं"
+    "message": "FVD Speed Dial या OneTab से आ रहे हैं? एक्सपोर्ट टेक्स्ट पेस्ट करें"
   },
   "pastedText": {
     "message": "एक्सपोर्ट किया गया टेक्स्ट चिपकाएं"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "जारी रखें"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 टैब · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "खुले टैब को टास्क कार्ड और AI सारांश में बदलें"
+  },
+  "popupAiBrief": {
+    "message": "AI सारांश"
   }
 }

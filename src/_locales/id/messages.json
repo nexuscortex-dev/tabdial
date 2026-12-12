@@ -688,13 +688,13 @@
     "message": "Tambahkan situs yang paling sering dikunjungi"
   },
   "importFormatsHint": {
-    "message": "Impor menerima file Tabdial dan file ekspor dari Speed Dial 2, Group Speed Dial, speed-dial.net, dan Yet Another Speed Dial, serta ekspor JSON dari Toby, file cadangan Infinity New Tab, dan bookmark yang diekspor browser Anda (file HTML)."
+    "message": "Impor mendukung file Tabdial serta ekspor dari OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab, dan marka buku browser (HTML)."
   },
   "guides": {
     "message": "Panduan langkah demi langkah:"
   },
   "fvdPaste": {
-    "message": "Pindah dari FVD Speed Dial? Tempel teks ekspornya"
+    "message": "Pindah dari FVD Speed Dial atau OneTab? Tempel teks ekspor"
   },
   "pastedText": {
     "message": "Tempel teks yang diekspor"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Lanjutkan"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 tab · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Ubah tab terbuka menjadi kartu tugas & ringkasan AI"
+  },
+  "popupAiBrief": {
+    "message": "Ringkasan AI"
   }
 }

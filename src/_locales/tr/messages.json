@@ -688,13 +688,13 @@
     "message": "En çok ziyaret edilen siteleri ekle"
   },
   "importFormatsHint": {
-    "message": "İçe aktarma; Tabdial dosyalarını ve Speed Dial 2, Group Speed Dial, speed-dial.net ile Yet Another Speed Dial dışa aktarma dosyalarını, ayrıca Toby'nin JSON dışa aktarımını, Infinity New Tab yedek dosyasını ve tarayıcınızın dışa aktardığı yer imlerini (bir HTML dosyası) kabul eder."
+    "message": "Tabdial dosyalarını ve OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab ile tarayıcı yer imlerini (HTML) içe aktarır."
   },
   "guides": {
     "message": "Adım adım kılavuzlar:"
   },
   "fvdPaste": {
-    "message": "FVD Speed Dial'dan mı geçiyorsunuz? Dışa aktarma metnini yapıştırın"
+    "message": "FVD Speed Dial veya OneTab'dan mı geçiyorsunuz? Dışa aktarılan metni yapıştırın"
   },
   "pastedText": {
     "message": "Dışa aktarılan metni yapıştırın"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Devam et"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 sekme · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Açık sekmeleri görev kartlarına ve yapay zeka özetlerine dönüştür"
+  },
+  "popupAiBrief": {
+    "message": "YZ özeti"
   }
 }

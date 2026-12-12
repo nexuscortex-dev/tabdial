@@ -802,7 +802,7 @@
     "message": "Add most visited sites"
   },
   "importFormatsHint": {
-    "message": "Import accepts Tabdial files and export files from Speed Dial 2, Group Speed Dial, speed-dial.net and Yet Another Speed Dial, plus Toby's JSON export, Infinity New Tab's backup file and the bookmarks your browser exports (an HTML file).",
+    "message": "Import accepts Tabdial files and exports from OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab, and browser bookmarks (HTML).",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -810,7 +810,7 @@
     "description": "Followed by links named Infinity, Speed Dial 2, FVD Speed Dial, Group Speed Dial and speed-dial.net."
   },
   "fvdPaste": {
-    "message": "Moving from FVD Speed Dial? Paste its export text"
+    "message": "Moving from FVD Speed Dial or OneTab? Paste exported text"
   },
   "pastedText": {
     "message": "Paste exported text"
@@ -2858,5 +2858,14 @@
   },
   "aiClusterContinue": {
     "message": "Continue"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 tabs · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Turn open tabs into task cards & AI briefs"
+  },
+  "popupAiBrief": {
+    "message": "AI brief"
   }
 }

@@ -724,13 +724,13 @@
     "message": "إضافة المواقع الأكثر زيارة"
   },
   "importFormatsHint": {
-    "message": "يقبل الاستيراد ملفات Tabdial وملفات التصدير من Speed Dial 2 وGroup Speed Dial وspeed-dial.net وYet Another Speed Dial، إضافةً إلى تصدير JSON من Toby وملف النسخة الاحتياطية من Infinity New Tab والإشارات المرجعية التي يصدّرها متصفحك (ملف HTML)."
+    "message": "يقبل الاستيراد ملفات Tabdial وملفات التصدير من OneTab (.txt) وSession Buddy (JSON) وToby (JSON) وSpeed Dial 2 وGroup Speed Dial وspeed-dial.net وYet Another Speed Dial وInfinity New Tab وإشارات المتصفح (HTML)."
   },
   "guides": {
     "message": "أدلة خطوة بخطوة:"
   },
   "fvdPaste": {
-    "message": "تنتقل من FVD Speed Dial؟ الصق نص التصدير منه"
+    "message": "تنتقل من FVD Speed Dial أو OneTab؟ الصق النص المُصدَّر"
   },
   "pastedText": {
     "message": "الصق النص المُصدَّر"
@@ -2609,5 +2609,14 @@
   },
   "aiClusterContinue": {
     "message": "متابعة"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 تبويب · $2 م.ب"
+  },
+  "popupWorkspaceHint": {
+    "message": "حوّل علامات التبويب المفتوحة إلى بطاقات مهام وملخصات ذكاء اصطناعي"
+  },
+  "popupAiBrief": {
+    "message": "ملخص ذكي"
   }
 }

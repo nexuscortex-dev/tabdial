@@ -17,7 +17,7 @@
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
   body {
-    margin: 0; padding: 10px; width: 280px; max-width: 320px; box-sizing: border-box;
+    margin: 0; padding-inline: 10px; padding-block: 10px; width: 304px; max-width: 340px; box-sizing: border-box;
     background: light-dark(#ffffff, #171b22); color: var(--ink);
     font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -45,10 +45,53 @@
   #save:disabled { cursor: default; opacity: .72; }
   #open-tabdial { color: var(--accent); font-weight: 600; text-align: start; }
   #added { color: var(--ok); font-weight: 600; }
+  .ws-card {
+    display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px;
+    background: light-dark(#f4f7ff, #1b2231); text-align: start;
+  }
+  .ws-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+  #ws-title { margin: 0; font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ws-title::before { content: "\2726"; margin-inline-end: 5px; color: var(--accent); }
+  .ws-badge {
+    flex: none; max-width: 100%; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: light-dark(#dbe6ff, #27324a); color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ws-sub { margin: 0; font-size: 12px; color: var(--ink-2); }
+  .ws-actions { display: grid; gap: 6px; }
+  .ws-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ws-card button { padding: 7px 8px; border: 1px solid var(--line); background: var(--field); font-size: 13px; }
+  .ws-card button:not(.ws-primary):hover { background: var(--hover); }
+  .ws-card button:disabled { cursor: default; opacity: .72; }
+  .ws-card .ws-primary {
+    border-color: transparent; font-weight: 600; color: var(--accent-ink);
+    background: linear-gradient(135deg, var(--accent), light-dark(#7c3aed, #b49af7));
+  }
+  .ws-card .ws-primary:hover {
+    background: linear-gradient(135deg, var(--accent), light-dark(#7c3aed, #b49af7));
+    filter: brightness(1.06);
+  }
+  .ws-divider { margin: 10px 0; border: 0; border-top: 1px solid var(--line); opacity: .6; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<section id="ws-card" class="ws-card" hidden>
+  <div class="ws-head">
+    <h2 id="ws-title"></h2>
+    <span id="ws-badge" class="ws-badge" hidden></span>
+  </div>
+  <p id="ws-sub" class="ws-sub" hidden></p>
+  <div class="ws-actions">
+    <button id="ws-organize-reclaim" class="ws-primary" type="button" hidden></button>
+    <div class="ws-sub-actions" id="ws-sub-actions" hidden>
+      <button id="ws-organize" type="button"></button>
+      <button id="ws-brief" type="button"></button>
+    </div>
+    <button id="ws-setup" class="ws-primary" type="button" hidden></button>
+    <button id="ws-open" type="button" hidden></button>
+  </div>
+</section>
+<hr id="ws-divider" class="ws-divider" hidden>
 <h1 id="title" hidden></h1>
 <form id="add-form" method="post" action="#" hidden>
   <div class="field">

@@ -480,15 +480,33 @@ body[data-dial-style="icon"][data-tone="light"] #grid .add-tile:is(:hover, :focu
 #engine-error[hidden] { display: none; }
 /* an empty group: a welcome card in place of the grid */
 .empty {
-  grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 14px;
-  width: min(100%, 560px); padding: 36px 32px 28px; border-radius: 24px; text-align: center; /* the Search box's width */
-  background: var(--glass); backdrop-filter: blur(24px) saturate(1.5); box-shadow: var(--shadow-hover);
+  grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 10px;
+  width: min(100%, 600px); padding: 24px 28px 20px; border-radius: 24px; text-align: center;
+  border: 1px solid light-dark(rgb(15 23 42 / .09), rgb(255 255 255 / .12));
+  background: radial-gradient(120% 90% at 50% -20%, light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .08)), transparent 62%), var(--glass);
+  backdrop-filter: blur(24px) saturate(1.5); box-shadow: var(--shadow-hover);
 }
-.empty h2 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
-.empty p { margin: 0 0 8px; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
+.empty h2 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
+.empty p { margin: 0 0 2px; color: var(--ink-2); font-size: 14px; text-wrap: pretty; }
 .empty .row { justify-content: center; }
-.empty .btn { padding: 11px 20px; border-radius: 999px; }
-.empty .link-btn { margin-top: 4px; justify-self: center; }
+.empty .btn { padding: 9px 18px; border-radius: 999px; }
+.empty .link-btn { margin-top: 2px; justify-self: center; }
+body[data-home-view="classic"]:has(#live-tabs-bar:not([hidden])) main { padding-bottom: 104px; }
+/* first run: the look preset pills under the welcome's buttons */
+.welcome-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; margin-top: 2px; }
+.welcome-preset {
+  display: inline-flex; align-items: center; gap: 6px; padding-block: 5px; padding-inline: 9px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s, scale .12s ease-out;
+}
+.welcome-preset:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); transform: translateY(-1px); }
+.welcome-preset:active { scale: .97; }
+.welcome-preset[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); box-shadow: 0 0 0 1px var(--accent); }
+.welcome-preset-dot { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--dot, #94a3b8); box-shadow: inset 0 0 0 1px rgb(127 127 127 / .35); }
+.welcome-preset[data-preset="frosted"] { --dot: linear-gradient(135deg, #dbeafe, #93c5fd); }
+.welcome-preset[data-preset="glass"] { --dot: linear-gradient(135deg, #c4b5fd, #67e8f9); }
+.welcome-preset[data-preset="night"] { --dot: linear-gradient(135deg, #1e293b, #0f172a); }
+.welcome-preset[data-preset="board"] { --dot: linear-gradient(135deg, #fde68a, #fbbf24); }
 
 
 /* the add dialog's bundled-site catalogue: category tabs over a grid of logos; added sites keep a check */

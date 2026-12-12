@@ -700,13 +700,13 @@
     "message": "Добавить часто посещаемые сайты"
   },
   "importFormatsHint": {
-    "message": "Импорт принимает файлы Tabdial и файлы экспорта Speed Dial 2, Group Speed Dial, speed-dial.net и Yet Another Speed Dial, а также JSON-экспорт Toby, файл резервной копии Infinity New Tab и закладки, экспортированные браузером (HTML-файл)."
+    "message": "Поддерживаются файлы Tabdial и экспорт из OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab и закладок браузера (HTML)."
   },
   "guides": {
     "message": "Пошаговые инструкции:"
   },
   "fvdPaste": {
-    "message": "Переходите с FVD Speed Dial? Вставьте текст его экспорта"
+    "message": "Переходите с FVD Speed Dial или OneTab? Вставьте текст экспорта"
   },
   "pastedText": {
     "message": "Вставьте экспортированный текст"
@@ -2555,5 +2555,14 @@
   },
   "aiClusterContinue": {
     "message": "Продолжить"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 вкл. · $2 МБ"
+  },
+  "popupWorkspaceHint": {
+    "message": "Соберите открытые вкладки в карточки задач и ИИ-сводки"
+  },
+  "popupAiBrief": {
+    "message": "ИИ-сводка"
   }
 }

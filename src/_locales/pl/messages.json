@@ -700,13 +700,13 @@
     "message": "Dodaj najczęściej odwiedzane strony"
   },
   "importFormatsHint": {
-    "message": "Import przyjmuje pliki Tabdial i pliki eksportu z Speed Dial 2, Group Speed Dial, speed-dial.net i Yet Another Speed Dial, a także eksport JSON z Toby, plik kopii Infinity New Tab i zakładki wyeksportowane z przeglądarki (plik HTML)."
+    "message": "Obsługuje pliki Tabdial oraz eksporty z OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab i zakładek przeglądarki (HTML)."
   },
   "guides": {
     "message": "Instrukcje krok po kroku:"
   },
   "fvdPaste": {
-    "message": "Przechodzisz z FVD Speed Dial? Wklej tekst jego eksportu"
+    "message": "Przechodzisz z FVD Speed Dial lub OneTab? Wklej wyeksportowany tekst"
   },
   "pastedText": {
     "message": "Wklej wyeksportowany tekst"
@@ -2555,5 +2555,14 @@
   },
   "aiClusterContinue": {
     "message": "Kontynuuj"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 kart · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Zamień otwarte karty w karty zadań i podsumowania AI"
+  },
+  "popupAiBrief": {
+    "message": "Podsumowanie AI"
   }
 }

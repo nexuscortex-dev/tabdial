@@ -748,7 +748,7 @@
     "message": "添加最常访问的网站"
   },
   "importFormatsHint": {
-    "message": "支持导入 Tabdial 文件，以及 Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial 的导出文件，以及 Toby 导出的 JSON 文件、Infinity 新标签页的备份文件和浏览器导出的书签（HTML 文件）。",
+    "message": "支持导入 Tabdial 文件，以及 OneTab（.txt）、Session Buddy（JSON）、Toby（JSON）、Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial、Infinity 新标签页的导出文件和浏览器书签（HTML）。",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -756,7 +756,7 @@
     "description": "Followed by links named Infinity, Speed Dial 2, FVD Speed Dial, Group Speed Dial and speed-dial.net."
   },
   "fvdPaste": {
-    "message": "从 FVD Speed Dial 迁移？粘贴它导出的文本"
+    "message": "从 FVD Speed Dial 或 OneTab 迁移？粘贴导出的文本"
   },
   "pastedText": {
     "message": "粘贴导出的文本"
@@ -2597,5 +2597,14 @@
   },
   "aiClusterContinue": {
     "message": "继续"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 个标签 · 省 $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "把打开的标签页整理成任务卡与 AI 简报"
+  },
+  "popupAiBrief": {
+    "message": "AI 简报"
   }
 }

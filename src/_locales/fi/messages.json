@@ -688,13 +688,13 @@
     "message": "Lisää useimmin käytetyt sivustot"
   },
   "importFormatsHint": {
-    "message": "Tuonti hyväksyy Tabdial-tiedostot sekä Speed Dial 2:n, Group Speed Dialin, speed-dial.netin ja Yet Another Speed Dialin vientitiedostot, lisäksi Tobyn JSON-viennin, Infinity New Tabin varmuuskopiotiedoston ja selaimesi viemät kirjanmerkit (HTML-tiedosto)."
+    "message": "Tuonti hyväksyy Tabdial-tiedostot sekä viennit sovelluksista OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab ja selaimen kirjanmerkit (HTML)."
   },
   "guides": {
     "message": "Vaiheittaiset ohjeet:"
   },
   "fvdPaste": {
-    "message": "Siirrytkö FVD Speed Dialista? Liitä sen vientiteksti"
+    "message": "Siirrytkö FVD Speed Dialista tai OneTabista? Liitä viety teksti"
   },
   "pastedText": {
     "message": "Liitä viety teksti"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Jatka"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 välilehteä · $2 Mt"
+  },
+  "popupWorkspaceHint": {
+    "message": "Muuta avoimet välilehdet tehtäväkorteiksi ja tekoälytiivistelmiksi"
+  },
+  "popupAiBrief": {
+    "message": "Tekoälytiivistelmä"
   }
 }

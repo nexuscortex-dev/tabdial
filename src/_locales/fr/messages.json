@@ -748,7 +748,7 @@
     "message": "Ajouter les sites les plus visités"
   },
   "importFormatsHint": {
-    "message": "Vous pouvez importer les fichiers Tabdial et les fichiers d'exportation de Speed Dial 2, Group Speed Dial, speed-dial.net et Yet Another Speed Dial, ainsi que l'exportation JSON de Toby, le fichier de sauvegarde d'Infinity New Tab et les favoris exportés par votre navigateur (un fichier HTML).",
+    "message": "Accepte les fichiers Tabdial ainsi que les exports de OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab et les favoris du navigateur (HTML).",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -756,7 +756,7 @@
     "description": "Followed by links named Speed Dial 2 and FVD Speed Dial."
   },
   "fvdPaste": {
-    "message": "Vous venez de FVD Speed Dial ? Collez son texte exporté"
+    "message": "Vous venez de FVD Speed Dial ou OneTab ? Collez le texte exporté"
   },
   "pastedText": {
     "message": "Collez le texte exporté"
@@ -2597,5 +2597,14 @@
   },
   "aiClusterContinue": {
     "message": "Continuer"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 onglets · $2 Mo"
+  },
+  "popupWorkspaceHint": {
+    "message": "Transformez vos onglets en cartes de tâches et résumés IA"
+  },
+  "popupAiBrief": {
+    "message": "Résumé IA"
   }
 }

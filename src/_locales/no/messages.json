@@ -688,13 +688,13 @@
     "message": "Legg til mest besøkte nettsteder"
   },
   "importFormatsHint": {
-    "message": "Import tar imot Tabdial-filer og eksportfiler fra Speed Dial 2, Group Speed Dial, speed-dial.net og Yet Another Speed Dial, i tillegg til JSON-eksporten fra Toby, sikkerhetskopifilen fra Infinity New Tab og bokmerkene nettleseren din eksporterer (en HTML-fil)."
+    "message": "Import godtar Tabdial-filer og eksporter fra OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab og bokmerker fra nettleseren (HTML)."
   },
   "guides": {
     "message": "Trinnvise veiledninger:"
   },
   "fvdPaste": {
-    "message": "Bytter du fra FVD Speed Dial? Lim inn eksportteksten"
+    "message": "Bytter du fra FVD Speed Dial eller OneTab? Lim inn eksportert tekst"
   },
   "pastedText": {
     "message": "Lim inn eksportert tekst"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Fortsett"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 faner · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Gjør åpne faner om til oppgavekort og KI-oppsummeringer"
+  },
+  "popupAiBrief": {
+    "message": "KI-oppsummering"
   }
 }

@@ -1486,6 +1486,32 @@ function addTile() {
   return add;
 }
 
+function welcomePresets() {
+  const wrap = document.createElement('div');
+  wrap.className = 'welcome-presets';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', t('lookPresets'));
+  const current = activePreset(state.settings);
+  for (const [id, key] of [['frosted', 'presetFrosted'], ['glass', 'presetGlass'], ['night', 'presetNight'], ['board', 'presetBoard']]) {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'welcome-preset';
+    pill.dataset.preset = id;
+    pill.setAttribute('aria-pressed', String(id === current));
+    const dot = document.createElement('span');
+    dot.className = 'welcome-preset-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    pill.append(dot, t(key));
+    pill.addEventListener('click', () => {
+      applyPreset(state.settings, id);
+      syncLookControls();
+      saveAndRender();
+    });
+    wrap.append(pill);
+  }
+  return wrap;
+}
+
 // An empty group: a welcome on first run, otherwise a word about this group.
 let topSitesCardNote = ''; // the last most-visited answer shown in the empty card, kept over the save's re-renders
 function welcome() {
@@ -1543,7 +1569,7 @@ function welcome() {
   browserImport.textContent = t('bookmarksImportButton');
   browserImport.addEventListener('click', openBookmarkImport);
   tryRow.append(weather, browserImport, importLink);
-  li.append(heading, text, row, tryRow);
+  li.append(heading, text, row, welcomePresets(), tryRow);
   if (topSitesCardNote) {
     const note = document.createElement('p');
     note.className = 'status most-visited-status';
@@ -2054,6 +2080,17 @@ document.addEventListener('keydown', (e) => {
     searchInput.select();
     return;
   }
+  // Alt+N / Alt+T / Alt+B open Notes, To-do and the drawer; by key code, as Option+letter types another character on a Mac.
+  // A bare letter never does, or typing an address (notion.so) would open a panel.
+  if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.defaultPrevented) {
+    const inField = e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]');
+    const inOverlay = Boolean(document.querySelector('dialog[open], .menu:popover-open'));
+    if (!inField && !inOverlay && !document.body.classList.contains('zen') && ['KeyN', 'KeyT', 'KeyB'].includes(e.code)) {
+      e.preventDefault();
+      $(e.code === 'KeyN' ? '#open-notes' : e.code === 'KeyT' ? '#open-todo' : '#open-drawer').click();
+      return;
+    }
+  }
   // The page's plain-key shortcuts: never while typing, with a modifier, over a dialog or in an open menu.
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
@@ -2087,11 +2124,6 @@ document.addEventListener('keydown', (e) => {
     const next = switchable[(i + (e.key === ']' ? 1 : -1) + switchable.length) % switchable.length];
     e.preventDefault();
     switchGroup(next);
-  } else if (!e.shiftKey && ['n', 't', 'b'].includes(e.key.toLowerCase())) {
-    e.preventDefault();
-    if (e.key.toLowerCase() === 'n') $('#open-notes').click();
-    else if (e.key.toLowerCase() === 't') $('#open-todo').click();
-    else $('#open-drawer').click();
   }
 });
 $('#search-box').addEventListener('submit', async (e) => {

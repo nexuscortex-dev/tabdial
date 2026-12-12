@@ -688,13 +688,13 @@
     "message": "Leggyakrabban látogatott oldalak hozzáadása"
   },
   "importFormatsHint": {
-    "message": "Az importálás elfogadja a Tabdial-fájlokat és a Speed Dial 2, a Group Speed Dial, a speed-dial.net és a Yet Another Speed Dial exportfájljait, továbbá a Toby JSON-exportját, az Infinity New Tab mentési fájlját és a böngésző által exportált könyvjelzőket (HTML-fájl)."
+    "message": "Az importálás támogatja a Tabdial-fájlokat, valamint a OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab exportjait és a böngésző könyvjelzőit (HTML)."
   },
   "guides": {
     "message": "Lépésenkénti útmutatók:"
   },
   "fvdPaste": {
-    "message": "Az FVD Speed Dialról vált? Illessze be az exportált szöveget"
+    "message": "FVD Speed Dialról vagy OneTabról váltasz? Illeszd be az exportált szöveget"
   },
   "pastedText": {
     "message": "Exportált szöveg beillesztése"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Folytatás"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 lap · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Rendezd a nyitott lapokat feladatkártyákba és AI-összefoglalókba"
+  },
+  "popupAiBrief": {
+    "message": "AI-összefoglaló"
   }
 }

@@ -1,12 +1,12 @@
 /* Tabdial 1.0 Living Workspace. Colors follow the page theme through light-dark(); body[data-tone] tunes glass. */
 :root {
   --ws-text: light-dark(#172033, #f4f7ff);
-  --ws-muted: light-dark(rgb(23 32 51 / .64), rgb(244 247 255 / .66));
-  --ws-faint: light-dark(rgb(23 32 51 / .44), rgb(244 247 255 / .42));
-  --ws-glass: light-dark(rgb(255 255 255 / .58), rgb(14 20 34 / .52));
-  --ws-glass-strong: light-dark(rgb(255 255 255 / .76), rgb(18 25 42 / .72));
-  --ws-line: light-dark(rgb(255 255 255 / .72), rgb(255 255 255 / .13));
-  --ws-line-soft: light-dark(rgb(23 32 51 / .09), rgb(255 255 255 / .09));
+  --ws-muted: light-dark(rgb(23 32 51 / .74), rgb(244 247 255 / .72));
+  --ws-faint: light-dark(rgb(23 32 51 / .54), rgb(244 247 255 / .48));
+  --ws-glass: light-dark(rgb(255 255 255 / .78), rgb(14 20 34 / .62));
+  --ws-glass-strong: light-dark(rgb(255 255 255 / .91), rgb(18 25 42 / .82));
+  --ws-line: light-dark(rgb(15 23 42 / .11), rgb(255 255 255 / .14));
+  --ws-line-soft: light-dark(rgb(15 23 42 / .09), rgb(255 255 255 / .10));
   --ws-shadow: 0 18px 54px light-dark(rgb(26 40 75 / .14), rgb(0 0 0 / .36));
   --ws-accent: light-dark(#4d6bfe, #93a7ff);
   --ws-accent-2: light-dark(#9a5cff, #c4a3ff);
@@ -15,8 +15,8 @@
   --ws-radius: 24px;
 }
 body[data-tone="dark"] {
-  --ws-glass: light-dark(rgb(255 255 255 / .48), rgb(7 11 22 / .58));
-  --ws-glass-strong: light-dark(rgb(255 255 255 / .68), rgb(9 14 27 / .78));
+  --ws-glass: light-dark(rgb(255 255 255 / .74), rgb(9 14 27 / .68));
+  --ws-glass-strong: light-dark(rgb(255 255 255 / .88), rgb(12 18 34 / .86));
   --ws-shadow: 0 18px 54px light-dark(rgb(0 0 0 / .18), rgb(0 0 0 / .48));
 }
 body[data-home-view="workspace"] .group-bar,
@@ -29,16 +29,24 @@ body[data-home-view="workspace"] #board,
 body[data-home-view="workspace"] #team-note { display: none !important; }
 body[data-home-view="workspace"] main {
   padding-top: clamp(4px, 1.6vh, 18px);
-  padding-bottom: 112px;
+  padding-bottom: 156px;
 }
 body[data-home-view="workspace"]:has(#stack-undo:not([hidden]), .tip:popover-open) main {
-  padding-bottom: 172px;
+  padding-bottom: 204px;
 }
-body[data-home-view="workspace"] .hero { margin-bottom: clamp(14px, 2.4vh, 22px); }
+html:has(body[data-home-view="workspace"]) { scroll-padding-bottom: 140px; }
+.stack-panel, .stack-note textarea, .stack-todo-add input, .brief-follow input { scroll-margin-bottom: 132px; }
+body[data-home-view="workspace"] .hero { margin-bottom: clamp(8px, 1.4vh, 14px); }
 body[data-home-view="workspace"] .clock { font-size: calc(clamp(44px, 6vw, 72px) * var(--fit, 1)); }
 body[data-home-view="workspace"] .date { margin-top: 6px; }
 body[data-home-view="workspace"] .search { margin-top: 14px; }
-body[data-home-view="workspace"] .live-tabs-bar { margin: 0 auto 18px; }
+body[data-home-view="workspace"] .live-tabs-bar { margin: 0 auto 10px; }
+body[data-home-view="workspace"] .live-tabs-card {
+  padding-block: 9px;
+  padding-inline: 15px 11px;
+  gap: 12px;
+  border-radius: 18px;
+}
 body[data-home-view="classic"] #workspace,
 body[data-home-view="classic"] #workspace-dock { display: none !important; }
 body.zen #workspace,
@@ -211,7 +219,7 @@ body[data-home-view="classic"] .live-tabs-bar {
   background: linear-gradient(150deg, var(--ws-glass-strong), var(--ws-glass));
   backdrop-filter: blur(22px) saturate(1.35);
   -webkit-backdrop-filter: blur(22px) saturate(1.35);
-  box-shadow: 0 12px 32px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .18);
+  box-shadow: 0 1px 2px light-dark(rgb(15 23 42 / .06), rgb(0 0 0 / .24)), 0 14px 36px light-dark(rgb(15 23 42 / .12), rgb(0 0 0 / .42)), inset 0 1px 0 light-dark(rgb(255 255 255 / .82), rgb(255 255 255 / .14));
   transition: opacity .2s ease, translate .2s ease, scale .2s ease, border-color .2s ease;
 }
 @starting-style { .stack-card { opacity: 0; translate: 0 14px; scale: .985; } }
@@ -318,8 +326,8 @@ body[data-home-view="classic"] .live-tabs-bar {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-block: 2px 14px;
+  gap: 7px;
+  margin-block: 0 12px;
 }
 .workspace-tools .btn.secondary {
   padding-block: 7px;
@@ -829,6 +837,14 @@ body[data-home-view="classic"] .live-tabs-bar {
   backdrop-filter: blur(22px) saturate(1.35);
   -webkit-backdrop-filter: blur(22px) saturate(1.35);
   box-shadow: var(--ws-shadow), inset 0 1px 0 rgb(255 255 255 / .2);
+  transition: opacity .2s ease, transform .2s ease;
+}
+body[data-home-view="workspace"]:has(.stack-panel) main {
+  padding-bottom: 24px;
+}
+body[data-home-view="workspace"]:has(.stack-panel) #workspace-dock {
+  position: static;
+  margin: 0 auto 28px;
 }
 .dock-item {
   position: relative;

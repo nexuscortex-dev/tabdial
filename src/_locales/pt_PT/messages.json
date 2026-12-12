@@ -688,13 +688,13 @@
     "message": "Adicionar os sites mais visitados"
   },
   "importFormatsHint": {
-    "message": "A importação aceita ficheiros do Tabdial e ficheiros de exportação do Speed Dial 2, Group Speed Dial, speed-dial.net e Yet Another Speed Dial, além da exportação JSON do Toby, do ficheiro de cópia do Infinity New Tab e dos marcadores que o seu navegador exporta (um ficheiro HTML)."
+    "message": "Aceita ficheiros do Tabdial e exportações do OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab e marcadores do navegador (HTML)."
   },
   "guides": {
     "message": "Guias passo a passo:"
   },
   "fvdPaste": {
-    "message": "Vem do FVD Speed Dial? Cole o texto exportado"
+    "message": "A mudar do FVD Speed Dial ou OneTab? Cole o texto exportado"
   },
   "pastedText": {
     "message": "Cole o texto exportado"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "Continuar"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 separadores · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "Transforme separadores abertos em cartões de tarefa e resumos de IA"
+  },
+  "popupAiBrief": {
+    "message": "Resumo de IA"
   }
 }

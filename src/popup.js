@@ -2,6 +2,8 @@ import { load, shortTitle, targetGroup } from './store.js';
 import { readOnly } from './team.js';
 import { dialsOf, sameUrl } from './merge.js';
 import { t, uiLanguage, direction } from './i18n.js';
+import { loadStacks } from './stacks.js';
+import { summarizePopupWorkspace, launchWorkspaceIntent } from './popup-workspace.js';
 
 // Toolbar button: a small form for the page's title, group, folder and thumbnail. The service worker does the adding
 // (background.js), then this popup says so for a moment before closing. On a page a dial can't point to, it says so
@@ -102,11 +104,65 @@ async function saveTab() {
     return;
   }
   $('#title').hidden = true;
+  wsCard.hidden = true;
+  wsDivider.hidden = true;
   form.hidden = true;
   $('#added').textContent = t(known ? 'popupUpdated' : 'popupAdded', groupName(group));
   $('#added').hidden = false;
   setTimeout(() => window.close(), 1200);
 }
+
+// The Living Workspace shortcut on top. It only reads the `tabs` permission (a popup can't ask for it: the browser closes
+// the popup first) and never blocks the form below: any failure leaves the card out.
+const wsCard = $('#ws-card');
+const wsDivider = $('#ws-divider');
+const show = (sel, on = true) => { $(sel).hidden = !on; };
+
+async function initWorkspaceCard() {
+  const hasTabs = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
+  const [windowTabs, { stacks }] = hasTabs
+    ? await Promise.all([chrome.tabs.query({ currentWindow: true }).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
+    : [[], { stacks: [] }];
+  const { mode, count, mb } = summarizePopupWorkspace({ hasTabs, windowTabs, stacks });
+  $('#ws-title').textContent = t('viewWorkspace');
+  if (mode === 'ready') {
+    $('#ws-badge').textContent = t('popupWorkspaceMeta', String(count), `~${mb}`);
+    $('#ws-organize-reclaim').textContent = t('organizeAndReclaim');
+    $('#ws-organize').textContent = t('organizeOnly');
+    $('#ws-brief').textContent = `✦ ${t('popupAiBrief')}`;
+  } else {
+    $('#ws-sub').textContent = t('popupWorkspaceHint');
+    $('#ws-setup').textContent = t('workspaceGuideAction');
+    $('#ws-open').textContent = t('viewWorkspace');
+  }
+  show('#ws-badge', mode === 'ready');
+  show('#ws-sub', mode !== 'ready');
+  show('#ws-organize-reclaim', mode === 'ready');
+  show('#ws-sub-actions', mode === 'ready');
+  show('#ws-setup', mode === 'setup');
+  show('#ws-open', mode === 'empty');
+  const windowId = Number.isInteger(tab?.windowId) ? tab.windowId : null;
+  const wire = (sel, action) => $(sel).addEventListener('click', async () => {
+    const buttons = wsCard.querySelectorAll('button');
+    for (const button of buttons) button.disabled = true; // one click, one launch
+    try {
+      await launchWorkspaceIntent(action, { windowId });
+    } catch {
+      for (const button of buttons) button.disabled = false;
+      return;
+    }
+    window.close();
+  });
+  wire('#ws-organize-reclaim', 'organize_reclaim');
+  wire('#ws-organize', 'organize');
+  wire('#ws-brief', 'brief');
+  wire('#ws-setup', 'organize');
+  wire('#ws-open', 'open');
+  wsCard.hidden = false;
+  wsDivider.hidden = false;
+}
+
+await initWorkspaceCard().catch(() => { wsCard.hidden = true; wsDivider.hidden = true; });
 
 if (!/^https?:/.test(tab?.url)) {
   $('#cant-add').textContent = t('popupCantAdd');

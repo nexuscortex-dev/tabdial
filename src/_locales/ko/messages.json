@@ -688,13 +688,13 @@
     "message": "자주 방문하는 사이트 추가"
   },
   "importFormatsHint": {
-    "message": "Tabdial 파일과 Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial의 내보내기 파일, Toby의 JSON 내보내기, Infinity New Tab 백업 파일, 브라우저에서 내보낸 북마크(HTML 파일)를 가져올 수 있습니다."
+    "message": "Tabdial 파일과 OneTab(.txt), Session Buddy(JSON), Toby(JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab 및 브라우저 북마크(HTML)를 가져올 수 있습니다."
   },
   "guides": {
     "message": "단계별 안내:"
   },
   "fvdPaste": {
-    "message": "FVD Speed Dial에서 옮기시나요? 내보낸 텍스트를 붙여넣으세요"
+    "message": "FVD Speed Dial 또는 OneTab에서 옮기시나요? 내보낸 텍스트 붙여넣기"
   },
   "pastedText": {
     "message": "내보낸 텍스트 붙여넣기"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "계속"
+  },
+  "popupWorkspaceMeta": {
+    "message": "탭 $1개 · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "열린 탭을 작업 카드와 AI 브리프로 정리"
+  },
+  "popupAiBrief": {
+    "message": "AI 브리프"
   }
 }

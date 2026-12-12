@@ -688,13 +688,13 @@
     "message": "เพิ่มเว็บไซต์ที่เข้าบ่อยที่สุด"
   },
   "importFormatsHint": {
-    "message": "นำเข้าได้ทั้งไฟล์ Tabdial และไฟล์ส่งออกจาก Speed Dial 2, Group Speed Dial, speed-dial.net และ Yet Another Speed Dial รวมถึงไฟล์ JSON ที่ส่งออกจาก Toby ไฟล์สำรองของ Infinity New Tab และบุ๊กมาร์กที่เบราว์เซอร์ส่งออก (ไฟล์ HTML)"
+    "message": "รองรับการนำเข้าไฟล์ Tabdial และไฟล์ส่งออกจาก OneTab (.txt), Session Buddy (JSON), Toby (JSON), Speed Dial 2, Group Speed Dial, speed-dial.net, Yet Another Speed Dial, Infinity New Tab และบุ๊กมาร์กเบราว์เซอร์ (HTML)"
   },
   "guides": {
     "message": "คู่มือทีละขั้นตอน:"
   },
   "fvdPaste": {
-    "message": "ย้ายมาจาก FVD Speed Dial ใช่ไหม วางข้อความที่ส่งออกมา"
+    "message": "ย้ายมาจาก FVD Speed Dial หรือ OneTab? วางข้อความที่ส่งออก"
   },
   "pastedText": {
     "message": "วางข้อความที่ส่งออกมา"
@@ -2528,5 +2528,14 @@
   },
   "aiClusterContinue": {
     "message": "ดำเนินการต่อ"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 แท็บ · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "จัดแท็บที่เปิดอยู่เป็นการ์ดงานและสรุปด้วย AI"
+  },
+  "popupAiBrief": {
+    "message": "สรุปด้วย AI"
   }
 }

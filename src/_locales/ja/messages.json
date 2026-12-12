@@ -748,7 +748,7 @@
     "message": "よく見るサイトを追加"
   },
   "importFormatsHint": {
-    "message": "インポートできるのは、Tabdial のファイルと、Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial のエクスポートファイル、Toby の JSON エクスポート、Infinity New Tab のバックアップファイル、およびブラウザがエクスポートするブックマーク（HTML ファイル）です。",
+    "message": "Tabdial ファイルに加え、OneTab（.txt）、Session Buddy（JSON）、Toby（JSON）、Speed Dial 2、Group Speed Dial、speed-dial.net、Yet Another Speed Dial、Infinity New Tab、およびブラウザのブックマーク（HTML）を取り込めます。",
     "description": "Keep the product names as they are."
   },
   "guides": {
@@ -756,7 +756,7 @@
     "description": "Followed by links named Speed Dial 2 and FVD Speed Dial."
   },
   "fvdPaste": {
-    "message": "FVD Speed Dial から乗り換えますか？エクスポートしたテキストを貼り付けてください"
+    "message": "FVD Speed Dial や OneTab から移行？エクスポートしたテキストを貼り付け"
   },
   "pastedText": {
     "message": "エクスポートしたテキストを貼り付け"
@@ -2597,5 +2597,14 @@
   },
   "aiClusterContinue": {
     "message": "続行"
+  },
+  "popupWorkspaceMeta": {
+    "message": "$1 タブ · $2 MB"
+  },
+  "popupWorkspaceHint": {
+    "message": "開いているタブをタスクカードと AI 要約に整理"
+  },
+  "popupAiBrief": {
+    "message": "AI 要約"
   }
 }
