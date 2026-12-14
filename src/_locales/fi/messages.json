@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Välilehdet"
   },
-  "tabsAllow": {
-    "message": "Katso tässä selaimessa avoinna olevat ja äskettäin suljetut välilehdet, jotta voit siirtyä niihin tai lisätä ne dialeiksi. Tabdial lukee niitä vain tällä tietokoneella; niitä ei lähetetä minnekään."
-  },
-  "tabsOff": {
-    "message": "Lopeta välilehtien lukeminen"
-  },
   "tabsSaveWindow": {
     "message": "Tallenna tämän ikkunan välilehdet ryhmänä"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Vain esikatselu — avaa Pro tallentaaksesi pysyvästi."
   },
-  "tabsSessionAllowHint": {
-    "message": "Luvan jälkeen voit myös tallentaa ja avata välilehti-istuntoja täällä."
-  },
   "whatsNewTip": {
     "message": "Uudet Living Workspace -tehtäväkortit ja AI-tiivistelmät — klassinen pikavalintasi pysyy ennallaan."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Pikakasa"
   },
-  "liveTabsIntro": {
-    "message": "✦ Järjestä avoimet välilehdet eläviksi tehtäväkorteiksi sekunnissa"
-  },
   "liveTabsCount": {
     "message": "$1 avointa välilehteä valmiina järjestettäväksi tehtäväkorteiksi"
-  },
-  "liveTabsTry": {
-    "message": "Kokeile nyt"
   },
   "collapseTabs": {
     "message": "Järjestä korteiksi"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "Tekoälytiivistelmä"
+  },
+  "organizeAllWindows": {
+    "message": "Kaikki ikkunat ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 välilehteä · $2 ikkunaa"
+  },
+  "workspaceOpenTabs": {
+    "message": "Avoimet välilehdet ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Vedä välilehti tehtäväkortille"
+  },
+  "workspaceDropToAdd": {
+    "message": "Pudota lisätäksesi"
+  },
+  "tabsCurrentWindow": {
+    "message": "Nykyinen ikkuna"
+  },
+  "tabsOtherWindow": {
+    "message": "Ikkuna $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Suljettu ikkuna ($1 välilehteä)"
+  },
+  "snapshotsTitle": {
+    "message": "Automaattiset tilannekuvat"
+  },
+  "snapshotsHint": {
+    "message": "Tallennetaan paikallisesti välilehtien muuttuessa ikkunoiden palauttamiseksi."
+  },
+  "snapshotsRestore": {
+    "message": "Palauta"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ikkunaa · $2 välilehteä"
+  },
+  "snapshotsRestored": {
+    "message": "Palautettiin $1 välilehteä"
+  },
+  "fetchSiteMeta": {
+    "message": "Hae otsikko ja kuvake"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Haetaan…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Otsikko ja kuvake päivitetty"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Tälle osoitteelle ei löytynyt otsikkoa tai kuvaketta"
+  },
+  "searchSourceStack": {
+    "message": "Tehtäväkortti"
+  },
+  "scopeThisWindow": {
+    "message": "Tämä ikkuna ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Järjestelyalue"
+  },
+  "organizeThisWindow": {
+    "message": "Järjestä ikkuna"
+  },
+  "aiClusterOptions": {
+    "message": "Tekoälyryhmittelyn asetukset"
+  },
+  "permissionsTab": {
+    "message": "Käyttöoikeudet"
+  },
+  "permissionsIntro": {
+    "message": "Kaikki Tabdialin aktiiviset selaimen käyttöoikeudet reaaliajassa. Välilehtityökalut pysyvät paikallisina; sivujen luku on oletuksena pois päältä."
+  },
+  "permGroupCore": {
+    "message": "Sisäänrakennettu (vain paikallinen)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Avoimet välilehdet, ryhmät ja äskettäin suljetut"
+  },
+  "permCoreTabsDesc": {
+    "message": "Mahdollistaa työtilan, useat ikkunat, paikalliset tilannekuvat ja palautuksen. Ei koskaan poistu selaimesta."
+  },
+  "permIncludedBadge": {
+    "message": "Vain paikallinen"
+  },
+  "permGroupOptional": {
+    "message": "Valinnaiset ominaisuudet"
+  },
+  "permBookmarksDesc": {
+    "message": "Selaa ja hae kirjanmerkkejä sivupaneelissa tai tuo kansio."
+  },
+  "permHistoryDesc": {
+    "message": "Hae selaushistoriaa sivupaneelissa ja osoiterivin z-pikahaulla."
+  },
+  "permManagementDesc": {
+    "message": "Tarkastele ja kytke asennettuja laajennuksia sivupaneelista."
+  },
+  "permNotificationsTitle": {
+    "message": "Tehtävämuistutukset"
+  },
+  "permNotificationsDesc": {
+    "message": "Näytä työpöytäilmoitus, kun tehtävän määräaika koittaa."
+  },
+  "permGroupWeb": {
+    "message": "Verkkosivujen sisällön luku (pois päältä oletuksena)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Muista sivujen lukooikeus tekoälytiivistelmille (ohita toistuvat kyselyt)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Oletuksena tiivistelmät pyytävät vain kortin sivustot ja poistavat oikeuden heti. Peruutettavissa milloin tahansa."
+  },
+  "permSitesHeading": {
+    "message": "Aktiiviset yksittäisten sivustojen oikeudet"
+  },
+  "permSitesEmpty": {
+    "message": "Ei yhtään — Tabdialilla ei ole pysyvää pääsyä mihinkään sivustoon."
+  },
+  "permRevoke": {
+    "message": "Peruuta"
+  },
+  "permManageBriefAccess": {
+    "message": "Hallitse tiivistelmien oikeuksia"
   }
 }

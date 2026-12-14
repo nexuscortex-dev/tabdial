@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Thẻ"
   },
-  "tabsAllow": {
-    "message": "Xem các thẻ đang mở trong trình duyệt này và các thẻ đã đóng gần đây để chuyển tới hoặc thêm làm dial. Tabdial chỉ đọc trên máy tính này; chúng không được gửi đi đâu."
-  },
-  "tabsOff": {
-    "message": "Dừng đọc thẻ"
-  },
   "tabsSaveWindow": {
     "message": "Lưu các thẻ của cửa sổ này thành nhóm"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Chỉ xem trước trực tiếp — mở khóa Pro để lưu vĩnh viễn."
   },
-  "tabsSessionAllowHint": {
-    "message": "Sau khi cấp quyền, bạn cũng có thể lưu và mở lại các phiên tab tại đây."
-  },
   "whatsNewTip": {
     "message": "Thẻ tác vụ Living Workspace & tóm tắt AI mới — bảng quay số cổ điển của bạn vẫn nguyên vẹn."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Lưu nhanh"
   },
-  "liveTabsIntro": {
-    "message": "✦ Gom các tab đang mở thành thẻ công việc sống động trong 1 giây"
-  },
   "liveTabsCount": {
     "message": "$1 tab đang mở sẵn sàng gom thành thẻ công việc"
-  },
-  "liveTabsTry": {
-    "message": "Dùng thử ngay"
   },
   "collapseTabs": {
     "message": "Gom thành thẻ"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "Tóm tắt AI"
+  },
+  "organizeAllWindows": {
+    "message": "Tất cả cửa sổ ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 thẻ · $2 cửa sổ"
+  },
+  "workspaceOpenTabs": {
+    "message": "Thẻ đang mở ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Kéo tab bất kỳ vào thẻ tác vụ"
+  },
+  "workspaceDropToAdd": {
+    "message": "Thả để thêm vào thẻ"
+  },
+  "tabsCurrentWindow": {
+    "message": "Cửa sổ hiện tại"
+  },
+  "tabsOtherWindow": {
+    "message": "Cửa sổ $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Cửa sổ đã đóng ($1 thẻ)"
+  },
+  "snapshotsTitle": {
+    "message": "Ảnh chụp tự động"
+  },
+  "snapshotsHint": {
+    "message": "Tự động lưu cục bộ khi thẻ thay đổi để khôi phục cửa sổ sau sự cố."
+  },
+  "snapshotsRestore": {
+    "message": "Khôi phục"
+  },
+  "snapshotsMeta": {
+    "message": "$1 cửa sổ · $2 thẻ"
+  },
+  "snapshotsRestored": {
+    "message": "Đã khôi phục $1 thẻ"
+  },
+  "fetchSiteMeta": {
+    "message": "Lấy tiêu đề & biểu tượng"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Đang lấy…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Đã cập nhật tiêu đề và biểu tượng"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Không tìm thấy tiêu đề hoặc biểu tượng cho địa chỉ này"
+  },
+  "searchSourceStack": {
+    "message": "Thẻ tác vụ"
+  },
+  "scopeThisWindow": {
+    "message": "Cửa sổ này ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Phạm vi sắp xếp"
+  },
+  "organizeThisWindow": {
+    "message": "Sắp xếp cửa sổ"
+  },
+  "aiClusterOptions": {
+    "message": "Tùy chọn nhóm bằng AI"
+  },
+  "permissionsTab": {
+    "message": "Quyền"
+  },
+  "permissionsIntro": {
+    "message": "Xem trực tiếp mọi quyền trình duyệt mà Tabdial đang có. Quản lý tab chạy cục bộ; đọc nội dung trang web mặc định tắt."
+  },
+  "permGroupCore": {
+    "message": "Tích hợp sẵn (chỉ cục bộ)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Tab đang mở, nhóm tab & mới đóng"
+  },
+  "permCoreTabsDesc": {
+    "message": "Dùng cho không gian làm việc, nhiều cửa sổ, ảnh chụp nhanh cục bộ và khôi phục cửa sổ. Không rời khỏi trình duyệt."
+  },
+  "permIncludedBadge": {
+    "message": "Chỉ cục bộ"
+  },
+  "permGroupOptional": {
+    "message": "Tính năng tùy chọn"
+  },
+  "permBookmarksDesc": {
+    "message": "Duyệt và tìm dấu trang trong ngăn kéo hoặc nhập theo thư mục."
+  },
+  "permHistoryDesc": {
+    "message": "Tìm lịch sử gần đây trong ngăn kéo và phím tắt z trên thanh địa chỉ."
+  },
+  "permManagementDesc": {
+    "message": "Xem và bật/tắt tiện ích đã cài ngay trong ngăn kéo."
+  },
+  "permNotificationsTitle": {
+    "message": "Nhắc việc cần làm"
+  },
+  "permNotificationsDesc": {
+    "message": "Hiển thị thông báo khi công việc đến hạn."
+  },
+  "permGroupWeb": {
+    "message": "Đọc nội dung trang web (mặc định tắt)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Ghi nhớ quyền đọc trang cho tóm tắt AI (không hỏi lại mỗi lần)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Mặc định chỉ xin quyền tạm cho các trang trong thẻ rồi thu hồi ngay. Bật để bỏ qua hộp thoại; thu hồi bất cứ lúc nào."
+  },
+  "permSitesHeading": {
+    "message": "Quyền từng trang web đang giữ"
+  },
+  "permSitesEmpty": {
+    "message": "Không có — Tabdial không giữ quyền truy cập lâu dài tới bất kỳ trang web nào."
+  },
+  "permRevoke": {
+    "message": "Thu hồi"
+  },
+  "permManageBriefAccess": {
+    "message": "Quản lý quyền tóm tắt"
   }
 }

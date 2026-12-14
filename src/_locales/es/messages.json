@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "Pestañas"
   },
-  "tabsAllow": {
-    "message": "Ve las pestañas abiertas en este navegador y las cerradas recientemente, para cambiar a una o añadirla como dial. Tabdial las lee solo en este ordenador; no se envían a ninguna parte."
-  },
-  "tabsOff": {
-    "message": "Dejar de leer pestañas"
-  },
   "tabsSaveWindow": {
     "message": "Guardar las pestañas de esta ventana como grupo"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "Solo vista previa en vivo — desbloquea Pro para guardar los cambios."
   },
-  "tabsSessionAllowHint": {
-    "message": "Al conceder permiso, también podrás guardar y reabrir sesiones de pestañas aquí."
-  },
   "whatsNewTip": {
     "message": "Nuevas tarjetas Living Workspace y resúmenes IA — tu marcación rápida clásica sigue intacta."
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "Reserva rápida"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organiza tus pestañas abiertas en tarjetas de tareas vivas en 1 segundo"
-  },
   "liveTabsCount": {
     "message": "$1 pestañas abiertas listas para organizar en tarjetas de tareas"
-  },
-  "liveTabsTry": {
-    "message": "Pruébalo ahora"
   },
   "collapseTabs": {
     "message": "Organizar en tarjetas"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "Resumen IA"
+  },
+  "organizeAllWindows": {
+    "message": "Todas las ventanas ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 pestañas · $2 ventanas"
+  },
+  "workspaceOpenTabs": {
+    "message": "Pestañas abiertas ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Arrastra cualquier pestaña a una tarjeta"
+  },
+  "workspaceDropToAdd": {
+    "message": "Suelta para añadir"
+  },
+  "tabsCurrentWindow": {
+    "message": "Ventana actual"
+  },
+  "tabsOtherWindow": {
+    "message": "Ventana $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Ventana cerrada ($1 pestañas)"
+  },
+  "snapshotsTitle": {
+    "message": "Instantáneas automáticas"
+  },
+  "snapshotsHint": {
+    "message": "Se guardan localmente al cambiar tus pestañas para recuperar ventanas tras un cierre."
+  },
+  "snapshotsRestore": {
+    "message": "Restaurar"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ventanas · $2 pestañas"
+  },
+  "snapshotsRestored": {
+    "message": "$1 pestañas restauradas"
+  },
+  "fetchSiteMeta": {
+    "message": "Obtener título e icono"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Obteniendo…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Título e icono actualizados"
+  },
+  "fetchSiteMetaNone": {
+    "message": "No se encontró título ni icono para esta dirección"
+  },
+  "searchSourceStack": {
+    "message": "Tarjeta"
+  },
+  "scopeThisWindow": {
+    "message": "Esta ventana ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Alcance de organización"
+  },
+  "organizeThisWindow": {
+    "message": "Organizar ventana"
+  },
+  "aiClusterOptions": {
+    "message": "Opciones de agrupación IA"
+  },
+  "permissionsTab": {
+    "message": "Permisos"
+  },
+  "permissionsIntro": {
+    "message": "Todo a lo que Tabdial tiene acceso en tiempo real. Las funciones de pestañas son locales; leer páginas web está desactivado por defecto."
+  },
+  "permGroupCore": {
+    "message": "Integrado (solo local)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Pestañas abiertas, grupos y cerradas recientemente"
+  },
+  "permCoreTabsDesc": {
+    "message": "Impulsa el espacio de trabajo, múltiples ventanas, instantáneas locales y restauración. Nunca sale de tu navegador."
+  },
+  "permIncludedBadge": {
+    "message": "Solo local"
+  },
+  "permGroupOptional": {
+    "message": "Funciones opcionales"
+  },
+  "permBookmarksDesc": {
+    "message": "Explorar y buscar marcadores en el panel lateral o importar una carpeta."
+  },
+  "permHistoryDesc": {
+    "message": "Buscar en el historial reciente desde el panel y con el atajo z."
+  },
+  "permManagementDesc": {
+    "message": "Ver y activar o desactivar extensiones desde el panel lateral."
+  },
+  "permNotificationsTitle": {
+    "message": "Recordatorios de tareas"
+  },
+  "permNotificationsDesc": {
+    "message": "Mostrar notificaciones de escritorio al vencer una tarea."
+  },
+  "permGroupWeb": {
+    "message": "Lectura de contenido web (desactivada por defecto)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Recordar acceso a páginas para resúmenes IA (evitar avisos repetidos)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Por defecto, los resúmenes IA solo piden los sitios de la tarjeta y revocan el permiso al instante. Revocable en cualquier momento."
+  },
+  "permSitesHeading": {
+    "message": "Accesos activos a sitios concretos"
+  },
+  "permSitesEmpty": {
+    "message": "Ninguno — Tabdial no mantiene acceso permanente a ningún sitio web."
+  },
+  "permRevoke": {
+    "message": "Revocar"
+  },
+  "permManageBriefAccess": {
+    "message": "Gestionar permisos de resúmenes"
   }
 }

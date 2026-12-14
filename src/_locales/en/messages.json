@@ -1918,14 +1918,6 @@
     "message": "Tabs",
     "description": "Name of the drawer tab that lists open and recently closed browser tabs."
   },
-  "tabsAllow": {
-    "message": "See the tabs open in this browser and the ones closed recently, to switch to one or add it as a dial. Tabdial reads them only on this computer; they are never sent anywhere.",
-    "description": "Drawer, before the user allows reading tabs (the browser then asks too)."
-  },
-  "tabsOff": {
-    "message": "Stop reading tabs",
-    "description": "Button that revokes the tabs and sessions permissions."
-  },
   "tabsSaveWindow": {
     "message": "Save this window's tabs as a group",
     "description": "Button in the Tabs drawer tab."
@@ -2418,9 +2410,6 @@
   "previewOnlyHint": {
     "message": "Live preview only — unlock Pro to save permanently."
   },
-  "tabsSessionAllowHint": {
-    "message": "Once allowed, you can also save and reopen tab sessions here."
-  },
   "whatsNewTip": {
     "message": "New Living Workspace task cards & multi-page AI briefs — your classic speed dial stays untouched."
   },
@@ -2517,14 +2506,8 @@
   "quickStash": {
     "message": "Quick stash"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organize open tabs into living task cards in 1 second"
-  },
   "liveTabsCount": {
     "message": "$1 open tabs ready to organize into task cards"
-  },
-  "liveTabsTry": {
-    "message": "Try it now"
   },
   "collapseTabs": {
     "message": "Organize into cards"
@@ -2867,5 +2850,128 @@
   },
   "popupAiBrief": {
     "message": "AI brief"
+  },
+  "organizeAllWindows": {
+    "message": "All windows ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 tabs · $2 windows"
+  },
+  "workspaceOpenTabs": {
+    "message": "Open tabs ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Drag any tab onto a task card"
+  },
+  "workspaceDropToAdd": {
+    "message": "Drop onto a card to add"
+  },
+  "tabsCurrentWindow": {
+    "message": "Current window"
+  },
+  "tabsOtherWindow": {
+    "message": "Window $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Closed window ($1 tabs)"
+  },
+  "snapshotsTitle": {
+    "message": "Auto-snapshots"
+  },
+  "snapshotsHint": {
+    "message": "Saved locally whenever your tabs change — recover windows after a crash or accidental close."
+  },
+  "snapshotsRestore": {
+    "message": "Restore"
+  },
+  "snapshotsMeta": {
+    "message": "$1 windows · $2 tabs"
+  },
+  "snapshotsRestored": {
+    "message": "Restored $1 tabs"
+  },
+  "fetchSiteMeta": {
+    "message": "Fetch title & icon"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Fetching…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Title and icon updated"
+  },
+  "fetchSiteMetaNone": {
+    "message": "No title or icon found for this address"
+  },
+  "searchSourceStack": {
+    "message": "Task card"
+  },
+  "scopeThisWindow": {
+    "message": "This window ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Organize scope"
+  },
+  "organizeThisWindow": {
+    "message": "Organize window"
+  },
+  "aiClusterOptions": {
+    "message": "AI grouping options"
+  },
+  "permissionsTab": {
+    "message": "Permissions"
+  },
+  "permissionsIntro": {
+    "message": "Everything Tabdial can access, live from your browser. Core tab tools stay local; website reading stays off by default."
+  },
+  "permGroupCore": {
+    "message": "Built-in (local only)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Open tabs, tab groups & recently closed"
+  },
+  "permCoreTabsDesc": {
+    "message": "Powers Living Workspace, multi-window organize, toolbar memory count, local snapshots and window restore. Never leaves your browser."
+  },
+  "permIncludedBadge": {
+    "message": "Local only"
+  },
+  "permGroupOptional": {
+    "message": "Optional features"
+  },
+  "permBookmarksDesc": {
+    "message": "Browse and search bookmarks in the drawer, or import a folder."
+  },
+  "permHistoryDesc": {
+    "message": "Search recent history in the drawer and address bar Jump (z)."
+  },
+  "permManagementDesc": {
+    "message": "View and toggle your installed extensions from the drawer."
+  },
+  "permNotificationsTitle": {
+    "message": "To-do reminders"
+  },
+  "permNotificationsDesc": {
+    "message": "Show desktop notifications when a to-do is due."
+  },
+  "permGroupWeb": {
+    "message": "Website content access (off by default)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Remember page access for AI briefs (skip repeat prompts)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "By default, AI briefs ask only for the card's sites and release access right away. Turn this on to skip browser prompts; revoke anytime."
+  },
+  "permSitesHeading": {
+    "message": "Active single-site access"
+  },
+  "permSitesEmpty": {
+    "message": "None — Tabdial holds no permanent access to any website."
+  },
+  "permRevoke": {
+    "message": "Revoke"
+  },
+  "permManageBriefAccess": {
+    "message": "Manage brief permissions"
   }
 }

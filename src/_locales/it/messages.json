@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "Schede"
   },
-  "tabsAllow": {
-    "message": "Vedi le schede aperte in questo browser e quelle chiuse di recente, per passarci o aggiungerle come dial. Tabdial le legge solo su questo computer; non vengono inviate da nessuna parte."
-  },
-  "tabsOff": {
-    "message": "Smetti di leggere le schede"
-  },
   "tabsSaveWindow": {
     "message": "Salva le schede di questa finestra come gruppo"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "Solo anteprima dal vivo — sblocca Pro per salvare in modo permanente."
   },
-  "tabsSessionAllowHint": {
-    "message": "Dopo l’autorizzazione, puoi anche salvare e riaprire sessioni di schede qui."
-  },
   "whatsNewTip": {
     "message": "Nuove schede Living Workspace e briefing IA — la tua selezione rapida classica resta intatta."
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "Raccolta rapida"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organizza le schede aperte in schede attività vive in 1 secondo"
-  },
   "liveTabsCount": {
     "message": "$1 schede aperte pronte da organizzare in schede attività"
-  },
-  "liveTabsTry": {
-    "message": "Provalo ora"
   },
   "collapseTabs": {
     "message": "Organizza in schede"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "Riepilogo IA"
+  },
+  "organizeAllWindows": {
+    "message": "Tutte le finestre ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 schede · $2 finestre"
+  },
+  "workspaceOpenTabs": {
+    "message": "Schede aperte ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Trascina una scheda su una scheda attività per aggiungerla"
+  },
+  "workspaceDropToAdd": {
+    "message": "Rilascia per aggiungere"
+  },
+  "tabsCurrentWindow": {
+    "message": "Finestra corrente"
+  },
+  "tabsOtherWindow": {
+    "message": "Finestra $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Finestra chiusa ($1 schede)"
+  },
+  "snapshotsTitle": {
+    "message": "Istantanee automatiche"
+  },
+  "snapshotsHint": {
+    "message": "Salvate localmente a ogni cambio di scheda per recuperare finestre chiuse."
+  },
+  "snapshotsRestore": {
+    "message": "Ripristina"
+  },
+  "snapshotsMeta": {
+    "message": "$1 finestre · $2 schede"
+  },
+  "snapshotsRestored": {
+    "message": "$1 schede ripristinate"
+  },
+  "fetchSiteMeta": {
+    "message": "Recupera titolo e icona"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Recupero…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titolo e icona aggiornati"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Nessun titolo o icona trovati per questo indirizzo"
+  },
+  "searchSourceStack": {
+    "message": "Scheda attività"
+  },
+  "scopeThisWindow": {
+    "message": "Questa finestra ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Ambito di organizzazione"
+  },
+  "organizeThisWindow": {
+    "message": "Organizza finestra"
+  },
+  "aiClusterOptions": {
+    "message": "Opzioni di raggruppamento IA"
+  },
+  "permissionsTab": {
+    "message": "Permessi"
+  },
+  "permissionsIntro": {
+    "message": "Tutto ciò a cui Tabdial accede in tempo reale. La gestione schede resta locale; la lettura delle pagine è disattivata per impostazione predefinita."
+  },
+  "permGroupCore": {
+    "message": "Integrato (solo locale)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Schede aperte, gruppi e chiuse di recente"
+  },
+  "permCoreTabsDesc": {
+    "message": "Alimenta spazio di lavoro, finestre multiple, istantanee locali e ripristino. Non lascia mai il browser."
+  },
+  "permIncludedBadge": {
+    "message": "Solo locale"
+  },
+  "permGroupOptional": {
+    "message": "Funzioni facoltative"
+  },
+  "permBookmarksDesc": {
+    "message": "Elenca e importa le cartelle dei segnalibri dal pannello."
+  },
+  "permHistoryDesc": {
+    "message": "Mostra la cronologia recente nel pannello e la cerca con z."
+  },
+  "permManagementDesc": {
+    "message": "Attiva o disattiva altre estensioni dal pannello."
+  },
+  "permNotificationsTitle": {
+    "message": "Promemoria attività"
+  },
+  "permNotificationsDesc": {
+    "message": "Mostra notifiche desktop alla scadenza di un’attività."
+  },
+  "permGroupWeb": {
+    "message": "Lettura contenuti web (disattivata per impostazione predefinita)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Ricorda l’accesso alle pagine per i riassunti IA (evita richieste ripetute)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Evita richieste ripetute di permesso sui siti per le sintesi IA (disattivato per impostazione predefinita)."
+  },
+  "permSitesHeading": {
+    "message": "Accessi attivi a singoli siti"
+  },
+  "permSitesEmpty": {
+    "message": "Nessuno — Tabdial non mantiene alcun accesso permanente ai siti web."
+  },
+  "permRevoke": {
+    "message": "Revoca"
+  },
+  "permManageBriefAccess": {
+    "message": "Gestisci permessi dei riassunti"
   }
 }

@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "Karty"
   },
-  "tabsAllow": {
-    "message": "Zobraziť karty otvorené v tomto prehliadači a nedávno zatvorené karty, aby ste na ne mohli prejsť alebo ich pridať ako dialy. Tabdial ich číta len v tomto počítači; nikam sa neodosielajú."
-  },
-  "tabsOff": {
-    "message": "Prestať čítať karty"
-  },
   "tabsSaveWindow": {
     "message": "Uložiť karty tohto okna ako skupinu"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Iba živý náhľad — na trvalé uloženie odomknite Pro."
   },
-  "tabsSessionAllowHint": {
-    "message": "Po povolení tu môžete aj ukladať a znova otvárať relácie kariet."
-  },
   "whatsNewTip": {
     "message": "Nové karty Living Workspace a AI súhrny — váš klasický rýchly prístup zostáva bez zmeny."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Rýchla odkladačka"
   },
-  "liveTabsIntro": {
-    "message": "✦ Usporiadajte otvorené karty do živých kariet úloh za 1 sekundu"
-  },
   "liveTabsCount": {
     "message": "$1 otvorených kariet pripravených na usporiadanie do kariet úloh"
-  },
-  "liveTabsTry": {
-    "message": "Vyskúšať"
   },
   "collapseTabs": {
     "message": "Usporiadať do kariet"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "AI prehľad"
+  },
+  "organizeAllWindows": {
+    "message": "Všetky okná ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 kariet · $2 okien"
+  },
+  "workspaceOpenTabs": {
+    "message": "Otvorené karty ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Presuňte kartu na kartu úlohy"
+  },
+  "workspaceDropToAdd": {
+    "message": "Pustite pre pridanie"
+  },
+  "tabsCurrentWindow": {
+    "message": "Aktuálne okno"
+  },
+  "tabsOtherWindow": {
+    "message": "Okno $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Zatvorené okno ($1 kariet)"
+  },
+  "snapshotsTitle": {
+    "message": "Automatické snímky"
+  },
+  "snapshotsHint": {
+    "message": "Ukladajú sa lokálne pri zmene kariet na obnovenie okien po páde."
+  },
+  "snapshotsRestore": {
+    "message": "Obnoviť"
+  },
+  "snapshotsMeta": {
+    "message": "$1 okien · $2 kariet"
+  },
+  "snapshotsRestored": {
+    "message": "Obnovených kariet: $1"
+  },
+  "fetchSiteMeta": {
+    "message": "Načítať názov a ikonu"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Načítava sa…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Názov a ikona boli aktualizované"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Pre túto adresu sa nenašiel názov ani ikona"
+  },
+  "searchSourceStack": {
+    "message": "Karta úlohy"
+  },
+  "scopeThisWindow": {
+    "message": "Toto okno ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Rozsah usporiadania"
+  },
+  "organizeThisWindow": {
+    "message": "Usporiadať okno"
+  },
+  "aiClusterOptions": {
+    "message": "Možnosti AI zoskupovania"
+  },
+  "permissionsTab": {
+    "message": "Povolenia"
+  },
+  "permissionsIntro": {
+    "message": "Prehľad všetkých aktívnych povolení Tabdial priamo z prehliadača. Správa kariet ostáva lokálna; čítanie stránok je predvolene vypnuté."
+  },
+  "permGroupCore": {
+    "message": "Vstavané (len lokálne)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Otvorené karty, skupiny a nedávno zatvorené"
+  },
+  "permCoreTabsDesc": {
+    "message": "Pre pracovnú plochu, viac okien, lokálne snímky a obnovu okien. Nikdy neopúšťa prehliadač."
+  },
+  "permIncludedBadge": {
+    "message": "Len lokálne"
+  },
+  "permGroupOptional": {
+    "message": "Voliteľné funkcie"
+  },
+  "permBookmarksDesc": {
+    "message": "Prehliadajte a hľadajte záložky v paneli alebo importujte priečinok."
+  },
+  "permHistoryDesc": {
+    "message": "Prehľadávajte históriu v paneli aj cez skratku z v adresnom riadku."
+  },
+  "permManagementDesc": {
+    "message": "Zobrazujte a prepínajte nainštalované rozšírenia z panela."
+  },
+  "permNotificationsTitle": {
+    "message": "Pripomienky úloh"
+  },
+  "permNotificationsDesc": {
+    "message": "Zobrazovať upozornenia pri termíne úlohy."
+  },
+  "permGroupWeb": {
+    "message": "Čítanie obsahu webov (predvolene vypnuté)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Zapamätať prístup k stránkam pre AI súhrny (bez opakovaných otázok)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Predvolene žiadajú súhrny len o weby na karte a prístup hneď uvoľnia. Kedykoľvek možno odvolať."
+  },
+  "permSitesHeading": {
+    "message": "Aktívne povolenia pre jednotlivé weby"
+  },
+  "permSitesEmpty": {
+    "message": "Žiadne — Tabdial nemá trvalý prístup k žiadnemu webu."
+  },
+  "permRevoke": {
+    "message": "Odvolať"
+  },
+  "permManageBriefAccess": {
+    "message": "Spravovať povolenia súhrnov"
   }
 }

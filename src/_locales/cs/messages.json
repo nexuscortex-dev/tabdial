@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "Karty"
   },
-  "tabsAllow": {
-    "message": "Zobrazit karty otevřené v tomto prohlížeči a nedávno zavřené karty, abyste na ně mohli přejít nebo je přidat jako dialy. Tabdial je čte jen v tomto počítači; nikam se neodesílají."
-  },
-  "tabsOff": {
-    "message": "Přestat číst karty"
-  },
   "tabsSaveWindow": {
     "message": "Uložit karty tohoto okna jako skupinu"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Jen živý náhled — pro trvalé uložení odemkněte Pro."
   },
-  "tabsSessionAllowHint": {
-    "message": "Po povolení zde můžete také ukládat a znovu otevírat relace panelů."
-  },
   "whatsNewTip": {
     "message": "Nové karty Living Workspace a AI souhrny — váš klasický rychlý přístup zůstává beze změny."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Rychlá odkládárna"
   },
-  "liveTabsIntro": {
-    "message": "✦ Uspořádejte otevřené karty do živých karet úkolů za 1 sekundu"
-  },
   "liveTabsCount": {
     "message": "$1 otevřených karet připravených k uspořádání do karet úkolů"
-  },
-  "liveTabsTry": {
-    "message": "Vyzkoušet"
   },
   "collapseTabs": {
     "message": "Uspořádat do karet"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "AI přehled"
+  },
+  "organizeAllWindows": {
+    "message": "Všechna okna ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 karet · $2 oken"
+  },
+  "workspaceOpenTabs": {
+    "message": "Otevřené karty ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Přetáhněte panel na kartu úkolu"
+  },
+  "workspaceDropToAdd": {
+    "message": "Přidejte upuštěním"
+  },
+  "tabsCurrentWindow": {
+    "message": "Aktuální okno"
+  },
+  "tabsOtherWindow": {
+    "message": "Okno $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Zavřené okno ($1 karet)"
+  },
+  "snapshotsTitle": {
+    "message": "Automatické snímky"
+  },
+  "snapshotsHint": {
+    "message": "Ukládají se místně při změně karet pro obnovení oken po pádu."
+  },
+  "snapshotsRestore": {
+    "message": "Obnovit"
+  },
+  "snapshotsMeta": {
+    "message": "$1 oken · $2 karet"
+  },
+  "snapshotsRestored": {
+    "message": "Obnoveno karet: $1"
+  },
+  "fetchSiteMeta": {
+    "message": "Načíst název a ikonu"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Načítání…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Název a ikona aktualizovány"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Pro tuto adresu nebyl nalezen název ani ikona"
+  },
+  "searchSourceStack": {
+    "message": "Karta úkolu"
+  },
+  "scopeThisWindow": {
+    "message": "Toto okno ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Rozsah uspořádání"
+  },
+  "organizeThisWindow": {
+    "message": "Uspořádat okno"
+  },
+  "aiClusterOptions": {
+    "message": "Možnosti AI seskupování"
+  },
+  "permissionsTab": {
+    "message": "Oprávnění"
+  },
+  "permissionsIntro": {
+    "message": "Přehled všech aktivních oprávnění Tabdial přímo z prohlížeče. Správa panelů zůstává lokální; čtení obsahu stránek je vypnuté."
+  },
+  "permGroupCore": {
+    "message": "Vestavěné (jen lokálně)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Otevřené panely, skupiny a nedávno zavřené"
+  },
+  "permCoreTabsDesc": {
+    "message": "Pro pracovní plochu, více oken, lokální snímky a obnovu oken. Nikdy neopouští prohlížeč."
+  },
+  "permIncludedBadge": {
+    "message": "Jen lokálně"
+  },
+  "permGroupOptional": {
+    "message": "Volitelné funkce"
+  },
+  "permBookmarksDesc": {
+    "message": "Procházejte a hledejte záložky v panelu nebo importujte složku."
+  },
+  "permHistoryDesc": {
+    "message": "Prohledávejte historii v panelu i přes zkratku z v adresním řádku."
+  },
+  "permManagementDesc": {
+    "message": "Zobrazte a přepínejte nainstalovaná rozšíření z panelu."
+  },
+  "permNotificationsTitle": {
+    "message": "Připomínky úkolů"
+  },
+  "permNotificationsDesc": {
+    "message": "Zobrazovat oznámení při splatnosti úkolu."
+  },
+  "permGroupWeb": {
+    "message": "Čtení obsahu webů (ve výchozím stavu vypnuto)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Zapamatovat přístup ke stránkám pro AI souhrny (bez opakovaných dotazů)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Ve výchozím nastavení žádají souhrny jen o weby na kartě a přístup hned uvolní. Kdykoli lze odvolat."
+  },
+  "permSitesHeading": {
+    "message": "Aktivní oprávnění pro jednotlivé weby"
+  },
+  "permSitesEmpty": {
+    "message": "Žádné — Tabdial nemá trvalý přístup k žádnému webu."
+  },
+  "permRevoke": {
+    "message": "Odvolat"
+  },
+  "permManageBriefAccess": {
+    "message": "Spravovat oprávnění souhrnů"
   }
 }

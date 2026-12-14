@@ -6,17 +6,97 @@ export const POPUP_INTENT_KEY = 'tabdialPopupIntent';
 export const POPUP_INTENT_TTL_MS = 20_000;
 export const POPUP_ACTIONS = ['organize', 'organize_reclaim', 'brief', 'open'];
 
-// The popup page's own tab is one of the tabs to tuck away, so no current tab is excluded; pinned, audible and
-// non-web pages still are.
-export function summarizePopupWorkspace({ hasTabs, windowTabs, stacks } = {}) {
-  if (!hasTabs) return { hasTabs: false, count: 0, untrackedCount: 0, mb: 0, mode: 'setup' };
-  const { all, untracked } = reclaimableWindowTabs(windowTabs, null, stacks);
-  return { hasTabs: true, count: all.length, untrackedCount: untracked.length, mb: estimateSavedMb(all.length), mode: all.length > 0 ? 'ready' : 'empty' };
+// Shared multi-window scope summary for both the new-tab live bar (workspace.js) and the toolbar popup (popup.js).
+// Decouples scope ("this window" vs "all windows") from action ("organize & reclaim" vs "organize only").
+export function summarizeWindowScopes({
+  hasTabs = false,
+  windowTabs = [],
+  allTabs = null,
+  currentTabId = null,
+  stacks = [],
+  preferredScope = 'window',
+} = {}) {
+  const emptyBucket = { untracked: [], tracked: [], all: [], count: 0, untrackedCount: 0, trackedCount: 0, mb: 0 };
+  if (!hasTabs) {
+    return {
+      hasTabs: false,
+      thisWindow: emptyBucket,
+      allWindows: emptyBucket,
+      windowCount: 0,
+      hasOtherWindows: false,
+      defaultScope: 'window',
+      scope: 'window',
+    };
+  }
+  const win = reclaimableWindowTabs(windowTabs, currentTabId, stacks);
+  const every = allTabs ? reclaimableWindowTabs(allTabs, currentTabId, stacks) : win;
+  const toBucket = (bucket) => ({
+    untracked: bucket.untracked,
+    tracked: bucket.tracked,
+    all: bucket.all,
+    count: bucket.all.length,
+    untrackedCount: bucket.untracked.length,
+    trackedCount: bucket.tracked.length,
+    mb: estimateSavedMb(bucket.all.length),
+  });
+  const thisWindow = toBucket(win);
+  const allWindows = toBucket(every);
+  const windowCount = allTabs ? new Set(every.all.map((tab) => tab.windowId)).size : Number(win.all.length > 0);
+  const hasOtherWindows = allWindows.count > thisWindow.count || allWindows.untrackedCount > thisWindow.untrackedCount;
+  const defaultScope = thisWindow.count === 0 && allWindows.count > 0 ? 'all' : 'window';
+  const scope = preferredScope === 'all' && hasOtherWindows ? 'all'
+    : preferredScope === 'window' && thisWindow.count > 0 ? 'window'
+      : defaultScope;
+  return {
+    hasTabs: true,
+    thisWindow,
+    allWindows,
+    windowCount,
+    hasOtherWindows,
+    defaultScope,
+    scope,
+  };
 }
 
-export function buildPopupIntent(action, windowId = null, now = Date.now()) {
+// The popup page's own tab is one of the tabs to tuck away, so no current tab is excluded; pinned, audible and
+// non-web pages still are.
+// `allTabs` (every window's tabs) adds the all-windows totals; without it they equal this window's.
+export function summarizePopupWorkspace({ hasTabs, windowTabs, allTabs = null, stacks, preferredScope = 'window' } = {}) {
+  const summary = summarizeWindowScopes({ hasTabs, windowTabs, allTabs, currentTabId: null, stacks, preferredScope });
+  if (!summary.hasTabs) {
+    return {
+      hasTabs: false,
+      count: 0,
+      untrackedCount: 0,
+      mb: 0,
+      mode: 'setup',
+      allCount: 0,
+      allMb: 0,
+      windowCount: 0,
+      hasOtherWindows: false,
+      defaultScope: 'window',
+      scope: 'window',
+    };
+  }
+  return {
+    hasTabs: true,
+    count: summary.thisWindow.count,
+    untrackedCount: summary.thisWindow.untrackedCount,
+    mb: summary.thisWindow.mb,
+    mode: summary.allWindows.count > 0 ? 'ready' : 'empty',
+    allCount: summary.allWindows.count,
+    allMb: summary.allWindows.mb,
+    windowCount: summary.windowCount,
+    hasOtherWindows: summary.hasOtherWindows,
+    defaultScope: summary.defaultScope,
+    scope: summary.scope,
+  };
+}
+
+export function buildPopupIntent(action, windowId = null, now = Date.now(), { allWindows = false } = {}) {
   if (!POPUP_ACTIONS.includes(action)) throw new Error(`Unknown popup action: ${action}`);
-  return { action, windowId: Number.isInteger(windowId) ? windowId : null, at: now };
+  const intent = { action, windowId: Number.isInteger(windowId) ? windowId : null, at: now };
+  return allWindows === true ? { ...intent, allWindows: true } : intent;
 }
 
 export async function writePopupIntent(intent, storage = globalThis.chrome?.storage) {
@@ -28,11 +108,12 @@ export async function writePopupIntent(intent, storage = globalThis.chrome?.stor
 
 export async function launchWorkspaceIntent(action, {
   windowId = null,
+  allWindows = false,
   storage = globalThis.chrome?.storage,
   tabsApi = globalThis.chrome?.tabs,
   runtimeApi = globalThis.chrome?.runtime,
 } = {}) {
-  await writePopupIntent(buildPopupIntent(action, windowId), storage);
+  await writePopupIntent(buildPopupIntent(action, windowId, Date.now(), { allWindows }), storage);
   const url = runtimeApi?.getURL ? runtimeApi.getURL('newtab.html') : 'newtab.html';
   if (Number.isInteger(windowId)) {
     try {

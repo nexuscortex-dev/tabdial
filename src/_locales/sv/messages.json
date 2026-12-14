@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Flikar"
   },
-  "tabsAllow": {
-    "message": "Se flikarna som är öppna i den här webbläsaren och de som stängdes nyligen, för att växla till en eller lägga till den som dial. Tabdial läser dem bara på den här datorn; de skickas ingenstans."
-  },
-  "tabsOff": {
-    "message": "Sluta läsa flikar"
-  },
   "tabsSaveWindow": {
     "message": "Spara det här fönstrets flikar som en grupp"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Endast liveförhandsgranskning — lås upp Pro för att spara permanent."
   },
-  "tabsSessionAllowHint": {
-    "message": "När du tillåter kan du även spara och öppna fliksessioner här."
-  },
   "whatsNewTip": {
     "message": "Nya Living Workspace-kort & AI-sammanfattningar — din klassiska snabbvalssida är orörd."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Snabbhög"
   },
-  "liveTabsIntro": {
-    "message": "✦ Ordna öppna flikar i levande uppgiftskort på 1 sekund"
-  },
   "liveTabsCount": {
     "message": "$1 öppna flikar redo att ordnas i uppgiftskort"
-  },
-  "liveTabsTry": {
-    "message": "Prova nu"
   },
   "collapseTabs": {
     "message": "Ordna i kort"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI-sammanfattning"
+  },
+  "organizeAllWindows": {
+    "message": "Alla fönster ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 flikar · $2 fönster"
+  },
+  "workspaceOpenTabs": {
+    "message": "Öppna flikar ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Dra valfri flik till ett uppgiftskort"
+  },
+  "workspaceDropToAdd": {
+    "message": "Släpp för att lägga till"
+  },
+  "tabsCurrentWindow": {
+    "message": "Aktuellt fönster"
+  },
+  "tabsOtherWindow": {
+    "message": "Fönster $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Stängt fönster ($1 flikar)"
+  },
+  "snapshotsTitle": {
+    "message": "Auto-ögonblicksbilder"
+  },
+  "snapshotsHint": {
+    "message": "Sparas lokalt när flikar ändras så fönster kan återställas efter krasch."
+  },
+  "snapshotsRestore": {
+    "message": "Återställ"
+  },
+  "snapshotsMeta": {
+    "message": "$1 fönster · $2 flikar"
+  },
+  "snapshotsRestored": {
+    "message": "Återställde $1 flikar"
+  },
+  "fetchSiteMeta": {
+    "message": "Hämta titel och ikon"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Hämtar…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titel och ikon uppdaterade"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Ingen titel eller ikon hittades för den här adressen"
+  },
+  "searchSourceStack": {
+    "message": "Uppgiftskort"
+  },
+  "scopeThisWindow": {
+    "message": "Detta fönster ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Omfång för sortering"
+  },
+  "organizeThisWindow": {
+    "message": "Ordna fönster"
+  },
+  "aiClusterOptions": {
+    "message": "AI-grupperingsalternativ"
+  },
+  "permissionsTab": {
+    "message": "Behörigheter"
+  },
+  "permissionsIntro": {
+    "message": "Allt Tabdial har åtkomst till i realtid i din webbläsare. Flikverktyg stannar lokalt; sidläsning är avstängd som standard."
+  },
+  "permGroupCore": {
+    "message": "Inbyggt (endast lokalt)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Öppna flikar, flikgrupper och nyligen stängda"
+  },
+  "permCoreTabsDesc": {
+    "message": "Driver arbetsyta, flera fönster, lokala ögonblicksbilder och återställning. Lämnar aldrig webbläsaren."
+  },
+  "permIncludedBadge": {
+    "message": "Endast lokalt"
+  },
+  "permGroupOptional": {
+    "message": "Valfria funktioner"
+  },
+  "permBookmarksDesc": {
+    "message": "Bläddra och sök i bokmärken i sidopanelen eller importera en mapp."
+  },
+  "permHistoryDesc": {
+    "message": "Sök i historik i sidopanelen och via z i adressfältet."
+  },
+  "permManagementDesc": {
+    "message": "Visa och växla installerade tillägg från sidopanelen."
+  },
+  "permNotificationsTitle": {
+    "message": "Påminnelser för uppgifter"
+  },
+  "permNotificationsDesc": {
+    "message": "Visa skrivbordsaviseringar när en uppgift förfaller."
+  },
+  "permGroupWeb": {
+    "message": "Läsning av webbsideinnehåll (av som standard)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Kom ihåg sidåtkomst för AI-sammanfattningar (slipp upprepade frågor)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Som standard ber sammanfattningar bara om kortets sidor och släpper åtkomsten direkt. Kan återkallas när som helst."
+  },
+  "permSitesHeading": {
+    "message": "Aktiv åtkomst till enskilda webbplatser"
+  },
+  "permSitesEmpty": {
+    "message": "Ingen — Tabdial har ingen permanent åtkomst till någon webbplats."
+  },
+  "permRevoke": {
+    "message": "Återkalla"
+  },
+  "permManageBriefAccess": {
+    "message": "Hantera behörigheter för sammanfattningar"
   }
 }

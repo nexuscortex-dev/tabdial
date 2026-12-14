@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "टैब"
   },
-  "tabsAllow": {
-    "message": "इस ब्राउज़र में खुले और हाल ही में बंद किए गए टैब देखें, ताकि किसी पर जा सकें या उसे डायल के रूप में जोड़ सकें। Tabdial उन्हें केवल इस कंप्यूटर पर पढ़ता है; उन्हें कहीं नहीं भेजा जाता।"
-  },
-  "tabsOff": {
-    "message": "टैब पढ़ना बंद करें"
-  },
   "tabsSaveWindow": {
     "message": "इस विंडो के टैब को समूह के रूप में सहेजें"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "केवल लाइव प्रीव्यू — स्थायी रूप से सहेजने के लिए Pro अनलॉक करें।"
   },
-  "tabsSessionAllowHint": {
-    "message": "अनुमति देने के बाद आप यहाँ टैब सेशन भी सहेज और फिर से खोल सकते हैं।"
-  },
   "whatsNewTip": {
     "message": "नए Living Workspace टास्क कार्ड और AI ब्रीफ़ — आपका क्लासिक स्पीड डायल वैसा ही सुरक्षित है।"
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "त्वरित संग्रह"
   },
-  "liveTabsIntro": {
-    "message": "✦ खुले टैब्स को 1 सेकंड में जीवंत टास्क कार्ड्स में व्यवस्थित करें"
-  },
   "liveTabsCount": {
     "message": "$1 खुले टैब टास्क कार्ड्स में व्यवस्थित करने के लिए तैयार"
-  },
-  "liveTabsTry": {
-    "message": "अभी आज़माएँ"
   },
   "collapseTabs": {
     "message": "कार्ड्स में व्यवस्थित करें"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI सारांश"
+  },
+  "organizeAllWindows": {
+    "message": "सभी विंडो ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 टैब · $2 विंडो"
+  },
+  "workspaceOpenTabs": {
+    "message": "खुले टैब ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "किसी भी टैब को कार्य कार्ड पर खींचें"
+  },
+  "workspaceDropToAdd": {
+    "message": "जोड़ने के लिए छोड़ें"
+  },
+  "tabsCurrentWindow": {
+    "message": "वर्तमान विंडो"
+  },
+  "tabsOtherWindow": {
+    "message": "विंडो $1"
+  },
+  "tabsClosedWindow": {
+    "message": "बंद विंडो ($1 टैब)"
+  },
+  "snapshotsTitle": {
+    "message": "ऑटो-स्नैपशॉट"
+  },
+  "snapshotsHint": {
+    "message": "टैब बदलने पर स्थानीय रूप से सहेजा जाता है ताकि क्रैश के बाद विंडो वापस मिल सकें।"
+  },
+  "snapshotsRestore": {
+    "message": "पुनर्स्थापित करें"
+  },
+  "snapshotsMeta": {
+    "message": "$1 विंडो · $2 टैब"
+  },
+  "snapshotsRestored": {
+    "message": "$1 टैब पुनर्स्थापित किए गए"
+  },
+  "fetchSiteMeta": {
+    "message": "शीर्षक और आइकन प्राप्त करें"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "प्राप्त किया जा रहा है…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "शीर्षक और आइकन अपडेट हो गए"
+  },
+  "fetchSiteMetaNone": {
+    "message": "इस पते के लिए कोई शीर्षक या आइकन नहीं मिला"
+  },
+  "searchSourceStack": {
+    "message": "कार्य कार्ड"
+  },
+  "scopeThisWindow": {
+    "message": "यह विंडो ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "व्यवस्थित करने का दायरा"
+  },
+  "organizeThisWindow": {
+    "message": "विंडो व्यवस्थित करें"
+  },
+  "aiClusterOptions": {
+    "message": "AI समूहन विकल्प"
+  },
+  "permissionsTab": {
+    "message": "अनुमतियाँ"
+  },
+  "permissionsIntro": {
+    "message": "Tabdial के पास मौजूद सभी ब्राउज़र अनुमतियाँ लाइव देखें। टैब प्रबंधन लोकल रहता है; वेब पेज पढ़ना डिफ़ॉल्ट रूप से बंद है।"
+  },
+  "permGroupCore": {
+    "message": "अंतर्निहित (केवल लोकल)"
+  },
+  "permCoreTabsTitle": {
+    "message": "खुले टैब, टैब समूह और हाल ही में बंद किए गए"
+  },
+  "permCoreTabsDesc": {
+    "message": "वर्कस्पेस, मल्टी-विंडो, लोकल स्नैपशॉट और विंडो रीस्टोर के लिए। यह कभी ब्राउज़र से बाहर नहीं जाता।"
+  },
+  "permIncludedBadge": {
+    "message": "केवल लोकल"
+  },
+  "permGroupOptional": {
+    "message": "वैकल्पिक सुविधाएँ"
+  },
+  "permBookmarksDesc": {
+    "message": "ड्रॉअर में बुकमार्क ब्राउज़ व खोजें, या फ़ोल्डर आयात करें।"
+  },
+  "permHistoryDesc": {
+    "message": "ड्रॉअर और एड्रेस बार z शॉर्टकट में हाल का इतिहास खोजें।"
+  },
+  "permManagementDesc": {
+    "message": "ड्रॉअर से इंस्टॉल किए गए एक्सटेंशन देखें और टॉगल करें।"
+  },
+  "permNotificationsTitle": {
+    "message": "कार्य रिमाइंडर"
+  },
+  "permNotificationsDesc": {
+    "message": "कार्य का समय होने पर डेस्कटॉप सूचना दिखाएँ।"
+  },
+  "permGroupWeb": {
+    "message": "वेबसाइट सामग्री एक्सेस (डिफ़ॉल्ट रूप से बंद)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "AI सारांश के लिए पेज एक्सेस याद रखें (बार-बार न पूछें)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "डिफ़ॉल्ट रूप से सारांश केवल कार्ड की साइटें माँगते हैं और तुरंत हटा देते हैं। इसे कभी भी रद्द किया जा सकता है।"
+  },
+  "permSitesHeading": {
+    "message": "सक्रिय एकल-साइट एक्सेस"
+  },
+  "permSitesEmpty": {
+    "message": "कोई नहीं — Tabdial के पास किसी भी वेबसाइट का स्थायी एक्सेस नहीं है।"
+  },
+  "permRevoke": {
+    "message": "हटाएँ"
+  },
+  "permManageBriefAccess": {
+    "message": "सारांश अनुमतियाँ प्रबंधित करें"
   }
 }

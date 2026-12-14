@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "탭"
   },
-  "tabsAllow": {
-    "message": "이 브라우저에 열려 있는 탭과 최근에 닫은 탭을 여기에서 보고 전환하거나 다이얼로 추가할 수 있습니다. Tabdial은 이 컴퓨터에서만 읽으며 어디에도 보내지 않습니다."
-  },
-  "tabsOff": {
-    "message": "탭 읽기 중지"
-  },
   "tabsSaveWindow": {
     "message": "이 창의 탭을 그룹으로 저장"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "실시간 미리보기만 적용됩니다 — 영구 저장하려면 Pro를 잠금 해제하세요."
   },
-  "tabsSessionAllowHint": {
-    "message": "허용하면 여기서 탭 세션을 저장하고 한 번에 다시 열 수도 있습니다."
-  },
   "whatsNewTip": {
     "message": "리빙 워크스페이스 작업 카드와 AI 브리프 추가 — 기존 스피드 다이얼은 그대로 유지됩니다."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "빠른 보관"
   },
-  "liveTabsIntro": {
-    "message": "✦ 열려 있는 탭을 1초 만에 살아 있는 작업 카드로 정리"
-  },
   "liveTabsCount": {
     "message": "작업 카드로 정리할 수 있는 열린 탭 $1개"
-  },
-  "liveTabsTry": {
-    "message": "지금 사용해 보기"
   },
   "collapseTabs": {
     "message": "카드로 정리"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI 브리프"
+  },
+  "organizeAllWindows": {
+    "message": "모든 창 ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "탭 $1개 · 창 $2개"
+  },
+  "workspaceOpenTabs": {
+    "message": "열린 탭 ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "탭을 작업 카드로 드래그하세요"
+  },
+  "workspaceDropToAdd": {
+    "message": "여기에 놓아 추가"
+  },
+  "tabsCurrentWindow": {
+    "message": "현재 창"
+  },
+  "tabsOtherWindow": {
+    "message": "창 $1"
+  },
+  "tabsClosedWindow": {
+    "message": "닫힌 창 (탭 $1개)"
+  },
+  "snapshotsTitle": {
+    "message": "자동 스냅샷"
+  },
+  "snapshotsHint": {
+    "message": "탭이 바뀔 때 로컬에 자동 저장되어 충돌이나 실수 후 창을 복원할 수 있습니다."
+  },
+  "snapshotsRestore": {
+    "message": "복원"
+  },
+  "snapshotsMeta": {
+    "message": "창 $1개 · 탭 $2개"
+  },
+  "snapshotsRestored": {
+    "message": "탭 $1개를 복원했습니다"
+  },
+  "fetchSiteMeta": {
+    "message": "제목 및 아이콘 가져오기"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "가져오는 중…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "제목과 아이콘을 업데이트했습니다"
+  },
+  "fetchSiteMetaNone": {
+    "message": "이 주소에서 제목이나 아이콘을 찾지 못했습니다"
+  },
+  "searchSourceStack": {
+    "message": "작업 카드"
+  },
+  "scopeThisWindow": {
+    "message": "이 창 ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "정리 범위"
+  },
+  "organizeThisWindow": {
+    "message": "이 창 정리"
+  },
+  "aiClusterOptions": {
+    "message": "AI 분류 옵션"
+  },
+  "permissionsTab": {
+    "message": "권한"
+  },
+  "permissionsIntro": {
+    "message": "Tabdial이 현재 가진 모든 브라우저 권한을 실시간으로 확인하고 관리합니다. 탭 관리는 로컬에서만 동작하며 웹페이지 읽기는 기본 꺼짐입니다."
+  },
+  "permGroupCore": {
+    "message": "기본 내장 (로컬 전용)"
+  },
+  "permCoreTabsTitle": {
+    "message": "열린 탭, 탭 그룹 및 최근 닫은 창"
+  },
+  "permCoreTabsDesc": {
+    "message": "워크스페이스 정리, 다중 창 전환, 메모리 절약 표시, 로컬 자동 스냅샷, 창 복원에 사용되며 외부로 전송되지 않습니다."
+  },
+  "permIncludedBadge": {
+    "message": "로컬 전용"
+  },
+  "permGroupOptional": {
+    "message": "선택 기능"
+  },
+  "permBookmarksDesc": {
+    "message": "서랍에서 북마크를 탐색·검색하거나 폴더별로 가져옵니다."
+  },
+  "permHistoryDesc": {
+    "message": "서랍과 주소창 z 빠른 이동에서 최근 방문 기록을 검색합니다."
+  },
+  "permManagementDesc": {
+    "message": "서랍에서 설치된 확장 프로그램을 보고 켜거나 끕니다."
+  },
+  "permNotificationsTitle": {
+    "message": "할 일 알림"
+  },
+  "permNotificationsDesc": {
+    "message": "할 일 마감 시간에 데스크톱 알림을 표시합니다."
+  },
+  "permGroupWeb": {
+    "message": "웹페이지 내용 읽기 (기본 꺼짐)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "AI 브리핑 페이지 읽기 권한 기억 (매번 묻지 않기)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "기본적으로 카드의 사이트만 일시 허용 후 즉시 해제합니다. 켜면 반복 확인을 건너뛰며 언제든 해제할 수 있습니다."
+  },
+  "permSitesHeading": {
+    "message": "유지 중인 개별 사이트 권한"
+  },
+  "permSitesEmpty": {
+    "message": "없음 — 상시 접근 권한을 가진 웹사이트가 없습니다."
+  },
+  "permRevoke": {
+    "message": "해제"
+  },
+  "permManageBriefAccess": {
+    "message": "권한 센터에서 브리핑 권한 관리"
   }
 }

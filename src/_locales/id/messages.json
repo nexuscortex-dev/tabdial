@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Tab"
   },
-  "tabsAllow": {
-    "message": "Lihat tab yang terbuka di browser ini dan yang baru saja ditutup, untuk beralih ke salah satunya atau menambahkannya sebagai dial. Tabdial membacanya hanya di komputer ini; tidak dikirim ke mana pun."
-  },
-  "tabsOff": {
-    "message": "Berhenti membaca tab"
-  },
   "tabsSaveWindow": {
     "message": "Simpan tab jendela ini sebagai grup"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Hanya pratinjau langsung — buka Pro untuk menyimpan permanen."
   },
-  "tabsSessionAllowHint": {
-    "message": "Setelah diizinkan, Anda juga bisa menyimpan dan membuka ulang sesi tab di sini."
-  },
   "whatsNewTip": {
     "message": "Kartu tugas Living Workspace & ringkasan AI baru — panggilan cepat klasik Anda tetap utuh."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Simpan cepat"
   },
-  "liveTabsIntro": {
-    "message": "✦ Rapikan tab terbuka menjadi kartu tugas hidup dalam 1 detik"
-  },
   "liveTabsCount": {
     "message": "$1 tab terbuka siap dirapikan menjadi kartu tugas"
-  },
-  "liveTabsTry": {
-    "message": "Coba sekarang"
   },
   "collapseTabs": {
     "message": "Rapikan jadi kartu"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "Ringkasan AI"
+  },
+  "organizeAllWindows": {
+    "message": "Semua jendela ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 tab · $2 jendela"
+  },
+  "workspaceOpenTabs": {
+    "message": "Tab terbuka ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Seret tab apa pun ke kartu tugas"
+  },
+  "workspaceDropToAdd": {
+    "message": "Lepas untuk menambahkan"
+  },
+  "tabsCurrentWindow": {
+    "message": "Jendela saat ini"
+  },
+  "tabsOtherWindow": {
+    "message": "Jendela $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Jendela ditutup ($1 tab)"
+  },
+  "snapshotsTitle": {
+    "message": "Snapshot otomatis"
+  },
+  "snapshotsHint": {
+    "message": "Disimpan lokal saat tab berubah untuk memulihkan jendela setelah gangguan."
+  },
+  "snapshotsRestore": {
+    "message": "Pulihkan"
+  },
+  "snapshotsMeta": {
+    "message": "$1 jendela · $2 tab"
+  },
+  "snapshotsRestored": {
+    "message": "$1 tab dipulihkan"
+  },
+  "fetchSiteMeta": {
+    "message": "Ambil judul & ikon"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Mengambil…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Judul dan ikon diperbarui"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Judul atau ikon tidak ditemukan untuk alamat ini"
+  },
+  "searchSourceStack": {
+    "message": "Kartu tugas"
+  },
+  "scopeThisWindow": {
+    "message": "Jendela ini ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Cakupan pengaturan"
+  },
+  "organizeThisWindow": {
+    "message": "Atur jendela"
+  },
+  "aiClusterOptions": {
+    "message": "Opsi pengelompokan AI"
+  },
+  "permissionsTab": {
+    "message": "Izin"
+  },
+  "permissionsIntro": {
+    "message": "Semua izin browser yang dimiliki Tabdial secara langsung. Pengelolaan tab tetap lokal; pembacaan halaman web mati secara default."
+  },
+  "permGroupCore": {
+    "message": "Bawaan (hanya lokal)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Tab terbuka, grup tab & baru ditutup"
+  },
+  "permCoreTabsDesc": {
+    "message": "Untuk ruang kerja, multi-jendela, cuplikan lokal, dan pemulihan jendela. Tidak pernah keluar dari browser."
+  },
+  "permIncludedBadge": {
+    "message": "Hanya lokal"
+  },
+  "permGroupOptional": {
+    "message": "Fitur opsional"
+  },
+  "permBookmarksDesc": {
+    "message": "Telusuri dan cari markah di laci, atau impor folder."
+  },
+  "permHistoryDesc": {
+    "message": "Cari riwayat terbaru di laci dan pintasan z di bilah alamat."
+  },
+  "permManagementDesc": {
+    "message": "Lihat dan aktif/nonaktifkan ekstensi terpasang dari laci."
+  },
+  "permNotificationsTitle": {
+    "message": "Pengingat tugas"
+  },
+  "permNotificationsDesc": {
+    "message": "Tampilkan notifikasi desktop saat tugas jatuh tempo."
+  },
+  "permGroupWeb": {
+    "message": "Akses konten situs web (mati secara default)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Ingat akses halaman untuk ringkasan AI (lewati izin berulang)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Secara default, ringkasan AI hanya meminta situs kartu dan langsung mencabutnya. Bisa dicabut kapan saja."
+  },
+  "permSitesHeading": {
+    "message": "Akses situs tunggal yang aktif"
+  },
+  "permSitesEmpty": {
+    "message": "Tidak ada — Tabdial tidak menyimpan akses permanen ke situs mana pun."
+  },
+  "permRevoke": {
+    "message": "Cabut"
+  },
+  "permManageBriefAccess": {
+    "message": "Kelola izin ringkasan"
   }
 }

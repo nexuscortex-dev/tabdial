@@ -1,3 +1,5 @@
+import { tidyTitle } from './store.js';
+
 // "Get sharper icons": the browser's favicon cache hands out 32-pixel icons, small on an 84–105 pixel plate. The
 // site's own page usually names a bigger one (its apple-touch-icon, a large rel=icon, the web manifest's icons),
 // so "Get sharper icons" asks the site for it once and keeps it in the dial. The page is only ever read as text —
@@ -149,11 +151,41 @@ export function privateHost(hostname) {
 
 const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
 
-// The page's own large icon as a data URL, or '' when the page or its icons can't be asked or give nothing usable.
-// Each candidate image is fetched at most once and at most five in all — a slow or hostile page can't make this
-// grow. Anything unexpected counts as "no icon": the only error passed on is the caller's own abort.
-export async function siteIcon(pageUrl, { get = fetch, draw = drawIcon, signal, timeoutMs = 8000 } = {}) {
-  if (!/^https?:/i.test(pageUrl || '')) return '';
+const META_TAG = /<meta\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi;
+const TITLE_TAG = /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i;
+const ENTITY = /&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi;
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+const decodeEntities = (text) => text.replace(ENTITY, (whole, body) => {
+  const name = body.toLowerCase();
+  if (name[0] !== '#') return NAMED[name];
+  const code = name[1] === 'x' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+  return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : whole;
+});
+
+const cleanTitle = (raw) => tidyTitle(decodeEntities(raw).replace(/\s+/g, ' ').trim()).slice(0, 120);
+
+// The page's title from its already-read <head> text: <title>, else og:title / twitter:title; '' when it names none.
+// Entities decoded, whitespace folded, an unread count or "Loading…" dropped (store.js tidyTitle), 120 characters at most.
+export function pageTitle(html) {
+  const text = String(html || '');
+  const fromTag = cleanTitle(TITLE_TAG.exec(text)?.[1] || '');
+  if (fromTag) return fromTag;
+  for (const m of text.matchAll(META_TAG)) {
+    const attrs = attrsOf(m[1]);
+    if (!/^(og:title|twitter:title)$/i.test(attrs.property || attrs.name || '')) continue;
+    const title = cleanTitle(attrs.content || '');
+    if (title) return title;
+  }
+  return '';
+}
+
+// The page's own title and large icon (a data URL), '' for each when the page or its icons can't be asked or give
+// nothing usable: one request for the page serves both. Each candidate image is fetched at most once and at most five
+// in all — a slow or hostile page can't make this grow. Anything unexpected counts as "nothing": the only error passed
+// on is the caller's own abort.
+export async function siteMeta(pageUrl, { get = fetch, draw = drawIcon, signal, timeoutMs = 8000 } = {}) {
+  if (!/^https?:/i.test(pageUrl || '')) return { title: '', icon: '' };
   const watch = () => AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)].filter(Boolean));
   const opts = (accept) => ({
     credentials: 'omit',
@@ -170,6 +202,13 @@ export async function siteIcon(pageUrl, { get = fetch, draw = drawIcon, signal, 
   } catch (e) {
     if (abortError(e)) throw e; // the caller cancelled; a site's own refusal just means the guess below
   }
+  return { title: pageTitle(html), icon: await findIcon(html, finalUrl, get, opts, draw) };
+}
+
+// The page's own large icon as a data URL, or '' (see siteMeta, which it asks).
+export const siteIcon = async (pageUrl, options) => (await siteMeta(pageUrl, options)).icon;
+
+async function findIcon(html, finalUrl, get, opts, draw) {
   const links = html ? iconLinks(html, finalUrl) : [];
   const pageHost = hostOf(finalUrl);
   const seen = new Set();

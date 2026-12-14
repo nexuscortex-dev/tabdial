@@ -119,17 +119,42 @@ const wsDivider = $('#ws-divider');
 const show = (sel, on = true) => { $(sel).hidden = !on; };
 
 async function initWorkspaceCard() {
-  const hasTabs = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
-  const [windowTabs, { stacks }] = hasTabs
-    ? await Promise.all([chrome.tabs.query({ currentWindow: true }).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
+  const hasTabs = Boolean(chrome.tabs?.query) && (chrome.permissions?.contains ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true) : true);
+  const [allTabs, { stacks }] = hasTabs
+    ? await Promise.all([chrome.tabs.query({}).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
     : [[], { stacks: [] }];
-  const { mode, count, mb } = summarizePopupWorkspace({ hasTabs, windowTabs, stacks });
+  const windowTabs = !hasTabs ? [] : Number.isInteger(tab?.windowId)
+    ? allTabs.filter((item) => item.windowId === tab.windowId)
+    : await chrome.tabs.query({ currentWindow: true }).catch(() => []);
+  const summary = summarizePopupWorkspace({ hasTabs, windowTabs, allTabs, stacks });
+  const { mode, count, mb, allCount, allMb, windowCount, hasOtherWindows } = summary;
+  const showScope = mode === 'ready' && hasOtherWindows;
+  let activeScope = summary.defaultScope;
+  const allMeta = t('popupAllWindowsMeta', String(allCount), String(windowCount));
+  const renderScope = () => {
+    const all = activeScope === 'all';
+    $('#ws-scope-window').setAttribute('aria-pressed', String(!all));
+    $('#ws-scope-all').setAttribute('aria-pressed', String(all));
+    $('#ws-scope-window').disabled = count === 0;
+    $('#ws-badge').textContent = all ? t('popupWorkspaceMeta', String(allCount), `~${allMb}`) : t('popupWorkspaceMeta', String(count), `~${mb}`);
+    if (all) $('#ws-badge').title = allMeta;
+    else $('#ws-badge').removeAttribute('title');
+  };
   $('#ws-title').textContent = t('viewWorkspace');
   if (mode === 'ready') {
-    $('#ws-badge').textContent = t('popupWorkspaceMeta', String(count), `~${mb}`);
     $('#ws-organize-reclaim').textContent = t('organizeAndReclaim');
     $('#ws-organize').textContent = t('organizeOnly');
     $('#ws-brief').textContent = `✦ ${t('popupAiBrief')}`;
+    if (showScope) {
+      $('#ws-scope').setAttribute('aria-label', t('organizeScopeLabel'));
+      $('#ws-scope-window').textContent = t('scopeThisWindow', String(count));
+      $('#ws-scope-all').textContent = t('organizeAllWindows', String(allCount));
+      $('#ws-scope-all').title = allMeta;
+      for (const [sel, scope] of [['#ws-scope-window', 'window'], ['#ws-scope-all', 'all']]) {
+        $(sel).addEventListener('click', () => { activeScope = scope; renderScope(); });
+      }
+    }
+    renderScope();
   } else {
     $('#ws-sub').textContent = t('popupWorkspaceHint');
     $('#ws-setup').textContent = t('workspaceGuideAction');
@@ -139,16 +164,18 @@ async function initWorkspaceCard() {
   show('#ws-sub', mode !== 'ready');
   show('#ws-organize-reclaim', mode === 'ready');
   show('#ws-sub-actions', mode === 'ready');
+  show('#ws-scope', showScope);
   show('#ws-setup', mode === 'setup');
   show('#ws-open', mode === 'empty');
   const windowId = Number.isInteger(tab?.windowId) ? tab.windowId : null;
-  const wire = (sel, action) => $(sel).addEventListener('click', async () => {
+  const wire = (sel, action, scoped = true) => $(sel).addEventListener('click', async () => {
     const buttons = wsCard.querySelectorAll('button');
     for (const button of buttons) button.disabled = true; // one click, one launch
     try {
-      await launchWorkspaceIntent(action, { windowId });
+      await launchWorkspaceIntent(action, { windowId, allWindows: scoped && activeScope === 'all' });
     } catch {
       for (const button of buttons) button.disabled = false;
+      if (mode === 'ready') renderScope();
       return;
     }
     window.close();
@@ -156,8 +183,8 @@ async function initWorkspaceCard() {
   wire('#ws-organize-reclaim', 'organize_reclaim');
   wire('#ws-organize', 'organize');
   wire('#ws-brief', 'brief');
-  wire('#ws-setup', 'organize');
-  wire('#ws-open', 'open');
+  wire('#ws-setup', 'organize', false);
+  wire('#ws-open', 'open', false);
   wsCard.hidden = false;
   wsDivider.hidden = false;
 }

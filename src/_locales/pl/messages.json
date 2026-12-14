@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "Karty"
   },
-  "tabsAllow": {
-    "message": "Zobacz karty otwarte w tej przeglądarce i zamknięte ostatnio, aby przejść do jednej z nich albo dodać ją jako dial. Tabdial czyta je tylko na tym komputerze; nigdzie ich nie wysyła."
-  },
-  "tabsOff": {
-    "message": "Przestań czytać karty"
-  },
   "tabsSaveWindow": {
     "message": "Zapisz karty tego okna jako grupę"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Tylko podgląd na żywo — odblokuj Pro, aby zapisać na stałe."
   },
-  "tabsSessionAllowHint": {
-    "message": "Po zezwoleniu możesz tu też zapisywać i otwierać sesje kart."
-  },
   "whatsNewTip": {
     "message": "Nowe karty Living Workspace i podsumowania AI — Twój klasyczny ekran pozostaje bez zmian."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Szybki schowek"
   },
-  "liveTabsIntro": {
-    "message": "✦ Uporządkuj otwarte karty w żywe karty zadań w 1 sekundę"
-  },
   "liveTabsCount": {
     "message": "$1 otwartych kart gotowych do uporządkowania w karty zadań"
-  },
-  "liveTabsTry": {
-    "message": "Wypróbuj teraz"
   },
   "collapseTabs": {
     "message": "Uporządkuj w karty"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "Podsumowanie AI"
+  },
+  "organizeAllWindows": {
+    "message": "Wszystkie okna ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 kart · $2 okien"
+  },
+  "workspaceOpenTabs": {
+    "message": "Otwarte karty ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Przeciągnij kartę na kartę zadania"
+  },
+  "workspaceDropToAdd": {
+    "message": "Upuść, aby dodać"
+  },
+  "tabsCurrentWindow": {
+    "message": "Bieżące okno"
+  },
+  "tabsOtherWindow": {
+    "message": "Okno $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Zamknięte okno ($1 kart)"
+  },
+  "snapshotsTitle": {
+    "message": "Automigawki"
+  },
+  "snapshotsHint": {
+    "message": "Zapisywane lokalnie przy zmianie kart, aby odzyskać okna po awarii."
+  },
+  "snapshotsRestore": {
+    "message": "Przywróć"
+  },
+  "snapshotsMeta": {
+    "message": "$1 okien · $2 kart"
+  },
+  "snapshotsRestored": {
+    "message": "Przywrócono $1 kart"
+  },
+  "fetchSiteMeta": {
+    "message": "Pobierz tytuł i ikonę"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Pobieranie…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Zaktualizowano tytuł i ikonę"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Nie znaleziono tytułu ani ikony dla tego adresu"
+  },
+  "searchSourceStack": {
+    "message": "Karta zadań"
+  },
+  "scopeThisWindow": {
+    "message": "To okno ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Zakres porządkowania"
+  },
+  "organizeThisWindow": {
+    "message": "Uporządkuj okno"
+  },
+  "aiClusterOptions": {
+    "message": "Opcje grupowania AI"
+  },
+  "permissionsTab": {
+    "message": "Uprawnienia"
+  },
+  "permissionsIntro": {
+    "message": "Wszystkie uprawnienia Tabdial w czasie rzeczywistym. Narzędzia kart działają lokalnie, a odczyt stron jest domyślnie wyłączony."
+  },
+  "permGroupCore": {
+    "message": "Wbudowane (tylko lokalnie)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Otwarte karty, grupy i ostatnio zamknięte"
+  },
+  "permCoreTabsDesc": {
+    "message": "Obsługuje przestrzeń roboczą, wiele okien, lokalne migawki i przywracanie. Dane nie opuszczają przeglądarki."
+  },
+  "permIncludedBadge": {
+    "message": "Tylko lokalnie"
+  },
+  "permGroupOptional": {
+    "message": "Funkcje opcjonalne"
+  },
+  "permBookmarksDesc": {
+    "message": "Przeglądaj i wyszukuj zakładki w panelu lub importuj folder."
+  },
+  "permHistoryDesc": {
+    "message": "Przeszukuj historię w panelu i przez skrót z w pasku adresu."
+  },
+  "permManagementDesc": {
+    "message": "Przeglądaj i przełączaj zainstalowane rozszerzenia w panelu."
+  },
+  "permNotificationsTitle": {
+    "message": "Przypomnienia o zadaniach"
+  },
+  "permNotificationsDesc": {
+    "message": "Wyświetlaj powiadomienia o terminie zadań."
+  },
+  "permGroupWeb": {
+    "message": "Odczyt treści stron (domyślnie wyłączony)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Zapamiętaj dostęp do stron dla podsumowań AI (bez ponownych pytań)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Domyślnie podsumowania proszą tylko o witryny karty i od razu zwalniają dostęp. Możesz to cofnąć w każdej chwili."
+  },
+  "permSitesHeading": {
+    "message": "Aktywny dostęp do pojedynczych stron"
+  },
+  "permSitesEmpty": {
+    "message": "Brak — Tabdial nie utrzymuje stałego dostępu do żadnej witryny."
+  },
+  "permRevoke": {
+    "message": "Cofnij"
+  },
+  "permManageBriefAccess": {
+    "message": "Zarządzaj uprawnieniami podsumowań"
   }
 }

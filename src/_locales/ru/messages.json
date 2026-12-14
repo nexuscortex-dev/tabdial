@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "Вкладки"
   },
-  "tabsAllow": {
-    "message": "Показывать открытые в этом браузере и недавно закрытые вкладки, чтобы перейти к ним или добавить как дайлы. Tabdial читает их только на этом компьютере; они никуда не отправляются."
-  },
-  "tabsOff": {
-    "message": "Прекратить чтение вкладок"
-  },
   "tabsSaveWindow": {
     "message": "Сохранить вкладки этого окна как группу"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Только предпросмотр — откройте Pro, чтобы сохранить навсегда."
   },
-  "tabsSessionAllowHint": {
-    "message": "После разрешения здесь также можно сохранять и открывать сессии вкладок."
-  },
   "whatsNewTip": {
     "message": "Живые карточки задач и ИИ-сводки по вкладкам — классическая панель осталась прежней."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Быстрая стопка"
   },
-  "liveTabsIntro": {
-    "message": "✦ Соберите открытые вкладки в живые карточки задач за 1 секунду"
-  },
   "liveTabsCount": {
     "message": "$1 открытых вкладок готовы к сборке в карточки задач"
-  },
-  "liveTabsTry": {
-    "message": "Попробовать"
   },
   "collapseTabs": {
     "message": "Собрать в карточки"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "ИИ-сводка"
+  },
+  "organizeAllWindows": {
+    "message": "Все окна ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 вкл. · $2 ок."
+  },
+  "workspaceOpenTabs": {
+    "message": "Открытые вкладки ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Перетащите вкладку на карточку"
+  },
+  "workspaceDropToAdd": {
+    "message": "Отпустите, чтобы добавить"
+  },
+  "tabsCurrentWindow": {
+    "message": "Текущее окно"
+  },
+  "tabsOtherWindow": {
+    "message": "Окно $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Закрытое окно ($1 вкл.)"
+  },
+  "snapshotsTitle": {
+    "message": "Автоснимки"
+  },
+  "snapshotsHint": {
+    "message": "Сохраняются локально при изменении вкладок — восстановление после сбоя или закрытия."
+  },
+  "snapshotsRestore": {
+    "message": "Восстановить"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ок. · $2 вкл."
+  },
+  "snapshotsRestored": {
+    "message": "Восстановлено вкладок: $1"
+  },
+  "fetchSiteMeta": {
+    "message": "Получить заголовок и значок"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Загрузка…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Заголовок и значок обновлены"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Не удалось найти заголовок или значок"
+  },
+  "searchSourceStack": {
+    "message": "Карточка"
+  },
+  "scopeThisWindow": {
+    "message": "Это окно ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Область сортировки"
+  },
+  "organizeThisWindow": {
+    "message": "Собрать окно"
+  },
+  "aiClusterOptions": {
+    "message": "Настройки ИИ-группировки"
+  },
+  "permissionsTab": {
+    "message": "Разрешения"
+  },
+  "permissionsIntro": {
+    "message": "Все текущие разрешения Tabdial напрямую из браузера. Работа с вкладками локальна, а чтение содержимого сайтов отключено по умолчанию."
+  },
+  "permGroupCore": {
+    "message": "Встроено (только локально)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Открытые вкладки, группы и недавно закрытые"
+  },
+  "permCoreTabsDesc": {
+    "message": "Для рабочего пространства, нескольких окон, локальных снимков и восстановления. Данные не покидают браузер."
+  },
+  "permIncludedBadge": {
+    "message": "Локально"
+  },
+  "permGroupOptional": {
+    "message": "Дополнительные функции"
+  },
+  "permBookmarksDesc": {
+    "message": "Просмотр и поиск закладок в панели или импорт папки."
+  },
+  "permHistoryDesc": {
+    "message": "Поиск по недавней истории в панели и через переход z в адресной строке."
+  },
+  "permManagementDesc": {
+    "message": "Просмотр и переключение установленных расширений в панели."
+  },
+  "permNotificationsTitle": {
+    "message": "Напоминания о задачах"
+  },
+  "permNotificationsDesc": {
+    "message": "Показывать уведомления, когда наступает срок задачи."
+  },
+  "permGroupWeb": {
+    "message": "Чтение страниц сайтов (выключено по умолчанию)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Запомнить доступ к страницам для ИИ-сводок (без повторных запросов)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "По умолчанию сводки запрашивают только сайты карточки и сразу отзывают доступ. Можно включить и отозвать в любой момент."
+  },
+  "permSitesHeading": {
+    "message": "Активный доступ к отдельным сайтам"
+  },
+  "permSitesEmpty": {
+    "message": "Нет — Tabdial не хранит постоянный доступ ни к одному сайту."
+  },
+  "permRevoke": {
+    "message": "Отозвать"
+  },
+  "permManageBriefAccess": {
+    "message": "Настроить разрешения сводок"
   }
 }

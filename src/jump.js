@@ -3,6 +3,7 @@
 // in background.js; the browsing history is turned on and off in Settings.
 import { dialsOf, urlKey } from './merge.js';
 import { buildSearchUrl } from './search.js';
+import { isArchivedStack, loadStacks } from './stacks.js';
 
 // zoxide's frecency: the visits, weighted by how long ago the last one was.
 export function frecency(visits, lastVisit, now) {
@@ -12,8 +13,10 @@ export function frecency(visits, lastVisit, now) {
 
 // Every dial and history page once (a dial and a page with the same address are one), best first. A dial takes the
 // visits of its page in the history; one never visited still counts, after the visited ones, in grid order. The words
-// leave out the https:// and www. that every address has.
-export function candidates(dials, pages, now = Date.now()) {
+// leave out the https:// and www. that every address has. Open tabs (`open`, with their `tabId` and `windowId`) and the
+// pages of the desk's task cards (with their `stackName`, which the words include, active cards before archived ones)
+// join when given; a page already there only gains those fields.
+export function candidates(dials, pages, now = Date.now(), { tabs = [], stacks = [] } = {}) {
   const byUrl = new Map();
   for (const { url, title } of dials) if (!byUrl.has(urlKey(url))) byUrl.set(urlKey(url), { url, title, score: 0 });
   for (const p of pages) {
@@ -22,8 +25,22 @@ export function candidates(dials, pages, now = Date.now()) {
     if (dial) dial.score = score;
     else byUrl.set(urlKey(p.url), { url: p.url, title: p.title || '', score });
   }
+  for (const tab of tabs) {
+    if (!webUrl(tab?.url)) continue;
+    const known = byUrl.get(urlKey(tab.url));
+    if (!known) byUrl.set(urlKey(tab.url), { url: tab.url, title: tab.title || '', score: 0, open: true, tabId: tab.id, windowId: tab.windowId });
+    else if (!known.open) Object.assign(known, { open: true, tabId: tab.id, windowId: tab.windowId });
+  }
+  for (const stack of orderedStacks(stacks)) {
+    for (const tab of stack.tabs || []) {
+      if (!webUrl(tab?.url)) continue;
+      const known = byUrl.get(urlKey(tab.url));
+      if (!known) byUrl.set(urlKey(tab.url), { url: tab.url, title: tab.title || '', score: 0, stackName: stack.name });
+      else known.stackName ??= stack.name;
+    }
+  }
   return [...byUrl.values()].sort((a, b) => b.score - a.score)
-    .map((c) => ({ ...c, words: `${c.url.replace(/^https?:\/\/(www\.)?/i, '')}\n${c.title}`.toLowerCase() }));
+    .map((c) => ({ ...c, words: searchWords(c.url, c.title, c.stackName) }));
 }
 
 // The candidates with every word of `text` in their address or title, ignoring case. No words: all of them. Like z
@@ -39,12 +56,18 @@ export function matching(list, text) {
   return first.concat(rest);
 }
 
-// The dials, plus the browsing history once the user has allowed it in Settings.
+// The dials and the task cards' pages, plus the browsing history once the user has allowed it in Settings and the open
+// tabs once they have allowed reading them (neither is ever asked for here).
 export async function jumpList(state) {
-  const allowed = await chrome.permissions.contains({ permissions: ['history'] });
+  const [allowed, tabsAllowed, { stacks }] = await Promise.all([
+    chrome.permissions.contains({ permissions: ['history'] }),
+    chrome.permissions.contains({ permissions: ['tabs'] }),
+    loadStacks().catch(() => ({ stacks: [] })),
+  ]);
   // ponytail: the newest 5000 pages only; raise it if old favorites go missing. startTime: the default is the last day.
   const pages = allowed ? await chrome.history.search({ text: '', startTime: 0, maxResults: 5000 }) : [];
-  return { allowed, list: candidates(state.groups.flatMap(dialsOf), pages.filter((p) => /^https?:/.test(p.url))) };
+  const tabs = tabsAllowed ? await Promise.resolve().then(() => chrome.tabs.query({})).catch(() => []) : [];
+  return { allowed, list: candidates(state.groups.flatMap(dialsOf), pages.filter((p) => /^https?:/.test(p.url)), Date.now(), { tabs, stacks }) };
 }
 
 // The Search box: the dials of every group, those of the group being viewed first, each with its `dial`. matching()
@@ -64,7 +87,15 @@ const webUrl = (url) => {
   }
 };
 
-const searchWords = (url, title) => `${url.replace(/^https?:\/\/(www\.)?/i, '')}\n${title}`.toLowerCase();
+const orderedStacks = (stacks) => [...stacks.filter((s) => !isArchivedStack(s)), ...stacks.filter(isArchivedStack)];
+
+function searchWords(url, title, ...extra) {
+  return [url.replace(/^https?:\/\/(www\.)?/i, ''), title, ...extra.filter(Boolean)].join('\n').toLowerCase();
+}
+
+// What a task card says besides its pages: its notes, to-dos and the start of its brief.
+const stackMemo = (stack) => [stack.note, ...(stack.todos || []).map((x) => x?.text), String(stack.brief?.text || '').slice(0, 1500)]
+  .filter((x) => typeof x === 'string' && x).join('\n');
 
 /**
  * One unified local-search result. `dial`, `groupId` and `groupName` are present on a dial result, `tabId` and
@@ -72,35 +103,41 @@ const searchWords = (url, title) => `${url.replace(/^https?:\/\/(www\.)?/i, '')}
  * history result.
  *
  * @typedef {object} UnifiedSearchResult
- * @property {'dial' | 'tab' | 'bookmark' | 'history'} kind where the result came from
+ * @property {'dial' | 'tab' | 'stack' | 'bookmark' | 'history'} kind where the result came from
  * @property {string} url the address to open
  * @property {string} title the title to show
  * @property {object} [dial] the dial object, for `kind: 'dial'`
  * @property {string} [groupId] the dial's group id, for `kind: 'dial'`
  * @property {string} [groupName] the dial's group name, for `kind: 'dial'`
- * @property {number} [tabId] the open tab's id, for `kind: 'tab'` or a dial already open
+ * @property {string} [stackId] the task card's id, for `kind: 'stack'`
+ * @property {string} [stackName] the task card's name, for `kind: 'stack'`
+ * @property {boolean} [archived] whether the task card is archived, for `kind: 'stack'`
+ * @property {number} [tabId] the open tab's id, for `kind: 'tab'`, a task card page or a dial already open
  * @property {number} [windowId] the open tab's window id, for `kind: 'tab'` or a dial already open
  * @property {string} [folder] the bookmark's folder, for `kind: 'bookmark'`
  * @property {number} [score] the history page's frecency, for `kind: 'history'`
  */
 
 /**
- * Search every local source the Search box can open: dials, open tabs, bookmarks and browsing history.
+ * Search every local source the Search box can open: dials, open tabs, task card pages, bookmarks and browsing history.
  *
  * Every result has `kind`, `url` and `title`. Dial results also carry `dial`, `groupId` and `groupName`; tab results
- * `tabId` and `windowId`; bookmark results `folder`; history results their frecency `score`. Addresses are deduplicated
- * with `urlKey`, preferring a dial over a tab, a tab over a bookmark and a bookmark over history. When a dial is already
- * open, its single dial result carries that tab's `tabId` and `windowId` instead of producing a second result.
+ * `tabId` and `windowId`; task card page results `stackId`, `stackName`, `archived` (and the open tab's ids); bookmark
+ * results `folder`; history results their frecency `score`. Addresses are deduplicated with `urlKey`, preferring a dial
+ * over a tab, a tab over a task card page, a task card page over a bookmark and a bookmark over history. When a dial is
+ * already open, its single dial result carries that tab's `tabId` and `windowId` instead of producing a second result.
  *
  * Matching is the same multi-word matching as {@link matching}: every whitespace-separated word must appear in the
  * address or title, case-insensitively; results where every word starts a word come before substring matches. Within
- * either tier the order is active-group dials, other-group dials, tabs, bookmarks, then history. History is ordered by
- * frecency, the other sources keep their input order.
+ * either tier the order is active-group dials, other-group dials, tabs, task card pages (active cards first),
+ * bookmarks, then history. A task card page also matches the words of its card's name, notes, to-dos and brief, as does
+ * a dial or tab of the same address. History is ordered by frecency, the other sources keep their input order.
  *
  * @param {object} source the local sources and search text
  * @param {Array<object>} [source.groups] dial groups, each `{ id, name, dials }` (folders included)
  * @param {string} [source.activeGroupId] the group being viewed, whose dials rank first
  * @param {Array<{id: number, windowId: number, url: string, title?: string}>} [source.tabs] open tabs
+ * @param {Array<object>} [source.stacks] task cards (stacks.js), active and archived
  * @param {Array<{url: string, title?: string, folder?: string}>} [source.bookmarks] bookmarks
  * @param {Array<{url: string, title?: string, visitCount: number, lastVisitTime: number}>} [source.history] history pages
  * @param {string} [source.query] the words to match; blank returns no results
@@ -109,7 +146,7 @@ const searchWords = (url, title) => `${url.replace(/^https?:\/\/(www\.)?/i, '')}
  * @returns {UnifiedSearchResult[]} the unified matches, best first
  */
 export function unifiedSearch({
-  groups = [], activeGroupId = '', tabs = [], bookmarks = [], history = [], query = '', limit = 20, now = Date.now(),
+  groups = [], activeGroupId = '', tabs = [], bookmarks = [], history = [], stacks = [], query = '', limit = 20, now = Date.now(),
 } = {}) {
   const text = String(query ?? '');
   if (!text.trim()) return [];
@@ -121,12 +158,23 @@ export function unifiedSearch({
     if (!tabByUrl.has(key)) tabByUrl.set(key, tab);
   }
 
+  const cards = new Map(); // address -> the words of every card that holds the page, so its dial or tab matches them too
+  const cardWords = (key) => cards.get(key) || [];
+  for (const stack of orderedStacks(stacks || [])) {
+    const memo = stackMemo(stack);
+    for (const page of stack.tabs || []) {
+      if (!page || !webUrl(page.url)) continue;
+      const key = urlKey(page.url);
+      cards.set(key, [...cardWords(key), stack.name, memo]);
+    }
+  }
+
   const entries = [];
   const seen = new Set();
-  const add = (key, entry) => {
+  const add = (key, entry, ...extra) => {
     if (seen.has(key)) return;
     seen.add(key);
-    entries.push({ ...entry, words: searchWords(entry.url, entry.title) });
+    entries.push({ ...entry, words: searchWords(entry.url, entry.title, ...extra) });
   };
   const addDial = (group, dial) => {
     if (!dial || !webUrl(dial.url)) return;
@@ -135,7 +183,7 @@ export function unifiedSearch({
     add(key, {
       kind: 'dial', url: dial.url, title: dial.title || '', dial, groupId: group.id, groupName: group.name || '',
       ...(tab && { tabId: tab.id, windowId: tab.windowId }),
-    });
+    }, ...cardWords(key));
   };
 
   const allGroups = groups || [];
@@ -144,7 +192,18 @@ export function unifiedSearch({
 
   for (const tab of tabs || []) {
     if (!tab || !webUrl(tab.url)) continue;
-    add(urlKey(tab.url), { kind: 'tab', url: tab.url, title: tab.title || '', tabId: tab.id, windowId: tab.windowId });
+    add(urlKey(tab.url), { kind: 'tab', url: tab.url, title: tab.title || '', tabId: tab.id, windowId: tab.windowId }, ...cardWords(urlKey(tab.url)));
+  }
+  for (const stack of orderedStacks(stacks || [])) {
+    for (const page of stack.tabs || []) {
+      if (!page || !webUrl(page.url)) continue;
+      const key = urlKey(page.url);
+      const tab = tabByUrl.get(key);
+      add(key, {
+        kind: 'stack', url: page.url, title: page.title || '', stackId: stack.id, stackName: stack.name, archived: isArchivedStack(stack),
+        ...(tab && { tabId: tab.id, windowId: tab.windowId }),
+      }, ...cardWords(key));
+    }
   }
   for (const bookmark of bookmarks || []) {
     if (!bookmark || !webUrl(bookmark.url)) continue;
@@ -174,10 +233,16 @@ export function searchWeb(text, engine = null, disposition = 'currentTab') {
 
 // Open the best match for what was typed (or the suggestion picked, by its address) where the address bar says to:
 // onInputEntered's disposition. With no match, search the web for it.
-export function jump(list, text, disposition = 'currentTab', engine = null) {
+// A match already open in a tab is switched to, its window brought forward, not opened a second time (when that tab is
+// gone, it is opened as usual).
+export async function jump(list, text, disposition = 'currentTab', engine = null) {
   const best = list.find((c) => c.url === text) || matching(list, text)[0];
-  if (best) return open(best.url, disposition);
-  return searchWeb(text, engine, disposition);
+  if (!best) return searchWeb(text, engine, disposition);
+  if (best.tabId !== undefined && disposition === 'currentTab') {
+    const switched = await Promise.resolve().then(() => chrome.tabs.update(best.tabId, { active: true })).then(() => true, () => false);
+    if (switched) return Promise.resolve().then(() => chrome.windows?.update?.(best.windowId, { focused: true })).catch(() => {});
+  }
+  return open(best.url, disposition);
 }
 
 export function open(url, disposition) {

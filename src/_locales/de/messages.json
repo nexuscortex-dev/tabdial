@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "Tabs"
   },
-  "tabsAllow": {
-    "message": "Zeige die in diesem Browser geöffneten und zuletzt geschlossenen Tabs, um zu einem zu wechseln oder ihn als Dial hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
-  },
-  "tabsOff": {
-    "message": "Tabs nicht mehr lesen"
-  },
   "tabsSaveWindow": {
     "message": "Tabs dieses Fensters als Gruppe speichern"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "Nur Live-Vorschau — Pro freischalten, um dauerhaft zu speichern."
   },
-  "tabsSessionAllowHint": {
-    "message": "Nach der Freigabe kannst du hier auch Tab-Sitzungen speichern und wieder öffnen."
-  },
   "whatsNewTip": {
     "message": "Neu: Living-Workspace-Karten & KI-Briefings — Ihr klassisches Speed Dial bleibt unverändert."
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "Schnellablage"
   },
-  "liveTabsIntro": {
-    "message": "✦ Offene Tabs in 1 Sekunde in lebendige Aufgabenkarten ordnen"
-  },
   "liveTabsCount": {
     "message": "$1 offene Tabs bereit zum Ordnen in Aufgabenkarten"
-  },
-  "liveTabsTry": {
-    "message": "Jetzt testen"
   },
   "collapseTabs": {
     "message": "In Karten ordnen"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "KI-Briefing"
+  },
+  "organizeAllWindows": {
+    "message": "Alle Fenster ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 Tabs · $2 Fenster"
+  },
+  "workspaceOpenTabs": {
+    "message": "Offene Tabs ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Ziehen Sie einen Tab auf eine Aufgabenkarte, um ihn abzulegen"
+  },
+  "workspaceDropToAdd": {
+    "message": "Zum Hinzufügen ablegen"
+  },
+  "tabsCurrentWindow": {
+    "message": "Aktuelles Fenster"
+  },
+  "tabsOtherWindow": {
+    "message": "Fenster $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Geschlossenes Fenster ($1 Tabs)"
+  },
+  "snapshotsTitle": {
+    "message": "Auto-Schnappschüsse"
+  },
+  "snapshotsHint": {
+    "message": "Lokal bei jeder Tab-Änderung gespeichert — Fenster nach Absturz oder Versehen wiederherstellen."
+  },
+  "snapshotsRestore": {
+    "message": "Wiederherstellen"
+  },
+  "snapshotsMeta": {
+    "message": "$1 Fenster · $2 Tabs"
+  },
+  "snapshotsRestored": {
+    "message": "$1 Tabs wiederhergestellt"
+  },
+  "fetchSiteMeta": {
+    "message": "Titel & Symbol abrufen"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Wird abgerufen…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titel und Symbol aktualisiert"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Kein Titel oder Symbol für diese Adresse gefunden"
+  },
+  "searchSourceStack": {
+    "message": "Aufgabenkarte"
+  },
+  "scopeThisWindow": {
+    "message": "Dieses Fenster ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Ordnungsbereich"
+  },
+  "organizeThisWindow": {
+    "message": "Fenster ordnen"
+  },
+  "aiClusterOptions": {
+    "message": "KI-Gruppierungsoptionen"
+  },
+  "permissionsTab": {
+    "message": "Berechtigungen"
+  },
+  "permissionsIntro": {
+    "message": "Alle aktiven Browser-Berechtigungen von Tabdial auf einen Blick. Tab-Funktionen bleiben lokal; Website-Zugriff ist standardmäßig aus."
+  },
+  "permGroupCore": {
+    "message": "Integriert (nur lokal)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Offene Tabs, Tabgruppen & kürzlich geschlossen"
+  },
+  "permCoreTabsDesc": {
+    "message": "Für Workspace, Fenster-Organisation, Speicher-Anzeige, lokale Schnappschüsse und Wiederherstellung. Verlässt nie den Browser."
+  },
+  "permIncludedBadge": {
+    "message": "Nur lokal"
+  },
+  "permGroupOptional": {
+    "message": "Optionale Funktionen"
+  },
+  "permBookmarksDesc": {
+    "message": "Lesezeichen in der Seitenleiste durchsuchen oder ordnerweise importieren."
+  },
+  "permHistoryDesc": {
+    "message": "Verlauf in der Seitenleiste und über z-Sprung in der Adressleiste durchsuchen."
+  },
+  "permManagementDesc": {
+    "message": "Installierte Erweiterungen in der Seitenleiste anzeigen und umschalten."
+  },
+  "permNotificationsTitle": {
+    "message": "Aufgaben-Erinnerungen"
+  },
+  "permNotificationsDesc": {
+    "message": "Desktop-Benachrichtigungen anzeigen, wenn eine Aufgabe fällig ist."
+  },
+  "permGroupWeb": {
+    "message": "Zugriff auf Website-Inhalte (standardmäßig aus)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Seitenzugriff für KI-Briefings merken (keine erneuten Rückfragen)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Standardmäßig fragt jedes Briefing nur nach den jeweiligen Seiten und gibt den Zugriff sofort zurück. Jederzeit widerrufbar."
+  },
+  "permSitesHeading": {
+    "message": "Aktive Einzelseiten-Berechtigungen"
+  },
+  "permSitesEmpty": {
+    "message": "Keine — Tabdial hält keinen dauerhaften Zugriff auf Websites."
+  },
+  "permRevoke": {
+    "message": "Widerrufen"
+  },
+  "permManageBriefAccess": {
+    "message": "Briefing-Berechtigungen verwalten"
   }
 }

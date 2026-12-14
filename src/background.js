@@ -8,10 +8,11 @@ import { jumpList, matching, jump, open } from './jump.js';
 import { t } from './i18n.js';
 import { pending, remindAt } from './todos.js';
 import { captureTab } from './thumbs.js';
-import { siteIcon } from './hires.js';
+import { siteIcon, siteMeta } from './hires.js';
 import { checkLink } from './cleanup.js';
 import { WHATS_NEW_ID } from './whatsnew.js';
 import { fetchPageText } from './extract.js';
+import { captureCurrentSnapshot } from './snapshots.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
 // an empty folder behind, apart from the one a move is just about to fill.
@@ -174,6 +175,7 @@ chrome.contextMenus?.onClicked.addListener(async (info, tab) => {
 // A new install also opens welcome.html, which says to keep the new tab page when the browser asks.
 chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
   await setupContextMenus();
+  scheduleSnapshot();
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' }).catch(() => {}); // fails in a Firefox where every window is private
   scheduleWebDav().catch(() => {});
   try {
@@ -199,10 +201,35 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 });
 chrome.runtime.onStartup.addListener(async () => {
   await setupContextMenus();
+  scheduleSnapshot();
   scheduleDrive().catch(() => {});
   scheduleWebDav().catch(() => {});
   planReminders().catch(() => {});
 });
+
+// Automatic snapshots (snapshots.js): while the user has allowed reading tabs, the open windows are written down, locally
+// and without any request, a few seconds after the tabs change; a window closing is written down at once. A burst of
+// changes shares the one pending write (a page that rewrites its title every second must not postpone it for ever).
+// Without the permission a capture does nothing, and nothing here ever asks for it.
+const SNAPSHOT_DELAY_MS = 4000;
+let snapshotTimer = null;
+const snapshotNow = (reason) => captureCurrentSnapshot({ reason }).catch((err) => console.error('Snapshot failed', err));
+function scheduleSnapshot(reason = 'auto') {
+  if (reason !== 'auto') {
+    clearTimeout(snapshotTimer);
+    snapshotTimer = null;
+    return snapshotNow(reason);
+  }
+  snapshotTimer ??= setTimeout(() => {
+    snapshotTimer = null;
+    snapshotNow('auto');
+  }, SNAPSHOT_DELAY_MS);
+}
+for (const name of ['onCreated', 'onRemoved', 'onMoved', 'onAttached', 'onDetached']) chrome.tabs?.[name]?.addListener(() => scheduleSnapshot());
+chrome.tabs?.onUpdated?.addListener((id, change) => {
+  if ('url' in change || 'title' in change || 'groupId' in change) scheduleSnapshot();
+});
+chrome.windows?.onRemoved?.addListener(() => scheduleSnapshot('window-closed'));
 
 // To-do reminders (todos.js): a to-do not done with a due time has an alarm, `todo:<id>|<due>`, made again whenever
 // the to-dos change, here or synced in. When it goes off, a notification says it, if the user allowed them (the new tab
@@ -238,8 +265,8 @@ chrome.notifications?.onClicked.addListener((name) => {
 // XML; Firefox shows them as plain text.
 const xml = (s) => (location.protocol === 'moz-extension:' ? s
   : s.replace(/[&<>"']/g, (c) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot', "'": 'apos' }[c]};`));
-const describe = ({ url, title }) => (location.protocol === 'moz-extension:' ? [title, url].filter(Boolean).join(' – ')
-  : `${title ? `${xml(title)} <dim>–</dim> ` : ''}<url>${xml(url)}</url>`);
+const describe = ({ url, title, open, stackName }) => (location.protocol === 'moz-extension:' ? [title, url, stackName && `[${stackName}]`].filter(Boolean).join(' – ')
+  : `${open ? '● ' : ''}${title ? `${xml(title)} <dim>–</dim> ` : ''}<url>${xml(url)}</url>${stackName ? ` <dim>[${xml(stackName)}]</dim>` : ''}`);
 let session; // the dials and the history, read once per address bar session
 let typed = ''; // picking the history row puts its own text in place of what was typed
 const jumpData = () => (session ??= load().then(jumpList));
@@ -291,6 +318,12 @@ chrome.runtime.onMessage.addListener(({ addTab: tab, ...options }, sender, respo
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (typeof message?.fetchPageText !== 'string' || sender?.id !== chrome.runtime.id) return;
   fetchPageText(message.fetchPageText).then(respond, () => respond({ ok: false, reason: 'network' }));
+  return true;
+});
+
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (typeof message?.siteMeta !== 'string' || sender?.id !== chrome.runtime.id) return;
+  siteMeta(message.siteMeta).then(respond, () => respond({ title: '', icon: '' }));
   return true;
 });
 

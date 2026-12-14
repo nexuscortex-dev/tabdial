@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Lapok"
   },
-  "tabsAllow": {
-    "message": "Nézd meg a böngészőben megnyitott és a nemrég bezárt lapokat, hogy átválthass rájuk vagy dialként hozzáadd őket. A Tabdial csak ezen a számítógépen olvassa őket; sehová nem küldi el."
-  },
-  "tabsOff": {
-    "message": "Lapok olvasásának leállítása"
-  },
   "tabsSaveWindow": {
     "message": "Az ablak lapjainak mentése csoportként"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Csak élő előnézet — oldd fel a Pro-t a végleges mentéshez."
   },
-  "tabsSessionAllowHint": {
-    "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
-  },
   "whatsNewTip": {
     "message": "Új Living Workspace feladatkártyák és AI-összegzések — a klasszikus gyorshívó változatlan."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Gyors gyűjtő"
   },
-  "liveTabsIntro": {
-    "message": "✦ Rendezd a nyitott lapokat élő feladatkártyákba 1 másodperc alatt"
-  },
   "liveTabsCount": {
     "message": "$1 nyitott lap készen áll a feladatkártyákba rendezésre"
-  },
-  "liveTabsTry": {
-    "message": "Próbáld ki"
   },
   "collapseTabs": {
     "message": "Rendezés kártyákba"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI-összefoglaló"
+  },
+  "organizeAllWindows": {
+    "message": "Minden ablak ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 lap · $2 ablak"
+  },
+  "workspaceOpenTabs": {
+    "message": "Nyitott lapok ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Húzz bármely lapot egy feladatkártyára"
+  },
+  "workspaceDropToAdd": {
+    "message": "Dobd ide a hozzáadáshoz"
+  },
+  "tabsCurrentWindow": {
+    "message": "Aktuális ablak"
+  },
+  "tabsOtherWindow": {
+    "message": "Ablak $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Bezárt ablak ($1 lap)"
+  },
+  "snapshotsTitle": {
+    "message": "Automatikus mentések"
+  },
+  "snapshotsHint": {
+    "message": "Helyben mentve lapváltozáskor, összeomlás vagy véletlen bezárás esetére."
+  },
+  "snapshotsRestore": {
+    "message": "Visszaállítás"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ablak · $2 lap"
+  },
+  "snapshotsRestored": {
+    "message": "$1 lap visszaállítva"
+  },
+  "fetchSiteMeta": {
+    "message": "Cím és ikon lekérése"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Lekérés…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Cím és ikon frissítve"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Nem található cím vagy ikon ehhez a címhez"
+  },
+  "searchSourceStack": {
+    "message": "Feladatkártya"
+  },
+  "scopeThisWindow": {
+    "message": "Ez az ablak ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Rendezési hatókör"
+  },
+  "organizeThisWindow": {
+    "message": "Ablak rendezése"
+  },
+  "aiClusterOptions": {
+    "message": "AI-csoportosítási beállítások"
+  },
+  "permissionsTab": {
+    "message": "Engedélyek"
+  },
+  "permissionsIntro": {
+    "message": "A Tabdial összes aktív böngészőengedélye élőben. A lapkezelés helyi marad; a weboldalak tartalmának olvasása alapból kikapcsolt."
+  },
+  "permGroupCore": {
+    "message": "Beépített (csak helyi)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Nyitott lapok, lapcsoportok és nemrég bezártak"
+  },
+  "permCoreTabsDesc": {
+    "message": "A munkaterülethez, több ablakhoz, helyi pillanatképekhez és visszaállításhoz. Soha nem hagyja el a böngészőt."
+  },
+  "permIncludedBadge": {
+    "message": "Csak helyi"
+  },
+  "permGroupOptional": {
+    "message": "Opcionális funkciók"
+  },
+  "permBookmarksDesc": {
+    "message": "Könyvjelzők böngészése és keresése a fiókban, vagy mappa importálása."
+  },
+  "permHistoryDesc": {
+    "message": "Előzmények keresése a fiókban és a címsor z parancsával."
+  },
+  "permManagementDesc": {
+    "message": "Telepített bővítmények megtekintése és kapcsolása a fiókból."
+  },
+  "permNotificationsTitle": {
+    "message": "Teendő-emlékeztetők"
+  },
+  "permNotificationsDesc": {
+    "message": "Asztali értesítés megjelenítése egy teendő határidejekor."
+  },
+  "permGroupWeb": {
+    "message": "Weboldalak tartalmának olvasása (alapból kikapcsolva)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Oldalhozzáférés megjegyzése AI-összefoglalókhoz (nincs ismételt kérdés)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Alapértelmezetten az összefoglalók csak a kártya oldalait kérik, majd azonnal visszaadják. Bármikor visszavonható."
+  },
+  "permSitesHeading": {
+    "message": "Aktív egyedi webhely-hozzáférések"
+  },
+  "permSitesEmpty": {
+    "message": "Nincs — a Tabdial nem tart fenn állandó hozzáférést egyetlen oldalhoz sem."
+  },
+  "permRevoke": {
+    "message": "Visszavonás"
+  },
+  "permManageBriefAccess": {
+    "message": "Összefoglaló engedélyeinek kezelése"
   }
 }

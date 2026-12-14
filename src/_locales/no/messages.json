@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Faner"
   },
-  "tabsAllow": {
-    "message": "Se fanene som er åpne i denne nettleseren og de som nylig ble lukket, for å bytte til en eller legge den til som dial. Tabdial leser dem bare på denne datamaskinen; de sendes ingen steder."
-  },
-  "tabsOff": {
-    "message": "Slutt å lese faner"
-  },
   "tabsSaveWindow": {
     "message": "Lagre dette vinduets faner som en gruppe"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Kun forhåndsvisning — lås opp Pro for å lagre permanent."
   },
-  "tabsSessionAllowHint": {
-    "message": "Når du tillater dette, kan du også lagre og åpne faneøkter her."
-  },
   "whatsNewTip": {
     "message": "Nye Living Workspace-oppgavekort og AI-sammendrag — ditt klassiske hurtigvalg er uendret."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Hurtigbunke"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organiser åpne faner i levende oppgavekort på 1 sekund"
-  },
   "liveTabsCount": {
     "message": "$1 åpne faner klare til å organiseres i oppgavekort"
-  },
-  "liveTabsTry": {
-    "message": "Prøv nå"
   },
   "collapseTabs": {
     "message": "Organiser i kort"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "KI-oppsummering"
+  },
+  "organizeAllWindows": {
+    "message": "Alle vinduer ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 faner · $2 vinduer"
+  },
+  "workspaceOpenTabs": {
+    "message": "Åpne faner ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Dra en fane over til et oppgavekort"
+  },
+  "workspaceDropToAdd": {
+    "message": "Slipp for å legge til"
+  },
+  "tabsCurrentWindow": {
+    "message": "Gjeldende vindu"
+  },
+  "tabsOtherWindow": {
+    "message": "Vindu $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Lukket vindu ($1 faner)"
+  },
+  "snapshotsTitle": {
+    "message": "Auto-øyeblikksbilder"
+  },
+  "snapshotsHint": {
+    "message": "Lagres lokalt når fanene endres, slik at vinduer kan gjenopprettes etter krasj."
+  },
+  "snapshotsRestore": {
+    "message": "Gjenopprett"
+  },
+  "snapshotsMeta": {
+    "message": "$1 vinduer · $2 faner"
+  },
+  "snapshotsRestored": {
+    "message": "Gjenopprettet $1 faner"
+  },
+  "fetchSiteMeta": {
+    "message": "Hent tittel og ikon"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Henter…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Tittel og ikon oppdatert"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Fant ingen tittel eller ikon for denne adressen"
+  },
+  "searchSourceStack": {
+    "message": "Oppgavekort"
+  },
+  "scopeThisWindow": {
+    "message": "Dette vinduet ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Omfang for rydding"
+  },
+  "organizeThisWindow": {
+    "message": "Rydd vindu"
+  },
+  "aiClusterOptions": {
+    "message": "AI-grupperingsvalg"
+  },
+  "permissionsTab": {
+    "message": "Tillatelser"
+  },
+  "permissionsIntro": {
+    "message": "Alt Tabdial har tilgang til i sanntid fra nettleseren. Faneverktøy forblir lokale; lesing av nettsider er slått av som standard."
+  },
+  "permGroupCore": {
+    "message": "Innebygd (kun lokalt)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Åpne faner, fanegrupper og nylig lukkede"
+  },
+  "permCoreTabsDesc": {
+    "message": "Driver arbeidsområde, flere vinduer, lokale øyeblikksbilder og gjenoppretting. Forlater aldri nettleseren."
+  },
+  "permIncludedBadge": {
+    "message": "Kun lokalt"
+  },
+  "permGroupOptional": {
+    "message": "Valgfrie funksjoner"
+  },
+  "permBookmarksDesc": {
+    "message": "Bla i og søk i bokmerker i skuffen, eller importer en mappe."
+  },
+  "permHistoryDesc": {
+    "message": "Søk i nylig historikk i skuffen og med z i adressefeltet."
+  },
+  "permManagementDesc": {
+    "message": "Vis og slå på/av installerte utvidelser fra skuffen."
+  },
+  "permNotificationsTitle": {
+    "message": "Oppgavepåminnelser"
+  },
+  "permNotificationsDesc": {
+    "message": "Vis skrivebordsvarsler når en oppgave forfaller."
+  },
+  "permGroupWeb": {
+    "message": "Lesing av nettsideinnhold (av som standard)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Husk sidetilgang for AI-sammendrag (hopp over gjentatte spørsmål)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Som standard ber sammendrag kun om kortets nettsteder og slipper tilgangen straks. Kan trekkes tilbake når som helst."
+  },
+  "permSitesHeading": {
+    "message": "Aktiv tilgang til enkeltsider"
+  },
+  "permSitesEmpty": {
+    "message": "Ingen — Tabdial har ingen permanent tilgang til noen nettside."
+  },
+  "permRevoke": {
+    "message": "Trekk tilbake"
+  },
+  "permManageBriefAccess": {
+    "message": "Administrer sammendragstillatelser"
   }
 }

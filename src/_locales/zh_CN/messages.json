@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "标签页"
   },
-  "tabsAllow": {
-    "message": "在这里查看浏览器中打开和最近关闭的标签页，可以切换过去或添加为网站。Tabdial 只在这台电脑上读取，不会发送到任何地方。"
-  },
-  "tabsOff": {
-    "message": "停止读取标签页"
-  },
   "tabsSaveWindow": {
     "message": "将当前窗口的标签页存为分组"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "当前为实时预览，解锁 Pro 后永久保存。"
   },
-  "tabsSessionAllowHint": {
-    "message": "授权后，还可以在这里一键保存和重开标签页会话。"
-  },
   "whatsNewTip": {
     "message": "新增活桌面任务卡与整组网页 AI 简报，经典九宫格分毫未改。"
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "快速暂存"
   },
-  "liveTabsIntro": {
-    "message": "✦ 1 秒把当前打开标签整理成活任务卡"
-  },
   "liveTabsCount": {
     "message": "当前有 $1 个未归整标签可整理成任务卡"
-  },
-  "liveTabsTry": {
-    "message": "立即体验"
   },
   "collapseTabs": {
     "message": "1 秒整理成任务卡"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "AI 简报"
+  },
+  "organizeAllWindows": {
+    "message": "全部窗口 ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 个标签 · $2 个窗口"
+  },
+  "workspaceOpenTabs": {
+    "message": "已打开标签 ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "拖动任意标签到任务卡"
+  },
+  "workspaceDropToAdd": {
+    "message": "松手加入此任务卡"
+  },
+  "tabsCurrentWindow": {
+    "message": "当前窗口"
+  },
+  "tabsOtherWindow": {
+    "message": "窗口 $1"
+  },
+  "tabsClosedWindow": {
+    "message": "已关闭窗口（$1 个标签）"
+  },
+  "snapshotsTitle": {
+    "message": "自动防丢快照"
+  },
+  "snapshotsHint": {
+    "message": "标签变动时自动保存在本地，可在崩溃或误关窗口后一键恢复。"
+  },
+  "snapshotsRestore": {
+    "message": "恢复"
+  },
+  "snapshotsMeta": {
+    "message": "$1 个窗口 · $2 个标签"
+  },
+  "snapshotsRestored": {
+    "message": "已恢复 $1 个标签"
+  },
+  "fetchSiteMeta": {
+    "message": "获取标题和图标"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "获取中…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "已补全标题与图标"
+  },
+  "fetchSiteMetaNone": {
+    "message": "未能从该网址获取到标题或图标"
+  },
+  "searchSourceStack": {
+    "message": "任务卡"
+  },
+  "scopeThisWindow": {
+    "message": "本窗 ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "整理范围"
+  },
+  "organizeThisWindow": {
+    "message": "整理此窗"
+  },
+  "aiClusterOptions": {
+    "message": "AI 归类选项"
+  },
+  "permissionsTab": {
+    "message": "权限"
+  },
+  "permissionsIntro": {
+    "message": "实时查看并管理 Tabdial 当前持有的全部浏览器权限。核心标签管理仅在本地运行，网页正文读取默认关闭。"
+  },
+  "permGroupCore": {
+    "message": "基础内置（仅本地）"
+  },
+  "permCoreTabsTitle": {
+    "message": "打开的标签页、标签组与最近关闭"
+  },
+  "permCoreTabsDesc": {
+    "message": "在本机整理多窗口标签、恢复关闭整窗、自动快照与地址栏切回，标签页数据绝不离开浏览器。"
+  },
+  "permIncludedBadge": {
+    "message": "仅本地"
+  },
+  "permGroupOptional": {
+    "message": "可选功能（按需开启）"
+  },
+  "permBookmarksDesc": {
+    "message": "在侧栏浏览和搜索书签，或按文件夹导入。"
+  },
+  "permHistoryDesc": {
+    "message": "在侧栏和地址栏 z 跳转中搜索近期浏览历史。"
+  },
+  "permManagementDesc": {
+    "message": "在侧栏查看并快捷开关已安装的浏览器扩展。"
+  },
+  "permNotificationsTitle": {
+    "message": "待办定时提醒"
+  },
+  "permNotificationsDesc": {
+    "message": "待办到达截止时间时发送系统通知。"
+  },
+  "permGroupWeb": {
+    "message": "网页内容读取（默认关闭）"
+  },
+  "briefKeepAccessLabel": {
+    "message": "记住网页读取权限（以后 AI 简报不再每次询问）"
+  },
+  "briefKeepAccessDesc": {
+    "message": "默认仅临时申请当前卡片网页权限且用完即还；开启后跨站生成简报不再重复弹窗，随时可一键撤销。"
+  },
+  "permSitesHeading": {
+    "message": "已保留的单个站点权限"
+  },
+  "permSitesEmpty": {
+    "message": "无——当前未保留任何网站的常驻读取权限。"
+  },
+  "permRevoke": {
+    "message": "撤销"
+  },
+  "permManageBriefAccess": {
+    "message": "在权限中心管理简报权限"
   }
 }

@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "タブ"
   },
-  "tabsAllow": {
-    "message": "このブラウザーで開いているタブと最近閉じたタブをここに表示し、切り替えたりダイヤルに追加したりできます。Tabdial はこのコンピューター上だけで読み取り、どこにも送信しません。"
-  },
-  "tabsOff": {
-    "message": "タブの読み取りを停止"
-  },
   "tabsSaveWindow": {
     "message": "このウィンドウのタブをグループとして保存"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "ライブプレビュー中です — Pro をアンロックすると保存できます。"
   },
-  "tabsSessionAllowHint": {
-    "message": "許可すると、開いているタブをセッションとして保存・復元できます。"
-  },
   "whatsNewTip": {
     "message": "リビングワークスペースと複数ページ AI ブリーフが登場。従来のスピードダイヤルはそのままです。"
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "クイック保管"
   },
-  "liveTabsIntro": {
-    "message": "✦ 開いているタブを 1 秒で生きたタスクカードに整理"
-  },
   "liveTabsCount": {
     "message": "未整理の開いているタブ $1 件をタスクカードにまとめられます"
-  },
-  "liveTabsTry": {
-    "message": "今すぐ試す"
   },
   "collapseTabs": {
     "message": "カードに整理"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "AI 要約"
+  },
+  "organizeAllWindows": {
+    "message": "全ウィンドウ ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 タブ · $2 ウィンドウ"
+  },
+  "workspaceOpenTabs": {
+    "message": "開いているタブ ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "タブをタスクカードへドラッグ"
+  },
+  "workspaceDropToAdd": {
+    "message": "ドロップしてカードに追加"
+  },
+  "tabsCurrentWindow": {
+    "message": "現在のウィンドウ"
+  },
+  "tabsOtherWindow": {
+    "message": "ウィンドウ $1"
+  },
+  "tabsClosedWindow": {
+    "message": "閉じたウィンドウ ($1 タブ)"
+  },
+  "snapshotsTitle": {
+    "message": "自動スナップショット"
+  },
+  "snapshotsHint": {
+    "message": "タブ変更時にローカルへ自動保存。クラッシュや誤閉鎖後に復元できます。"
+  },
+  "snapshotsRestore": {
+    "message": "復元"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ウィンドウ · $2 タブ"
+  },
+  "snapshotsRestored": {
+    "message": "$1 個のタブを復元しました"
+  },
+  "fetchSiteMeta": {
+    "message": "タイトルとアイコンを取得"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "取得中…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "タイトルとアイコンを更新しました"
+  },
+  "fetchSiteMetaNone": {
+    "message": "このURLからタイトルやアイコンを取得できませんでした"
+  },
+  "searchSourceStack": {
+    "message": "タスクカード"
+  },
+  "scopeThisWindow": {
+    "message": "このウィンドウ ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "整理の対象"
+  },
+  "organizeThisWindow": {
+    "message": "このウィンドウを整理"
+  },
+  "aiClusterOptions": {
+    "message": "AI 整理オプション"
+  },
+  "permissionsTab": {
+    "message": "権限"
+  },
+  "permissionsIntro": {
+    "message": "Tabdial が現在持つブラウザ権限をリアルタイムで確認・管理できます。タブ整理はローカル完結、ページ本文の読み取りは既定でオフです。"
+  },
+  "permGroupCore": {
+    "message": "標準機能（ローカルのみ）"
+  },
+  "permCoreTabsTitle": {
+    "message": "開いているタブ・タブグループ・最近閉じたウィンドウ"
+  },
+  "permCoreTabsDesc": {
+    "message": "ワークスペース整理、複数ウィンドウ切替、メモリ節約表示、自動スナップショット、ウィンドウ復元に使用。外部へ送信しません。"
+  },
+  "permIncludedBadge": {
+    "message": "ローカルのみ"
+  },
+  "permGroupOptional": {
+    "message": "オプション機能"
+  },
+  "permBookmarksDesc": {
+    "message": "ドロワーでブックマークを検索・閲覧、またはフォルダ単位でインポートします。"
+  },
+  "permHistoryDesc": {
+    "message": "ドロワーやアドレスバーの z ジャンプで閲覧履歴を検索します。"
+  },
+  "permManagementDesc": {
+    "message": "インストール済みの拡張機能をドロワーから確認・切替します。"
+  },
+  "permNotificationsTitle": {
+    "message": "ToDo リマインダー"
+  },
+  "permNotificationsDesc": {
+    "message": "期限になった ToDo をデスクトップ通知でお知らせします。"
+  },
+  "permGroupWeb": {
+    "message": "ページ本文へのアクセス（既定でオフ）"
+  },
+  "briefKeepAccessLabel": {
+    "message": "AI 要約のページ読み取り許可を記憶（毎回の確認を省略）"
+  },
+  "briefKeepAccessDesc": {
+    "message": "既定ではカード内のサイトのみ一時許可し直後に解除します。オンにすると毎回の確認を省け、いつでも解除できます。"
+  },
+  "permSitesHeading": {
+    "message": "許可中の個別サイト"
+  },
+  "permSitesEmpty": {
+    "message": "なし — 常時アクセスを保持しているサイトはありません。"
+  },
+  "permRevoke": {
+    "message": "解除"
+  },
+  "permManageBriefAccess": {
+    "message": "権限センターで要約権限を管理"
   }
 }

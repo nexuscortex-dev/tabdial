@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "Вкладки"
   },
-  "tabsAllow": {
-    "message": "Показувати відкриті в цьому браузері та нещодавно закриті вкладки, щоб перейти до них або додати як дайли. Tabdial читає їх лише на цьому комп’ютері; вони нікуди не надсилаються."
-  },
-  "tabsOff": {
-    "message": "Припинити читання вкладок"
-  },
   "tabsSaveWindow": {
     "message": "Зберегти вкладки цього вікна як групу"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Лише попередній перегляд — відкрийте Pro, щоб зберегти назавжди."
   },
-  "tabsSessionAllowHint": {
-    "message": "Після дозволу тут також можна зберігати й відкривати сесії вкладок."
-  },
   "whatsNewTip": {
     "message": "Живі картки задач та ШІ-зведення — ваша класична панель швидкого доступу не змінилася."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Швидка стопка"
   },
-  "liveTabsIntro": {
-    "message": "✦ Зберіть відкриті вкладки в живі картки завдань за 1 секунду"
-  },
   "liveTabsCount": {
     "message": "$1 відкритих вкладок готові до впорядкування в картки завдань"
-  },
-  "liveTabsTry": {
-    "message": "Спробувати"
   },
   "collapseTabs": {
     "message": "Зібрати в картки"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "ШІ-зведення"
+  },
+  "organizeAllWindows": {
+    "message": "Усі вікна ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 вкл. · $2 вік."
+  },
+  "workspaceOpenTabs": {
+    "message": "Відкриті вкладки ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Перетягніть вкладку на картку"
+  },
+  "workspaceDropToAdd": {
+    "message": "Відпустіть, щоб додати"
+  },
+  "tabsCurrentWindow": {
+    "message": "Поточне вікно"
+  },
+  "tabsOtherWindow": {
+    "message": "Вікно $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Закрите вікно ($1 вкл.)"
+  },
+  "snapshotsTitle": {
+    "message": "Автознімки"
+  },
+  "snapshotsHint": {
+    "message": "Зберігаються локально під час зміни вкладок для відновлення після збою."
+  },
+  "snapshotsRestore": {
+    "message": "Відновити"
+  },
+  "snapshotsMeta": {
+    "message": "$1 вік. · $2 вкл."
+  },
+  "snapshotsRestored": {
+    "message": "Відновлено вкладок: $1"
+  },
+  "fetchSiteMeta": {
+    "message": "Отримати назву й значок"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Отримання…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Назву й значок оновлено"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Не знайдено назви або значка для цієї адреси"
+  },
+  "searchSourceStack": {
+    "message": "Картка"
+  },
+  "scopeThisWindow": {
+    "message": "Це вікно ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Область упорядкування"
+  },
+  "organizeThisWindow": {
+    "message": "Упорядкувати вікно"
+  },
+  "aiClusterOptions": {
+    "message": "Параметри ШІ-групування"
+  },
+  "permissionsTab": {
+    "message": "Дозволи"
+  },
+  "permissionsIntro": {
+    "message": "Усі активні дозволи Tabdial безпосередньо з браузера. Робота з вкладками локальна, а читання сторінок вимкнено за замовчуванням."
+  },
+  "permGroupCore": {
+    "message": "Вбудовано (лише локально)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Відкриті вкладки, групи й нещодавно закриті"
+  },
+  "permCoreTabsDesc": {
+    "message": "Для робочого простору, кількох вікон, локальних знімків і відновлення. Ніколи не залишає браузер."
+  },
+  "permIncludedBadge": {
+    "message": "Лише локально"
+  },
+  "permGroupOptional": {
+    "message": "Додаткові функції"
+  },
+  "permBookmarksDesc": {
+    "message": "Перегляд і пошук закладок у панелі або імпорт теки."
+  },
+  "permHistoryDesc": {
+    "message": "Пошук в історії в панелі та через z у адресному рядку."
+  },
+  "permManagementDesc": {
+    "message": "Перегляд і перемикання розширень із бічної панелі."
+  },
+  "permNotificationsTitle": {
+    "message": "Нагадування про завдання"
+  },
+  "permNotificationsDesc": {
+    "message": "Показувати сповіщення, коли настає термін завдання."
+  },
+  "permGroupWeb": {
+    "message": "Читання вмісту сайтів (вимкнено за замовчуванням)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Запам’ятати доступ до сторінок для ШІ-зведень (без повторних запитів)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "За замовчуванням зведення запитують лише сайти картки й одразу знімають доступ. Можна відкликати будь-коли."
+  },
+  "permSitesHeading": {
+    "message": "Активний доступ до окремих сайтів"
+  },
+  "permSitesEmpty": {
+    "message": "Немає — Tabdial не зберігає постійного доступу до жодного сайту."
+  },
+  "permRevoke": {
+    "message": "Відкликати"
+  },
+  "permManageBriefAccess": {
+    "message": "Керувати дозволами зведень"
   }
 }

@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "分頁"
   },
-  "tabsAllow": {
-    "message": "在這裡查看瀏覽器中開啟和最近關閉的分頁，可以切換過去或新增為網站。Tabdial 只在這台電腦上讀取，不會傳送到任何地方。"
-  },
-  "tabsOff": {
-    "message": "停止讀取分頁"
-  },
   "tabsSaveWindow": {
     "message": "將目前視窗的分頁存成群組"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "目前為即時預覽，解鎖 Pro 後永久儲存。"
   },
-  "tabsSessionAllowHint": {
-    "message": "授權後，也可在這裡一鍵儲存與重開分頁工作階段。"
-  },
   "whatsNewTip": {
     "message": "新增活桌面任務卡與整組網頁 AI 簡報，經典九宮格分毫未改。"
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "快速暫存"
   },
-  "liveTabsIntro": {
-    "message": "✦ 1 秒把目前開啟分頁整理成活任務卡"
-  },
   "liveTabsCount": {
     "message": "目前有 $1 個未歸整分頁可整理成任務卡"
-  },
-  "liveTabsTry": {
-    "message": "立即體驗"
   },
   "collapseTabs": {
     "message": "1 秒整理成任務卡"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI 簡報"
+  },
+  "organizeAllWindows": {
+    "message": "全部視窗 ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 個分頁 · $2 個視窗"
+  },
+  "workspaceOpenTabs": {
+    "message": "已開啟分頁 ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "拖曳任意分頁到任務卡"
+  },
+  "workspaceDropToAdd": {
+    "message": "放開以加入此任務卡"
+  },
+  "tabsCurrentWindow": {
+    "message": "目前視窗"
+  },
+  "tabsOtherWindow": {
+    "message": "視窗 $1"
+  },
+  "tabsClosedWindow": {
+    "message": "已關閉視窗（$1 個分頁）"
+  },
+  "snapshotsTitle": {
+    "message": "自動防遺失快照"
+  },
+  "snapshotsHint": {
+    "message": "分頁變動時自動儲存在本機，可在當機或誤關視窗後一鍵還原。"
+  },
+  "snapshotsRestore": {
+    "message": "還原"
+  },
+  "snapshotsMeta": {
+    "message": "$1 個視窗 · $2 個分頁"
+  },
+  "snapshotsRestored": {
+    "message": "已還原 $1 個分頁"
+  },
+  "fetchSiteMeta": {
+    "message": "取得標題與圖示"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "取得中…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "已更新標題與圖示"
+  },
+  "fetchSiteMetaNone": {
+    "message": "無法從此網址取得標題或圖示"
+  },
+  "searchSourceStack": {
+    "message": "任務卡"
+  },
+  "scopeThisWindow": {
+    "message": "本視窗 ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "整理範圍"
+  },
+  "organizeThisWindow": {
+    "message": "整理此視窗"
+  },
+  "aiClusterOptions": {
+    "message": "AI 分類選項"
+  },
+  "permissionsTab": {
+    "message": "權限"
+  },
+  "permissionsIntro": {
+    "message": "即時檢視並管理 Tabdial 目前擁有的全部瀏覽器權限。核心分頁管理僅在本機執行，網頁內容讀取預設關閉。"
+  },
+  "permGroupCore": {
+    "message": "基礎內建（僅本機）"
+  },
+  "permCoreTabsTitle": {
+    "message": "開啟的分頁、分頁群組與最近關閉"
+  },
+  "permCoreTabsDesc": {
+    "message": "用於活桌面整理、多視窗切換、工具列記憶體估算、本機自動快照與整窗還原，絕不上傳瀏覽紀錄。"
+  },
+  "permIncludedBadge": {
+    "message": "僅本機"
+  },
+  "permGroupOptional": {
+    "message": "可選功能（按需開啟）"
+  },
+  "permBookmarksDesc": {
+    "message": "在側欄瀏覽與搜尋書籤，或依資料夾匯入。"
+  },
+  "permHistoryDesc": {
+    "message": "在側欄與網址列 z 跳轉中搜尋瀏覽紀錄。"
+  },
+  "permManagementDesc": {
+    "message": "在側欄檢視並快速開關已安裝的擴充功能。"
+  },
+  "permNotificationsTitle": {
+    "message": "待辦定時提醒"
+  },
+  "permNotificationsDesc": {
+    "message": "待辦到達截止時間時顯示桌面通知。"
+  },
+  "permGroupWeb": {
+    "message": "網頁內容讀取（預設關閉）"
+  },
+  "briefKeepAccessLabel": {
+    "message": "記住網頁讀取權限（日後 AI 簡報不再每次詢問）"
+  },
+  "briefKeepAccessDesc": {
+    "message": "預設僅臨時申請目前卡片的網站權限並於讀取後立刻釋放；開啟後不再重複彈窗，隨時可一鍵撤銷。"
+  },
+  "permSitesHeading": {
+    "message": "已保留的單一網站權限"
+  },
+  "permSitesEmpty": {
+    "message": "無——目前未保留任何網站的常駐讀取權限。"
+  },
+  "permRevoke": {
+    "message": "撤銷"
+  },
+  "permManageBriefAccess": {
+    "message": "在權限中心管理簡報權限"
   }
 }

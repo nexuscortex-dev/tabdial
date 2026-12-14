@@ -25,6 +25,8 @@ import { addMissing, dialsOf, fillImages, mergeGroupLists, normalizeUrl, ownGrou
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
 import * as todos from './todos.js';
+import { loadStacks, saveStacks } from './stacks.js';
+import { forSiteStacks, mergeHeld, namedByStacks, readSyncedStacks, resolveSyncedStacks, sameStackList } from './stacks-sync.js';
 import { t } from './i18n.js';
 import { validCustomEngine } from './search.js';
 
@@ -382,9 +384,11 @@ export async function pushNotes(state, kind = 'notes') {
 //
 // The three rules above hold here too. The site stores a write only if it is based on the version it has; told that
 // another browser wrote first, pushSite() merges that list into this one and sends the result, so here the last writer
-// doesn't win. What is encrypted is { v, list, look, notes, todos, dues, repeats }, v being the version the write makes: the site
+// doesn't win. What is encrypted is { v, list, look, notes, todos, dues, repeats, stacks }, v being the version the write makes: the site
 // can't pass an old list off as a newer one (team.js opened). `look` is the look as above, `notes` the notes, `todos`
-// the to-dos, `dues` their due dates and `repeats` their repeat settings (todos.js forSite); a list written by 0.4 has none of them, and then nothing is known of them (none is taken for deleted).
+// the to-dos, `dues` their due dates and `repeats` their repeat settings (todos.js forSite), `stacks` an index of the
+// task cards (stacks-sync.js; each card's body is kept on its own, as a note's is); a list written by 0.4 (or, for
+// `stacks`, by 1.1) has none of them, and then nothing is known of them (none is taken for deleted).
 const SITE = 'https://nexuscortex.dev/api/tabdial/sync';
 // The join page hands the code to Tabdial in Chrome and Edge (background.js), as it does an invite link.
 export const codeLink = (code) => `https://nexuscortex.dev/tabdial/join/#${code}`;
@@ -438,9 +442,10 @@ export async function startSync(state) {
   const { index: notes, bodies } = await siteNotes(state, key);
   const todo = todos.synced(state.todos);
   const repeats = todos.repeatsOf(state.todos);
-  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look, notes, ...todos.forSite(todo, repeats) }), pictures: named(list, notes, bodies) }, SITE);
+  const { stacks, index: stacksIndex } = await siteStacks(key, []);
+  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look, notes, ...todos.forSite(todo, repeats), stacks: stacksIndex }), pictures: named(list, notes, bodies, stacksIndex) }, SITE);
   // The time too: this page hears of its own new code (newtab.js) and needn't ask the site for what it just sent.
-  await chrome.storage.local.set({ syncSeen: { space: credential, version, list, look: { theirs: look, mine: look }, notes, todos: todo, todoRepeats: repeats }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing });
+  await chrome.storage.local.set({ syncSeen: { space: credential, version, list, look: { theirs: look, mine: look }, notes, todos: todo, todoRepeats: repeats, stacks: stacksIndex, stacksBase: stacks }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing, syncStacksPending: [] });
   await chrome.storage.sync.set({ syncCode: code });
   await leaveBrowserSync();
   return code;
@@ -462,6 +467,7 @@ export async function stopSync(everywhere) {
   const code = await syncCode();
   if (code && everywhere) await ask('delete', { credential: (await keysOf(code)).credential }, SITE);
   await chrome.storage.sync.remove('syncCode');
+  await chrome.storage.local.remove('syncStacksPending');
 }
 
 // Ask the site for the list: at most once a minute per computer unless `now`, and never while a page is loading
@@ -486,19 +492,21 @@ export async function pullSite(state, now = false) {
     return {};
   });
   if (!answer.payload) return null;
-  const { list, look, notes, todos: rows, dues, repeats: payloadRepeats } = await opened(key, answer);
+  const { list, look, notes, todos: rows, dues, repeats: payloadRepeats, stacks: stackRows } = await opened(key, answer);
   const repeats = repeatList(payloadRepeats);
   const todo = todos.fromSite(rows, dues, repeats);
   // Read again: while the site was answering, a save may have sent this browser's list, or been given this very one.
   const seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
   if (seen?.version >= answer.version) return null;
   const unsent = seen ? await siteList(state, key) !== seen.list : ownGroups(state.groups).some((g) => g.dials.length);
-  const have = await picturesOf(ownGroups(state.groups), key, state.notes);
+  const { stacks } = await loadStacks();
+  const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
   if (unsent) mergeList(state, list, have, seen?.list);
   else applyList(state, list, have);
   if (!seen) await leaveBrowserSync();
   return { space: credential, version: answer.version, list, look: look ? takeLook(state, lookOf(look), seen?.look) : seen?.look,
-    notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos, repeats, seen?.todoRepeats), ...((repeats || seen?.todoRepeats) && { todoRepeats: repeats || seen.todoRepeats }) };
+    notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos, repeats, seen?.todoRepeats), ...((repeats || seen?.todoRepeats) && { todoRepeats: repeats || seen.todoRepeats }),
+    ...await takeStacks(stackRows, seen, have) };
 }
 
 // Send the list to the site if it changed. A failure is kept for Settings to show, and the next save or new tab tries
@@ -521,26 +529,28 @@ async function pushSite(state, code, withLook = false) {
       const notes = withLook ? index : seen.notes; // as the site last had them, else
       const todo = withLook ? todos.synced(state.todos) : seen.todos;
       const repeats = withLook ? todos.repeatsOf(state.todos) : seen.todoRepeats;
-      if (list === seen.list && !Object.keys(changed).length && same(notes, seen.notes) && same(todo, seen.todos) && same(repeats, seen.todoRepeats)) break;
+      const { stacks, pending: heldStacks, index: stacksIndex } = await siteStacks(key); // task cards go with every write, not only the look's
+      if (list === seen.list && !Object.keys(changed).length && same(notes, seen.notes) && same(todo, seen.todos) && same(repeats, seen.todoRepeats) && same(stacksIndex, seen.stacks ?? [])) break;
       const look = lookOf({ ...seen.look?.theirs, ...changed });
-      const pictures = named(list, notes, bodies); // this browser's bodies too, so the site keeps what a later write names
-      const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)) }), pictures }, SITE).catch((err) => {
+      const pictures = named(list, notes, bodies, stacksIndex); // this browser's bodies too, so the site keeps what a later write names
+      const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)), stacks: stacksIndex }), pictures }, SITE).catch((err) => {
         if (err.code === 'conflict') return err.answer;
         if (err.code === 'none') return { version: 0 }; // the site has lost the list: store it again
         return stopped(err);
       });
-      if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats };
+      if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats, ...(seen.stacksBase && { stacksBase: seen.stacksBase }) };
       else if (answer.payload) {
-        const { list: theirs, look: theirLook, notes: theirNotes, todos: theirRows, dues, repeats: theirPayloadRepeats } = await opened(key, answer);
+        const { list: theirs, look: theirLook, notes: theirNotes, todos: theirRows, dues, repeats: theirPayloadRepeats, stacks: theirStacks } = await opened(key, answer);
         const theirRepeats = repeatList(theirPayloadRepeats);
         const theirTodos = todos.fromSite(theirRows, dues, theirRepeats);
-        const have = await picturesOf(ownGroups(state.groups), key, state.notes);
+        const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
         mergeList(state, theirs, have, seen.list);
         merged = true;
         seen = { space: credential, version: answer.version, list: theirs, look: theirLook ? takeLook(state, lookOf(theirLook), seen.look) : seen.look,
-          notes: takeNotes(state, theirNotes, seen.notes, have), todos: takeTodos(state, theirTodos, seen.todos, theirRepeats, seen.todoRepeats), ...((theirRepeats || seen.todoRepeats) && { todoRepeats: theirRepeats || seen.todoRepeats }) };
+          notes: takeNotes(state, theirNotes, seen.notes, have), todos: takeTodos(state, theirTodos, seen.todos, theirRepeats, seen.todoRepeats), ...((theirRepeats || seen.todoRepeats) && { todoRepeats: theirRepeats || seen.todoRepeats }),
+          ...await takeStacks(theirStacks, seen, have) };
       } else {
-        seen = { space: credential, version: answer.version, list, look: { theirs: look, mine: { ...seen.look?.mine, ...changed } }, notes, todos: todo, ...(repeats && { todoRepeats: repeats }) };
+        seen = { space: credential, version: answer.version, list, look: { theirs: look, mine: { ...seen.look?.mine, ...changed } }, notes, todos: todo, ...(repeats && { todoRepeats: repeats }), stacks: stacksIndex, stacksBase: sentStacks(stacks, heldStacks, seen.stacksBase) };
         if (!merged) await chrome.storage.local.set({ syncSeen: seen });
         if (answer.missing?.length) await want(answer.missing);
       }
@@ -564,9 +574,10 @@ export async function usage(state) {
   const { key } = await keysOf(code);
   const list = await siteList(state, key);
   const { index: notes, bodies } = await siteNotes(state, key);
-  const have = await picturesOf(ownGroups(state.groups), key, state.notes);
-  const pictures = named(list, notes, bodies).reduce((sum, id) => sum + (have.has(id) ? sealedLength(JSON.stringify(have.get(id)).length) : 0), 0);
-  const text = sealedLength(new TextEncoder().encode(JSON.stringify({ v: 1, list, look: lookOf(state.settings), notes, ...todos.forSite(todos.synced(state.todos), state.todos) })).length);
+  const { stacks, index: stacksIndex } = await siteStacks(key);
+  const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
+  const pictures = named(list, notes, bodies, stacksIndex).reduce((sum, id) => sum + (have.has(id) ? sealedLength(JSON.stringify(have.get(id)).length) : 0), 0);
+  const text = sealedLength(new TextEncoder().encode(JSON.stringify({ v: 1, list, look: lookOf(state.settings), notes, ...todos.forSite(todos.synced(state.todos), state.todos), stacks: stacksIndex })).length);
   return { text, textMost: SITE_TEXT, pictures, picturesMost: SITE_PICTURES };
 }
 
@@ -605,6 +616,54 @@ export async function refs(d, key) {
 const siteId = (key) => (data) => (data.length > MAX_DATA ? '' : pictureId(key, data));
 const siteNotes = (state, key) => forSite(state.notes, siteId(key), siteId(key));
 
+// The task cards (stacks-sync.js) as the site keeps them: an index in the encrypted payload and each card's body on its
+// own, as a note's is. `syncStacksPending` names the bodies of cards the site has and this browser hasn't fetched yet
+// (fetchPictures): a write goes on naming them, so it never takes them away.
+const stacksPending = async () => (await chrome.storage.local.get('syncStacksPending')).syncStacksPending || [];
+async function siteStacks(key, pending) {
+  const { stacks } = await loadStacks();
+  pending ??= await stacksPending();
+  return { stacks, pending, ...await forSiteStacks(stacks, pending, siteId(key)) };
+}
+
+// What to remember of the cards after a write: the cards as sent, except those whose newer version is still to be
+// fetched (`pending`), which keep the version the two last met with, the one that newer version is a change of.
+const sentStacks = (stacks, pending, base) => {
+  const held = new Set(pending.map((p) => p.id));
+  return [...stacks.filter((s) => !held.has(s.id)), ...(base || []).filter((s) => held.has(s.id))];
+};
+
+// Take in the task cards a payload names (`rows`; none from 1.1: then nothing changes, and the next write sends this
+// browser's), merged into this browser's against `seen.stacksBase`, the cards as the two last met. A card whose body
+// isn't here yet is left as it is and named in `syncStacksPending`, for fetchPictures. Returns what to remember of them.
+async function takeStacks(rows, seen, have) {
+  const index = readSyncedStacks(rows);
+  if (!index) return seen?.stacksBase ? { stacksBase: seen.stacksBase } : {};
+  const { resolved, pending } = resolveSyncedStacks(index, have);
+  const held = new Set(pending.map((p) => p.id));
+  const base = seen?.stacksBase ?? null;
+  const { stacks: mine } = await loadStacks();
+  if (!sameStackList(mine, mergeHeld(mine, resolved, base, held))) await saveStacks((draft) => mergeHeld(draft, resolved, base, held));
+  await chrome.storage.local.set({ syncStacksPending: pending });
+  return { stacks: index, stacksBase: [...resolved, ...(base || []).filter((s) => held.has(s.id))] };
+}
+
+// Cards whose bodies fetchPictures brought (`bodies`: id → body) merged in the same way; returns whether any card changed.
+async function takeFetchedStacks(credential, pending, bodies) {
+  const { resolved } = resolveSyncedStacks(pending.filter((p) => bodies.has(p.body)).map((p) => [p.id, p.at, p.body]), bodies);
+  const ids = new Set(resolved.map((s) => s.id));
+  const seenNow = async () => viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
+  const base = (await seenNow())?.stacksBase ?? null;
+  const merge = (mine) => mergeHeld(mine, resolved, base, new Set(mine.filter((s) => !ids.has(s.id)).map((s) => s.id)));
+  const { stacks: mine } = await loadStacks();
+  const changed = !sameStackList(mine, merge(mine));
+  if (changed) await saveStacks(merge);
+  const seen = await seenNow(); // read again: a save may have stored a record meanwhile
+  await chrome.storage.local.set({ syncStacksPending: pending.filter((p) => !bodies.has(p.body)),
+    ...(seen && { syncSeen: { ...seen, stacksBase: [...(seen.stacksBase || []).filter((s) => !ids.has(s.id)), ...resolved] } }) });
+  return changed;
+}
+
 // Take in the notes a payload holds (none from 0.4: then nothing changes), the pictures `have` has put back; returns
 // what to remember of them.
 function takeNotes(state, theirs, seen, have) {
@@ -634,14 +693,16 @@ async function siteList(state, key) {
   return JSON.stringify(await Promise.all(ownGroups(state.groups).map(async (g) => [g.id, g.name, await Promise.all(g.dials.map(item))])));
 }
 
-// The ids of the pictures a list names, and the bodies and pictures of its notes (index, and the bodies this browser has).
-const named = (list, notes, bodies = new Map()) => [...new Set(JSON.parse(list).flatMap(([, , ds]) => ds.flatMap((d) => (Array.isArray(d[2]) ? d[2] : [d])))
-  .flatMap((d) => d.slice(3)).concat(namedBy(notes, bodies)).filter(isPicture))];
+// The ids of the pictures a list names, and the bodies and pictures of its notes (index, and the bodies this browser has),
+// and the bodies of its task cards (their index).
+const named = (list, notes, bodies = new Map(), stacksIndex = []) => [...new Set(JSON.parse(list).flatMap(([, , ds]) => ds.flatMap((d) => (Array.isArray(d[2]) ? d[2] : [d])))
+  .flatMap((d) => d.slice(3)).concat(namedBy(notes, bodies), namedByStacks(stacksIndex)).filter(isPicture))];
 
-// The pictures this browser has in these groups, and the bodies and pictures of these notes, by id.
-export async function picturesOf(groups, key, notes = []) {
+// The pictures this browser has in these groups, and the bodies and pictures of these notes and task cards, by id.
+export async function picturesOf(groups, key, notes = [], stacks = []) {
   const have = await havePictures(notes, key);
   for (const [id, text] of notes.length ? (await forSite(notes, siteId(key), siteId(key))).bodies : []) have.set(id, text);
+  for (const [id, text] of stacks.length ? (await forSiteStacks(stacks, [], siteId(key))).bodies : []) have.set(id, text);
   for (const d of groups.flatMap(dialsOf)) {
     for (const data of [d.image, d.icon]) if (data?.startsWith('data:')) have.set(await pictureId(key, data), data);
   }
@@ -674,7 +735,7 @@ export function sendPictures(state) {
     const code = syncWanted.length && syncOn(state) && await syncCode();
     if (!code || !(await siteAllowed())) return;
     const { credential, key } = await keysOf(code);
-    await sendBatches(key, await picturesOf(ownGroups(state.groups), key, state.notes), syncWanted,
+    await sendBatches(key, await picturesOf(ownGroups(state.groups), key, state.notes, (await loadStacks()).stacks), syncWanted,
       async (pictures) => {
         const answer = await ask('put', { credential, pictures }, SITE);
         await chrome.storage.local.set({ syncFull: Boolean(answer.full) });
@@ -708,21 +769,27 @@ export async function sendBatches(key, have, wanted, put, left) {
 // Fetch the pictures the list names that this browser doesn't have (withPictures left them named). Returns whether
 // any came: the caller stores the state. One the site doesn't have yet (the browser that named it is still sending
 // it) is asked for again with the next new tab.
-// A note's body and pictures come the same way: the body first, then the pictures it names.
+// A note's body and pictures come the same way: the body first, then the pictures it names. So do the bodies of the task
+// cards the list named and this browser lacked (`syncStacksPending`), which are merged into its own; that counts as
+// something coming only if a card changed.
 export async function fetchPictures(state) {
   const waiting = () => ownGroups(state.groups).flatMap(dialsOf).filter((d) => d.pic || d.ico);
-  const code = (waiting().length || namedIn(state.notes).length) && syncOn(state) && await syncCode();
+  const pending = await stacksPending();
+  const code = (waiting().length || namedIn(state.notes).length || pending.length) && syncOn(state) && await syncCode();
   if (!code || !(await siteAllowed())) return false;
   const { credential, key } = await keysOf(code);
+  const stacks = { wanted: pending.map((p) => p.body), have: new Map() };
   let got = false;
-  while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes)) got = true;
-  return got;
+  while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes, stacks)) got = true;
+  return (stacks.have.size && await takeFetchedStacks(credential, pending, stacks.have)) || got;
 }
 
 // `get` asks the site for some of the pictures these dials (and notes) name; one that isn't what its id says is left out.
-export async function fetchInto(waiting, key, get, notes = []) {
+// `stacks` ({ wanted: ids of task card bodies, have: Map filled with those that came }) asks for those bodies too.
+export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted: [], have: new Map() }) {
   let got = false;
-  for (let asking = [...new Set(waiting.flatMap((d) => [d.pic, d.ico]).concat(namedIn(notes)).filter(isPicture))]; asking.length;) {
+  const bodies = new Set(stacks.wanted.filter((id) => !stacks.have.has(id)));
+  for (let asking = [...new Set(waiting.flatMap((d) => [d.pic, d.ico]).concat(namedIn(notes), [...bodies]).filter(isPicture))]; asking.length;) {
     const { pictures } = await get(asking.slice(0, BATCH));
     const have = new Map();
     for (const [id, sealed] of Object.entries(pictures)) {
@@ -734,7 +801,8 @@ export async function fetchInto(waiting, key, get, notes = []) {
       const images = new Map([...have].filter(([, data]) => data.startsWith('data:image/'))); // a note's body is text
       waiting.forEach((d) => withPictures(d, images));
       fill(notes, have);
-      got = true;
+      for (const id of bodies) if (have.has(id)) stacks.have.set(id, have.get(id));
+      if ([...have.keys()].some((id) => !bodies.has(id))) got = true; // a card's body has nothing more to fetch
       asking = asking.filter((id) => !have.has(id)); // those left may only not have fitted the answer: asked again
     }
   }

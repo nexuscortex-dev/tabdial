@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "แท็บ"
   },
-  "tabsAllow": {
-    "message": "ดูแท็บที่เปิดอยู่ในเบราว์เซอร์นี้และแท็บที่ปิดไปเมื่อเร็ว ๆ นี้ เพื่อสลับไปหรือเพิ่มเป็นไดอัล Tabdial อ่านเฉพาะในคอมพิวเตอร์เครื่องนี้เท่านั้น และไม่ส่งไปที่ใด"
-  },
-  "tabsOff": {
-    "message": "หยุดอ่านแท็บ"
-  },
   "tabsSaveWindow": {
     "message": "บันทึกแท็บของหน้าต่างนี้เป็นกลุ่ม"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "แสดงตัวอย่างชั่วคราวเท่านั้น — ปลดล็อก Pro เพื่อบันทึกถาวร"
   },
-  "tabsSessionAllowHint": {
-    "message": "เมื่ออนุญาตแล้ว คุณยังสามารถบันทึกและเปิดเซสชันแท็บซ้ำได้ที่นี่"
-  },
   "whatsNewTip": {
     "message": "ใหม่ การ์ดงาน Living Workspace และสรุป AI — หน้าปัดด่วนแบบคลาสสิกของคุณยังเหมือนเดิมทุกประการ"
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "เก็บด่วน"
   },
-  "liveTabsIntro": {
-    "message": "✦ จัดระเบียบแท็บที่เปิดอยู่เป็นการ์ดงานมีชีวิตใน 1 วินาที"
-  },
   "liveTabsCount": {
     "message": "มี $1 แท็บที่เปิดอยู่พร้อมจัดเป็นการ์ดงาน"
-  },
-  "liveTabsTry": {
-    "message": "ลองเลย"
   },
   "collapseTabs": {
     "message": "จัดเป็นการ์ด"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "สรุปด้วย AI"
+  },
+  "organizeAllWindows": {
+    "message": "ทุกหน้าต่าง ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 แท็บ · $2 หน้าต่าง"
+  },
+  "workspaceOpenTabs": {
+    "message": "แท็บที่เปิดอยู่ ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "ลากแท็บใดก็ได้ไปวางบนการ์ดงาน"
+  },
+  "workspaceDropToAdd": {
+    "message": "วางเพื่อเพิ่มลงการ์ด"
+  },
+  "tabsCurrentWindow": {
+    "message": "หน้าต่างปัจจุบัน"
+  },
+  "tabsOtherWindow": {
+    "message": "หน้าต่าง $1"
+  },
+  "tabsClosedWindow": {
+    "message": "หน้าต่างที่ปิด ($1 แท็บ)"
+  },
+  "snapshotsTitle": {
+    "message": "สแนปช็อตอัตโนมัติ"
+  },
+  "snapshotsHint": {
+    "message": "บันทึกไว้ในเครื่องเมื่อแท็บเปลี่ยน เพื่อกู้คืนหน้าต่างหลังปิดพลาดหรือขัดข้อง"
+  },
+  "snapshotsRestore": {
+    "message": "กู้คืน"
+  },
+  "snapshotsMeta": {
+    "message": "$1 หน้าต่าง · $2 แท็บ"
+  },
+  "snapshotsRestored": {
+    "message": "กู้คืน $1 แท็บแล้ว"
+  },
+  "fetchSiteMeta": {
+    "message": "ดึงชื่อและไอคอน"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "กำลังดึง…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "อัปเดตชื่อและไอคอนแล้ว"
+  },
+  "fetchSiteMetaNone": {
+    "message": "ไม่พบชื่อหรือไอคอนสำหรับที่อยู่นี้"
+  },
+  "searchSourceStack": {
+    "message": "การ์ดงาน"
+  },
+  "scopeThisWindow": {
+    "message": "หน้าต่างนี้ ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "ขอบเขตการจัดระเบียบ"
+  },
+  "organizeThisWindow": {
+    "message": "จัดระเบียบหน้าต่าง"
+  },
+  "aiClusterOptions": {
+    "message": "ตัวเลือกจัดกลุ่มด้วย AI"
+  },
+  "permissionsTab": {
+    "message": "สิทธิ์"
+  },
+  "permissionsIntro": {
+    "message": "ดูและจัดการสิทธิ์ทั้งหมดที่ Tabdial มีแบบเรียลไทม์ การจัดการแท็บทำงานในเครื่องเท่านั้น การอ่านเนื้อหาเว็บปิดไว้เป็นค่าเริ่มต้น"
+  },
+  "permGroupCore": {
+    "message": "ในตัว (เฉพาะในเครื่อง)"
+  },
+  "permCoreTabsTitle": {
+    "message": "แท็บที่เปิดอยู่ กลุ่มแท็บ และที่ปิดล่าสุด"
+  },
+  "permCoreTabsDesc": {
+    "message": "ใช้สำหรับพื้นที่ทำงาน หลายหน้าต่าง สแนปช็อตในเครื่อง และการกู้คืนหน้าต่าง ไม่ส่งข้อมูลออกจากเบราว์เซอร์"
+  },
+  "permIncludedBadge": {
+    "message": "เฉพาะในเครื่อง"
+  },
+  "permGroupOptional": {
+    "message": "ฟีเจอร์เสริม"
+  },
+  "permBookmarksDesc": {
+    "message": "เรียกดูและค้นหาบุ๊กมาร์กในลิ้นชัก หรือนำเข้าทั้งโฟลเดอร์"
+  },
+  "permHistoryDesc": {
+    "message": "ค้นหาประวัติการเข้าชมล่าสุดในลิ้นชักและคำสั่ง z บนแถบที่อยู่"
+  },
+  "permManagementDesc": {
+    "message": "ดูและเปิด/ปิดส่วนขยายที่ติดตั้งไว้จากลิ้นชัก"
+  },
+  "permNotificationsTitle": {
+    "message": "การแจ้งเตือนสิ่งที่ต้องทำ"
+  },
+  "permNotificationsDesc": {
+    "message": "แสดงการแจ้งเตือนบนเดสก์ท็อปเมื่อถึงกำหนดงาน"
+  },
+  "permGroupWeb": {
+    "message": "การอ่านเนื้อหาเว็บไซต์ (ปิดไว้เป็นค่าเริ่มต้น)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "จำสิทธิ์การอ่านหน้าเว็บสำหรับสรุป AI (ไม่ต้องถามซ้ำทุกครั้ง)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "ค่าเริ่มต้นจะขอสิทธิ์เฉพาะเว็บในการ์ดแล้วเพิกถอนทันที เปิดเพื่อข้ามการถามซ้ำ และเพิกถอนได้ตลอดเวลา"
+  },
+  "permSitesHeading": {
+    "message": "สิทธิ์เฉพาะเว็บไซต์ที่เปิดอยู่"
+  },
+  "permSitesEmpty": {
+    "message": "ไม่มี — Tabdial ไม่ได้เก็บสิทธิ์เข้าถึงเว็บไซต์ใดแบบถาวร"
+  },
+  "permRevoke": {
+    "message": "เพิกถอน"
+  },
+  "permManageBriefAccess": {
+    "message": "จัดการสิทธิ์สรุป AI"
   }
 }

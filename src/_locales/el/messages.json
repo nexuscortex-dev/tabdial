@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Καρτέλες"
   },
-  "tabsAllow": {
-    "message": "Δείτε τις καρτέλες που είναι ανοιχτές σε αυτό το πρόγραμμα περιήγησης και εκείνες που έκλεισαν πρόσφατα, για να μεταβείτε σε μία ή να την προσθέσετε ως dial. Το Tabdial τις διαβάζει μόνο σε αυτόν τον υπολογιστή· δεν αποστέλλονται πουθενά."
-  },
-  "tabsOff": {
-    "message": "Διακοπή ανάγνωσης καρτελών"
-  },
   "tabsSaveWindow": {
     "message": "Αποθήκευση καρτελών αυτού του παραθύρου ως ομάδα"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Μόνο ζωντανή προεπισκόπηση — ξεκλειδώστε το Pro για μόνιμη αποθήκευση."
   },
-  "tabsSessionAllowHint": {
-    "message": "Μόλις επιτραπεί, μπορείτε επίσης να αποθηκεύετε και να ανοίγετε συνεδρίες καρτελών εδώ."
-  },
   "whatsNewTip": {
     "message": "Νέες κάρτες Living Workspace & συνόψεις AI — η κλασική γρήγορη κλήση μένει ανέπαφη."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Γρήγορη στοίβα"
   },
-  "liveTabsIntro": {
-    "message": "✦ Οργανώστε τις ανοιχτές καρτέλες σε ζωντανές κάρτες εργασιών σε 1 δευτερόλεπτο"
-  },
   "liveTabsCount": {
     "message": "$1 ανοιχτές καρτέλες έτοιμες για οργάνωση σε κάρτες εργασιών"
-  },
-  "liveTabsTry": {
-    "message": "Δοκιμάστε τώρα"
   },
   "collapseTabs": {
     "message": "Οργάνωση σε κάρτες"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "Σύνοψη AI"
+  },
+  "organizeAllWindows": {
+    "message": "Όλα τα παράθυρα ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 καρτέλες · $2 παράθυρα"
+  },
+  "workspaceOpenTabs": {
+    "message": "Ανοιχτές καρτέλες ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Σύρετε οποιαδήποτε καρτέλα σε μια κάρτα"
+  },
+  "workspaceDropToAdd": {
+    "message": "Αφήστε για προσθήκη"
+  },
+  "tabsCurrentWindow": {
+    "message": "Τρέχον παράθυρο"
+  },
+  "tabsOtherWindow": {
+    "message": "Παράθυρο $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Κλειστό παράθυρο ($1 καρτέλες)"
+  },
+  "snapshotsTitle": {
+    "message": "Αυτόματα στιγμιότυπα"
+  },
+  "snapshotsHint": {
+    "message": "Αποθηκεύονται τοπικά όταν αλλάζουν οι καρτέλες για επαναφορά μετά από σφάλμα."
+  },
+  "snapshotsRestore": {
+    "message": "Επαναφορά"
+  },
+  "snapshotsMeta": {
+    "message": "$1 παράθυρα · $2 καρτέλες"
+  },
+  "snapshotsRestored": {
+    "message": "Επαναφέρθηκαν $1 καρτέλες"
+  },
+  "fetchSiteMeta": {
+    "message": "Λήψη τίτλου και εικονιδίου"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Λήψη…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Ο τίτλος και το εικονίδιο ενημερώθηκαν"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Δεν βρέθηκε τίτλος ή εικονίδιο για αυτή τη διεύθυνση"
+  },
+  "searchSourceStack": {
+    "message": "Κάρτα εργασίας"
+  },
+  "scopeThisWindow": {
+    "message": "Αυτό το παράθυρο ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Εύρος οργάνωσης"
+  },
+  "organizeThisWindow": {
+    "message": "Οργάνωση παραθύρου"
+  },
+  "aiClusterOptions": {
+    "message": "Επιλογές ομαδοποίησης AI"
+  },
+  "permissionsTab": {
+    "message": "Δικαιώματα"
+  },
+  "permissionsIntro": {
+    "message": "Όλα όσα έχει πρόσβαση το Tabdial σε πραγματικό χρόνο από το πρόγραμμα περιήγησης. Οι καρτέλες μένουν τοπικά· η ανάγνωση σελίδων είναι ανενεργή."
+  },
+  "permGroupCore": {
+    "message": "Ενσωματωμένα (μόνο τοπικά)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Ανοιχτές καρτέλες, ομάδες και πρόσφατα κλεισμένες"
+  },
+  "permCoreTabsDesc": {
+    "message": "Για τον χώρο εργασίας, πολλαπλά παράθυρα, τοπικά στιγμιότυπα και επαναφορά. Δεν φεύγουν ποτέ από τον browser."
+  },
+  "permIncludedBadge": {
+    "message": "Μόνο τοπικά"
+  },
+  "permGroupOptional": {
+    "message": "Προαιρετικές λειτουργίες"
+  },
+  "permBookmarksDesc": {
+    "message": "Περιηγηθείτε και αναζητήστε σελιδοδείκτες στο συρτάρι ή εισαγάγετε φάκελο."
+  },
+  "permHistoryDesc": {
+    "message": "Αναζήτηση πρόσφατου ιστορικού στο συρτάρι και με z στη γραμμή διευθύνσεων."
+  },
+  "permManagementDesc": {
+    "message": "Προβολή και εναλλαγή εγκατεστημένων επεκτάσεων από το συρτάρι."
+  },
+  "permNotificationsTitle": {
+    "message": "Υπενθυμίσεις εργασιών"
+  },
+  "permNotificationsDesc": {
+    "message": "Εμφάνιση ειδοποιήσεων επιφάνειας εργασίας όταν λήγει μια εργασία."
+  },
+  "permGroupWeb": {
+    "message": "Ανάγνωση περιεχομένου σελίδων (ανενεργή από προεπιλογή)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Απομνημόνευση πρόσβασης σελίδων για περιλήψεις AI (χωρίς επαναλαμβανόμενα μηνύματα)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Από προεπιλογή οι περιλήψεις ζητούν μόνο τους ιστότοπους της κάρτας και ανακαλούν αμέσως. Ανακαλείται ανά πάσα στιγμή."
+  },
+  "permSitesHeading": {
+    "message": "Ενεργές προσβάσεις σε μεμονωμένους ιστότοπους"
+  },
+  "permSitesEmpty": {
+    "message": "Καμία — το Tabdial δεν διατηρεί μόνιμη πρόσβαση σε κανέναν ιστότοπο."
+  },
+  "permRevoke": {
+    "message": "Ανάκληση"
+  },
+  "permManageBriefAccess": {
+    "message": "Διαχείριση δικαιωμάτων περιλήψεων"
   }
 }

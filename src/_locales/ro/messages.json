@@ -1648,12 +1648,6 @@
   "tabs": {
     "message": "File"
   },
-  "tabsAllow": {
-    "message": "Vezi filele deschise în acest browser și cele închise recent, pentru a trece la una sau a o adăuga ca dial. Tabdial le citește doar pe acest computer; nu sunt trimise nicăieri."
-  },
-  "tabsOff": {
-    "message": "Nu mai citi filele"
-  },
   "tabsSaveWindow": {
     "message": "Salvează filele acestei ferestre ca grup"
   },
@@ -2115,9 +2109,6 @@
   "previewOnlyHint": {
     "message": "Doar previzualizare live — deblochează Pro pentru salvare permanentă."
   },
-  "tabsSessionAllowHint": {
-    "message": "După acordarea permisiunii, poți salva și redeschide sesiuni de file aici."
-  },
   "whatsNewTip": {
     "message": "Carduri noi Living Workspace și sinteze AI — apelarea rapidă clasică rămâne neschimbată."
   },
@@ -2214,14 +2205,8 @@
   "quickStash": {
     "message": "Stivă rapidă"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organizează filele deschise în carduri vii de sarcini în 1 secundă"
-  },
   "liveTabsCount": {
     "message": "$1 file deschise gata de organizat în carduri de sarcini"
-  },
-  "liveTabsTry": {
-    "message": "Încearcă acum"
   },
   "collapseTabs": {
     "message": "Organizează în carduri"
@@ -2564,5 +2549,128 @@
   },
   "popupAiBrief": {
     "message": "Rezumat AI"
+  },
+  "organizeAllWindows": {
+    "message": "Toate ferestrele ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 file · $2 ferestre"
+  },
+  "workspaceOpenTabs": {
+    "message": "File deschise ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Trage orice filă pe un card de sarcini"
+  },
+  "workspaceDropToAdd": {
+    "message": "Plasează pentru a adăuga"
+  },
+  "tabsCurrentWindow": {
+    "message": "Fereastra curentă"
+  },
+  "tabsOtherWindow": {
+    "message": "Fereastra $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Fereastră închisă ($1 file)"
+  },
+  "snapshotsTitle": {
+    "message": "Instantanee automate"
+  },
+  "snapshotsHint": {
+    "message": "Salvate local la modificarea filelor pentru recuperarea ferestrelor după erori."
+  },
+  "snapshotsRestore": {
+    "message": "Restaurează"
+  },
+  "snapshotsMeta": {
+    "message": "$1 ferestre · $2 file"
+  },
+  "snapshotsRestored": {
+    "message": "Au fost restaurate $1 file"
+  },
+  "fetchSiteMeta": {
+    "message": "Preia titlul și pictograma"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Se preia…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titlul și pictograma au fost actualizate"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Nu s-a găsit titlu sau pictogramă pentru această adresă"
+  },
+  "searchSourceStack": {
+    "message": "Card de sarcini"
+  },
+  "scopeThisWindow": {
+    "message": "Această fereastră ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Domeniu de organizare"
+  },
+  "organizeThisWindow": {
+    "message": "Organizează fereastra"
+  },
+  "aiClusterOptions": {
+    "message": "Opțiuni de grupare AI"
+  },
+  "permissionsTab": {
+    "message": "Permisiuni"
+  },
+  "permissionsIntro": {
+    "message": "Tot ce poate accesa Tabdial în timp real din browser. Gestionarea filelor rămâne locală; citirea paginilor web este oprită implicit."
+  },
+  "permGroupCore": {
+    "message": "Integrat (doar local)"
+  },
+  "permCoreTabsTitle": {
+    "message": "File deschise, grupuri și închise recent"
+  },
+  "permCoreTabsDesc": {
+    "message": "Pentru spațiul de lucru, ferestre multiple, instantanee locale și restaurare. Nu părăsește niciodată browserul."
+  },
+  "permIncludedBadge": {
+    "message": "Doar local"
+  },
+  "permGroupOptional": {
+    "message": "Funcții opționale"
+  },
+  "permBookmarksDesc": {
+    "message": "Răsfoiește și caută marcaje în sertar sau importă un dosar."
+  },
+  "permHistoryDesc": {
+    "message": "Caută istoricul recent în sertar și cu comanda z din bara de adrese."
+  },
+  "permManagementDesc": {
+    "message": "Vezi și activează/dezactivează extensiile instalate din sertar."
+  },
+  "permNotificationsTitle": {
+    "message": "Mementouri sarcini"
+  },
+  "permNotificationsDesc": {
+    "message": "Afișează notificări desktop când o sarcină ajunge la termen."
+  },
+  "permGroupWeb": {
+    "message": "Citirea conținutului paginilor web (oprită implicit)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Reține accesul la pagini pentru rezumatele AI (fără întrebări repetate)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Implicit, rezumatele cer doar site-urile cardului și eliberează accesul imediat. Se poate revoca oricând."
+  },
+  "permSitesHeading": {
+    "message": "Acces activ pentru site-uri individuale"
+  },
+  "permSitesEmpty": {
+    "message": "Niciunul — Tabdial nu păstrează acces permanent la niciun site."
+  },
+  "permRevoke": {
+    "message": "Revocă"
+  },
+  "permManageBriefAccess": {
+    "message": "Gestionează permisiunile rezumatelor"
   }
 }

@@ -4,20 +4,23 @@ import { t, uiLanguage } from './i18n.js';
 import { ensureDailyBackup, uid } from './store.js';
 import { hostOf, urlKey, dialsOf } from './merge.js';
 import { iconSourceFor } from './dialicon.js';
+import { hostHue } from './siteicons.js';
 import {
   clusterTabs, updateStack, removeStack, removeTabFromStack,
   addTodoToStack, toggleStackTodo, matchOpenTabs, buildUndoSnapshot, estimateSavedMb,
   isCapturableTab, reclaimableStackTabs, reclaimableTrackedTabs, reclaimableWindowTabs,
   mergeIncomingClusters, loadStacks, saveStacks, cachedStacks, stacksInitialized, ownStacksRev, STACKS_KEY,
   isArchivedStack, lastActiveOf, archiveStack, restoreStack, touchStack, clearArchivedStacks,
-  applyStackLifecycle,
+  applyStackLifecycle, MAX_STACK_TABS,
 } from './stacks.js';
 import { extractPageTextInTab } from './extract.js';
 import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBriefBlocks, tokenizeCitations, formatSourceLocation, resolveFollowupContext } from './brief.js';
 import { purchaseId, noteBriefQuota } from './pay.js';
 import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, applyClusterResult, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
-import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS } from './popup-workspace.js';
+import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
+import { groupTabsByWindow, openTabSections } from './newtab-logic.js';
+import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess } from './permissions-center.js';
 
 const $ = (sel) => document.querySelector(sel);
 const svgIcon = (name) => {
@@ -36,6 +39,10 @@ const el = (tag, className = '', text = '') => {
   return node;
 };
 const button = (className, text = '') => el('button', className, text);
+
+// One drag protocol for every source of a page (a card row, the Open Windows rail, the drawer): JSON { url, title, fromStackId? }.
+export const TAB_DRAG_MIME = 'application/x-tabdial-tab';
+const RAIL_OPEN_KEY = 'tabdialOpenRail';
 
 const ACTIVE_VISIBLE_LIMIT = 9;
 const COMPACT_CARD_THRESHOLD = 6;
@@ -63,6 +70,9 @@ let lifecycleSwept = false;
 let manualWorkspaceEmpty = false;
 let workspaceHintShown = false;
 let currentTabId = null;
+let currentWindowId = null;
+let liveBarScope = 'window';
+let openRailOpen = false;
 const expandedBriefs = new Set();
 const expandedNotes = new Set();
 const expandedPages = new Set();
@@ -86,10 +96,10 @@ const citePreviewState = {
 let byokCached = null;
 let briefConsentCached = false;
 let askFirefoxCached = false;
+let briefKeepCached = false;
 let paidCached = false;
 let packAvailableCached = false;
 let classicLiveBarDismissed = false;
-let tabGroupsAskedCached = false;
 let whatsNewPendingCached = '';
 let whatsNewSeenCached = '';
 let whatsNewBlocking = false;
@@ -110,6 +120,10 @@ const stacks = () => cachedStacks();
 // empty workspace. A click on Workspace in this page is the one deliberate empty-view exception.
 const mode = () => (state().settings.homeView === 'workspace' && (stacks().length > 0 || manualWorkspaceEmpty) ? 'workspace' : 'classic');
 const canTabs = () => Boolean(chrome?.tabs?.query);
+// `tabs` is a required permission, so this is true on real installs; the check only guards synthetic or stripped-down hosts.
+const hasTabsAccess = async () => canTabs() && (chrome.permissions?.contains
+  ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true)
+  : true);
 const tabKey = (url) => urlKey(url);
 const matches = () => matchOpenTabs(stacks(), openTabs);
 
@@ -181,6 +195,7 @@ async function clusterCloudDataAllowed(byok, accessRequest = null) {
 
 function rememberCurrentTab(current) {
   if (current && Number.isInteger(current.id)) currentTabId = current.id;
+  if (current && Number.isInteger(current.windowId)) currentWindowId = current.windowId;
   return current;
 }
 
@@ -198,6 +213,7 @@ async function mutateStacks(mutator, { redraw = true } = {}) {
   const record = await saveStacks(mutator);
   pruneRemovedStacks(record.stacks);
   if (redraw) renderWorkspace();
+  try { hooks?.onStacksChanged?.(); } catch {}
   return record;
 }
 
@@ -275,8 +291,7 @@ async function queryOpenTabs() {
   openQuery = (async () => {
     let tabs;
     try {
-      const allowed = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
-      if (!allowed || document.hidden) return false;
+      if (!await hasTabsAccess() || document.hidden) return false;
       tabs = await chrome.tabs.query({});
     } catch {
       return false;
@@ -323,58 +338,6 @@ function clearDismissedClassicLiveBar() {
   liveBarClear();
 }
 
-const tabGroupsReady = () => Boolean(chrome.tabGroups?.update);
-
-function rememberTabGroupsAsked() {
-  tabGroupsAskedCached = true;
-  chrome.storage.local.set({ tabdialTabGroupsAsked: true }).catch(() => {});
-}
-
-function requestTabGroupsOnce() {
-  if (tabGroupsReady() || tabGroupsAskedCached || !chrome.permissions?.request) {
-    return Promise.resolve(tabGroupsReady());
-  }
-  let request;
-  try {
-    request = Promise.resolve(chrome.permissions.request({ permissions: ['tabGroups'] }));
-  } catch {
-    request = Promise.resolve(false);
-  }
-  return request.then((granted) => granted === true, () => false).finally(rememberTabGroupsAsked);
-}
-
-function requestTabsOnly() {
-  return chrome.permissions.request({ permissions: ['tabs'] }).catch(() => false);
-}
-
-function requestTabsAndOrganize() {
-  // Permissions requests must start in the click handler, before the first await.
-  let permission;
-  if (tabGroupsAskedCached) {
-    permission = requestTabsOnly();
-  } else {
-    try {
-      permission = chrome.permissions.request({ permissions: ['tabs', 'tabGroups'] })
-        .then((granted) => granted === true, () => false)
-        .finally(rememberTabGroupsAsked);
-    } catch {
-      rememberTabGroupsAsked();
-      permission = requestTabsOnly();
-    }
-  }
-  permission.then((granted) => { if (granted) organizeOpenTabs(); });
-}
-
-const hasGroupedOpenTabs = () => openTabs.some((tab) => Number.isInteger(tab?.groupId) && tab.groupId >= 0);
-
-function organizeWithTabGroups(options) {
-  if (!hasGroupedOpenTabs()) {
-    organizeOpenTabs(options);
-    return;
-  }
-  requestTabGroupsOnce().finally(() => organizeOpenTabs(options));
-}
-
 function liveBarShell(titleText, subText = '') {
   const card = el('div', 'live-tabs-card');
   const copy = el('div', 'live-tabs-copy');
@@ -391,11 +354,35 @@ function liveBarButton(className, label, onClick) {
   return action;
 }
 
-function liveBarCard(intro, count = 0) {
-  const card = liveBarShell(intro ? t('liveTabsIntro') : t('liveTabsCount', String(count)));
+// The scope (this window / all windows) is chosen here; the actions next to it only say what to do.
+function buildScopeSwitch({ thisCount, allCount, windowCount }) {
+  const group = el('div', 'live-scope');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', t('organizeScopeLabel'));
+  const segment = (scope, label) => {
+    const seg = button('', label);
+    seg.type = 'button';
+    seg.dataset.scope = scope;
+    seg.setAttribute('aria-pressed', String(liveBarScope === scope));
+    seg.addEventListener('click', () => {
+      liveBarScope = scope;
+      refreshLiveBar();
+    });
+    return seg;
+  };
+  const here = segment('window', t('scopeThisWindow', String(thisCount)));
+  here.disabled = thisCount === 0;
+  const everywhere = segment('all', t('organizeAllWindows', String(allCount)));
+  everywhere.title = t('popupAllWindowsMeta', String(allCount), String(windowCount));
+  group.append(here, everywhere);
+  return group;
+}
+
+function liveBarCard(count, { scopeSwitch = null, allWindows = false } = {}) {
+  const card = liveBarShell(t('liveTabsCount', String(count)));
+  if (scopeSwitch) card.append(buildScopeSwitch(scopeSwitch));
   const controls = el('div', 'live-tabs-actions');
-  const action = liveBarButton('btn', intro ? t('liveTabsTry') : t('collapseTabs'),
-    intro ? requestTabsAndOrganize : () => organizeWithTabGroups({ reclaim: false }));
+  const action = liveBarButton('btn', t('collapseTabs'), () => organizeOpenTabs({ reclaim: false, allWindows }));
   const dismiss = button('live-tabs-dismiss', '');
   dismiss.type = 'button';
   dismiss.append(svgIcon('i-close'));
@@ -407,10 +394,6 @@ function liveBarCard(intro, count = 0) {
     liveBarClear();
   });
   controls.append(action);
-  if (intro) {
-    const preview = liveBarButton('live-tabs-preview', t('whatsNewOpen'), () => hooks?.openShowcase?.());
-    controls.append(preview);
-  }
   if (mode() === 'classic') controls.append(dismiss);
   card.append(controls);
   return card;
@@ -439,8 +422,7 @@ async function countCurrentWindowReclaimable(hasTabs) {
 async function refreshEmptyGuidePill(token) {
   const pill = $('#workspace-empty-pill');
   if (!pill) return;
-  const hasTabs = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
-  const count = await countCurrentWindowReclaimable(hasTabs);
+  const count = await countCurrentWindowReclaimable(await hasTabsAccess());
   if (token !== liveToken) return;
   if (count >= 1) {
     pill.replaceChildren(
@@ -465,51 +447,74 @@ async function refreshLiveBar() {
   }
   if (!bar) return;
   if (classicLiveBarHidden()) return liveBarClear();
-  const hasTabs = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
+  const hasTabs = await hasTabsAccess();
   if (token !== liveToken) return;
-  if (classicLiveBarHidden()) return liveBarClear();
-  if (!hasTabs) {
-    bar.replaceChildren(liveBarCard(true));
-    bar.hidden = false;
-    return;
-  }
-  let windowTabs = { untracked: [], tracked: [], all: [] };
+  if (classicLiveBarHidden() || !hasTabs) return liveBarClear();
+  let windowTabs = [];
+  let everyTab = [];
+  let selfId = currentTabId;
   try {
     const current = await readCurrentTab();
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    windowTabs = reclaimableWindowTabs(tabs, current?.id ?? currentTabId, stacks());
+    selfId = current?.id ?? currentTabId;
+    everyTab = await chrome.tabs.query({});
+    windowTabs = Number.isInteger(current?.windowId) ? everyTab.filter((tab) => tab.windowId === current.windowId) : await chrome.tabs.query({ currentWindow: true });
   } catch {}
   if (token !== liveToken) return;
-  const { untracked, tracked, all } = windowTabs;
+  const summary = summarizeWindowScopes({ hasTabs: true, windowTabs, allTabs: everyTab, currentTabId: selfId, stacks: stacks(), preferredScope: liveBarScope });
+  liveBarScope = summary.scope;
+  const { thisWindow, allWindows } = summary;
+  const scopeSwitch = summary.hasOtherWindows ? { thisCount: thisWindow.untrackedCount, allCount: allWindows.untrackedCount, windowCount: summary.windowCount } : null;
   if (mode() === 'classic') {
     if (classicLiveBarHidden()) return liveBarClear();
-    if (untracked.length >= 2) {
-      bar.replaceChildren(liveBarCard(false, untracked.length));
+    if (!summary.hasOtherWindows) {
+      if (thisWindow.untrackedCount >= 2) {
+        bar.replaceChildren(liveBarCard(thisWindow.untrackedCount));
+        bar.hidden = false;
+      } else {
+        liveBarClear();
+      }
+    } else if (allWindows.untrackedCount >= 2) {
+      if (thisWindow.untrackedCount < 2 && liveBarScope === 'window') liveBarScope = 'all';
+      const wide = liveBarScope === 'all';
+      bar.replaceChildren(liveBarCard(wide ? allWindows.untrackedCount : thisWindow.untrackedCount, { scopeSwitch, allWindows: wide }));
       bar.hidden = false;
     } else {
       liveBarClear();
     }
     return;
   }
-  if (untracked.length >= 1) {
-    const title = all.length > untracked.length
-      ? t('workspaceLiveTabsMixed', String(all.length), String(untracked.length))
-      : t('liveTabsCount', String(untracked.length));
-    const card = liveBarShell(title, t('workspaceReclaimEstimate', `~${estimateSavedMb(all.length)}`));
+  let bucket = liveBarScope === 'all' ? allWindows : thisWindow;
+  if (summary.hasOtherWindows && bucket.untrackedCount === 0 && bucket.trackedCount === 0) {
+    liveBarScope = 'all';
+    bucket = allWindows;
+  }
+  const wide = liveBarScope === 'all';
+  const spanning = wide && summary.windowCount > 1;
+  const reclaimEstimate = (mb) => t('workspaceReclaimEstimate', `~${mb}`);
+  if (bucket.untrackedCount >= 1) {
+    const title = bucket.count > bucket.untrackedCount
+      ? t('workspaceLiveTabsMixed', String(bucket.count), String(bucket.untrackedCount))
+      : t('liveTabsCount', String(bucket.untrackedCount));
+    const card = liveBarShell(title, spanning ? `${t('popupAllWindowsMeta', String(bucket.count), String(summary.windowCount))} · ${reclaimEstimate(bucket.mb)}` : reclaimEstimate(bucket.mb));
+    if (scopeSwitch) card.append(buildScopeSwitch(scopeSwitch));
     const actions = el('div', 'live-tabs-actions');
     actions.append(
-      liveBarButton('btn', t('organizeAndReclaim'), () => organizeWithTabGroups({ reclaim: true })),
-      liveBarButton('btn secondary', t('organizeOnly'), () => organizeWithTabGroups({ reclaim: false })),
+      liveBarButton('btn', t('organizeAndReclaim'), () => organizeOpenTabs({ reclaim: true, allWindows: wide })),
+      liveBarButton('btn secondary', t('organizeOnly'), () => organizeOpenTabs({ reclaim: false, allWindows: wide })),
     );
     card.append(actions);
     bar.replaceChildren(card);
     bar.hidden = false;
-  } else if (tracked.length >= 1) {
+  } else if (bucket.trackedCount >= 1) {
+    const mb = estimateSavedMb(bucket.trackedCount);
     const card = liveBarShell(
-      t('workspaceTrackedOpen', String(tracked.length)),
-      t('workspaceReclaimEstimate', `~${estimateSavedMb(tracked.length)}`),
+      t('workspaceTrackedOpen', String(bucket.trackedCount)),
+      spanning ? `${t('popupAllWindowsMeta', String(bucket.trackedCount), String(summary.windowCount))} · ${reclaimEstimate(mb)}` : reclaimEstimate(mb),
     );
-    card.append(liveBarButton('btn', t('reclaimTrackedTabs', String(tracked.length)), () => reclaimTrackedTabs()));
+    if (summary.hasOtherWindows) card.append(buildScopeSwitch({ thisCount: thisWindow.count, allCount: allWindows.count, windowCount: summary.windowCount }));
+    const actions = el('div', 'live-tabs-actions');
+    actions.append(liveBarButton('btn', t('reclaimTrackedTabs', String(bucket.trackedCount)), () => reclaimTrackedTabs({ allWindows: wide })));
+    card.append(actions);
     bar.replaceChildren(card);
     bar.hidden = false;
   } else {
@@ -593,27 +598,27 @@ async function closeTabsWithUndo(tabsToClose) {
   return true;
 }
 
-async function reclaimTrackedTabs() {
+async function reclaimTrackedTabs({ allWindows = false } = {}) {
   if (!canTabs()) return false;
   const current = await readCurrentTab();
-  const tabs = await chrome.tabs.query({ currentWindow: true }).catch(() => []);
+  const tabs = await chrome.tabs.query(allWindows ? {} : { currentWindow: true }).catch(() => []);
   const tracked = reclaimableTrackedTabs(tabs, current?.id ?? currentTabId, stacks());
   return closeTabsWithUndo(tracked);
 }
 
-async function organizeOpenTabs({ reclaim = false } = {}) {
+async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId = null } = {}) {
   if (!canTabs()) return false;
   const wasClassic = mode() === 'classic';
   const current = await readCurrentTab();
-  const tabs = await chrome.tabs.query({ currentWindow: true }).catch(() => []);
+  const tabs = await chrome.tabs.query(Number.isInteger(windowId) ? { windowId } : allWindows ? {} : { currentWindow: true }).catch(() => []);
   const { untracked, all } = reclaimableWindowTabs(tabs, current?.id ?? currentTabId, stacks());
   let organized = false;
   if (untracked.length) {
     let tabGroups = {};
     try {
-      const windowId = current?.windowId ?? tabs[0]?.windowId;
-      if (chrome.tabGroups?.query && windowId !== undefined) {
-        const groups = await chrome.tabGroups.query({ windowId });
+      const groupScope = Number.isInteger(windowId) ? { windowId } : allWindows ? {} : { windowId: current?.windowId ?? tabs[0]?.windowId };
+      if (chrome.tabGroups?.query && (allWindows || groupScope.windowId !== undefined)) {
+        const groups = await chrome.tabGroups.query(groupScope);
         tabGroups = Object.fromEntries(groups.map((group) => [group.id, group]));
       }
     } catch {}
@@ -634,6 +639,7 @@ async function organizeOpenTabs({ reclaim = false } = {}) {
     refreshLiveBar();
     scheduleOpenRefresh();
     maybeAutoCluster().catch(() => {});
+    if (!closed && !undoSnapshot) hooks?.onRatingMoment?.();
   }
   return organized || closed;
 }
@@ -970,7 +976,7 @@ function ensureWorkspaceTools() {
   if (!workspace) return null;
   let tools = $('#workspace-tools');
   if (!tools) {
-    tools = el('div', 'workspace-tools');
+    tools = el('div', 'workspace-tools workspace-bar');
     tools.id = 'workspace-tools';
   }
   if (tools.parentElement !== workspace || workspace.firstElementChild !== tools) workspace.prepend(tools);
@@ -990,6 +996,8 @@ function toggleAutoClusterSwitch() {
     return;
   }
   if (!clusterConsentCached) {
+    const menu = $('#workspace-ai-menu');
+    if (menu?.matches(':popover-open')) menu.hidePopover();
     askClusterConsent(null, (access) => setAutoCluster(true, { cloudDataAccess: access }).catch(() => {}));
     return;
   }
@@ -997,31 +1005,201 @@ function toggleAutoClusterSwitch() {
   setAutoCluster(true, { cloudDataAccess }).catch(() => {});
 }
 
+// The AI options live in one native popover kept outside #workspace-tools, so redrawing the bar never destroys it.
+function positionAiMenu(menu, trigger) {
+  if (!trigger || CSS.supports('position-area: block-end')) return;
+  const rect = trigger.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = menu;
+  const rtl = getComputedStyle(menu).direction === 'rtl';
+  const left = Math.min(Math.max(8, rtl ? rect.left : rect.right - width), window.innerWidth - width - 8);
+  const below = rect.bottom + 6;
+  menu.style.left = `${left}px`;
+  menu.style.top = `${below + height > window.innerHeight - 8 ? Math.max(8, rect.top - height - 6) : below}px`;
+}
+
+function ensureAiMenu() {
+  let menu = $('#workspace-ai-menu');
+  if (menu) return menu;
+  menu = el('div', 'ws-ai-menu');
+  menu.id = 'workspace-ai-menu';
+  menu.setAttribute('popover', 'auto');
+  menu.setAttribute('role', 'group');
+  menu.setAttribute('aria-label', t('aiClusterOptions'));
+  const auto = button('auto-cluster-switch', t('aiClusterAuto'));
+  auto.type = 'button';
+  auto.id = 'workspace-auto-cluster';
+  auto.setAttribute('role', 'switch');
+  auto.append(el('span', 'auto-cluster-track', ''));
+  auto.addEventListener('click', toggleAutoClusterSwitch);
+  menu.append(auto);
+  menu.addEventListener('beforetoggle', (e) => {
+    $('#workspace-ai-menu-btn')?.setAttribute('aria-expanded', String(e.newState === 'open'));
+  });
+  menu.addEventListener('toggle', (e) => {
+    const trigger = $('#workspace-ai-menu-btn');
+    trigger?.setAttribute('aria-expanded', String(e.newState === 'open'));
+    if (e.newState === 'open') positionAiMenu(menu, trigger);
+  });
+  document.body.append(menu);
+  return menu;
+}
+
 function renderWorkspaceTools() {
   const tools = ensureWorkspaceTools();
   if (!tools) return;
+  const menu = ensureAiMenu();
   const active = activeWorkspaceStacks();
   tools.hidden = active.length === 0;
+  if (tools.hidden && menu.matches(':popover-open')) menu.hidePopover();
   const targets = ordinaryClusterTargets();
   const canOrganize = sourceEntriesFor(targets).entries.length >= 2;
   const alreadyClustered = Boolean(lastAiClusteredGlobalSig) && globalClusterSignature(targets) === lastAiClusteredGlobalSig;
-  const action = button('btn secondary', `✦ ${t('aiClusterAction')}`);
+  const action = button('ws-pill-btn', `✦ ${t('aiClusterAction')}`);
   action.type = 'button';
   action.id = 'workspace-ai-cluster';
   action.hidden = !canOrganize;
   action.disabled = clusterRunning || alreadyClustered;
   action.addEventListener('click', beginGlobalCluster);
-  const auto = button('auto-cluster-switch', t('aiClusterAuto'));
-  auto.type = 'button';
-  auto.id = 'workspace-auto-cluster';
-  auto.setAttribute('role', 'switch');
+  const menuBtn = button('ws-pill-btn ws-ai-menu-btn');
+  menuBtn.type = 'button';
+  menuBtn.id = 'workspace-ai-menu-btn';
+  menuBtn.title = t('aiClusterOptions');
+  menuBtn.setAttribute('aria-label', t('aiClusterOptions'));
+  menuBtn.setAttribute('aria-haspopup', 'menu');
+  menuBtn.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
+  menuBtn.setAttribute('popovertarget', 'workspace-ai-menu');
+  menuBtn.setAttribute('popovertargetaction', 'toggle');
+  if (autoClusterCached) menuBtn.dataset.auto = 'true';
+  menuBtn.append(svgIcon('i-chevron-down'));
+  const split = el('div', 'ws-ai-split');
+  split.append(action, menuBtn);
+  const auto = $('#workspace-auto-cluster');
   auto.setAttribute('aria-checked', String(autoClusterCached));
   auto.disabled = clusterRunning;
-  auto.append(el('span', 'auto-cluster-track', ''));
-  auto.addEventListener('click', toggleAutoClusterSwitch);
-  tools.replaceChildren(action, auto);
+  const railToggle = button('ws-pill-btn ws-rail-toggle');
+  railToggle.type = 'button';
+  railToggle.id = 'workspace-rail-toggle';
+  railToggle.setAttribute('aria-controls', 'workspace-rail');
+  railToggle.addEventListener('click', () => setRailOpen(!openRailOpen));
+  tools.replaceChildren(split, railToggle);
   if (clusterRunning) tools.append(el('span', 'workspace-cluster-status', t('aiClusterWorking')));
   for (const btn of document.querySelectorAll('.stack-ai-cluster')) btn.disabled = clusterRunning;
+  renderOpenRail();
+}
+
+// ---------- the Open Windows rail: every open web tab by window, dragged straight onto a task card ----------
+const tabHref = (tab) => (typeof tab?.url === 'string' && tab.url ? tab.url : (typeof tab?.pendingUrl === 'string' ? tab.pendingUrl : ''));
+const isRailTab = (tab) => tab?.id !== currentTabId && /^https?:/i.test(tabHref(tab));
+
+function setRailOpen(open) {
+  openRailOpen = open;
+  chrome.storage.local.set({ [RAIL_OPEN_KEY]: open }).catch(() => {});
+  renderOpenRail();
+}
+
+function railTabRow(tab, tracked) {
+  const row = el('li', 'rail-tab');
+  row.draggable = true;
+  const href = tabHref(tab);
+  const title = tab.title || hostOf(href) || href;
+  const main = button('rail-tab-main');
+  main.type = 'button';
+  main.draggable = true;
+  main.title = href;
+  const label = el('span', 'rail-tab-label');
+  label.append(el('span', 'rail-tab-title', title), el('span', 'rail-tab-host', hostOf(href)));
+  main.append(iconImg(href, 16), label);
+  main.addEventListener('click', () => {
+    chrome.tabs.update(tab.id, { active: true }).catch(() => {});
+    chrome.windows?.update?.(tab.windowId, { focused: true })?.catch?.(() => {});
+    scheduleOpenRefresh();
+  });
+  row.append(main);
+  if (tracked) row.append(el('span', 'rail-tracked-dot'));
+  const close = button('rail-tab-close', '×');
+  close.type = 'button';
+  close.title = `${t('tabsClose')}: ${title}`;
+  close.setAttribute('aria-label', close.title);
+  close.addEventListener('click', (e) => {
+    e.stopPropagation();
+    chrome.tabs.remove(tab.id).catch(() => {});
+  });
+  row.append(close);
+  row.addEventListener('dragstart', (e) => startTabDrag(e, row, { url: href, title: tab.title || '' }));
+  row.addEventListener('dragend', () => endTabDrag(row));
+  return row;
+}
+
+function renderOpenRail() {
+  const workspace = $('#workspace');
+  const rail = $('#workspace-rail');
+  const toggle = $('#workspace-rail-toggle');
+  const webTabs = canTabs() ? openTabs.filter(isRailTab) : [];
+  if (toggle) {
+    toggle.hidden = webTabs.length === 0;
+    toggle.textContent = t('workspaceOpenTabs', String(webTabs.length));
+    toggle.setAttribute('aria-pressed', String(openRailOpen));
+  }
+  if (!workspace || !rail || draggingTab) return;
+  if (!openRailOpen || !webTabs.length || activeWorkspaceStacks().length === 0) {
+    rail.hidden = true;
+    rail.replaceChildren();
+    workspace.dataset.rail = 'closed';
+    return;
+  }
+  rail.hidden = false;
+  workspace.dataset.rail = 'open';
+  rail.setAttribute('aria-label', t('workspaceOpenTabs', String(webTabs.length)));
+  const capturable = (tabs) => tabs.filter((tab) => isCapturableTab(tab, currentTabId)).length;
+  const trackedKeys = new Set(activeWorkspaceStacks().flatMap((stack) => (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry) => tabKey(entry.url))));
+  const groups = groupTabsByWindow(openTabs, currentWindowId ?? openTabs.find((tab) => tab.id === currentTabId)?.windowId, isRailTab);
+  const sections = openTabSections(groups);
+
+  const head = el('div', 'rail-head');
+  const heading = el('div', 'rail-heading');
+  heading.append(el('strong', 'rail-title', t('workspaceOpenTabs', String(webTabs.length))), el('span', 'rail-hint', t('workspaceOpenTabsDragHint')));
+  const headTools = el('div', 'rail-head-tools');
+  if (groups.length > 1) {
+    const allCount = capturable(webTabs);
+    const all = button('rail-organize-all', t('organizeAllWindows', String(allCount)));
+    all.type = 'button';
+    all.disabled = allCount === 0;
+    all.addEventListener('click', () => organizeOpenTabs({ reclaim: true, allWindows: true }));
+    headTools.append(all);
+  }
+  const close = button('rail-close');
+  close.type = 'button';
+  close.title = t('close');
+  close.setAttribute('aria-label', t('close'));
+  close.append(svgIcon('i-close'));
+  close.addEventListener('click', () => {
+    setRailOpen(false);
+    $('#workspace-rail-toggle')?.focus();
+  });
+  headTools.append(close);
+  head.append(heading, headTools);
+
+  const body = el('div', 'rail-body');
+  sections.forEach((section, i) => {
+    const group = groups[i];
+    const win = el('section', 'rail-win');
+    win.dataset.windowId = String(group.windowId);
+    const winHead = el('div', 'rail-win-head');
+    const name = el('span', 'rail-win-name', section.key === 'tabsOtherWindow' ? t('tabsOtherWindow', String(section.number)) : t(section.key));
+    name.append(el('span', 'rail-win-count', String(group.tabs.length)));
+    const organize = button('rail-win-organize', t('organizeThisWindow'));
+    organize.type = 'button';
+    organize.disabled = capturable(group.tabs) === 0;
+    organize.addEventListener('click', () => organizeOpenTabs({ reclaim: true, windowId: group.windowId }));
+    winHead.append(name, organize);
+    const list = el('ul', 'rail-list');
+    list.append(...group.tabs.map((tab) => railTabRow(tab, trackedKeys.has(tabKey(tabHref(tab))))));
+    win.append(winHead, list);
+    body.append(win);
+  });
+  const scroll = rail.querySelector('.rail-body')?.scrollTop || 0;
+  rail.replaceChildren(head, body);
+  body.scrollTop = scroll;
 }
 
 function showUndo(snapshot) {
@@ -1120,12 +1298,32 @@ function wireUndo() {
   $('#stack-undo button')?.addEventListener('click', restoreUndo);
 }
 
+// What the monogram stand-in for a site icon shows: the host's first letter on its own hue (as the classic host badge).
+export function iconBadgeSpec(url) {
+  const first = Array.from(hostOf(url) || '')[0] || '';
+  return { letter: /[\p{L}\p{N}]/u.test(first) ? first.toUpperCase() : '#', hue: hostHue(url) };
+}
+
+function iconBadge(url, size) {
+  const { letter, hue } = iconBadgeSpec(url);
+  const badge = el('span', 'stack-icon-badge', letter);
+  badge.style.setProperty('--hue', String(hue));
+  badge.style.setProperty('--size', `${size}px`);
+  badge.setAttribute('aria-hidden', 'true');
+  return badge;
+}
+
+// A site icon that never shows a broken or blank box: without a source, or once it fails to load, a monogram takes its place.
 function iconImg(url, size = 32) {
+  let src = '';
+  try { src = iconSourceFor(url, { size }).src; } catch {}
+  if (!src) return iconBadge(url, size);
   const img = document.createElement('img');
   img.alt = '';
   img.loading = 'lazy';
   img.width = img.height = size;
-  try { img.src = iconSourceFor(url, { size }).src; } catch {}
+  img.onerror = () => img.replaceWith(iconBadge(url, size));
+  img.src = src;
   return img;
 }
 
@@ -1173,6 +1371,55 @@ function renameStack(stack, titleEl) {
   input.addEventListener('blur', () => finish(true));
 }
 
+// ---------- dragging a page onto a card ----------
+let draggingTab = null;
+
+function startTabDrag(e, node, payload) {
+  draggingTab = payload;
+  node.classList.add('is-dragging');
+  if (!e.dataTransfer) return;
+  e.dataTransfer.effectAllowed = 'copyMove';
+  e.dataTransfer.setData(TAB_DRAG_MIME, JSON.stringify(payload));
+}
+
+function endTabDrag(node) {
+  draggingTab = null;
+  node?.classList.remove('is-dragging');
+  for (const card of document.querySelectorAll('.stack-card.is-drop-target')) card.classList.remove('is-drop-target');
+  renderOpenRail();
+}
+
+function dragPayload(e) {
+  try {
+    const parsed = JSON.parse(e.dataTransfer?.getData(TAB_DRAG_MIME) || 'null');
+    if (parsed && typeof parsed.url === 'string') return parsed;
+  } catch {}
+  return draggingTab;
+}
+
+// An active card takes dropped pages; dropping a card's own page back on it does nothing.
+function wireCardDrop(card, stack) {
+  card.dataset.dropHint = t('workspaceDropToAdd') || 'Drop onto a card to add';
+  const accepts = (e) => (draggingTab ? draggingTab.fromStackId !== stack.id : Boolean(e.dataTransfer?.types?.includes(TAB_DRAG_MIME)));
+  card.addEventListener('dragover', (e) => {
+    if (!accepts(e)) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = draggingTab?.fromStackId ? 'move' : 'copy';
+    card.classList.add('is-drop-target');
+  });
+  card.addEventListener('dragleave', (e) => {
+    if (!card.contains(e.relatedTarget)) card.classList.remove('is-drop-target');
+  });
+  card.addEventListener('drop', (e) => {
+    const payload = dragPayload(e);
+    card.classList.remove('is-drop-target');
+    if (!payload || payload.fromStackId === stack.id) return;
+    e.preventDefault();
+    draggingTab = null;
+    mutateStacks((stored) => moveOrAddTabToStack(stored, stack.id, payload)).catch(() => {});
+  });
+}
+
 function pageRow(stack, entry, openMatch) {
   const row = el('li', 'stack-page');
   row.dataset.url = entry.url;
@@ -1194,31 +1441,14 @@ function pageRow(stack, entry, openMatch) {
   });
   row.append(remove);
   const activate = () => sourceOpen(entry, stack.id);
+  if (!isArchivedStack(stack)) {
+    row.draggable = true;
+    row.addEventListener('dragstart', (e) => startTabDrag(e, row, { url: entry.url, title: entry.title || '', fromStackId: stack.id }));
+    row.addEventListener('dragend', () => endTabDrag(row));
+  }
   row.addEventListener('click', activate);
   row.addEventListener('keydown', (e) => { if (e.target !== row || e.key !== 'Enter') return; activate(); });
   return row;
-}
-
-function missingStackEntries(stack, openMatch, tabs = stack.tabs) {
-  const openKeys = new Set(openMatch?.openByUrl ? [...openMatch.openByUrl.keys()] : []);
-  return (Array.isArray(tabs) ? tabs : []).filter((entry) => !openKeys.has(tabKey(entry.url)));
-}
-
-function withReopenTabGroups(stack, openMatch, run) {
-  const missing = missingStackEntries(stack, openMatch);
-  if (missing.length > 1 && !tabGroupsReady()) {
-    requestTabGroupsOnce().finally(() => run(matches()));
-    return;
-  }
-  run(openMatch);
-}
-
-function sceneWithTabGroups(stack, openMatch) {
-  if (reclaimableStackTabs(stack, openTabs, currentTabId).length) {
-    sceneAction(stack, openMatch);
-    return;
-  }
-  withReopenTabGroups(stack, openMatch, (freshMatch) => sceneAction(stack, freshMatch));
 }
 
 async function groupStackTabs(tabIds, stack, openMatch) {
@@ -1443,10 +1673,14 @@ async function reopenAndWaitForTabs(stack, openMatch, signal, targetUrls = []) {
 }
 
 async function sceneAction(stack, openMatch) {
-  const reclaimable = reclaimableStackTabs(stack, openTabs, currentTabId);
-  if (reclaimable.length) {
-    await closeTabsWithUndo(reclaimable);
-    return;
+  const cached = reclaimableStackTabs(stack, openTabs, currentTabId);
+  if (cached.length) {
+    const fresh = canTabs() ? await chrome.tabs.query({}).catch(() => openTabs) : openTabs;
+    const reclaimable = reclaimableStackTabs(stack, fresh, currentTabId);
+    if (reclaimable.length) {
+      await closeTabsWithUndo(reclaimable);
+      return;
+    }
   }
   await reopenStackTabs(stack, openMatch);
 }
@@ -1831,7 +2065,22 @@ function releaseBriefAccessHold(map, key) {
 
 // Minimal host/scripting access for one brief. The returned promise object is created synchronously inside the click;
 // release() gives back only what this click newly granted and deliberately keeps Firefox's data-collection consent.
-function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = false, { forceScripting = false, includeTabs = false, allowTitleOnly = false } = {}) {
+// With the user's opt-in persistent access (keepAccess, or already granted earlier) no per-page request is made and
+// nothing is ever released.
+function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = false, { forceScripting = false, allowTitleOnly = false, keepAccess = false } = {}) {
+  const cloudConsent = includeCloudConsent && askFirefoxCached ? { data_collection: BRIEF_CLOUD_DATA.data_collection } : {};
+  if (keepAccess && !briefKeepCached) {
+    let granted;
+    try {
+      granted = chrome.permissions.request({ ...BRIEF_KEEP_PERMISSIONS, ...cloudConsent }).catch(() => false);
+    } catch {
+      granted = Promise.resolve(false);
+    }
+    return granted.then((allowed) => {
+      if (allowed) briefKeepCached = true;
+      return { allowed, scripting: allowed, release: async () => {} };
+    });
+  }
   if (allowTitleOnly) {
     if (!includeCloudConsent || !askFirefoxCached) return null;
     let granted;
@@ -1847,7 +2096,8 @@ function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = 
     const open = openMatch.openByUrl.get(tabKey(entry.url));
     return Boolean(open && !open.discarded);
   });
-  const origins = [...new Set(entries.flatMap((entry) => {
+  const kept = briefKeepCached;
+  const origins = kept ? [] : [...new Set(entries.flatMap((entry) => {
     try {
       const url = new URL(entry.url);
       if (url.hostname.includes(':')) return [];
@@ -1856,19 +2106,15 @@ function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = 
       return [];
     }
   }))];
-  const permissions = [
-    ...(needsScripting ? ['scripting'] : []),
-    ...(includeTabs ? ['tabs'] : []),
-  ];
   const details = {
-    ...(permissions.length && { permissions }),
+    ...(needsScripting && !kept && { permissions: ['scripting'] }),
     ...(origins.length && { origins }),
-    ...(includeCloudConsent && askFirefoxCached && { data_collection: BRIEF_CLOUD_DATA.data_collection }),
+    ...cloudConsent,
   };
   if (!Object.keys(details).length) {
-    return Promise.resolve({ allowed: true, scripting: false, release: async () => {} });
+    return Promise.resolve({ allowed: true, scripting: kept && needsScripting, release: async () => {} });
   }
-  const hadScripting = needsScripting ? chrome.permissions.contains({ permissions: ['scripting'] }).catch(() => true) : Promise.resolve(true);
+  const hadScripting = needsScripting && !kept ? chrome.permissions.contains({ permissions: ['scripting'] }).catch(() => true) : Promise.resolve(true);
   const hadOrigins = Promise.all(origins.map((originPattern) => chrome.permissions.contains({ origins: [originPattern] }).catch(() => true)));
   let granted;
   try {
@@ -1877,7 +2123,7 @@ function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = 
     granted = Promise.resolve(false);
   }
   return Promise.all([hadScripting, hadOrigins, granted]).then(([scriptingWasThere, originsWereThere, allowed]) => {
-    const scriptingHeld = allowed && needsScripting;
+    const scriptingHeld = allowed && needsScripting && !kept;
     if (scriptingHeld) holdBriefAccess(activeScriptingHolds, 'scripting', !scriptingWasThere);
     const heldOrigins = [];
     if (allowed) heldOrigins.push(...origins);
@@ -1885,7 +2131,7 @@ function briefAccessRequest(stack, openMatch = matches(), includeCloudConsent = 
     let released = false;
     return {
       allowed,
-      scripting: scriptingHeld,
+      scripting: allowed && needsScripting,
       release: async () => {
         if (released || !allowed) return;
         released = true;
@@ -2221,6 +2467,8 @@ function showBriefConsent(stack, regenerate, question, options = {}, byokAccess 
   const dialog = $('#brief-consent-dialog');
   if (!dialog) return;
   pendingBriefConsent = { stack, regenerate, question, options: briefOptionsOf(options), byokAccess };
+  const keepBox = $('#brief-consent-keep');
+  if (keepBox) keepBox.checked = false;
   if (!dialog.open) dialog.showModal();
 }
 
@@ -2243,10 +2491,11 @@ function wireBriefConsent() {
     const pending = pendingBriefConsent;
     const latest = pending ? stacks().find((item) => item.id === pending.stack.id) || pending.stack : null;
     const options = pending?.options || briefOptionsOf();
+    const keep = Boolean($('#brief-consent-keep')?.checked);
     const accessRequest = latest ? briefAccessRequest(latest, matches(), !byokCached, {
       forceScripting: options.reopenMissing,
-      includeTabs: options.reopenMissing,
       allowTitleOnly: options.allowTitleOnly || Boolean(options.reuseSources),
+      keepAccess: keep,
     }) : null;
     pendingBriefConsent = null;
     briefConsentCached = true;
@@ -2296,7 +2545,6 @@ function beginBriefFlow(stack, regenerate = false, question = '', options = {}) 
   }
   const accessRequest = briefAccessRequest(latest, matches(), !byokCached, {
     forceScripting: briefOptions.reopenMissing,
-    includeTabs: briefOptions.reopenMissing,
     allowTitleOnly: briefOptions.allowTitleOnly || Boolean(briefOptions.reuseSources),
   });
   startBrief(latest, regenerate, question, accessRequest, briefOptions, byokAccess);
@@ -2515,7 +2763,12 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
   if (archived) {
     const restore = button('stack-restore', t('restoreStack'));
     restore.type = 'button';
-    restore.addEventListener('click', () => mutateStacks((stored) => restoreStack(stored, stack.id)));
+    restore.addEventListener('click', () => {
+      if (orderActiveStacks(restoreStack(stacks(), stack.id)).findIndex((item) => item.id === stack.id) >= ACTIVE_VISIBLE_LIMIT) {
+        activeExpanded = true;
+      }
+      mutateStacks((stored) => restoreStack(stored, stack.id));
+    });
     tools.append(restore);
   } else {
     const reopen = button('stack-reopen', '');
@@ -2524,7 +2777,7 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
     reopen.title = t('reopenRemaining');
     reopen.setAttribute('aria-label', reopen.title);
     reopen.hidden = !(hasReclaimable && hasClosed);
-    reopen.addEventListener('click', () => withReopenTabGroups(stack, matches(), (freshMatch) => reopenStackTabs(stack, freshMatch)));
+    reopen.addEventListener('click', () => reopenStackTabs(stack, matches()));
     const archive = button('stack-archive', '');
     archive.type = 'button';
     archive.append(svgIcon('i-check'));
@@ -2559,8 +2812,8 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
   head.append(icons, titleWrap, tools);
   inner.append(head);
 
-  const cardMatches = !query || [stack.name, stack.note].join('\n').toLowerCase().includes(query);
-  const entries = cardMatches ? stack.tabs : stack.tabs.filter((entry) => [entry.title, entry.url, hostOf(entry.url)].join('\n').toLowerCase().includes(query));
+  const cardMatches = !query || stackTextMatches(stack, query);
+  const entries = cardMatches ? stack.tabs : stack.tabs.filter((entry) => entryMatches(entry, query));
   const list = el('ul', 'stack-pages');
   const showAll = expandedPages.has(stack.id);
   const visible = showAll ? entries : entries.slice(0, pageLimit);
@@ -2581,7 +2834,7 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
   const scene = button('scene-action', hasReclaimable ? t('sleepStack') : t('continueScene'));
   scene.type = 'button';
   scene.title = hasReclaimable ? t('sleepStackHint', `~${estimateSavedMb(reclaimable.length)}`) : '';
-  scene.addEventListener('click', () => sceneWithTabGroups(stack, matches()));
+  scene.addEventListener('click', () => sceneAction(stack, matches()));
   const brief = button('', `✦ ${t('briefAction')}`);
   brief.type = 'button';
   brief.setAttribute('aria-expanded', String(expandedBriefs.has(stack.id)));
@@ -2609,6 +2862,7 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
     inner.append(panel);
   }
   card.append(inner);
+  if (!archived) wireCardDrop(card, stack);
 
   if (query) card.dataset.filtered = String(!entries.length);
   return card;
@@ -2626,7 +2880,7 @@ function emptyWorkspace() {
   const actions = el('div', 'empty-actions');
   const primary = button('btn', t('workspaceGuideAction'));
   primary.type = 'button';
-  primary.addEventListener('click', requestTabsAndOrganize);
+  primary.addEventListener('click', () => organizeOpenTabs());
   const preview = button('btn secondary', t('whatsNewOpen'));
   preview.type = 'button';
   preview.id = 'workspace-empty-preview';
@@ -2648,10 +2902,82 @@ function allClearWorkspace() {
   return box;
 }
 
+const normalizeQuery = (query) => String(query || '').trim().toLowerCase();
+const entryMatches = (entry, query) => [entry.title, entry.url, hostOf(entry.url)].join('\n').toLowerCase().includes(query);
+
+// The card's own words: its name, note, to-dos and the AI brief's text (not its pages).
+function stackTextMatches(stack, query) {
+  const words = [stack.name, stack.note, ...(stack.todos || []).map((todo) => todo.text), stack.brief?.text];
+  return words.filter((text) => typeof text === 'string').join('\n').toLowerCase().includes(query);
+}
+
 function stackMatchesQuery(stack, query) {
   if (!query) return true;
-  if ([stack.name, stack.note].join('\n').toLowerCase().includes(query)) return true;
-  return (stack.tabs || []).some((entry) => [entry.title, entry.url, hostOf(entry.url)].join('\n').toLowerCase().includes(query));
+  return stackTextMatches(stack, query) || (stack.tabs || []).some((entry) => entryMatches(entry, query));
+}
+
+export function matchStacksForQuery(list, query) {
+  const q = normalizeQuery(query);
+  return (Array.isArray(list) ? list : []).filter((stack) => stackMatchesQuery(stack, q));
+}
+
+// The page Enter should go to for a search: a page whose title or address matches on an active card, else the first page
+// of an active card that matches by its own words, then the same two steps on archived cards. Cards in the order shown.
+export function topSearchTarget(list, query) {
+  const q = normalizeQuery(query);
+  if (!q) return null;
+  const cards = (Array.isArray(list) ? list : []).filter((stack) => Array.isArray(stack.tabs) && stack.tabs.length);
+  const active = cards.filter((stack) => !isArchivedStack(stack))
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || lastActiveOf(b) - lastActiveOf(a));
+  const archived = cards.filter((stack) => isArchivedStack(stack)).sort((a, b) => (b.archivedAt || 0) - (a.archivedAt || 0));
+  const target = (stack, entry) => ({ url: entry.url, title: entry.title || '', stackId: stack.id });
+  for (const group of [active, archived]) {
+    for (const stack of group) {
+      const hit = stack.tabs.find((entry) => entryMatches(entry, q));
+      if (hit) return target(stack, hit);
+    }
+    const card = group.find((stack) => stackTextMatches(stack, q));
+    if (card) return target(card, card.tabs[0]);
+  }
+  return null;
+}
+
+// Drop a page onto a task card: prepend it to position 1 (once per address, within the page limit) so it is
+// immediately visible instead of hidden behind "+N more". When it came from another card, take it off that one
+// (a card left with no pages goes); an existing address dropped from outside surfaces to position 1 without duplicating.
+export function moveOrAddTabToStack(list, targetStackId, payload) {
+  const stored = Array.isArray(list) ? list : [];
+  const url = typeof payload?.url === 'string' ? payload.url : '';
+  const target = stored.find((stack) => stack.id === targetStackId);
+  if (!isCapturableTab({ url }) || !target || isArchivedStack(target) || !Array.isArray(target.tabs)) return stored;
+  const key = tabKey(url);
+  const existingIndex = target.tabs.findIndex((entry) => tabKey(entry.url) === key);
+  const known = existingIndex >= 0;
+  if (!known && target.tabs.length >= MAX_STACK_TABS) return stored;
+  const isSelfDrop = payload.fromStackId === targetStackId;
+  const fromId = typeof payload.fromStackId === 'string' && !isSelfDrop ? payload.fromStackId : '';
+  const source = fromId ? stored.find((stack) => stack.id === fromId) : null;
+  const title = String(payload.title || source?.tabs?.find((entry) => tabKey(entry.url) === key)?.title || '').slice(0, 200);
+  let next = stored;
+  if (!isSelfDrop) {
+    next = next.map((stack) => {
+      if (stack.id !== targetStackId) return stack;
+      if (!known) return { ...stack, tabs: [{ url, title }, ...stack.tabs] };
+      if (existingIndex === 0) return stack;
+      const existing = stack.tabs[existingIndex];
+      return { ...stack, tabs: [existing, ...stack.tabs.slice(0, existingIndex), ...stack.tabs.slice(existingIndex + 1)] };
+    });
+  }
+  if (source) next = removeTabFromStack(next, fromId, url);
+  return touchStack(next, targetStackId);
+}
+
+// Stable desk order: pinned cards first, then newest created (`at`) first. Updating `lastActiveAt` (e.g. dropping
+// a tab into a card, renaming, ticking a to-do) never teleports the card to slot 1 while still feeding 7-day archive & sync.
+export function orderActiveStacks(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((stack) => !isArchivedStack(stack))
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || (b.at || 0) - (a.at || 0));
 }
 
 function renderStacks() {
@@ -2664,8 +2990,7 @@ function renderStacks() {
   const searching = Boolean(query);
   const openMatch = matches();
   const all = stacks();
-  const active = all.filter((stack) => !isArchivedStack(stack))
-    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || lastActiveOf(b) - lastActiveOf(a));
+  const active = orderActiveStacks(all);
   const archived = all.filter((stack) => isArchivedStack(stack))
     .sort((a, b) => (b.archivedAt || 0) - (a.archivedAt || 0));
 
@@ -2814,6 +3139,7 @@ function updateOpenIndicators() {
       dot?.remove();
     }
   }
+  renderOpenRail();
   refreshLiveBar();
 }
 
@@ -2914,21 +3240,26 @@ function wireByok() {
 }
 
 async function primeBriefCache() {
-  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'tabdialTabGroupsAsked', 'whatsNewPending', 'whatsNewSeen']).catch(() => ({}));
+  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'whatsNewPending', 'whatsNewSeen', RAIL_OPEN_KEY]).catch(() => ({}));
   byokCached = validByokConfig(got.tabdialBriefByok) ? got.tabdialBriefByok : null;
   briefConsentCached = Boolean(got.tabdialBriefConsent);
   clusterConsentCached = Boolean(got[CLUSTER_CONSENT_KEY]);
   autoClusterCached = got[AUTO_CLUSTER_KEY] === true;
+  openRailOpen = got[RAIL_OPEN_KEY] === true;
   paidCached = Boolean(got.paid);
   packAvailableCached = got.entitlement?.packAvailable === true;
   classicLiveBarDismissed = got.classicLiveBarDismissed === true;
-  tabGroupsAskedCached = got.tabdialTabGroupsAsked === true;
   whatsNewPendingCached = typeof got.whatsNewPending === 'string' ? got.whatsNewPending : '';
   whatsNewSeenCached = typeof got.whatsNewSeen === 'string' ? got.whatsNewSeen : '';
   whatsNewBlocking = shouldShowWhatsNew(got);
   const all = await chrome.permissions.getAll?.().catch(() => ({}));
   askFirefoxCached = Boolean(all && 'data_collection' in all);
+  briefKeepCached = hasBriefKeepAccess(all);
   clearDismissedClassicLiveBar();
+}
+
+async function refreshBriefKeepCache() {
+  briefKeepCached = hasBriefKeepAccess(await chrome.permissions.getAll?.().catch(() => ({})));
 }
 
 export function preloadWorkspace() {
@@ -2968,12 +3299,15 @@ function handleStorageChanges(changes, area) {
     autoClusterCached = changes[AUTO_CLUSTER_KEY].newValue === true;
     renderWorkspaceTools();
   }
+  if (changes[RAIL_OPEN_KEY]) {
+    openRailOpen = changes[RAIL_OPEN_KEY].newValue === true;
+    renderOpenRail();
+  }
   if (changes.paid) paidCached = Boolean(changes.paid.newValue);
   if (changes.classicLiveBarDismissed) {
     classicLiveBarDismissed = changes.classicLiveBarDismissed.newValue === true;
     refreshLiveBar();
   }
-  if (changes.tabdialTabGroupsAsked) tabGroupsAskedCached = changes.tabdialTabGroupsAsked.newValue === true;
   if (changes.whatsNewPending || changes.whatsNewSeen) {
     if (changes.whatsNewPending) whatsNewPendingCached = typeof changes.whatsNewPending.newValue === 'string' ? changes.whatsNewPending.newValue : '';
     if (changes.whatsNewSeen) whatsNewSeenCached = typeof changes.whatsNewSeen.newValue === 'string' ? changes.whatsNewSeen.newValue : '';
@@ -2986,10 +3320,14 @@ function handleStorageChanges(changes, area) {
   }
   const change = changes[STACKS_KEY];
   if (!change || ownStacksRev(change.newValue?.rev)) return;
-  loadStacks().then(() => {
+  reloadStacksAndRender().catch(() => {});
+}
+
+function reloadStacksAndRender() {
+  return loadStacks().then(() => {
     pruneRemovedStacks(cachedStacks());
     renderWorkspace();
-  }).catch(() => {});
+  });
 }
 
 async function queryOpenTabsAndSweep() {
@@ -3028,9 +3366,8 @@ async function consumePopupIntent() {
     if (!['open', 'organize', 'organize_reclaim', 'brief'].includes(action)) return;
     setView('workspace');
     if (action === 'open') return;
-    const hasTabs = await chrome.permissions?.contains?.({ permissions: ['tabs'] }).catch(() => false);
-    if (!hasTabs) return;
-    await organizeOpenTabs({ reclaim: action === 'organize_reclaim' });
+    if (!await hasTabsAccess()) return;
+    await organizeOpenTabs({ reclaim: action === 'organize_reclaim', allWindows: intent.allWindows === true });
     if (action !== 'brief') return;
     const stack = activeWorkspaceStacks()[0];
     if (stack?.tabs?.length) briefButtonClick(stack);
@@ -3046,6 +3383,8 @@ export function initWorkspace(options) {
   wireByok();
   wireBriefConsent();
   chrome.storage.onChanged?.addListener?.(handleStorageChanges);
+  chrome.permissions?.onAdded?.addListener?.(refreshBriefKeepCache);
+  chrome.permissions?.onRemoved?.addListener?.(refreshBriefKeepCache);
   chrome.tabs?.onCreated?.addListener?.(scheduleOpenRefresh);
   chrome.tabs?.onRemoved?.addListener?.(scheduleOpenRefresh);
   chrome.tabs?.onUpdated?.addListener?.((tabId, changeInfo) => {
@@ -3062,12 +3401,18 @@ export function initWorkspace(options) {
   return {
     render: renderWorkspace,
     refreshLiveBar,
+    organizeWindow: (windowId) => organizeOpenTabs({ reclaim: true, windowId }),
     openWorkspace: () => setView('workspace'),
     countWindowTabs: async () => {
-      const hasTabs = await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => false);
-      const count = await countCurrentWindowReclaimable(hasTabs);
+      const count = await countCurrentWindowReclaimable(await hasTabsAccess());
       return { count, mb: estimateSavedMb(count) };
     },
-    organizeFromGesture: () => requestTabsAndOrganize(),
+    organizeFromGesture: () => organizeOpenTabs(),
+    refreshFromStorage: reloadStacksAndRender,
+    topSearchTarget: (query, { open = false } = {}) => {
+      const target = topSearchTarget(stacks(), query);
+      if (target && open) sourceOpen(target, target.stackId);
+      return target;
+    },
   };
 }

@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "Onglets"
   },
-  "tabsAllow": {
-    "message": "Voyez les onglets ouverts dans ce navigateur et ceux fermés récemment, pour y passer ou les ajouter comme dials. Tabdial les lit seulement sur cet ordinateur ; ils ne sont envoyés nulle part."
-  },
-  "tabsOff": {
-    "message": "Arrêter de lire les onglets"
-  },
   "tabsSaveWindow": {
     "message": "Enregistrer les onglets de cette fenêtre comme groupe"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "Aperçu en direct uniquement — débloquez Pro pour enregistrer durablement."
   },
-  "tabsSessionAllowHint": {
-    "message": "Une fois autorisé, vous pouvez aussi enregistrer et rouvrir des sessions d’onglets ici."
-  },
   "whatsNewTip": {
     "message": "Nouveaux cartes Living Workspace et briefings IA — votre speed dial classique reste intact."
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "Réserve rapide"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organisez vos onglets ouverts en cartes de tâches vivantes en 1 seconde"
-  },
   "liveTabsCount": {
     "message": "$1 onglets ouverts prêts à être organisés en cartes de tâches"
-  },
-  "liveTabsTry": {
-    "message": "Essayer maintenant"
   },
   "collapseTabs": {
     "message": "Organiser en cartes"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "Résumé IA"
+  },
+  "organizeAllWindows": {
+    "message": "Toutes les fenêtres ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 onglets · $2 fenêtres"
+  },
+  "workspaceOpenTabs": {
+    "message": "Onglets ouverts ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Glissez un onglet sur une carte"
+  },
+  "workspaceDropToAdd": {
+    "message": "Déposez pour ajouter"
+  },
+  "tabsCurrentWindow": {
+    "message": "Fenêtre actuelle"
+  },
+  "tabsOtherWindow": {
+    "message": "Fenêtre $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Fenêtre fermée ($1 onglets)"
+  },
+  "snapshotsTitle": {
+    "message": "Instantanés auto"
+  },
+  "snapshotsHint": {
+    "message": "Enregistrés localement à chaque changement d’onglet pour restaurer après un crash."
+  },
+  "snapshotsRestore": {
+    "message": "Restaurer"
+  },
+  "snapshotsMeta": {
+    "message": "$1 fenêtres · $2 onglets"
+  },
+  "snapshotsRestored": {
+    "message": "$1 onglets restaurés"
+  },
+  "fetchSiteMeta": {
+    "message": "Récupérer titre et icône"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Récupération…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titre et icône mis à jour"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Aucun titre ni icône trouvé pour cette adresse"
+  },
+  "searchSourceStack": {
+    "message": "Carte de tâches"
+  },
+  "scopeThisWindow": {
+    "message": "Cette fenêtre ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Portée du classement"
+  },
+  "organizeThisWindow": {
+    "message": "Classer la fenêtre"
+  },
+  "aiClusterOptions": {
+    "message": "Options de classement IA"
+  },
+  "permissionsTab": {
+    "message": "Autorisations"
+  },
+  "permissionsIntro": {
+    "message": "Tout ce à quoi Tabdial a accès en temps réel. Les outils d’onglets restent locaux ; l’accès aux pages web est désactivé par défaut."
+  },
+  "permGroupCore": {
+    "message": "Intégré (local uniquement)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Onglets ouverts, groupes et fermés récemment"
+  },
+  "permCoreTabsDesc": {
+    "message": "Alimente l’espace de travail, le classement multi-fenêtres, les instantanés locaux et la restauration. Ne quitte jamais le navigateur."
+  },
+  "permIncludedBadge": {
+    "message": "Local uniquement"
+  },
+  "permGroupOptional": {
+    "message": "Fonctions facultatives"
+  },
+  "permBookmarksDesc": {
+    "message": "Parcourir et rechercher vos favoris dans le tiroir ou importer un dossier."
+  },
+  "permHistoryDesc": {
+    "message": "Rechercher l’historique récent dans le tiroir et via la commande z."
+  },
+  "permManagementDesc": {
+    "message": "Afficher et activer/désactiver vos extensions depuis le tiroir."
+  },
+  "permNotificationsTitle": {
+    "message": "Rappels de tâches"
+  },
+  "permNotificationsDesc": {
+    "message": "Afficher une notification lorsqu’une tâche arrive à échéance."
+  },
+  "permGroupWeb": {
+    "message": "Lecture du contenu des pages (désactivée par défaut)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Mémoriser l’accès aux pages pour les synthèses IA"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Par défaut, les synthèses IA ne demandent que les sites de la carte puis révoquent l’accès aussitôt. Révocable à tout moment."
+  },
+  "permSitesHeading": {
+    "message": "Accès actifs à des sites individuels"
+  },
+  "permSitesEmpty": {
+    "message": "Aucun — Tabdial ne conserve aucun accès permanent aux sites web."
+  },
+  "permRevoke": {
+    "message": "Révoquer"
+  },
+  "permManageBriefAccess": {
+    "message": "Gérer les autorisations des synthèses"
   }
 }

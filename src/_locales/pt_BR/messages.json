@@ -1690,12 +1690,6 @@
   "tabs": {
     "message": "Abas"
   },
-  "tabsAllow": {
-    "message": "Veja as abas abertas neste navegador e as fechadas recentemente, para mudar para uma ou adicioná-la como dial. O Tabdial as lê apenas neste computador; elas não são enviadas a lugar nenhum."
-  },
-  "tabsOff": {
-    "message": "Parar de ler abas"
-  },
   "tabsSaveWindow": {
     "message": "Salvar abas desta janela como grupo"
   },
@@ -2157,9 +2151,6 @@
   "previewOnlyHint": {
     "message": "Apenas prévia ao vivo — desbloqueie o Pro para salvar permanentemente."
   },
-  "tabsSessionAllowHint": {
-    "message": "Depois de permitir, você também pode salvar e reabrir sessões de abas aqui."
-  },
   "whatsNewTip": {
     "message": "Novos cartões Living Workspace e resumos IA — sua discagem rápida clássica segue intacta."
   },
@@ -2256,14 +2247,8 @@
   "quickStash": {
     "message": "Guarda rápida"
   },
-  "liveTabsIntro": {
-    "message": "✦ Organize as guias abertas em cartões de tarefas vivos em 1 segundo"
-  },
   "liveTabsCount": {
     "message": "$1 guias abertas prontas para organizar em cartões de tarefas"
-  },
-  "liveTabsTry": {
-    "message": "Experimentar agora"
   },
   "collapseTabs": {
     "message": "Organizar em cartões"
@@ -2606,5 +2591,128 @@
   },
   "popupAiBrief": {
     "message": "Resumo com IA"
+  },
+  "organizeAllWindows": {
+    "message": "Todas as janelas ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 abas · $2 janelas"
+  },
+  "workspaceOpenTabs": {
+    "message": "Abas abertas ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Arraste qualquer aba para um cartão"
+  },
+  "workspaceDropToAdd": {
+    "message": "Solte para adicionar"
+  },
+  "tabsCurrentWindow": {
+    "message": "Janela atual"
+  },
+  "tabsOtherWindow": {
+    "message": "Janela $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Janela fechada ($1 abas)"
+  },
+  "snapshotsTitle": {
+    "message": "Instantâneos automáticos"
+  },
+  "snapshotsHint": {
+    "message": "Salvos localmente quando suas abas mudam para recuperar janelas após falhas."
+  },
+  "snapshotsRestore": {
+    "message": "Restaurar"
+  },
+  "snapshotsMeta": {
+    "message": "$1 janelas · $2 abas"
+  },
+  "snapshotsRestored": {
+    "message": "$1 abas restauradas"
+  },
+  "fetchSiteMeta": {
+    "message": "Buscar título e ícone"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Buscando…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Título e ícone atualizados"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Nenhum título ou ícone encontrado para este endereço"
+  },
+  "searchSourceStack": {
+    "message": "Cartão"
+  },
+  "scopeThisWindow": {
+    "message": "Esta janela ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Escopo da organização"
+  },
+  "organizeThisWindow": {
+    "message": "Organizar janela"
+  },
+  "aiClusterOptions": {
+    "message": "Opções de agrupamento IA"
+  },
+  "permissionsTab": {
+    "message": "Permissões"
+  },
+  "permissionsIntro": {
+    "message": "Tudo o que o Tabdial pode acessar em tempo real. As ferramentas de abas ficam locais; a leitura de páginas vem desativada."
+  },
+  "permGroupCore": {
+    "message": "Integrado (apenas local)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Abas abertas, grupos e fechadas recentemente"
+  },
+  "permCoreTabsDesc": {
+    "message": "Alimenta o espaço de trabalho, organização multi-janela, snapshots locais e restauração. Nunca sai do navegador."
+  },
+  "permIncludedBadge": {
+    "message": "Apenas local"
+  },
+  "permGroupOptional": {
+    "message": "Recursos opcionais"
+  },
+  "permBookmarksDesc": {
+    "message": "Navegar e buscar favoritos na gaveta ou importar uma pasta."
+  },
+  "permHistoryDesc": {
+    "message": "Buscar histórico recente na gaveta e no atalho z da barra de endereços."
+  },
+  "permManagementDesc": {
+    "message": "Ver e alternar extensões instaladas direto na gaveta."
+  },
+  "permNotificationsTitle": {
+    "message": "Lembretes de tarefas"
+  },
+  "permNotificationsDesc": {
+    "message": "Mostrar notificações quando uma tarefa vencer."
+  },
+  "permGroupWeb": {
+    "message": "Leitura de conteúdo de sites (desativada por padrão)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Lembrar acesso às páginas para resumos IA (pular avisos repetidos)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Por padrão, resumos IA pedem apenas os sites do cartão e revogam logo após. Ative para não perguntar sempre; revogue quando quiser."
+  },
+  "permSitesHeading": {
+    "message": "Acessos ativos a sites específicos"
+  },
+  "permSitesEmpty": {
+    "message": "Nenhum — o Tabdial não mantém acesso permanente a nenhum site."
+  },
+  "permRevoke": {
+    "message": "Revogar"
+  },
+  "permManageBriefAccess": {
+    "message": "Gerenciar permissões de resumos"
   }
 }

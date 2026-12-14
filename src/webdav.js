@@ -9,7 +9,8 @@ import { mergeNotes } from './notes.js';
 import { lookOf, NEW_LOOK } from './sync.js';
 import * as todos from './todos.js';
 import { t } from './i18n.js';
-import { loadStacks } from './stacks.js';
+import { loadStacks, MAX_STACKS, sanitizeStack, sanitizeStacks, saveStacks } from './stacks.js';
+import { mergeStacks, sameStackList } from './stacks-sync.js';
 
 const FILE_NAME = 'Tabdial backup.json';
 const SYNC_FILE_NAME = 'Tabdial-sync.json';
@@ -408,6 +409,16 @@ function readTodos(value) {
   return value.map((x) => ({ id: x.id, rev: x.rev, at: x.at, text: x.text, done: x.done, pos: x.pos, due: x.due || '', repeat: x.repeat || '' }));
 }
 
+// The task cards as stacks.js keeps them. Every one must be a valid card, as a dirty document must not change anything;
+// null (not an empty list) is a document without them (1.1 and earlier wrote none): it says nothing about the cards.
+function readStacks(value) {
+  if (value === undefined) return null;
+  if (!Array.isArray(value) || value.length > MAX_STACKS || !value.every((s) => sanitizeStack(s))) throw invalidSyncData();
+  const stacks = sanitizeStacks(value);
+  noDuplicateIds(stacks);
+  return stacks;
+}
+
 function readLook(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw invalidSyncData();
   return jsonClone(lookOf(value));
@@ -419,6 +430,7 @@ function readSyncData(value) {
     notes: readNotes(value.notes),
     todos: readTodos(value.todos),
     look: readLook(value.look),
+    stacks: readStacks(value.stacks),
     etag: typeof value.etag === 'string' ? value.etag : '',
   };
 }
@@ -439,12 +451,13 @@ function readPayload(text) {
   return data;
 }
 
-function localData(state) {
+function localData(state, stacks) {
   return {
     groups: readGroups(ownGroups(state.groups || []), false),
     notes: readNotes(state.notes || [], false),
     todos: readTodos(state.todos || []),
     look: readLook(state.settings || {}),
+    stacks: sanitizeStacks(stacks),
   };
 }
 
@@ -456,6 +469,7 @@ const payloadOf = (data, now) => ({
   settings: data.look,
   notes: data.notes,
   todos: data.todos,
+  stacks: data.stacks || [],
 });
 
 // The sync format accepts only http(s) dial addresses. Tabdial itself also trusts a scheme typed out in full
@@ -484,7 +498,7 @@ const canon = (v) => (Array.isArray(v) ? v.map(canon)
 const sameCanon = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
 const byId = (list) => [...list].sort((a, b) => a.id.localeCompare(b.id));
 const sameData = (a, b) => sameCanon(a.groups, b.groups) && sameCanon(a.look, b.look)
-  && sameCanon(byId(a.notes), byId(b.notes)) && sameCanon(byId(a.todos), byId(b.todos));
+  && sameCanon(byId(a.notes), byId(b.notes)) && sameCanon(byId(a.todos), byId(b.todos)) && sameStackList(a.stacks, b.stacks);
 
 const MISSING = Symbol('missing');
 const present = (obj, key) => (Object.hasOwn(obj || {}, key) ? obj[key] : MISSING);
@@ -582,6 +596,8 @@ function mergeData(mine, theirs, seen, protectBackground = false) {
     notes: mergeNotes(mine.notes, theirs.notes, noteRevs),
     todos: todos.mergeTodos(jsonClone(mine.todos), todos.synced(theirs.todos), todoRows, todos.repeatsOf(theirs.todos), base ? todos.repeatsOf(base.todos) : undefined),
     look: mergeLook(mineLook, theirs.look, base?.look),
+    // a document from 1.1 or earlier has no task cards: that isn't their deletion
+    stacks: theirs.stacks === null ? mine.stacks : mergeStacks(mine.stacks, theirs.stacks, seen?.stacks ?? null),
   };
 }
 
@@ -641,7 +657,7 @@ export async function syncWebDav(state, { force = false, now = Date.now() } = {}
     const auth = basicAuth(webdav.username, webdav.password);
     const { webdavSeen: storedSeen } = await chrome.storage.local.get('webdavSeen');
     const seen = readSeen(storedSeen);
-    const mine = localData(state);
+    const mine = localData(state, (await loadStacks()).stacks);
     const protectBackground = state.settings?.background?.startsWith('data:') || state.settings?.background === 'video';
     let answer = null;
 
@@ -650,7 +666,7 @@ export async function syncWebDav(state, { force = false, now = Date.now() } = {}
     for (let attempt = 0; attempt < 2 && !answer; attempt++) {
       const remote = await getSyncDocument(webdav, auth, attempt === 0 ? seen?.etag || '' : '');
       const unchangedRemote = remote.status === 304 && seen;
-      const theirs = unchangedRemote ? { groups: seen.groups, notes: seen.notes, todos: seen.todos, look: seen.look }
+      const theirs = unchangedRemote ? { groups: seen.groups, notes: seen.notes, todos: seen.todos, look: seen.look, stacks: seen.stacks }
         : remote.status === 200 || remote.status === 201 || remote.status === 204 ? remote.data
           : null;
       // A 304 means the remote document is exactly the baseline, so the local snapshot is already the three-way result.
@@ -676,6 +692,9 @@ export async function syncWebDav(state, { force = false, now = Date.now() } = {}
 
     const current = await getWebDav();
     if (webdavFingerprint(current) !== fingerprint) return { changed: false, skipped: true };
+    if (!sameStackList(mine.stacks, answer.merged.stacks)) {
+      await saveStacks((stored) => (sameStackList(stored, mine.stacks) ? answer.merged.stacks : mergeStacks(stored, answer.merged.stacks, mine.stacks)));
+    }
     const seenNow = { ...jsonClone(answer.shared), etag: answer.etag };
     await chrome.storage.local.set({
       webdavSeen: seenNow,

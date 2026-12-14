@@ -1702,12 +1702,6 @@
   "tabs": {
     "message": "علامات التبويب"
   },
-  "tabsAllow": {
-    "message": "اعرض علامات التبويب المفتوحة في هذا المتصفح والمغلقة حديثًا للانتقال إلى واحدة أو إضافتها كموقع. يقرأها Tabdial على هذا الكمبيوتر فقط؛ ولا تُرسل إلى أي مكان."
-  },
-  "tabsOff": {
-    "message": "إيقاف قراءة علامات التبويب"
-  },
   "tabsSaveWindow": {
     "message": "حفظ علامات تبويب هذه النافذة كمجموعة"
   },
@@ -2169,9 +2163,6 @@
   "previewOnlyHint": {
     "message": "معاينة مباشرة فقط — افتح Pro للحفظ الدائم."
   },
-  "tabsSessionAllowHint": {
-    "message": "بعد السماح، يمكنك أيضًا حفظ جلسات التبويبات وإعادة فتحها من هنا."
-  },
   "whatsNewTip": {
     "message": "بطاقات مساحة العمل الحية وملخصات الذكاء الاصطناعي — شبكتك الكلاسيكية كما هي تماماً."
   },
@@ -2268,14 +2259,8 @@
   "quickStash": {
     "message": "حفظ سريع"
   },
-  "liveTabsIntro": {
-    "message": "✦ نظّم علامات التبويب المفتوحة في بطاقات مهام حية خلال ثانية واحدة"
-  },
   "liveTabsCount": {
     "message": "$1 من علامات التبويب المفتوحة جاهزة للتنظيم في بطاقات مهام"
-  },
-  "liveTabsTry": {
-    "message": "جرّبه الآن"
   },
   "collapseTabs": {
     "message": "تنظيم في بطاقات"
@@ -2618,5 +2603,128 @@
   },
   "popupAiBrief": {
     "message": "ملخص ذكي"
+  },
+  "organizeAllWindows": {
+    "message": "كل النوافذ ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 علامة تبويب · $2 نافذة"
+  },
+  "workspaceOpenTabs": {
+    "message": "علامات التبويب المفتوحة ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "اسحب أي علامة تبويب إلى بطاقة مهام"
+  },
+  "workspaceDropToAdd": {
+    "message": "أفلت للإضافة إلى البطاقة"
+  },
+  "tabsCurrentWindow": {
+    "message": "النافذة الحالية"
+  },
+  "tabsOtherWindow": {
+    "message": "نافذة $1"
+  },
+  "tabsClosedWindow": {
+    "message": "نافذة مغلقة ($1 علامة تبويب)"
+  },
+  "snapshotsTitle": {
+    "message": "لقطات تلقائية"
+  },
+  "snapshotsHint": {
+    "message": "تُحفظ محلياً عند تغيّر علامات التبويب لاستعادة النوافذ بعد التعطل."
+  },
+  "snapshotsRestore": {
+    "message": "استعادة"
+  },
+  "snapshotsMeta": {
+    "message": "$1 نافذة · $2 علامة تبويب"
+  },
+  "snapshotsRestored": {
+    "message": "تمت استعادة $1 علامة تبويب"
+  },
+  "fetchSiteMeta": {
+    "message": "جلب العنوان والأيقونة"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "جارٍ الجلب…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "تم تحديث العنوان والأيقونة"
+  },
+  "fetchSiteMetaNone": {
+    "message": "لم يُعثر على عنوان أو أيقونة لهذا العنوان"
+  },
+  "searchSourceStack": {
+    "message": "بطاقة مهام"
+  },
+  "scopeThisWindow": {
+    "message": "هذه النافذة ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "نطاق التنظيم"
+  },
+  "organizeThisWindow": {
+    "message": "تنظيم النافذة"
+  },
+  "aiClusterOptions": {
+    "message": "خيارات التجميع بالذكاء الاصطناعي"
+  },
+  "permissionsTab": {
+    "message": "الأذونات"
+  },
+  "permissionsIntro": {
+    "message": "كل ما يمكن لـ Tabdial الوصول إليه مباشرة من متصفحك. أدوات التبويبات محلية فقط، وقراءة محتوى الصفحات معطّلة افتراضيًا."
+  },
+  "permGroupCore": {
+    "message": "مدمجة (محليًا فقط)"
+  },
+  "permCoreTabsTitle": {
+    "message": "علامات التبويب المفتوحة والمجموعات والمغلقة مؤخرًا"
+  },
+  "permCoreTabsDesc": {
+    "message": "لتنظيم مساحة العمل وتعدد النوافذ واللقطات المحلية واستعادة النوافذ. لا تغادر متصفحك أبدًا."
+  },
+  "permIncludedBadge": {
+    "message": "محليًا فقط"
+  },
+  "permGroupOptional": {
+    "message": "ميزات اختيارية"
+  },
+  "permBookmarksDesc": {
+    "message": "تصفح الإشارات المرجعية والبحث فيها من الدرج أو استيراد مجلد."
+  },
+  "permHistoryDesc": {
+    "message": "البحث في السجل الأخير من الدرج وعبر اختصار z في شريط العناوين."
+  },
+  "permManagementDesc": {
+    "message": "عرض الإضافات المثبتة وتبديلها من الدرج."
+  },
+  "permNotificationsTitle": {
+    "message": "تذكيرات المهام"
+  },
+  "permNotificationsDesc": {
+    "message": "إظهار إشعارات سطح المكتب عند حلول موعد مهمة."
+  },
+  "permGroupWeb": {
+    "message": "قراءة محتوى مواقع الويب (معطّلة افتراضيًا)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "تذكّر إذن قراءة الصفحات لملخصات الذكاء الاصطناعي (دون تكرار السؤال)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "افتراضيًا تطلب الملخصات مواقع البطاقة فقط وتعيد الإذن فورًا. يمكنك التفعيل لتخطي التنبيهات وإلغاؤه في أي وقت."
+  },
+  "permSitesHeading": {
+    "message": "أذونات المواقع الفردية النشطة"
+  },
+  "permSitesEmpty": {
+    "message": "لا يوجد — لا يحتفظ Tabdial بأي وصول دائم لأي موقع ويب."
+  },
+  "permRevoke": {
+    "message": "إلغاء"
+  },
+  "permManageBriefAccess": {
+    "message": "إدارة أذونات الملخصات"
   }
 }

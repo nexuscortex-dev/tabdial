@@ -61,6 +61,23 @@
   .ws-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .ws-card button { padding: 7px 8px; border: 1px solid var(--line); background: var(--field); font-size: 13px; }
   .ws-card button:not(.ws-primary):hover { background: var(--hover); }
+  .ws-scope {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 9px; border: 1px solid var(--line);
+    background: light-dark(rgb(15 23 42 / .05), rgb(255 255 255 / .05));
+  }
+  .ws-card .ws-scope button {
+    min-block-size: 28px; padding-block: 4px; padding-inline: 6px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500;
+    background: transparent; color: var(--ink-2);
+  }
+  @media (hover: hover) {
+    .ws-card .ws-scope button:not([aria-pressed="true"]):not(:disabled):hover { background: var(--hover); color: var(--ink); }
+  }
+  .ws-card .ws-scope button[aria-pressed="true"] {
+    background: var(--field); color: var(--ink); font-weight: 600;
+    box-shadow: 0 1px 3px light-dark(rgb(15 23 42 / .12), rgb(0 0 0 / .35));
+  }
+  .ws-card .ws-scope button:disabled { opacity: .45; cursor: default; }
+  .ws-card .ws-scope button:disabled:not([aria-pressed="true"]):hover { background: transparent; }
   .ws-card button:disabled { cursor: default; opacity: .72; }
   .ws-card .ws-primary {
     border-color: transparent; font-weight: 600; color: var(--accent-ink);
@@ -81,6 +98,10 @@
     <span id="ws-badge" class="ws-badge" hidden></span>
   </div>
   <p id="ws-sub" class="ws-sub" hidden></p>
+  <div id="ws-scope" class="ws-scope" role="group" hidden>
+    <button id="ws-scope-window" type="button" aria-pressed="true"></button>
+    <button id="ws-scope-all" type="button" aria-pressed="false"></button>
+  </div>
   <div class="ws-actions">
     <button id="ws-organize-reclaim" class="ws-primary" type="button" hidden></button>
     <div class="ws-sub-actions" id="ws-sub-actions" hidden>

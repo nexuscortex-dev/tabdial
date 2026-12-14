@@ -1621,12 +1621,6 @@
   "tabs": {
     "message": "Tabbladen"
   },
-  "tabsAllow": {
-    "message": "Bekijk de tabbladen die in deze browser open zijn en die onlangs zijn gesloten, om ernaar toe te gaan of ze als dial toe te voegen. Tabdial leest ze alleen op deze computer; ze worden nergens heen gestuurd."
-  },
-  "tabsOff": {
-    "message": "Stoppen met tabbladen lezen"
-  },
   "tabsSaveWindow": {
     "message": "Tabbladen van dit venster als groep opslaan"
   },
@@ -2088,9 +2082,6 @@
   "previewOnlyHint": {
     "message": "Alleen live voorbeeld — ontgrendel Pro om blijvend op te slaan."
   },
-  "tabsSessionAllowHint": {
-    "message": "Na toestemming kun je hier ook tabbladsessies opslaan en heropenen."
-  },
   "whatsNewTip": {
     "message": "Nieuwe Living Workspace-takenkaarten & AI-samenvattingen — je klassieke snelkiezer blijft ongewijzigd."
   },
@@ -2187,14 +2178,8 @@
   "quickStash": {
     "message": "Snelle stapel"
   },
-  "liveTabsIntro": {
-    "message": "✦ Orden open tabbladen in 1 seconde tot levende taakkaarten"
-  },
   "liveTabsCount": {
     "message": "$1 open tabbladen klaar om in taakkaarten te ordenen"
-  },
-  "liveTabsTry": {
-    "message": "Nu proberen"
   },
   "collapseTabs": {
     "message": "Ordenen in kaarten"
@@ -2537,5 +2522,128 @@
   },
   "popupAiBrief": {
     "message": "AI-samenvatting"
+  },
+  "organizeAllWindows": {
+    "message": "Alle vensters ($1)"
+  },
+  "popupAllWindowsMeta": {
+    "message": "$1 tabbladen · $2 vensters"
+  },
+  "workspaceOpenTabs": {
+    "message": "Open tabbladen ($1)"
+  },
+  "workspaceOpenTabsDragHint": {
+    "message": "Sleep een tabblad naar een taakkaart"
+  },
+  "workspaceDropToAdd": {
+    "message": "Loslaten om toe te voegen"
+  },
+  "tabsCurrentWindow": {
+    "message": "Huidig venster"
+  },
+  "tabsOtherWindow": {
+    "message": "Venster $1"
+  },
+  "tabsClosedWindow": {
+    "message": "Gesloten venster ($1 tabbladen)"
+  },
+  "snapshotsTitle": {
+    "message": "Auto-snapshots"
+  },
+  "snapshotsHint": {
+    "message": "Lokaal opgeslagen bij tabwijzigingen om vensters te herstellen na een crash."
+  },
+  "snapshotsRestore": {
+    "message": "Herstellen"
+  },
+  "snapshotsMeta": {
+    "message": "$1 vensters · $2 tabbladen"
+  },
+  "snapshotsRestored": {
+    "message": "$1 tabbladen hersteld"
+  },
+  "fetchSiteMeta": {
+    "message": "Titel en pictogram ophalen"
+  },
+  "fetchSiteMetaBusy": {
+    "message": "Ophalen…"
+  },
+  "fetchSiteMetaDone": {
+    "message": "Titel en pictogram bijgewerkt"
+  },
+  "fetchSiteMetaNone": {
+    "message": "Geen titel of pictogram gevonden voor dit adres"
+  },
+  "searchSourceStack": {
+    "message": "Taakkaart"
+  },
+  "scopeThisWindow": {
+    "message": "Dit venster ($1)"
+  },
+  "organizeScopeLabel": {
+    "message": "Ordeningsbereik"
+  },
+  "organizeThisWindow": {
+    "message": "Venster ordenen"
+  },
+  "aiClusterOptions": {
+    "message": "AI-groeperingsopties"
+  },
+  "permissionsTab": {
+    "message": "Machtigingen"
+  },
+  "permissionsIntro": {
+    "message": "Alles waartoe Tabdial live toegang heeft in je browser. Tabbladbeheer blijft lokaal; paginalezen staat standaard uit."
+  },
+  "permGroupCore": {
+    "message": "Ingebouwd (alleen lokaal)"
+  },
+  "permCoreTabsTitle": {
+    "message": "Open tabbladen, tabgroepen & recent gesloten"
+  },
+  "permCoreTabsDesc": {
+    "message": "Voor werkruimte, meerdere vensters, lokale momentopnamen en herstel. Verlaat nooit je browser."
+  },
+  "permIncludedBadge": {
+    "message": "Alleen lokaal"
+  },
+  "permGroupOptional": {
+    "message": "Optionele functies"
+  },
+  "permBookmarksDesc": {
+    "message": "Bladwijzers doorzoeken in het zijpaneel of een map importeren."
+  },
+  "permHistoryDesc": {
+    "message": "Recente geschiedenis doorzoeken in het zijpaneel en via z in de adresbalk."
+  },
+  "permManagementDesc": {
+    "message": "Geïnstalleerde extensies bekijken en schakelen vanuit het zijpaneel."
+  },
+  "permNotificationsTitle": {
+    "message": "Takenherinneringen"
+  },
+  "permNotificationsDesc": {
+    "message": "Bureaubladmeldingen tonen wanneer een taak vervalt."
+  },
+  "permGroupWeb": {
+    "message": "Toegang tot webpagina-inhoud (standaard uit)"
+  },
+  "briefKeepAccessLabel": {
+    "message": "Paginatoegang voor AI-samenvattingen onthouden (geen herhaalde vragen)"
+  },
+  "briefKeepAccessDesc": {
+    "message": "Standaard vragen samenvattingen alleen om de sites van de kaart en trekken toegang direct weer in. Altijd intrekbaar."
+  },
+  "permSitesHeading": {
+    "message": "Actieve toegang voor afzonderlijke sites"
+  },
+  "permSitesEmpty": {
+    "message": "Geen — Tabdial heeft geen permanente toegang tot websites."
+  },
+  "permRevoke": {
+    "message": "Intrekken"
+  },
+  "permManageBriefAccess": {
+    "message": "Machtigingen voor samenvattingen beheren"
   }
 }

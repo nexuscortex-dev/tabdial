@@ -25,12 +25,19 @@ const webUrl = (raw) => {
 
 const keyOf = (raw) => urlKey(webUrl(raw) || raw);
 
+const tabWebUrl = (tab) => webUrl(tab?.url) || webUrl(tab?.pendingUrl);
+
 export function isCapturableTab(tab, currentTabId) {
   return Boolean(isObject(tab) && webUrl(tab.url)
     && tab.pinned !== true
     && tab.audible !== true
     && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
 }
+
+const isReclaimableTab = (tab, currentTabId) => Boolean(isObject(tab) && tabWebUrl(tab)
+  && tab.pinned !== true
+  && tab.audible !== true
+  && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
 
 export const estimateSavedMb = (count) => Math.max(0, Math.round(Number(count || 0) * MB_PER_TAB));
 
@@ -852,7 +859,7 @@ export function reclaimableStackTabs(stack, openTabs, currentTabId) {
   if (isArchivedStack(stack)) return [];
   const wanted = new Set(asArray(stack?.tabs).map((tab) => keyOf(tab.url)).filter(Boolean));
   if (!wanted.size) return [];
-  return asArray(openTabs).filter((tab) => isCapturableTab(tab, currentTabId) && wanted.has(keyOf(tab.url)));
+  return asArray(openTabs).filter((tab) => isReclaimableTab(tab, currentTabId) && wanted.has(keyOf(tabWebUrl(tab))));
 }
 
 export function reclaimableTrackedTabs(tabs, currentTabId, existingStacks) {
@@ -860,7 +867,7 @@ export function reclaimableTrackedTabs(tabs, currentTabId, existingStacks) {
     .filter((stack) => !isArchivedStack(stack))
     .flatMap((stack) => asArray(stack.tabs).map((tab) => keyOf(tab.url)).filter(Boolean)));
   if (!tracked.size) return [];
-  return asArray(tabs).filter((tab) => isCapturableTab(tab, currentTabId) && tracked.has(keyOf(tab.url)));
+  return asArray(tabs).filter((tab) => isReclaimableTab(tab, currentTabId) && tracked.has(keyOf(tabWebUrl(tab))));
 }
 
 // Capturable open tabs whose canonical URL is not already part of an active task card. Duplicate open copies count
@@ -999,7 +1006,7 @@ export function buildUndoSnapshot(createdIds, closedTabs, now = Date.now()) {
     createdIds: asArray(createdIds).filter((id) => validId(id)).map((id) => id.slice(0, 64)),
     closedTabs: asArray(closedTabs).flatMap((tab) => {
       if (!isObject(tab)) return [];
-      const url = webUrl(tab.url);
+      const url = tabWebUrl(tab);
       if (!url) return [];
       return [{
         url,

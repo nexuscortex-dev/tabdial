@@ -31,8 +31,11 @@ import { pickSites } from './picksites.js';
 import { catalog } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
-import { initWorkspace, preloadWorkspace, renderWorkspace } from './workspace.js';
+import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
 import { loadStacks, saveStacks, upsertStacks, cachedStacks } from './stacks.js';
+import { loadSnapshots, restoreSnapshot } from './snapshots.js';
+import { BRIEF_KEEP_PERMISSIONS, summarizeGrantedPermissions } from './permissions-center.js';
+import { groupTabsByWindow, openTabSections, closedWindowRow, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin } from './newtab-logic.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -110,7 +113,7 @@ const saveAndRender = () => {
   state.groups.forEach((g) => prune(g.dials)); // a folder exists only while it holds a dial (select.js)
   render();
   shareLook();
-  return save(state).then((merged) => { if (merged) render(); return true; },
+  return save(state).then((merged) => { if (merged) drawPulled(); return true; },
     (err) => { render(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); return false; });
 };
 
@@ -120,10 +123,15 @@ const saveAndRender = () => {
 // quiet for a moment. With a code, the site's answer may bring another browser's changes: the page is drawn again.
 // ponytail: a change made in the last two seconds before the tab closes goes with the next new tab.
 let lookTimer;
+// What another browser changed has come in: the page is drawn again, and so is the live desk from the stored task cards.
+const drawPulled = () => {
+  render();
+  workspaceApi.refreshFromStorage().catch(() => {});
+};
 function shareLook(pushWebDav = true) {
   clearTimeout(lookTimer);
   lookTimer = setTimeout(() => {
-    sendLook(state).then((changed) => changed && render(), () => {});
+    sendLook(state).then((changed) => changed && drawPulled(), () => {});
     if (pushWebDav) syncWebDavQuietly(true); // personal data goes to a WebDAV server in sync mode at the same quiet point
   }, 2000);
 }
@@ -1933,6 +1941,7 @@ function moveSearchHit(step) {
 // beat after the last key, so typing doesn't ask for the whole bookmark tree on every letter.
 const extraBox = $('#search-extra');
 let extraResults = [];
+let extraFor = ''; // the words extraResults were found for
 let extraTimer = null;
 let extraAsk = 0;
 function hideSearchExtra() {
@@ -1940,6 +1949,7 @@ function hideSearchExtra() {
   extraTimer = null;
   extraAsk += 1;
   extraResults = [];
+  extraFor = '';
   extraBox.hidden = true;
   extraBox.replaceChildren();
 }
@@ -1960,11 +1970,11 @@ function extraItem(result, index) {
   const title = document.createElement('span');
   title.textContent = result.title || hostOf(result.url) || result.url;
   const host = document.createElement('small');
-  host.textContent = hostOf(result.url) || result.url;
+  host.textContent = result.kind === 'stack' && result.stackName ? `${result.stackName} · ${hostOf(result.url)}` : hostOf(result.url) || result.url;
   label.append(title, host);
   const source = document.createElement('span');
   source.className = 'source';
-  source.textContent = t({ tab: 'tabs', bookmark: 'bookmarks', history: 'history' }[result.kind] || result.kind);
+  source.textContent = result.kind === 'stack' ? t('searchSourceStack') : t({ tab: 'tabs', bookmark: 'bookmarks', history: 'history' }[result.kind] || result.kind);
   a.append(tabIcon(result.url, result.title), label, source);
   a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -1976,7 +1986,7 @@ function extraItem(result, index) {
 async function openSearchExtra(result) {
   if (!result) return;
   try {
-    if (result.kind === 'tab' && result.tabId !== undefined) {
+    if (result.tabId !== undefined) { // an open tab, or a task card's page that is open already
       await chrome.tabs.update(result.tabId, { active: true });
       await chrome.windows?.update?.(result.windowId, { focused: true });
       return;
@@ -1990,7 +2000,8 @@ async function fillSearchExtra(text, ask) {
   try {
     const allowed = async (permission) => chrome.permissions.contains({ permissions: [permission] }).catch(() => false);
     const [tabsOn, bookmarksOn, historyOn] = await Promise.all(['tabs', 'bookmarks', 'history'].map(allowed));
-    if (!tabsOn && !bookmarksOn && !historyOn) {
+    const stacks = cachedStacks(); // task cards are kept on this computer: they need no permission
+    if (!tabsOn && !bookmarksOn && !historyOn && !stacks.length) {
       if (ask === extraAsk) hideSearchExtra();
       return;
     }
@@ -2002,13 +2013,14 @@ async function fillSearchExtra(text, ask) {
     const bookmarks = bookmarkRows(tree);
     // Dials rank first inside unifiedSearch. Give it room for every source entry, so many matching dials cannot
     // consume the whole result window before the non-dial rows are filtered out; the dials still deduplicate by URL.
-    const room = state.groups.flatMap(dialsOf).length + tabs.length + bookmarks.length + history.length + 1;
+    const room = state.groups.flatMap(dialsOf).length + stacks.reduce((n, stack) => n + (stack.tabs?.length || 0), 0) + tabs.length + bookmarks.length + history.length + 1;
     const results = unifiedSearch({
-      groups: state.groups, activeGroupId: activeGroup().id, tabs, bookmarks, history,
+      groups: state.groups, activeGroupId: activeGroup().id, tabs, bookmarks, history, stacks,
       query: text, limit: room,
     }).filter((result) => result.kind !== 'dial').slice(0, 8);
     if (ask !== extraAsk || effectiveQuery().trim() !== text) return;
     extraResults = results;
+    extraFor = text;
     extraBox.replaceChildren(...results.map(extraItem));
     extraBox.hidden = !results.length;
     if (!results.length) extraResults = [];
@@ -2132,7 +2144,19 @@ $('#search-box').addEventListener('submit', async (e) => {
     const hit = document.querySelector('.search-active');
     if (hit?.dataset.extraIndex !== undefined) await openSearchExtra(extraResults[Number(hit.dataset.extraIndex)]);
     else if (hit) await openUrl(hit.href, searchDisposition());
-    else await jump(searchBoxList(state.groups, activeGroup().id), effectiveQuery(), searchDisposition(), effectiveEngine());
+    else {
+      // Nothing picked with the arrow keys: a page of a task card (on the live desk), a dial, another local match, else the web.
+      const q = effectiveQuery();
+      const list = searchBoxList(state.groups, activeGroup().id);
+      const workspaceView = document.body.dataset.homeView === 'workspace';
+      const plan = enterPlan({
+        workspaceView, stackTarget: workspaceView ? workspaceApi.topSearchTarget(q) : null,
+        dial: matching(list, q)[0], extra: extraFor === q.trim() ? extraResults[0] : null,
+      });
+      if (plan === 'stack') workspaceApi.topSearchTarget(q, { open: true });
+      else if (plan === 'extra') await openSearchExtra(extraResults[0]);
+      else await jump(list, q, searchDisposition(), effectiveEngine());
+    }
   } catch (err) {
     showError(err.message);
   }
@@ -2473,6 +2497,10 @@ const dialDialog = $('#dial-dialog');
 const dialForm = $('#dial-form');
 let editingId = null; // by id, not object: the state is reloaded when another tab or computer changes it
 let pendingImage = '';
+let pendingIcon = ''; // the site's own icon (128-pixel picture): the dial's kept one, or one just fetched for pendingIconFor
+let pendingIconFor = '';
+let dialOpenings = 0; // which opening of the dialog an answer that comes late belongs to
+let titleHint = { url: '', title: '' }; // a title this computer already has for the address, used when the field is left empty
 let customIconColor = CUSTOM_ICON_COLORS[0];
 let customIconComposing = false;
 
@@ -2513,7 +2541,9 @@ $('#custom-icon-text').addEventListener('input', (e) => {
 $('#custom-icon-apply').addEventListener('click', makeCustomIcon);
 
 function refreshPreview() {
-  $('#dial-preview').replaceWith(Object.assign(thumbEl(normalizeUrl(dialForm.url.value), pendingImage, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
+  const url = normalizeUrl(dialForm.url.value);
+  const fetched = pendingIcon && pendingIconFor === url ? pendingIcon : '';
+  $('#dial-preview').replaceWith(Object.assign(thumbEl(url, pendingImage || fetched, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
   $('#dial-preview').classList.add('preview');
   $('#clear-image').hidden = !pendingImage;
 }
@@ -2522,6 +2552,11 @@ function refreshPreview() {
 function openDialDialog(dial, copy = false, folderId = '') {
   editingId = copy ? null : dial?.id ?? null;
   pendingImage = copy ? '' : dial?.image || '';
+  pendingIcon = copy ? '' : dial?.icon || '';
+  pendingIconFor = copy ? '' : dial?.url || '';
+  dialOpenings++;
+  titleHint = { url: '', title: '' };
+  $('#dial-fetch-status').hidden = true;
   $('#dial-heading').textContent = t(copy ? 'copyToMyGroup' : dial ? 'editDial' : 'addDial');
   $('#delete-dial').hidden = !editingId;
   $('#dial-from-drawer').hidden = Boolean(dial || copy);
@@ -2704,9 +2739,33 @@ function checkUrl() {
   dialForm.url.setCustomValidity(dialForm.url.value.trim() && !url ? t('invalidUrl')
     : url && group && dialsOf(group).some((d) => d.id !== editingId && sameUrl(d.url, url)) ? t('alreadyIn', group.name)
     : '');
-  dialForm.title.placeholder = (url && packEntry(url)?.name) || t('optional');
+  const outside = /^https?:/i.test(url) && !packEntry(url); // a site the bundled pack doesn't know
+  $('#dial-fetch-meta').hidden = !outside;
+  if (!outside || titleHint.url !== url) titleHint = { url: '', title: '' };
+  dialForm.title.placeholder = (url && packEntry(url)?.name) || titleHint.title || t('optional');
+  if (outside && !titleHint.url && !dialForm.title.value.trim()) hintTitle(url);
 }
-dialForm.url.addEventListener('input', checkUrl);
+// A title this computer already has for a new address — a task card's page, then (only where they are already allowed)
+// the open tabs, bookmarks and history — shown as the field's hint and used if it is left empty. Never asks for anything.
+let hintTimer = null;
+function hintTitle(url) {
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(async () => {
+    const opening = dialOpenings;
+    const allowed = (permission) => chrome.permissions.contains({ permissions: [permission] }).catch(() => false);
+    const [tabsOn, bookmarksOn, historyOn] = await Promise.all(['tabs', 'bookmarks', 'history'].map(allowed));
+    const [tabs, tree, history] = await Promise.all([
+      tabsOn ? chrome.tabs.query({}).catch(() => []) : [],
+      bookmarksOn ? chrome.bookmarks.getTree().catch(() => []) : [],
+      historyOn ? chrome.history.search({ text: hostOf(url), startTime: 0, maxResults: 200 }).catch(() => []) : [],
+    ]);
+    const title = localTitleFor(url, { stacks: cachedStacks(), tabs, bookmarks: bookmarkRows(tree), history });
+    if (opening !== dialOpenings || !title || normalizeUrl(dialForm.url.value) !== url) return;
+    titleHint = { url, title };
+    if (!packEntry(url)) dialForm.title.placeholder = title;
+  }, 250);
+}
+dialForm.url.addEventListener('input', () => { $('#dial-fetch-status').hidden = true; checkUrl(); });
 dialForm.group.addEventListener('change', () => { listFolders(); checkUrl(); refreshCatalogAdded(); });
 dialForm.url.addEventListener('change', refreshPreview);
 dialForm.title.addEventListener('change', refreshPreview);
@@ -2724,6 +2783,48 @@ dialForm.imageUrl.addEventListener('change', () => { pendingImage = dialForm.ima
 $('#dial-from-drawer').addEventListener('click', () => { dialDialog.close(); $('#open-drawer').click(); });
 $('#clear-image').addEventListener('click', () => { pendingImage = ''; dialForm.imageUrl.value = ''; refreshPreview(); });
 
+// "Fetch title & icon": the background script reads the one site's page (hires.js siteMeta), with access to that site
+// alone, asked for inside the click and given back after, unless something else keeps it (WebDAV's server, the AI key's
+// endpoint) or the whole-web access of a running batch job covers it.
+$('#dial-fetch-meta').addEventListener('click', async (e) => {
+  const button = e.currentTarget;
+  const url = normalizeUrl(dialForm.url.value);
+  const originPattern = originPatternOf(url);
+  if (!originPattern || packEntry(url) || button.disabled) return;
+  const opening = dialOpenings;
+  const hadBefore = chrome.permissions.contains({ origins: [originPattern] }).catch(() => true); // asked before the request below
+  const granted = chrome.permissions.request({ origins: [originPattern] }).catch(() => false); // first: it needs this click
+  const status = $('#dial-fetch-status');
+  button.disabled = true;
+  button.textContent = t('fetchSiteMetaBusy');
+  status.hidden = true;
+  let ok = false;
+  try {
+    ok = await granted;
+    const { title = '', icon = '' } = ok ? await chrome.runtime.sendMessage({ siteMeta: url }) || {} : {};
+    const raster = icon ? await rasterIcon(icon) : '';
+    if (opening !== dialOpenings || !dialDialog.open || normalizeUrl(dialForm.url.value) !== url) return; // closed or changed meanwhile
+    if (title && !dialForm.title.value.trim()) dialForm.title.value = shortTitle(title);
+    if (raster) {
+      pendingIcon = raster;
+      pendingIconFor = url;
+    }
+    if (title || raster) refreshPreview();
+    status.textContent = !ok ? t('sharpIconsNoPermission') : t(title || raster ? 'fetchSiteMetaDone' : 'fetchSiteMetaNone');
+    status.hidden = false;
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = t('fetchSiteMeta');
+    const [had, webdav, got, allUrlsHeld] = await Promise.all([hadBefore, getWebDav().catch(() => null), chrome.storage.local.get('tabdialBriefByok').catch(() => ({})),
+      chrome.permissions.contains({ origins: HOSTS }).catch(() => false)]);
+    if (mayReleaseOrigin({ pattern: originPattern, hadBefore: had, granted: ok, protectedList: protectedOrigins({ webdav, byok: got.tabdialBriefByok }), allUrlsHeld })) {
+      await chrome.permissions.remove({ origins: [originPattern] }).catch(() => {});
+    }
+  }
+});
+
 dialDialog.addEventListener('close', () => {
   if (dialDialog.returnValue !== 'save') {
     if (pendingSharp) { // the save never landed: give back whatever the request got
@@ -2734,7 +2835,7 @@ dialDialog.addEventListener('close', () => {
   }
   const url = normalizeUrl(dialForm.url.value);
   if (!url) return;
-  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || '', image: pendingImage };
+  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || (titleHint.url === url && titleHint.title) || '', image: pendingImage };
   const groupId = dialForm.group.value;
   const adding = !editingId;
   let dial = editingId && findDial(editingId);
@@ -2746,6 +2847,10 @@ dialDialog.addEventListener('close', () => {
     Object.assign(dial, fields);
   }
   else dial = addDial(state, groupId, fields); // a new dial, or one removed elsewhere while this dialog was open
+  if (pendingIcon && pendingIconFor === url && pendingIcon !== dial.icon) { // the icon "Fetch title & icon" found for this address
+    dial.icon = pendingIcon;
+    delete dial.ico;
+  }
   // Where it goes: into the chosen folder, into a new one (where the dial was, if it was in that group), or loose
   // into the group. A dial that is there already stays where it is.
   const folder = findFolder(dialForm.folder.value);
@@ -2941,24 +3046,7 @@ const LISTS = {
   bookmarks: { permissions: ['bookmarks'], allow: 'bookmarksAllow', off: 'bookmarksOff' },
   history: { permissions: ['history'], allow: 'historyAllow', off: 'historyOff' },
   extensions: { permissions: ['management'], allow: 'extensionsAllow', off: 'extensionsOff' },
-  tabs: { permissions: ['tabs'], allow: 'tabsAllow', off: 'tabsOff' }, // sessions goes with it, but tabs alone is enough in a browser without it
-};
-const permissionsOf = (list) => list.permissions;
-async function requestDrawerPermissions(tab) {
-  if (tab !== 'tabs') return chrome.permissions.request({ permissions: permissionsOf(LISTS[tab]) });
-  try {
-    return await chrome.permissions.request({ permissions: ['tabs', 'sessions'] });
-  } catch {
-    return chrome.permissions.request({ permissions: ['tabs'] }); // a browser without the Sessions API still gets open tabs
-  }
-}
-async function removeDrawerPermissions(tab) {
-  if (tab !== 'tabs') return chrome.permissions.remove({ permissions: permissionsOf(LISTS[tab]) });
-  await chrome.permissions.remove({ permissions: ['tabs'] });
-  await chrome.permissions.remove({ permissions: ['sessions'] }).catch(() => {});
-  await chrome.permissions.remove({ permissions: ['tabGroups'] }).catch(() => {});
-  await chrome.storage.local.remove('tabdialTabGroupsAsked').catch(() => {});
-}
+}; // the Tabs tab has none: tabs, sessions and tabGroups are required permissions, always allowed
 const drawerTab = () => drawer.querySelector('[name=drawer-tab]:checked').value;
 
 $('#open-drawer').addEventListener('click', () => { drawer.showModal(); showDrawer(); });
@@ -2978,13 +3066,12 @@ async function showDrawer() {
   const tab = drawerTab();
   const query = searchedFor(tab);
   const list = LISTS[tab];
-  const allowed = await chrome.permissions.contains({ permissions: permissionsOf(list) });
+  const allowed = !list || await chrome.permissions.contains({ permissions: list.permissions });
   $('#drawer-allow').hidden = allowed;
   $('#drawer-search').hidden = !allowed || tab === 'extensions'; // a short list; the box says bookmarks and history
-  $('#drawer-allow-text').textContent = t(list.allow);
-  $('#drawer-tabs-session-hint').hidden = tab !== 'tabs';
-  $('#drawer-off').hidden = !allowed;
-  $('#drawer-off').textContent = t(list.off);
+  $('#drawer-allow-text').textContent = list ? t(list.allow) : '';
+  $('#drawer-off').hidden = !list || !allowed;
+  $('#drawer-off').textContent = list ? t(list.off) : '';
   $('#sessions-box').hidden = !(tab === 'tabs' && allowed);
   if (!$('#sessions-box').hidden) renderSavedSessions();
   const items = !allowed ? [] : tab === 'bookmarks' ? await bookmarkList(query)
@@ -2998,11 +3085,14 @@ async function showDrawer() {
 }
 
 $('#drawer-allow-button').addEventListener('click', async () => {
-  if (await requestDrawerPermissions(drawerTab())) showDrawer(); // first: it needs this click
+  const list = LISTS[drawerTab()];
+  if (list && await chrome.permissions.request({ permissions: list.permissions })) { showDrawer(); renderPermissionsCenter(); } // first: it needs this click
 });
 $('#drawer-off').addEventListener('click', async () => {
   const tab = drawerTab();
-  await removeDrawerPermissions(tab);
+  if (!LISTS[tab]) return;
+  await chrome.permissions.remove({ permissions: LISTS[tab].permissions });
+  renderPermissionsCenter();
   if (tab === 'history') await chrome.storage.local.set({ historyDeclined: true }); // as Jump's checkbox does
   showDrawer();
 });
@@ -3145,6 +3235,11 @@ const tabIcon = (url, title) => {
   badge.setAttribute('aria-hidden', 'true');
   return badge;
 };
+// A page dragged from the drawer: a new dial for the grid, and for the task cards on the live desk the page itself.
+const startPageDrag = (e, url, title) => {
+  dragId = (dragNew = { id: uid(), url: normalizeUrl(url), title: shortTitle(title), image: '' }).id;
+  e.dataTransfer?.setData(TAB_DRAG_MIME, JSON.stringify({ url: normalizeUrl(url), title: shortTitle(title) || title || '' }));
+};
 const addPageButton = (li, url, title) => {
   li.draggable = true;
   const group = targetGroup(state, activeGroup().id);
@@ -3164,7 +3259,7 @@ const addPageButton = (li, url, title) => {
     mark(true);
     saveAndRender();
   });
-  li.addEventListener('dragstart', () => { dragId = (dragNew = { id: uid(), url: normalizeUrl(url), title: shortTitle(title), image: '' }).id; });
+  li.addEventListener('dragstart', (e) => startPageDrag(e, url, title));
   li.addEventListener('dragend', endDrag);
   return add;
 };
@@ -3242,6 +3337,69 @@ function sessionItem(session) {
   return li;
 }
 
+function closedWindowItem(row) {
+  const li = document.createElement('li');
+  li.className = 'page browser-tab session-tab closed-window';
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'page-open';
+  const label = document.createElement('span');
+  label.className = 'tab-label';
+  const title = document.createElement('span');
+  title.textContent = t('tabsClosedWindow', String(row.count));
+  const sites = document.createElement('small');
+  sites.textContent = row.sites.join(' · ');
+  label.append(title, sites);
+  open.append(tabIcon(row.first.url || '', row.first.title), label);
+  open.addEventListener('click', async () => {
+    try {
+      await chrome.sessions.restore(row.sessionId);
+      drawer.close();
+    } catch (err) {
+      showError(err.message);
+    }
+  });
+  li.append(open);
+  return li;
+}
+
+// The automatic snapshots (snapshots.js) kept on this computer, folded away under the tabs: each can bring its windows back.
+function snapshotsBox(snapshots) {
+  const li = document.createElement('li');
+  const box = document.createElement('details');
+  box.className = 'snapshots-box';
+  const summary = document.createElement('summary');
+  summary.append(Object.assign(document.createElement('span'), { textContent: t('snapshotsTitle') }),
+    Object.assign(document.createElement('span'), { className: 'session-count', textContent: new Intl.NumberFormat(uiLanguage()).format(snapshots.length) }));
+  const list = document.createElement('ul');
+  list.className = 'snapshot-list';
+  list.append(...snapshots.map((snap) => {
+    const row = document.createElement('li');
+    row.className = 'saved-session';
+    const hosts = [...new Set(snap.windows.flatMap((win) => win.tabs.map((tab) => hostOf(tab.url))))].slice(0, 3).join(', ');
+    const text = document.createElement('span');
+    text.append(Object.assign(document.createElement('b'), { textContent: when(snap.at) }),
+      Object.assign(document.createElement('small'), { textContent: [t('snapshotsMeta', String(snap.windows.length), String(snap.tabCount)), hosts].filter(Boolean).join(' · ') }));
+    const restore = Object.assign(document.createElement('button'), { type: 'button', className: 'btn secondary', textContent: t('snapshotsRestore') });
+    restore.addEventListener('click', async () => {
+      restore.disabled = true;
+      try {
+        const res = await restoreSnapshot(snap);
+        drawer.close();
+        showError(t('snapshotsRestored', String(res.tabs)), true);
+      } catch (err) {
+        restore.disabled = false;
+        showError(err.message);
+      }
+    });
+    row.append(text, restore);
+    return row;
+  }));
+  box.append(summary, Object.assign(document.createElement('p'), { className: 'hint', textContent: t('snapshotsHint') }), list);
+  li.append(box);
+  return li;
+}
+
 async function saveWindowTabs() {
   let tabs = [];
   try {
@@ -3271,6 +3429,20 @@ async function saveWindowTabs() {
   showError(t('tabsSessionSaved', plural(sites.length, 'nDials'), name), true);
 }
 
+const sectionHeading = ({ key, number }) => (key === 'tabsCurrentWindow' ? t('tabsCurrentWindow') : key === 'tabsOtherWindow' ? t('tabsOtherWindow', String(number)) : t('tabsOpen'));
+
+// A window's heading in the Tabs tab with its one-click organize: the same per-window action as the Open Windows rail.
+function windowHeading(section, windowId) {
+  const li = Object.assign(document.createElement('li'), { className: 'day drawer-section-head' });
+  const organize = Object.assign(document.createElement('button'), { type: 'button', className: 'drawer-win-organize', textContent: t('organizeThisWindow') });
+  organize.addEventListener('click', () => {
+    drawer.close();
+    workspaceApi?.organizeWindow?.(windowId);
+  });
+  li.append(Object.assign(document.createElement('span'), { textContent: sectionHeading(section) }), organize);
+  return li;
+}
+
 async function tabItems(query) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const match = (title = '', url = '') => !words.length || words.every((word) => title.toLowerCase().includes(word) || url.toLowerCase().includes(word));
@@ -3285,14 +3457,16 @@ async function tabItems(query) {
   actions.append(save);
   items.push(actions);
 
-  let openTabs = [];
+  const currentWindowId = () => Promise.resolve().then(() => chrome.windows.getCurrent()).then((win) => win?.id)
+    .catch(() => chrome.tabs.query({ currentWindow: true }).then((tabs) => tabs[0]?.windowId, () => undefined));
+  let openTabs = [], currentId;
   try {
-    openTabs = await chrome.tabs.query({ currentWindow: true });
+    [openTabs, currentId] = await Promise.all([chrome.tabs.query({}), currentWindowId()]);
   } catch {}
-  openTabs = openTabs.filter((tab) => match(tab.title, tab.url));
-  if (openTabs.length) {
-    items.push(Object.assign(document.createElement('li'), { className: 'day', textContent: t('tabsOpen') }));
-    items.push(...openTabs.map(tabItem));
+  const groups = groupTabsByWindow(openTabs, currentId, (tab) => match(tab.title, tab.url));
+  for (const [i, section] of openTabSections(groups).entries()) {
+    items.push(windowHeading(section, groups[i].windowId));
+    items.push(...section.tabs.map(tabItem));
   }
 
   if (chrome.sessions?.getRecentlyClosed) {
@@ -3300,12 +3474,19 @@ async function tabItems(query) {
     try {
       sessions = await chrome.sessions.getRecentlyClosed({ maxResults: 15 });
     } catch {}
-    const closed = sessions.filter((session) => session.tab && match(session.tab.title, session.tab.url));
+    const closed = sessions.flatMap((session) => {
+      if (session.tab) return match(session.tab.title, session.tab.url) ? [sessionItem(session)] : [];
+      const row = closedWindowRow(session, (tab) => match(tab.title, tab.url));
+      return row ? [closedWindowItem(row)] : [];
+    });
     if (closed.length) {
       items.push(Object.assign(document.createElement('li'), { className: 'day', textContent: t('tabsRecentlyClosed') }));
-      items.push(...closed.map(sessionItem));
+      items.push(...closed);
     }
   }
+
+  const snapshots = (await loadSnapshots().catch(() => [])).filter((snap) => snap.windows.some((win) => win.tabs.some((tab) => match(tab.title, tab.url))));
+  if (snapshots.length) items.push(snapshotsBox(snapshots));
   return items;
 }
 
@@ -3347,7 +3528,7 @@ function pageItem(url, title) {
     mark(true);
     saveAndRender();
   });
-  li.addEventListener('dragstart', () => { dragId = (dragNew = { id: uid(), url: normalizeUrl(url), title: shortTitle(title), image: '' }).id; });
+  li.addEventListener('dragstart', (e) => startPageDrag(e, url, title));
   li.addEventListener('dragend', endDrag);
   li.append(a, add);
   return li;
@@ -4570,6 +4751,7 @@ $('#open-settings').addEventListener('click', () => {
   showTeams();
   chrome.permissions.contains({ permissions: ['history'] }).then((on) => { $('#jump-history').checked = on; });
   refreshProDiscovery();
+  renderPermissionsCenter();
   showTab('look');
   settingsDialog.showModal();
 });
@@ -4578,8 +4760,81 @@ function showTab(name) {
   if (name !== 'look') clearCustomCssPreview();
   $(`#settings-tabs [value="${name}"]`).checked = true;
   for (const section of settingsDialog.querySelectorAll('.section')) section.hidden = section.dataset.tab !== name;
+  if (name === 'permissions') renderPermissionsCenter();
 }
 $('#settings-tabs').addEventListener('change', (e) => showTab(e.target.value));
+$('#open-brief-permissions').addEventListener('click', () => showTab('permissions'));
+
+// Settings › Permissions: what the browser says is granted right now (`chrome.permissions.getAll()`), never a copy kept
+// by the page. Each switch asks or gives back straight from its click, before any await.
+const permEl = (tag, className, text) => Object.assign(document.createElement(tag), { className, ...(text === undefined ? {} : { textContent: text }) });
+const permSwitch = (checked, label) => {
+  const button = permEl('button', 'perm-switch');
+  button.type = 'button';
+  button.setAttribute('role', 'switch');
+  button.setAttribute('aria-checked', String(checked));
+  if (label) button.setAttribute('aria-label', label);
+  const track = permEl('span', 'perm-switch-track');
+  track.setAttribute('aria-hidden', 'true');
+  button.append(track);
+  return button;
+};
+async function renderPermissionsCenter() {
+  const [all, webdav, got] = await Promise.all([
+    chrome.permissions.getAll().catch(() => ({ permissions: [] })),
+    getWebDav().catch(() => null),
+    chrome.storage.local.get('tabdialBriefByok').catch(() => ({})),
+  ]);
+  const summary = summarizeGrantedPermissions(all, {
+    webdavOrigin: webdav?.originPattern || '',
+    byokOrigin: protectedOrigins({ byok: got.tabdialBriefByok })[0] || '',
+  });
+  $('#perm-optional-list').replaceChildren(...summary.optional.map((item) => {
+    const row = permEl('div', 'perm-row');
+    const copy = permEl('div', 'perm-copy');
+    copy.append(permEl('strong', '', t(item.titleKey)), permEl('p', 'hint', t(item.descKey)));
+    const toggle = permSwitch(item.granted, t(item.titleKey));
+    toggle.addEventListener('click', () => {
+      const asked = chrome.permissions[item.granted ? 'remove' : 'request']({ permissions: item.permissions }).catch(() => false); // first: it needs this click
+      asked.then(async () => {
+        if (item.id === 'history') {
+          const on = await chrome.permissions.contains({ permissions: item.permissions }).catch(() => false);
+          $('#jump-history').checked = on;
+          if (!on) await chrome.storage.local.set({ historyDeclined: true });
+        }
+        renderPermissionsCenter();
+        if (drawer.open) showDrawer();
+      });
+    });
+    row.append(copy, toggle);
+    return row;
+  }));
+  $('#perm-brief-keep').setAttribute('aria-checked', String(summary.briefKeepAccess));
+  const list = $('#perm-sites-list');
+  list.hidden = !summary.sites.length;
+  $('#perm-sites-empty').hidden = summary.sites.length > 0;
+  list.replaceChildren(...summary.sites.map((site) => {
+    const li = document.createElement('li');
+    const host = permEl('span', 'perm-site-host', site.label);
+    if (site.role !== 'site') host.append(permEl('span', 'perm-role-tag', t(site.role === 'webdav' ? 'webdavBackup' : 'byokTitle')));
+    const revoke = Object.assign(permEl('button', 'btn secondary perm-revoke', t('permRevoke')), { type: 'button' });
+    revoke.addEventListener('click', () => {
+      const originPattern = site.origin;
+      chrome.permissions.remove({ origins: [originPattern] }).catch(() => false).then(() => {
+        renderPermissionsCenter();
+        if (settingsDialog.open) showPlus();
+      });
+    });
+    li.append(host, revoke);
+    return li;
+  }));
+}
+$('#perm-brief-keep').addEventListener('click', (e) => {
+  const on = e.currentTarget.getAttribute('aria-checked') === 'true';
+  if (on) chrome.permissions.remove(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => { mendWebDav(); renderPermissionsCenter(); });
+  else chrome.permissions.request(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => renderPermissionsCenter());
+});
+for (const event of ['onAdded', 'onRemoved']) chrome.permissions?.[event]?.addListener(() => { if (settingsDialog.open) renderPermissionsCenter(); });
 
 async function showSyncStatus() {
   const { syncError, syncFull } = await chrome.storage.local.get(['syncError', 'syncFull']);
@@ -5116,6 +5371,7 @@ async function runWebDavSync(force) {
         notes: before.notes || [],
         todos: before.todos || [],
         look,
+        ...(afterSeen?.stacks && { stacks: afterSeen.stacks }),
         etag: '',
       });
     } else {
@@ -5126,7 +5382,7 @@ async function runWebDavSync(force) {
   }
   applyWebDavResult(state, copy);
   await save(state);
-  render();
+  drawPulled();
   return result;
 }
 let webdavSyncChain = Promise.resolve();
@@ -6685,7 +6941,7 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     // the invite link Settings has just opened under the new team.
     if (settingsDialog.open && (teamsChanged || !changes.teams)) showTeams();
     if (changes.syncCode) { // a sync code came from, or was dropped on, another computer (this page's own is up to date)
-      syncSite(state).then((changed) => changed && render(), () => {}).then(keepIcons);
+      syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(keepIcons);
       if (settingsDialog.open) showCode();
     }
     return;
@@ -7002,6 +7258,7 @@ const workspaceApi = initWorkspace({
   openByokSettings,
   openShowcase: () => openWhatsNewShowcase(),
   onRatingMoment: () => queueMomentRating(),
+  onStacksChanged: () => shareLook(),
 });
 render();
 tick();
@@ -7023,7 +7280,7 @@ showWhatsNewTip().then((shown) => shown || showJumpTip()).then((shown) => shown 
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.
-syncSite(state).then((changed) => changed && render(), () => {}).then(() => teamsReady).then(keepIcons);
+syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(() => teamsReady).then(keepIcons);
 syncWebDavQuietly(); // throttled inside syncWebDav; never awaited here, so the first paint never waits for WebDAV
 shareLook(false); // the startup look share is only the ponytail for an earlier change, not a forced WebDAV sync
 // The join page on nexuscortex.dev hands an invite link, or a link with a sync code, over through the service worker

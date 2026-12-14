@@ -83,7 +83,7 @@ const PICTURE_IN = /<img src="(data:image\/[^"]+)">/g;
 const NAMED_IN = /<img data-pic="([\w-]{22})">/g;
 
 export const shown = (notes) => notes.filter((n) => typeof n.html === 'string'); // not waiting for their body
-const isId = (ref) => /^[\w-]{22}$/.test(ref);
+export const isId = (ref) => /^[\w-]{22}$/.test(ref);
 
 // A note's html with its pictures named by `idOf` (async, picture → id). One it can't name (too big to sync, idOf
 // answers '') is left out there.

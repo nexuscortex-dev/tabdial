@@ -92,9 +92,14 @@
   </div>
   <div id="live-tabs-bar" class="live-tabs-bar" hidden></div>
   <section id="workspace" class="workspace" data-i18n-aria="workspaceTitle" hidden>
-    <div id="workspace-stacks" class="workspace-stacks"></div>
-    <div id="workspace-more" class="workspace-more" hidden></div>
-    <section id="workspace-archive" class="workspace-archive" hidden></section>
+    <div class="workspace-layout">
+      <div class="workspace-main">
+        <div id="workspace-stacks" class="workspace-stacks"></div>
+        <div id="workspace-more" class="workspace-more" hidden></div>
+        <section id="workspace-archive" class="workspace-archive" hidden></section>
+      </div>
+      <aside id="workspace-rail" class="workspace-rail" hidden></aside>
+    </div>
   </section>
   <p id="team-note" class="team-note" hidden></p>
   <ol id="grid" class="grid" data-i18n-aria="speedDials"></ol>
@@ -109,6 +114,7 @@
 <dialog id="brief-consent-dialog" class="brief-consent" closedby="any" aria-labelledby="brief-consent-title">
   <h2 id="brief-consent-title" data-i18n="briefConsentTitle"></h2>
   <p data-i18n="briefConsentText"></p>
+  <label class="check brief-keep-opt"><input id="brief-consent-keep" type="checkbox"><span data-i18n="briefKeepAccessLabel"></span></label>
   <div class="actions">
     <button type="button" id="brief-consent-cancel" class="btn secondary" data-i18n="cancel"></button>
     <button type="button" id="brief-consent-byok" class="btn secondary" data-i18n="briefUseByok"></button>
@@ -303,7 +309,6 @@
   <input id="drawer-search" type="search" autofocus data-i18n-placeholder="drawerSearch" data-i18n-aria="drawerSearch" autocomplete="off" spellcheck="false">
   <div id="drawer-allow" class="drawer-allow" hidden>
     <p id="drawer-allow-text" class="hint"></p>
-    <p id="drawer-tabs-session-hint" class="hint" data-i18n="tabsSessionAllowHint" hidden></p>
     <button type="button" id="drawer-allow-button" class="btn" data-i18n="allow"></button>
   </div>
   <section id="sessions-box" aria-labelledby="sessions-heading" hidden>
@@ -383,7 +388,11 @@
   <form method="dialog" id="dial-form">
     <h2 id="dial-heading"></h2>
     <label class="field"><span data-i18n="address"></span><input name="url" type="text" required placeholder="example.com" autocomplete="off"></label>
-    <button type="button" id="dial-from-drawer" class="link-btn" data-i18n="addFromDrawer"></button>
+    <div class="dial-url-tools">
+      <button type="button" id="dial-from-drawer" class="link-btn" data-i18n="addFromDrawer"></button>
+      <button type="button" id="dial-fetch-meta" class="link-btn" data-i18n="fetchSiteMeta" hidden></button>
+    </div>
+    <p id="dial-fetch-status" class="hint" role="status" hidden></p>
     <details id="site-catalog" class="site-catalog" hidden>
       <summary data-i18n="popularSites"></summary>
       <div class="site-catalog-body">
@@ -644,6 +653,7 @@
       <label><input type="radio" name="tab" value="backups" class="vh"><span data-i18n="backups"></span></label>
       <label><input type="radio" name="tab" value="teams" class="vh"><span data-i18n="teams"></span></label>
       <label><input type="radio" name="tab" value="data" class="vh"><span data-i18n="yourData"></span></label>
+      <label><input type="radio" name="tab" value="permissions" class="vh"><span data-i18n="permissionsTab"></span></label>
       <label><input type="radio" name="tab" value="unlock" class="vh"><span data-i18n="proTab"></span></label>
     </div>
     <section class="section" data-tab="look">
@@ -961,6 +971,38 @@
         <button type="button" id="import-sort-cta" class="btn secondary" data-i18n="cleanupImportSort" hidden></button>
       </div>
     </section>
+    <section class="section" data-tab="permissions">
+      <p class="hint" data-i18n="permissionsIntro"></p>
+      <div class="plus perm-card">
+        <h3 data-i18n="permGroupCore"></h3>
+        <div class="perm-row">
+          <div class="perm-copy">
+            <strong data-i18n="permCoreTabsTitle"></strong>
+            <p class="hint" data-i18n="permCoreTabsDesc"></p>
+          </div>
+          <span class="perm-badge" data-i18n="permIncludedBadge"></span>
+        </div>
+      </div>
+      <div class="plus perm-card">
+        <h3 data-i18n="permGroupOptional"></h3>
+        <div id="perm-optional-list" class="perm-list"></div>
+      </div>
+      <div class="plus perm-card">
+        <h3 data-i18n="permGroupWeb"></h3>
+        <div class="perm-row">
+          <div class="perm-copy">
+            <strong data-i18n="briefKeepAccessLabel"></strong>
+            <p class="hint" data-i18n="briefKeepAccessDesc"></p>
+          </div>
+          <button type="button" id="perm-brief-keep" class="perm-switch" role="switch" aria-checked="false" data-i18n-aria="briefKeepAccessLabel"><span class="perm-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="perm-sites-box">
+          <h4 data-i18n="permSitesHeading"></h4>
+          <ul id="perm-sites-list" class="perm-sites"></ul>
+          <p id="perm-sites-empty" class="hint perm-sites-empty" data-i18n="permSitesEmpty" hidden></p>
+        </div>
+      </div>
+    </section>
     <section class="section" data-tab="unlock">
       <div id="unlock-box" class="plus">
         <p><b data-i18n="unlockPitch"></b> <span data-i18n="unlockTerms"></span></p>
@@ -1016,6 +1058,7 @@
           <button type="button" id="byok-clear" class="btn secondary" data-i18n="byokClear"></button>
         </div>
         <p id="byok-status" class="status" role="status"></p>
+        <button type="button" id="open-brief-permissions" class="link-btn" data-i18n="permManageBriefAccess"></button>
       </section>
       <p id="unlock-status" class="status" role="status"></p>
     </section>
