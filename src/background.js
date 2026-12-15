@@ -13,6 +13,7 @@ import { checkLink } from './cleanup.js';
 import { WHATS_NEW_ID } from './whatsnew.js';
 import { fetchPageText } from './extract.js';
 import { captureCurrentSnapshot } from './snapshots.js';
+import { recordActiveDay } from './rating.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
 // an empty folder behind, apart from the one a move is just about to fill.
@@ -66,6 +67,20 @@ function moveDialInGroup(group, dial, folderId, newFolderName) {
   list.push(dial);
 }
 
+// A saved add counts as an active day, and a new site is a rating moment the next new tab page picks up (rating.js).
+// Never lets a storage failure get in the way of the add itself.
+async function noteAddForRating(isNew) {
+  try {
+    const now = Date.now();
+    const { activeDays } = await chrome.storage.local.get('activeDays');
+    const recorded = recordActiveDay(activeDays, now);
+    const patch = { ...(recorded.changed && { activeDays: recorded.activeDays }), ...(isNew && { ratingMomentPendingAt: now }) };
+    if (Object.keys(patch).length) await chrome.storage.local.set(patch);
+  } catch (err) {
+    console.error('Rating note failed', err);
+  }
+}
+
 // Toolbar button or page context menu: add the current page to the chosen group, with a screenshot of it as the
 // thumbnail unless the caller turned that off. A page the group already has, in a folder too, is updated and can be
 // moved instead of getting a second dial. `groupId` as the second argument is the popup's original calling form.
@@ -80,7 +95,8 @@ async function addTabOne(tab, options) {
   const title = typeof options.title === 'string' ? options.title.trim() : shortTitle(tab.title);
   const known = dialsOf(group).find((d) => sameUrl(d.url, tab.url));
   const hasFolder = options.folderId !== undefined;
-  if (!known) {
+  const isNew = !known;
+  if (isNew) {
     const dial = addDial(state, group.id, { url: tab.url, title, image });
     if (hasFolder) moveDialInGroup(group, dial, options.folderId, options.newFolderName);
   } else {
@@ -92,6 +108,7 @@ async function addTabOne(tab, options) {
     if (hasFolder) moveDialInGroup(group, known, options.folderId, options.newFolderName);
   }
   await save(state);
+  await noteAddForRating(isNew);
   chrome.action.setBadgeText({ tabId: tab.id, text: '✓' }).catch(() => {});
   // Not chrome.alarms: they can't fire sooner than 30 s. If the worker stops first, the ✓ just stays on that tab.
   setTimeout(() => chrome.action.setBadgeText({ tabId: tab.id, text: '' }).catch(() => {}), 1500);

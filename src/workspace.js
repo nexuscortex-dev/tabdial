@@ -18,6 +18,7 @@ import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBr
 import { purchaseId, noteBriefQuota } from './pay.js';
 import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, applyClusterResult, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
+import { overrideMs } from './rating.js';
 import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
 import { groupTabsByWindow, openTabSections } from './newtab-logic.js';
 import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess } from './permissions-center.js';
@@ -536,6 +537,14 @@ function showWorkspaceSwitchedHint() {
   }, 5000);
 }
 
+// The 15 s bar of an organize-and-close ran out without a click on restore: the user kept the result, which is a rating
+// moment (asked now when this page is in front, else left for the next new tab page to pick up).
+function rateWhenUndoLapses(snapshot) {
+  if (!snapshot?.ratingMoment) return;
+  if (document.visibilityState === 'visible') hooks?.onRatingMoment?.();
+  else chrome.storage.local.set({ ratingMomentPendingAt: Date.now() }).catch(() => {});
+}
+
 async function closeTabsWithUndo(tabsToClose) {
   if (!canTabs()) return false;
   const current = await readCurrentTab();
@@ -635,6 +644,7 @@ async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId 
   const closeable = all.filter((tab) => keptKeys.has(tabKey(tab.url)));
   const closed = reclaim && closeable.length ? await closeTabsWithUndo(closeable) : false;
   if (organized) {
+    if (closed && undoSnapshot) undoSnapshot.ratingMoment = true;
     if (wasClassic && !workspaceHintShown && !closed) showWorkspaceSwitchedHint();
     refreshLiveBar();
     scheduleOpenRefresh();
@@ -743,6 +753,7 @@ function restoreQueuedUndoAfterCluster() {
     bar.hidden = true;
     if (undoSnapshot === queued.snapshot) undoSnapshot = null;
     if (archivedUndoId === queued.archivedId) archivedUndoId = '';
+    rateWhenUndoLapses(queued.snapshot);
   }, 15000);
 }
 
@@ -1214,7 +1225,11 @@ function showUndo(snapshot) {
   btn.textContent = t('restoreAll');
   btn.hidden = false;
   bar.hidden = false;
-  undoTimer = setTimeout(() => { bar.hidden = true; undoSnapshot = null; }, 15000);
+  undoTimer = setTimeout(() => {
+    bar.hidden = true;
+    undoSnapshot = null;
+    rateWhenUndoLapses(snapshot);
+  }, overrideMs(window.__tabdialUndoMs, 15000));
 }
 
 function showArchiveUndo(stack) {

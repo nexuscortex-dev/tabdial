@@ -33,6 +33,7 @@ import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
 import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
 import { loadStacks, saveStacks, upsertStacks, cachedStacks } from './stacks.js';
+import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, hasFreshPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, feedbackPageUrl } from './rating.js';
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
 import { BRIEF_KEEP_PERMISSIONS, summarizeGrantedPermissions } from './permissions-center.js';
 import { groupTabsByWindow, openTabSections, closedWindowRow, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin } from './newtab-logic.js';
@@ -1433,7 +1434,7 @@ $('#select-out').addEventListener('click', () => {
 // in it: the page behind can't be clicked then.
 let undoTimer;
 let undoRecord = null;
-function offerUndo(message, record, ms = 8000) {
+function offerUndo(message, record, ms = 8000, onCommit = null) {
   if (!message) return;
   const bar = $('#undo-bar');
   undoRecord = record;
@@ -1444,7 +1445,7 @@ function offerUndo(message, record, ms = 8000) {
   else $('#error').before(bar);
   bar.hidden = false;
   clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => { bar.hidden = true; undoRecord = null; }, ms);
+  undoTimer = setTimeout(() => { bar.hidden = true; undoRecord = null; onCommit?.(); }, ms);
 }
 $('#undo-bar button').addEventListener('click', () => {
   const record = undoRecord;
@@ -4627,7 +4628,7 @@ function applySortMoves() {
     saveAndRender();
     offerUndo(skippedCount > 0
       ? t('sortAppliedSkipped', plural(movedCount, 'nDials'), plural(skippedCount, 'nDials'))
-      : t('sortApplied', plural(movedCount, 'nDials')), record, sortingScope === 'all' ? 15000 : 8000);
+      : t('sortApplied', plural(movedCount, 'nDials')), record, sortingScope === 'all' ? 15000 : 8000, () => queueMomentRating());
   } else if (skippedCount > 0) {
     offerUndo(t('sortAllSkipped', plural(skippedCount, 'nDials')), null);
   }
@@ -6966,10 +6967,13 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 });
 
 // ---------- one-time prompts ----------
-// Asked after the user has just finished something (a new dial, a batch capture, sync or a backup connection, a restore,
-// a finished AI brief, a reopened task card), once the install is three days old and holds three sites or a task card —
-// never when a new tab opens. The first step asks whether Tabdial works well: yes leads to the store's reviews, no to a
-// feedback email. "Later" or closing gives another chance after 7 or 14 days; a second one, or answering, ends it.
+// Two tracks (rating.js). A moment: asked after the user has just finished something (a new dial, a Sort that stayed applied,
+// a batch capture, sync or a backup connection, a restore, a finished AI brief, an organized workspace), once the install
+// is three days old with two active days and holds three sites or a task card; a site added from the toolbar popup or the
+// context menu leaves a mark the next new tab page picks up. A quiet fallback: a new tab of an install a week old with five
+// active days asks once after a short pause, and the same card then waits a day without counting as dismissed. The first step
+// asks whether Tabdial works well: yes leads to the store's reviews, no to the feedback page. "Later" or closing gives another
+// chance after 14 or 30 days; a second one, or answering, ends it.
 let ratePending = false;
 function queueMomentRating() {
   if (document.querySelector('dialog[open]')) {
@@ -6993,19 +6997,35 @@ function storeReviewUrl() {
     : fromEdgeStore ? `https://microsoftedge.microsoft.com/addons/detail/${chrome.runtime.id}`
     : `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
 }
-async function askForRating() {
-  if (document.querySelector('dialog[open]') || $('#rate').matches(':popover-open')) return false;
-  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return false;
-  const got = await chrome.storage.local.get(['installedAt', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount']);
-  const count = got.ratingPromptCount || 0;
-  if (got.ratingPromptDone || count >= 2 || Date.now() < (got.ratingSnoozeUntil || 0) || (countDials(state) < 3 && cachedStacks().length === 0)) return false;
-  if (!got.installedAt || Date.now() - got.installedAt < 3 * 864e5) return false;
+// Today counts as an active day once this page is open; the rating asks wait for it so a first new tab of the day is counted.
+const activeDayReady = (async () => {
+  const { activeDays } = await chrome.storage.local.get('activeDays');
+  const recorded = recordActiveDay(activeDays);
+  if (recorded.changed) await chrome.storage.local.set({ activeDays: recorded.activeDays });
+})();
+function ratingBlocked(mode) {
+  if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') || $('#rate').matches(':popover-open')) return true;
+  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return true;
+  if (mode !== 'passive') return false;
+  return Boolean(document.querySelector('.menu:popover-open') || document.activeElement?.matches?.('input, textarea, [contenteditable]'));
+}
+async function askForRating({ mode = 'moment', consumePending = false } = {}) {
+  await activeDayReady.catch(() => {});
+  if (ratingBlocked(mode)) return false;
+  const got = await chrome.storage.local.get(['installedAt', 'activeDays', 'ratingPromptDone', 'ratingSnoozeUntil', 'ratingPromptCount', 'ratingLastShownAt', 'ratingMomentPendingAt']);
+  const now = Date.now();
+  if (ratingBlocked(mode) || !canPromptRating({
+    mode, now, installedAt: got.installedAt, activeDays: got.activeDays, dialsCount: countDials(state), stacksCount: cachedStacks().length,
+    ratingPromptDone: got.ratingPromptDone, ratingPromptCount: got.ratingPromptCount, ratingSnoozeUntil: got.ratingSnoozeUntil, ratingLastShownAt: got.ratingLastShownAt,
+  })) return false;
   $('#rate-step-ask').hidden = false;
   $('#rate-step-review').hidden = true;
   $('#rate-step-feedback').hidden = true;
   $('#rate-link').href = storeReviewUrl();
-  $('#rate-feedback-link').href = 'mailto:support@nexuscortex.dev?subject=' + encodeURIComponent('Tabdial ' + chrome.runtime.getManifest().version + ' feedback');
+  $('#rate-feedback-link').href = feedbackPageUrl(chrome.runtime.getManifest().version);
   $('#rate').showPopover();
+  await chrome.storage.local.set({ ratingLastShownAt: now });
+  if (consumePending || got.ratingMomentPendingAt) await chrome.storage.local.remove('ratingMomentPendingAt');
   return true;
 }
 $('#settings-rate-link').href = storeReviewUrl();
@@ -7028,20 +7048,19 @@ for (const link of [$('#rate-link'), $('#rate-feedback-link')]) {
 // Another chance after `days`; the second time ends it.
 async function snoozeRating(days) {
   const { ratingPromptCount = 0 } = await chrome.storage.local.get('ratingPromptCount');
-  const count = ratingPromptCount + 1;
-  await chrome.storage.local.set({ ratingSnoozeUntil: Date.now() + days * 864e5, ratingPromptCount: count, ...(count >= 2 && { ratingPromptDone: true }) });
+  await chrome.storage.local.set(nextSnoozeState(ratingPromptCount, days, Date.now()));
 }
 $('#rate-later').addEventListener('click', async () => {
   $('#rate').dataset.snoozing = '1';
   $('#rate').hidePopover();
-  await snoozeRating(7);
+  await snoozeRating(LATER_SNOOZE_DAYS);
 });
 $('#rate').addEventListener('toggle', async (e) => {
   if (e.newState !== 'closed') return;
   const { snoozing, answered } = $('#rate').dataset;
   delete $('#rate').dataset.snoozing;
   delete $('#rate').dataset.answered;
-  if (!snoozing && !answered) await snoozeRating(14);
+  if (!snoozing && !answered) await snoozeRating(CLOSE_SNOOZE_DAYS);
 });
 
 // A quiet update note appears once after an update that brought the Pro suite, ahead of the older one-time tips.
@@ -7229,12 +7248,31 @@ $('#whats-new-organize').addEventListener('click', () => {
   markWhatsNewSeen().then(() => workspaceApi?.refreshLiveBar?.(), () => {});
 });
 
-// Once there are dials, a tip about Jump when a new tab opens. Closing it, or using Jump, ends it.
+// Once there are dials, a tip about Jump when a new tab opens. Closing it, or using Jump, ends it, and so does its third showing
+// (never closed, it would keep the rating prompt away for good).
 async function showJumpTip() {
-  const { jumpHintDone } = await chrome.storage.local.get('jumpHintDone');
+  const { jumpHintDone, jumpHintShownCount } = await chrome.storage.local.get(['jumpHintDone', 'jumpHintShownCount']);
   if (jumpHintDone || !countDials(state)) return false;
+  if (shouldRetireJumpTip(jumpHintShownCount)) {
+    await chrome.storage.local.set({ jumpHintDone: true });
+    return false;
+  }
   $('#jump-tip').showPopover();
+  await chrome.storage.local.set({ jumpHintShownCount: (jumpHintShownCount || 0) + 1 });
   return true;
+}
+
+// When no tip took the new tab: a mark left by an add from the popup or context menu is asked as a moment; otherwise the quiet
+// fallback waits a moment and asks only if the page is still free (askForRating checks).
+async function startRatingTracks() {
+  await preloadWorkspace().catch(() => {}); // a desk of task cards alone counts as sites, once its cards are read
+  const { ratingMomentPendingAt } = await chrome.storage.local.get('ratingMomentPendingAt');
+  if (hasFreshPendingMoment(ratingMomentPendingAt)) {
+    await askForRating({ mode: 'moment', consumePending: true });
+    return;
+  }
+  if (ratingMomentPendingAt !== undefined) chrome.storage.local.remove('ratingMomentPendingAt');
+  setTimeout(() => askForRating({ mode: 'passive' }), overrideMs(window.__tabdialPassiveRatingDelayMs, PASSIVE_DELAY_MS));
 }
 $('#jump-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed') chrome.storage.local.set({ jumpHintDone: true }); });
 
@@ -7276,7 +7314,7 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
     mendWebDav(); // once at startup anyway: a tab closed in the middle, or a click that never came
   }
 });
-showWhatsNewTip().then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip());
+showWhatsNewTip().then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip()).then((shown) => shown || startRatingTracks());
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.
