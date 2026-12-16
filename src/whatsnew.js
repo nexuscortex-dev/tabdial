@@ -4,37 +4,25 @@ export const WHATS_NEW_BEATS = Object.freeze([0, 5.5, 10]);
 
 export const WHATS_NEW_VIDEO_BASE = 'https://nexuscortex.dev/tabdial/whatsnew/';
 export const WHATS_NEW_VIDEO_VERSION = 'v1';
-export const WHATS_NEW_REMOTE_LANGS = Object.freeze(['zh', 'ru', 'ja', 'de']);
+export const WHATS_NEW_REMOTE_LANGS = Object.freeze(['en', 'zh', 'ru', 'ja', 'de']);
 
-const WHATS_NEW_FALLBACK_SRC = 'whatsnew/demo-en.webm';
 const WHATS_NEW_FALLBACK_POSTER = 'whatsnew/demo-en-poster.webp';
 
 export function shouldShowWhatsNew(stored) {
   return Boolean(stored && stored.whatsNewPending === WHATS_NEW_ID && stored.whatsNewSeen !== WHATS_NEW_ID);
 }
 
+// Every language's video comes from the site; only the English still is packaged, for when nothing loads.
 export function whatsNewVideoFor(lang) {
-  const fallback = {
-    fallbackSrc: WHATS_NEW_FALLBACK_SRC,
-    fallbackPoster: WHATS_NEW_FALLBACK_POSTER,
-  };
   const language = String(lang || '').toLowerCase();
-  const remoteLang = WHATS_NEW_REMOTE_LANGS.find((item) => language.startsWith(item));
-  if (!remoteLang) {
-    return {
-      lang: 'en',
-      src: WHATS_NEW_FALLBACK_SRC,
-      poster: WHATS_NEW_FALLBACK_POSTER,
-      ...fallback,
-      remote: false,
-    };
-  }
-  const base = `${WHATS_NEW_VIDEO_BASE}${WHATS_NEW_VIDEO_VERSION}-${remoteLang}`;
+  const found = WHATS_NEW_REMOTE_LANGS.find((item) => language.startsWith(item)) || 'en';
+  const base = `${WHATS_NEW_VIDEO_BASE}${WHATS_NEW_VIDEO_VERSION}-`;
   return {
-    lang: remoteLang,
-    src: `${base}.webm`,
-    poster: `${base}-poster.webp`,
-    ...fallback,
+    lang: found,
+    src: `${base}${found}.webm`,
+    poster: `${base}${found}-poster.webp`,
+    fallbackSrc: found === 'en' ? '' : `${base}en.webm`,
+    fallbackPoster: WHATS_NEW_FALLBACK_POSTER,
     remote: true,
   };
 }

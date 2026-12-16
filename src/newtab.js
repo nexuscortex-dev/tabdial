@@ -16,6 +16,7 @@ import { t, plural, uiLanguage, direction } from './i18n.js';
 import { findPlaces, WEATHER_DATA, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
 import { keptPhoto, refreshPhoto } from './daily.js';
 import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, keepLivePoster, tidyVideos } from './live.js';
+import { isRemotePhoto, photoThumbOf, builtinPhoto } from './photos.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint } from './siteicons.js';
@@ -158,6 +159,11 @@ let movingUrl = '';
 let movingAsk = 0; // which drawMoving call is the latest
 let movingFailed = false; // the clip couldn't be fetched: tried again when the browser is back online
 let movingStop = null; // stops fetching a clip that is no longer picked
+let photoBg = ''; // the built-in photo from the site on screen or on its way, and its picture's address (drawBuiltinPhoto)
+let photoUrl = '';
+let photoAsk = 0; // which drawBuiltinPhoto call is the latest
+let photoFailed = false; // it couldn't be fetched: tried again when the browser is back online
+let photoStop = null; // stops fetching a photo that is no longer picked
 let progressBg = ''; // the moving background whose progress bar shows (showProgress)
 let videoPoster = ''; // the still picture of the user's own video (live.js), read once the page is up
 let livePoster = null; // the sharp still of the clip in use, { bg, image } (live.js), read once the page is up
@@ -457,7 +463,9 @@ function render() {
   drawSticky();
   const bgLayer = $('#bg-layer');
   bgLayer.style.backgroundColor = kind === 'color' ? background : mesh ? mesh.color : 'transparent';
-  bgLayer.style.backgroundImage = { default: 'none', color: 'none', mesh: mesh?.image || 'none', gradient: background, image: `url("${background}")`, photo: `url("${background}")`,
+  const remotePhoto = kind === 'photo' && isRemotePhoto(background); // its small copy shows until the photo is here
+  const photo = !remotePhoto ? background : photoBg === background && photoUrl ? photoUrl : photoThumbOf(background);
+  bgLayer.style.backgroundImage = { default: 'none', color: 'none', mesh: mesh?.image || 'none', gradient: background, image: `url("${background}")`, photo: `url("${photo}")`,
     daily: dailyPhoto?.image ? `url("${dailyPhoto.image}")` : 'none', live: `url("${livePoster?.bg === background ? livePoster.image : posterOf(background)}")`, video: videoPoster ? `url("${videoPoster}")` : 'none' }[kind];
   document.body.style.backgroundColor = '';
   document.body.style.backgroundImage = '';
@@ -470,9 +478,10 @@ function render() {
   document.body.classList.toggle('cards-translucent', cardOpacity < 100);
   const { backgroundColor: color, backgroundImage: image } = bgLayer.style; // for paint.js
   const painted = kind === 'live' ? { color, image: `url("${posterOf(background)}")`, tone: document.body.dataset.tone } // its sharp still is too big to copy
-    : !['image', 'daily', 'video'].includes(kind) && { color, image, tone: document.body.dataset.tone };
+    : !['image', 'daily', 'video'].includes(kind) && { color, image: remotePhoto ? `url("${photoThumbOf(background)}")` : image, tone: document.body.dataset.tone }; // never a blob: address
   drawCredit(kind, background);
   drawMoving(background);
+  drawBuiltinPhoto(background);
   if (kind === 'daily' && !photoAsked) freshPhoto(); // picked here or on another computer
   drawWeather();
   document.documentElement.style.setProperty('--cols', columns);
@@ -2469,8 +2478,38 @@ async function drawMoving(bg) {
     showError(t('liveFailed'));
   }
 }
-addEventListener('online', () => { if (movingFailed) { movingBg = ''; render(); } });
+addEventListener('online', () => {
+  if (movingFailed) { movingBg = ''; render(); }
+  if (photoFailed) {
+    photoBg = '';
+    photoFailed = false;
+    drawBuiltinPhoto(shownBackground(look().background));
+  }
+});
 document.addEventListener('visibilitychange', playOrPause);
+
+// A built-in photo that isn't packaged (photos.js): from IndexedDB, or fetched first, then put in place of its small
+// copy without drawing the page again. Offline the small copy stays.
+async function drawBuiltinPhoto(bg) {
+  const remote = isRemotePhoto(bg);
+  if (remote && bg === photoBg) return;
+  const ask = ++photoAsk;
+  photoStop?.abort();
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoBg = remote ? bg : '';
+  photoUrl = '';
+  photoFailed = false;
+  if (!remote) return;
+  photoStop = new AbortController();
+  try {
+    const blob = await builtinPhoto(bg, { signal: photoStop.signal });
+    if (ask !== photoAsk) return; // changed meanwhile
+    photoUrl = URL.createObjectURL(blob);
+    $('#bg-layer').style.backgroundImage = `url("${photoUrl}")`;
+  } catch {
+    if (ask === photoAsk) photoFailed = true;
+  }
+}
 
 async function freshPhoto() {
   photoAsked = true;
@@ -5922,7 +5961,7 @@ for (const sw of document.querySelectorAll('.swatch[data-bg]')) {
     const mesh = meshBackground(bg);
     sw.style.backgroundColor = mesh.color;
     sw.style.backgroundImage = mesh.image;
-  } else if (bg !== 'daily') sw.style.backgroundImage = kind === 'photo' ? `url("${bg.replace('.webp', '-s.webp')}")` : bg; // a photo's small copy
+  } else if (bg !== 'daily') sw.style.backgroundImage = kind === 'photo' ? `url("${photoThumbOf(bg)}")` : bg; // a photo's small copy
   sw.addEventListener('click', () => {
     state.settings.background = sw.dataset.bg;
     saveAndRender();
@@ -7235,13 +7274,21 @@ function wireWhatsNewShowcase() {
     });
   };
   let asset = null;
+  // A video that can't load gives way to the English one; with none to give way to (offline), the packaged still stays.
   const fallBackToLocalVideo = () => {
-    if (!asset?.remote || video.dataset.fellBack === '1') return;
-    video.dataset.fellBack = '1';
+    if (!asset || !video.hasAttribute('src')) return;
     video.poster = asset.fallbackPoster;
-    video.src = asset.fallbackSrc;
+    if (asset.fallbackSrc && video.dataset.fellBack !== '1') {
+      video.dataset.fellBack = '1';
+      video.src = asset.fallbackSrc;
+      video.load();
+      if (dialog.open) video.play().catch(() => {});
+      return;
+    }
+    video.removeAttribute('src');
     video.load();
-    if (dialog.open) video.play().catch(() => {});
+    syncPlayToggle();
+    syncSteps();
   };
   video.addEventListener('error', fallBackToLocalVideo);
   const bindVideo = () => {
@@ -7260,7 +7307,7 @@ function wireWhatsNewShowcase() {
   };
   const playVideo = () => {
     bindVideo();
-    video.play().catch(() => {});
+    if (video.hasAttribute('src')) video.play().catch(() => {}); // none: play() would only say it is playing
     syncPlayToggle();
     syncSteps();
   };
@@ -7296,6 +7343,10 @@ function wireWhatsNewShowcase() {
   dialog.addEventListener('close', () => {
     video.pause();
     try { video.currentTime = 0; } catch {}
+    if (!video.hasAttribute('src')) { // failed offline: a replay after reconnecting tries again
+      delete video.dataset.bound;
+      delete video.dataset.fellBack;
+    }
     syncPlayToggle();
     syncSteps();
   });
@@ -7310,7 +7361,7 @@ function wireWhatsNewShowcase() {
     bindVideo();
     syncPlayToggle();
     syncSteps();
-    if (!dialog.open) return;
+    if (!dialog.open || !video.hasAttribute('src')) return;
     try { video.currentTime = 0; } catch {}
     video.play().catch(() => {});
   };
