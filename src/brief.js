@@ -41,22 +41,33 @@ export function formatSourceLocation(url) {
   }
 }
 
+const isHttpUrl = (raw) => {
+  try {
+    return ['http:', 'https:'].includes(new URL(String(raw || '')).protocol);
+  } catch {
+    return false;
+  }
+};
+
 function sanitizeBriefSources(sources) {
   let remaining = MAX_TOTAL_TEXT;
-  return (Array.isArray(sources) ? sources : []).slice(0, MAX_SOURCES).map((source, position) => {
-    const rawText = typeof source?.text === 'string' ? source.text : '';
-    const budget = Math.min(MAX_TEXT, remaining);
-    const text = clip(rawText, budget);
-    const withoutText = budget === 0 && rawText.length > 0;
-    remaining = Math.max(0, remaining - text.length);
-    return {
-      index: Number.isInteger(source?.index) && source.index > 0 ? source.index : position + 1,
-      title: clip(source?.title, MAX_TITLE),
-      url: clip(source?.url, MAX_URL),
-      text,
-      partial: source?.partial === true || withoutText,
-    };
-  });
+  return (Array.isArray(sources) ? sources : [])
+    .filter((source) => isHttpUrl(source?.url))
+    .slice(0, MAX_SOURCES)
+    .map((source, position) => {
+      const rawText = typeof source?.text === 'string' ? source.text : '';
+      const budget = Math.min(MAX_TEXT, remaining);
+      const text = clip(rawText, budget);
+      const withoutText = budget === 0 && rawText.length > 0;
+      remaining = Math.max(0, remaining - text.length);
+      return {
+        index: Number.isInteger(source?.index) && source.index > 0 ? source.index : position + 1,
+        title: clip(source?.title, MAX_TITLE),
+        url: clip(source?.url, MAX_URL),
+        text,
+        partial: source?.partial === true || withoutText,
+      };
+    });
 }
 
 export function sanitizeBriefInput({ stackName = '', question = '', lang = 'en', history = [] } = {}) {
@@ -681,7 +692,7 @@ export function resolveFollowupContext({
   if (!question || reopenMissing || allowTitleOnly) {
     return { allowTitleOnly, reuseSources: null };
   }
-  const tabs = Array.isArray(stack?.tabs) ? stack.tabs : [];
+  const tabs = (Array.isArray(stack?.tabs) ? stack.tabs : []).filter((tab) => isHttpUrl(tab?.url));
   const prevSources = Array.isArray(previousRun?.sources) ? previousRun.sources : [];
   const sameTabs = tabs.length > 0
     && prevSources.length === tabs.length

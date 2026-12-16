@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Bắt đầu với những trang bạn truy cập nhiều nhất, tự thêm trang hoặc mang trang web từ một công cụ quay số nhanh khác sang."
   },
+  "starterBrowseSites": {
+    "message": "Duyệt trang web phổ biến"
+  },
   "emptyGroupTitle": {
     "message": "Nhóm này đang trống"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "Đã lấy $1 ra khỏi “$2”."
   },
-  "installedTitle": {
-    "message": "Đã cài Tabdial"
-  },
-  "installedText": {
-    "message": "Tabdial giờ là trang thẻ mới của bạn: nhấn $1 để mở một thẻ. Trang chủ của bạn vẫn giữ nguyên."
-  },
-  "installedAskTitle": {
-    "message": "Nếu trình duyệt hỏi có muốn đổi lại không"
-  },
-  "chromeAskTitle": {
-    "message": "Chuyển lại về Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Giữ nguyên",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Chuyển lại",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Giữ các Thay đổi",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Khôi phục cài đặt",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Lưu thay đổi",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Khi bạn mở thẻ mới đầu tiên, trình duyệt sẽ hỏi có giữ lại trang này không. Hãy nhấp “$1”. “$2” sẽ tắt Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Khi bạn mở thẻ mới đầu tiên, trình duyệt sẽ hỏi có giữ lại trang này không. Hãy nhấp “$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Nếu Edge báo đã tắt Tabdial, hãy nhấp “$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Bật",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Nhấp nút này",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Tắt Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Bắt đầu với những trang bạn truy cập nhiều nhất để chúng sẵn sàng ngay trên thẻ mới đầu tiên.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Khi trình duyệt hỏi ở phía trên, hãy nhấp “$1” để giữ Tabdial làm trang tab mới."
   },
   "mostVisitedDenied": {
     "message": "Chưa thêm trang nào: Tabdial cần bạn cho phép để đọc các trang bạn truy cập nhiều nhất.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Trình duyệt của bạn chưa có trang nào truy cập nhiều nhất.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Mở thẻ mới"
   },
   "installedPrivateTitle": {
     "message": "Cửa sổ riêng tư"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Gửi phản hồi"
-  },
-  "welcomeTryWeather": {
-    "message": "Bật thời tiết"
   },
   "catWork": {
     "message": "công việc",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Quản lý quyền tóm tắt"
+  },
+  "localFileLabel": {
+    "message": "Tệp cục bộ"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 tab tệp cục bộ cần bật \"Cho phép truy cập vào các URL của tệp\" trong cài đặt tiện ích để thu gọn."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 tab tệp cục bộ được giữ nguyên — Firefox chặn tiện ích mở lại tệp cục bộ."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Mở cài đặt"
+  },
+  "fileTabAccessRequired": {
+    "message": "Bật \"Cho phép truy cập vào các URL của tệp\" trong cài đặt tiện ích để mở tệp cục bộ."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox chặn mở trực tiếp tệp cục bộ — đã sao chép đường dẫn."
   }
 }

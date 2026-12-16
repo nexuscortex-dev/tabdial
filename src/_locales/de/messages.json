@@ -54,6 +54,9 @@
   "welcomeText": {
     "message": "Beginnen Sie mit Ihren meistbesuchten Websites, fügen Sie eigene hinzu oder übernehmen Sie Ihre Kacheln aus einer anderen Speed-Dial-Erweiterung."
   },
+  "starterBrowseSites": {
+    "message": "Beliebte Websites durchsuchen"
+  },
   "emptyGroupTitle": {
     "message": "Diese Gruppe ist leer"
   },
@@ -1290,66 +1293,20 @@
   "tookOutOfFolder": {
     "message": "$1 aus „$2“ genommen."
   },
-  "installedTitle": {
-    "message": "Tabdial ist installiert"
-  },
-  "installedText": {
-    "message": "Tabdial ist jetzt Ihre Seite für neue Tabs: Drücken Sie $1, um einen zu öffnen. Ihre Startseite bleibt, wie sie ist."
-  },
-  "installedAskTitle": {
-    "message": "Wenn Ihr Browser fragt, ob er sie zurücksetzen soll"
-  },
-  "chromeAskTitle": {
-    "message": "Wieder zu Google wechseln?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Beibehalten",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Änderung rückgängig machen",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Änderungen beibehalten",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Einstellungen wiederherstellen",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Änderungen beibehalten",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“. „$2“ schaltet Tabdial aus.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Wenn Sie Ihren ersten neuen Tab öffnen, fragt Ihr Browser, ob diese Seite beibehalten werden soll. Klicken Sie auf „$1“.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Wenn Edge meldet, dass Tabdial deaktiviert wurde, klicken Sie auf „$1“.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Aktivieren",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Hier klicken",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Schaltet Tabdial aus",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Beginnen Sie mit Ihren meistbesuchten Websites, damit sie schon auf Ihrem ersten neuen Tab bereitstehen.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Wenn der Browser oben fragt, klicke auf „$1“, damit Tabdial deine Neuer-Tab-Seite bleibt."
   },
   "mostVisitedDenied": {
     "message": "Es wurde nichts hinzugefügt: Tabdial braucht Ihre Zustimmung, um Ihre meistbesuchten Websites zu lesen.",
@@ -1358,9 +1315,6 @@
   "mostVisitedNone": {
     "message": "Ihr Browser hat noch keine meistbesuchten Websites.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Neuen Tab öffnen"
   },
   "installedPrivateTitle": {
     "message": "Private Fenster"
@@ -1497,9 +1451,6 @@
   },
   "rateSendFeedback": {
     "message": "Feedback senden"
-  },
-  "welcomeTryWeather": {
-    "message": "Schalten Sie das Wetter ein"
   },
   "catWork": {
     "message": "Arbeit",
@@ -2714,5 +2665,23 @@
   },
   "permManageBriefAccess": {
     "message": "Briefing-Berechtigungen verwalten"
+  },
+  "localFileLabel": {
+    "message": "Lokale Datei"
+  },
+  "fileTabsSkippedHint": {
+    "message": "Für $1 lokale Datei-Tabs muss in den Erweiterungseinstellungen „Zugriff auf Datei-URLs zulassen“ aktiviert sein."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 lokale Datei-Tabs blieben offen – Firefox erlaubt Erweiterungen nicht, lokale Dateien erneut zu öffnen."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "fileTabAccessRequired": {
+    "message": "Aktivieren Sie in den Erweiterungseinstellungen „Zugriff auf Datei-URLs zulassen“, um lokale Dateien zu öffnen."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blockiert das direkte Öffnen lokaler Dateien – Pfad kopiert."
   }
 }

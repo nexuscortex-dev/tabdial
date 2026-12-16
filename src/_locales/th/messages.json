@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "เริ่มจากเว็บไซต์ที่คุณเข้าบ่อยที่สุด เพิ่มเว็บไซต์เอง หรือย้ายเว็บไซต์มาจากสปีดไดอัลอื่น"
   },
+  "starterBrowseSites": {
+    "message": "เลือกดูเว็บไซต์ยอดนิยม"
+  },
   "emptyGroupTitle": {
     "message": "กลุ่มนี้ยังว่าง"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "นำ $1 ออกจาก “$2” แล้ว"
   },
-  "installedTitle": {
-    "message": "ติดตั้ง Tabdial แล้ว"
-  },
-  "installedText": {
-    "message": "ตอนนี้ Tabdial เป็นหน้าแท็บใหม่ของคุณแล้ว: กด $1 เพื่อเปิด หน้าแรกของคุณยังเหมือนเดิม"
-  },
-  "installedAskTitle": {
-    "message": "หากเบราว์เซอร์ถามว่าจะเปลี่ยนกลับไหม"
-  },
-  "chromeAskTitle": {
-    "message": "ต้องการเปลี่ยนกลับไปใช้ Google ไหม",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "เก็บไว้",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "เปลี่ยนกลับ",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "เก็บข้อมูลการเปลี่ยนแปลงไว้",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "คืนค่าการตั้งค่า",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "เก็บการเปลี่ยนแปลง",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "เมื่อเปิดแท็บใหม่ครั้งแรก เบราว์เซอร์จะถามว่าจะเก็บหน้านี้ไว้หรือไม่ ให้คลิก “$1” ส่วน “$2” จะปิด Tabdial",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "เมื่อเปิดแท็บใหม่ครั้งแรก เบราว์เซอร์จะถามว่าจะเก็บหน้านี้ไว้หรือไม่ ให้คลิก “$1”",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "หาก Edge แจ้งว่าได้ปิด Tabdial ไว้ ให้คลิก “$1”",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "เปิด",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "คลิกปุ่มนี้",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "ปิด Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "เริ่มจากเว็บไซต์ที่คุณเข้าบ่อยที่สุด เพื่อจะได้พร้อมใช้งานตั้งแต่แท็บใหม่แรก",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "เมื่อเบราว์เซอร์ถามด้านบน ให้คลิก “$1” เพื่อคง Tabdial เป็นหน้าแท็บใหม่ของคุณ"
   },
   "mostVisitedDenied": {
     "message": "ไม่ได้เพิ่มอะไร: Tabdial ต้องได้รับอนุญาตจากคุณเพื่ออ่านเว็บไซต์ที่คุณเข้าบ่อยที่สุด",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "เบราว์เซอร์ของคุณยังไม่มีเว็บไซต์ที่เข้าบ่อยที่สุด",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "เปิดแท็บใหม่"
   },
   "installedPrivateTitle": {
     "message": "หน้าต่างส่วนตัว"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "ส่งข้อเสนอแนะ"
-  },
-  "welcomeTryWeather": {
-    "message": "เปิดสภาพอากาศ"
   },
   "catWork": {
     "message": "ทำงาน",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "จัดการสิทธิ์สรุป AI"
+  },
+  "localFileLabel": {
+    "message": "ไฟล์ในเครื่อง"
+  },
+  "fileTabsSkippedHint": {
+    "message": "แท็บไฟล์ในเครื่อง $1 แท็บต้องเปิด \"อนุญาตสิทธิ์เข้าถึง URL ของไฟล์\" ในการตั้งค่าส่วนขยายจึงจะเก็บได้"
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "คงแท็บไฟล์ในเครื่องไว้ $1 แท็บ — Firefox ไม่อนุญาตให้ส่วนขยายเปิดไฟล์ในเครื่องซ้ำ"
+  },
+  "fileTabsOpenSettings": {
+    "message": "เปิดการตั้งค่า"
+  },
+  "fileTabAccessRequired": {
+    "message": "เปิด \"อนุญาตสิทธิ์เข้าถึง URL ของไฟล์\" ในการตั้งค่าส่วนขยายเพื่อเปิดไฟล์ในเครื่อง"
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox ไม่อนุญาตให้เปิดไฟล์ในเครื่องโดยตรง — คัดลอกพาธแล้ว"
   }
 }

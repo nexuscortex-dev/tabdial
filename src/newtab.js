@@ -28,7 +28,7 @@ import { captureSession, addSession, removeSession as removeSavedSession } from 
 import { CUSTOM_ICON_COLORS, sanitizeIconText, buildCustomIconDataUrl } from './custom-icon.js';
 import { bookmarkFolderToGroup, listImportableBookmarkFolders, validBookmarkUrl } from './bookmarks-import.js';
 import { pickSites } from './picksites.js';
-import { catalog } from './sitepack.js';
+import { catalog, starterSites } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
 import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
@@ -37,6 +37,7 @@ import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, rec
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
 import { BRIEF_KEEP_PERMISSIONS, summarizeGrantedPermissions } from './permissions-center.js';
 import { groupTabsByWindow, openTabSections, closedWindowRow, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin } from './newtab-logic.js';
+import { browserOf, platformOf, keepButtonKey, keepTipPlacement, resolveKeepConfirm, FIRST_RUN_ORGANIZE_MIN, firstRunOrganizableTabs } from './onboarding.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -208,6 +209,36 @@ function icon(id) {
   svg.append(use);
   return svg;
 }
+
+// The browser asks whether to keep an extension's new tab page only when the user opens the first real one. The
+// install tab itself stays quiet; one real tab shows this small pointer, the next retires it.
+async function initKeepTip() {
+  const tip = $('#keep-tip');
+  if (!tip) return false;
+  const isInstallTab = new URLSearchParams(location.search).get('installed') === '1';
+  const browser = browserOf({
+    runtimeUrl: chrome.runtime.getURL(''),
+    brands: navigator.userAgentData?.brands || [],
+    userAgent: navigator.userAgent,
+  });
+  const platform = platformOf(navigator.userAgentData?.platform, navigator.platform);
+  try {
+    const { keepConfirmState } = await chrome.storage.local.get('keepConfirmState');
+    const outcome = resolveKeepConfirm({ state: keepConfirmState, isInstallTab, browser, platform });
+    if (outcome.nextState) await chrome.storage.local.set({ keepConfirmState: outcome.nextState });
+    if (!outcome.show) return false;
+    $('#keep-tip-text').textContent = t('keepTipText', t(keepButtonKey(browser)));
+    tip.dataset.place = keepTipPlacement(browser);
+    $('#keep-tip-private').hidden = !outcome.showPrivateNote;
+    tip.showPopover();
+    return true;
+  } catch {
+    return false;
+  }
+}
+$('#keep-tip').addEventListener('toggle', (e) => {
+  if (e.newState === 'closed') chrome.storage.local.set({ keepConfirmState: 'done' }).catch(() => {});
+});
 
 // A tint for a dial's surface: a strong color, or none (a neutral surface) for greys, blacks and whites, which would
 // only make the tile look dirty.
@@ -404,6 +435,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let drawn = false;
 
 function render() {
+  if (countDials(state) > 0) starterSelectedKeys.clear();
   const before = drawn && !calm.matches && !document.hidden && !settingsDialog.open && $('#grid').children.length <= 150 ? places() : null;
   iconOf = new Map(state.groups.flatMap(dialsOf).filter((d) => d.icon).map((d) => [d.url, d.icon]));
   const { columns, size, radius, gap, text, font, theme, layout } = look();
@@ -1523,6 +1555,77 @@ function welcomePresets() {
 
 // An empty group: a welcome on first run, otherwise a word about this group.
 let topSitesCardNote = ''; // the last most-visited answer shown in the empty card, kept over the save's re-renders
+const starterSelectedKeys = new Set(); // kept over look-preset re-renders, emptied once the picks are added
+const starterPicked = () => starterSites(packLanguage())
+  .filter((site) => starterSelectedKeys.has(site.key))
+  .map((site) => ({ url: site.url, title: site.name }));
+
+function updateStarterPrimary(primary) {
+  const picked = starterSelectedKeys.size;
+  primary.textContent = picked ? t('addPicked', plural(picked, 'nSites')) : t('starterBrowseSites');
+}
+
+function starterGrid(primary) {
+  const grid = document.createElement('div');
+  grid.className = 'starter-grid';
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', t('popularSites'));
+  for (const site of starterSites(packLanguage())) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'starter-item';
+    item.dataset.key = site.key;
+    item.setAttribute('aria-pressed', String(starterSelectedKeys.has(site.key)));
+    const img = new Image();
+    img.alt = '';
+    img.width = 36;
+    img.height = 36;
+    img.draggable = false;
+    img.src = chrome.runtime.getURL(site.icon);
+    const name = document.createElement('span');
+    name.className = 'starter-item-name';
+    name.textContent = site.name;
+    const check = document.createElement('span');
+    check.className = 'starter-check';
+    check.append(icon('i-check'));
+    item.append(img, name, check);
+    item.addEventListener('click', () => {
+      if (starterSelectedKeys.has(site.key)) starterSelectedKeys.delete(site.key);
+      else starterSelectedKeys.add(site.key);
+      item.setAttribute('aria-pressed', String(starterSelectedKeys.has(site.key)));
+      updateStarterPrimary(primary);
+    });
+    grid.append(item);
+  }
+  return grid;
+}
+
+async function refreshStarterOrganize(button) {
+  if (!chrome.tabs?.query) return;
+  try {
+    const current = chrome.tabs.getCurrent ? await chrome.tabs.getCurrent() : null;
+    const tabs = await chrome.tabs.query({ currentWindow: true });
+    const list = firstRunOrganizableTabs(tabs, current?.id);
+    const show = list.length >= FIRST_RUN_ORGANIZE_MIN && cachedStacks().length === 0;
+    button.hidden = !show;
+    if (show) button.textContent = t('whatsNewOrganizeNow', String(list.length));
+  } catch {
+    button.hidden = true;
+  }
+}
+
+async function starterPrimaryClick() {
+  if (!starterSelectedKeys.size) {
+    openDialDialog(null, false, '', { openCatalog: true });
+    return;
+  }
+  const picked = starterPicked();
+  const added = addSites(state, activeGroup().id, picked);
+  if (!added) return;
+  starterSelectedKeys.clear();
+  await saveAndRender();
+}
+
 function welcome() {
   const li = document.createElement('li');
   li.className = 'empty';
@@ -1531,17 +1634,6 @@ function welcome() {
   heading.textContent = t(first ? 'welcomeTitle' : 'emptyGroupTitle');
   const text = document.createElement('p');
   text.textContent = t(first ? 'welcomeText' : 'emptyGroupText');
-  const top = document.createElement('button');
-  top.className = 'btn';
-  top.textContent = t('addYourMostVisited');
-  top.addEventListener('click', addTopSites);
-  const add = document.createElement('button');
-  add.className = 'btn secondary';
-  add.textContent = t('addSite');
-  add.addEventListener('click', () => openDialDialog(null));
-  const row = document.createElement('div');
-  row.className = 'row';
-  row.append(top, add);
   const importLink = document.createElement('button');
   importLink.className = 'link-btn';
   importLink.textContent = t('importFromOther');
@@ -1550,6 +1642,17 @@ function welcome() {
     showTab('data');
   });
   if (!first) {
+    const top = document.createElement('button');
+    top.className = 'btn';
+    top.textContent = t('addYourMostVisited');
+    top.addEventListener('click', addTopSites);
+    const add = document.createElement('button');
+    add.className = 'btn secondary';
+    add.textContent = t('addSite');
+    add.addEventListener('click', () => openDialDialog(null));
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.append(top, add);
     li.append(heading, text, row, importLink);
     if (topSitesCardNote) {
       const note = document.createElement('p');
@@ -1560,25 +1663,34 @@ function welcome() {
     }
     return li;
   }
+
+  const primary = document.createElement('button');
+  primary.id = 'starter-primary';
+  primary.className = 'btn';
+  updateStarterPrimary(primary);
+  primary.addEventListener('click', starterPrimaryClick);
+  const organize = document.createElement('button');
+  organize.id = 'starter-organize';
+  organize.className = 'btn secondary';
+  organize.hidden = true;
+  organize.addEventListener('click', () => workspaceApi.organizeCurrentWindow());
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.append(primary, organize);
+  refreshStarterOrganize(organize);
+
   const tryRow = document.createElement('div');
   tryRow.className = 'welcome-try';
-  const weather = document.createElement('button');
-  weather.className = 'link-btn';
-  weather.textContent = t('welcomeTryWeather');
-  weather.addEventListener('click', () => {
-    $('#open-settings').click();
-    showTab('look');
-    const box = $('#weather-on');
-    box.scrollIntoView({ block: 'center' });
-    if (!box.checked) box.click(); // turning it on expands the place settings (and asks Firefox's permission here)
-    else box.focus();
-  });
+  const mostVisited = document.createElement('button');
+  mostVisited.className = 'link-btn';
+  mostVisited.textContent = t('addYourMostVisited');
+  mostVisited.addEventListener('click', addTopSites);
   const browserImport = document.createElement('button');
   browserImport.className = 'link-btn';
   browserImport.textContent = t('bookmarksImportButton');
   browserImport.addEventListener('click', openBookmarkImport);
-  tryRow.append(weather, browserImport, importLink);
-  li.append(heading, text, row, welcomePresets(), tryRow);
+  tryRow.append(mostVisited, browserImport, importLink);
+  li.append(heading, text, starterGrid(primary), row, welcomePresets(), tryRow);
   if (topSitesCardNote) {
     const note = document.createElement('p');
     note.className = 'status most-visited-status';
@@ -2550,7 +2662,7 @@ function refreshPreview() {
 }
 
 // `copy`: a dial of a team group the user can't change, copied as a new dial into one of their own groups.
-function openDialDialog(dial, copy = false, folderId = '') {
+function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   editingId = copy ? null : dial?.id ?? null;
   pendingImage = copy ? '' : dial?.image || '';
   pendingIcon = copy ? '' : dial?.icon || '';
@@ -2563,7 +2675,9 @@ function openDialDialog(dial, copy = false, folderId = '') {
   $('#dial-from-drawer').hidden = Boolean(dial || copy);
   const catalogBox = $('#site-catalog');
   catalogBox.hidden = Boolean(dial || copy);
-  catalogBox.open = !(dial || copy) && siteCatalogOpen;
+  const wantCatalogOpen = !(dial || copy) && (siteCatalogOpen || options.openCatalog === true);
+  if (catalogBox.open !== wantCatalogOpen) catalogIgnoreToggle = true;
+  catalogBox.open = wantCatalogOpen;
   $('#dial-more').open = Boolean(dial || copy || folderId); // a plain "add a dial" starts short
   dialForm.reset();
   dialForm.url.value = dial?.url || '';
@@ -2685,8 +2799,17 @@ function refreshCatalogAdded() {
   }
 }
 
+let catalogIgnoreToggle = false;
 catalogDetails.addEventListener('toggle', () => {
   if (catalogDetails.hidden) return;
+  if (catalogIgnoreToggle) {
+    catalogIgnoreToggle = false;
+    if (catalogDetails.open) {
+      buildSiteCatalog();
+      refreshCatalogAdded();
+    }
+    return;
+  }
   siteCatalogOpen = catalogDetails.open;
   chrome.storage.local.set({ siteCatalogOpen });
   if (catalogDetails.open) {
@@ -6790,7 +6913,7 @@ async function showSharpTip({ minWorth = 4, dials = null, browserOnly = false } 
   if (sharpTipDone || sharpIcons) return false;
   if (browserOnly && !browserIcons) return false;
   if (document.body.dataset.dialStyle !== 'icon' || document.body.classList.contains('zen')) return false;
-  if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
+  if ($('#keep-tip')?.matches(':popover-open') || document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
   if (sharpAbort || thumbsAbort || thumbsBusy) return false;
   const group = activeGroup();
   if (!group || locked(group)) return false;
@@ -6958,6 +7081,9 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     const entitlement = await getEntitlementCached().catch(() => null);
     if (entitlement) rememberEntitlement(entitlement);
   }
+  if (area === 'local' && changes.keepConfirmState?.newValue === 'done' && $('#keep-tip')?.matches(':popover-open')) {
+    $('#keep-tip').hidePopover();
+  }
   if (area === 'local' && 'hostsHeld' in changes) heldAt = changes.hostsHeld.newValue || 0;
   if (area === 'local' && (changes.paid || changes.entitlement || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup or entitlement refresh ran
   if (area !== 'local' || !changes.tabdial) return;
@@ -7005,7 +7131,7 @@ const activeDayReady = (async () => {
 })();
 function ratingBlocked(mode) {
   if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') || $('#rate').matches(':popover-open')) return true;
-  if ($('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return true;
+  if ($('#keep-tip').matches(':popover-open') || $('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return true;
   if (mode !== 'passive') return false;
   return Boolean(document.querySelector('.menu:popover-open') || document.activeElement?.matches?.('input, textarea, [contenteditable]'));
 }
@@ -7252,7 +7378,7 @@ $('#whats-new-organize').addEventListener('click', () => {
 // (never closed, it would keep the rating prompt away for good).
 async function showJumpTip() {
   const { jumpHintDone, jumpHintShownCount } = await chrome.storage.local.get(['jumpHintDone', 'jumpHintShownCount']);
-  if (jumpHintDone || !countDials(state)) return false;
+  if (jumpHintDone || !countDials(state) || $('#keep-tip')?.matches(':popover-open')) return false;
   if (shouldRetireJumpTip(jumpHintShownCount)) {
     await chrome.storage.local.set({ jumpHintDone: true });
     return false;
@@ -7292,6 +7418,11 @@ const workspaceApi = initWorkspace({
   saveAndRender,
   renderOnly: render,
   openAddSite: () => openDialDialog(null),
+  isFirstRunEmpty: () => countDials(state) === 0 && cachedStacks().length === 0,
+  onLiveTabsChanged: () => {
+    const organize = $('#starter-organize');
+    if (organize) refreshStarterOrganize(organize);
+  },
   openCheckout: (plan) => startCheckout(plan),
   openByokSettings,
   openShowcase: () => openWhatsNewShowcase(),
@@ -7314,7 +7445,7 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
     mendWebDav(); // once at startup anyway: a tab closed in the middle, or a click that never came
   }
 });
-showWhatsNewTip().then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip()).then((shown) => shown || startRatingTracks());
+initKeepTip().then((shown) => shown || showWhatsNewTip()).then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip()).then((shown) => shown || startRatingTracks());
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.

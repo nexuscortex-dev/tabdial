@@ -1,4 +1,4 @@
-import { reclaimableWindowTabs, estimateSavedMb } from './stacks.js';
+import { reclaimableWindowTabs, estimateSavedMb, isOwnBlankNewTabUrl } from './stacks.js';
 
 // The toolbar popup's Living Workspace shortcut. The popup hands what the user chose to the new tab page through one
 // short-lived storage record (workspace.js reads it and acts within the TTL); it never asks for a permission itself.
@@ -15,6 +15,7 @@ export function summarizeWindowScopes({
   currentTabId = null,
   stacks = [],
   preferredScope = 'window',
+  allowFile = false,
 } = {}) {
   const emptyBucket = { untracked: [], tracked: [], all: [], count: 0, untrackedCount: 0, trackedCount: 0, mb: 0 };
   if (!hasTabs) {
@@ -28,8 +29,8 @@ export function summarizeWindowScopes({
       scope: 'window',
     };
   }
-  const win = reclaimableWindowTabs(windowTabs, currentTabId, stacks);
-  const every = allTabs ? reclaimableWindowTabs(allTabs, currentTabId, stacks) : win;
+  const win = reclaimableWindowTabs(windowTabs, currentTabId, stacks, { allowFile });
+  const every = allTabs ? reclaimableWindowTabs(allTabs, currentTabId, stacks, { allowFile }) : win;
   const toBucket = (bucket) => ({
     untracked: bucket.untracked,
     tracked: bucket.tracked,
@@ -61,8 +62,8 @@ export function summarizeWindowScopes({
 // The popup page's own tab is one of the tabs to tuck away, so no current tab is excluded; pinned, audible and
 // non-web pages still are.
 // `allTabs` (every window's tabs) adds the all-windows totals; without it they equal this window's.
-export function summarizePopupWorkspace({ hasTabs, windowTabs, allTabs = null, stacks, preferredScope = 'window' } = {}) {
-  const summary = summarizeWindowScopes({ hasTabs, windowTabs, allTabs, currentTabId: null, stacks, preferredScope });
+export function summarizePopupWorkspace({ hasTabs, windowTabs, allTabs = null, stacks, preferredScope = 'window', allowFile = false } = {}) {
+  const summary = summarizeWindowScopes({ hasTabs, windowTabs, allTabs, currentTabId: null, stacks, preferredScope, allowFile });
   if (!summary.hasTabs) {
     return {
       hasTabs: false,
@@ -115,6 +116,18 @@ export async function launchWorkspaceIntent(action, {
 } = {}) {
   await writePopupIntent(buildPopupIntent(action, windowId, Date.now(), { allWindows }), storage);
   const url = runtimeApi?.getURL ? runtimeApi.getURL('newtab.html') : 'newtab.html';
+  if (Number.isInteger(windowId) && typeof tabsApi?.query === 'function' && typeof tabsApi?.update === 'function') {
+    const openTabs = await tabsApi.query({ windowId }).catch(() => []);
+    const existing = (Array.isArray(openTabs) ? openTabs : [])
+      .filter((tab) => Number.isInteger(tab?.id) && isOwnBlankNewTabUrl(tab.url, url) && !tab.pendingUrl)
+      .sort((a, b) => (a.active ? 0 : 1) - (b.active ? 0 : 1) || (a.discarded ? 1 : 0) - (b.discarded ? 1 : 0))[0];
+    if (existing) {
+      try {
+        await tabsApi.update(existing.id, { active: true });
+        return true;
+      } catch {}
+    }
+  }
   if (Number.isInteger(windowId)) {
     try {
       await tabsApi.create({ url, windowId });

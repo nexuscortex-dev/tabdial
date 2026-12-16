@@ -12,7 +12,7 @@ const validId = (id) => typeof id === 'string' && id.length <= 64;
 const onlyKeys = (value, keys) => Object.keys(value).every((key) => keys.includes(key));
 const asArray = (value) => (Array.isArray(value) ? value : []);
 
-const webUrl = (raw) => {
+export const webUrl = (raw) => {
   if (typeof raw !== 'string') return '';
   const url = normalizeUrl(raw);
   if (!url) return '';
@@ -22,34 +22,192 @@ const webUrl = (raw) => {
     return '';
   }
 };
+export const isWebUrl = (raw) => Boolean(webUrl(raw));
 
-const keyOf = (raw) => urlKey(webUrl(raw) || raw);
+export const fileUrl = (raw) => {
+  if (typeof raw !== 'string') return '';
+  const url = normalizeUrl(raw);
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'file:' && parsed.pathname && parsed.pathname !== '/' ? url : '';
+  } catch {
+    return '';
+  }
+};
+export const isFileUrl = (raw) => Boolean(fileUrl(raw));
+export const stackUrl = (raw) => webUrl(raw) || fileUrl(raw);
 
-const tabWebUrl = (tab) => webUrl(tab?.url) || webUrl(tab?.pendingUrl);
+const urlFor = (raw, allowFile = false) => (allowFile === true ? stackUrl(raw) : webUrl(raw));
+const tabUrlOf = (tab, allowFile = false, pending = false) => urlFor(tab?.url, allowFile)
+  || (pending ? urlFor(tab?.pendingUrl, allowFile) : '');
+const reclaimableTabUrl = (tab, allowFile = false) => tabUrlOf(tab, allowFile, true);
 
-export function isCapturableTab(tab, currentTabId) {
-  return Boolean(isObject(tab) && webUrl(tab.url)
+const keyOf = (raw) => urlKey(stackUrl(raw) || raw);
+
+export function isCapturableTab(tab, currentTabId, { allowFile = false } = {}) {
+  return Boolean(isObject(tab) && tabUrlOf(tab, allowFile)
     && tab.pinned !== true
     && tab.audible !== true
     && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
 }
 
-const isReclaimableTab = (tab, currentTabId) => Boolean(isObject(tab) && tabWebUrl(tab)
+export const isReclaimableTab = (tab, currentTabId, { allowFile = false } = {}) => Boolean(isObject(tab) && reclaimableTabUrl(tab, allowFile)
   && tab.pinned !== true
   && tab.audible !== true
   && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
 
 export const estimateSavedMb = (count) => Math.max(0, Math.round(Number(count || 0) * MB_PER_TAB));
 
-export function capturableTabIds(tabs, currentTabId) {
+export function capturableTabIds(tabs, currentTabId, { allowFile = false } = {}) {
   const ids = [];
   const seen = new Set();
   for (const tab of asArray(tabs)) {
-    if (!isCapturableTab(tab, currentTabId) || tab.id === undefined || tab.id === null || seen.has(tab.id)) continue;
+    if (!isCapturableTab(tab, currentTabId, { allowFile }) || tab.id === undefined || tab.id === null || seen.has(tab.id)) continue;
     seen.add(tab.id);
     ids.push(tab.id);
   }
   return ids;
+}
+
+// Local-file labels never expose the absolute path: only the decoded file name and its nearest folder.
+export function fileDisplayInfo(raw) {
+  const url = fileUrl(raw);
+  if (!url) return null;
+  let pathname = '';
+  try {
+    pathname = new URL(url).pathname;
+  } catch {
+    return null;
+  }
+  const decodeSegment = (seg) => {
+    try {
+      return decodeURIComponent(seg);
+    } catch {
+      return seg;
+    }
+  };
+  const parts = pathname.split('/').filter(Boolean).map(decodeSegment).filter(Boolean);
+  if (!parts.length) return null;
+  const fileName = parts.at(-1) || '';
+  const folder = parts.length > 1 ? parts.at(-2) || '' : '';
+  if (!fileName) return null;
+  return {
+    fileName,
+    folder,
+    subtitle: folder ? `${folder}/${fileName}` : fileName,
+  };
+}
+
+export function tabDisplayHost(raw, localLabel = 'Local file') {
+  if (webUrl(raw)) return hostOf(raw);
+  const info = fileDisplayInfo(raw);
+  if (info) {
+    const label = String(localLabel || '').trim() || 'Local file';
+    return info.folder ? `${label} · ${info.folder}` : label;
+  }
+  return hostOf(raw);
+}
+
+const browserNewTabKey = (raw) => {
+  try {
+    const url = new URL(raw);
+    if (url.search || url.hash) return '';
+    const protocol = url.protocol.toLowerCase();
+    if (protocol === 'about:') return `${protocol}${url.pathname.toLowerCase().replace(/\/+$/, '')}`;
+    let path = url.pathname.toLowerCase();
+    path = path === '/' ? '' : path.replace(/\/+$/, '');
+    return `${protocol}//${url.host.toLowerCase()}${path}`;
+  } catch {
+    return '';
+  }
+};
+const BROWSER_NEW_TAB_KEYS = new Set([
+  'chrome://newtab',
+  'edge://newtab',
+  'brave://newtab',
+  'vivaldi://newtab',
+  'opera://startpage',
+  'about:newtab',
+  'about:home',
+]);
+
+export function isOwnBlankNewTabUrl(raw, ownNewTabUrl = '') {
+  if (typeof raw !== 'string' || !raw.trim() || !ownNewTabUrl) return false;
+  try {
+    const target = new URL(raw);
+    const own = new URL(ownNewTabUrl);
+    return target.protocol === own.protocol && target.host === own.host && target.pathname === own.pathname && target.search === '' && target.hash === '';
+  } catch {
+    return false;
+  }
+}
+
+export function isBlankNewTabUrl(raw, ownNewTabUrl = '') {
+  if (typeof raw !== 'string' || !raw.trim()) return false;
+  if (BROWSER_NEW_TAB_KEYS.has(browserNewTabKey(raw))) return true;
+  return isOwnBlankNewTabUrl(raw, ownNewTabUrl);
+}
+
+export function isBlankNewTab(tab, ownNewTabUrl = '') {
+  if (!isObject(tab) || tab.pinned === true || tab.audible === true) return false;
+  const pending = typeof tab.pendingUrl === 'string' && tab.pendingUrl ? tab.pendingUrl : '';
+  if (pending && !isBlankNewTabUrl(pending, ownNewTabUrl)) return false;
+  const target = tab.url || tab.pendingUrl || '';
+  return isBlankNewTabUrl(target, ownNewTabUrl);
+}
+
+export function reclaimableNewTabs(tabs, currentTabId, ownNewTabUrl = '') {
+  const out = [];
+  const seen = new Set();
+  for (const tab of asArray(tabs)) {
+    if (!Number.isInteger(tab?.id) || tab.id === currentTabId || seen.has(tab.id) || !isBlankNewTab(tab, ownNewTabUrl)) continue;
+    seen.add(tab.id);
+    out.push(tab);
+  }
+  return out;
+}
+
+export function skippedFileTabs(tabs, currentTabId, { allowFile = false } = {}) {
+  if (allowFile === true) return [];
+  return asArray(tabs).filter((tab) => isObject(tab)
+    && tab.pinned !== true
+    && tab.audible !== true
+    && tab.id !== currentTabId
+    && Boolean(fileUrl(tab.url) || fileUrl(tab.pendingUrl)));
+}
+
+// Chromium exposes the file-URL switch through chrome.extension; Firefox has no equivalent switch for extensions.
+export function detectFileSchemeAccess({
+  runtime = globalThis.chrome?.runtime,
+  extension = globalThis.chrome?.extension,
+  userAgent = globalThis.navigator?.userAgent || '',
+  timeoutMs = 1500,
+} = {}) {
+  if (typeof runtime?.getBrowserInfo === 'function' || /Firefox\//i.test(userAgent)) {
+    return Promise.resolve({ allowed: false, isFirefox: true });
+  }
+  if (typeof extension?.isAllowedFileSchemeAccess !== 'function') {
+    return Promise.resolve({ allowed: false, isFirefox: false });
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    let timer = 0;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ allowed: value === true, isFirefox: false });
+    };
+    timer = setTimeout(() => finish(false), Math.max(0, Number(timeoutMs) || 1500));
+    try {
+      const returned = extension.isAllowedFileSchemeAccess((allowed) => finish(allowed));
+      if (returned && typeof returned.then === 'function') returned.then(finish, () => finish(false));
+      else if (typeof returned === 'boolean') finish(returned);
+    } catch {
+      finish(false);
+    }
+  });
 }
 
 const ENGLISH_STOPWORDS = new Set([
@@ -237,12 +395,12 @@ function makeId(uid) {
   return Math.random().toString(36).slice(2, 10);
 }
 
-export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = 'Quick stash', categoryLabel, uid, now = Date.now() } = {}) {
+export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = 'Quick stash', localFileLabel = 'Local file', categoryLabel, uid, now = Date.now(), allowFile = false } = {}) {
   const entries = [];
   const seen = new Set();
   for (const tab of asArray(tabs)) {
-    if (!isCapturableTab(tab, currentTabId)) continue;
-    const url = webUrl(tab.url);
+    if (!isCapturableTab(tab, currentTabId, { allowFile })) continue;
+    const url = tabUrlOf(tab, allowFile);
     const key = urlKey(url);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -332,7 +490,9 @@ export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = '
       projects.get(project.key).members.push(entry);
       continue;
     }
+    if (isFileUrl(entry.url)) continue;
     const host = hostOf(entry.url);
+    if (!host) continue;
     if (!hosts.has(host)) hosts.set(host, []);
     hosts.get(host).push(entry);
   }
@@ -343,6 +503,7 @@ export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = '
 
   const domains = new Map();
   for (const entry of unassigned()) {
+    if (isFileUrl(entry.url)) continue;
     const root = rootDomainOf(hostOf(entry.url));
     if (!root) continue;
     if (!domains.has(root)) domains.set(root, []);
@@ -383,7 +544,7 @@ export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = '
   const leftovers = [];
   for (let i = clusters.length; i--;) {
     const cluster = clusters[i];
-    if (cluster.kind === 'inbox' || cluster.kind === 'group' || cluster.tabs.length !== 1) continue;
+    if (cluster.kind === 'inbox' || cluster.kind === 'group' || cluster.tabs.length !== 1 || cluster.tabs.some((entry) => isFileUrl(entry.url))) continue;
     for (const entry of cluster.tabs) assigned.delete(entry);
     leftovers.push(...cluster.tabs);
     clusters.splice(i, 1);
@@ -433,7 +594,9 @@ export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = '
     const shared = sharedTitleName(cluster.tabs);
     if (shared) return cleanStackName(shared, 42);
     if (cluster.kind === 'domain' && cluster.domain) return cleanStackName(cluster.domain);
-    return cleanStackName(hostOf(cluster.tabs[0]?.url || '')) || 'Stack';
+    const firstUrl = cluster.tabs[0]?.url || '';
+    if (isFileUrl(firstUrl) || !hostOf(firstUrl)) return cleanStackName(fileDisplayInfo(firstUrl)?.fileName || localFileLabel) || 'Stack';
+    return cleanStackName(hostOf(firstUrl)) || 'Stack';
   };
   const chunkName = (base, index, count) => {
     if (count === 1 || index === 0) return base;
@@ -459,7 +622,7 @@ export function clusterTabs(tabs, { currentTabId, tabGroups = {}, inboxLabel = '
 }
 
 const validTab = (tab) => isObject(tab) && onlyKeys(tab, ['url', 'title'])
-  && !!webUrl(tab.url) && typeof tab.title === 'string' && tab.title.length <= 200;
+  && !!stackUrl(tab.url) && typeof tab.title === 'string' && tab.title.length <= 200;
 const validTodo = (todo) => isObject(todo) && onlyKeys(todo, ['id', 'text', 'done'])
   && validId(todo.id) && typeof todo.text === 'string' && todo.text.length <= 200 && typeof todo.done === 'boolean';
 const validBriefSource = (source) => isObject(source) && onlyKeys(source, ['index', 'url', 'title', 'partial'])
@@ -495,7 +658,7 @@ export function validStacks(list) {
 
 const cleanTab = (tab) => {
   if (!isObject(tab)) return null;
-  const url = webUrl(tab.url);
+  const url = stackUrl(tab.url);
   if (!url) return null;
   return { url, title: typeof tab.title === 'string' ? tab.title.slice(0, 200) : '' };
 };
@@ -699,7 +862,7 @@ export function toggleStackTodo(list, stackId, todoId) {
 export function matchOpenTabs(stacks, openTabs) {
   const openByUrl = new Map();
   for (const tab of asArray(openTabs)) {
-    const url = webUrl(tab?.url) || webUrl(tab?.pendingUrl);
+    const url = stackUrl(tab?.url) || stackUrl(tab?.pendingUrl);
     if (!url) continue;
     const key = urlKey(url);
     const entry = {
@@ -855,30 +1018,30 @@ export function saveStacks(mutator) {
   });
 }
 
-export function reclaimableStackTabs(stack, openTabs, currentTabId) {
+export function reclaimableStackTabs(stack, openTabs, currentTabId, { allowFile = false } = {}) {
   if (isArchivedStack(stack)) return [];
   const wanted = new Set(asArray(stack?.tabs).map((tab) => keyOf(tab.url)).filter(Boolean));
   if (!wanted.size) return [];
-  return asArray(openTabs).filter((tab) => isReclaimableTab(tab, currentTabId) && wanted.has(keyOf(tabWebUrl(tab))));
+  return asArray(openTabs).filter((tab) => isReclaimableTab(tab, currentTabId, { allowFile }) && wanted.has(keyOf(reclaimableTabUrl(tab, allowFile))));
 }
 
-export function reclaimableTrackedTabs(tabs, currentTabId, existingStacks) {
+export function reclaimableTrackedTabs(tabs, currentTabId, existingStacks, { allowFile = false } = {}) {
   const tracked = new Set(asArray(existingStacks)
     .filter((stack) => !isArchivedStack(stack))
     .flatMap((stack) => asArray(stack.tabs).map((tab) => keyOf(tab.url)).filter(Boolean)));
   if (!tracked.size) return [];
-  return asArray(tabs).filter((tab) => isReclaimableTab(tab, currentTabId) && tracked.has(keyOf(tabWebUrl(tab))));
+  return asArray(tabs).filter((tab) => isReclaimableTab(tab, currentTabId, { allowFile }) && tracked.has(keyOf(reclaimableTabUrl(tab, allowFile))));
 }
 
 // Capturable open tabs whose canonical URL is not already part of an active task card. Duplicate open copies count
 // once: organizing them could only produce one page entry.
-export function untrackedCapturableTabs(tabs, currentTabId, existingStacks) {
+export function untrackedCapturableTabs(tabs, currentTabId, existingStacks, { allowFile = false } = {}) {
   const tracked = new Set(asArray(existingStacks)
     .filter((stack) => !isArchivedStack(stack))
     .flatMap((stack) => asArray(stack.tabs).map((tab) => keyOf(tab.url))));
   const seen = new Set();
   return asArray(tabs).filter((tab) => {
-    if (!isCapturableTab(tab, currentTabId)) return false;
+    if (!isCapturableTab(tab, currentTabId, { allowFile })) return false;
     const key = keyOf(tab.url);
     if (!key || tracked.has(key) || seen.has(key)) return false;
     seen.add(key);
@@ -886,11 +1049,11 @@ export function untrackedCapturableTabs(tabs, currentTabId, existingStacks) {
   });
 }
 
-export function reclaimableWindowTabs(tabs, currentTabId, existingStacks) {
+export function reclaimableWindowTabs(tabs, currentTabId, existingStacks, { allowFile = false } = {}) {
   return {
-    untracked: untrackedCapturableTabs(tabs, currentTabId, existingStacks),
-    tracked: reclaimableTrackedTabs(tabs, currentTabId, existingStacks),
-    all: asArray(tabs).filter((tab) => isCapturableTab(tab, currentTabId)),
+    untracked: untrackedCapturableTabs(tabs, currentTabId, existingStacks, { allowFile }),
+    tracked: reclaimableTrackedTabs(tabs, currentTabId, existingStacks, { allowFile }),
+    all: asArray(tabs).filter((tab) => isCapturableTab(tab, currentTabId, { allowFile })),
   };
 }
 
@@ -1006,7 +1169,7 @@ export function buildUndoSnapshot(createdIds, closedTabs, now = Date.now()) {
     createdIds: asArray(createdIds).filter((id) => validId(id)).map((id) => id.slice(0, 64)),
     closedTabs: asArray(closedTabs).flatMap((tab) => {
       if (!isObject(tab)) return [];
-      const url = tabWebUrl(tab);
+      const url = reclaimableTabUrl(tab, true);
       if (!url) return [];
       return [{
         url,

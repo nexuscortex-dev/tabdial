@@ -53,6 +53,7 @@ body.zen #workspace,
 body.zen #workspace-dock,
 body.zen #live-tabs-bar,
 body.zen #stack-undo,
+body.zen #file-access-hint,
 body.selecting #live-tabs-bar,
 body[data-home-view="classic"]:has(#select-bar:not([hidden]), #undo-bar:not([hidden]), #error:not([hidden]), .tip:popover-open) #live-tabs-bar {
   display: none !important;
@@ -1063,6 +1064,27 @@ body[data-home-view="workspace"]:has(.stack-panel) #workspace-dock {
     margin-inline: 0;
   }
 }
+
+#file-access-hint[hidden] { display: none !important; }
+body:has(#stack-undo:not([hidden])) #file-access-hint { bottom: 154px; }
+@media (min-width: 960px) {
+  body:has(#stack-undo:not([hidden])) #file-access-hint { bottom: 88px; }
+}
+.file-access-dismiss {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--ws-muted);
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.file-access-dismiss:hover { color: var(--ws-text); background: rgb(127 145 190 / .13); }
+.file-access-dismiss:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 1px; }
 .brief-consent {
   width: min(520px, calc(100vw - 30px));
   border: 1px solid var(--ws-line);

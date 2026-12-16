@@ -110,6 +110,7 @@
 
 <div id="workspace-dock" class="workspace-dock" hidden></div>
 <div id="stack-undo" class="stack-undo" role="status" hidden><span></span><button type="button" class="btn secondary" data-i18n="restoreAll"></button></div>
+<div id="file-access-hint" class="stack-undo file-access-hint" role="status" hidden><span></span><button type="button" class="btn secondary file-access-action" hidden></button><button type="button" class="file-access-dismiss" data-i18n-aria="close" aria-label="Close">×</button></div>
 
 <dialog id="brief-consent-dialog" class="brief-consent" closedby="any" aria-labelledby="brief-consent-title">
   <h2 id="brief-consent-title" data-i18n="briefConsentTitle"></h2>
@@ -191,6 +192,16 @@
     <a id="rate-feedback-link" class="btn" target="_blank" rel="noopener" data-i18n="rateSendFeedback"></a>
   </div>
   <button type="button" class="icon-btn" popovertarget="rate" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+</aside>
+
+<aside id="keep-tip" class="tip keep-tip" popover="manual" aria-labelledby="keep-tip-text">
+  <span class="keep-tip-arrow" aria-hidden="true"></span>
+  <p id="keep-tip-text"></p>
+  <button type="button" id="keep-tip-close" class="icon-btn" popovertarget="keep-tip" popovertargetaction="hide" data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <details id="keep-tip-private" hidden>
+    <summary data-i18n="installedPrivateTitle"></summary>
+    <p data-i18n="installedPrivateText"></p>
+  </details>
 </aside>
 
 <aside id="jump-tip" class="tip" popover="manual" data-i18n-aria="jump">

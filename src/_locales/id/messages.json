@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Mulailah dengan situs yang paling sering Anda kunjungi, tambahkan situs sendiri, atau bawa situs Anda dari speed dial lain."
   },
+  "starterBrowseSites": {
+    "message": "Jelajahi situs populer"
+  },
   "emptyGroupTitle": {
     "message": "Grup ini kosong"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "$1 dikeluarkan dari “$2”."
   },
-  "installedTitle": {
-    "message": "Tabdial sudah terpasang"
-  },
-  "installedText": {
-    "message": "Tabdial kini menjadi halaman tab baru Anda: tekan $1 untuk membukanya. Halaman beranda Anda tetap seperti semula."
-  },
-  "installedAskTitle": {
-    "message": "Jika browser bertanya untuk mengembalikannya"
-  },
-  "chromeAskTitle": {
-    "message": "Ubah kembali ke Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Simpan",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Kembalikan",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Simpan Perubahan",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Pulihkan Pengaturan",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Pertahankan Perubahan",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”. “$2” menonaktifkan Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Saat Anda membuka tab baru pertama kali, browser akan menanyakan apakah halaman ini ingin dipertahankan. Klik “$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Jika Edge memberi tahu bahwa Tabdial telah dinonaktifkan, klik “$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Aktifkan",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Klik yang ini",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Menonaktifkan Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Mulailah dengan situs yang paling sering Anda kunjungi agar langsung siap di tab baru pertama Anda.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Saat browser bertanya di atas, klik “$1” agar Tabdial tetap menjadi halaman tab baru Anda."
   },
   "mostVisitedDenied": {
     "message": "Tidak ada yang ditambahkan: Tabdial memerlukan izin Anda untuk membaca situs yang paling sering Anda kunjungi.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Browser Anda belum memiliki daftar situs yang paling sering dikunjungi.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Buka tab baru"
   },
   "installedPrivateTitle": {
     "message": "Jendela pribadi"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Kirim masukan"
-  },
-  "welcomeTryWeather": {
-    "message": "Nyalakan cuaca"
   },
   "catWork": {
     "message": "Kerja",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Kelola izin ringkasan"
+  },
+  "localFileLabel": {
+    "message": "File lokal"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 tab file lokal memerlukan \"Izinkan akses ke URL file\" di pengaturan ekstensi untuk dirapikan."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 tab file lokal tetap terbuka — Firefox memblokir ekstensi membuka ulang file lokal."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Buka pengaturan"
+  },
+  "fileTabAccessRequired": {
+    "message": "Aktifkan \"Izinkan akses ke URL file\" di pengaturan ekstensi untuk membuka file lokal."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox memblokir pembukaan file lokal secara langsung — jalur disalin."
   }
 }

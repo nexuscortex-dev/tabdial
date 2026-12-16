@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "En çok ziyaret ettiğiniz sitelerle başlayın, kendi sitelerinizi ekleyin ya da sitelerinizi başka bir hızlı erişim eklentisinden getirin."
   },
+  "starterBrowseSites": {
+    "message": "Popüler sitelere göz at"
+  },
   "emptyGroupTitle": {
     "message": "Bu grup boş"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "$1 “$2” klasöründen çıkarıldı."
   },
-  "installedTitle": {
-    "message": "Tabdial yüklendi"
-  },
-  "installedText": {
-    "message": "Tabdial artık yeni sekme sayfanız: açmak için $1 tuşlarına basın. Ana sayfanız olduğu gibi kalır."
-  },
-  "installedAskTitle": {
-    "message": "Tarayıcınız geri değiştirmeyi sorarsa"
-  },
-  "chromeAskTitle": {
-    "message": "Google’a geri dönmek ister misiniz?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Değişiklikleri koru",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Geri değiştir",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Değişiklikleri Koru",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Ayarları Geri Yükle",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Değişiklikleri tut",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "İlk yeni sekmenizi açtığınızda tarayıcınız bu sayfayı tutup tutmayacağınızı sorar. “$1” düğmesine tıklayın. “$2” Tabdial’ı kapatır.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "İlk yeni sekmenizi açtığınızda tarayıcınız bu sayfayı tutup tutmayacağınızı sorar. “$1” düğmesine tıklayın.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Edge, Tabdial’ı kapattığını söylerse “$1” düğmesine tıklayın.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Aç",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Buna tıklayın",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Tabdial’ı kapatır",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "En çok ziyaret ettiğiniz sitelerle başlayın; ilk yeni sekmenizde sizi bekliyor olsunlar.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Tarayıcı yukarıda sorduğunda Tabdial’ı yeni sekme sayfası olarak korumak için “$1” seçeneğine tıklayın."
   },
   "mostVisitedDenied": {
     "message": "Hiçbir şey eklenmedi: Tabdial’ın en çok ziyaret ettiğiniz siteleri okuyabilmesi için onayınız gerekiyor.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Tarayıcınızda henüz en çok ziyaret edilen site yok.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Yeni sekme aç"
   },
   "installedPrivateTitle": {
     "message": "Gizli pencereler"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Geri bildirim gönder"
-  },
-  "welcomeTryWeather": {
-    "message": "Hava durumunu aç"
   },
   "catWork": {
     "message": "İş",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Özet izinlerini yönet"
+  },
+  "localFileLabel": {
+    "message": "Yerel dosya"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 yerel dosya sekmesini toplamak için uzantı ayarlarından \"Dosya URL'lerine erişime izin ver\" seçeneğini açın."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 yerel dosya sekmesi açık bırakıldı — Firefox, uzantıların yerel dosyaları yeniden açmasını engeller."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Ayarları aç"
+  },
+  "fileTabAccessRequired": {
+    "message": "Yerel dosyaları açmak için uzantı ayarlarından \"Dosya URL'lerine erişime izin ver\" seçeneğini açın."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox yerel dosyaların doğrudan açılmasını engeller — yol kopyalandı."
   }
 }

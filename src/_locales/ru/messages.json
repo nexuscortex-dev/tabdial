@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Начните с сайтов, которые вы посещаете чаще всего, добавьте свои или перенесите сайты из другой экспресс-панели."
   },
+  "starterBrowseSites": {
+    "message": "Выбрать популярные сайты"
+  },
   "emptyGroupTitle": {
     "message": "В этой группе пусто"
   },
@@ -1248,66 +1251,20 @@
   "tookOutOfFolder": {
     "message": "Убрано из «$2»: $1."
   },
-  "installedTitle": {
-    "message": "Tabdial установлен"
-  },
-  "installedText": {
-    "message": "Теперь Tabdial — ваша новая вкладка: нажмите $1, чтобы открыть её. Домашняя страница не меняется."
-  },
-  "installedAskTitle": {
-    "message": "Если браузер предложит вернуть прежнюю страницу"
-  },
-  "chromeAskTitle": {
-    "message": "Вернуться к Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Оставить так",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Вернуть прежние настройки",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Сохранить изменения",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Восстановить настройки",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Сохранить изменения",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Когда вы впервые откроете новую вкладку, браузер спросит, оставить ли эту страницу. Нажмите «$1». Кнопка «$2» отключит Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Когда вы впервые откроете новую вкладку, браузер спросит, оставить ли эту страницу. Нажмите «$1».",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Если Edge сообщит, что отключил Tabdial, нажмите «$1».",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Включить",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Нажмите сюда",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Отключит Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Начните с сайтов, которые вы посещаете чаще всего, чтобы они уже ждали вас на первой новой вкладке.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Когда браузер спросит вверху, нажмите «$1», чтобы оставить Tabdial новой вкладкой."
   },
   "mostVisitedDenied": {
     "message": "Ничего не добавлено: Tabdial нужно ваше разрешение, чтобы прочитать часто посещаемые сайты.",
@@ -1316,9 +1273,6 @@
   "mostVisitedNone": {
     "message": "В вашем браузере пока нет часто посещаемых сайтов.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Открыть новую вкладку"
   },
   "installedPrivateTitle": {
     "message": "Приватные окна"
@@ -1455,9 +1409,6 @@
   },
   "rateSendFeedback": {
     "message": "Написать нам"
-  },
-  "welcomeTryWeather": {
-    "message": "Включите погоду"
   },
   "catWork": {
     "message": "Работа",
@@ -2672,5 +2623,23 @@
   },
   "permManageBriefAccess": {
     "message": "Настроить разрешения сводок"
+  },
+  "localFileLabel": {
+    "message": "Локальный файл"
+  },
+  "fileTabsSkippedHint": {
+    "message": "Для $1 вкладок с локальными файлами включите «Разрешить открывать локальные файлы по ссылкам» в настройках расширения."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 вкладок с локальными файлами остались открыты — Firefox запрещает расширениям открывать локальные файлы."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Открыть настройки"
+  },
+  "fileTabAccessRequired": {
+    "message": "Включите «Разрешить открывать локальные файлы по ссылкам» в настройках расширения, чтобы открывать локальные файлы."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox запрещает напрямую открывать локальные файлы — путь скопирован."
   }
 }

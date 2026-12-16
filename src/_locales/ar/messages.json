@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "ابدأ بالمواقع التي تزورها أكثر، أو أضف مواقعك، أو انقل مواقعك من أداة اتصال سريع أخرى."
   },
+  "starterBrowseSites": {
+    "message": "تصفح المواقع الشائعة"
+  },
   "emptyGroupTitle": {
     "message": "هذه المجموعة فارغة"
   },
@@ -1302,66 +1305,20 @@
   "tookOutOfFolder": {
     "message": "تم إخراج $1 من \"$2\"."
   },
-  "installedTitle": {
-    "message": "تم تثبيت Tabdial"
-  },
-  "installedText": {
-    "message": "أصبح Tabdial صفحة علامة التبويب الجديدة: اضغط $1 لفتح واحدة. تبقى صفحتك الرئيسية كما هي."
-  },
-  "installedAskTitle": {
-    "message": "إذا سألك المتصفح عن إعادتها كما كانت"
-  },
-  "chromeAskTitle": {
-    "message": "‏هل تريد التغيير مرة أخرى إلى Google؟",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "تجاهل",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "العودة إلى الإعدادات السابقة",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "الاحتفاظ بالتغييرات",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "استعادة الإعدادات",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "أبقِ التغييرات",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1». أما «$2» فيوقف Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "عند فتح أول علامة تبويب جديدة، يسألك المتصفح هل تريد الاحتفاظ بهذه الصفحة. انقر على «$1».",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "إذا أخبرك Edge بأنه أوقف Tabdial، فانقر على «$1».",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "تشغيل",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "انقر على هذا الزر",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "يوقف Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "ابدأ بالمواقع التي تزورها أكثر، لتكون جاهزة في أول علامة تبويب جديدة.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "عندما يسألك المتصفح أعلاه، انقر على \"$1\" للإبقاء على Tabdial كصفحة علامة التبويب الجديدة."
   },
   "mostVisitedDenied": {
     "message": "لم يُضف شيء: يحتاج Tabdial إلى موافقتك لقراءة المواقع الأكثر زيارة.",
@@ -1370,9 +1327,6 @@
   "mostVisitedNone": {
     "message": "لا توجد في متصفحك مواقع أكثر زيارة بعد.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "فتح علامة تبويب جديدة"
   },
   "installedPrivateTitle": {
     "message": "النوافذ الخاصة"
@@ -1509,9 +1463,6 @@
   },
   "rateSendFeedback": {
     "message": "إرسال ملاحظات"
-  },
-  "welcomeTryWeather": {
-    "message": "قم بتشغيل الطقس"
   },
   "catWork": {
     "message": "العمل",
@@ -2726,5 +2677,23 @@
   },
   "permManageBriefAccess": {
     "message": "إدارة أذونات الملخصات"
+  },
+  "localFileLabel": {
+    "message": "ملف محلي"
+  },
+  "fileTabsSkippedHint": {
+    "message": "يتطلب حفظ $1 من علامات تبويب الملفات المحلية تفعيل «السماح بالوصول إلى عناوين URL للملفات» في إعدادات الإضافة."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "بقيت $1 من علامات تبويب الملفات المحلية مفتوحة — يمنع Firefox الإضافات من إعادة فتح الملفات المحلية."
+  },
+  "fileTabsOpenSettings": {
+    "message": "فتح الإعدادات"
+  },
+  "fileTabAccessRequired": {
+    "message": "فعّل «السماح بالوصول إلى عناوين URL للملفات» في إعدادات الإضافة لفتح الملفات المحلية."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "يمنع Firefox فتح الملفات المحلية مباشرةً — تم نسخ المسار."
   }
 }

@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Kezdje a leggyakrabban látogatott oldalakkal, adjon hozzá sajátokat, vagy hozza át oldalait egy másik gyorstárcsázóból."
   },
+  "starterBrowseSites": {
+    "message": "Népszerű webhelyek böngészése"
+  },
   "emptyGroupTitle": {
     "message": "Ez a csoport üres"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "Kivéve innen: „$2”: $1."
   },
-  "installedTitle": {
-    "message": "A Tabdial telepítve"
-  },
-  "installedText": {
-    "message": "Mostantól a Tabdial az új lap: nyomja meg a $1 billentyűt egy új lap megnyitásához. A kezdőlapja nem változik."
-  },
-  "installedAskTitle": {
-    "message": "Ha a böngésző a visszaállításra kérdez rá"
-  },
-  "chromeAskTitle": {
-    "message": "Visszaállítja a Google-t?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Megtartom",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Visszaállítás",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Módosítások megtartása",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Beállítások visszaállítása",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Változások megtartása",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Az első új lap megnyitásakor a böngésző megkérdezi, megtartja-e ezt az oldalt. Kattintson a „$1” gombra. A „$2” kikapcsolja a Tabdialt.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Az első új lap megnyitásakor a böngésző megkérdezi, megtartja-e ezt az oldalt. Kattintson a „$1” gombra.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Ha az Edge azt jelzi, hogy kikapcsolta a Tabdialt, kattintson a „$1” gombra.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Bekapcsolás",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Erre kattintson",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Kikapcsolja a Tabdialt",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Kezdje a leggyakrabban látogatott oldalakkal, hogy már az első új lapján ott várják.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Ha a böngésző fent rákérdez, kattints a „$1” gombra, hogy a Tabdial maradjon az új lap."
   },
   "mostVisitedDenied": {
     "message": "Semmi sem lett hozzáadva: a Tabdialnak szüksége van az Ön engedélyére a leggyakrabban látogatott oldalak olvasásához.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "A böngészőjében még nincsenek leggyakrabban látogatott oldalak.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Új lap megnyitása"
   },
   "installedPrivateTitle": {
     "message": "Privát ablakok"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Visszajelzés küldése"
-  },
-  "welcomeTryWeather": {
-    "message": "Kapcsolja be az időjárást"
   },
   "catWork": {
     "message": "Munka",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Összefoglaló engedélyeinek kezelése"
+  },
+  "localFileLabel": {
+    "message": "Helyi fájl"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 helyi fájllap elrakásához kapcsold be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 helyi fájllap nyitva maradt — a Firefox tiltja a bővítményeknek a helyi fájlok újranyitását."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Beállítások megnyitása"
+  },
+  "fileTabAccessRequired": {
+    "message": "Kapcsold be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban a helyi fájlok megnyitásához."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "A Firefox tiltja a helyi fájlok közvetlen megnyitását — elérési út másolva."
   }
 }

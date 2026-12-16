@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Začněte weby, které navštěvujete nejčastěji, přidejte vlastní nebo si přeneste weby z jiné rychlé volby."
   },
+  "starterBrowseSites": {
+    "message": "Procházet oblíbené weby"
+  },
   "emptyGroupTitle": {
     "message": "Tato skupina je prázdná"
   },
@@ -1248,66 +1251,20 @@
   "tookOutOfFolder": {
     "message": "Vyjmuto z „$2“: $1."
   },
-  "installedTitle": {
-    "message": "Tabdial je nainstalovaný"
-  },
-  "installedText": {
-    "message": "Tabdial je teď vaše nová karta: otevřete ji stisknutím $1. Domovská stránka zůstává beze změny."
-  },
-  "installedAskTitle": {
-    "message": "Pokud se prohlížeč zeptá na vrácení"
-  },
-  "chromeAskTitle": {
-    "message": "Změnit zpět na Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Zachovat",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Vrátit změnu",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Zachovat změny",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Nastavení obnovení",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Ponechat změny",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Když otevřete první novou kartu, prohlížeč se zeptá, zda tuto stránku ponechat. Klikněte na „$1“. Tlačítko „$2“ Tabdial vypne.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Když otevřete první novou kartu, prohlížeč se zeptá, zda tuto stránku ponechat. Klikněte na „$1“.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Pokud Edge hlásí, že Tabdial vypnul, klikněte na „$1“.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Zapnout",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Klikněte sem",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Vypne Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Začněte weby, které navštěvujete nejčastěji, ať na vás čekají hned na první nové kartě.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Až se prohlížeč nahoře zeptá, klikněte na „$1“, aby Tabdial zůstal jako nová karta."
   },
   "mostVisitedDenied": {
     "message": "Nic nebylo přidáno: Tabdial potřebuje váš souhlas, aby mohl přečíst nejnavštěvovanější weby.",
@@ -1316,9 +1273,6 @@
   "mostVisitedNone": {
     "message": "Váš prohlížeč zatím nemá žádné nejnavštěvovanější weby.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Otevřít novou kartu"
   },
   "installedPrivateTitle": {
     "message": "Anonymní okna"
@@ -1455,9 +1409,6 @@
   },
   "rateSendFeedback": {
     "message": "Poslat zpětnou vazbu"
-  },
-  "welcomeTryWeather": {
-    "message": "Zapněte počasí"
   },
   "catWork": {
     "message": "Práce",
@@ -2672,5 +2623,23 @@
   },
   "permManageBriefAccess": {
     "message": "Spravovat oprávnění souhrnů"
+  },
+  "localFileLabel": {
+    "message": "Místní soubor"
+  },
+  "fileTabsSkippedHint": {
+    "message": "Pro $1 karet místních souborů povolte v nastavení rozšíření „Povolit přístup k adresám URL souborů“."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 karet místních souborů zůstalo otevřených — Firefox brání rozšířením znovu otevírat místní soubory."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Otevřít nastavení"
+  },
+  "fileTabAccessRequired": {
+    "message": "Pro otevření místních souborů povolte v nastavení rozšíření „Povolit přístup k adresám URL souborů“."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blokuje přímé otevírání místních souborů — cesta zkopírována."
   }
 }

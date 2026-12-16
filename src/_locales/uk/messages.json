@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Почніть із сайтів, які відвідуєте найчастіше, додайте власні або перенесіть сайти з іншої експрес-панелі."
   },
+  "starterBrowseSites": {
+    "message": "Переглянути популярні сайти"
+  },
   "emptyGroupTitle": {
     "message": "Ця група порожня"
   },
@@ -1248,66 +1251,20 @@
   "tookOutOfFolder": {
     "message": "Вийнято з «$2»: $1."
   },
-  "installedTitle": {
-    "message": "Tabdial установлено"
-  },
-  "installedText": {
-    "message": "Тепер Tabdial — ваша нова вкладка: натисніть $1, щоб відкрити її. Домашня сторінка не змінюється."
-  },
-  "installedAskTitle": {
-    "message": "Якщо браузер запропонує повернути попередню"
-  },
-  "chromeAskTitle": {
-    "message": "Знову ввімкнути Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Залишити",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Скасувати зміни",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Зберегти зміни",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Відновити параметри",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Зберегти зміни",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Коли ви вперше відкриєте нову вкладку, браузер запитає, чи залишити цю сторінку. Натисніть «$1». Кнопка «$2» вимкне Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Коли ви вперше відкриєте нову вкладку, браузер запитає, чи залишити цю сторінку. Натисніть «$1».",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Якщо Edge повідомить, що вимкнув Tabdial, натисніть «$1».",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Увімкнути",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Натисніть сюди",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Вимкне Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Почніть із сайтів, які відвідуєте найчастіше, щоб вони вже чекали на вас на першій новій вкладці.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Коли браузер запитає вгорі, натисніть «$1», щоб залишити Tabdial новою вкладкою."
   },
   "mostVisitedDenied": {
     "message": "Нічого не додано: Tabdial потрібен ваш дозвіл, щоб прочитати найвідвідуваніші сайти.",
@@ -1316,9 +1273,6 @@
   "mostVisitedNone": {
     "message": "У вашому браузері ще немає найвідвідуваніших сайтів.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Відкрити нову вкладку"
   },
   "installedPrivateTitle": {
     "message": "Приватні вікна"
@@ -1455,9 +1409,6 @@
   },
   "rateSendFeedback": {
     "message": "Надіслати відгук"
-  },
-  "welcomeTryWeather": {
-    "message": "Увімкніть погоду"
   },
   "catWork": {
     "message": "Робота",
@@ -2672,5 +2623,23 @@
   },
   "permManageBriefAccess": {
     "message": "Керувати дозволами зведень"
+  },
+  "localFileLabel": {
+    "message": "Локальний файл"
+  },
+  "fileTabsSkippedHint": {
+    "message": "Для $1 вкладок із локальними файлами увімкніть «Дозволити доступ до URL-адрес файлів» у налаштуваннях розширення."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 вкладок із локальними файлами залишилися відкритими — Firefox забороняє розширенням повторно відкривати локальні файли."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Відкрити налаштування"
+  },
+  "fileTabAccessRequired": {
+    "message": "Увімкніть «Дозволити доступ до URL-адрес файлів» у налаштуваннях розширення, щоб відкривати локальні файли."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox забороняє напряму відкривати локальні файли — шлях скопійовано."
   }
 }

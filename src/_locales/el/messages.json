@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Ξεκινήστε με τους ιστότοπους που επισκέπτεστε συχνότερα, προσθέστε δικούς σας ή φέρτε τους ιστότοπούς σας από άλλη υπηρεσία γρήγορης πρόσβασης."
   },
+  "starterBrowseSites": {
+    "message": "Περιήγηση σε δημοφιλείς ιστότοπους"
+  },
   "emptyGroupTitle": {
     "message": "Αυτή η ομάδα είναι κενή"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "Αφαιρέθηκαν από τον «$2»: $1."
   },
-  "installedTitle": {
-    "message": "Το Tabdial εγκαταστάθηκε"
-  },
-  "installedText": {
-    "message": "Το Tabdial είναι πλέον η σελίδα νέας καρτέλας σας: πατήστε $1 για να ανοίξετε μία. Η αρχική σας σελίδα μένει ως έχει."
-  },
-  "installedAskTitle": {
-    "message": "Αν το πρόγραμμα περιήγησης ρωτήσει για επαναφορά"
-  },
-  "chromeAskTitle": {
-    "message": "Αλλαγή σε Google;",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Διατήρηση",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Αναίρεση αλλαγής",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Διατήρηση αλλαγών",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Επαναφορά ρυθμίσεων",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Διατήρηση αλλαγών",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Όταν ανοίξετε την πρώτη σας νέα καρτέλα, το πρόγραμμα περιήγησης ρωτά αν θέλετε να κρατήσετε αυτή τη σελίδα. Κάντε κλικ στο «$1». Το «$2» απενεργοποιεί το Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Όταν ανοίξετε την πρώτη σας νέα καρτέλα, το πρόγραμμα περιήγησης ρωτά αν θέλετε να κρατήσετε αυτή τη σελίδα. Κάντε κλικ στο «$1».",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Αν το Edge αναφέρει ότι απενεργοποίησε το Tabdial, κάντε κλικ στο «$1».",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Ενεργοποίηση",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Κάντε κλικ εδώ",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Απενεργοποιεί το Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Ξεκινήστε με τους ιστότοπους που επισκέπτεστε συχνότερα, ώστε να σας περιμένουν στην πρώτη σας νέα καρτέλα.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Όταν ρωτήσει το πρόγραμμα περιήγησης επάνω, κάντε κλικ στο «$1» για να μείνει το Tabdial ως νέα καρτέλα."
   },
   "mostVisitedDenied": {
     "message": "Δεν προστέθηκε τίποτα: το Tabdial χρειάζεται την άδειά σας για να διαβάσει τους πιο συχνούς ιστότοπούς σας.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Το πρόγραμμα περιήγησής σας δεν έχει ακόμη συχνά επισκεπτόμενους ιστότοπους.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Άνοιγμα νέας καρτέλας"
   },
   "installedPrivateTitle": {
     "message": "Ιδιωτικά παράθυρα"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Αποστολή σχολίων"
-  },
-  "welcomeTryWeather": {
-    "message": "Ενεργοποιήστε τον καιρό"
   },
   "catWork": {
     "message": "Εργασία",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Διαχείριση δικαιωμάτων περιλήψεων"
+  },
+  "localFileLabel": {
+    "message": "Τοπικό αρχείο"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 καρτέλες τοπικών αρχείων απαιτούν την ενεργοποίηση της επιλογής «Να επιτρέπεται η πρόσβαση σε URL αρχείων» στις ρυθμίσεις της επέκτασης."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 καρτέλες τοπικών αρχείων έμειναν ανοιχτές — το Firefox δεν επιτρέπει στις επεκτάσεις να ανοίγουν ξανά τοπικά αρχεία."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Άνοιγμα ρυθμίσεων"
+  },
+  "fileTabAccessRequired": {
+    "message": "Ενεργοποιήστε την επιλογή «Να επιτρέπεται η πρόσβαση σε URL αρχείων» στις ρυθμίσεις της επέκτασης για να ανοίγετε τοπικά αρχεία."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Το Firefox δεν επιτρέπει το απευθείας άνοιγμα τοπικών αρχείων — η διαδρομή αντιγράφηκε."
   }
 }

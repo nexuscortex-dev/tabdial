@@ -54,6 +54,9 @@
   "welcomeText": {
     "message": "先从你最常访问的网站开始，也可以自己添加，或者把其他快速拨号里的网站搬过来。"
   },
+  "starterBrowseSites": {
+    "message": "挑选常用网站"
+  },
   "emptyGroupTitle": {
     "message": "这个分组是空的"
   },
@@ -1290,66 +1293,20 @@
   "tookOutOfFolder": {
     "message": "已将 $1 移出“$2”。"
   },
-  "installedTitle": {
-    "message": "Tabdial 已安装"
-  },
-  "installedText": {
-    "message": "以后打开新标签页（按 $1）看到的就是 Tabdial，主页不变。"
-  },
-  "installedAskTitle": {
-    "message": "浏览器问要不要改回去时"
-  },
-  "chromeAskTitle": {
-    "message": "改回 Google？",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "保持现状",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "改回原来的设置",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "保留更改",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "还原设置",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "保留变更",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "第一次打开新标签页时，浏览器会询问是否保留此页面。请点击“$1”，选“$2”会关闭 Tabdial。",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "第一次打开新标签页时，浏览器会询问是否保留此页面。请点击“$1”。",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "如果 Edge 提示已关闭 Tabdial，请点击“$1”。",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "启用",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "点这个",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "会关闭 Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "先添加你最常访问的网站，打开第一个新标签页时它们就已经在等你了。",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "浏览器上方询问时，请点击“$1”以保留 Tabdial 新标签页。"
   },
   "mostVisitedDenied": {
     "message": "没有添加任何网站：Tabdial 需要你的授权才能读取最常访问的网站。",
@@ -1358,9 +1315,6 @@
   "mostVisitedNone": {
     "message": "浏览器里还没有最常访问的网站。",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "打开新标签页"
   },
   "installedPrivateTitle": {
     "message": "隐私窗口"
@@ -1497,9 +1451,6 @@
   },
   "rateSendFeedback": {
     "message": "发送反馈"
-  },
-  "welcomeTryWeather": {
-    "message": "开启天气"
   },
   "catWork": {
     "message": "工作",
@@ -2714,5 +2665,23 @@
   },
   "permManageBriefAccess": {
     "message": "在权限中心管理简报权限"
+  },
+  "localFileLabel": {
+    "message": "本地文件"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 个本地文件标签需开启「允许访问文件网址」才能一起回收"
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 个本地文件标签已保留——Firefox 限制扩展重新打开本地文件"
+  },
+  "fileTabsOpenSettings": {
+    "message": "去开启"
+  },
+  "fileTabAccessRequired": {
+    "message": "开启「允许访问文件网址」即可打开本地文件"
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox 限制扩展直接打开本地文件，已复制路径"
   }
 }

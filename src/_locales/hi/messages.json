@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "उन साइटों से शुरू करें जिन पर आप सबसे ज़्यादा जाते हैं, अपनी साइटें जोड़ें, या किसी दूसरे स्पीड डायल से अपनी साइटें ले आएं।"
   },
+  "starterBrowseSites": {
+    "message": "लोकप्रिय साइटें देखें"
+  },
   "emptyGroupTitle": {
     "message": "यह ग्रुप खाली है"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "$1 “$2” से निकाले गए।"
   },
-  "installedTitle": {
-    "message": "Tabdial इंस्टॉल हो गया"
-  },
-  "installedText": {
-    "message": "Tabdial अब आपका नया टैब पेज है: नया टैब खोलने के लिए $1 दबाएं। आपका होम पेज जैसा था वैसा ही रहेगा।"
-  },
-  "installedAskTitle": {
-    "message": "अगर ब्राउज़र इसे वापस बदलने के लिए पूछे"
-  },
-  "chromeAskTitle": {
-    "message": "इसे बदलकर फिर से Google करें?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "इसे बनाए रखें",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "पहले जैसा कर दें",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "परिवर्तनों को बनाए रखें",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "सेटिंग्स पुनर्स्थापित करें",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Keep Changes",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "पहला नया टैब खोलने पर आपका ब्राउज़र पूछता है कि इस पेज को रखना है या नहीं। “$1” पर क्लिक करें। “$2” Tabdial को बंद कर देता है।",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "पहला नया टैब खोलने पर आपका ब्राउज़र पूछता है कि इस पेज को रखना है या नहीं। “$1” पर क्लिक करें।",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "अगर Edge बताए कि उसने Tabdial को बंद कर दिया है, तो “$1” पर क्लिक करें।",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "चालू करें",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "इस पर क्लिक करें",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Tabdial बंद कर देता है",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "उन साइटों से शुरू करें जिन पर आप सबसे ज़्यादा जाते हैं, ताकि वे आपके पहले नए टैब पर तैयार मिलें।",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "ऊपर ब्राउज़र के पूछने पर, Tabdial को अपना नया टैब पेज बनाए रखने के लिए “$1” पर क्लिक करें।"
   },
   "mostVisitedDenied": {
     "message": "कुछ भी नहीं जोड़ा गया: आपकी सबसे ज़्यादा देखी गई साइटें पढ़ने के लिए Tabdial को आपकी अनुमति चाहिए।",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "आपके ब्राउज़र में अभी तक कोई सबसे ज़्यादा देखी गई साइट नहीं है।",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "नया टैब खोलें"
   },
   "installedPrivateTitle": {
     "message": "निजी विंडो"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "फ़ीडबैक भेजें"
-  },
-  "welcomeTryWeather": {
-    "message": "मौसम चालू करें"
   },
   "catWork": {
     "message": "काम",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "सारांश अनुमतियाँ प्रबंधित करें"
+  },
+  "localFileLabel": {
+    "message": "लोकल फ़ाइल"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 लोकल फ़ाइल टैब सहेजने के लिए एक्सटेंशन सेटिंग्स में \"फ़ाइल URL तक पहुँच की अनुमति दें\" चालू करें।"
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 लोकल फ़ाइल टैब खुले रखे गए — Firefox एक्सटेंशन को लोकल फ़ाइलें फिर से खोलने से रोकता है।"
+  },
+  "fileTabsOpenSettings": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "fileTabAccessRequired": {
+    "message": "लोकल फ़ाइलें खोलने के लिए एक्सटेंशन सेटिंग्स में \"फ़ाइल URL तक पहुँच की अनुमति दें\" चालू करें।"
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox लोकल फ़ाइलें सीधे खोलने से रोकता है — पाथ कॉपी किया गया।"
   }
 }

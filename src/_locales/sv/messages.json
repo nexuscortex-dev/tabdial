@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Börja med de webbplatser du besöker mest, lägg till egna eller ta med dina webbplatser från ett annat snabbval."
   },
+  "starterBrowseSites": {
+    "message": "Bläddra bland populära webbplatser"
+  },
   "emptyGroupTitle": {
     "message": "Den här gruppen är tom"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "Tog ut $1 ur ”$2”."
   },
-  "installedTitle": {
-    "message": "Tabdial är installerat"
-  },
-  "installedText": {
-    "message": "Tabdial är nu din nya flik: tryck på $1 för att öppna en. Din startsida förblir som den är."
-  },
-  "installedAskTitle": {
-    "message": "Om webbläsaren frågar om du vill ändra tillbaka"
-  },
-  "chromeAskTitle": {
-    "message": "Vill du byta tillbaka till Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Behåll den",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Ändra tillbaka",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Behåll ändringar",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Återställ inställningar",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Behåll ändringar",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "När du öppnar din första nya flik frågar webbläsaren om du vill behålla den här sidan. Klicka på ”$1”. ”$2” stänger av Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "När du öppnar din första nya flik frågar webbläsaren om du vill behålla den här sidan. Klicka på ”$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Om Edge säger att det har stängt av Tabdial klickar du på ”$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Aktivera",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Klicka på den här",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Stänger av Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Börja med de webbplatser du besöker mest, så väntar de redan på din första nya flik.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "När webbläsaren frågar ovan klickar du på ”$1” för att behålla Tabdial som ny flik."
   },
   "mostVisitedDenied": {
     "message": "Inget lades till: Tabdial behöver ditt godkännande för att läsa dina mest besökta webbplatser.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Din webbläsare har inga mest besökta webbplatser än.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Öppna en ny flik"
   },
   "installedPrivateTitle": {
     "message": "Privata fönster"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Skicka feedback"
-  },
-  "welcomeTryWeather": {
-    "message": "Slå på vädret"
   },
   "catWork": {
     "message": "Arbete",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Hantera behörigheter för sammanfattningar"
+  },
+  "localFileLabel": {
+    "message": "Lokal fil"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 flikar med lokala filer kräver \"Tillåt åtkomst till filwebbadresser\" i tilläggsinställningarna."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 flikar med lokala filer lämnades öppna — Firefox blockerar tillägg från att öppna lokala filer igen."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Öppna inställningar"
+  },
+  "fileTabAccessRequired": {
+    "message": "Aktivera \"Tillåt åtkomst till filwebbadresser\" i tilläggsinställningarna för att öppna lokala filer."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blockerar direkt öppning av lokala filer — sökvägen kopierad."
   }
 }

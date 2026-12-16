@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Începe cu site-urile pe care le vizitezi cel mai des, adaugă-le pe ale tale sau adu-ți site-urile din altă aplicație de apelare rapidă."
   },
+  "starterBrowseSites": {
+    "message": "Răsfoiește site-uri populare"
+  },
   "emptyGroupTitle": {
     "message": "Acest grup este gol"
   },
@@ -1248,66 +1251,20 @@
   "tookOutOfFolder": {
     "message": "Scoase din „$2”: $1."
   },
-  "installedTitle": {
-    "message": "Tabdial este instalat"
-  },
-  "installedText": {
-    "message": "Tabdial este acum fila ta nouă: apasă $1 ca să deschizi una. Pagina de pornire rămâne neschimbată."
-  },
-  "installedAskTitle": {
-    "message": "Dacă browserul întreabă dacă vrei să revii"
-  },
-  "chromeAskTitle": {
-    "message": "Revii la Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Păstreaz-o",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Revino la setările inițiale",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Păstrați modificările",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Restaurare setări",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Păstrează modificările",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Când deschizi prima filă nouă, browserul te întreabă dacă vrei să păstrezi această pagină. Dă clic pe „$1”. „$2” dezactivează Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Când deschizi prima filă nouă, browserul te întreabă dacă vrei să păstrezi această pagină. Dă clic pe „$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Dacă Edge îți spune că a dezactivat Tabdial, dă clic pe „$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Activare",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Dă clic aici",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Dezactivează Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Începe cu site-urile pe care le vizitezi cel mai des, ca să te aștepte deja pe prima filă nouă.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Când browserul întreabă sus, fă clic pe „$1” pentru a păstra Tabdial ca filă nouă."
   },
   "mostVisitedDenied": {
     "message": "Nu s-a adăugat nimic: Tabdial are nevoie de acordul tău pentru a citi site-urile cele mai vizitate.",
@@ -1316,9 +1273,6 @@
   "mostVisitedNone": {
     "message": "Browserul tău nu are încă site-uri cel mai des vizitate.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Deschide o filă nouă"
   },
   "installedPrivateTitle": {
     "message": "Ferestre private"
@@ -1455,9 +1409,6 @@
   },
   "rateSendFeedback": {
     "message": "Trimite feedback"
-  },
-  "welcomeTryWeather": {
-    "message": "Porniți vremea"
   },
   "catWork": {
     "message": "Munca",
@@ -2672,5 +2623,23 @@
   },
   "permManageBriefAccess": {
     "message": "Gestionează permisiunile rezumatelor"
+  },
+  "localFileLabel": {
+    "message": "Fișier local"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 file cu fișiere locale necesită activarea „Permite accesul la adresele URL ale fișierelor” în setările extensiei."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 file cu fișiere locale au rămas deschise — Firefox împiedică extensiile să redeschidă fișiere locale."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Deschide setările"
+  },
+  "fileTabAccessRequired": {
+    "message": "Activează „Permite accesul la adresele URL ale fișierelor” în setările extensiei pentru a deschide fișiere locale."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blochează deschiderea directă a fișierelor locale — calea a fost copiată."
   }
 }

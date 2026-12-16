@@ -2,7 +2,7 @@ import { load, shortTitle, targetGroup } from './store.js';
 import { readOnly } from './team.js';
 import { dialsOf, sameUrl } from './merge.js';
 import { t, uiLanguage, direction } from './i18n.js';
-import { loadStacks } from './stacks.js';
+import { loadStacks, detectFileSchemeAccess } from './stacks.js';
 import { summarizePopupWorkspace, launchWorkspaceIntent } from './popup-workspace.js';
 
 // Toolbar button: a small form for the page's title, group, folder and thumbnail. The service worker does the adding
@@ -119,14 +119,16 @@ const wsDivider = $('#ws-divider');
 const show = (sel, on = true) => { $(sel).hidden = !on; };
 
 async function initWorkspaceCard() {
+  const fileAccessProbe = detectFileSchemeAccess().catch(() => ({ allowed: false, isFirefox: false }));
   const hasTabs = Boolean(chrome.tabs?.query) && (chrome.permissions?.contains ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true) : true);
   const [allTabs, { stacks }] = hasTabs
     ? await Promise.all([chrome.tabs.query({}).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
     : [[], { stacks: [] }];
+  const fileAccess = await fileAccessProbe;
   const windowTabs = !hasTabs ? [] : Number.isInteger(tab?.windowId)
     ? allTabs.filter((item) => item.windowId === tab.windowId)
     : await chrome.tabs.query({ currentWindow: true }).catch(() => []);
-  const summary = summarizePopupWorkspace({ hasTabs, windowTabs, allTabs, stacks });
+  const summary = summarizePopupWorkspace({ hasTabs, windowTabs, allTabs, stacks, allowFile: fileAccess.allowed === true });
   const { mode, count, mb, allCount, allMb, windowCount, hasOtherWindows } = summary;
   const showScope = mode === 'ready' && hasOtherWindows;
   let activeScope = summary.defaultScope;

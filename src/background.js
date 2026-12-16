@@ -189,14 +189,10 @@ chrome.contextMenus?.onClicked.addListener(async (info, tab) => {
 
 // Remember when Tabdial arrived (existing installs count from this update) for the one-time rating prompt,
 // and point uninstalls at a short, optional feedback page. Chrome keeps the uninstall URL across restarts.
-// A new install also opens welcome.html, which says to keep the new tab page when the browser asks.
+// A new install opens the real new tab once; the keep-page tip waits for the first new tab the user opens.
 chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
-  await setupContextMenus();
-  scheduleSnapshot();
-  if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' }).catch(() => {}); // fails in a Firefox where every window is private
-  scheduleWebDav().catch(() => {});
   try {
-    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID }); // a new user has the new suite already
+    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID, keepConfirmState: 'pending' }); // before opening tabs so the first real new tab never races install setup
     if (reason === 'update') {
       const { whatsNewSeen, whatsNewPending } = await chrome.storage.local.get(['whatsNewSeen', 'whatsNewPending']);
       if (whatsNewSeen !== WHATS_NEW_ID && whatsNewPending !== WHATS_NEW_ID) await chrome.storage.local.set({ whatsNewPending: WHATS_NEW_ID });
@@ -208,6 +204,10 @@ chrome.runtime.onInstalled.addListener(async ({ reason } = {}) => {
   } catch (err) {
     console.error('Tabdial setup failed', err);
   }
+  await setupContextMenus();
+  scheduleSnapshot();
+  if (reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL ? chrome.runtime.getURL('newtab.html?installed=1') : 'newtab.html?installed=1' }).catch(() => {}); // fails in a Firefox where every window is private
+  scheduleWebDav().catch(() => {});
 });
 
 // The daily Google Drive and WebDAV backups (drive.js, webdav.js). Each alarm only exists while its backup is connected.

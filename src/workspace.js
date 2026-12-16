@@ -9,6 +9,8 @@ import {
   clusterTabs, updateStack, removeStack, removeTabFromStack,
   addTodoToStack, toggleStackTodo, matchOpenTabs, buildUndoSnapshot, estimateSavedMb,
   isCapturableTab, reclaimableStackTabs, reclaimableTrackedTabs, reclaimableWindowTabs,
+  isWebUrl, isFileUrl, fileDisplayInfo, tabDisplayHost, isBlankNewTab, reclaimableNewTabs, skippedFileTabs,
+  detectFileSchemeAccess,
   mergeIncomingClusters, loadStacks, saveStacks, cachedStacks, stacksInitialized, ownStacksRev, STACKS_KEY,
   isArchivedStack, lastActiveOf, archiveStack, restoreStack, touchStack, clearArchivedStacks,
   applyStackLifecycle, MAX_STACK_TABS,
@@ -22,6 +24,7 @@ import { overrideMs } from './rating.js';
 import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
 import { groupTabsByWindow, openTabSections } from './newtab-logic.js';
 import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess } from './permissions-center.js';
+import { isExtensionStoreUrl } from './onboarding.js';
 
 const $ = (sel) => document.querySelector(sel);
 const svgIcon = (name) => {
@@ -112,6 +115,10 @@ let pendingClusterConsent = null;
 let queuedUndoAfterCluster = null;
 let clusterCloudDataRequest = null;
 let notePagehideWired = false;
+let fileAccessAllowed = false;
+let isFirefoxBrowser = false;
+let fileAccessProbe = null;
+let popupIntentTaking = false;
 let lastAiClusteredStashSig = '';
 let lastAiClusteredGlobalSig = '';
 
@@ -126,6 +133,26 @@ const hasTabsAccess = async () => canTabs() && (chrome.permissions?.contains
   ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true)
   : true);
 const tabKey = (url) => urlKey(url);
+const ownNewTabUrl = () => (chrome.runtime?.getURL ? chrome.runtime.getURL('newtab.html') : '');
+
+function probeFileSchemeAccess() {
+  if (!fileAccessProbe) {
+    fileAccessProbe = detectFileSchemeAccess()
+      .catch(() => ({ allowed: false, isFirefox: false }))
+      .finally(() => { fileAccessProbe = null; });
+  }
+  return fileAccessProbe;
+}
+
+async function refreshFileAccess() {
+  const wasAllowed = fileAccessAllowed;
+  const access = await probeFileSchemeAccess();
+  fileAccessAllowed = access.allowed === true;
+  isFirefoxBrowser = access.isFirefox === true;
+  if (fileAccessAllowed) hideFileAccessHint();
+  if (wasAllowed !== fileAccessAllowed) queueMicrotask(() => updateOpenIndicators());
+  return { allowed: fileAccessAllowed, isFirefox: isFirefoxBrowser };
+}
 const matches = () => matchOpenTabs(stacks(), openTabs);
 
 const CLUSTER_CLOUD_DATA = { data_collection: ['browsingActivity', 'authenticationInfo'] };
@@ -355,6 +382,64 @@ function liveBarButton(className, label, onClick) {
   return action;
 }
 
+// The file-access hint is deliberately a sibling of #stack-undo: neither bar rewrites or hides the other.
+function hideFileAccessHint() {
+  const bar = $('#file-access-hint');
+  if (bar) bar.hidden = true;
+}
+
+function showFileAccessHint(message, { settings = false } = {}) {
+  const bar = $('#file-access-hint');
+  if (!bar) return;
+  const text = bar.querySelector('span');
+  if (text) text.textContent = message;
+  const action = bar.querySelector('.file-access-action');
+  if (action) {
+    action.textContent = t('fileTabsOpenSettings');
+    action.hidden = !settings;
+  }
+  bar.hidden = false;
+}
+
+function openExtensionDetails() {
+  const id = chrome.runtime?.id || '';
+  try {
+    chrome.tabs?.create?.({ url: `chrome://extensions/?id=${id}` })?.catch?.(() => {});
+  } catch {}
+}
+
+function showSkippedFileHint(skipped) {
+  const count = Array.isArray(skipped) ? skipped.length : 0;
+  if (!count) return;
+  if (isFirefoxBrowser) showFileAccessHint(t('fileTabsSkippedFirefox', String(count)));
+  else showFileAccessHint(t('fileTabsSkippedHint', String(count)), { settings: true });
+}
+
+function showFileOpenFailure(url) {
+  if (isFirefoxBrowser) {
+    try {
+      globalThis.navigator?.clipboard?.writeText?.(url)?.catch?.(() => {});
+    } catch {}
+    showFileAccessHint(t('fileTabCopiedFirefox'));
+  } else {
+    showFileAccessHint(t('fileTabAccessRequired'), { settings: true });
+  }
+}
+
+function wireFileAccessHint() {
+  const bar = $('#file-access-hint');
+  if (!bar || bar.dataset.wired === 'true') return;
+  bar.dataset.wired = 'true';
+  const action = bar.querySelector('.file-access-action');
+  action?.addEventListener('click', openExtensionDetails);
+  const dismiss = bar.querySelector('.file-access-dismiss');
+  if (dismiss) {
+    dismiss.title = t('close');
+    dismiss.setAttribute('aria-label', t('close'));
+    dismiss.addEventListener('click', hideFileAccessHint);
+  }
+}
+
 // The scope (this window / all windows) is chosen here; the actions next to it only say what to do.
 function buildScopeSwitch({ thisCount, allCount, windowCount }) {
   const group = el('div', 'live-scope');
@@ -401,20 +486,22 @@ function liveBarCard(count, { scopeSwitch = null, allWindows = false } = {}) {
 }
 
 const emptyGuideVisible = () => mode() === 'workspace' && stacks().length === 0;
-const classicLiveBarHidden = () => mode() === 'classic' && classicLiveBarDismissed;
+const classicLiveBarHidden = () => mode() === 'classic' && (classicLiveBarDismissed || hooks?.isFirstRunEmpty?.());
 
 async function countCurrentWindowReclaimable(hasTabs) {
   if (!canTabs()) return 0;
+  const accessProbe = refreshFileAccess();
   try {
     const current = await readCurrentTab();
     const tabs = await chrome.tabs.query({ currentWindow: true });
     const selfId = current?.id ?? currentTabId;
-    if (hasTabs) return reclaimableWindowTabs(tabs, selfId, stacks()).all.length;
+    const { allowed: allowFile } = await accessProbe;
+    if (hasTabs) return reclaimableWindowTabs(tabs, selfId, stacks(), { allowFile }).all.length;
     return tabs.filter((tab) => tab
       && tab.pinned !== true
       && tab.audible !== true
       && tab.id !== selfId
-      && (!tab.url || /^https?:/i.test(tab.url))).length;
+      && (!tab.url || isWebUrl(tab.url) || (allowFile && isFileUrl(tab.url)))).length;
   } catch {
     return 0;
   }
@@ -439,6 +526,8 @@ async function refreshEmptyGuidePill(token) {
 
 async function refreshLiveBar() {
   const token = ++liveToken;
+  const accessProbe = refreshFileAccess();
+  hooks?.onLiveTabsChanged?.();
   const bar = $('#live-tabs-bar');
   if (whatsNewBlocking || $('#whats-new-tip')?.matches(':popover-open')) return liveBarClear();
   if (emptyGuideVisible()) {
@@ -461,7 +550,9 @@ async function refreshLiveBar() {
     windowTabs = Number.isInteger(current?.windowId) ? everyTab.filter((tab) => tab.windowId === current.windowId) : await chrome.tabs.query({ currentWindow: true });
   } catch {}
   if (token !== liveToken) return;
-  const summary = summarizeWindowScopes({ hasTabs: true, windowTabs, allTabs: everyTab, currentTabId: selfId, stacks: stacks(), preferredScope: liveBarScope });
+  const { allowed: allowFile } = await accessProbe;
+  if (token !== liveToken) return;
+  const summary = summarizeWindowScopes({ hasTabs: true, windowTabs, allTabs: everyTab, currentTabId: selfId, stacks: stacks(), preferredScope: liveBarScope, allowFile });
   liveBarScope = summary.scope;
   const { thisWindow, allWindows } = summary;
   const scopeSwitch = summary.hasOtherWindows ? { thisCount: thisWindow.untrackedCount, allCount: allWindows.untrackedCount, windowCount: summary.windowCount } : null;
@@ -545,18 +636,17 @@ function rateWhenUndoLapses(snapshot) {
   else chrome.storage.local.set({ ratingMomentPendingAt: Date.now() }).catch(() => {});
 }
 
-async function closeTabsWithUndo(tabsToClose) {
+async function closeTabsWithUndo(tabsToClose, { allowFile = fileAccessAllowed, extraCloseIds = [] } = {}) {
   if (!canTabs()) return false;
   const current = await readCurrentTab();
+  const selfId = current?.id ?? currentTabId;
   const candidates = [];
   const seen = new Set();
   for (const tab of Array.isArray(tabsToClose) ? tabsToClose : []) {
-    if (!isCapturableTab(tab, current?.id) || !Number.isInteger(tab.id) || seen.has(tab.id)) continue;
+    if (!isCapturableTab(tab, selfId, { allowFile }) || !Number.isInteger(tab.id) || seen.has(tab.id)) continue;
     seen.add(tab.id);
     candidates.push(tab);
   }
-  if (!candidates.length) return false;
-
   const detailed = (await Promise.all(candidates.map(async (tab) => {
     if (typeof chrome.tabs.get !== 'function') return tab;
     try {
@@ -570,13 +660,18 @@ async function closeTabsWithUndo(tabsToClose) {
   const closed = [];
   const closing = new Set();
   for (const tab of detailed) {
-    if (!isCapturableTab(tab, current?.id) || !Number.isInteger(tab.id) || closing.has(tab.id)) continue;
+    if (!isCapturableTab(tab, selfId, { allowFile }) || !Number.isInteger(tab.id) || closing.has(tab.id)) continue;
     closing.add(tab.id);
     closeIds.push(tab.id);
     closed.push(tab);
   }
-  if (!closeIds.length) return false;
-
+  const extraIds = [];
+  const extraSeen = new Set();
+  for (const id of Array.isArray(extraCloseIds) ? extraCloseIds : []) {
+    if (!Number.isInteger(id) || id === selfId || closing.has(id) || extraSeen.has(id)) continue;
+    extraSeen.add(id);
+    extraIds.push(id);
+  }
   const groupTitles = {};
   const groupMeta = {};
   const groupIds = [...new Set(closed.map((tab) => tab.groupId).filter((id) => Number.isInteger(id) && id >= 0))];
@@ -593,10 +688,25 @@ async function closeTabsWithUndo(tabsToClose) {
       groupTitles[id] = groupMeta[id].title;
     } catch {}
   }));
+  const cleanExtraIds = (await Promise.all(extraIds.map(async (id) => {
+    if (typeof chrome.tabs.get !== 'function') return id;
+    try {
+      const fresh = await chrome.tabs.get(id);
+      return fresh && typeof fresh === 'object' && isBlankNewTab({ ...fresh, id }, ownNewTabUrl()) ? id : null;
+    } catch {
+      return null;
+    }
+  }))).filter((id) => Number.isInteger(id));
+  if (!closeIds.length && !cleanExtraIds.length) return false;
   try {
-    await chrome.tabs.remove(closeIds);
+    await chrome.tabs.remove([...closeIds, ...cleanExtraIds]);
   } catch {
     return false;
+  }
+  if (!closeIds.length) {
+    scheduleOpenRefresh();
+    refreshLiveBar();
+    return true;
   }
   undoSnapshot = buildUndoSnapshot([], closed);
   undoSnapshot.groupTitles = groupTitles;
@@ -609,18 +719,28 @@ async function closeTabsWithUndo(tabsToClose) {
 
 async function reclaimTrackedTabs({ allWindows = false } = {}) {
   if (!canTabs()) return false;
+  const accessProbe = refreshFileAccess();
   const current = await readCurrentTab();
   const tabs = await chrome.tabs.query(allWindows ? {} : { currentWindow: true }).catch(() => []);
-  const tracked = reclaimableTrackedTabs(tabs, current?.id ?? currentTabId, stacks());
-  return closeTabsWithUndo(tracked);
+  const { allowed: allowFile } = await accessProbe;
+  const selfId = current?.id ?? currentTabId;
+  const tracked = reclaimableTrackedTabs(tabs, selfId, stacks(), { allowFile });
+  const extraCloseIds = reclaimableNewTabs(tabs, selfId, ownNewTabUrl()).map((tab) => tab.id);
+  const closed = await closeTabsWithUndo(tracked, { allowFile, extraCloseIds });
+  showSkippedFileHint(skippedFileTabs(tabs, selfId, { allowFile }));
+  return closed;
 }
 
-async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId = null } = {}) {
+async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId = null, excludeStore = false } = {}) {
   if (!canTabs()) return false;
+  const accessProbe = refreshFileAccess();
   const wasClassic = mode() === 'classic';
   const current = await readCurrentTab();
-  const tabs = await chrome.tabs.query(Number.isInteger(windowId) ? { windowId } : allWindows ? {} : { currentWindow: true }).catch(() => []);
-  const { untracked, all } = reclaimableWindowTabs(tabs, current?.id ?? currentTabId, stacks());
+  const rawTabs = await chrome.tabs.query(Number.isInteger(windowId) ? { windowId } : allWindows ? {} : { currentWindow: true }).catch(() => []);
+  const tabs = excludeStore ? rawTabs.filter((tab) => !isExtensionStoreUrl(tab?.url)) : rawTabs;
+  const { allowed: allowFile } = await accessProbe;
+  const selfId = current?.id ?? currentTabId;
+  const { untracked, all } = reclaimableWindowTabs(tabs, selfId, stacks(), { allowFile });
   let organized = false;
   if (untracked.length) {
     let tabGroups = {};
@@ -631,7 +751,15 @@ async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId 
         tabGroups = Object.fromEntries(groups.map((group) => [group.id, group]));
       }
     } catch {}
-    const made = clusterTabs(untracked, { currentTabId: current?.id ?? currentTabId, tabGroups, uid, inboxLabel: t('quickStash'), categoryLabel: (key) => t(key) });
+    const made = clusterTabs(untracked, {
+      currentTabId: selfId,
+      tabGroups,
+      uid,
+      inboxLabel: t('quickStash'),
+      localFileLabel: t('localFileLabel'),
+      categoryLabel: (key) => t(key),
+      allowFile,
+    });
     if (made.length) {
       await mutateStacks((stored) => mergeIncomingClusters(stored, made), { redraw: false });
       manualWorkspaceEmpty = false;
@@ -642,7 +770,10 @@ async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId 
   }
   const keptKeys = new Set(stacks().flatMap((stack) => (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry) => tabKey(entry.url))));
   const closeable = all.filter((tab) => keptKeys.has(tabKey(tab.url)));
-  const closed = reclaim && closeable.length ? await closeTabsWithUndo(closeable) : false;
+  const extraCloseIds = reclaim ? reclaimableNewTabs(tabs, selfId, ownNewTabUrl()).map((tab) => tab.id) : [];
+  const closed = reclaim && (closeable.length || extraCloseIds.length) ? await closeTabsWithUndo(closeable, { allowFile, extraCloseIds }) : false;
+  const skipped = skippedFileTabs(tabs, selfId, { allowFile });
+  if (skipped.length && (reclaim || (!organized && !all.length))) showSkippedFileHint(skipped);
   if (organized) {
     if (closed && undoSnapshot) undoSnapshot.ratingMoment = true;
     if (wasClassic && !workspaceHintShown && !closed) showWorkspaceSwitchedHint();
@@ -806,9 +937,11 @@ function activeWorkspaceStacks() {
   return stacks().filter((stack) => !isArchivedStack(stack));
 }
 
+const webTabsOf = (tabs) => (Array.isArray(tabs) ? tabs : []).filter((tab) => isWebUrl(tab?.url));
+
 function existingClusterCardNames(excludeIds = new Set()) {
   return activeWorkspaceStacks()
-    .filter((stack) => !excludeIds.has(stack.id))
+    .filter((stack) => !excludeIds.has(stack.id) && webTabsOf(stack.tabs).length > 0)
     .map((stack) => stack.name)
     .slice(0, 30);
 }
@@ -817,7 +950,7 @@ function sourceEntriesFor(targets) {
   const entries = [];
   const targetIds = [];
   for (const stack of targets) {
-    const tabs = Array.isArray(stack.tabs) ? stack.tabs : [];
+    const tabs = (Array.isArray(stack.tabs) ? stack.tabs : []).filter((tab) => isWebUrl(tab?.url));
     if (!tabs.length || entries.length + tabs.length > 80) continue;
     targetIds.push(stack.id);
     for (const tab of tabs) entries.push({ url: tab.url, title: tab.title, stackId: stack.id });
@@ -835,9 +968,10 @@ const tabsSignature = (tabs) => (Array.isArray(tabs) ? tabs : [])
   .filter(Boolean)
   .sort()
   .join('\n');
+const aiTabsSignature = (tabs) => tabsSignature((Array.isArray(tabs) ? tabs : []).filter((tab) => isWebUrl(tab?.url)));
 
 const globalClusterSignature = (targets) => (Array.isArray(targets) ? targets : [])
-  .map((stack) => `${String(stack?.name || '').trim().toLowerCase()}:${tabsSignature(stack?.tabs)}`)
+  .map((stack) => `${String(stack?.name || '').trim().toLowerCase()}:${aiTabsSignature(stack?.tabs)}`)
   .sort()
   .join('|');
 
@@ -850,17 +984,17 @@ const deskGroupingSignature = (list) => (Array.isArray(list) ? list : [])
 const recordClusteredSignatures = (scope) => {
   const stash = activeWorkspaceStacks().find((stack) => stack.name === t('quickStash') && !clusterProtected(stack));
   if (scope === 'stash') {
-    lastAiClusteredStashSig = stash ? tabsSignature(stash.tabs) : '';
+    lastAiClusteredStashSig = stash ? aiTabsSignature(stash.tabs) : '';
   } else {
     lastAiClusteredGlobalSig = globalClusterSignature(ordinaryClusterTargets());
-    if (stash) lastAiClusteredStashSig = tabsSignature(stash.tabs);
+    if (stash) lastAiClusteredStashSig = aiTabsSignature(stash.tabs);
   }
 };
 
 function beginStashCluster(stack, { userGesture = true, cloudDataAccess = null } = {}) {
-  const sourceTabs = (Array.isArray(stack?.tabs) ? stack.tabs : []).map((tab) => ({ url: tab.url, title: tab.title, stackId: stack.id }));
+  const sourceTabs = (Array.isArray(stack?.tabs) ? stack.tabs : []).filter((tab) => isWebUrl(tab?.url)).map((tab) => ({ url: tab.url, title: tab.title, stackId: stack.id }));
   if (sourceTabs.length < 3 || clusterRunning || clusterProtected(stack)) return;
-  const stashSig = tabsSignature(sourceTabs);
+  const stashSig = aiTabsSignature(sourceTabs);
   if (stashSig && stashSig === lastAiClusteredStashSig) return;
   const targetIds = [stack.id];
   const flow = { scope: 'stash', targetIds, sourceTabs, existingCards: existingClusterCardNames(new Set(targetIds)), cloudDataAccess, byokAccess: null };
@@ -975,9 +1109,10 @@ async function runClusterFlow(flow) {
 
 async function maybeAutoCluster(cloudDataAccess = null) {
   if (!autoClusterCached || !clusterConsentCached || clusterRunning) return;
-  const stash = activeWorkspaceStacks().find((stack) => stack.name === t('quickStash') && Array.isArray(stack.tabs) && stack.tabs.length >= 3 && !clusterProtected(stack));
+  const stash = activeWorkspaceStacks().find((stack) => stack.name === t('quickStash') && webTabsOf(stack.tabs).length >= 3 && !clusterProtected(stack));
   if (!stash) return;
-  if (tabsSignature(stash.tabs) === lastAiClusteredStashSig) return;
+  const stashSig = aiTabsSignature(stash.tabs);
+  if (!stashSig || stashSig === lastAiClusteredStashSig) return;
   if (!(await clusterCloudDataAllowed(byokCached, cloudDataAccess))) return;
   beginStashCluster(stash, { userGesture: false, cloudDataAccess });
 }
@@ -1100,7 +1235,7 @@ function renderWorkspaceTools() {
 
 // ---------- the Open Windows rail: every open web tab by window, dragged straight onto a task card ----------
 const tabHref = (tab) => (typeof tab?.url === 'string' && tab.url ? tab.url : (typeof tab?.pendingUrl === 'string' ? tab.pendingUrl : ''));
-const isRailTab = (tab) => tab?.id !== currentTabId && /^https?:/i.test(tabHref(tab));
+const isRailTab = (tab) => tab?.id !== currentTabId && (isWebUrl(tabHref(tab)) || (fileAccessAllowed && isFileUrl(tabHref(tab))));
 
 function setRailOpen(open) {
   openRailOpen = open;
@@ -1112,13 +1247,15 @@ function railTabRow(tab, tracked) {
   const row = el('li', 'rail-tab');
   row.draggable = true;
   const href = tabHref(tab);
-  const title = tab.title || hostOf(href) || href;
+  const fileInfo = fileDisplayInfo(href);
+  const displayHost = tabDisplayHost(href, t('localFileLabel'));
+  const title = tab.title || fileInfo?.fileName || hostOf(href) || displayHost || href;
   const main = button('rail-tab-main');
   main.type = 'button';
   main.draggable = true;
-  main.title = href;
+  main.title = isFileUrl(href) ? (fileInfo?.subtitle || displayHost) : href;
   const label = el('span', 'rail-tab-label');
-  label.append(el('span', 'rail-tab-title', title), el('span', 'rail-tab-host', hostOf(href)));
+  label.append(el('span', 'rail-tab-title', title), el('span', 'rail-tab-host', displayHost));
   main.append(iconImg(href, 16), label);
   main.addEventListener('click', () => {
     chrome.tabs.update(tab.id, { active: true }).catch(() => {});
@@ -1161,7 +1298,7 @@ function renderOpenRail() {
   rail.hidden = false;
   workspace.dataset.rail = 'open';
   rail.setAttribute('aria-label', t('workspaceOpenTabs', String(webTabs.length)));
-  const capturable = (tabs) => tabs.filter((tab) => isCapturableTab(tab, currentTabId)).length;
+  const capturable = (tabs) => tabs.filter((tab) => isCapturableTab(tab, currentTabId, { allowFile: fileAccessAllowed })).length;
   const trackedKeys = new Set(activeWorkspaceStacks().flatMap((stack) => (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry) => tabKey(entry.url))));
   const groups = groupTabsByWindow(openTabs, currentWindowId ?? openTabs.find((tab) => tab.id === currentTabId)?.windowId, isRailTab);
   const sections = openTabSections(groups);
@@ -1315,6 +1452,10 @@ function wireUndo() {
 
 // What the monogram stand-in for a site icon shows: the host's first letter on its own hue (as the classic host badge).
 export function iconBadgeSpec(url) {
+  if (isFileUrl(url)) {
+    const first = Array.from(fileDisplayInfo(url)?.fileName || '')[0] || 'F';
+    return { letter: /[\p{L}\p{N}]/u.test(first) ? first.toUpperCase() : 'F', hue: hostHue(url) };
+  }
   const first = Array.from(hostOf(url) || '')[0] || '';
   return { letter: /[\p{L}\p{N}]/u.test(first) ? first.toUpperCase() : '#', hue: hostHue(url) };
 }
@@ -1330,6 +1471,7 @@ function iconBadge(url, size) {
 
 // A site icon that never shows a broken or blank box: without a source, or once it fails to load, a monogram takes its place.
 function iconImg(url, size = 32) {
+  if (isFileUrl(url)) return iconBadge(url, size);
   let src = '';
   try { src = iconSourceFor(url, { size }).src; } catch {}
   if (!src) return iconBadge(url, size);
@@ -1357,7 +1499,13 @@ function sourceOpen(entry, stackId = '') {
     chrome.tabs.update(open.id, { active: true }).catch(() => {});
     if (open.windowId !== undefined) chrome.windows?.update?.(open.windowId, { focused: true })?.catch?.(() => {});
   } else {
-    chrome.tabs.create({ url: entry.url, active: true }).catch(() => {});
+    try {
+      chrome.tabs.create({ url: entry.url, active: true }).catch(() => {
+        if (isFileUrl(entry.url)) showFileOpenFailure(entry.url);
+      });
+    } catch {
+      if (isFileUrl(entry.url)) showFileOpenFailure(entry.url);
+    }
   }
   scheduleOpenRefresh();
 }
@@ -1443,8 +1591,10 @@ function pageRow(stack, entry, openMatch) {
   row.classList.toggle('is-open', Boolean(open));
   row.append(iconImg(entry.url, 22));
   const main = el('div', 'stack-page-main');
-  main.append(el('span', 'stack-page-title', entry.title || hostOf(entry.url) || entry.url));
-  main.append(el('span', 'stack-host', hostOf(entry.url)));
+  const fileInfo = fileDisplayInfo(entry.url);
+  const displayHost = tabDisplayHost(entry.url, t('localFileLabel'));
+  main.append(el('span', 'stack-page-title', entry.title || fileInfo?.fileName || hostOf(entry.url) || displayHost || entry.url));
+  main.append(el('span', 'stack-host', displayHost));
   row.append(main, el('span', 'stack-dot'));
   const remove = button('row-remove', '×');
   remove.type = 'button';
@@ -1508,6 +1658,7 @@ async function reopenStackTabs(stack, openMatch, tabs = stack.tabs) {
     const openKeys = new Set([...openMatch.openByUrl.keys()]);
     const missing = tabs.filter((entry) => !openKeys.has(tabKey(entry.url)));
     const created = [];
+    let blockedFileUrl = '';
     for (const entry of missing) {
       try {
         const tab = await chrome.tabs.create({ url: entry.url, active: false });
@@ -1519,8 +1670,11 @@ async function reopenStackTabs(stack, openMatch, tabs = stack.tabs) {
             status: typeof tab.status === 'string' && tab.status ? tab.status : 'loading',
           });
         }
-      } catch {}
+      } catch {
+        if (!blockedFileUrl && isFileUrl(entry.url)) blockedFileUrl = entry.url;
+      }
     }
+    if (blockedFileUrl) showFileOpenFailure(blockedFileUrl);
     const knownIds = new Set(openTabs.map((tab) => tab.id));
     const additions = created.filter((tab) => Number.isInteger(tab?.id) && !knownIds.has(tab.id));
     if (additions.length) {
@@ -1635,10 +1789,12 @@ async function waitForCreatedTabs(created, signal) {
 
 async function refreshOpenTabsNow() {
   if (!canTabs()) return;
+  const accessProbe = refreshFileAccess();
   try {
     const tabs = await chrome.tabs.query({});
     openTabs = tabs;
     openFingerprint = tabsFingerprint(tabs);
+    await accessProbe;
     updateOpenIndicators();
   } catch {}
 }
@@ -1688,12 +1844,22 @@ async function reopenAndWaitForTabs(stack, openMatch, signal, targetUrls = []) {
 }
 
 async function sceneAction(stack, openMatch) {
-  const cached = reclaimableStackTabs(stack, openTabs, currentTabId);
+  await refreshFileAccess();
+  const cached = reclaimableStackTabs(stack, openTabs, currentTabId, { allowFile: fileAccessAllowed });
   if (cached.length) {
     const fresh = canTabs() ? await chrome.tabs.query({}).catch(() => openTabs) : openTabs;
-    const reclaimable = reclaimableStackTabs(stack, fresh, currentTabId);
+    const reclaimable = reclaimableStackTabs(stack, fresh, currentTabId, { allowFile: fileAccessAllowed });
     if (reclaimable.length) {
       await closeTabsWithUndo(reclaimable);
+      return;
+    }
+  }
+  const missing = (Array.isArray(stack?.tabs) ? stack.tabs : []).filter((entry) => !openMatch.openByUrl.has(tabKey(entry.url)));
+  if (!missing.length && !fileAccessAllowed) {
+    const openFileTabs = (Array.isArray(stack?.tabs) ? stack.tabs : [])
+      .filter((entry) => isFileUrl(entry.url) && openMatch.openByUrl.has(tabKey(entry.url)));
+    if (openFileTabs.length) {
+      showSkippedFileHint(openFileTabs);
       return;
     }
   }
@@ -2060,7 +2226,8 @@ async function byokConfig() {
 
 const BRIEF_CLOUD_DATA = { data_collection: ['browsingActivity', 'websiteContent', 'authenticationInfo'] };
 const BRIEF_MAX_TABS = 15;
-const briefTabsOf = (stack) => (Array.isArray(stack?.tabs) ? stack.tabs.slice(0, BRIEF_MAX_TABS) : []);
+const briefableEntriesOf = (stack) => (Array.isArray(stack?.tabs) ? stack.tabs : []).filter((entry) => isWebUrl(entry?.url));
+const briefTabsOf = (stack) => briefableEntriesOf(stack).slice(0, BRIEF_MAX_TABS);
 
 function holdBriefAccess(map, key, newlyGranted) {
   const hold = map.get(key) || { count: 0, transient: false };
@@ -2211,7 +2378,7 @@ async function extractSources(stack, scriptingAllowed, signal = null, retryHooks
     if (result?.ok) return { ...base, title: result.title || base.title, text: result.text || '', partial: false };
     return { ...base, reason: result?.reason || 'network' };
   }));
-  const overLimit = (Array.isArray(stack?.tabs) ? stack.tabs.slice(BRIEF_MAX_TABS) : []).map((entry, position) => ({
+  const overLimit = briefableEntriesOf(stack).slice(BRIEF_MAX_TABS).map((entry, position) => ({
     index: BRIEF_MAX_TABS + position + 1,
     url: entry.url,
     title: entry.title || hostOf(entry.url),
@@ -2434,7 +2601,7 @@ function renderBriefPanel(panel, stack) {
     controls.append(copy, again);
     const openedIds = new Set(run?.openedTabIds || []);
     const tuckable = openedIds.size
-      ? openTabs.filter((tab) => openedIds.has(tab.id) && isCapturableTab(tab, currentTabId))
+      ? openTabs.filter((tab) => openedIds.has(tab.id) && isCapturableTab(tab, currentTabId, { allowFile: fileAccessAllowed }))
       : [];
     if (tuckable.length) {
       const tuck = button('', t('briefTuckOpenedTabs', String(tuckable.length)));
@@ -2638,7 +2805,7 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
     if (briefOptions.reuseSources) {
       sources = briefOptions.reuseSources;
     } else if (briefOptions.allowTitleOnly) {
-      sources = (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry, position) => ({ index: position + 1, url: entry.url, title: entry.title || hostOf(entry.url), text: '', partial: true }));
+      sources = briefableEntriesOf(stack).map((entry, position) => ({ index: position + 1, url: entry.url, title: entry.title || hostOf(entry.url), text: '', partial: true }));
     } else {
       try {
         sources = await extractSources(stack, access?.scripting === true, controller.signal, {
@@ -2740,6 +2907,7 @@ async function startBrief(stack, regenerate = false, question = '', accessReques
 }
 
 function briefButtonClick(stack) {
+  if (!briefTabsOf(stack).length) return;
   const id = stack.id;
   const opening = !expandedBriefs.has(id);
   if (opening) expandedBriefs.add(id);
@@ -2769,7 +2937,7 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
     ? t('stackArchivedAt', relativeTime(stack.archivedAt))
     : t('stackPages', String(stack.tabs.length), relativeTime(lastActiveOf(stack)))));
   const status = openMatch.stackStatus.get(stack.id);
-  const reclaimable = reclaimableStackTabs(stack, openTabs, currentTabId);
+  const reclaimable = reclaimableStackTabs(stack, openTabs, currentTabId, { allowFile: fileAccessAllowed });
   const hasReclaimable = reclaimable.length > 0;
   const hasClosed = status ? status.openCount < status.totalCount : stack.tabs.length > 0;
   if (!archived && status?.openCount) subtitle.append(el('span', 'open-badge', t('stackOpenNow', String(status.openCount))));
@@ -2811,8 +2979,8 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
     pin.addEventListener('click', () => mutateStacks((stored) => updateStack(stored, stack.id, { pinned: !stack.pinned, lastActiveAt: Date.now() })));
     const cluster = button('stack-ai-cluster', `✦ ${t('aiClusterStash')}`);
     cluster.type = 'button';
-    const stashSig = tabsSignature(stack.tabs);
-    cluster.hidden = !(stack.name === t('quickStash') && Array.isArray(stack.tabs) && stack.tabs.length >= 3 && !clusterProtected(stack) && stashSig !== lastAiClusteredStashSig);
+    const stashSig = aiTabsSignature(stack.tabs);
+    cluster.hidden = !(stack.name === t('quickStash') && webTabsOf(stack.tabs).length >= 3 && !clusterProtected(stack) && stashSig && stashSig !== lastAiClusteredStashSig);
     cluster.disabled = clusterRunning;
     cluster.addEventListener('click', () => beginStashCluster(stack));
     tools.append(cluster, reopen, archive, pin);
@@ -2852,6 +3020,7 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
   scene.addEventListener('click', () => sceneAction(stack, matches()));
   const brief = button('', `✦ ${t('briefAction')}`);
   brief.type = 'button';
+  brief.hidden = briefTabsOf(stack).length === 0;
   brief.setAttribute('aria-expanded', String(expandedBriefs.has(stack.id)));
   brief.addEventListener('click', () => briefButtonClick(stack));
   const notes = button('', t('notesAction'));
@@ -2964,7 +3133,7 @@ export function moveOrAddTabToStack(list, targetStackId, payload) {
   const stored = Array.isArray(list) ? list : [];
   const url = typeof payload?.url === 'string' ? payload.url : '';
   const target = stored.find((stack) => stack.id === targetStackId);
-  if (!isCapturableTab({ url }) || !target || isArchivedStack(target) || !Array.isArray(target.tabs)) return stored;
+  if (!isCapturableTab({ url }, undefined, { allowFile: true }) || !target || isArchivedStack(target) || !Array.isArray(target.tabs)) return stored;
   const key = tabKey(url);
   const existingIndex = target.tabs.findIndex((entry) => tabKey(entry.url) === key);
   const known = existingIndex >= 0;
@@ -3133,7 +3302,7 @@ function updateOpenIndicators() {
     for (const row of card.querySelectorAll('.stack-page')) {
       row.classList.toggle('is-open', Boolean(row.dataset.url && openMatch.openByUrl.has(tabKey(row.dataset.url))));
     }
-    const reclaimable = reclaimableStackTabs(stack, openTabs, currentTabId);
+    const reclaimable = reclaimableStackTabs(stack, openTabs, currentTabId, { allowFile: fileAccessAllowed });
     const hasReclaimable = reclaimable.length > 0;
     const hasClosed = status ? status.openCount < status.totalCount : stack.tabs.length > 0;
     const scene = card.querySelector('.scene-action');
@@ -3306,6 +3475,7 @@ function restoreLimitedBriefRuns(entitlement) {
 }
 
 function handleStorageChanges(changes, area) {
+  if ((area === 'session' || area === 'local') && changes?.[POPUP_INTENT_KEY]?.newValue && !document.hidden) consumePopupIntent();
   if (area !== 'local') return;
   if (changes.tabdialBriefByok) byokCached = validByokConfig(changes.tabdialBriefByok.newValue) ? changes.tabdialBriefByok.newValue : null;
   if (changes.tabdialBriefConsent) briefConsentCached = Boolean(changes.tabdialBriefConsent.newValue);
@@ -3362,19 +3532,31 @@ async function runLifecycleSweep() {
 }
 
 async function takePopupIntent() {
-  for (const area of [chrome.storage?.session, chrome.storage?.local]) {
-    if (!area?.get) continue;
-    const stored = await area.get(POPUP_INTENT_KEY).catch(() => null);
-    const intent = stored?.[POPUP_INTENT_KEY];
-    if (!intent) continue;
-    await area.remove?.(POPUP_INTENT_KEY)?.catch?.(() => {});
-    return intent;
+  if (popupIntentTaking) return null;
+  popupIntentTaking = true;
+  try {
+    const current = await readCurrentTab();
+    const selfWindowId = Number.isInteger(current?.windowId) ? current.windowId : currentWindowId;
+    for (const area of [chrome.storage?.session, chrome.storage?.local]) {
+      if (!area?.get) continue;
+      const stored = await area.get(POPUP_INTENT_KEY).catch(() => null);
+      const intent = stored?.[POPUP_INTENT_KEY];
+      if (!intent) continue;
+      if (Number.isInteger(intent.windowId) && Number.isInteger(selfWindowId) && intent.windowId !== selfWindowId) {
+        return null;
+      }
+      await area.remove?.(POPUP_INTENT_KEY)?.catch?.(() => {});
+      return intent;
+    }
+    return null;
+  } finally {
+    popupIntentTaking = false;
   }
-  return null;
 }
 
 async function consumePopupIntent() {
   try {
+    await preloadWorkspace().catch(() => {});
     const intent = await takePopupIntent();
     if (!intent || typeof intent !== 'object' || !(Date.now() - Number(intent.at) <= POPUP_INTENT_TTL_MS)) return;
     const action = intent.action;
@@ -3382,7 +3564,8 @@ async function consumePopupIntent() {
     setView('workspace');
     if (action === 'open') return;
     if (!await hasTabsAccess()) return;
-    await organizeOpenTabs({ reclaim: action === 'organize_reclaim', allWindows: intent.allWindows === true });
+    const allWindows = intent.allWindows === true;
+    await organizeOpenTabs({ reclaim: action === 'organize_reclaim', allWindows, windowId: allWindows ? null : intent.windowId });
     if (action !== 'brief') return;
     const stack = activeWorkspaceStacks()[0];
     if (stack?.tabs?.length) briefButtonClick(stack);
@@ -3395,6 +3578,8 @@ export function initWorkspace(options) {
   readCurrentTab();
   wireViewSwitch();
   wireUndo();
+  wireFileAccessHint();
+  refreshFileAccess().catch(() => {});
   wireByok();
   wireBriefConsent();
   chrome.storage.onChanged?.addListener?.(handleStorageChanges);
@@ -3405,7 +3590,12 @@ export function initWorkspace(options) {
   chrome.tabs?.onUpdated?.addListener?.((tabId, changeInfo) => {
     if (changeInfo && ['status', 'url', 'pinned', 'audible', 'discarded', 'groupId'].some((key) => key in changeInfo)) scheduleOpenRefresh();
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) queryOpenTabsAndSweep().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    queryOpenTabsAndSweep().catch(() => {});
+    refreshFileAccess().catch(() => {});
+    consumePopupIntent();
+  });
   const stacksReady = stacksInitialized();
   const loading = preloadWorkspace();
   const initialOpenQuery = queryOpenTabs();
@@ -3423,6 +3613,7 @@ export function initWorkspace(options) {
       return { count, mb: estimateSavedMb(count) };
     },
     organizeFromGesture: () => organizeOpenTabs(),
+    organizeCurrentWindow: () => organizeOpenTabs({ reclaim: false, allWindows: false, excludeStore: true }),
     refreshFromStorage: reloadStacksAndRender,
     topSearchTarget: (query, { open = false } = {}) => {
       const target = topSearchTarget(stacks(), query);

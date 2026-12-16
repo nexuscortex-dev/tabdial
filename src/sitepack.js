@@ -30,6 +30,27 @@ export function normalizePackLocale(lang) {
 const nameOf = (site, lang) => site.names?.[lang] || site.name;
 const iconOf = (site) => `sites/icons/${site.key}.webp`;
 
+const STARTER_SITES = {
+  global: ['google', 'youtube', 'github', 'reddit', 'wikipedia', 'gmail', 'amazon', 'chatgpt'],
+  zh_CN: ['baidu', 'bilibili', 'zhihu', 'deepseek', 'github', 'taobao', 'douban', 'wechat'],
+  zh_TW: ['google', 'youtube', 'dcard', 'shopee', 'github', 'wikipedia', 'gmail', 'chatgpt'],
+  ja: ['yahoojp', 'youtube', 'x', 'amazon', 'qiita', 'nhk', 'line', 'chatgpt'],
+  ko: ['naver', 'youtube', 'kakao', 'coupang', 'github', 'google', 'wikipedia', 'chatgpt'],
+  de: ['google', 'youtube', 'spiegel', 'amazon', 'github', 'wikipedia', 'gmail', 'chatgpt'],
+  fr: ['google', 'youtube', 'lemonde', 'amazon', 'github', 'wikipedia', 'gmail', 'chatgpt'],
+  ru: ['yandex', 'youtube', 'vk', 'habr', 'telegram', 'github', 'wikipedia', 'chatgpt'],
+  pt_BR: ['google', 'youtube', 'globo', 'mercadolivre', 'github', 'wikipedia', 'gmail', 'chatgpt'],
+};
+
+// The first-run quick picks: eight common sites whose high-resolution icons are already bundled offline.
+export function starterSites(lang) {
+  const packLang = normalizePackLocale(lang);
+  return (STARTER_SITES[packLang] || STARTER_SITES.global).flatMap((key) => {
+    const site = byKey.get(key);
+    return site ? [{ key: site.key, name: nameOf(site, packLang), url: site.url, icon: iconOf(site) }] : [];
+  });
+}
+
 /**
  * The packed entry for a URL, or null when the site is not in the pack.
  * @param {string} url

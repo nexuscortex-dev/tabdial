@@ -54,6 +54,9 @@
   "welcomeText": {
     "message": "まずはよく見るサイトや好きなサイトを追加しましょう。ほかのスピードダイヤルからサイトを引き継ぐこともできます。"
   },
+  "starterBrowseSites": {
+    "message": "定番サイトから選ぶ"
+  },
   "emptyGroupTitle": {
     "message": "このグループは空です"
   },
@@ -1290,66 +1293,20 @@
   "tookOutOfFolder": {
     "message": "$1 を「$2」から出しました。"
   },
-  "installedTitle": {
-    "message": "Tabdial をインストールしました"
-  },
-  "installedText": {
-    "message": "これからは新しいタブに Tabdial が表示されます（$1 で開けます）。ホームページはそのままです。"
-  },
-  "installedAskTitle": {
-    "message": "ブラウザから元に戻すか確認されたら"
-  },
-  "chromeAskTitle": {
-    "message": "Google に戻しますか？",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "そのままにする",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "元に戻す",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "変更を維持する",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "設定の復元",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "変更を維持",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。「$2」を選ぶと Tabdial がオフになります。",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "最初に新しいタブを開くと、このページを残すかどうかブラウザから確認されます。「$1」をクリックしてください。",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Edge が Tabdial を無効にしたと表示されたら、「$1」をクリックしてください。",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "オンにする",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "こちらをクリック",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Tabdial がオフになります",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "よく見るサイトから始めましょう。最初の新しいタブですぐに使えます。",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "ブラウザの上部に確認が表示されたら、「$1」をクリックして Tabdial を新しいタブのままにします。"
   },
   "mostVisitedDenied": {
     "message": "追加されませんでした。よく見るサイトを読み取るには許可が必要です。",
@@ -1358,9 +1315,6 @@
   "mostVisitedNone": {
     "message": "このブラウザにはまだよく見るサイトがありません。",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "新しいタブを開く"
   },
   "installedPrivateTitle": {
     "message": "プライベートウィンドウ"
@@ -1497,9 +1451,6 @@
   },
   "rateSendFeedback": {
     "message": "フィードバックを送る"
-  },
-  "welcomeTryWeather": {
-    "message": "天気をオンにする"
   },
   "catWork": {
     "message": "仕事",
@@ -2714,5 +2665,23 @@
   },
   "permManageBriefAccess": {
     "message": "権限センターで要約権限を管理"
+  },
+  "localFileLabel": {
+    "message": "ローカルファイル"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 件のローカルファイルタブを収納するには、拡張機能の設定で「ファイルの URL へのアクセスを許可する」を有効にしてください。"
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 件のローカルファイルタブはそのまま残しました（Firefox では拡張機能からローカルファイルを再度開けません）。"
+  },
+  "fileTabsOpenSettings": {
+    "message": "設定を開く"
+  },
+  "fileTabAccessRequired": {
+    "message": "ローカルファイルを開くには、拡張機能の設定で「ファイルの URL へのアクセスを許可する」を有効にしてください。"
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox ではローカルファイルを直接開けないため、パスをコピーしました。"
   }
 }

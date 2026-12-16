@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Start med de websteder, du besøger mest, tilføj dine egne, eller tag dine websteder med fra et andet hurtigopkald."
   },
+  "starterBrowseSites": {
+    "message": "Gennemse populære sider"
+  },
   "emptyGroupTitle": {
     "message": "Gruppen er tom"
   },
@@ -1221,66 +1224,20 @@
   "tookOutOfFolder": {
     "message": "Tog $1 ud af \"$2\"."
   },
-  "installedTitle": {
-    "message": "Tabdial er installeret"
-  },
-  "installedText": {
-    "message": "Tabdial er nu din nye fane: tryk på $1 for at åbne en. Din startside forbliver, som den er."
-  },
-  "installedAskTitle": {
-    "message": "Hvis browseren spørger, om du vil skifte tilbage"
-  },
-  "chromeAskTitle": {
-    "message": "Vil du skifte tilbage til Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Behold den",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Skift tilbage",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Behold ændringer",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Gendan indstillinger",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Behold ændringen",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Når du åbner din første nye fane, spørger browseren, om du vil beholde denne side. Klik på “$1”. “$2” slår Tabdial fra.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Når du åbner din første nye fane, spørger browseren, om du vil beholde denne side. Klik på “$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Hvis Edge siger, at det har slået Tabdial fra, skal du klikke på “$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Slå til",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Klik på denne",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Slår Tabdial fra",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Start med de websteder, du besøger mest, så de allerede venter på din første nye fane.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Når browseren spørger foroven, skal du klikke på \"$1\" for at beholde Tabdial som ny fane."
   },
   "mostVisitedDenied": {
     "message": "Intet blev tilføjet: Tabdial skal have din tilladelse for at læse dine mest besøgte websteder.",
@@ -1289,9 +1246,6 @@
   "mostVisitedNone": {
     "message": "Din browser har ingen mest besøgte websteder endnu.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Åbn en ny fane"
   },
   "installedPrivateTitle": {
     "message": "Private vinduer"
@@ -1428,9 +1382,6 @@
   },
   "rateSendFeedback": {
     "message": "Send feedback"
-  },
-  "welcomeTryWeather": {
-    "message": "Tænd for vejret"
   },
   "catWork": {
     "message": "Arbejde",
@@ -2645,5 +2596,23 @@
   },
   "permManageBriefAccess": {
     "message": "Administrer tilladelser til opsummeringer"
+  },
+  "localFileLabel": {
+    "message": "Lokal fil"
+  },
+  "fileTabsSkippedHint": {
+    "message": "$1 faner med lokale filer kræver \"Tillad adgang til filwebadresser\" i udvidelsesindstillingerne."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 faner med lokale filer forblev åbne — Firefox blokerer udvidelser fra at genåbne lokale filer."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Åbn indstillinger"
+  },
+  "fileTabAccessRequired": {
+    "message": "Slå \"Tillad adgang til filwebadresser\" til i udvidelsesindstillingerne for at åbne lokale filer."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blokerer direkte åbning af lokale filer — sti kopieret."
   }
 }

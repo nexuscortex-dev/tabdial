@@ -44,6 +44,9 @@
   "welcomeText": {
     "message": "Zacznij od najczęściej odwiedzanych stron, dodaj własne albo przenieś strony z innego szybkiego wybierania."
   },
+  "starterBrowseSites": {
+    "message": "Przeglądaj popularne strony"
+  },
   "emptyGroupTitle": {
     "message": "Ta grupa jest pusta"
   },
@@ -1248,66 +1251,20 @@
   "tookOutOfFolder": {
     "message": "Wyjęto z „$2”: $1."
   },
-  "installedTitle": {
-    "message": "Tabdial jest zainstalowany"
-  },
-  "installedText": {
-    "message": "Tabdial jest teraz Twoją nową kartą: naciśnij $1, aby ją otworzyć. Strona startowa pozostaje bez zmian."
-  },
-  "installedAskTitle": {
-    "message": "Jeśli przeglądarka zapyta o przywrócenie"
-  },
-  "chromeAskTitle": {
-    "message": "Zmienić z powrotem na Google?",
-    "description": "Chrome's own dialog title. Translate with Chrome's own words exactly."
-  },
   "chromeKeepBtn": {
     "message": "Zachowaj",
     "description": "Chrome's own button that keeps the extension's page. Translate with Chrome's own words exactly."
-  },
-  "chromeRevertBtn": {
-    "message": "Cofnij zmiany",
-    "description": "Chrome's own default button, which turns the extension off. Translate with Chrome's own words exactly."
   },
   "edgeKeepBtn": {
     "message": "Zachowaj zmiany",
     "description": "Edge's own button that keeps the extension's page. Translate with Edge's own words exactly."
   },
-  "edgeRevertBtn": {
-    "message": "Przywróć ustawienia",
-    "description": "Edge's own button that restores the previous new tab setting. Translate with Edge's own words exactly."
-  },
   "firefoxKeepBtn": {
     "message": "Używaj nowej",
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
-  "askText": {
-    "message": "Gdy otworzysz pierwszą nową kartę, przeglądarka zapyta, czy zachować tę stronę. Kliknij „$1”. Przycisk „$2” wyłącza Tabdial.",
-    "description": "$1 and $2 are the browser's own button names: $1 keeps Tabdial, $2 turns it off."
-  },
-  "askTextKeepOnly": {
-    "message": "Gdy otworzysz pierwszą nową kartę, przeglądarka zapyta, czy zachować tę stronę. Kliknij „$1”.",
-    "description": "$1 is the browser's own button name that keeps Tabdial; used when the browser's other button does not turn Tabdial off."
-  },
-  "askEdgeTurnedOff": {
-    "message": "Jeśli Edge wyświetli komunikat, że wyłączył Tabdial, kliknij „$1”.",
-    "description": "$1 is Edge's own button name for turning Tabdial back on."
-  },
-  "edgeTurnOnBtn": {
-    "message": "Włącz",
-    "description": "Edge's own button that turns an extension back on. Translate with Edge's own words exactly."
-  },
-  "askKeepThis": {
-    "message": "Kliknij tutaj",
-    "description": "Note in the Chrome dialog picture, pointing at the button to click."
-  },
-  "askTurnsOff": {
-    "message": "Wyłącza Tabdial",
-    "description": "Small note in the Chrome dialog picture under the button that turns Tabdial off."
-  },
-  "welcomeFillText": {
-    "message": "Zacznij od najczęściej odwiedzanych stron, aby czekały na Ciebie już na pierwszej nowej karcie.",
-    "description": "On the install page, before the note about the browser's question."
+  "keepTipText": {
+    "message": "Gdy przeglądarka zapyta u góry, kliknij „$1”, aby zachować Tabdial jako nową kartę."
   },
   "mostVisitedDenied": {
     "message": "Nic nie dodano: Tabdial potrzebuje Twojej zgody, aby odczytać najczęściej odwiedzane strony.",
@@ -1316,9 +1273,6 @@
   "mostVisitedNone": {
     "message": "Twoja przeglądarka nie ma jeszcze żadnych najczęściej odwiedzanych stron.",
     "description": "On the install page when the browser has no most visited sites to add."
-  },
-  "openNewTab": {
-    "message": "Otwórz nową kartę"
   },
   "installedPrivateTitle": {
     "message": "Okna prywatne"
@@ -1455,9 +1409,6 @@
   },
   "rateSendFeedback": {
     "message": "Wyślij opinię"
-  },
-  "welcomeTryWeather": {
-    "message": "Włącz pogodę"
   },
   "catWork": {
     "message": "Praca",
@@ -2672,5 +2623,23 @@
   },
   "permManageBriefAccess": {
     "message": "Zarządzaj uprawnieniami podsumowań"
+  },
+  "localFileLabel": {
+    "message": "Plik lokalny"
+  },
+  "fileTabsSkippedHint": {
+    "message": "Dla $1 kart z plikami lokalnymi włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach rozszerzenia."
+  },
+  "fileTabsSkippedFirefox": {
+    "message": "$1 kart z plikami lokalnymi pozostało otwartych — Firefox blokuje rozszerzeniom ponowne otwieranie plików lokalnych."
+  },
+  "fileTabsOpenSettings": {
+    "message": "Otwórz ustawienia"
+  },
+  "fileTabAccessRequired": {
+    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach rozszerzenia, aby otwierać pliki lokalne."
+  },
+  "fileTabCopiedFirefox": {
+    "message": "Firefox blokuje bezpośrednie otwieranie plików lokalnych — skopiowano ścieżkę."
   }
 }
