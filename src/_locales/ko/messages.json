@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Tabdial이 현재 가진 모든 브라우저 권한을 실시간으로 확인하고 관리합니다. 탭 관리는 로컬에서만 동작하며 웹페이지 읽기는 기본 꺼짐입니다."
   },
-  "permGroupCore": {
-    "message": "기본 내장 (로컬 전용)"
-  },
   "permCoreTabsTitle": {
     "message": "열린 탭, 탭 그룹 및 최근 닫은 창"
   },
   "permCoreTabsDesc": {
     "message": "워크스페이스 정리, 다중 창 전환, 메모리 절약 표시, 로컬 자동 스냅샷, 창 복원에 사용되며 외부로 전송되지 않습니다."
   },
-  "permIncludedBadge": {
-    "message": "로컬 전용"
+  "tabsAllow": {
+    "message": "이 브라우저에 열려 있는 탭과 최근에 닫은 탭을 여기에서 보고 전환하거나 사이트로 추가할 수 있습니다. Tabdial은 이 컴퓨터에서만 읽으며 어디에도 보내지 않습니다."
+  },
+  "tabsOff": {
+    "message": "탭 읽기 중지"
+  },
+  "tabsSessionAllowHint": {
+    "message": "허용하면 여기서 탭 세션을 저장하고 한 번에 다시 열 수도 있습니다."
+  },
+  "permTabsAskNote": {
+    "message": "이어서 브라우저가 권한을 요청합니다. Tabdial은 열린 탭과 최근에 닫은 탭을 보고 정리하는 데만 사용하며, 이 컴퓨터에서만 처리하고 어디에도 보내지 않습니다.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "선택 기능"

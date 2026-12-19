@@ -4,6 +4,7 @@
 import { dialsOf, urlKey } from './merge.js';
 import { buildSearchUrl } from './search.js';
 import { isArchivedStack, loadStacks } from './stacks.js';
+import { hasCoreTabs } from './permissions-center.js';
 
 // zoxide's frecency: the visits, weighted by how long ago the last one was.
 export function frecency(visits, lastVisit, now) {
@@ -61,7 +62,7 @@ export function matching(list, text) {
 export async function jumpList(state) {
   const [allowed, tabsAllowed, { stacks }] = await Promise.all([
     chrome.permissions.contains({ permissions: ['history'] }),
-    chrome.permissions.contains({ permissions: ['tabs'] }),
+    hasCoreTabs(),
     loadStacks().catch(() => ({ stacks: [] })),
   ]);
   // ponytail: the newest 5000 pages only; raise it if old favorites go missing. startTime: the default is the last day.

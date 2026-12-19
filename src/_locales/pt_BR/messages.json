@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "Tudo o que o Tabdial pode acessar em tempo real. As ferramentas de abas ficam locais; a leitura de páginas vem desativada."
   },
-  "permGroupCore": {
-    "message": "Integrado (apenas local)"
-  },
   "permCoreTabsTitle": {
     "message": "Abas abertas, grupos e fechadas recentemente"
   },
   "permCoreTabsDesc": {
     "message": "Alimenta o espaço de trabalho, organização multi-janela, snapshots locais e restauração. Nunca sai do navegador."
   },
-  "permIncludedBadge": {
-    "message": "Apenas local"
+  "tabsAllow": {
+    "message": "Veja as abas abertas neste navegador e as fechadas recentemente, para mudar para uma ou adicioná-la como atalho. O Tabdial as lê apenas neste computador; elas não são enviadas a lugar nenhum."
+  },
+  "tabsOff": {
+    "message": "Parar de ler abas"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Depois de permitir, você também pode salvar e reabrir sessões de abas aqui."
+  },
+  "permTabsAskNote": {
+    "message": "Em seguida o navegador vai pedir permissão. O Tabdial a usa só para ver e organizar as abas abertas e fechadas recentemente, apenas neste computador, e não as envia para lugar nenhum.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Recursos opcionais"

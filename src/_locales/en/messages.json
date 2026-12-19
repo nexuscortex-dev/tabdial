@@ -2870,17 +2870,26 @@
   "permissionsIntro": {
     "message": "Everything Tabdial can access, live from your browser. Core tab tools stay local; website reading stays off by default."
   },
-  "permGroupCore": {
-    "message": "Built-in (local only)"
-  },
   "permCoreTabsTitle": {
     "message": "Open tabs, tab groups & recently closed"
   },
   "permCoreTabsDesc": {
     "message": "Powers Living Workspace, multi-window organize, toolbar memory count, local snapshots and window restore. Never leaves your browser."
   },
-  "permIncludedBadge": {
-    "message": "Local only"
+  "tabsAllow": {
+    "message": "See the tabs open in this browser and the ones closed recently, to switch to one or add it as a dial. Tabdial reads them only on this computer; they are never sent anywhere.",
+    "description": "Drawer, before the user allows reading tabs (the browser then asks too)."
+  },
+  "tabsOff": {
+    "message": "Stop reading tabs",
+    "description": "Button that revokes the tabs and sessions permissions."
+  },
+  "tabsSessionAllowHint": {
+    "message": "Once allowed, you can also save and reopen tab sessions here."
+  },
+  "permTabsAskNote": {
+    "message": "Your browser will ask for permission next. Tabdial uses it only to see and organize your open and recently closed tabs, on this computer only, and sends them nowhere.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optional features"

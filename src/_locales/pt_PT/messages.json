@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Tudo a que o Tabdial tem acesso em tempo real. As ferramentas de separadores ficam locais; a leitura de páginas está desativada por predefinição."
   },
-  "permGroupCore": {
-    "message": "Integrado (apenas local)"
-  },
   "permCoreTabsTitle": {
     "message": "Separadores abertos, grupos e fechados recentemente"
   },
   "permCoreTabsDesc": {
     "message": "Alimenta o espaço de trabalho, várias janelas, instantâneos locais e restauro. Nunca sai do navegador."
   },
-  "permIncludedBadge": {
-    "message": "Apenas local"
+  "tabsAllow": {
+    "message": "Veja os separadores abertos neste navegador e os fechados recentemente, para mudar para um ou adicioná-lo como atalho. O Tabdial lê-os apenas neste computador; não são enviados para lado nenhum."
+  },
+  "tabsOff": {
+    "message": "Parar de ler separadores"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Depois de permitir, também pode guardar e reabrir sessões de separadores aqui."
+  },
+  "permTabsAskNote": {
+    "message": "Em seguida o navegador vai pedir autorização. O Tabdial usa-a apenas para ver e organizar os separadores abertos e fechados recentemente, só neste computador, e não os envia para lado nenhum.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funcionalidades opcionais"

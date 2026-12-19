@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Kaikki Tabdialin aktiiviset selaimen käyttöoikeudet reaaliajassa. Välilehtityökalut pysyvät paikallisina; sivujen luku on oletuksena pois päältä."
   },
-  "permGroupCore": {
-    "message": "Sisäänrakennettu (vain paikallinen)"
-  },
   "permCoreTabsTitle": {
     "message": "Avoimet välilehdet, ryhmät ja äskettäin suljetut"
   },
   "permCoreTabsDesc": {
     "message": "Mahdollistaa työtilan, useat ikkunat, paikalliset tilannekuvat ja palautuksen. Ei koskaan poistu selaimesta."
   },
-  "permIncludedBadge": {
-    "message": "Vain paikallinen"
+  "tabsAllow": {
+    "message": "Katso tässä selaimessa avoinna olevat ja äskettäin suljetut välilehdet, jotta voit siirtyä niihin tai lisätä ne sivustoiksi. Tabdial lukee niitä vain tällä tietokoneella; niitä ei lähetetä minnekään."
+  },
+  "tabsOff": {
+    "message": "Lopeta välilehtien lukeminen"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Luvan jälkeen voit myös tallentaa ja avata välilehti-istuntoja täällä."
+  },
+  "permTabsAskNote": {
+    "message": "Selain pyytää seuraavaksi lupaa. Tabdial käyttää sitä vain avoimien ja äskettäin suljettujen välilehtien näyttämiseen ja järjestämiseen vain tällä tietokoneella eikä lähetä niitä minnekään.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valinnaiset ominaisuudet"

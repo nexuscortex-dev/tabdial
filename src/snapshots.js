@@ -4,6 +4,7 @@
 // capture; this module builds, merges, stores and restores.
 import { normalizeUrl, urlKey } from './merge.js';
 import { uid } from './store.js';
+import { hasCoreTabs } from './permissions-center.js';
 
 export const SNAPSHOTS_KEY = 'tabdialSnapshots';
 export const MAX_SNAPSHOTS = 12;
@@ -124,10 +125,10 @@ export const clearSnapshots = () => queued(() => chrome.storage.local.remove(SNA
 
 // Snapshot the open tabs now. Does nothing (null) unless the user has already allowed reading tabs: this never asks.
 export async function captureCurrentSnapshot({ reason = 'auto', now } = {}) {
-  if (!(await chrome.permissions?.contains?.({ permissions: ['tabs'] }))) return null;
+  if (!await hasCoreTabs()) return null;
   const tabs = await chrome.tabs.query({});
   let tabGroups = {};
-  if (chrome.tabGroups?.query && await chrome.permissions.contains({ permissions: ['tabGroups'] })) {
+  if (chrome.tabGroups?.query && await chrome.permissions.contains({ permissions: ['tabGroups'] }).catch(() => false)) {
     tabGroups = Object.fromEntries((await chrome.tabGroups.query({}).catch(() => [])).map((group) => [group.id, group]));
   }
   const snapshot = buildSnapshot(tabs, { tabGroups, reason, now });

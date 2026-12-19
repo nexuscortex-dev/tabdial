@@ -36,7 +36,7 @@ import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from 
 import { loadStacks, saveStacks, upsertStacks, cachedStacks } from './stacks.js';
 import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, hasFreshPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, feedbackPageUrl } from './rating.js';
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
-import { BRIEF_KEEP_PERMISSIONS, summarizeGrantedPermissions } from './permissions-center.js';
+import { BRIEF_KEEP_PERMISSIONS, CORE_TAB_PERMISSIONS, hasCoreTabs, requestCoreTabs, summarizeGrantedPermissions } from './permissions-center.js';
 import { groupTabsByWindow, openTabSections, closedWindowRow, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin } from './newtab-logic.js';
 import { browserOf, platformOf, keepButtonKey, keepTipPlacement, resolveKeepConfirm, FIRST_RUN_ORGANIZE_MIN, firstRunOrganizableTabs } from './onboarding.js';
 
@@ -1609,8 +1609,13 @@ function starterGrid(primary) {
   return grid;
 }
 
+// Shown only while tabs may be read: without the grant nothing is counted and nothing is offered in its place.
 async function refreshStarterOrganize(button) {
   if (!chrome.tabs?.query) return;
+  if (!await hasCoreTabs()) {
+    button.hidden = true;
+    return;
+  }
   try {
     const current = chrome.tabs.getCurrent ? await chrome.tabs.getCurrent() : null;
     const tabs = await chrome.tabs.query({ currentWindow: true });
@@ -2121,7 +2126,7 @@ async function openSearchExtra(result) {
 async function fillSearchExtra(text, ask) {
   try {
     const allowed = async (permission) => chrome.permissions.contains({ permissions: [permission] }).catch(() => false);
-    const [tabsOn, bookmarksOn, historyOn] = await Promise.all(['tabs', 'bookmarks', 'history'].map(allowed));
+    const [tabsOn, bookmarksOn, historyOn] = await Promise.all([hasCoreTabs(), allowed('bookmarks'), allowed('history')]);
     const stacks = cachedStacks(); // task cards are kept on this computer: they need no permission
     if (!tabsOn && !bookmarksOn && !historyOn && !stacks.length) {
       if (ask === extraAsk) hideSearchExtra();
@@ -2916,7 +2921,7 @@ function hintTitle(url) {
   hintTimer = setTimeout(async () => {
     const opening = dialOpenings;
     const allowed = (permission) => chrome.permissions.contains({ permissions: [permission] }).catch(() => false);
-    const [tabsOn, bookmarksOn, historyOn] = await Promise.all(['tabs', 'bookmarks', 'history'].map(allowed));
+    const [tabsOn, bookmarksOn, historyOn] = await Promise.all([hasCoreTabs(), allowed('bookmarks'), allowed('history')]);
     const [tabs, tree, history] = await Promise.all([
       tabsOn ? chrome.tabs.query({}).catch(() => []) : [],
       bookmarksOn ? chrome.bookmarks.getTree().catch(() => []) : [],
@@ -3209,7 +3214,8 @@ const LISTS = {
   bookmarks: { permissions: ['bookmarks'], allow: 'bookmarksAllow', off: 'bookmarksOff' },
   history: { permissions: ['history'], allow: 'historyAllow', off: 'historyOff' },
   extensions: { permissions: ['management'], allow: 'extensionsAllow', off: 'extensionsOff' },
-}; // the Tabs tab has none: tabs, sessions and tabGroups are required permissions, always allowed
+  tabs: { permissions: CORE_TAB_PERMISSIONS, allow: 'tabsAllow', off: 'tabsOff' }, // asked and given back as one (requestCoreTabs)
+};
 const drawerTab = () => drawer.querySelector('[name=drawer-tab]:checked').value;
 
 $('#open-drawer').addEventListener('click', () => { drawer.showModal(); showDrawer(); });
@@ -3229,12 +3235,13 @@ async function showDrawer() {
   const tab = drawerTab();
   const query = searchedFor(tab);
   const list = LISTS[tab];
-  const allowed = !list || await chrome.permissions.contains({ permissions: list.permissions });
+  const allowed = tab === 'tabs' ? await hasCoreTabs() : await chrome.permissions.contains({ permissions: list.permissions }).catch(() => false);
   $('#drawer-allow').hidden = allowed;
   $('#drawer-search').hidden = !allowed || tab === 'extensions'; // a short list; the box says bookmarks and history
-  $('#drawer-allow-text').textContent = list ? t(list.allow) : '';
-  $('#drawer-off').hidden = !list || !allowed;
-  $('#drawer-off').textContent = list ? t(list.off) : '';
+  $('#drawer-allow-text').textContent = t(list.allow);
+  $('#drawer-tabs-session-hint').hidden = tab !== 'tabs';
+  $('#drawer-off').hidden = !allowed;
+  $('#drawer-off').textContent = t(list.off);
   $('#sessions-box').hidden = !(tab === 'tabs' && allowed);
   if (!$('#sessions-box').hidden) renderSavedSessions();
   const items = !allowed ? [] : tab === 'bookmarks' ? await bookmarkList(query)
@@ -3248,13 +3255,15 @@ async function showDrawer() {
 }
 
 $('#drawer-allow-button').addEventListener('click', async () => {
-  const list = LISTS[drawerTab()];
-  if (list && await chrome.permissions.request({ permissions: list.permissions })) { showDrawer(); renderPermissionsCenter(); } // first: it needs this click
+  const tab = drawerTab();
+  const asked = tab === 'tabs' ? requestCoreTabs() : chrome.permissions.request({ permissions: LISTS[tab].permissions }).catch(() => false); // first: it needs this click
+  if (!await asked) return;
+  showDrawer();
+  renderPermissionsCenter();
 });
 $('#drawer-off').addEventListener('click', async () => {
   const tab = drawerTab();
-  if (!LISTS[tab]) return;
-  await chrome.permissions.remove({ permissions: LISTS[tab].permissions });
+  await chrome.permissions.remove({ permissions: LISTS[tab].permissions }).catch(() => false);
   renderPermissionsCenter();
   if (tab === 'history') await chrome.storage.local.set({ historyDeclined: true }); // as Jump's checkbox does
   showDrawer();
@@ -4958,7 +4967,9 @@ async function renderPermissionsCenter() {
     copy.append(permEl('strong', '', t(item.titleKey)), permEl('p', 'hint', t(item.descKey)));
     const toggle = permSwitch(item.granted, t(item.titleKey));
     toggle.addEventListener('click', () => {
-      const asked = chrome.permissions[item.granted ? 'remove' : 'request']({ permissions: item.permissions }).catch(() => false); // first: it needs this click
+      const asked = item.granted ? chrome.permissions.remove({ permissions: item.permissions }).catch(() => false)
+        : item.id === 'tabs' ? requestCoreTabs() // tabs, sessions and tabGroups in one prompt
+          : chrome.permissions.request({ permissions: item.permissions }).catch(() => false); // first: it needs this click
       asked.then(async () => {
         if (item.id === 'history') {
           const on = await chrome.permissions.contains({ permissions: item.permissions }).catch(() => false);
@@ -4997,7 +5008,14 @@ $('#perm-brief-keep').addEventListener('click', (e) => {
   if (on) chrome.permissions.remove(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => { mendWebDav(); renderPermissionsCenter(); });
   else chrome.permissions.request(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => renderPermissionsCenter());
 });
-for (const event of ['onAdded', 'onRemoved']) chrome.permissions?.[event]?.addListener(() => { if (settingsDialog.open) renderPermissionsCenter(); });
+// A grant given or taken back anywhere (this page, another new tab, the popup, the browser's own page): this page follows
+// without a reload. The desk, its capsule and the starter button follow through workspace.js's own listener.
+for (const event of ['onAdded', 'onRemoved']) {
+  chrome.permissions?.[event]?.addListener(() => {
+    if (settingsDialog.open) renderPermissionsCenter();
+    if (drawer.open) showDrawer();
+  });
+}
 
 async function showSyncStatus() {
   const { syncError, syncFull } = await chrome.storage.local.get(['syncError', 'syncFull']);

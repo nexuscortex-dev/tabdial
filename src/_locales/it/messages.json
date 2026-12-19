@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "Tutto ciò a cui Tabdial accede in tempo reale. La gestione schede resta locale; la lettura delle pagine è disattivata per impostazione predefinita."
   },
-  "permGroupCore": {
-    "message": "Integrato (solo locale)"
-  },
   "permCoreTabsTitle": {
     "message": "Schede aperte, gruppi e chiuse di recente"
   },
   "permCoreTabsDesc": {
     "message": "Alimenta spazio di lavoro, finestre multiple, istantanee locali e ripristino. Non lascia mai il browser."
   },
-  "permIncludedBadge": {
-    "message": "Solo locale"
+  "tabsAllow": {
+    "message": "Vedi le schede aperte in questo browser e quelle chiuse di recente, per passarci o aggiungerle come scorciatoie. Tabdial le legge solo su questo computer; non vengono inviate da nessuna parte."
+  },
+  "tabsOff": {
+    "message": "Smetti di leggere le schede"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Dopo l’autorizzazione, puoi anche salvare e riaprire sessioni di schede qui."
+  },
+  "permTabsAskNote": {
+    "message": "Il browser ti chiederà ora l’autorizzazione. Tabdial la usa solo per vedere e riordinare le schede aperte e chiuse di recente, solo su questo computer, e non le invia da nessuna parte.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funzioni facoltative"

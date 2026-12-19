@@ -3,7 +3,8 @@ import { readOnly } from './team.js';
 import { dialsOf, sameUrl } from './merge.js';
 import { t, uiLanguage, direction } from './i18n.js';
 import { loadStacks, detectFileSchemeAccess } from './stacks.js';
-import { summarizePopupWorkspace, launchWorkspaceIntent } from './popup-workspace.js';
+import { summarizePopupWorkspace, launchWorkspaceIntent, markOrganizeAfterGrant, takeOrganizeAfterGrant } from './popup-workspace.js';
+import { hasCoreTabs, requestCoreTabs } from './permissions-center.js';
 
 // Toolbar button: a small form for the page's title, group, folder and thumbnail. The service worker does the adding
 // (background.js), then this popup says so for a moment before closing. On a page a dial can't point to, it says so
@@ -112,15 +113,16 @@ async function saveTab() {
   setTimeout(() => window.close(), 1200);
 }
 
-// The Living Workspace shortcut on top. It only reads the `tabs` permission (a popup can't ask for it: the browser closes
-// the popup first) and never blocks the form below: any failure leaves the card out.
+// The Living Workspace shortcut on top. It never blocks the form below (which needs only activeTab): any failure leaves the
+// card out. Without the tabs grant it counts nothing and shows only its setup button, which asks for reading tabs (one
+// prompt for tabs, sessions and tabGroups, started inside the click) and then organizes this window.
 const wsCard = $('#ws-card');
 const wsDivider = $('#ws-divider');
 const show = (sel, on = true) => { $(sel).hidden = !on; };
 
 async function initWorkspaceCard() {
   const fileAccessProbe = detectFileSchemeAccess().catch(() => ({ allowed: false, isFirefox: false }));
-  const hasTabs = Boolean(chrome.tabs?.query) && (chrome.permissions?.contains ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true) : true);
+  const hasTabs = Boolean(chrome.tabs?.query) && await hasCoreTabs();
   const [allTabs, { stacks }] = hasTabs
     ? await Promise.all([chrome.tabs.query({}).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
     : [[], { stacks: [] }];
@@ -185,7 +187,18 @@ async function initWorkspaceCard() {
   wire('#ws-organize-reclaim', 'organize_reclaim');
   wire('#ws-organize', 'organize');
   wire('#ws-brief', 'brief');
-  wire('#ws-setup', 'organize', false);
+  $('#ws-setup').addEventListener('click', () => {
+    const asked = requestCoreTabs(); // first: within the click, before any await
+    markOrganizeAfterGrant(windowId); // the prompt usually closes this popup: the background then organizes on the grant
+    const buttons = wsCard.querySelectorAll('button');
+    for (const button of buttons) button.disabled = true;
+    // The background alone organizes (on permissions.onAdded), so a popup that survives the prompt never does it twice.
+    asked.then((granted) => {
+      if (granted) return window.close();
+      takeOrganizeAfterGrant(); // refused: drop the mark, so a later grant from elsewhere organizes nothing
+      for (const button of buttons) button.disabled = false; // stay, ask nothing more on its own
+    }).catch(() => {});
+  });
   wire('#ws-open', 'open', false);
   wsCard.hidden = false;
   wsDivider.hidden = false;

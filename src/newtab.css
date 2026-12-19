@@ -896,10 +896,6 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .perm-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 36px; }
 .perm-copy { display: grid; gap: 2px; flex: 1; min-inline-size: 0; }
 .perm-copy strong { font-size: 13px; font-weight: 600; color: var(--ink); }
-.perm-badge {
-  flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
-  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
-}
 .perm-switch {
   all: unset; box-sizing: border-box; position: relative; flex: none; inline-size: 36px; block-size: 20px; border-radius: 999px;
   background: color-mix(in srgb, var(--ink-3) 45%, transparent); cursor: pointer;

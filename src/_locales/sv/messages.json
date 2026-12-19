@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Allt Tabdial har åtkomst till i realtid i din webbläsare. Flikverktyg stannar lokalt; sidläsning är avstängd som standard."
   },
-  "permGroupCore": {
-    "message": "Inbyggt (endast lokalt)"
-  },
   "permCoreTabsTitle": {
     "message": "Öppna flikar, flikgrupper och nyligen stängda"
   },
   "permCoreTabsDesc": {
     "message": "Driver arbetsyta, flera fönster, lokala ögonblicksbilder och återställning. Lämnar aldrig webbläsaren."
   },
-  "permIncludedBadge": {
-    "message": "Endast lokalt"
+  "tabsAllow": {
+    "message": "Se flikarna som är öppna i den här webbläsaren och de som stängdes nyligen, för att växla till en eller lägga till den som webbplats. Tabdial läser dem bara på den här datorn; de skickas ingenstans."
+  },
+  "tabsOff": {
+    "message": "Sluta läsa flikar"
+  },
+  "tabsSessionAllowHint": {
+    "message": "När du tillåter kan du även spara och öppna fliksessioner här."
+  },
+  "permTabsAskNote": {
+    "message": "Webbläsaren ber nu om behörighet. Tabdial använder den bara för att se och ordna öppna och nyligen stängda flikar, bara på den här datorn, och skickar dem ingenstans.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valfria funktioner"

@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "即時檢視並管理 Tabdial 目前擁有的全部瀏覽器權限。核心分頁管理僅在本機執行，網頁內容讀取預設關閉。"
   },
-  "permGroupCore": {
-    "message": "基礎內建（僅本機）"
-  },
   "permCoreTabsTitle": {
     "message": "開啟的分頁、分頁群組與最近關閉"
   },
   "permCoreTabsDesc": {
     "message": "用於活桌面整理、多視窗切換、工具列記憶體估算、本機自動快照與整窗還原，絕不上傳瀏覽紀錄。"
   },
-  "permIncludedBadge": {
-    "message": "僅本機"
+  "tabsAllow": {
+    "message": "在這裡查看瀏覽器中開啟和最近關閉的分頁，可以切換過去或新增為網站。Tabdial 只在這台電腦上讀取，不會傳送到任何地方。"
+  },
+  "tabsOff": {
+    "message": "停止讀取分頁"
+  },
+  "tabsSessionAllowHint": {
+    "message": "授權後，也可在這裡一鍵儲存與重開分頁工作階段。"
+  },
+  "permTabsAskNote": {
+    "message": "接下來瀏覽器會請你授權。Tabdial 只用它查看和整理開啟及最近關閉的分頁，只在這台電腦上處理，不會傳送到任何地方。",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "可選功能（按需開啟）"

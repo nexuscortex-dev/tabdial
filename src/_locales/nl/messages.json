@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Alles waartoe Tabdial live toegang heeft in je browser. Tabbladbeheer blijft lokaal; paginalezen staat standaard uit."
   },
-  "permGroupCore": {
-    "message": "Ingebouwd (alleen lokaal)"
-  },
   "permCoreTabsTitle": {
     "message": "Open tabbladen, tabgroepen & recent gesloten"
   },
   "permCoreTabsDesc": {
     "message": "Voor werkruimte, meerdere vensters, lokale momentopnamen en herstel. Verlaat nooit je browser."
   },
-  "permIncludedBadge": {
-    "message": "Alleen lokaal"
+  "tabsAllow": {
+    "message": "Bekijk de tabbladen die in deze browser open zijn en die onlangs zijn gesloten, om ernaar toe te gaan of ze als site toe te voegen. Tabdial leest ze alleen op deze computer; ze worden nergens heen gestuurd."
+  },
+  "tabsOff": {
+    "message": "Stoppen met tabbladen lezen"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Na toestemming kun je hier ook tabbladsessies opslaan en heropenen."
+  },
+  "permTabsAskNote": {
+    "message": "De browser vraagt je zo om toestemming. Tabdial gebruikt die alleen om open en onlangs gesloten tabbladen te zien en te ordenen, alleen op deze computer, en stuurt ze nergens heen.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optionele functies"

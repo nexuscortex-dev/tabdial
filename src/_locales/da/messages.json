@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Alt hvad Tabdial har adgang til i realtid i din browser. Faneværktøjer forbliver lokale; læsning af websider er slået fra som standard."
   },
-  "permGroupCore": {
-    "message": "Indbygget (kun lokalt)"
-  },
   "permCoreTabsTitle": {
     "message": "Åbne faner, fanegrupper og nyligt lukkede"
   },
   "permCoreTabsDesc": {
     "message": "Driver arbejdsområde, flere vinduer, lokale snapshots og gendannelse. Forlader aldrig browseren."
   },
-  "permIncludedBadge": {
-    "message": "Kun lokalt"
+  "tabsAllow": {
+    "message": "Se de faner, der er åbne i denne browser, og dem der er lukket for nylig, for at skifte til en eller tilføje den som websted. Tabdial læser dem kun på denne computer; de sendes ingen steder."
+  },
+  "tabsOff": {
+    "message": "Stop med at læse faner"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Når det er tilladt, kan du også gemme og genåbne fanesessioner her."
+  },
+  "permTabsAskNote": {
+    "message": "Browseren beder dig nu om tilladelse. Tabdial bruger den kun til at se og ordne åbne og nyligt lukkede faner, kun på denne computer, og sender dem ingen steder hen.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valgfrie funktioner"

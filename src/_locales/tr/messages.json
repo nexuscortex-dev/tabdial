@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Tabdial’ın tarayıcınızdan canlı olarak erişebildiği her şey. Sekme araçları yereldir; sayfa içeriği okuma varsayılan olarak kapalıdır."
   },
-  "permGroupCore": {
-    "message": "Yerleşik (yalnızca yerel)"
-  },
   "permCoreTabsTitle": {
     "message": "Açık sekmeler, sekme grupları ve son kapatılanlar"
   },
   "permCoreTabsDesc": {
     "message": "Çalışma alanı, çoklu pencere, yerel anlık görüntüler ve geri yükleme için kullanılır. Tarayıcınızdan asla çıkmaz."
   },
-  "permIncludedBadge": {
-    "message": "Yalnızca yerel"
+  "tabsAllow": {
+    "message": "Bu tarayıcıda açık olan ve son kapatılan sekmeleri görün; birine geçin veya site olarak ekleyin. Tabdial bunları yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
+  },
+  "tabsOff": {
+    "message": "Sekmeleri okumayı durdur"
+  },
+  "tabsSessionAllowHint": {
+    "message": "İzin verdikten sonra sekme oturumlarını da buradan kaydedip yeniden açabilirsiniz."
+  },
+  "permTabsAskNote": {
+    "message": "Tarayıcı şimdi izin isteyecek. Tabdial bunu yalnızca açık ve yakın zamanda kapatılan sekmeleri görmek ve düzenlemek için, yalnızca bu bilgisayarda kullanır ve hiçbir yere göndermez.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "İsteğe bağlı özellikler"

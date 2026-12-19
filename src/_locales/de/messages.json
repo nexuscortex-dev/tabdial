@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "Alle aktiven Browser-Berechtigungen von Tabdial auf einen Blick. Tab-Funktionen bleiben lokal; Website-Zugriff ist standardmäßig aus."
   },
-  "permGroupCore": {
-    "message": "Integriert (nur lokal)"
-  },
   "permCoreTabsTitle": {
     "message": "Offene Tabs, Tabgruppen & kürzlich geschlossen"
   },
   "permCoreTabsDesc": {
     "message": "Für Workspace, Fenster-Organisation, Speicher-Anzeige, lokale Schnappschüsse und Wiederherstellung. Verlässt nie den Browser."
   },
-  "permIncludedBadge": {
-    "message": "Nur lokal"
+  "tabsAllow": {
+    "message": "Zeigt die in diesem Browser geöffneten und zuletzt geschlossenen Tabs, um zu einem zu wechseln oder ihn als Kachel hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
+  },
+  "tabsOff": {
+    "message": "Tabs nicht mehr lesen"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Nach der Freigabe können Sie hier auch Tab-Sitzungen speichern und wieder öffnen."
+  },
+  "permTabsAskNote": {
+    "message": "Der Browser fragt Sie gleich nach der Berechtigung. Tabdial nutzt sie nur, um offene und kürzlich geschlossene Tabs zu sehen und zu ordnen, nur auf diesem Computer, und sendet sie nirgendwohin.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optionale Funktionen"

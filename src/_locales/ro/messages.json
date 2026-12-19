@@ -2573,17 +2573,24 @@
   "permissionsIntro": {
     "message": "Tot ce poate accesa Tabdial în timp real din browser. Gestionarea filelor rămâne locală; citirea paginilor web este oprită implicit."
   },
-  "permGroupCore": {
-    "message": "Integrat (doar local)"
-  },
   "permCoreTabsTitle": {
     "message": "File deschise, grupuri și închise recent"
   },
   "permCoreTabsDesc": {
     "message": "Pentru spațiul de lucru, ferestre multiple, instantanee locale și restaurare. Nu părăsește niciodată browserul."
   },
-  "permIncludedBadge": {
-    "message": "Doar local"
+  "tabsAllow": {
+    "message": "Vezi filele deschise în acest browser și cele închise recent, pentru a trece la una sau a o adăuga ca site. Tabdial le citește doar pe acest computer; nu sunt trimise nicăieri."
+  },
+  "tabsOff": {
+    "message": "Nu mai citi filele"
+  },
+  "tabsSessionAllowHint": {
+    "message": "După acordarea permisiunii, poți salva și redeschide sesiuni de file aici."
+  },
+  "permTabsAskNote": {
+    "message": "Browserul îți va cere acum permisiunea. Tabdial o folosește doar pentru a vedea și a organiza filele deschise și cele închise recent, doar pe acest computer, și nu le trimite nicăieri.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funcții opționale"

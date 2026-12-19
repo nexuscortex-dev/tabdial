@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Semua izin browser yang dimiliki Tabdial secara langsung. Pengelolaan tab tetap lokal; pembacaan halaman web mati secara default."
   },
-  "permGroupCore": {
-    "message": "Bawaan (hanya lokal)"
-  },
   "permCoreTabsTitle": {
     "message": "Tab terbuka, grup tab & baru ditutup"
   },
   "permCoreTabsDesc": {
     "message": "Untuk ruang kerja, multi-jendela, cuplikan lokal, dan pemulihan jendela. Tidak pernah keluar dari browser."
   },
-  "permIncludedBadge": {
-    "message": "Hanya lokal"
+  "tabsAllow": {
+    "message": "Lihat tab yang terbuka di browser ini dan yang baru saja ditutup, untuk beralih ke salah satunya atau menambahkannya sebagai situs. Tabdial membacanya hanya di komputer ini; tidak dikirim ke mana pun."
+  },
+  "tabsOff": {
+    "message": "Berhenti membaca tab"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Setelah diizinkan, Anda juga bisa menyimpan dan membuka ulang sesi tab di sini."
+  },
+  "permTabsAskNote": {
+    "message": "Selanjutnya, browser akan meminta izin. Tabdial hanya memakainya untuk melihat dan merapikan tab yang terbuka dan baru ditutup, hanya di komputer ini, dan tidak mengirimnya ke mana pun.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Fitur opsional"

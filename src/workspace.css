@@ -185,6 +185,7 @@ body[data-home-view="classic"] .live-tabs-bar {
 }
 .workspace-empty h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.04em; }
 .workspace-empty p { margin: 0 auto 18px; max-width: 46ch; color: var(--ws-muted); line-height: 1.55; }
+.workspace-empty .workspace-ask-note { margin-block-start: -8px; font-size: 13px; }
 .workspace-empty-pill {
   display: inline-flex;
   align-items: center;

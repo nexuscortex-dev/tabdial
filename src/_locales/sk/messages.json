@@ -2573,17 +2573,24 @@
   "permissionsIntro": {
     "message": "Prehľad všetkých aktívnych povolení Tabdial priamo z prehliadača. Správa kariet ostáva lokálna; čítanie stránok je predvolene vypnuté."
   },
-  "permGroupCore": {
-    "message": "Vstavané (len lokálne)"
-  },
   "permCoreTabsTitle": {
     "message": "Otvorené karty, skupiny a nedávno zatvorené"
   },
   "permCoreTabsDesc": {
     "message": "Pre pracovnú plochu, viac okien, lokálne snímky a obnovu okien. Nikdy neopúšťa prehliadač."
   },
-  "permIncludedBadge": {
-    "message": "Len lokálne"
+  "tabsAllow": {
+    "message": "Zobraziť karty otvorené v tomto prehliadači a nedávno zatvorené karty, aby ste na ne mohli prejsť alebo ich pridať ako weby. Tabdial ich číta len v tomto počítači; nikam sa neodosielajú."
+  },
+  "tabsOff": {
+    "message": "Prestať čítať karty"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Po povolení tu môžete aj ukladať a znova otvárať relácie kariet."
+  },
+  "permTabsAskNote": {
+    "message": "Prehliadač vás teraz požiada o povolenie. Tabdial ho používa len na zobrazenie a usporiadanie otvorených a nedávno zatvorených kariet, iba v tomto počítači, a nikam ich neposiela.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Voliteľné funkcie"

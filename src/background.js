@@ -14,6 +14,7 @@ import { WHATS_NEW_ID } from './whatsnew.js';
 import { fetchPageText } from './extract.js';
 import { captureCurrentSnapshot } from './snapshots.js';
 import { recordActiveDay } from './rating.js';
+import { launchWorkspaceIntent, takeOrganizeAfterGrant } from './popup-workspace.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
 // an empty folder behind, apart from the one a move is just about to fill.
@@ -358,3 +359,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
 
 // Unpacked builds only (store installs get an update_url): lets the e2e test drive the toolbar path.
 if (!chrome.runtime.getManifest().update_url) globalThis.addTab = addTab;
+
+// The popup's "organize" setup button asks for reading tabs; the browser closes the popup while its prompt is up, so the
+// grant is followed here: the mark the popup left (if fresh, and not already taken by a popup that survived) organizes
+// that window in the new tab page, exactly as the popup would have.
+chrome.permissions?.onAdded?.addListener(async (added) => {
+  if (!added?.permissions?.includes('tabs')) return;
+  const mark = await takeOrganizeAfterGrant();
+  if (mark) launchWorkspaceIntent('organize', { windowId: mark.windowId, allWindows: false }).catch(() => {});
+});

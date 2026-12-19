@@ -1,9 +1,30 @@
 import { reclaimableWindowTabs, estimateSavedMb, isOwnBlankNewTabUrl } from './stacks.js';
 
 // The toolbar popup's Living Workspace shortcut. The popup hands what the user chose to the new tab page through one
-// short-lived storage record (workspace.js reads it and acts within the TTL); it never asks for a permission itself.
+// short-lived storage record (workspace.js reads it and acts within the TTL). Its one permission request is the setup
+// button's (reading tabs): the browser closes a popup while its prompt is up, so the popup leaves a mark first and the
+// background alone starts the organize when the grant arrives (takeOrganizeAfterGrant); a refusal seen by the popup drops it.
 export const POPUP_INTENT_KEY = 'tabdialPopupIntent';
 export const POPUP_INTENT_TTL_MS = 20_000;
+export const ORGANIZE_AFTER_GRANT_KEY = 'tabdialOrganizeAfterGrant';
+export const ORGANIZE_AFTER_GRANT_TTL_MS = 30_000; // the prompt's lifetime, not more: a later grant elsewhere must not organize
+const shortArea = (storage) => storage?.session ?? storage?.local;
+
+export function markOrganizeAfterGrant(windowId, now = Date.now(), storage = globalThis.chrome?.storage) {
+  return Promise.resolve(shortArea(storage)?.set({ [ORGANIZE_AFTER_GRANT_KEY]: { windowId: Number.isInteger(windowId) ? windowId : null, at: now } }))
+    .catch(() => {});
+}
+
+// The mark, once: the background takes it on the grant; a popup that saw a refusal takes it to drop it.
+export async function takeOrganizeAfterGrant(now = Date.now(), storage = globalThis.chrome?.storage) {
+  const area = shortArea(storage);
+  if (!area) return null;
+  const got = await area.get(ORGANIZE_AFTER_GRANT_KEY).catch(() => ({}));
+  const mark = got?.[ORGANIZE_AFTER_GRANT_KEY];
+  if (!mark) return null;
+  await area.remove(ORGANIZE_AFTER_GRANT_KEY).catch(() => {});
+  return Number.isFinite(mark.at) && now - mark.at >= 0 && now - mark.at <= ORGANIZE_AFTER_GRANT_TTL_MS ? mark : null;
+}
 export const POPUP_ACTIONS = ['organize', 'organize_reclaim', 'brief', 'open'];
 
 // Shared multi-window scope summary for both the new-tab live bar (workspace.js) and the toolbar popup (popup.js).

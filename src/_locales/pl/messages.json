@@ -2573,17 +2573,24 @@
   "permissionsIntro": {
     "message": "Wszystkie uprawnienia Tabdial w czasie rzeczywistym. Narzędzia kart działają lokalnie, a odczyt stron jest domyślnie wyłączony."
   },
-  "permGroupCore": {
-    "message": "Wbudowane (tylko lokalnie)"
-  },
   "permCoreTabsTitle": {
     "message": "Otwarte karty, grupy i ostatnio zamknięte"
   },
   "permCoreTabsDesc": {
     "message": "Obsługuje przestrzeń roboczą, wiele okien, lokalne migawki i przywracanie. Dane nie opuszczają przeglądarki."
   },
-  "permIncludedBadge": {
-    "message": "Tylko lokalnie"
+  "tabsAllow": {
+    "message": "Zobacz karty otwarte w tej przeglądarce i zamknięte ostatnio, aby przejść do jednej z nich albo dodać ją jako stronę. Tabdial czyta je tylko na tym komputerze; nigdzie ich nie wysyła."
+  },
+  "tabsOff": {
+    "message": "Przestań czytać karty"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Po zezwoleniu możesz tu też zapisywać i otwierać sesje kart."
+  },
+  "permTabsAskNote": {
+    "message": "Przeglądarka poprosi teraz o zgodę. Tabdial używa jej tylko do wyświetlania i porządkowania otwartych i niedawno zamkniętych kart, wyłącznie na tym komputerze, i nigdzie ich nie wysyła.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funkcje opcjonalne"

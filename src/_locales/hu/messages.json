@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "A Tabdial összes aktív böngészőengedélye élőben. A lapkezelés helyi marad; a weboldalak tartalmának olvasása alapból kikapcsolt."
   },
-  "permGroupCore": {
-    "message": "Beépített (csak helyi)"
-  },
   "permCoreTabsTitle": {
     "message": "Nyitott lapok, lapcsoportok és nemrég bezártak"
   },
   "permCoreTabsDesc": {
     "message": "A munkaterülethez, több ablakhoz, helyi pillanatképekhez és visszaállításhoz. Soha nem hagyja el a böngészőt."
   },
-  "permIncludedBadge": {
-    "message": "Csak helyi"
+  "tabsAllow": {
+    "message": "Nézd meg a böngészőben megnyitott és a nemrég bezárt lapokat, hogy átválthass rájuk vagy oldalként hozzáadd őket. A Tabdial csak ezen a számítógépen olvassa őket; sehová nem küldi el."
+  },
+  "tabsOff": {
+    "message": "Lapok olvasásának leállítása"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
+  },
+  "permTabsAskNote": {
+    "message": "A böngésző most engedélyt kér. A Tabdial csak a megnyitott és nemrég bezárt lapok megtekintésére és rendezésére használja, csak ezen a számítógépen, és sehová sem küldi őket.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Opcionális funkciók"

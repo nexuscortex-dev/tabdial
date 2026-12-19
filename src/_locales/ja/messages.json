@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "Tabdial が現在持つブラウザ権限をリアルタイムで確認・管理できます。タブ整理はローカル完結、ページ本文の読み取りは既定でオフです。"
   },
-  "permGroupCore": {
-    "message": "標準機能（ローカルのみ）"
-  },
   "permCoreTabsTitle": {
     "message": "開いているタブ・タブグループ・最近閉じたウィンドウ"
   },
   "permCoreTabsDesc": {
     "message": "ワークスペース整理、複数ウィンドウ切替、メモリ節約表示、自動スナップショット、ウィンドウ復元に使用。外部へ送信しません。"
   },
-  "permIncludedBadge": {
-    "message": "ローカルのみ"
+  "tabsAllow": {
+    "message": "このブラウザで開いているタブと最近閉じたタブをここに表示し、切り替えたりサイトとして追加したりできます。Tabdial はこのパソコン上だけで読み取り、どこにも送信しません。"
+  },
+  "tabsOff": {
+    "message": "タブの読み取りを停止"
+  },
+  "tabsSessionAllowHint": {
+    "message": "許可すると、開いているタブをセッションとして保存・復元できます。"
+  },
+  "permTabsAskNote": {
+    "message": "次にブラウザが許可を求めます。Tabdial は開いているタブと最近閉じたタブを見て整理するためだけに使い、このパソコンの中だけで処理し、どこにも送信しません。",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "オプション機能"

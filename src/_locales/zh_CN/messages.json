@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "实时查看并管理 Tabdial 当前持有的全部浏览器权限。核心标签管理仅在本地运行，网页正文读取默认关闭。"
   },
-  "permGroupCore": {
-    "message": "基础内置（仅本地）"
-  },
   "permCoreTabsTitle": {
     "message": "打开的标签页、标签组与最近关闭"
   },
   "permCoreTabsDesc": {
     "message": "在本机整理多窗口标签、恢复关闭整窗、自动快照与地址栏切回，标签页数据绝不离开浏览器。"
   },
-  "permIncludedBadge": {
-    "message": "仅本地"
+  "tabsAllow": {
+    "message": "在这里查看浏览器中打开和最近关闭的标签页，可以切换过去或添加为网站。Tabdial 只在这台电脑上读取，不会发送到任何地方。"
+  },
+  "tabsOff": {
+    "message": "停止读取标签页"
+  },
+  "tabsSessionAllowHint": {
+    "message": "授权后，还可以在这里一键保存和重开标签页会话。"
+  },
+  "permTabsAskNote": {
+    "message": "接下来浏览器会请你授权。Tabdial 只用它查看和整理打开及最近关闭的标签页，只在这台电脑上处理，不会发送到任何地方。",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "可选功能（按需开启）"

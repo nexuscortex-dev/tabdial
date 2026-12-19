@@ -23,7 +23,7 @@ import { shouldShowWhatsNew } from './whatsnew.js';
 import { overrideMs } from './rating.js';
 import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
 import { groupTabsByWindow, openTabSections } from './newtab-logic.js';
-import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess } from './permissions-center.js';
+import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess, hasCoreTabs, requestCoreTabs } from './permissions-center.js';
 import { isExtensionStoreUrl } from './onboarding.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -119,6 +119,7 @@ let fileAccessAllowed = false;
 let isFirefoxBrowser = false;
 let fileAccessProbe = null;
 let popupIntentTaking = false;
+let tabsGrantedCached = false;
 let lastAiClusteredStashSig = '';
 let lastAiClusteredGlobalSig = '';
 
@@ -127,11 +128,26 @@ const stacks = () => cachedStacks();
 // The synced preference is only a preference: without local task cards it must not hide the classic dialer behind an
 // empty workspace. A click on Workspace in this page is the one deliberate empty-view exception.
 const mode = () => (state().settings.homeView === 'workspace' && (stacks().length > 0 || manualWorkspaceEmpty) ? 'workspace' : 'classic');
-const canTabs = () => Boolean(chrome?.tabs?.query);
-// `tabs` is a required permission, so this is true on real installs; the check only guards synthetic or stripped-down hosts.
-const hasTabsAccess = async () => canTabs() && (chrome.permissions?.contains
-  ? await chrome.permissions.contains({ permissions: ['tabs'] }).catch(() => true)
-  : true);
+// Reading tabs is optional. Without the `tabs` grant the Tabs API is still there but gives no addresses or titles, so
+// whatever reads tabs goes by the grant (`canTabs()`, the last answer of `hasTabsAccess()`), never by the API alone.
+const canTabs = () => tabsGrantedCached && Boolean(chrome?.tabs?.query);
+// Asks the browser again; a change (allowed or taken back, here or in another page) redraws the desk and the capsule.
+async function hasTabsAccess() {
+  const granted = await hasCoreTabs();
+  if (granted !== tabsGrantedCached) {
+    tabsGrantedCached = granted;
+    if (!granted) {
+      openTabs = [];
+      openFingerprint = '';
+    }
+    if (hooks) setTimeout(tabsAccessChanged, 0);
+  }
+  return canTabs();
+}
+function tabsAccessChanged() {
+  renderWorkspace();
+  if (canTabs()) queryOpenTabsAndSweep().catch(() => {});
+}
 const tabKey = (url) => urlKey(url);
 const ownNewTabUrl = () => (chrome.runtime?.getURL ? chrome.runtime.getURL('newtab.html') : '');
 
@@ -311,7 +327,7 @@ function tabsFingerprint(tabs) {
 let openQuery = null;
 let openQueryAgain = false;
 async function queryOpenTabs() {
-  if (!canTabs() || document.hidden) return false;
+  if (!chrome?.tabs?.query || document.hidden) return false;
   if (openQuery) {
     openQueryAgain = true;
     return openQuery;
@@ -488,20 +504,16 @@ function liveBarCard(count, { scopeSwitch = null, allWindows = false } = {}) {
 const emptyGuideVisible = () => mode() === 'workspace' && stacks().length === 0;
 const classicLiveBarHidden = () => mode() === 'classic' && (classicLiveBarDismissed || hooks?.isFirstRunEmpty?.());
 
-async function countCurrentWindowReclaimable(hasTabs) {
-  if (!canTabs()) return 0;
+// Without the tabs grant nothing is counted: the tabs' addresses can't be read, and nothing asks for them here.
+async function countCurrentWindowReclaimable() {
+  if (!await hasTabsAccess()) return 0;
   const accessProbe = refreshFileAccess();
   try {
     const current = await readCurrentTab();
     const tabs = await chrome.tabs.query({ currentWindow: true });
     const selfId = current?.id ?? currentTabId;
     const { allowed: allowFile } = await accessProbe;
-    if (hasTabs) return reclaimableWindowTabs(tabs, selfId, stacks(), { allowFile }).all.length;
-    return tabs.filter((tab) => tab
-      && tab.pinned !== true
-      && tab.audible !== true
-      && tab.id !== selfId
-      && (!tab.url || isWebUrl(tab.url) || (allowFile && isFileUrl(tab.url)))).length;
+    return reclaimableWindowTabs(tabs, selfId, stacks(), { allowFile }).all.length;
   } catch {
     return 0;
   }
@@ -510,7 +522,7 @@ async function countCurrentWindowReclaimable(hasTabs) {
 async function refreshEmptyGuidePill(token) {
   const pill = $('#workspace-empty-pill');
   if (!pill) return;
-  const count = await countCurrentWindowReclaimable(await hasTabsAccess());
+  const count = await countCurrentWindowReclaimable();
   if (token !== liveToken) return;
   if (count >= 1) {
     pill.replaceChildren(
@@ -539,7 +551,19 @@ async function refreshLiveBar() {
   if (classicLiveBarHidden()) return liveBarClear();
   const hasTabs = await hasTabsAccess();
   if (token !== liveToken) return;
-  if (classicLiveBarHidden() || !hasTabs) return liveBarClear();
+  if (classicLiveBarHidden()) return liveBarClear();
+  if (!hasTabs) {
+    // Classic: nothing is offered. Workspace with task cards (from another computer, or reading tabs taken back): the
+    // one way in is this bar, whose button asks for reading tabs inside the click and organizes once allowed.
+    if (mode() !== 'workspace') return liveBarClear();
+    const card = liveBarShell(t('workspaceGuideTitle'), t('permTabsAskNote'));
+    const actions = el('div', 'live-tabs-actions');
+    actions.append(liveBarButton('btn', t('workspaceGuideAction'), () => { organizeFromGesture(); }));
+    card.append(actions);
+    bar.replaceChildren(card);
+    bar.hidden = false;
+    return;
+  }
   let windowTabs = [];
   let everyTab = [];
   let selfId = currentTabId;
@@ -637,7 +661,7 @@ function rateWhenUndoLapses(snapshot) {
 }
 
 async function closeTabsWithUndo(tabsToClose, { allowFile = fileAccessAllowed, extraCloseIds = [] } = {}) {
-  if (!canTabs()) return false;
+  if (!await hasTabsAccess()) return false;
   const current = await readCurrentTab();
   const selfId = current?.id ?? currentTabId;
   const candidates = [];
@@ -718,7 +742,7 @@ async function closeTabsWithUndo(tabsToClose, { allowFile = fileAccessAllowed, e
 }
 
 async function reclaimTrackedTabs({ allWindows = false } = {}) {
-  if (!canTabs()) return false;
+  if (!await hasTabsAccess()) return false;
   const accessProbe = refreshFileAccess();
   const current = await readCurrentTab();
   const tabs = await chrome.tabs.query(allWindows ? {} : { currentWindow: true }).catch(() => []);
@@ -732,7 +756,7 @@ async function reclaimTrackedTabs({ allWindows = false } = {}) {
 }
 
 async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId = null, excludeStore = false } = {}) {
-  if (!canTabs()) return false;
+  if (!await hasTabsAccess()) return false;
   const accessProbe = refreshFileAccess();
   const wasClassic = mode() === 'classic';
   const current = await readCurrentTab();
@@ -1432,7 +1456,7 @@ async function restoreUndo() {
       const saved = snapshot.groupMeta?.[oldGroupId];
       const legacyTitle = snapshot.groupTitles?.[oldGroupId];
       const hasGroupMeta = Boolean(saved) || Boolean(typeof legacyTitle === 'string' && legacyTitle);
-      if (tabIds.length && chrome.tabs?.group && chrome.tabGroups?.update && hasGroupMeta) {
+      if (tabIds.length && canTabs() && chrome.tabs?.group && chrome.tabGroups?.update && hasGroupMeta) {
         const groupId = await chrome.tabs.group({ tabIds });
         const restore = {};
         const title = typeof saved?.title === 'string' ? saved.title : (typeof legacyTitle === 'string' ? legacyTitle : '');
@@ -1618,7 +1642,7 @@ function pageRow(stack, entry, openMatch) {
 
 async function groupStackTabs(tabIds, stack, openMatch) {
   const ids = [...new Set((Array.isArray(tabIds) ? tabIds : [tabIds]).filter((id) => Number.isInteger(id)))];
-  if (!ids.length || !chrome.tabs?.group || !chrome.tabGroups?.update) return;
+  if (!ids.length || !canTabs() || !chrome.tabs?.group || !chrome.tabGroups?.update) return;
   try {
     const localCreated = openTabs.find((tab) => tab.id === ids[0]);
     let windowId = Number.isInteger(localCreated?.windowId) ? localCreated.windowId : null;
@@ -1676,7 +1700,8 @@ async function reopenStackTabs(stack, openMatch, tabs = stack.tabs) {
     }
     if (blockedFileUrl) showFileOpenFailure(blockedFileUrl);
     const knownIds = new Set(openTabs.map((tab) => tab.id));
-    const additions = created.filter((tab) => Number.isInteger(tab?.id) && !knownIds.has(tab.id));
+    // Without the tabs grant nothing is marked open: the new tabs can't be followed once they navigate.
+    const additions = canTabs() ? created.filter((tab) => Number.isInteger(tab?.id) && !knownIds.has(tab.id)) : [];
     if (additions.length) {
       openTabs = [...openTabs, ...additions];
       openFingerprint = tabsFingerprint(openTabs);
@@ -1788,7 +1813,7 @@ async function waitForCreatedTabs(created, signal) {
 }
 
 async function refreshOpenTabsNow() {
-  if (!canTabs()) return;
+  if (!await hasTabsAccess()) return;
   const accessProbe = refreshFileAccess();
   try {
     const tabs = await chrome.tabs.query({});
@@ -2421,6 +2446,7 @@ async function extractSources(stack, scriptingAllowed, signal = null, retryHooks
 }
 
 function reopenableEntriesOf(stack, sources, openMatch = matches()) {
+  if (!canTabs()) return []; // a reopened page is read in its tab, which needs the tabs grant
   const out = [];
   const seen = new Set();
   const add = ({ index, url, title = '', reason = '', open = null }) => {
@@ -3052,11 +3078,20 @@ function stackCard(stack, openMatch, query, pageLimit = STACK_PREVIEW_DEFAULT) {
   return card;
 }
 
+// The guide's button, and any other first tab feature clicked: with tabs readable it organizes this window; without, it
+// asks for reading tabs first (tabs, sessions and tabGroups in one prompt, started inside the click, before any await) and
+// organizes once allowed. A refusal leaves everything as it was, and nothing asks again on its own.
+function organizeFromGesture() {
+  if (canTabs()) return organizeOpenTabs();
+  return requestCoreTabs().then((granted) => (granted ? organizeOpenTabs() : false));
+}
+
 function emptyWorkspace() {
   const box = el('div', 'workspace-empty');
   box.append(el('div', 'orb', '✦'));
   box.append(el('h2', '', t('workspaceGuideTitle')));
   box.append(el('p', '', t('workspaceGuideText')));
+  if (!canTabs()) box.append(el('p', 'workspace-ask-note', t('permTabsAskNote')));
   const pill = el('div', 'workspace-empty-pill');
   pill.id = 'workspace-empty-pill';
   pill.hidden = true;
@@ -3064,7 +3099,7 @@ function emptyWorkspace() {
   const actions = el('div', 'empty-actions');
   const primary = button('btn', t('workspaceGuideAction'));
   primary.type = 'button';
-  primary.addEventListener('click', () => organizeOpenTabs());
+  primary.addEventListener('click', () => { organizeFromGesture(); });
   const preview = button('btn secondary', t('whatsNewOpen'));
   preview.type = 'button';
   preview.id = 'workspace-empty-preview';
@@ -3436,14 +3471,16 @@ async function primeBriefCache() {
   whatsNewPendingCached = typeof got.whatsNewPending === 'string' ? got.whatsNewPending : '';
   whatsNewSeenCached = typeof got.whatsNewSeen === 'string' ? got.whatsNewSeen : '';
   whatsNewBlocking = shouldShowWhatsNew(got);
-  const all = await chrome.permissions.getAll?.().catch(() => ({}));
+  const [all] = await Promise.all([chrome.permissions.getAll?.().catch(() => ({})), hasTabsAccess()]);
   askFirefoxCached = Boolean(all && 'data_collection' in all);
   briefKeepCached = hasBriefKeepAccess(all);
   clearDismissedClassicLiveBar();
 }
 
-async function refreshBriefKeepCache() {
+// A grant given or taken back anywhere (this page, another one, Settings, the popup, the browser's own page).
+async function refreshPermissionCaches() {
   briefKeepCached = hasBriefKeepAccess(await chrome.permissions.getAll?.().catch(() => ({})));
+  await hasTabsAccess();
 }
 
 export function preloadWorkspace() {
@@ -3583,8 +3620,8 @@ export function initWorkspace(options) {
   wireByok();
   wireBriefConsent();
   chrome.storage.onChanged?.addListener?.(handleStorageChanges);
-  chrome.permissions?.onAdded?.addListener?.(refreshBriefKeepCache);
-  chrome.permissions?.onRemoved?.addListener?.(refreshBriefKeepCache);
+  chrome.permissions?.onAdded?.addListener?.(refreshPermissionCaches);
+  chrome.permissions?.onRemoved?.addListener?.(refreshPermissionCaches);
   chrome.tabs?.onCreated?.addListener?.(scheduleOpenRefresh);
   chrome.tabs?.onRemoved?.addListener?.(scheduleOpenRefresh);
   chrome.tabs?.onUpdated?.addListener?.((tabId, changeInfo) => {
@@ -3609,10 +3646,10 @@ export function initWorkspace(options) {
     organizeWindow: (windowId) => organizeOpenTabs({ reclaim: true, windowId }),
     openWorkspace: () => setView('workspace'),
     countWindowTabs: async () => {
-      const count = await countCurrentWindowReclaimable(await hasTabsAccess());
+      const count = await countCurrentWindowReclaimable();
       return { count, mb: estimateSavedMb(count) };
     },
-    organizeFromGesture: () => organizeOpenTabs(),
+    organizeFromGesture,
     organizeCurrentWindow: () => organizeOpenTabs({ reclaim: false, allWindows: false, excludeStore: true }),
     refreshFromStorage: reloadStacksAndRender,
     topSearchTarget: (query, { open = false } = {}) => {

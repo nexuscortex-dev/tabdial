@@ -2627,17 +2627,24 @@
   "permissionsIntro": {
     "message": "كل ما يمكن لـ Tabdial الوصول إليه مباشرة من متصفحك. أدوات التبويبات محلية فقط، وقراءة محتوى الصفحات معطّلة افتراضيًا."
   },
-  "permGroupCore": {
-    "message": "مدمجة (محليًا فقط)"
-  },
   "permCoreTabsTitle": {
     "message": "علامات التبويب المفتوحة والمجموعات والمغلقة مؤخرًا"
   },
   "permCoreTabsDesc": {
     "message": "لتنظيم مساحة العمل وتعدد النوافذ واللقطات المحلية واستعادة النوافذ. لا تغادر متصفحك أبدًا."
   },
-  "permIncludedBadge": {
-    "message": "محليًا فقط"
+  "tabsAllow": {
+    "message": "اعرض علامات التبويب المفتوحة في هذا المتصفح والمغلقة حديثًا للانتقال إلى واحدة أو إضافتها كموقع. يقرأها Tabdial على هذا الكمبيوتر فقط؛ ولا تُرسل إلى أي مكان."
+  },
+  "tabsOff": {
+    "message": "إيقاف قراءة علامات التبويب"
+  },
+  "tabsSessionAllowHint": {
+    "message": "بعد السماح، يمكنك أيضًا حفظ جلسات التبويبات وإعادة فتحها من هنا."
+  },
+  "permTabsAskNote": {
+    "message": "سيطلب منك المتصفح الإذن بعد ذلك. يستخدمه Tabdial فقط لرؤية علامات التبويب المفتوحة والمغلقة مؤخرًا وتنظيمها، على هذا الكمبيوتر فقط، ولا يرسلها إلى أي مكان.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "ميزات اختيارية"

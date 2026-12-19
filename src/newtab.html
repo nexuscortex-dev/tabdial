@@ -320,6 +320,7 @@
   <input id="drawer-search" type="search" autofocus data-i18n-placeholder="drawerSearch" data-i18n-aria="drawerSearch" autocomplete="off" spellcheck="false">
   <div id="drawer-allow" class="drawer-allow" hidden>
     <p id="drawer-allow-text" class="hint"></p>
+    <p id="drawer-tabs-session-hint" class="hint" data-i18n="tabsSessionAllowHint" hidden></p>
     <button type="button" id="drawer-allow-button" class="btn" data-i18n="allow"></button>
   </div>
   <section id="sessions-box" aria-labelledby="sessions-heading" hidden>
@@ -984,16 +985,6 @@
     </section>
     <section class="section" data-tab="permissions">
       <p class="hint" data-i18n="permissionsIntro"></p>
-      <div class="plus perm-card">
-        <h3 data-i18n="permGroupCore"></h3>
-        <div class="perm-row">
-          <div class="perm-copy">
-            <strong data-i18n="permCoreTabsTitle"></strong>
-            <p class="hint" data-i18n="permCoreTabsDesc"></p>
-          </div>
-          <span class="perm-badge" data-i18n="permIncludedBadge"></span>
-        </div>
-      </div>
       <div class="plus perm-card">
         <h3 data-i18n="permGroupOptional"></h3>
         <div id="perm-optional-list" class="perm-list"></div>

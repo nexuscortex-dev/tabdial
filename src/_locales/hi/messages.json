@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Tabdial के पास मौजूद सभी ब्राउज़र अनुमतियाँ लाइव देखें। टैब प्रबंधन लोकल रहता है; वेब पेज पढ़ना डिफ़ॉल्ट रूप से बंद है।"
   },
-  "permGroupCore": {
-    "message": "अंतर्निहित (केवल लोकल)"
-  },
   "permCoreTabsTitle": {
     "message": "खुले टैब, टैब समूह और हाल ही में बंद किए गए"
   },
   "permCoreTabsDesc": {
     "message": "वर्कस्पेस, मल्टी-विंडो, लोकल स्नैपशॉट और विंडो रीस्टोर के लिए। यह कभी ब्राउज़र से बाहर नहीं जाता।"
   },
-  "permIncludedBadge": {
-    "message": "केवल लोकल"
+  "tabsAllow": {
+    "message": "इस ब्राउज़र में खुले और हाल ही में बंद किए गए टैब देखें, ताकि किसी पर जा सकें या उसे साइट के रूप में जोड़ सकें। Tabdial उन्हें केवल इस कंप्यूटर पर पढ़ता है; उन्हें कहीं नहीं भेजा जाता।"
+  },
+  "tabsOff": {
+    "message": "टैब पढ़ना बंद करें"
+  },
+  "tabsSessionAllowHint": {
+    "message": "अनुमति देने के बाद आप यहाँ टैब सेशन भी सहेज और फिर से खोल सकते हैं।"
+  },
+  "permTabsAskNote": {
+    "message": "इसके बाद ब्राउज़र आपसे अनुमति मांगेगा। Tabdial इसका उपयोग केवल खुले और हाल ही में बंद किए गए टैब देखने और व्यवस्थित करने के लिए करता है, सिर्फ़ इसी कंप्यूटर पर, और उन्हें कहीं नहीं भेजता।",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "वैकल्पिक सुविधाएँ"

@@ -2615,17 +2615,24 @@
   "permissionsIntro": {
     "message": "Tout ce à quoi Tabdial a accès en temps réel. Les outils d’onglets restent locaux ; l’accès aux pages web est désactivé par défaut."
   },
-  "permGroupCore": {
-    "message": "Intégré (local uniquement)"
-  },
   "permCoreTabsTitle": {
     "message": "Onglets ouverts, groupes et fermés récemment"
   },
   "permCoreTabsDesc": {
     "message": "Alimente l’espace de travail, le classement multi-fenêtres, les instantanés locaux et la restauration. Ne quitte jamais le navigateur."
   },
-  "permIncludedBadge": {
-    "message": "Local uniquement"
+  "tabsAllow": {
+    "message": "Voyez les onglets ouverts dans ce navigateur et ceux fermés récemment, pour y passer ou les ajouter comme raccourcis. Tabdial les lit seulement sur cet ordinateur ; ils ne sont envoyés nulle part."
+  },
+  "tabsOff": {
+    "message": "Arrêter de lire les onglets"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Une fois autorisé, vous pouvez aussi enregistrer et rouvrir des sessions d’onglets ici."
+  },
+  "permTabsAskNote": {
+    "message": "Le navigateur va ensuite vous demander l’autorisation. Tabdial s’en sert uniquement pour voir et ranger les onglets ouverts et récemment fermés, sur cet ordinateur seulement, et ne les envoie nulle part.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Fonctions facultatives"

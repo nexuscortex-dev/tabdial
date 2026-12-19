@@ -2546,17 +2546,24 @@
   "permissionsIntro": {
     "message": "Xem trực tiếp mọi quyền trình duyệt mà Tabdial đang có. Quản lý tab chạy cục bộ; đọc nội dung trang web mặc định tắt."
   },
-  "permGroupCore": {
-    "message": "Tích hợp sẵn (chỉ cục bộ)"
-  },
   "permCoreTabsTitle": {
     "message": "Tab đang mở, nhóm tab & mới đóng"
   },
   "permCoreTabsDesc": {
     "message": "Dùng cho không gian làm việc, nhiều cửa sổ, ảnh chụp nhanh cục bộ và khôi phục cửa sổ. Không rời khỏi trình duyệt."
   },
-  "permIncludedBadge": {
-    "message": "Chỉ cục bộ"
+  "tabsAllow": {
+    "message": "Xem các thẻ đang mở trong trình duyệt này và các thẻ đã đóng gần đây để chuyển tới hoặc thêm làm trang web. Tabdial chỉ đọc trên máy tính này; chúng không được gửi đi đâu."
+  },
+  "tabsOff": {
+    "message": "Dừng đọc thẻ"
+  },
+  "tabsSessionAllowHint": {
+    "message": "Sau khi cấp quyền, bạn cũng có thể lưu và mở lại các phiên thẻ tại đây."
+  },
+  "permTabsAskNote": {
+    "message": "Tiếp theo trình duyệt sẽ xin quyền. Tabdial chỉ dùng quyền này để xem và sắp xếp các thẻ đang mở và vừa đóng, chỉ trên máy tính này, và không gửi đi đâu.",
+    "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Tính năng tùy chọn"
