@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Näytä sivustojen otsikot"
   },
+  "titlePlace": {
+    "message": "Otsikoiden sijainti"
+  },
+  "titlePlaceInside": {
+    "message": "Kortin sisällä"
+  },
+  "titlePlaceBelow": {
+    "message": "Kortin alla"
+  },
   "font": {
     "message": "Fontti"
   },

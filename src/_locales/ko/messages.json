@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "사이트 제목 표시"
   },
+  "titlePlace": {
+    "message": "제목 위치"
+  },
+  "titlePlaceInside": {
+    "message": "카드 안"
+  },
+  "titlePlaceBelow": {
+    "message": "카드 아래"
+  },
   "font": {
     "message": "글꼴"
   },

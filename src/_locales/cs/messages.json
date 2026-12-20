@@ -342,6 +342,15 @@
   "showTitles": {
     "message": "Zobrazit názvy webů"
   },
+  "titlePlace": {
+    "message": "Umístění názvů"
+  },
+  "titlePlaceInside": {
+    "message": "Uvnitř karty"
+  },
+  "titlePlaceBelow": {
+    "message": "Pod kartou"
+  },
   "font": {
     "message": "Písmo"
   },

@@ -119,6 +119,7 @@ export function applyPreset(settings, id) {
   const preset = presetById(id);
   if (!preset || !settings) return null;
   Object.assign(settings, preset.settings);
+  if (settings.titlePlace) settings.titlePlace = 'inside'; // a preset's titles are in the cards (set only if ever chosen, so it still syncs)
   return preset;
 }
 
@@ -133,6 +134,7 @@ export function activePreset(settings) {
     radius: settings.radius ?? 16,
     text: settings.text ?? 13,
     titles: settings.titles !== false,
+    titlePlace: settings.titlePlace === 'below' ? 'below' : 'inside',
     bgDim: settings.bgDim ?? 0,
     bgBlur: settings.bgBlur ?? 0,
     cardOpacity: settings.cardOpacity ?? DEFAULT_CARD_OPACITY,
@@ -140,7 +142,7 @@ export function activePreset(settings) {
     background: settings.background ?? '',
   };
   for (const preset of LOOK_PRESETS) {
-    const match = Object.entries(preset.settings).every(([key, value]) => current[key] === value);
+    const match = current.titlePlace === 'inside' && Object.entries(preset.settings).every(([key, value]) => current[key] === value);
     if (match) return preset.id;
   }
   return '';

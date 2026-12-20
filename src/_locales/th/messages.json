@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "แสดงชื่อเว็บไซต์"
   },
+  "titlePlace": {
+    "message": "ตำแหน่งชื่อ"
+  },
+  "titlePlaceInside": {
+    "message": "ในการ์ด"
+  },
+  "titlePlaceBelow": {
+    "message": "ใต้การ์ด"
+  },
   "font": {
     "message": "แบบอักษร"
   },

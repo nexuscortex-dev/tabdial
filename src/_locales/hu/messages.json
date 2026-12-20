@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Oldalcímek megjelenítése"
   },
+  "titlePlace": {
+    "message": "Címek helye"
+  },
+  "titlePlaceInside": {
+    "message": "A kártyán belül"
+  },
+  "titlePlaceBelow": {
+    "message": "A kártya alatt"
+  },
   "font": {
     "message": "Betűtípus"
   },

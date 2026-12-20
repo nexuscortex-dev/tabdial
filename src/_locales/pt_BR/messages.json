@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "Mostrar os títulos dos atalhos"
   },
+  "titlePlace": {
+    "message": "Posição dos títulos"
+  },
+  "titlePlaceInside": {
+    "message": "Dentro do cartão"
+  },
+  "titlePlaceBelow": {
+    "message": "Abaixo do cartão"
+  },
   "font": {
     "message": "Fonte"
   },

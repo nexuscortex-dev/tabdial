@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "顯示網站標題"
   },
+  "titlePlace": {
+    "message": "標題位置"
+  },
+  "titlePlaceInside": {
+    "message": "卡片內"
+  },
+  "titlePlaceBelow": {
+    "message": "卡片下方"
+  },
   "font": {
     "message": "字型"
   },

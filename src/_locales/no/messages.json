@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Vis titlene på nettstedene"
   },
+  "titlePlace": {
+    "message": "Plassering av titlene"
+  },
+  "titlePlaceInside": {
+    "message": "Inne i kortet"
+  },
+  "titlePlaceBelow": {
+    "message": "Under kortet"
+  },
   "font": {
     "message": "Skrift"
   },

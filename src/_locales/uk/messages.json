@@ -342,6 +342,15 @@
   "showTitles": {
     "message": "Показувати назви сайтів"
   },
+  "titlePlace": {
+    "message": "Розташування назв"
+  },
+  "titlePlaceInside": {
+    "message": "Усередині картки"
+  },
+  "titlePlaceBelow": {
+    "message": "Під карткою"
+  },
   "font": {
     "message": "Шрифт"
   },

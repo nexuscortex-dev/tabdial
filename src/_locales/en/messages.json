@@ -400,6 +400,18 @@
     "message": "Show the dials' titles",
     "description": "Checkbox in Settings."
   },
+  "titlePlace": {
+    "message": "Title position",
+    "description": "Setting in Settings › Appearance, shown with the Cards dial style: where a dial's title goes."
+  },
+  "titlePlaceInside": {
+    "message": "Inside the card",
+    "description": "Option of the title position: the title on the card, under its picture (as before)."
+  },
+  "titlePlaceBelow": {
+    "message": "Below the card",
+    "description": "Option of the title position: the title under the card, on the page, as in a classic speed dial."
+  },
   "font": {
     "message": "Font",
     "description": "Label of the field in Settings that sets the page's typeface."

@@ -342,6 +342,15 @@
   "showTitles": {
     "message": "Показывать названия сайтов"
   },
+  "titlePlace": {
+    "message": "Положение названий"
+  },
+  "titlePlaceInside": {
+    "message": "Внутри карточки"
+  },
+  "titlePlaceBelow": {
+    "message": "Под карточкой"
+  },
   "font": {
     "message": "Шрифт"
   },

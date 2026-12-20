@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Site başlıklarını göster"
   },
+  "titlePlace": {
+    "message": "Başlık konumu"
+  },
+  "titlePlaceInside": {
+    "message": "Kartın içinde"
+  },
+  "titlePlaceBelow": {
+    "message": "Kartın altında"
+  },
   "font": {
     "message": "Yazı tipi"
   },

@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "साइटों के शीर्षक दिखाएं"
   },
+  "titlePlace": {
+    "message": "शीर्षक की जगह"
+  },
+  "titlePlaceInside": {
+    "message": "कार्ड के अंदर"
+  },
+  "titlePlaceBelow": {
+    "message": "कार्ड के नीचे"
+  },
   "font": {
     "message": "फ़ॉन्ट"
   },

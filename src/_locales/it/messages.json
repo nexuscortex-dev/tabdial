@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "Mostra i titoli delle scorciatoie"
   },
+  "titlePlace": {
+    "message": "Posizione dei titoli"
+  },
+  "titlePlaceInside": {
+    "message": "Dentro la scheda"
+  },
+  "titlePlaceBelow": {
+    "message": "Sotto la scheda"
+  },
   "font": {
     "message": "Carattere"
   },

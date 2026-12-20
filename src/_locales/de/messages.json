@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "Titel der Kacheln anzeigen"
   },
+  "titlePlace": {
+    "message": "Position der Titel"
+  },
+  "titlePlaceInside": {
+    "message": "Auf der Karte"
+  },
+  "titlePlaceBelow": {
+    "message": "Unter der Karte"
+  },
   "font": {
     "message": "Schriftart"
   },

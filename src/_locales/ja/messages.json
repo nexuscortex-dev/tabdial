@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "サイトのタイトルを表示"
   },
+  "titlePlace": {
+    "message": "タイトルの位置"
+  },
+  "titlePlaceInside": {
+    "message": "カードの中"
+  },
+  "titlePlaceBelow": {
+    "message": "カードの下"
+  },
   "font": {
     "message": "フォント"
   },

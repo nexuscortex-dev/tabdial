@@ -342,6 +342,15 @@
   "showTitles": {
     "message": "Pokazuj tytuły stron"
   },
+  "titlePlace": {
+    "message": "Położenie tytułów"
+  },
+  "titlePlaceInside": {
+    "message": "Wewnątrz karty"
+  },
+  "titlePlaceBelow": {
+    "message": "Pod kartą"
+  },
   "font": {
     "message": "Czcionka"
   },

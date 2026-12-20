@@ -366,6 +366,15 @@
   "showTitles": {
     "message": "إظهار عناوين المواقع"
   },
+  "titlePlace": {
+    "message": "موضع العناوين"
+  },
+  "titlePlaceInside": {
+    "message": "داخل البطاقة"
+  },
+  "titlePlaceBelow": {
+    "message": "أسفل البطاقة"
+  },
   "font": {
     "message": "الخط"
   },

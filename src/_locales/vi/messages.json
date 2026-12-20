@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Hiện tiêu đề trang web"
   },
+  "titlePlace": {
+    "message": "Vị trí tiêu đề"
+  },
+  "titlePlaceInside": {
+    "message": "Trong thẻ"
+  },
+  "titlePlaceBelow": {
+    "message": "Dưới thẻ"
+  },
   "font": {
     "message": "Phông chữ"
   },

@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "显示网站标题"
   },
+  "titlePlace": {
+    "message": "标题位置"
+  },
+  "titlePlaceInside": {
+    "message": "卡片内"
+  },
+  "titlePlaceBelow": {
+    "message": "卡片下方"
+  },
   "font": {
     "message": "字体"
   },

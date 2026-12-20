@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Vis webstedernes titler"
   },
+  "titlePlace": {
+    "message": "Titlernes placering"
+  },
+  "titlePlaceInside": {
+    "message": "Inde i kortet"
+  },
+  "titlePlaceBelow": {
+    "message": "Under kortet"
+  },
   "font": {
     "message": "Skrifttype"
   },

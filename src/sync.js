@@ -206,6 +206,7 @@ const LOOK = {
   text: (v) => Number.isInteger(v) && v >= 11 && v <= 20,
   font: (v) => typeof v === 'string' && /^[^"\\\n]{0,100}$/.test(v), // a font's name, which the page puts between quotes
   titles: (v) => typeof v === 'boolean',
+  titlePlace: (v) => ['inside', 'below'].includes(v), // a card's title inside it or under it (newtab.js render)
   addTile: (v) => typeof v === 'boolean',
   searchBox: (v) => typeof v === 'boolean',
   openNewTab: (v) => typeof v === 'boolean',

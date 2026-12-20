@@ -342,6 +342,15 @@
   "showTitles": {
     "message": "Afișează titlurile site-urilor"
   },
+  "titlePlace": {
+    "message": "Poziția titlurilor"
+  },
+  "titlePlaceInside": {
+    "message": "În interiorul cardului"
+  },
+  "titlePlaceBelow": {
+    "message": "Sub card"
+  },
   "font": {
     "message": "Font"
   },

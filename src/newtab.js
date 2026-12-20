@@ -457,6 +457,11 @@ function render() {
   document.body.classList.toggle('no-titles', state.settings.titles === false);
   if (dialStyle === 'icon' && layout !== 'board') document.body.dataset.dialStyle = 'icon';
   else delete document.body.dataset.dialStyle;
+  // Card tiles say their titles inside the card or under it, on the page (newtab.css). Icon plates always have them
+  // under, so the choice is offered only on the grid of cards.
+  const cards = !document.body.dataset.dialStyle && layout !== 'board'; // the board's cards list their dials their own way
+  document.body.classList.toggle('titles-below', cards && state.settings.titles !== false && state.settings.titlePlace === 'below');
+  $('#title-place-field').hidden = state.settings.titles === false || !cards;
   document.body.dataset.bgKind = kind;
   if (notesDialog.open) showNotes(); // e.g. changed on another computer
   drawTodos();
@@ -4885,6 +4890,7 @@ function syncLookControls() {
     $(`#${id}-out`).textContent = shown(baseLook()[name]);
   }
   $('#titles-on').checked = state.settings.titles !== false;
+  $('#title-place').value = state.settings.titlePlace === 'below' ? 'below' : 'inside';
   $('#add-tile-on').checked = state.settings.addTile !== false;
   $('#theme').value = state.settings.theme || '';
   $('#layout').value = state.settings.layout || 'grid';
@@ -5874,6 +5880,7 @@ for (const [name, [id, shown]] of Object.entries(sliders)) {
   });
 }
 $('#titles-on').addEventListener('change', (e) => { state.settings.titles = e.target.checked; saveAndRender(); });
+$('#title-place').addEventListener('change', (e) => { state.settings.titlePlace = e.target.value; saveAndRender(); });
 $('#add-tile-on').addEventListener('change', (e) => { state.settings.addTile = e.target.checked; saveAndRender(); });
 $('#theme').addEventListener('change', (e) => { state.settings.theme = e.target.value; saveAndRender(); });
 $('#layout').addEventListener('change', (e) => { state.settings.layout = e.target.value; saveAndRender(); });

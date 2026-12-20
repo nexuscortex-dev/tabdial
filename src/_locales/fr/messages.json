@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "Afficher les titres des raccourcis"
   },
+  "titlePlace": {
+    "message": "Position des titres"
+  },
+  "titlePlaceInside": {
+    "message": "Sur la carte"
+  },
+  "titlePlaceBelow": {
+    "message": "Sous la carte"
+  },
   "font": {
     "message": "Police"
   },

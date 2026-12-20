@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Titels van de sites tonen"
   },
+  "titlePlace": {
+    "message": "Plaats van de titels"
+  },
+  "titlePlaceInside": {
+    "message": "In de kaart"
+  },
+  "titlePlaceBelow": {
+    "message": "Onder de kaart"
+  },
   "font": {
     "message": "Lettertype"
   },

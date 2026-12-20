@@ -368,6 +368,15 @@
   "showTitles": {
     "message": "Mostrar los títulos de los accesos directos"
   },
+  "titlePlace": {
+    "message": "Posición de los títulos"
+  },
+  "titlePlaceInside": {
+    "message": "Dentro de la tarjeta"
+  },
+  "titlePlaceBelow": {
+    "message": "Debajo de la tarjeta"
+  },
   "font": {
     "message": "Fuente"
   },

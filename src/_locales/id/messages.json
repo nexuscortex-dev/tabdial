@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Tampilkan judul situs"
   },
+  "titlePlace": {
+    "message": "Posisi judul"
+  },
+  "titlePlaceInside": {
+    "message": "Di dalam kartu"
+  },
+  "titlePlaceBelow": {
+    "message": "Di bawah kartu"
+  },
   "font": {
     "message": "Font"
   },

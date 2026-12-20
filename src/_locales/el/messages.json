@@ -330,6 +330,15 @@
   "showTitles": {
     "message": "Εμφάνιση τίτλων ιστότοπων"
   },
+  "titlePlace": {
+    "message": "Θέση τίτλων"
+  },
+  "titlePlaceInside": {
+    "message": "Μέσα στην κάρτα"
+  },
+  "titlePlaceBelow": {
+    "message": "Κάτω από την κάρτα"
+  },
   "font": {
     "message": "Γραμματοσειρά"
   },
