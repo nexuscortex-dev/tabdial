@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blockiert das direkte Öffnen lokaler Dateien – Pfad kopiert."
+  },
+  "columnsFit_one": {
+    "message": "In dieses Fenster passt nur $1 pro Reihe. Für mehr das Fenster verbreitern."
+  },
+  "columnsFit_other": {
+    "message": "In dieses Fenster passen nur $1 pro Reihe. Für mehr das Fenster verbreitern."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 in diesem Fenster)"
   }
 }

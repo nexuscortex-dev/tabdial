@@ -2657,5 +2657,17 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blokuje bezpośrednie otwieranie plików lokalnych — skopiowano ścieżkę."
+  },
+  "columnsFit_one": {
+    "message": "W tym oknie mieści się tylko $1 w rzędzie. Poszerz okno, aby zmieścić więcej."
+  },
+  "columnsFit_other": {
+    "message": "W tym oknie mieści się tylko $1 w rzędzie. Poszerz okno, aby zmieścić więcej."
+  },
+  "columnsFit_few": {
+    "message": "W tym oknie mieszczą się tylko $1 w rzędzie. Poszerz okno, aby zmieścić więcej."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 w tym oknie)"
   }
 }

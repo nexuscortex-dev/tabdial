@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox memblokir pembukaan file lokal secara langsung — jalur disalin."
+  },
+  "columnsFit_one": {
+    "message": "Jendela ini hanya muat $1 per baris. Lebarkan jendela untuk menampilkan lebih banyak."
+  },
+  "columnsFit_other": {
+    "message": "Jendela ini hanya muat $1 per baris. Lebarkan jendela untuk menampilkan lebih banyak."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 di jendela ini)"
   }
 }

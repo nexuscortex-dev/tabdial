@@ -20,7 +20,7 @@ import { isRemotePhoto, photoThumbOf, builtinPhoto } from './photos.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint } from './siteicons.js';
-import { balancedColumns, screenFit } from './layout.js';
+import { rowFit, screenFit } from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
 import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
 import { findDuplicates, findMessyTitles, applyTitleRenames, undoTitleRenames, checkLinks } from './cleanup.js';
@@ -615,6 +615,7 @@ function render() {
       homeView: document.body.dataset.homeView === 'workspace' && cachedStacks().length > 0 ? 'workspace' : 'classic', ...(painted && { bgLayer: painted }),
     }));
   } catch {}
+  fitGrid(); // again, now the tiles are in: a scrollbar they bring or take away changes the room, and glide must see the final places
   balance();
   clearClock(); // the lift moved the clock: a card that steps aside from it is placed again
   if (before) glide(before);
@@ -679,15 +680,28 @@ function balance() {
   try { localStorage.setItem('lift', lift); } catch {}
 }
 
-// As many columns as Settings asks, but fewer when the window is too narrow for dials MIN_DIAL wide (a title in a
-// narrower dial is cut to a few letters), or as wide as Settings makes them when that is less. Icon-style dials have
-// a fixed cell instead: their square plate plus the room its title takes (--icon-edge, then the CSS).
-const MIN_DIAL = 140;
+// As many columns as Settings asks, whatever the number of dials (layout.js rowFit): when the window is too narrow
+// for them at the size Settings asks, the dials narrow, down to MIN_DIAL for a card (its title still shows a word) or
+// a MIN_EDGE plate for an icon, and only then does a row hold fewer, which Settings then says (#columns-note).
+// Icon-style dials have a fixed cell: their square plate plus the room its title takes (--icon-edge, then the CSS).
+const MIN_DIAL = 88;
+const MIN_EDGE = 36;
 const MIN_CARD = 248; // the board's (below)
 let gridCount = 0; // the tiles in the grid, the add tile included
 // An icon-style dial's square plate: 84px at 100% size, bigger with the window (layout.js screenFit). Card tiles
 // and the board never use the fit.
 const iconEdge = (size) => Math.round(84 * size / 100 * screenFit(innerWidth, innerHeight));
+// When this window holds fewer to a row than asked (fitGrid): the dials-per-row slider's value says so beside the
+// number ("12 (7 in this window)"), where it is seen while dragging, and the note under it says what to do.
+let heldCols = null; // the dials a row holds when fewer than asked, else null
+const columnsShown = (v) => (heldCols !== null && heldCols < Number(v) ? t('columnsHere', v, heldCols) : String(v));
+function showColumnsNote(cols, columns) {
+  heldCols = cols < columns ? cols : null;
+  const note = $('#columns-note');
+  note.hidden = heldCols === null;
+  note.textContent = note.hidden ? '' : plural(cols, 'columnsFit');
+  if ($('#settings-dialog').open) $('#columns-out').textContent = columnsShown($('#columns').value); // else set when it opens (syncLookControls)
+}
 function fitGrid() {
   const { columns, gap, size } = look();
   const root = document.documentElement;
@@ -695,46 +709,61 @@ function fitGrid() {
   const fit = screenFit(innerWidth, innerHeight);
   root.style.setProperty('--fit', String(fit));
   root.style.setProperty('--text-fit', String(1 + (fit - 1) / 2)); // the titles grow half as much
-  let cols, cell, edge;
-  if (document.body.dataset.dialStyle === 'icon') {
-    edge = iconEdge(size);
-    cell = edge + 52;
-    root.style.setProperty('--icon-edge', `${edge}px`); // the fit can have changed with the window
-    // The grid itself is only as wide as the columns in use, so measure the room its parent leaves, not its own width.
-    const parentBox = getComputedStyle(grid.parentElement);
-    const room = grid.parentElement.clientWidth - parseFloat(parentBox.paddingLeft) - parseFloat(parentBox.paddingRight);
-    cols = Math.max(1, Math.min(columns, Math.floor((room + gap) / (cell + gap))));
-    cols = balancedColumns(gridCount, cols);
-  } else {
-    const least = Math.min(MIN_DIAL, 216 * size / 100 - 18);
-    cols = Math.max(1, Math.min(columns, Math.floor((grid.clientWidth + gap) / (least + gap))));
-  }
-  grid.style.setProperty('--c', cols);
-  grid.style.setProperty('--n', gridCount ? Math.min(gridCount, cols) : cols);
-  // The Search box lines up with the plates: its width spans whole plates from the first one's start edge to the
-  // k-th one's end edge (cell − edge is the 52px of title room), the one nearest the size it would be anyway. While
-  // the box has words it keeps its width: the results must not move it.
-  if (!effectiveQuery().trim()) {
-    root.style.removeProperty('--search-w');
-    if (document.body.dataset.dialStyle === 'icon' && gridCount > 0) {
-      let best = 0, near = Infinity;
-      for (let k = Math.min(gridCount, cols); k >= 1; k -= 2) {
-        const span = k * (cell + gap) - gap - (cell - edge);
-        if (span >= 440 && span <= 800 * fit && Math.abs(span - 620 * fit) < near) { best = span; near = Math.abs(span - 620 * fit); }
+  // A grid off the page (the board's, or under the Living Workspace: display: none) is 0 wide: laid out now it would
+  // be 1 to a row. It keeps what it has, and is laid out when it shows (the ResizeObserver below).
+  if (!grid.getClientRects().length) {
+    showColumnsNote(columns, columns);
+    if (!effectiveQuery().trim()) root.style.removeProperty('--search-w'); // no plates to line up with
+  } 
+  else {
+    let cols, cell, edge;
+    if (document.body.dataset.dialStyle === 'icon') {
+      // The grid itself is only as wide as the columns in use, so measure the room its parent leaves, not its own width.
+      const parentBox = getComputedStyle(grid.parentElement);
+      const room = grid.parentElement.clientWidth - parseFloat(parentBox.paddingLeft) - parseFloat(parentBox.paddingRight);
+      const row = rowFit(room, columns, iconEdge(size) + 52, MIN_EDGE + 52, gap);
+      cols = row.cols;
+      edge = Math.floor(row.width) - 52;
+      cell = edge + 52;
+      root.style.setProperty('--icon-edge', `${edge}px`); // the fit can have changed with the window
+    } else {
+      // Each card is as wide as the grid's room shared by --c (newtab.css), and the grid at most as wide as the
+      // columns asked at their size (.wrap), so only the count is chosen here.
+      cols = rowFit(grid.clientWidth, columns, 216 * size / 100 - 18, MIN_DIAL, gap).cols;
+    }
+    showColumnsNote(cols, columns);
+    grid.style.setProperty('--c', cols);
+    grid.style.setProperty('--n', gridCount ? Math.min(gridCount, cols) : cols);
+    // The Search box lines up with the plates: its width spans whole plates from the first one's start edge to the
+    // k-th one's end edge (cell − edge is the 52px of title room), the one nearest the size it would be anyway. While
+    // the box has words it keeps its width: the results must not move it.
+    if (!effectiveQuery().trim()) {
+      root.style.removeProperty('--search-w');
+      if (document.body.dataset.dialStyle === 'icon' && gridCount > 0) {
+        let best = 0, near = Infinity;
+        for (let k = Math.min(gridCount, cols); k >= 1; k -= 2) {
+          const span = k * (cell + gap) - gap - (cell - edge);
+          if (span >= 440 && span <= 800 * fit && Math.abs(span - 620 * fit) < near) { best = span; near = Math.abs(span - 620 * fit); }
+        }
+        if (best) root.style.setProperty('--search-w', `${Math.round(best)}px`);
       }
-      if (best) root.style.setProperty('--search-w', `${Math.round(best)}px`);
     }
   }
   // The board: as many columns as cards MIN_CARD wide fit. Fewer cards than that sit in one row, centered, each as wide
   // as a column would be (in columns, short cards would stack under one another and leave columns empty).
   const board = $('#board');
-  if (board.hidden) return;
+  if (board.hidden || !board.getClientRects().length) return;
   const cardFit = Math.max(1, Math.floor((board.clientWidth + gap) / (MIN_CARD + gap)));
   board.style.setProperty('--board-cols', cardFit);
   board.style.setProperty('--card-w', `${(board.clientWidth - (cardFit - 1) * gap) / cardFit}px`);
   board.classList.toggle('few', board.children.length <= cardFit);
 }
 addEventListener('resize', () => { fitGrid(); balance(); clearClock(); placeInlineSettings(); });
+// The grid or the board coming back on the page (from the Living Workspace, say) or changing width without the window
+// doing so: lay it out again. fitGrid sets nothing that changes it again: an icon grid's width follows --c, which a
+// second call leaves as it is.
+new ResizeObserver(() => { fitGrid(); balance(); }).observe($('#grid'));
+new ResizeObserver(() => fitGrid()).observe($('#board'));
 
 // `copy`: a dial of a group the user can't change can be copied into their own groups instead.
 function dialTile(d, movable, copy) {
@@ -4881,7 +4910,7 @@ $('#sort-go').addEventListener('click', async (e) => {
 const settingsDialog = $('#settings-dialog');
 // The sliders of the Appearance tab: each is the setting of its name, shown beside it the way given here.
 const sliders = {
-  columns: ['columns', String], size: ['size', (v) => `${v}%`], gap: ['gap', String], radius: ['radius', String], text: ['text', String],
+  columns: ['columns', columnsShown], size: ['size', (v) => `${v}%`], gap: ['gap', String], radius: ['radius', String], text: ['text', String],
   bgDim: ['bg-dim', (v) => `${v}%`], bgBlur: ['bg-blur', (v) => `${v} px`], cardOpacity: ['card-opacity', (v) => `${v}%`],
 };
 function syncLookControls() {

@@ -2657,5 +2657,17 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blokuje přímé otevírání místních souborů — cesta zkopírována."
+  },
+  "columnsFit_one": {
+    "message": "Do tohoto okna se vejde jen $1 na řádek. Rozšiřte okno, aby se jich vešlo víc."
+  },
+  "columnsFit_other": {
+    "message": "Do tohoto okna se vejde jen $1 na řádek. Rozšiřte okno, aby se jich vešlo víc."
+  },
+  "columnsFit_few": {
+    "message": "Do tohoto okna se vejdou jen $1 na řádek. Rozšiřte okno, aby se jich vešlo víc."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 v tomto okně)"
   }
 }

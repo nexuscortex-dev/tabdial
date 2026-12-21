@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox hindrer direkte åpning av lokale filer — banen er kopiert."
+  },
+  "columnsFit_one": {
+    "message": "Det er bare plass til $1 per rad i dette vinduet. Gjør vinduet bredere for å få flere."
+  },
+  "columnsFit_other": {
+    "message": "Det er bare plass til $1 per rad i dette vinduet. Gjør vinduet bredere for å få flere."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 i dette vinduet)"
   }
 }

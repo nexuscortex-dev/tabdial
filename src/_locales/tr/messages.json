@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox yerel dosyaların doğrudan açılmasını engeller — yol kopyalandı."
+  },
+  "columnsFit_one": {
+    "message": "Bu pencereye her satıra yalnızca $1 sığıyor. Daha fazlası için pencereyi genişletin."
+  },
+  "columnsFit_other": {
+    "message": "Bu pencereye her satıra yalnızca $1 sığıyor. Daha fazlası için pencereyi genişletin."
+  },
+  "columnsHere": {
+    "message": "$1 (bu pencerede $2)"
   }
 }

@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox empêche d'ouvrir directement les fichiers locaux — chemin copié."
+  },
+  "columnsFit_one": {
+    "message": "Cette fenêtre n’en affiche que $1 par ligne. Élargissez-la pour en voir plus."
+  },
+  "columnsFit_other": {
+    "message": "Cette fenêtre n’en affiche que $1 par ligne. Élargissez-la pour en voir plus."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 dans cette fenêtre)"
   }
 }

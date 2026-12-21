@@ -1,10 +1,11 @@
-// The icon grid reads best in whole rows: when the last row would hold only a few tiles, use fewer columns so the
-// tiles spread over the rows instead. Pure, so the choice is unit-tested without a browser.
-export function balancedColumns(n, cols) {
-  if (n <= cols) return cols;
-  const rows = Math.ceil(n / cols);
-  const last = n - (rows - 1) * cols;
-  return last < Math.ceil(cols / 2) ? Math.ceil(n / rows) : cols;
+// How many dials go to a row, and how wide each one is. Settings asks for `columns` dials up to `want` pixels wide:
+// that many always, whatever the number of dials, so a dial keeps its place when another is added or deleted. When
+// the room is too narrow for them at `want`, they narrow, down to `least` (or `want` when that is less), and only
+// then does a row hold fewer. Pure, so the choice is unit-tested without a browser.
+export function rowFit(room, columns, want, least, gap) {
+  const floor = Math.min(want, least);
+  const cols = Math.max(1, Math.min(columns, Math.floor((room + gap) / (floor + gap))));
+  return { cols, width: Math.max(floor, Math.min(want, (room - (cols - 1) * gap) / cols)) };
 }
 // Icon-style dials can be bigger on a bigger screen: 1 up to a 1536-by-864 window, growing to 1.3, whichever of
 // the two directions allows. Pure, so it is unit-tested without a browser.

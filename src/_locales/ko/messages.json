@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox에서는 로컬 파일을 직접 열 수 없어 경로를 복사했습니다."
+  },
+  "columnsFit_one": {
+    "message": "이 창에서는 한 줄에 $1개까지만 들어갑니다. 창을 넓히면 더 늘어납니다."
+  },
+  "columnsFit_other": {
+    "message": "이 창에서는 한 줄에 $1개까지만 들어갑니다. 창을 넓히면 더 늘어납니다."
+  },
+  "columnsHere": {
+    "message": "$1(이 창에서는 $2)"
   }
 }

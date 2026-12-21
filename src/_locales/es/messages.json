@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox impide abrir archivos locales directamente — ruta copiada."
+  },
+  "columnsFit_one": {
+    "message": "En esta ventana solo cabe $1 por fila. Ensánchala para ver más."
+  },
+  "columnsFit_other": {
+    "message": "En esta ventana solo caben $1 por fila. Ensánchala para ver más."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 en esta ventana)"
   }
 }

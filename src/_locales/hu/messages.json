@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "A Firefox tiltja a helyi fájlok közvetlen megnyitását — elérési út másolva."
+  },
+  "columnsFit_one": {
+    "message": "Ebbe az ablakba soronként csak $1 fér el. Szélesítse ki az ablakot, hogy több elférjen."
+  },
+  "columnsFit_other": {
+    "message": "Ebbe az ablakba soronként csak $1 fér el. Szélesítse ki az ablakot, hogy több elférjen."
+  },
+  "columnsHere": {
+    "message": "$1 (ebben az ablakban $2)"
   }
 }

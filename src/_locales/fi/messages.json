@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox estää paikallisten tiedostojen suoran avaamisen — polku kopioitu."
+  },
+  "columnsFit_one": {
+    "message": "Tähän ikkunaan mahtuu vain $1 riville. Levennä ikkunaa, niin mahtuu enemmän."
+  },
+  "columnsFit_other": {
+    "message": "Tähän ikkunaan mahtuu vain $1 riville. Levennä ikkunaa, niin mahtuu enemmän."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 tässä ikkunassa)"
   }
 }

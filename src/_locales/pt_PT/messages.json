@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "O Firefox impede abrir ficheiros locais diretamente — caminho copiado."
+  },
+  "columnsFit_one": {
+    "message": "Nesta janela só cabe $1 por linha. Alargue a janela para ver mais."
+  },
+  "columnsFit_other": {
+    "message": "Nesta janela só cabem $1 por linha. Alargue a janela para ver mais."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 nesta janela)"
   }
 }

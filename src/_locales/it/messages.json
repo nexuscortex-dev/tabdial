@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox impedisce l'apertura diretta di file locali — percorso copiato."
+  },
+  "columnsFit_one": {
+    "message": "In questa finestra ne entra solo $1 per riga. Allargala per vederne di più."
+  },
+  "columnsFit_other": {
+    "message": "In questa finestra ne entrano solo $1 per riga. Allargala per vederne di più."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 in questa finestra)"
   }
 }

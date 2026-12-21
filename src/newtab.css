@@ -894,6 +894,8 @@ body[data-dial-style="icon"][data-tone="light"][data-bg-kind="photo"] #grid .add
 .range-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
 .range output { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .range input { width: 100%; margin: 0; }
+.range-note { margin-top: -4px; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+.range-note[hidden] { display: none; }
 .hint { margin: 0; font-size: 13px; color: var(--ink-2); }
 .hint a { color: var(--accent); font-weight: 500; text-underline-offset: 2px; }
 details summary { width: fit-content; font-size: 13px; font-weight: 500; color: var(--accent); cursor: pointer; }

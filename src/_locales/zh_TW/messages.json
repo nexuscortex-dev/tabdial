@@ -238,7 +238,7 @@
     "message": "上傳背景圖片"
   },
   "dialsPerRow": {
-    "message": "每行網站數"
+    "message": "每列網站數"
   },
   "searchPlaceholder": {
     "message": "搜尋網站或網頁"
@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox 限制擴充功能直接開啟本機檔案，已複製路徑"
+  },
+  "columnsFit_one": {
+    "message": "目前視窗每列只放得下 $1 個，加寬視窗可放更多。"
+  },
+  "columnsFit_other": {
+    "message": "目前視窗每列只放得下 $1 個，加寬視窗可放更多。"
+  },
+  "columnsHere": {
+    "message": "$1（目前視窗 $2）"
   }
 }

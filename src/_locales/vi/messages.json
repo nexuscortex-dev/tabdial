@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox chặn mở trực tiếp tệp cục bộ — đã sao chép đường dẫn."
+  },
+  "columnsFit_one": {
+    "message": "Cửa sổ này chỉ vừa $1 mục mỗi hàng. Mở rộng cửa sổ để hiện thêm."
+  },
+  "columnsFit_other": {
+    "message": "Cửa sổ này chỉ vừa $1 mục mỗi hàng. Mở rộng cửa sổ để hiện thêm."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 trong cửa sổ này)"
   }
 }

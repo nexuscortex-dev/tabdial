@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blokkeert het direct openen van lokale bestanden — pad gekopieerd."
+  },
+  "columnsFit_one": {
+    "message": "In dit venster past maar $1 per rij. Maak het breder voor meer."
+  },
+  "columnsFit_other": {
+    "message": "In dit venster passen maar $1 per rij. Maak het breder voor meer."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 in dit venster)"
   }
 }

@@ -768,7 +768,8 @@
           </label>
           <label class="range">
             <span class="range-head"><span data-i18n="dialsPerRow"></span><output id="columns-out"></output></span>
-            <input id="columns" type="range" min="3" max="12">
+            <input id="columns" type="range" min="3" max="12" aria-describedby="columns-note">
+            <small id="columns-note" class="range-note" role="status" hidden></small>
           </label>
           <label class="range">
             <span class="range-head"><span data-i18n="dialSize"></span><output id="size-out"></output></span>

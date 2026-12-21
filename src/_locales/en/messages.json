@@ -2959,5 +2959,17 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blocks opening local files directly — path copied."
+  },
+  "columnsFit_one": {
+    "message": "This window fits only $1 per row. Widen it for more.",
+    "description": "Under the Dials per row slider in Settings, when the window is too narrow for the number chosen even with the dials made smaller. $1 = how many dials fit in a row (fewer than chosen)."
+  },
+  "columnsFit_other": {
+    "message": "This window fits only $1 per row. Widen it for more.",
+    "description": "The same, for every other number. $1 = the number."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 in this window)",
+    "description": "The value beside the Dials per row slider when the window holds fewer than chosen. $1 = the number chosen, $2 = how many fit in a row in this window."
   }
 }

@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blokerer direkte åbning af lokale filer — sti kopieret."
+  },
+  "columnsFit_one": {
+    "message": "Der er kun plads til $1 pr. række i dette vindue. Gør vinduet bredere for at få flere."
+  },
+  "columnsFit_other": {
+    "message": "Der er kun plads til $1 pr. række i dette vindue. Gør vinduet bredere for at få flere."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 i dette vindue)"
   }
 }

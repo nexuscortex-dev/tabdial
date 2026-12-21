@@ -2630,5 +2630,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blockerar direkt öppning av lokala filer — sökvägen kopierad."
+  },
+  "columnsFit_one": {
+    "message": "I det här fönstret får bara $1 plats per rad. Gör fönstret bredare för fler."
+  },
+  "columnsFit_other": {
+    "message": "I det här fönstret får bara $1 plats per rad. Gör fönstret bredare för fler."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 i det här fönstret)"
   }
 }

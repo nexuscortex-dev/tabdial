@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox 限制扩展直接打开本地文件，已复制路径"
+  },
+  "columnsFit_one": {
+    "message": "当前窗口每行只放得下 $1 个，加宽窗口可放更多。"
+  },
+  "columnsFit_other": {
+    "message": "当前窗口每行只放得下 $1 个，加宽窗口可放更多。"
+  },
+  "columnsHere": {
+    "message": "$1（当前窗口 $2）"
   }
 }

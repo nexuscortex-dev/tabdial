@@ -2657,5 +2657,17 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox blochează deschiderea directă a fișierelor locale — calea a fost copiată."
+  },
+  "columnsFit_one": {
+    "message": "În această fereastră încape doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+  },
+  "columnsFit_other": {
+    "message": "În această fereastră încap doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+  },
+  "columnsFit_few": {
+    "message": "În această fereastră încap doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+  },
+  "columnsHere": {
+    "message": "$1 ($2 în această fereastră)"
   }
 }

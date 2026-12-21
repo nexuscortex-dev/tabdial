@@ -2699,5 +2699,14 @@
   },
   "fileTabCopiedFirefox": {
     "message": "Firefox ではローカルファイルを直接開けないため、パスをコピーしました。"
+  },
+  "columnsFit_one": {
+    "message": "このウィンドウでは 1 行に $1 個までです。ウィンドウを広げると増やせます。"
+  },
+  "columnsFit_other": {
+    "message": "このウィンドウでは 1 行に $1 個までです。ウィンドウを広げると増やせます。"
+  },
+  "columnsHere": {
+    "message": "$1（このウィンドウでは $2）"
   }
 }
