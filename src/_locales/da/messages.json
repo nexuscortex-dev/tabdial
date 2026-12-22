@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Send feedback"
   },
+  "feedbackIdeas": {
+    "message": "Feedback og ideer"
+  },
   "catWork": {
     "message": "Arbejde",
     "description": "Preset category name for single-group Sort."

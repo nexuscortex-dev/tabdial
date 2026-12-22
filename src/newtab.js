@@ -7248,6 +7248,10 @@ async function askForRating({ mode = 'moment', consumePending = false } = {}) {
   return true;
 }
 $('#settings-rate-link').href = storeReviewUrl();
+$('#settings-feedback-link').href = feedbackPageUrl(chrome.runtime.getManifest().version, 'settings');
+// In a narrow window the link can lie where the settings button was: the second click of a double-click on that button
+// must not open it.
+$('#settings-feedback-link').addEventListener('click', (e) => { if (e.detail > 1) e.preventDefault(); });
 $('#settings-rate-link').addEventListener('click', () => chrome.storage.local.set({ ratingPromptDone: true }));
 $('#rate-yes').addEventListener('click', () => {
   $('#rate-step-ask').hidden = true;

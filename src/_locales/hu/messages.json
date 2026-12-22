@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Visszajelzés küldése"
   },
+  "feedbackIdeas": {
+    "message": "Visszajelzés és ötletek"
+  },
   "catWork": {
     "message": "Munka",
     "description": "Preset category name for single-group Sort."

@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Lähetä palautetta"
   },
+  "feedbackIdeas": {
+    "message": "Palaute ja ideat"
+  },
   "catWork": {
     "message": "Työ",
     "description": "Preset category name for single-group Sort."

@@ -1419,6 +1419,9 @@
   "rateSendFeedback": {
     "message": "Trimite feedback"
   },
+  "feedbackIdeas": {
+    "message": "Feedback și idei"
+  },
   "catWork": {
     "message": "Munca",
     "description": "Preset category name for single-group Sort."

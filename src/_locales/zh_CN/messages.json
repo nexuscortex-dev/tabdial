@@ -1461,6 +1461,9 @@
   "rateSendFeedback": {
     "message": "发送反馈"
   },
+  "feedbackIdeas": {
+    "message": "反馈与建议"
+  },
   "catWork": {
     "message": "工作",
     "description": "Preset category name for single-group Sort."

@@ -1419,6 +1419,9 @@
   "rateSendFeedback": {
     "message": "Wyślij opinię"
   },
+  "feedbackIdeas": {
+    "message": "Opinie i pomysły"
+  },
   "catWork": {
     "message": "Praca",
     "description": "Preset category name for single-group Sort."

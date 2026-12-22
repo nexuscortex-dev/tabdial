@@ -64,5 +64,7 @@ export function nextSnoozeState(currentCount = 0, days = CLOSE_SNOOZE_DAYS, now 
 
 export const shouldRetireJumpTip = (shownCount = 0) => (shownCount || 0) >= JUMP_TIP_MAX_SHOWN;
 
-export const feedbackPageUrl = (version = '') =>
-  version ? `https://nexuscortex.dev/tabdial/feedback/?v=${encodeURIComponent(version)}` : 'https://nexuscortex.dev/tabdial/feedback/';
+export const feedbackPageUrl = (version = '', from = '') => {
+  const query = [version && `v=${encodeURIComponent(version)}`, from && `from=${encodeURIComponent(from)}`].filter(Boolean).join('&');
+  return `https://nexuscortex.dev/tabdial/feedback/${query && `?${query}`}`;
+};

@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Geri bildirim gönder"
   },
+  "feedbackIdeas": {
+    "message": "Geri bildirim ve fikirler"
+  },
   "catWork": {
     "message": "İş",
     "description": "Preset category name for single-group Sort."

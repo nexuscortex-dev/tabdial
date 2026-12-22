@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "傳送回饋"
   },
+  "feedbackIdeas": {
+    "message": "回饋與建議"
+  },
   "catWork": {
     "message": "工作",
     "description": "Preset category name for single-group Sort."

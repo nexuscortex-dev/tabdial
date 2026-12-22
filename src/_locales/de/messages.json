@@ -1461,6 +1461,9 @@
   "rateSendFeedback": {
     "message": "Feedback senden"
   },
+  "feedbackIdeas": {
+    "message": "Feedback & Ideen"
+  },
   "catWork": {
     "message": "Arbeit",
     "description": "Preset category name for single-group Sort."

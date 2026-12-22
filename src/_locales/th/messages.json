@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "ส่งข้อเสนอแนะ"
   },
+  "feedbackIdeas": {
+    "message": "ความคิดเห็นและข้อเสนอแนะ"
+  },
   "catWork": {
     "message": "ทำงาน",
     "description": "Preset category name for single-group Sort."

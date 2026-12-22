@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "फ़ीडबैक भेजें"
   },
+  "feedbackIdeas": {
+    "message": "फ़ीडबैक और सुझाव"
+  },
   "catWork": {
     "message": "काम",
     "description": "Preset category name for single-group Sort."

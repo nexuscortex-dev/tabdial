@@ -13,7 +13,7 @@ import { checkLink } from './cleanup.js';
 import { WHATS_NEW_ID } from './whatsnew.js';
 import { fetchPageText } from './extract.js';
 import { captureCurrentSnapshot } from './snapshots.js';
-import { recordActiveDay } from './rating.js';
+import { recordActiveDay, feedbackPageUrl } from './rating.js';
 import { launchWorkspaceIntent, takeOrganizeAfterGrant } from './popup-workspace.js';
 
 // Folders hold dials and other folders (merge.js). These four find and move one inside a group without ever leaving
@@ -124,8 +124,9 @@ function addTab(tab, options) {
   return done;
 }
 
-// Right-click on a page or link: add it to the active group the user can change. The rows are made afresh whenever
-// the service worker is told of an install or browser start; removeAll first keeps a restarted worker from doubling them.
+// Right-click on a page or link: add it to the active group the user can change. On the toolbar icon: open the feedback
+// page. The rows are made afresh whenever the service worker is told of an install or browser start; removeAll first
+// keeps a restarted worker from doubling them.
 function contextMenuCall(method, ...args) {
   return new Promise((resolve, reject) => {
     let finished = false;
@@ -160,6 +161,8 @@ async function createContextMenus() {
     contexts: ['link'],
     targetUrlPatterns: ['http://*/*', 'https://*/*'],
   });
+  // Last, so a failure here leaves the two above. Chrome and Firefox both read a single & in a title as an access key.
+  await contextMenuCall('create', { id: 'tabdial-feedback', title: t('feedbackIdeas').replaceAll('&', '&&'), contexts: ['action'] });
 }
 // Install and startup can arrive together after a browser update. Queue the recreate so two workers of this event
 // pair can't interleave removeAll/create and either duplicate an id or remove rows the other just made.
@@ -180,11 +183,12 @@ function linkTitle(url, selection) {
 }
 chrome.contextMenus?.onClicked.addListener(async (info, tab) => {
   try {
+    if (info.menuItemId === 'tabdial-feedback') await chrome.tabs.create({ url: feedbackPageUrl(chrome.runtime.getManifest().version, 'menu') });
     if (info.menuItemId === 'tabdial-add-page') await addTab(tab);
     if (info.menuItemId !== 'tabdial-add-link' || !/^https?:/.test(info.linkUrl || '')) return;
     await addTab({ id: tab?.id, windowId: tab?.windowId, url: info.linkUrl, title: linkTitle(info.linkUrl, info.selectionText) }, { capture: false });
   } catch (err) {
-    console.error('Adding from the context menu failed', err);
+    console.error('Context menu action failed', err);
   }
 });
 

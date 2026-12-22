@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "피드백 보내기"
   },
+  "feedbackIdeas": {
+    "message": "피드백 및 제안"
+  },
   "catWork": {
     "message": "일",
     "description": "Preset category name for single-group Sort."

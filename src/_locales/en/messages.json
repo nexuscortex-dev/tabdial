@@ -1657,6 +1657,10 @@
   "rateSendFeedback": {
     "message": "Send feedback"
   },
+  "feedbackIdeas": {
+    "message": "Feedback & ideas",
+    "description": "Link beside the title of the settings panel, and the item in the toolbar icon's right-click menu; both open the feedback page."
+  },
   "catWork": {
     "message": "Work",
     "description": "Preset category name for single-group Sort."

@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Kirim masukan"
   },
+  "feedbackIdeas": {
+    "message": "Masukan & saran"
+  },
   "catWork": {
     "message": "Kerja",
     "description": "Preset category name for single-group Sort."

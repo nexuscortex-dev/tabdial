@@ -14,6 +14,7 @@
 <body class="cards-translucent">
 <script src="paint.js"></script>
 <svg hidden>
+  <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3A8 8 0 1 1 21 12z"/><path d="M9 11h7M9 14.5h4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 7 3 3v2H7v-2l3-3z"/><path d="M12 16v5"/></symbol>
   <symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
@@ -657,7 +658,10 @@
 
 <dialog id="settings-dialog" class="drawer right settings" closedby="any" aria-labelledby="settings-heading">
   <form method="dialog">
-    <h2 id="settings-heading" data-i18n="settings"></h2>
+    <div class="settings-head">
+      <h2 id="settings-heading" data-i18n="settings"></h2>
+      <a id="settings-feedback-link" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-feedback"/></svg><span data-i18n="feedbackIdeas"></span></a>
+    </div>
     <div id="settings-tabs" class="tabs" role="radiogroup" aria-labelledby="settings-heading">
       <label><input type="radio" name="tab" value="look" class="vh"><span data-i18n="appearance"></span></label>
       <label><input type="radio" name="tab" value="sync" class="vh"><span data-i18n="sync"></span></label>

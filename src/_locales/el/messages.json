@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Αποστολή σχολίων"
   },
+  "feedbackIdeas": {
+    "message": "Σχόλια και ιδέες"
+  },
   "catWork": {
     "message": "Εργασία",
     "description": "Preset category name for single-group Sort."

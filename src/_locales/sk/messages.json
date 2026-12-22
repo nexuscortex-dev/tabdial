@@ -1419,6 +1419,9 @@
   "rateSendFeedback": {
     "message": "Poslať spätnú väzbu"
   },
+  "feedbackIdeas": {
+    "message": "Spätná väzba a nápady"
+  },
   "catWork": {
     "message": "Práca",
     "description": "Preset category name for single-group Sort."

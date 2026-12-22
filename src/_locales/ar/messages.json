@@ -1473,6 +1473,9 @@
   "rateSendFeedback": {
     "message": "إرسال ملاحظات"
   },
+  "feedbackIdeas": {
+    "message": "ملاحظات واقتراحات"
+  },
   "catWork": {
     "message": "العمل",
     "description": "Preset category name for single-group Sort."

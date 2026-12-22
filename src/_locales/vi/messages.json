@@ -1392,6 +1392,9 @@
   "rateSendFeedback": {
     "message": "Gửi phản hồi"
   },
+  "feedbackIdeas": {
+    "message": "Phản hồi và góp ý"
+  },
   "catWork": {
     "message": "công việc",
     "description": "Preset category name for single-group Sort."

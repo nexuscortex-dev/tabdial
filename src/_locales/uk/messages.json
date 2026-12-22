@@ -1419,6 +1419,9 @@
   "rateSendFeedback": {
     "message": "Надіслати відгук"
   },
+  "feedbackIdeas": {
+    "message": "Відгуки та ідеї"
+  },
   "catWork": {
     "message": "Робота",
     "description": "Preset category name for single-group Sort."
