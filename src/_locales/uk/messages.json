@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Відкрити картки завдань"
+  },
+  "imageDisplay": {
+    "message": "Показ зображення"
+  },
+  "imageFitContain": {
+    "message": "Цілком"
+  },
+  "imageFitCover": {
+    "message": "Заповнити"
   }
 }

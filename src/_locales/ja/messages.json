@@ -2719,5 +2719,14 @@
   },
   "popupOpenTaskCards": {
     "message": "タスクカードを開く"
+  },
+  "imageDisplay": {
+    "message": "画像の表示"
+  },
+  "imageFitContain": {
+    "message": "全体"
+  },
+  "imageFitCover": {
+    "message": "埋める"
   }
 }

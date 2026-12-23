@@ -2719,5 +2719,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Ouvrir les cartes"
+  },
+  "imageDisplay": {
+    "message": "Affichage de l'image"
+  },
+  "imageFitContain": {
+    "message": "Entière"
+  },
+  "imageFitCover": {
+    "message": "Remplir"
   }
 }

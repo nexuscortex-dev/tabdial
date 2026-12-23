@@ -19,7 +19,7 @@ import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, kee
 import { isRemotePhoto, photoThumbOf, builtinPhoto } from './photos.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
-import { iconStore, hostHue, hostTint } from './siteicons.js';
+import { iconStore, hostHue, hostTint, classifyImage, peekImageShape, probeImage, ensureSvgSize, imageFit, withImageFit, IMAGE_FIT_RESERVE } from './siteicons.js';
 import { rowFit, screenFit, clampTodoShare, scrollFadeState } from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
 import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
@@ -268,57 +268,184 @@ function iconLookOf(url) {
   return siteIcons.iconLook[url] || '';
 }
 
-// The dial's own picture filling the thumb, as before.
-function coverImg(image) {
-  const img = new Image();
+// The dial's own picture filling the thumb, reusing an already-decoded element when available.
+function coverImg(image, reusedImg = null) {
+  const img = reusedImg && !reusedImg.isConnected ? reusedImg : new Image();
   img.className = 'cover';
   img.alt = '';
-  img.src = image;
+  if (!reusedImg || reusedImg !== img) img.src = image;
   return img;
 }
 
-// In icon style a dial's own picture earns the square plate only when it reads like an icon: an SVG (the custom
-// icons) or a roughly square bitmap. A page screenshot would be a tiny unreadable crop there, so the site's cover is
-// drawn instead. Squareness needs the picture decoded, so it is measured once per image (thumbShapes); while it is
-// unknown the cover shows, and a picture that turns out square is swapped in.
-const thumbShapes = new Map(); // image string -> the decoded picture is roughly square
-// `asIs`: the dial dialog's preview, where the picture just uploaded or pasted is always shown, whatever the style.
+// A dial's own picture is classified once per image string (thumbShapes) as either 'logo' or 'picture':
+// - Data JPEG/PNG screenshots outside [0.8, 1.25] are fast-pathed synchronously via peekImageShape so frame 1 draws
+//   img.cover and the title favicon with no blank flash or shift.
+// - Remote http(s) images load once plainly without CORS or pixel reads, classifying by aspect ratio only and reusing
+//   the decoded <img> element so display is never delayed by a second request.
+// - In card style (and the dialog's preview, `asIs`), a logo sits centered on a tinted .site.own chip so it is never
+//   cropped; a picture (screenshot, photo, or data:image/svg+xml custom icon) fills the card as img.cover.
+// - In icon style, an opaque square logo keeps img.cover, a transparent or unknown-alpha logo gets a .site.own plate,
+//   and pictures/wide opaque images fall back to the site cover unless overridden by the image's tabdial-fit marker.
+const thumbShapes = new Map(); // image string -> classification from siteicons.js
+const thumbPending = new Map(); // image string -> in-flight probe promise resolving { shape, img }
+function loadThumbShape(image) {
+  if (thumbShapes.has(image)) return Promise.resolve({ shape: thumbShapes.get(image), img: null });
+  const peeked = peekImageShape(image);
+  if (peeked) {
+    thumbShapes.set(image, peeked);
+    return Promise.resolve({ shape: peeked, img: null });
+  }
+  let task = thumbPending.get(image);
+  if (!task) {
+    if (/^https?:\/\//i.test(image)) {
+      const img = new Image();
+      img.alt = '';
+      img.src = image;
+      task = img.decode().then(
+        () => {
+          const shape = img.naturalWidth > 0 && img.naturalHeight > 0
+            ? classifyImage({ width: img.naturalWidth, height: img.naturalHeight, data: null })
+            : classifyImage({ width: 0, height: 0 });
+          thumbShapes.set(image, shape);
+          thumbPending.delete(image);
+          return { shape, img };
+        },
+        () => {
+          const shape = classifyImage({ width: 0, height: 0 });
+          thumbShapes.set(image, shape);
+          thumbPending.delete(image);
+          return { shape, img };
+        },
+      );
+    } else {
+      task = probeImage(image).then((shape) => {
+        thumbShapes.set(image, shape);
+        thumbPending.delete(image);
+        return { shape, img: null };
+      });
+    }
+    thumbPending.set(image, task);
+  }
+  return task;
+}
+
+function ownLogoEl(url, image, shape, title, iconStyle = false, reusedImg = null) {
+  const cover = document.createElement('div');
+  cover.className = 'site own';
+  // Prefer the picture's own dominant color when pixels were readable; fall back to the site's icon/brand tint when
+  // pixel reading was unavailable (for instance remote http(s) images or custom SVG icons).
+  const rgb = shape.hasPixels ? (shape.rgb || [])
+    : (icons[url]?.length ? icons[url] : url ? (brandFor(url)?.rgb || hostTint(url)) : []);
+  tint(cover, rgb);
+  if (shape.light) cover.classList.add('light-logo');
+  if (!shape.hasPixels) {
+    // Unknown transparency (http(s) image or SVG): stay on a padded light chip (never full/cover); widen wide images.
+    if (!shape.square && shape.aspect > 1.25) cover.classList.add('wide');
+  } else if (!iconStyle && !shape.transparent && shape.square && Math.abs(shape.aspect - 1) <= 0.08) {
+    cover.classList.add('full');
+  } else if (!shape.square && shape.aspect > 1.25) {
+    cover.classList.add('wide');
+  } else {
+    cover.classList.add('large');
+  }
+  const img = reusedImg && !reusedImg.isConnected ? reusedImg : new Image();
+  img.className = '';
+  img.alt = '';
+  if (!reusedImg || reusedImg !== img) img.src = image;
+  cover.append(img);
+  return cover;
+}
+
+function thumbContent(url, image, shape, title, iconStyle, fit = '', reusedImg = null) {
+  if (fit === 'contain') return ownLogoEl(url, image, shape, title, iconStyle, reusedImg);
+  if (fit === 'cover') {
+    if (iconStyle) return shape.square ? coverImg(image, reusedImg) : null;
+    return coverImg(image, reusedImg);
+  }
+  if (shape.kind === 'logo') {
+    if (iconStyle) {
+      if (!shape.hasPixels) return ownLogoEl(url, image, shape, title, true, reusedImg);
+      if (!shape.transparent && shape.square) return coverImg(image, reusedImg);
+      if (shape.transparent) return ownLogoEl(url, image, shape, title, true, reusedImg);
+      return null;
+    }
+    return ownLogoEl(url, image, shape, title, false, reusedImg);
+  }
+  return iconStyle ? null : coverImg(image, reusedImg);
+}
+
+// `asIs`: the dial dialog's preview, where the picture just uploaded or pasted is always shown, using card rules.
+// The optional manual display mode (`contain` | `cover`) is carried inside `image` itself (siteicons.js imageFit /
+// withImageFit); shapes, pending loads and actual <img> src values all use the clean URL with that marker stripped.
 function thumbEl(url, image, title = '', asIs = false) {
   const box = document.createElement('div');
   box.className = 'thumb';
   const iconStyle = document.body.dataset.dialStyle === 'icon' && !asIs;
-  const iconic = image && (!iconStyle || image.startsWith('data:image/svg+xml') || thumbShapes.get(image) === true);
-  let shot = Boolean(iconic); // the dial's picture is on the plate: a late cover update must not win it back
-  if (iconic) {
-    box.append(coverImg(image));
+  const override = imageFit(image);
+  const src = override ? withImageFit(image, '') : image;
+  const isSvg = Boolean(src && /^data:image\/svg\+xml/i.test(src));
+  const drawSiteCover = () => {
+    if (!url) return;
+    // The site's icon if the browser has one, else its first letter. A 16-pixel icon is crisper as that letter; a
+    // 32-pixel one is never enlarged past its own size. Known icons are drawn right away; every icon is checked again
+    // in the background, in case the browser got (or lost) it since, or its measured size or look changed.
+    const cover = (rgb, res, look) => (rgb && res !== 16 ? iconCover(url, rgb, res, look) : letterCover(url, title, rgb, look));
+    const shown = icons[url] || (packEntry(url) ? [] : null);
+    const shownSrc = faviconUrl(url, 64);
+    const shownRes = resolutionOf(url);
+    const shownLook = iconLookOf(url);
+    box.append(cover(shown, shownRes, shownLook));
+    findIcon(url).then((rgb) => {
+      const res = resolutionOf(url);
+      const look = iconLookOf(url);
+      if (!shot && (String(rgb) !== String(shown) || faviconUrl(url, 64) !== shownSrc || res !== shownRes || String(look) !== String(shownLook))) {
+        box.replaceChildren(cover(rgb, res, look));
+      }
+    });
+  };
+
+  let shot = false; // the dial's picture is on the plate: a late cover update must not win it back
+  if (!src) {
+    drawSiteCover();
+    return box;
+  }
+  if (override === 'cover' && !iconStyle) {
+    shot = true;
+    box.append(coverImg(src));
+    return box;
+  }
+  if (isSvg) {
+    shot = true;
+    const svgShape = { kind: 'picture', aspect: 1, square: true, transparent: false, light: false, rgb: null, hasPixels: false, isSvg: true };
+    box.append(override === 'contain' ? ownLogoEl(url, src, svgShape, title, iconStyle) : coverImg(src));
+    return box;
+  }
+  if (!thumbShapes.has(src)) {
+    const peeked = peekImageShape(src);
+    if (peeked) thumbShapes.set(src, peeked);
+  }
+  if (thumbShapes.has(src)) {
+    const el = thumbContent(url, src, thumbShapes.get(src), title, iconStyle, override);
+    if (el) {
+      shot = true;
+      box.append(el);
+    } else {
+      drawSiteCover();
+    }
+    return box;
+  }
+  if (iconStyle) {
+    drawSiteCover();
+    loadThumbShape(src).then(({ shape, img }) => {
+      const el = thumbContent(url, src, shape, title, true, override, img);
+      if (el) { shot = true; box.replaceChildren(el); }
+    });
   } else {
-    if (image && iconStyle && !image.startsWith('data:image/svg+xml') && !thumbShapes.has(image)) {
-      const probe = new Image();
-      probe.src = image;
-      probe.decode().then(() => {
-        const square = probe.naturalWidth / probe.naturalHeight >= 0.8 && probe.naturalWidth / probe.naturalHeight <= 1.25;
-        thumbShapes.set(image, square);
-        if (square) { shot = true; box.replaceChildren(coverImg(image)); }
-      }).catch(() => thumbShapes.set(image, false));
-    }
-    if (url) {
-      // The site's icon if the browser has one, else its first letter. A 16-pixel icon is crisper as that letter; a
-      // 32-pixel one is never enlarged past its own size. Known icons are drawn right away; every icon is checked again
-      // in the background, in case the browser got (or lost) it since, or its measured size or look changed.
-      const cover = (rgb, res, look) => (rgb && res !== 16 ? iconCover(url, rgb, res, look) : letterCover(url, title, rgb, look));
-      const shown = icons[url] || (packEntry(url) ? [] : null);
-      const shownSrc = faviconUrl(url, 64);
-      const shownRes = resolutionOf(url);
-      const shownLook = iconLookOf(url);
-      box.append(cover(shown, shownRes, shownLook));
-      findIcon(url).then((rgb) => {
-        const res = resolutionOf(url);
-        const look = iconLookOf(url);
-        if (!shot && (String(rgb) !== String(shown) || faviconUrl(url, 64) !== shownSrc || res !== shownRes || String(look) !== String(shownLook))) {
-          box.replaceChildren(cover(rgb, res, look));
-        }
-      });
-    }
+    // Card style and preview stay empty until measured so a logo never flashes full-bleed or as the site icon first.
+    loadThumbShape(src).then(({ shape, img }) => {
+      shot = true;
+      box.replaceChildren(thumbContent(url, src, shape, title, false, override, img));
+    });
   }
   return box;
 }
@@ -2822,7 +2949,10 @@ for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('c
 const dialDialog = $('#dial-dialog');
 const dialForm = $('#dial-form');
 let editingId = null; // by id, not object: the state is reloaded when another tab or computer changes it
+let initialDialImage = ''; // original dial.image as opened, preserved byte-for-byte when image and fit are unchanged
 let pendingImage = '';
+let pendingFit = ''; // manual override ('contain' | 'cover'), or '' for auto
+let previewToken = 0;
 let pendingIcon = ''; // the site's own icon (128-pixel picture): the dial's kept one, or one just fetched for pendingIconFor
 let pendingIconFor = '';
 let dialOpenings = 0; // which opening of the dialog an answer that comes late belongs to
@@ -2846,6 +2976,7 @@ function markCustomColor() {
 function makeCustomIcon() {
   customIconColor = customColorButtons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.color || CUSTOM_ICON_COLORS[0];
   pendingImage = buildCustomIconDataUrl({ text: $('#custom-icon-text').value, color: customIconColor });
+  pendingFit = '';
   dialForm.imageUrl.value = '';
   refreshPreview();
 }
@@ -2866,18 +2997,64 @@ $('#custom-icon-text').addEventListener('input', (e) => {
 });
 $('#custom-icon-apply').addEventListener('click', makeCustomIcon);
 
+const fitGroup = $('#dial-fit');
+const fitButtons = [...fitGroup.querySelectorAll('button[data-fit]')];
+const markFitButtons = (active) => {
+  for (const b of fitButtons) b.setAttribute('aria-pressed', String(b.dataset.fit === active));
+};
+for (const b of fitButtons) {
+  b.addEventListener('click', () => {
+    if (!pendingImage) return;
+    const next = b.dataset.fit;
+    if (next !== 'contain' && next !== 'cover') return;
+    pendingFit = next;
+    refreshPreview();
+  });
+}
+
 function refreshPreview() {
+  const token = ++previewToken;
   const url = normalizeUrl(dialForm.url.value);
   const fetched = pendingIcon && pendingIconFor === url ? pendingIcon : '';
-  $('#dial-preview').replaceWith(Object.assign(thumbEl(url, pendingImage || fetched, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
+  const shown = pendingImage ? withImageFit(pendingImage, pendingFit) : fetched;
+  $('#dial-preview').replaceWith(Object.assign(thumbEl(url, shown, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
   $('#dial-preview').classList.add('preview');
   $('#clear-image').hidden = !pendingImage;
+  fitGroup.hidden = !pendingImage;
+  if (!pendingImage) {
+    markFitButtons('');
+    return;
+  }
+  if (pendingFit === 'contain' || pendingFit === 'cover') {
+    markFitButtons(pendingFit);
+    return;
+  }
+  if (/^data:image\/svg\+xml/i.test(pendingImage)) {
+    markFitButtons('cover');
+    return;
+  }
+  if (!thumbShapes.has(pendingImage)) {
+    const peeked = peekImageShape(pendingImage);
+    if (peeked) thumbShapes.set(pendingImage, peeked);
+  }
+  if (thumbShapes.has(pendingImage)) {
+    markFitButtons(thumbShapes.get(pendingImage).kind === 'logo' ? 'contain' : 'cover');
+    return;
+  }
+  markFitButtons(''); // auto classification still pending: highlight neither button
+  const target = pendingImage;
+  loadThumbShape(target).then(({ shape }) => {
+    if (token !== previewToken || pendingImage !== target || pendingFit) return;
+    markFitButtons(shape.kind === 'logo' ? 'contain' : 'cover');
+  });
 }
 
 // `copy`: a dial of a team group the user can't change, copied as a new dial into one of their own groups.
 function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   editingId = copy ? null : dial?.id ?? null;
-  pendingImage = copy ? '' : dial?.image || '';
+  initialDialImage = copy ? '' : dial?.image || '';
+  pendingFit = imageFit(initialDialImage);
+  pendingImage = pendingFit ? withImageFit(initialDialImage, '') : initialDialImage;
   pendingIcon = copy ? '' : dial?.icon || '';
   pendingIconFor = copy ? '' : dial?.url || '';
   dialOpenings++;
@@ -3110,15 +3287,16 @@ dialForm.imageFile.addEventListener('change', async () => {
   const file = dialForm.imageFile.files[0];
   if (!file) return;
   try {
-    pendingImage = await readAsDataUrl(file, 640);
+    pendingImage = await readDialImage(file, 640, MAX_DATA - IMAGE_FIT_RESERVE);
+    pendingFit = '';
     refreshPreview();
   } catch {
     showError(t('imageUnreadable'));
   }
 });
-dialForm.imageUrl.addEventListener('change', () => { pendingImage = dialForm.imageUrl.value.trim(); refreshPreview(); });
+dialForm.imageUrl.addEventListener('change', () => { pendingImage = withImageFit(dialForm.imageUrl.value.trim(), ''); pendingFit = ''; refreshPreview(); });
 $('#dial-from-drawer').addEventListener('click', () => { dialDialog.close(); $('#open-drawer').click(); });
-$('#clear-image').addEventListener('click', () => { pendingImage = ''; dialForm.imageUrl.value = ''; refreshPreview(); });
+$('#clear-image').addEventListener('click', () => { pendingImage = ''; pendingFit = ''; dialForm.imageUrl.value = ''; refreshPreview(); });
 
 // "Fetch title & icon": the background script reads the one site's page (hires.js siteMeta), with access to that site
 // alone, asked for inside the click and given back after, unless something else keeps it (WebDAV's server, the AI key's
@@ -3172,7 +3350,12 @@ dialDialog.addEventListener('close', () => {
   }
   const url = normalizeUrl(dialForm.url.value);
   if (!url) return;
-  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || (titleHint.url === url && titleHint.title) || '', image: pendingImage };
+  const initialClean = withImageFit(initialDialImage, '');
+  const initialFit = imageFit(initialDialImage);
+  const nextImage = pendingImage
+    ? (pendingImage === initialClean && pendingFit === initialFit ? initialDialImage : withImageFit(pendingImage, pendingFit))
+    : '';
+  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || (titleHint.url === url && titleHint.title) || '', image: nextImage };
   const groupId = dialForm.group.value;
   const adding = !editingId;
   let dial = editingId && findDial(editingId);
@@ -7283,6 +7466,55 @@ function readAsDataUrl(file, maxSide, keepBytes = 0) {
     img.onerror = reject;
     img.src = URL.createObjectURL(file);
   });
+}
+
+// Dial dialog uploads keep transparency (WebP, falling back to PNG when WebP encoding is unavailable) while opaque
+// pictures stay JPEG 0.85. SVGs are always rasterized (explicit dimensions added if missing). Large outputs shrink in
+// steps until they fit within sync.js MAX_DATA with room left for a `;tabdial-fit=contain` marker.
+async function readDialImage(file, maxSide = 640, maxLen = MAX_DATA - IMAGE_FIT_RESERVE) {
+  const isSvg = file.type === 'image/svg+xml' || /\.svg$/i.test(file.name || '');
+  const blob = isSvg ? new Blob([ensureSvgSize(await file.text(), maxSide)], { type: 'image/svg+xml' }) : file;
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = objectUrl;
+    await img.decode();
+    const natW = img.naturalWidth;
+    const natH = img.naturalHeight;
+    if (!(natW > 0 && natH > 0)) throw new Error('unreadable image');
+    const draw = (edge) => {
+      const scale = Math.min(1, edge / Math.max(natW, natH));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(natW * scale));
+      canvas.height = Math.max(1, Math.round(natH * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return { canvas, ctx };
+    };
+    const encode = (canvas, alpha) => {
+      if (alpha) {
+        const webp = canvas.toDataURL('image/webp', 0.85);
+        return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/png');
+      }
+      return canvas.toDataURL('image/jpeg', 0.85);
+    };
+    const first = draw(maxSide);
+    const data = first.ctx.getImageData(0, 0, first.canvas.width, first.canvas.height).data;
+    let alpha = false;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 250) { alpha = true; break; }
+    }
+    let out = encode(first.canvas, alpha);
+    const startEdge = Math.min(maxSide, Math.max(natW, natH));
+    for (const edge of [480, 360, 280, 220, 160, 128, 96, 64, 48, 32]) {
+      if (out.length <= maxLen) break;
+      if (edge >= startEdge) continue;
+      out = encode(draw(edge).canvas, alpha);
+    }
+    return out;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
 }
 
 // Keep open tabs in sync when another tab (or the toolbar button) changes the data.

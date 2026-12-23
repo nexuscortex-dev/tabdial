@@ -2719,5 +2719,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Apri schede attività"
+  },
+  "imageDisplay": {
+    "message": "Visualizzazione immagine"
+  },
+  "imageFitContain": {
+    "message": "Intera"
+  },
+  "imageFitCover": {
+    "message": "Riempi"
   }
 }

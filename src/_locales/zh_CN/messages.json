@@ -2719,5 +2719,14 @@
   },
   "popupOpenTaskCards": {
     "message": "打开任务卡"
+  },
+  "imageDisplay": {
+    "message": "图片显示方式"
+  },
+  "imageFitContain": {
+    "message": "完整显示"
+  },
+  "imageFitCover": {
+    "message": "铺满卡片"
   }
 }

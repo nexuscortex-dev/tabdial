@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Otevřít úkolové karty"
+  },
+  "imageDisplay": {
+    "message": "Zobrazení obrázku"
+  },
+  "imageFitContain": {
+    "message": "Celý"
+  },
+  "imageFitCover": {
+    "message": "Vyplnit"
   }
 }

@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Åpne oppgavekort"
+  },
+  "imageDisplay": {
+    "message": "Bildevisning"
+  },
+  "imageFitContain": {
+    "message": "Vis hele"
+  },
+  "imageFitCover": {
+    "message": "Fyll kort"
   }
 }

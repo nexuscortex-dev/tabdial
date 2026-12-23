@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Buka kartu tugas"
+  },
+  "imageDisplay": {
+    "message": "Tampilan gambar"
+  },
+  "imageFitContain": {
+    "message": "Utuh"
+  },
+  "imageFitCover": {
+    "message": "Isi penuh"
   }
 }

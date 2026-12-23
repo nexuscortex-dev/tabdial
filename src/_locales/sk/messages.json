@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Otvoriť karty úloh"
+  },
+  "imageDisplay": {
+    "message": "Zobrazenie obrázka"
+  },
+  "imageFitContain": {
+    "message": "Celý"
+  },
+  "imageFitCover": {
+    "message": "Vyplniť"
   }
 }

@@ -292,10 +292,21 @@ body.cards-translucent:not([data-dial-style="icon"]) .tile { backdrop-filter: bl
   box-shadow: 0 0 0 1px rgb(17 24 39 / .05), 0 10px 24px -12px rgb(var(--rgb) / .65);
   transition: scale var(--dur) var(--ease);
 }
+.site > img { object-fit: contain; } /* keep non-square icons from stretching inside the square chip */
 .site.neutral > :is(img, .mask) { box-shadow: 0 0 0 1px rgb(17 24 39 / .06), 0 8px 20px -12px rgb(15 23 42 / .35); }
 .site.small-src > :is(img, .mask) { width: min(16cqi, 32px); height: min(16cqi, 32px); }
 .site.filled img { background: rgb(var(--plate)); } /* an icon that paints its own square gives the chip its color */
 .site.full > img { padding: 0; width: 28cqi; height: 28cqi; object-fit: cover; } /* a 128-px icon that paints its square: the chip's whole box */
+/* a user's own wide transparent logo: same chip height (28cqi), width grows with aspect up to 56cqi */
+.site.own.wide > img {
+  box-sizing: border-box; width: auto; max-width: 56cqi; height: 28cqi; padding: 6cqi;
+  border-radius: 7.28cqi; object-fit: contain;
+}
+/* a light/white transparent user logo stays legible on a dark chip in both light and dark themes */
+.site.own.light-logo > img {
+  background: light-dark(#1e2430, #161b24);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 10px 24px -12px rgb(0 0 0 / .6);
+}
 .tile:hover .site > :is(img, .mask) { scale: 1.05; }
 /* a one-tone glyph (newtab.js iconCover 'mono'): a span sized like the icon's chip, its <i> painted with the favicon's
    alpha as the shape — in ink in icon style (--icon-ink), dark on the white chip in card style */
@@ -316,6 +327,9 @@ body.cards-translucent:not([data-dial-style="icon"]) .tile { backdrop-filter: bl
 /* Settings, "Show titles" off: the tiles are their pictures alone (a tile then says its title when pointed at) */
 .no-titles .tile .meta { display: none; }
 .meta img { width: 16px; height: 16px; flex: none; border-radius: 3px; }
+/* hide the small site icon beside the title under a user logo (and while classifying it) so it isn't shown twice */
+.tile:has(> .thumb > .site.own) .meta img,
+.tile:has(> .thumb:empty) .meta img { display: none; }
 .label { font-size: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .edit {
   position: absolute; top: 8px; inset-inline-end: 8px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%;
@@ -335,6 +349,10 @@ li:hover > .edit { opacity: 1; transform: translateY(-3px); transition-delay: .3
 .four .site > :is(img, .mask) { width: 34cqi; height: 34cqi; padding: 12cqi; border-radius: 26%; }
 .four .site.small-src > :is(img, .mask) { width: min(34cqi, 32px); height: min(34cqi, 32px); }
 .four .site.full > img { width: 58cqi; height: 58cqi; padding: 0; } /* as .site.full, for the minis' larger chip box */
+.four .site.own.wide > img {
+  box-sizing: border-box; width: auto; max-width: 84cqi; height: 58cqi; max-height: 100%; padding: 12cqi;
+  border-radius: 15cqi; object-fit: contain;
+}
 .four .fallback .letter { width: 50cqi; font-size: 26cqi; }
 .four .fallback .letter.two { font-size: 20cqi; }
 .four .tile:hover .site > :is(img, .mask), .tile.folder:hover .four .site > :is(img, .mask) { scale: none; }
@@ -450,6 +468,15 @@ body[data-dial-style="icon"] .grid .four .site.full > img { width: 100%; height:
 /* a kept 128-pixel icon that keeps its shape (a round logo on transparent) sits a size up on the plate */
 body[data-dial-style="icon"] .grid .site.large > :is(img, .mask) { width: 72cqi; height: 72cqi; }
 body[data-dial-style="icon"] .grid .four .site.large > :is(img, .mask) { width: 80cqi; height: 80cqi; }
+/* a user's transparent logo in icon style: keep its plate, wide logos stay contained without clipping */
+body[data-dial-style="icon"] .grid .site.own.light-logo {
+  background: color-mix(in srgb, light-dark(#1e2430, #252b36) calc(var(--card-alpha, 1) * 100%), transparent);
+}
+body[data-dial-style="icon"] .grid .site.own.light-logo > img { background: transparent; box-shadow: none; }
+body[data-dial-style="icon"] .grid .site.own.wide > img,
+body[data-dial-style="icon"] .grid .four .site.own.wide > img {
+  width: 82cqi; height: auto; max-width: 82cqi; max-height: 76cqi; padding: 0; border-radius: 0; object-fit: contain;
+}
 body[data-dial-style="icon"] .grid .tile:hover .site > :is(img, .mask) { scale: none; }
 /* a site without an icon: its letter in a quiet color on the same themed tile as the glyphs, so the grid reads as one
    family. A small icon that paints its own square lends the letter its color to sit on. */
@@ -781,8 +808,30 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
   outline: none; border-color: var(--accent); background-color: var(--surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
-.thumb-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 14px; align-items: center; }
+.thumb-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 14px; align-items: start; }
+.thumb-preview-col { display: grid; gap: 8px; min-width: 0; }
 .thumb.preview { border-radius: 12px; box-shadow: var(--shadow); }
+.dial-fit {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 2px;
+  border-radius: 10px; border: 1px solid var(--rule); background: var(--surface-2);
+}
+.dial-fit[hidden] { display: none; }
+.dial-fit button {
+  min-width: 0; padding: 5px 4px; border: 0; border-radius: 8px;
+  font: inherit; font-size: 11.5px; font-weight: 500; line-height: 1.2; text-align: center;
+  overflow-wrap: break-word; hyphens: auto;
+  color: var(--ink-2); background: transparent; cursor: pointer;
+  transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.dial-fit button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+.dial-fit button[aria-pressed="true"] {
+  color: var(--ink); font-weight: 600; background: var(--surface);
+  box-shadow: 0 1px 2px rgb(17 24 39 / .08), 0 0 0 1px light-dark(rgb(17 24 39 / .06), rgb(255 255 255 / .08));
+}
+.dial-fit button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .dial-fit button { transition: none; }
+}
 .thumb-actions { display: grid; gap: 8px; }
 .custom-icon-maker { display: grid; gap: 7px; padding-top: 2px; }
 .custom-icon-maker .hint { font-size: 12px; }

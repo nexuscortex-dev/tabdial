@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Avaa tehtäväkortit"
+  },
+  "imageDisplay": {
+    "message": "Kuvan näyttötapa"
+  },
+  "imageFitContain": {
+    "message": "Koko kuva"
+  },
+  "imageFitCover": {
+    "message": "Täytä"
   }
 }

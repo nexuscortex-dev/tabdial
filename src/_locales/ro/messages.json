@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Deschide cardurile de sarcini"
+  },
+  "imageDisplay": {
+    "message": "Afișare imagine"
+  },
+  "imageFitContain": {
+    "message": "Întreagă"
+  },
+  "imageFitCover": {
+    "message": "Umple"
   }
 }

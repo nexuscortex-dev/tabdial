@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "टास्क कार्ड खोलें"
+  },
+  "imageDisplay": {
+    "message": "इमेज प्रदर्शन"
+  },
+  "imageFitContain": {
+    "message": "पूरी"
+  },
+  "imageFitCover": {
+    "message": "भरें"
   }
 }

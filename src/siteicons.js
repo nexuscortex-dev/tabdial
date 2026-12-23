@@ -214,6 +214,423 @@ export function bleeds(data, edge = 64) {
   return opaque / total >= 0.95;
 }
 
+// ---------- custom dial image classification ----------
+export const IMAGE_ASPECT_MIN = 0.8;
+export const IMAGE_ASPECT_MAX = 1.25;
+export const LIGHT_LOGO_LUMA = 180;
+
+// True when a picture has visible pixels and most of its outer border or corners are transparent (a cut-out logo,
+// badge or wordmark, whatever its aspect ratio).
+export function transparentFrame(data, width, height) {
+  if (!data || !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || data.length !== width * height * 4) return false;
+  let visible = 0;
+  for (let i = 3; i < data.length; i += 4) if (data[i] >= 128) visible++;
+  if (!visible) return false;
+  const alphaAt = (x, y) => data[(y * width + x) * 4 + 3];
+  let edgeTotal = 0, edgeClear = 0;
+  for (let x = 0; x < width; x++) {
+    edgeTotal++;
+    if (alphaAt(x, 0) < 128) edgeClear++;
+    if (height > 1) {
+      edgeTotal++;
+      if (alphaAt(x, height - 1) < 128) edgeClear++;
+    }
+  }
+  for (let y = 1; y < height - 1; y++) {
+    edgeTotal++;
+    if (alphaAt(0, y) < 128) edgeClear++;
+    if (width > 1) {
+      edgeTotal++;
+      if (alphaAt(width - 1, y) < 128) edgeClear++;
+    }
+  }
+  const cw = Math.max(1, Math.round(width * 0.12));
+  const ch = Math.max(1, Math.round(height * 0.12));
+  let cornerTotal = 0, cornerClear = 0;
+  for (const x0 of width > cw ? [0, width - cw] : [0]) {
+    for (const y0 of height > ch ? [0, height - ch] : [0]) {
+      for (let y = y0; y < y0 + ch; y++) {
+        for (let x = x0; x < x0 + cw; x++) {
+          cornerTotal++;
+          if (alphaAt(x, y) < 128) cornerClear++;
+        }
+      }
+    }
+  }
+  return (edgeTotal > 0 && edgeClear / edgeTotal >= 0.5) || (cornerTotal > 0 && cornerClear / cornerTotal >= 0.6);
+}
+
+// True when a picture contains visible pixels alongside meaningful transparency (at least 1% transparent pixels).
+export function hasTransparency(data) {
+  if (!data || data.length < 4 || data.length % 4 !== 0) return false;
+  const total = data.length / 4;
+  let visible = 0, clear = 0;
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] >= 128) visible++;
+    if (data[i] < 220) clear++;
+  }
+  return visible > 0 && clear / total >= 0.01;
+}
+
+// Alpha-weighted average BT.601 luminance of the visible pixels (0..255), or null when none are visible.
+export function averageLuma(data) {
+  if (!data || data.length < 4 || data.length % 4 !== 0) return null;
+  let sum = 0, weight = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (a < 128) continue;
+    const w = a / 255;
+    sum += (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) * w;
+    weight += w;
+  }
+  return weight > 0 ? sum / weight : null;
+}
+
+// True when a transparent logo's visible pixels are light enough to disappear on a white chip.
+export function isLightLogo(data) {
+  const luma = averageLuma(data);
+  return luma !== null && luma >= LIGHT_LOGO_LUMA;
+}
+
+// Classifies a dial's own picture as 'logo' or 'picture':
+// - data:image/svg+xml (the dialog's custom emoji/text icons) and unreadable images stay 'picture' (filled cover).
+// - Roughly square pictures (0.8..1.25) or pictures with transparent borders/corners are 'logo'.
+export function classifyImage({ width = 0, height = 0, data = null, dataWidth = width, dataHeight = height, isSvg = false } = {}) {
+  if (isSvg) {
+    return { kind: 'picture', aspect: width > 0 && height > 0 ? width / height : 1, square: false, transparent: false, light: false, rgb: null, hasPixels: false, isSvg: true };
+  }
+  if (!(width > 0 && height > 0)) {
+    return { kind: 'picture', aspect: 0, square: false, transparent: false, light: false, rgb: null, hasPixels: false };
+  }
+  const aspect = width / height;
+  const square = aspect >= IMAGE_ASPECT_MIN && aspect <= IMAGE_ASPECT_MAX;
+  const hasPixels = Boolean(data && dataWidth > 0 && dataHeight > 0 && data.length === dataWidth * dataHeight * 4);
+  const edgeClear = hasPixels ? transparentFrame(data, dataWidth, dataHeight) : false;
+  const transparent = hasPixels ? (edgeClear || hasTransparency(data)) : false;
+  const kind = square || edgeClear ? 'logo' : 'picture';
+  const light = kind === 'logo' && transparent && hasPixels ? isLightLogo(data) : false;
+  const rgb = hasPixels ? mainColor(data) : null;
+  return { kind, aspect, square, transparent, light, rgb, hasPixels };
+}
+
+// ---------- JPEG / PNG header peeking (synchronous, prefix-only) ----------
+const decodeBase64Prefix = (b64, maxBytes) => {
+  const maxChars = Math.min(b64.length, Math.ceil(maxBytes / 3) * 4);
+  const aligned = maxChars - (maxChars % 4);
+  if (aligned <= 0) return new Uint8Array(0);
+  try {
+    const raw = atob(b64.slice(0, aligned));
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  } catch {
+    return new Uint8Array(0);
+  }
+};
+
+const u16be = (b, i) => (b[i] << 8) | b[i + 1];
+const u32be = (b, i) => ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+
+const JPEG_SOF_MARKERS = new Set([0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF]);
+
+const parseJpegHeader = (bytes) => {
+  if (bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return { done: true, header: null };
+  let i = 2;
+  while (i < bytes.length) {
+    if (bytes[i] !== 0xFF) return { done: true, header: null };
+    while (i < bytes.length && bytes[i] === 0xFF) i++;
+    if (i >= bytes.length) return { done: false, header: null };
+    const marker = bytes[i++];
+    if (marker === 0xD9 || marker === 0xDA) return { done: true, header: null };
+    if (marker === 0x00 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) continue;
+    if (i + 2 > bytes.length) return { done: false, header: null };
+    const len = u16be(bytes, i);
+    if (len < 2) return { done: true, header: null };
+    if (JPEG_SOF_MARKERS.has(marker)) {
+      if (i + 7 > bytes.length) return { done: false, header: null };
+      const height = u16be(bytes, i + 3);
+      const width = u16be(bytes, i + 5);
+      if (width > 0 && height > 0) {
+        // JPEG has no alpha channel. EXIF 90/270 rotation swaps width and height, which preserves whether the image
+        // lies inside [0.8, 1.25] because 1 / 1.25 === 0.8.
+        return { done: true, header: { format: 'jpeg', width, height, opaque: true } };
+      }
+      return { done: true, header: null };
+    }
+    i += len;
+  }
+  return { done: false, header: null };
+};
+
+const parsePngHeader = (bytes) => {
+  const sig = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+  if (bytes.length < 8) return { done: false, header: null };
+  for (let i = 0; i < 8; i++) if (bytes[i] !== sig[i]) return { done: true, header: null };
+  let i = 8;
+  let width = 0, height = 0, colorType = -1;
+  while (i + 8 <= bytes.length) {
+    const len = u32be(bytes, i);
+    const type = String.fromCharCode(bytes[i + 4], bytes[i + 5], bytes[i + 6], bytes[i + 7]);
+    const dataAt = i + 8;
+    if (type === 'IHDR') {
+      if (len < 13) return { done: true, header: null };
+      if (dataAt + 13 > bytes.length) return { done: false, header: null };
+      width = u32be(bytes, dataAt);
+      height = u32be(bytes, dataAt + 4);
+      colorType = bytes[dataAt + 9];
+      if (!(width > 0 && height > 0)) return { done: true, header: null };
+      if (colorType === 4 || colorType === 6) {
+        return { done: true, header: { format: 'png', width, height, opaque: false } };
+      }
+      if (colorType !== 0 && colorType !== 2 && colorType !== 3) return { done: true, header: null };
+    } else if (type === 'tRNS') {
+      return { done: true, header: width > 0 ? { format: 'png', width, height, opaque: false } : null };
+    } else if (type === 'IDAT' || type === 'IEND') {
+      return { done: true, header: width > 0 ? { format: 'png', width, height, opaque: true } : null };
+    }
+    const next = dataAt + len + 4;
+    if (next < i) return { done: true, header: null };
+    i = next;
+  }
+  return { done: false, header: null };
+};
+
+// Synchronously reads dimensions and guaranteed opacity from a base64 JPEG or PNG data: URL prefix (at most 64 KB
+// decoded, usually only 3 KB). Returns null when the format is unsupported or the header cannot be read safely.
+export function readImageHeader(src) {
+  if (typeof src !== 'string') return null;
+  const m = /^data:image\/(jpe?g|png)(?:;[^,]*)?;base64,/i.exec(src);
+  if (!m) return null;
+  const isPng = m[1].toLowerCase() === 'png';
+  const b64 = src.slice(m[0].length);
+  for (const limit of [3072, 16384, 65536]) {
+    const bytes = decodeBase64Prefix(b64, limit);
+    if (!bytes.length) return null;
+    const result = isPng ? parsePngHeader(bytes) : parseJpegHeader(bytes);
+    if (result.done) return result.header;
+    if (bytes.length < Math.floor(Math.min(b64.length, Math.ceil(limit / 3) * 4) / 4) * 3) break;
+  }
+  return null;
+}
+
+// Synchronously classifies a data: JPEG/PNG screenshot as 'picture' on frame 1 when its header proves it is opaque and
+// outside the square logo aspect range [0.8, 1.25]. Returns null for anything needing async pixel probing.
+export function peekImageShape(src) {
+  const header = readImageHeader(src);
+  if (!header?.opaque || !(header.width > 0 && header.height > 0)) return null;
+  const aspect = header.width / header.height;
+  if (aspect >= IMAGE_ASPECT_MIN && aspect <= IMAGE_ASPECT_MAX) return null;
+  return classifyImage({ width: header.width, height: header.height, data: null });
+}
+
+// ---------- Manual display mode stored inside the image string ----------
+// Stored directly on the image URL so it travels with the picture across every sync, backup, team and merge path:
+// - data: URLs get a media-type parameter before any trailing `;base64` (e.g. `data:image/webp;tabdial-fit=contain;base64,...`).
+// - http(s) URLs get a fragment entry (`#tabdial-fit=contain` or `&tabdial-fit=contain`), never sent to servers.
+// Unset (auto) leaves the original image string untouched. Only this marker name and these two values are recognized.
+const IMAGE_FIT_VALUES = new Set(['contain', 'cover']);
+const IMAGE_FIT_PARAM = /^tabdial-fit=(contain|cover)$/;
+export const IMAGE_FIT_RESERVE = ';tabdial-fit=contain'.length;
+
+const isDataUrl = (s) => /^data:/i.test(s);
+const isHttpImageUrl = (s) => /^https?:\/\//i.test(s);
+
+export function imageFit(image) {
+  if (typeof image !== 'string' || !image) return '';
+  if (isDataUrl(image)) {
+    const comma = image.indexOf(',');
+    if (comma < 0) return '';
+    const params = image.slice(5, comma).split(';').slice(1);
+    let found = '';
+    for (const part of params) {
+      const m = IMAGE_FIT_PARAM.exec(part);
+      if (m) found = m[1];
+    }
+    return found;
+  }
+  if (isHttpImageUrl(image)) {
+    const hash = image.indexOf('#');
+    if (hash < 0) return '';
+    const parts = image.slice(hash + 1).split('&');
+    let found = '';
+    for (const part of parts) {
+      const m = IMAGE_FIT_PARAM.exec(part);
+      if (m) found = m[1];
+    }
+    return found;
+  }
+  return '';
+}
+
+export function withImageFit(image, fit = '') {
+  if (typeof image !== 'string' || !image) return '';
+  const next = IMAGE_FIT_VALUES.has(fit) ? fit : '';
+  if (isDataUrl(image)) {
+    const comma = image.indexOf(',');
+    if (comma < 0) return image;
+    const scheme = image.slice(0, 5);
+    const [media, ...params] = image.slice(5, comma).split(';');
+    const hasMarker = params.some((p) => IMAGE_FIT_PARAM.test(p));
+    if (!next && !hasMarker) return image;
+    const kept = params.filter((p) => !IMAGE_FIT_PARAM.test(p));
+    if (next) {
+      const last = kept.at(-1);
+      if (last?.trim().toLowerCase() === 'base64') kept.splice(kept.length - 1, 0, `tabdial-fit=${next}`);
+      else kept.push(`tabdial-fit=${next}`);
+    }
+    return `${scheme}${[media, ...kept].join(';')}${image.slice(comma)}`;
+  }
+  if (isHttpImageUrl(image)) {
+    const hash = image.indexOf('#');
+    const base = hash < 0 ? image : image.slice(0, hash);
+    const rawParts = hash < 0 ? [] : image.slice(hash + 1).split('&');
+    const hasMarker = rawParts.some((p) => IMAGE_FIT_PARAM.test(p));
+    if (!next && !hasMarker) return image;
+    const kept = rawParts.filter((p) => !IMAGE_FIT_PARAM.test(p));
+    if (kept.length === 1 && !kept[0]) kept.length = 0; // a bare trailing '#'
+    if (next) kept.push(`tabdial-fit=${next}`);
+    return kept.length ? `${base}#${kept.join('&')}` : base;
+  }
+  return image;
+}
+
+// ---------- SVG sizing (pure calculation + DOMParser wrapper) ----------
+const SVG_UNIT_TO_PX = {
+  '': 1,
+  px: 1,
+  pt: 96 / 72,
+  pc: 16,
+  in: 96,
+  cm: 96 / 2.54,
+  mm: 96 / 25.4,
+  q: 96 / 101.6,
+};
+
+export function parseSvgLength(val) {
+  if (typeof val !== 'string') return { px: 0, known: false, zero: false };
+  const m = /^\s*([+-]?\d*\.?\d+(?:e[+-]?\d+)?)\s*([a-z%]*)\s*$/i.exec(val);
+  if (!m) return { px: 0, known: false, zero: false };
+  const num = Number(m[1]);
+  const unit = m[2].toLowerCase();
+  if (!Number.isFinite(num)) return { px: 0, known: false, zero: false };
+  if (num === 0) return { px: 0, known: false, zero: true };
+  if (!(unit in SVG_UNIT_TO_PX) || num < 0) return { px: 0, known: false, zero: false };
+  const px = num * SVG_UNIT_TO_PX[unit];
+  return px > 0 ? { px, known: true, zero: false } : { px: 0, known: false, zero: false };
+}
+
+export function parseSvgViewBox(val) {
+  if (typeof val !== 'string') return null;
+  const parts = val.trim().split(/[\s,]+/).map(Number);
+  if (parts.length !== 4 || !parts.every(Number.isFinite) || !(parts[2] > 0 && parts[3] > 0)) return null;
+  return { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
+}
+
+// Computes target width/height (and a synthesized viewBox when missing for known px/absolute dimensions) so vector
+// SVGs rasterize cleanly with their longest edge at `targetEdge`. Returns nulls for fields that should stay untouched.
+export function computeSvgSize({ widthAttr = null, heightAttr = null, viewBoxAttr = null } = {}, targetEdge = 640) {
+  const wInfo = parseSvgLength(widthAttr);
+  const hInfo = parseSvgLength(heightAttr);
+  const vb = parseSvgViewBox(viewBoxAttr);
+  const wUnknown = Boolean(widthAttr != null && widthAttr.trim() && !wInfo.known && !wInfo.zero);
+  const hUnknown = Boolean(heightAttr != null && heightAttr.trim() && !hInfo.known && !hInfo.zero);
+  const scaleToTarget = (bw, bh) => {
+    const scale = targetEdge / Math.max(bw, bh);
+    return {
+      width: Math.max(1, Math.round(bw * scale)),
+      height: Math.max(1, Math.round(bh * scale)),
+    };
+  };
+
+  if (vb) {
+    let bw = vb.w, bh = vb.h;
+    if (wInfo.known && hInfo.known) {
+      bw = wInfo.px;
+      bh = hInfo.px;
+    } else if (wInfo.known) {
+      bw = wInfo.px;
+      bh = (wInfo.px * vb.h) / vb.w;
+    } else if (hInfo.known) {
+      bh = hInfo.px;
+      bw = (hInfo.px * vb.w) / vb.h;
+    }
+    const scaled = scaleToTarget(bw, bh);
+    return { ...scaled, viewBox: null };
+  }
+
+  // Without viewBox, relative units (em, rem, %, etc.) cannot be converted safely: leave the SVG for the browser.
+  if (wUnknown || hUnknown) return { width: null, height: null, viewBox: null };
+  if (wInfo.known && hInfo.known) {
+    const scaled = scaleToTarget(wInfo.px, hInfo.px);
+    return { ...scaled, viewBox: `0 0 ${wInfo.px} ${hInfo.px}` };
+  }
+  if (wInfo.known || hInfo.known) return { width: null, height: null, viewBox: null };
+  return { width: targetEdge, height: targetEdge, viewBox: null };
+}
+
+// Parses an SVG via DOMParser, scales its root dimensions to `targetEdge` (synthesizing viewBox when missing for
+// known px/absolute sizes), and serializes it back. Falls back to the original text if parsing fails or DOMParser is
+// unavailable.
+export function ensureSvgSize(svgText, targetEdge = 640) {
+  if (typeof svgText !== 'string' || typeof DOMParser !== 'function' || typeof XMLSerializer !== 'function') return svgText;
+  let doc;
+  try {
+    doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+  } catch {
+    return svgText;
+  }
+  if (!doc || doc.querySelector('parsererror')) return svgText;
+  const root = doc.documentElement;
+  if (!root || root.localName !== 'svg') return svgText;
+  const plan = computeSvgSize({
+    widthAttr: root.getAttribute('width'),
+    heightAttr: root.getAttribute('height'),
+    viewBoxAttr: root.getAttribute('viewBox'),
+  }, targetEdge);
+  if (plan.viewBox === null && plan.width === null && plan.height === null) return svgText;
+  if (plan.viewBox !== null) root.setAttribute('viewBox', plan.viewBox);
+  if (plan.width !== null) root.setAttribute('width', String(plan.width));
+  if (plan.height !== null) root.setAttribute('height', String(plan.height));
+  return new XMLSerializer().serializeToString(doc);
+}
+
+// Loads a dial picture and classifies it. data: images are read straight away (with header fast-path); http(s) images
+// load plainly once without CORS or pixel reads, classifying by aspect ratio only.
+export async function probeImage(src, maxEdge = 64) {
+  if (!src) return classifyImage({ width: 0, height: 0 });
+  if (/^data:image\/svg\+xml/i.test(src)) return classifyImage({ isSvg: true });
+  const peeked = peekImageShape(src);
+  if (peeked) return peeked;
+  const img = new Image();
+  img.src = src;
+  try {
+    await img.decode();
+  } catch {
+    return classifyImage({ width: 0, height: 0 });
+  }
+  const width = img.naturalWidth;
+  const height = img.naturalHeight;
+  if (!(width > 0 && height > 0)) return classifyImage({ width: 0, height: 0 });
+  if (/^https?:\/\//i.test(src)) {
+    return classifyImage({ width, height, data: null });
+  }
+  const scale = Math.min(1, maxEdge / Math.max(width, height));
+  const dw = Math.max(1, Math.round(width * scale));
+  const dh = Math.max(1, Math.round(height * scale));
+  let data = null;
+  try {
+    const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(dw, dh) : Object.assign(document.createElement('canvas'), { width: dw, height: dh });
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (ctx) {
+      ctx.drawImage(img, 0, 0, dw, dh);
+      data = ctx.getImageData(0, 0, dw, dh).data;
+    }
+  } catch {
+    data = null;
+  }
+  return classifyImage({ width, height, data, dataWidth: dw, dataHeight: dh });
+}
+
 // The same address with the host's www. added or removed, where that can name the site it redirects to.
 export function wwwVariant(pageUrl) {
   try {

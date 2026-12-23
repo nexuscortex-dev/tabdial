@@ -423,7 +423,13 @@
         <fieldset class="field">
           <legend data-i18n="thumbnail"></legend>
           <div class="thumb-row">
-            <div id="dial-preview" class="thumb preview"></div>
+            <div class="thumb-preview-col">
+              <div id="dial-preview" class="thumb preview"></div>
+              <div id="dial-fit" class="dial-fit" role="group" data-i18n-aria="imageDisplay" hidden>
+                <button type="button" data-fit="contain" aria-pressed="false" data-i18n="imageFitContain"></button>
+                <button type="button" data-fit="cover" aria-pressed="false" data-i18n="imageFitCover"></button>
+              </div>
+            </div>
             <div class="thumb-actions">
               <label class="btn secondary file-btn"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="uploadImage"></span><input name="imageFile" type="file" accept="image/*" class="vh"></label>
               <input name="imageUrl" type="url" data-i18n-placeholder="pasteImageLink" data-i18n-aria="imageLink">

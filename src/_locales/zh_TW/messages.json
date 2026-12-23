@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "開啟任務卡"
+  },
+  "imageDisplay": {
+    "message": "圖片顯示方式"
+  },
+  "imageFitContain": {
+    "message": "完整顯示"
+  },
+  "imageFitCover": {
+    "message": "鋪滿卡片"
   }
 }

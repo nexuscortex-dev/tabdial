@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Otwórz karty zadań"
+  },
+  "imageDisplay": {
+    "message": "Wyświetlanie obrazu"
+  },
+  "imageFitContain": {
+    "message": "Cały"
+  },
+  "imageFitCover": {
+    "message": "Wypełnij"
   }
 }

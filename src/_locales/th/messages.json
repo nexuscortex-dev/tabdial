@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "เปิดการ์ดงาน"
+  },
+  "imageDisplay": {
+    "message": "การแสดงรูป"
+  },
+  "imageFitContain": {
+    "message": "ทั้งรูป"
+  },
+  "imageFitCover": {
+    "message": "เต็มกรอบ"
   }
 }

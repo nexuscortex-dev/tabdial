@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Abrir cartões de tarefa"
+  },
+  "imageDisplay": {
+    "message": "Apresentação da imagem"
+  },
+  "imageFitContain": {
+    "message": "Inteira"
+  },
+  "imageFitCover": {
+    "message": "Preencher"
   }
 }

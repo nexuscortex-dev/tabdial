@@ -2681,5 +2681,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Открыть карточки задач"
+  },
+  "imageDisplay": {
+    "message": "Вид изображения"
+  },
+  "imageFitContain": {
+    "message": "Целиком"
+  },
+  "imageFitCover": {
+    "message": "Заполнить"
   }
 }

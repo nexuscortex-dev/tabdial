@@ -2651,5 +2651,14 @@
   },
   "popupOpenTaskCards": {
     "message": "Feladatkártyák megnyitása"
+  },
+  "imageDisplay": {
+    "message": "Kép megjelenítése"
+  },
+  "imageFitContain": {
+    "message": "Egész"
+  },
+  "imageFitCover": {
+    "message": "Kitöltés"
   }
 }

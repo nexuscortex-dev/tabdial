@@ -2982,5 +2982,17 @@
   },
   "popupOpenTaskCards": {
     "message": "Open task cards"
+  },
+  "imageDisplay": {
+    "message": "Picture display",
+    "description": "Accessible label for the dial thumbnail display mode toggle."
+  },
+  "imageFitContain": {
+    "message": "Show whole",
+    "description": "Shows the full dial picture centered on a chip without cropping."
+  },
+  "imageFitCover": {
+    "message": "Fill card",
+    "description": "Fills the dial card with the picture."
   }
 }

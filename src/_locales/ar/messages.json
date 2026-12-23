@@ -2741,5 +2741,14 @@
   },
   "popupOpenTaskCards": {
     "message": "فتح بطاقات المهام"
+  },
+  "imageDisplay": {
+    "message": "طريقة عرض الصورة"
+  },
+  "imageFitContain": {
+    "message": "عرض كامل"
+  },
+  "imageFitCover": {
+    "message": "ملء البطاقة"
   }
 }
