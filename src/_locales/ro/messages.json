@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Manager de file AI și Speed Dial"
+    "message": "Tabdial – Speed Dial vizual pentru fila nouă"
   },
   "appDesc": {
-    "message": "Speed dial și manager de file: grupează filele în carduri, economisește RAM și fă rezumate AI cu surse. BYOK gratis, fără abonament."
+    "message": "Speed Dial pentru fila nouă: site-urile tale în grupuri și dosare, copii de rezervă zilnice, fundaluri foto. Open source, fără cont."
   },
   "actionTitle": {
     "message": "Adaugă această pagină în Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Pagina $1"
-  },
-  "welcomeTitle": {
-    "message": "Site-urile preferate, la un clic distanță"
-  },
-  "welcomeText": {
-    "message": "Începe cu site-urile pe care le vizitezi cel mai des, adaugă-le pe ale tale sau adu-ți site-urile din altă aplicație de apelare rapidă."
   },
   "starterBrowseSites": {
     "message": "Răsfoiește site-uri populare"
@@ -361,7 +355,7 @@
     "message": "Temă"
   },
   "themeBrowser": {
-    "message": "La fel ca browserul"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Luminoasă"
@@ -997,10 +991,10 @@
     "message": "Istoric"
   },
   "bookmarksAllow": {
-    "message": "Vezi aici marcajele browserului, ca să le deschizi sau să le adaugi ca site-uri. Tabdial le citește doar pe acest computer; nu sunt trimise nicăieri."
+    "message": "Vezi aici marcajele browserului, ca să le deschizi sau să le adaugi ca site-uri. Caseta de căutare va căuta apoi și în ele. Tabdial le citește doar pe acest computer; nu sunt trimise nicăieri."
   },
   "historyAllow": {
-    "message": "Vezi paginile vizitate săptămâna aceasta, ca să le deschizi sau să le adaugi ca site-uri. Atunci și Saltul caută în istoricul de navigare. Tabdial îl citește doar pe acest computer; nu este trimis nicăieri."
+    "message": "Vezi paginile vizitate săptămâna aceasta, ca să le deschizi sau să le adaugi ca site-uri. Atunci și Saltul și caseta de căutare caută în istoricul de navigare. Tabdial îl citește doar pe acest computer; nu este trimis nicăieri."
   },
   "allow": {
     "message": "Permite"
@@ -1730,7 +1724,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Deschideți fiecare site fără o miniatură într-o fereastră temporară mică și salvați o imagine a primului său ecran. Se rulează numai în acest browser; adresele și pozele nu părăsesc niciodată."
+    "message": "Deschideți fiecare site fără o miniatură într-o fereastră temporară mică și salvați o imagine a primului său ecran. Rulează numai în acest browser; nu vedem niciodată adresele sau imaginile."
   },
   "thumbsProgress": {
     "message": "Capturarea miniaturilor: $1 de $2",
@@ -2073,7 +2067,7 @@
     "message": "Doar previzualizare live — deblochează Pro pentru salvare permanentă."
   },
   "whatsNewTip": {
-    "message": "Carduri noi Living Workspace și sinteze AI — apelarea rapidă clasică rămâne neschimbată."
+    "message": "Carduri noi Living Workspace și sinteze AI — Speed Dial rămâne neschimbat."
   },
   "whatsNewOpen": {
     "message": "Previzualizare 30 s"
@@ -2085,7 +2079,7 @@
     "message": "100 credite AI cloud gratuite fără cont · Propria cheie API gratuită mereu"
   },
   "whatsNewDone": {
-    "message": "Rămâi la modul clasic"
+    "message": "Rămâi la Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Domeniu"
@@ -2121,10 +2115,10 @@
     "message": "Vedere principală"
   },
   "viewWorkspace": {
-    "message": "Spațiu de lucru"
+    "message": "Carduri de sarcini"
   },
   "viewClassic": {
-    "message": "Clasic"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Spațiu de lucru viu"
@@ -2136,7 +2130,7 @@
     "message": "Generezi o sinteză AI?"
   },
   "briefConsentText": {
-    "message": "Titlurile, adresele și textul extras al paginilor din acest card sunt trimise pentru generarea sintezei (10 credite AI cloud sau gratuit cu propria cheie API). Nu sunt stocate și nu se folosesc pentru antrenare."
+    "message": "Numele acestui card și titlurile, adresele și textul extras al paginilor lui merg la nexuscortex.dev, care le trimite furnizorului nostru AI pentru generarea sintezei (10 credite AI cloud sau gratuit cu propria cheie API). Nu păstrăm nimic din toate acestea și nu le folosim pentru antrenarea modelelor AI."
   },
   "briefUseByok": {
     "message": "Folosește cheia mea API"
@@ -2250,7 +2244,7 @@
     "message": "Ordonează filele deschise în 1 secundă"
   },
   "workspaceGuideClassic": {
-    "message": "Comută la apelarea rapidă clasică"
+    "message": "Comută la Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2328,7 +2322,7 @@
     "message": "$1 file strânse · $2 MB eliberați"
   },
   "workspaceSwitchedHint": {
-    "message": "Comutat la Spațiul de lucru — poți reveni oricând la Clasic din dreapta sus."
+    "message": "Comutat la Carduri de sarcini — poți reveni oricând la Speed Dial din dreapta sus."
   },
   "buyBriefPack": {
     "message": "+5.000 credite AI ($$5)"
@@ -2412,7 +2406,7 @@
     "message": "Cotă și cheie API"
   },
   "whatsNewActionTry": {
-    "message": "Vezi Living Workspace"
+    "message": "Vezi cardurile de sarcini"
   },
   "archiveStack": {
     "message": "Finalizează și arhivează"
@@ -2457,7 +2451,7 @@
     "message": "Organizează $1 file"
   },
   "whatsNewKeepClassic": {
-    "message": "Grila clasică neschimbată · Comută oricând"
+    "message": "Speed Dial neschimbat · Comută oricând"
   },
   "whatsNewProGift": {
     "message": "✦ Cadou Pro: 2.000 credite AI cloud fără expirare deblocate (200 sinteze sau 2.000 grupări AI)"
@@ -2469,7 +2463,7 @@
     "message": "✦ 100 credite AI gratuite · BYOK 4 protocoale gratuit"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Local întâi · Nestocat și neantrenat"
+    "message": "🔒 Local · Nu păstrăm cererile AI"
   },
   "whatsNewActionOrganize": {
     "message": "Organizează $1 file (strângerea eliberează $2 MB)"
@@ -2493,7 +2487,7 @@
     "message": "Trimiți domeniile și titlurile pentru gruparea AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Se trimit doar domeniile, titlurile paginilor și numele cardurilor existente pentru grupare semantică (1 credit AI cloud sau gratuit cu propria cheie API). Parametrii URL, cookie-urile și textul paginilor nu părăsesc niciodată browserul."
+    "message": "Domeniile site-urilor, titlurile paginilor și numele cardurilor existente merg la nexuscortex.dev, care le trimite furnizorului nostru AI pentru a sugera grupuri (1 credit AI cloud), sau direct către propriul tău furnizor AI dacă ai introdus o cheie API (gratuit). Parametrii URL, cookie-urile și textul paginilor nu sunt trimise pentru asta. Nu păstrăm nimic din toate acestea și nu le folosim pentru antrenarea modelelor AI."
   },
   "aiClusterDone": {
     "message": "AI a organizat în $1 carduri de sarcini"
@@ -2589,10 +2583,10 @@
     "message": "File deschise, grupuri și închise recent"
   },
   "permCoreTabsDesc": {
-    "message": "Pentru spațiul de lucru, ferestre multiple, instantanee locale și restaurare. Nu părăsește niciodată browserul."
+    "message": "Alimentează Spațiul de lucru viu, organizarea pe mai multe ferestre, contorul de memorie din bara de instrumente, instantaneele locale și restaurarea ferestrelor. Nu îți vedem niciodată filele, decât dacă folosești o funcție AI."
   },
   "tabsAllow": {
-    "message": "Vezi filele deschise în acest browser și cele închise recent, pentru a trece la una sau a o adăuga ca site. Tabdial le citește doar pe acest computer; nu sunt trimise nicăieri."
+    "message": "Vezi filele deschise în acest browser și cele închise recent, pentru a trece la una sau a o adăuga ca site. Nu le vedem niciodată, decât dacă folosești o funcție AI."
   },
   "tabsOff": {
     "message": "Nu mai citi filele"
@@ -2601,17 +2595,17 @@
     "message": "După acordarea permisiunii, poți salva și redeschide sesiuni de file aici."
   },
   "permTabsAskNote": {
-    "message": "Browserul îți va cere acum permisiunea. Tabdial o folosește doar pentru a vedea și a organiza filele deschise și cele închise recent, doar pe acest computer, și nu le trimite nicăieri.",
+    "message": "Browserul îți va cere acum permisiunea. Tabdial o folosește pentru a afișa, căuta și organiza filele deschise și cele închise recent. Nu le vedem niciodată, decât dacă folosești o funcție AI.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funcții opționale"
   },
   "permBookmarksDesc": {
-    "message": "Răsfoiește și caută marcaje în sertar sau importă un dosar."
+    "message": "Răsfoiește și caută marcaje în sertar și în caseta de căutare sau importă un dosar."
   },
   "permHistoryDesc": {
-    "message": "Caută istoricul recent în sertar și cu comanda z din bara de adrese."
+    "message": "Caută istoricul în sertar, în caseta de căutare și cu Salt (z) din bara de adrese."
   },
   "permManagementDesc": {
     "message": "Vezi și activează/dezactivează extensiile instalate din sertar."
@@ -2672,5 +2666,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 în această fereastră)"
+  },
+  "welcomePickSites": {
+    "message": "Alege site-urile pe care le deschizi des"
+  },
+  "welcomeBringTitle": {
+    "message": "Sau adu-le cu tine"
+  },
+  "welcomeLookLabel": {
+    "message": "Aspect"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Deschide cardurile de sarcini"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – KI Tab-Manager & Speed Dial"
+    "message": "Tabdial – Visueller Speed Dial für den neuen Tab"
   },
   "appDesc": {
-    "message": "Speed Dial & Tab-Manager: Tabs in Karten ordnen, RAM sparen & KI-Kurzberichte mit Quellen. Eigener Key gratis, kein Abo."
+    "message": "Speed Dial für den neuen Tab: Ihre Websites in Gruppen und Ordnern, tägliche Backups, Foto-Hintergründe. Open Source, ohne Konto."
   },
   "actionTitle": {
     "message": "Diese Seite zu Tabdial hinzufügen",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "Seite $1"
-  },
-  "welcomeTitle": {
-    "message": "Ihre Lieblingswebsites, nur einen Klick entfernt",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "Beginnen Sie mit Ihren meistbesuchten Websites, fügen Sie eigene hinzu oder übernehmen Sie Ihre Kacheln aus einer anderen Speed-Dial-Erweiterung."
   },
   "starterBrowseSites": {
     "message": "Beliebte Websites durchsuchen"
@@ -387,7 +380,7 @@
     "message": "Design"
   },
   "themeBrowser": {
-    "message": "Wie der Browser"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Hell"
@@ -1050,10 +1043,10 @@
     "message": "Verlauf"
   },
   "bookmarksAllow": {
-    "message": "Hier sehen Sie die Lesezeichen Ihres Browsers, um sie zu öffnen oder als Kacheln hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
+    "message": "Hier sehen Sie die Lesezeichen Ihres Browsers, um sie zu öffnen oder als Kacheln hinzuzufügen. Das Suchfeld durchsucht sie dann ebenfalls. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
   },
   "historyAllow": {
-    "message": "Hier sehen Sie die Seiten, die Sie diese Woche besucht haben, um sie zu öffnen oder als Kacheln hinzuzufügen. Springen sucht dann auch im Browserverlauf. Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet."
+    "message": "Hier sehen Sie die Seiten, die Sie diese Woche besucht haben, um sie zu öffnen oder als Kacheln hinzuzufügen. Springen und das Suchfeld suchen dann auch im Browserverlauf. Tabdial liest ihn nur auf diesem Computer; er wird nirgendwohin gesendet."
   },
   "allow": {
     "message": "Erlauben"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Öffnen Sie jede Site ohne Miniaturansicht in einem kleinen temporären Fenster und speichern Sie ein Bild des ersten Bildschirms. Läuft nur in diesem Browser; Die Adressen und Bilder verlassen es nie."
+    "message": "Öffnen Sie jede Site ohne Miniaturansicht in einem kleinen temporären Fenster und speichern Sie ein Bild des ersten Bildschirms. Läuft nur in diesem Browser; wir sehen weder die Adressen noch die Bilder."
   },
   "thumbsProgress": {
     "message": "Miniaturansichten erfassen: $1 von $2",
@@ -2115,7 +2108,7 @@
     "message": "Nur Live-Vorschau — Pro freischalten, um dauerhaft zu speichern."
   },
   "whatsNewTip": {
-    "message": "Neu: Living-Workspace-Karten & KI-Briefings — Ihr klassisches Speed Dial bleibt unverändert."
+    "message": "Neu: Living-Workspace-Karten & KI-Briefings — Ihr Speed Dial bleibt unverändert."
   },
   "whatsNewOpen": {
     "message": "30-Sek.-Vorschau"
@@ -2127,7 +2120,7 @@
     "message": "100 gratis Cloud-KI-Punkte ohne Anmeldung · Eigener API-Schlüssel dauerhaft kostenlos"
   },
   "whatsNewDone": {
-    "message": "Beim Klassik-Dial bleiben"
+    "message": "Bei Speed Dial bleiben"
   },
   "sortScopeLegend": {
     "message": "Bereich"
@@ -2163,10 +2156,10 @@
     "message": "Startansicht"
   },
   "viewWorkspace": {
-    "message": "Arbeitsfläche"
+    "message": "Aufgabenkarten"
   },
   "viewClassic": {
-    "message": "Klassisch"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Lebendige Arbeitsfläche"
@@ -2178,7 +2171,7 @@
     "message": "KI-Kurzbericht erstellen?"
   },
   "briefConsentText": {
-    "message": "Titel, Adressen und extrahierter Text der Seiten dieser Karte werden zur Erstellung des Berichts gesendet (10 Cloud-KI-Punkte oder kostenlos mit eigenem API-Schlüssel). Nichts wird gespeichert oder zum Training genutzt."
+    "message": "Der Name dieser Karte sowie Titel, Adressen und extrahierter Text ihrer Seiten gehen an nexuscortex.dev und von dort an unseren KI-Anbieter, um den Bericht zu erstellen (10 Cloud-KI-Punkte oder kostenlos mit eigenem API-Schlüssel). Wir speichern nichts davon und nutzen es nicht zum Trainieren von KI-Modellen."
   },
   "briefUseByok": {
     "message": "Eigenen API-Schlüssel verwenden"
@@ -2292,7 +2285,7 @@
     "message": "Offene Tabs in 1 Sekunde ordnen"
   },
   "workspaceGuideClassic": {
-    "message": "Zur klassischen Kurzwahl wechseln"
+    "message": "Zu Speed Dial wechseln"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "$1 Tabs weggelegt · $2 MB freigegeben"
   },
   "workspaceSwitchedHint": {
-    "message": "Zur Arbeitsfläche gewechselt — oben rechts jederzeit zurück zu Klassisch."
+    "message": "Zu Aufgabenkarten gewechselt — oben rechts jederzeit zurück zu Speed Dial."
   },
   "buyBriefPack": {
     "message": "+5.000 KI-Punkte ($$5)"
@@ -2454,7 +2447,7 @@
     "message": "Kontingent & API-Key"
   },
   "whatsNewActionTry": {
-    "message": "Living Workspace ansehen"
+    "message": "Aufgabenkarten ansehen"
   },
   "archiveStack": {
     "message": "Abschließen & archivieren"
@@ -2499,7 +2492,7 @@
     "message": "$1 Tabs ordnen"
   },
   "whatsNewKeepClassic": {
-    "message": "Klassisches Speed Dial unverändert · Jederzeit wechselbar"
+    "message": "Speed Dial unverändert · Jederzeit wechselbar"
   },
   "whatsNewProGift": {
     "message": "✦ Pro-Dankeschön: 2.000 unbefristete Cloud-KI-Punkte freigeschaltet (200 Berichte oder 2.000 KI-Gruppierungen)"
@@ -2511,7 +2504,7 @@
     "message": "✦ 100 KI-Punkte gratis · 4-Protokoll-BYOK kostenlos"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Lokal zuerst · Kein Speichern oder Training"
+    "message": "🔒 Lokal · Wir speichern keine KI-Anfragen"
   },
   "whatsNewActionOrganize": {
     "message": "$1 Tabs ordnen (durch Weglegen $2 MB sparen)"
@@ -2535,7 +2528,7 @@
     "message": "Domains und Titel für die KI-Gruppierung senden?"
   },
   "aiClusterConsentBody": {
-    "message": "Für die semantische Gruppierung werden nur Domains, Seitentitel und vorhandene Kartennamen gesendet (1 Cloud-KI-Punkt oder kostenlos mit eigenem API-Schlüssel). URL-Parameter, Cookies und Seitentext verlassen den Browser nie und werden weder gespeichert noch zum Training genutzt."
+    "message": "Websitedomains, Seitentitel und vorhandene Kartennamen gehen an nexuscortex.dev und von dort an unseren KI-Anbieter, um Gruppen vorzuschlagen (1 Cloud-KI-Punkt), oder direkt an Ihren eigenen KI-Anbieter, falls Sie einen API-Schlüssel eingegeben haben (kostenlos). URL-Parameter, Cookies und Seitentext werden dafür nicht gesendet. Wir speichern nichts davon und nutzen es nicht zum Trainieren von KI-Modellen."
   },
   "aiClusterDone": {
     "message": "KI hat in $1 Aufgabenkarten sortiert"
@@ -2631,10 +2624,10 @@
     "message": "Offene Tabs, Tabgruppen & kürzlich geschlossen"
   },
   "permCoreTabsDesc": {
-    "message": "Für Workspace, Fenster-Organisation, Speicher-Anzeige, lokale Schnappschüsse und Wiederherstellung. Verlässt nie den Browser."
+    "message": "Für die Lebendige Arbeitsfläche, fensterübergreifendes Ordnen, die Speicheranzeige in der Symbolleiste, lokale Schnappschüsse und Fensterwiederherstellung. Wir sehen Ihre Tabs nie, außer Sie nutzen eine KI-Funktion."
   },
   "tabsAllow": {
-    "message": "Zeigt die in diesem Browser geöffneten und zuletzt geschlossenen Tabs, um zu einem zu wechseln oder ihn als Kachel hinzuzufügen. Tabdial liest sie nur auf diesem Computer; sie werden nirgendwohin gesendet."
+    "message": "Zeigt die in diesem Browser geöffneten und zuletzt geschlossenen Tabs, um zu einem zu wechseln oder ihn als Kachel hinzuzufügen. Wir sehen sie nie, außer Sie nutzen eine KI-Funktion."
   },
   "tabsOff": {
     "message": "Tabs nicht mehr lesen"
@@ -2643,17 +2636,17 @@
     "message": "Nach der Freigabe können Sie hier auch Tab-Sitzungen speichern und wieder öffnen."
   },
   "permTabsAskNote": {
-    "message": "Der Browser fragt Sie gleich nach der Berechtigung. Tabdial nutzt sie nur, um offene und kürzlich geschlossene Tabs zu sehen und zu ordnen, nur auf diesem Computer, und sendet sie nirgendwohin.",
+    "message": "Der Browser fragt Sie gleich nach der Berechtigung. Tabdial nutzt sie, um offene und kürzlich geschlossene Tabs anzuzeigen, zu durchsuchen und zu ordnen. Wir sehen sie nie, außer Sie nutzen eine KI-Funktion.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optionale Funktionen"
   },
   "permBookmarksDesc": {
-    "message": "Lesezeichen in der Seitenleiste durchsuchen oder ordnerweise importieren."
+    "message": "Lesezeichen in der Seitenleiste und im Suchfeld durchsuchen oder einen Ordner importieren."
   },
   "permHistoryDesc": {
-    "message": "Verlauf in der Seitenleiste und über z-Sprung in der Adressleiste durchsuchen."
+    "message": "Verlauf in der Seitenleiste, im Suchfeld und über Springen (z) in der Adressleiste durchsuchen."
   },
   "permManagementDesc": {
     "message": "Installierte Erweiterungen in der Seitenleiste anzeigen und umschalten."
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 in diesem Fenster)"
+  },
+  "welcomePickSites": {
+    "message": "Wählen Sie Ihre meistbesuchten Seiten"
+  },
+  "welcomeBringTitle": {
+    "message": "Oder bringen Sie sie mit"
+  },
+  "welcomeLookLabel": {
+    "message": "Design"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Aufgabenkarten öffnen"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI-välilehtihallinta & pikavalinta"
+    "message": "Tabdial – pikavalinta kuvina uuteen välilehteen"
   },
   "appDesc": {
-    "message": "Pikavalinta ja välilehtihallinta: ryhmittele kortteihin, säästä RAMia ja tee AI-tiivistelmiä. Oma avain ilmainen, ei tilausta."
+    "message": "Pikavalinta uuteen välilehteen: sivustosi ryhmissä ja kansioissa, päivittäiset varmuuskopiot, kuvataustat. Avoin koodi, ei tiliä."
   },
   "actionTitle": {
     "message": "Lisää tämä sivu Tabdialiin"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Sivu $1"
-  },
-  "welcomeTitle": {
-    "message": "Suosikkisivustosi yhden napsautuksen päässä"
-  },
-  "welcomeText": {
-    "message": "Aloita useimmin käyttämilläsi sivustoilla, lisää omiasi tai tuo sivustosi toisesta pikavalinnasta."
   },
   "starterBrowseSites": {
     "message": "Selaa suosittuja sivustoja"
@@ -349,7 +343,7 @@
     "message": "Teema"
   },
   "themeBrowser": {
-    "message": "Sama kuin selaimessa"
+    "message": "Selain"
   },
   "themeLight": {
     "message": "Vaalea"
@@ -982,10 +976,10 @@
     "message": "Historia"
   },
   "bookmarksAllow": {
-    "message": "Katso täällä selaimen kirjanmerkkejä, avaa niitä tai lisää niitä sivustoiksi. Tabdial lukee niitä vain tällä tietokoneella; niitä ei lähetetä mihinkään."
+    "message": "Katso täällä selaimen kirjanmerkkejä, avaa niitä tai lisää niitä sivustoiksi. Hakukenttä etsii silloin myös niistä. Tabdial lukee niitä vain tällä tietokoneella; niitä ei lähetetä mihinkään."
   },
   "historyAllow": {
-    "message": "Katso tällä viikolla käyttämiäsi sivuja, avaa niitä tai lisää niitä sivustoiksi. Silloin Hyppy hakee myös selaushistoriasta. Tabdial lukee sitä vain tällä tietokoneella; sitä ei lähetetä mihinkään."
+    "message": "Katso tällä viikolla käyttämiäsi sivuja, avaa niitä tai lisää niitä sivustoiksi. Silloin Hyppy ja hakukenttä hakevat myös selaushistoriasta. Tabdial lukee sitä vain tällä tietokoneella; sitä ei lähetetä mihinkään."
   },
   "allow": {
     "message": "Salli"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Avaa jokainen sivusto ilman pikkukuvaa pienessä väliaikaisessa ikkunassa ja tallenna kuva sen ensimmäisestä näytöstä. Toimii vain tässä selaimessa; osoitteet ja kuvat eivät koskaan jätä sitä."
+    "message": "Avaa jokainen sivusto ilman pikkukuvaa pienessä väliaikaisessa ikkunassa ja tallenna kuva sen ensimmäisestä näytöstä. Toimii vain tässä selaimessa; emme koskaan näe osoitteita emmekä kuvia."
   },
   "thumbsProgress": {
     "message": "Pikkukuvien kaappaaminen: $1 / $2",
@@ -1767,7 +1761,7 @@
     "message": "Lasikortit"
   },
   "presetNight": {
-    "message": "Yökeskittyminen"
+    "message": "Yötila"
   },
   "presetBoard": {
     "message": "Selkeä taulu"
@@ -2046,7 +2040,7 @@
     "message": "Vain esikatselu — avaa Pro tallentaaksesi pysyvästi."
   },
   "whatsNewTip": {
-    "message": "Uudet Living Workspace -tehtäväkortit ja AI-tiivistelmät — klassinen pikavalintasi pysyy ennallaan."
+    "message": "Uudet Living Workspace -tehtäväkortit ja AI-tiivistelmät — pikavalintasi pysyy ennallaan."
   },
   "whatsNewOpen": {
     "message": "30 s esikatselu"
@@ -2058,7 +2052,7 @@
     "message": "100 ilmaista pilvi-AI-krediittiä ilman kirjautumista · Oma API-avain aina ilmainen"
   },
   "whatsNewDone": {
-    "message": "Pysy klassisessa näkymässä"
+    "message": "Pysy pikavalinnassa"
   },
   "sortScopeLegend": {
     "message": "Laajuus"
@@ -2094,10 +2088,10 @@
     "message": "Aloitusnäkymä"
   },
   "viewWorkspace": {
-    "message": "Työtila"
+    "message": "Tehtäväkortit"
   },
   "viewClassic": {
-    "message": "Perinteinen"
+    "message": "Pikavalinta"
   },
   "workspaceTitle": {
     "message": "Elävä työtila"
@@ -2109,7 +2103,7 @@
     "message": "Luodaanko tekoälytiivistelmä?"
   },
   "briefConsentText": {
-    "message": "Tämän kortin sivujen otsikot, osoitteet ja poimittu teksti lähetetään tiivistelmän luomiseksi (10 pilvi-AI-krediittiä tai ilmaiseksi omalla API-avaimella). Tietoja ei tallenneta eikä käytetä koulutukseen."
+    "message": "Tämän kortin nimi sekä sen sivujen otsikot, osoitteet ja poimittu teksti lähetetään nexuscortex.dev-palveluun, joka välittää ne tekoälypalveluntarjoajallemme tiivistelmän luomiseksi (10 pilvi-AI-krediittiä tai ilmaiseksi omalla API-avaimella). Emme säilytä mitään tästä emmekä käytä sitä tekoälymallien koulutukseen."
   },
   "briefUseByok": {
     "message": "Käytä omaa API-avainta"
@@ -2223,7 +2217,7 @@
     "message": "Järjestä avoimet välilehdet sekunnissa"
   },
   "workspaceGuideClassic": {
-    "message": "Vaihda perinteiseen pikavalintaan"
+    "message": "Vaihda pikavalintaan"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 välilehteä levossa · $2 MB vapautettu"
   },
   "workspaceSwitchedHint": {
-    "message": "Vaihdettiin Työtilaan — vaihda takaisin Perinteiseen milloin vain oikeasta yläkulmasta."
+    "message": "Vaihdettiin Tehtäväkortteihin — vaihda takaisin Pikavalintaan milloin vain oikeasta yläkulmasta."
   },
   "buyBriefPack": {
     "message": "+5 000 AI-krediittiä ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Kiintiö ja API-avain"
   },
   "whatsNewActionTry": {
-    "message": "Tutustu Living Workspaceen"
+    "message": "Katso tehtäväkortit"
   },
   "archiveStack": {
     "message": "Valmis ja arkistoi"
@@ -2430,7 +2424,7 @@
     "message": "Järjestä $1 välilehteä"
   },
   "whatsNewKeepClassic": {
-    "message": "Klassinen näkymä ennallaan · Vaihda milloin vain"
+    "message": "Pikavalinta ennallaan · Vaihda milloin vain"
   },
   "whatsNewProGift": {
     "message": "✦ Pro-kiitoslahja: 2 000 vanhenematonta pilvi-AI-krediittiä avattu (200 tiivistelmää tai 2 000 AI-ryhmittelyä)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 ilmaista AI-krediittiä · 4 protokollan BYOK ilmainen"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Paikallinen ensin · Ei tallennusta tai koulutusta"
+    "message": "🔒 Paikallinen · Emme säilytä AI-pyyntöjä"
   },
   "whatsNewActionOrganize": {
     "message": "Järjestä $1 välilehteä (piilottamalla vapautuu $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Lähetetäänkö verkkotunnukset ja otsikot tekoälyryhmittelyyn?"
   },
   "aiClusterConsentBody": {
-    "message": "Vain verkkotunnukset, sivujen otsikot ja olemassa olevien korttien nimet lähetetään ryhmittelyyn (1 pilvi-AI-krediitti tai ilmaiseksi omalla API-avaimella). URL-parametrit, evästeet ja sivuteksti eivät poistu selaimesta."
+    "message": "Sivustojen verkkotunnukset, sivujen otsikot ja olemassa olevien korttien nimet lähetetään nexuscortex.dev-palveluun, joka välittää ne tekoälypalveluntarjoajallemme ryhmien ehdottamiseksi (1 pilvi-AI-krediitti), tai suoraan omalle tekoälypalveluntarjoajallesi, jos olet syöttänyt API-avaimen (ilmaiseksi). URL-parametreja, evästeitä tai sivutekstiä ei lähetetä tätä varten. Emme säilytä mitään tästä emmekä käytä sitä tekoälymallien koulutukseen."
   },
   "aiClusterDone": {
     "message": "Tekoäly järjesti $1 tehtäväkortiksi"
@@ -2562,10 +2556,10 @@
     "message": "Avoimet välilehdet, ryhmät ja äskettäin suljetut"
   },
   "permCoreTabsDesc": {
-    "message": "Mahdollistaa työtilan, useat ikkunat, paikalliset tilannekuvat ja palautuksen. Ei koskaan poistu selaimesta."
+    "message": "Mahdollistaa Elävän työtilan, usean ikkunan järjestelyn, työkalupalkin muistilaskurin, paikalliset tilannekuvat ja ikkunoiden palautuksen. Emme koskaan näe välilehtiäsi, ellet käytä tekoälyominaisuutta."
   },
   "tabsAllow": {
-    "message": "Katso tässä selaimessa avoinna olevat ja äskettäin suljetut välilehdet, jotta voit siirtyä niihin tai lisätä ne sivustoiksi. Tabdial lukee niitä vain tällä tietokoneella; niitä ei lähetetä minnekään."
+    "message": "Katso tässä selaimessa avoinna olevat ja äskettäin suljetut välilehdet, jotta voit siirtyä niihin tai lisätä ne sivustoiksi. Emme koskaan näe niitä, ellet käytä tekoälyominaisuutta."
   },
   "tabsOff": {
     "message": "Lopeta välilehtien lukeminen"
@@ -2574,17 +2568,17 @@
     "message": "Luvan jälkeen voit myös tallentaa ja avata välilehti-istuntoja täällä."
   },
   "permTabsAskNote": {
-    "message": "Selain pyytää seuraavaksi lupaa. Tabdial käyttää sitä vain avoimien ja äskettäin suljettujen välilehtien näyttämiseen ja järjestämiseen vain tällä tietokoneella eikä lähetä niitä minnekään.",
+    "message": "Selain pyytää seuraavaksi lupaa. Tabdial käyttää sitä avoimien ja äskettäin suljettujen välilehtien näyttämiseen, hakemiseen ja järjestämiseen. Emme koskaan näe niitä, ellet käytä tekoälyominaisuutta.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valinnaiset ominaisuudet"
   },
   "permBookmarksDesc": {
-    "message": "Selaa ja hae kirjanmerkkejä sivupaneelissa tai tuo kansio."
+    "message": "Selaa ja hae kirjanmerkkejä sivupaneelissa ja hakukentässä tai tuo kansio."
   },
   "permHistoryDesc": {
-    "message": "Hae selaushistoriaa sivupaneelissa ja osoiterivin z-pikahaulla."
+    "message": "Hae selaushistoriaa sivupaneelissa, hakukentässä ja osoiterivin Hypyllä (z)."
   },
   "permManagementDesc": {
     "message": "Tarkastele ja kytke asennettuja laajennuksia sivupaneelista."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 tässä ikkunassa)"
+  },
+  "welcomePickSites": {
+    "message": "Valitse useimmin avaamasi sivustot"
+  },
+  "welcomeBringTitle": {
+    "message": "Tai tuo ne mukanasi"
+  },
+  "welcomeLookLabel": {
+    "message": "Tyyli"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Avaa tehtäväkortit"
   }
 }

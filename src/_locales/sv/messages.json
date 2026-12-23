@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI-flikhanterare & snabbval"
+    "message": "Tabdial – visuell Speed Dial för ny flik"
   },
   "appDesc": {
-    "message": "Snabbval och flikhanterare: samla flikar i kort, spara RAM och få AI-sammanfattningar med källor. Gratis BYOK, inget abonnemang."
+    "message": "Speed Dial för nya fliken: dina webbplatser i grupper och mappar, daglig säkerhetskopia, fotobakgrunder. Öppen källkod, inget konto."
   },
   "actionTitle": {
     "message": "Lägg till sidan i Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Sida $1"
-  },
-  "welcomeTitle": {
-    "message": "Dina favoritsidor ett klick bort"
-  },
-  "welcomeText": {
-    "message": "Börja med de webbplatser du besöker mest, lägg till egna eller ta med dina webbplatser från ett annat snabbval."
   },
   "starterBrowseSites": {
     "message": "Bläddra bland populära webbplatser"
@@ -349,7 +343,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Samma som webbläsaren"
+    "message": "Webbläsare"
   },
   "themeLight": {
     "message": "Ljust"
@@ -982,10 +976,10 @@
     "message": "Historik"
   },
   "bookmarksAllow": {
-    "message": "Se webbläsarens bokmärken här, för att öppna dem eller lägga till dem som webbplatser. Tabdial läser dem bara på den här datorn; de skickas aldrig någonstans."
+    "message": "Se webbläsarens bokmärken här, för att öppna dem eller lägga till dem som webbplatser. Sökrutan söker då även i dem. Tabdial läser dem bara på den här datorn; de skickas aldrig någonstans."
   },
   "historyAllow": {
-    "message": "Se sidorna du besökt den här veckan, för att öppna dem eller lägga till dem som webbplatser. Hoppa söker då även i webbhistoriken. Tabdial läser den bara på den här datorn; den skickas aldrig någonstans."
+    "message": "Se sidorna du besökt den här veckan, för att öppna dem eller lägga till dem som webbplatser. Hoppa och sökrutan söker då även i webbhistoriken. Tabdial läser den bara på den här datorn; den skickas aldrig någonstans."
   },
   "allow": {
     "message": "Tillåt"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Öppna varje webbplats utan en miniatyrbild i ett litet tillfälligt fönster och spara en bild av den första skärmen. Körs endast i denna webbläsare; adresserna och bilderna lämnar det aldrig."
+    "message": "Öppna varje webbplats utan en miniatyrbild i ett litet tillfälligt fönster och spara en bild av den första skärmen. Körs endast i denna webbläsare; vi ser aldrig adresserna eller bilderna."
   },
   "thumbsProgress": {
     "message": "Fånga miniatyrer: $1 av $2",
@@ -2046,7 +2040,7 @@
     "message": "Endast liveförhandsgranskning — lås upp Pro för att spara permanent."
   },
   "whatsNewTip": {
-    "message": "Nya Living Workspace-kort & AI-sammanfattningar — din klassiska snabbvalssida är orörd."
+    "message": "Nya Living Workspace-kort & AI-sammanfattningar — din Speed Dial är orörd."
   },
   "whatsNewOpen": {
     "message": "30 s förhandsvisning"
@@ -2058,7 +2052,7 @@
     "message": "100 gratis moln-AI-poäng utan inloggning · Din egen API-nyckel gratis för alltid"
   },
   "whatsNewDone": {
-    "message": "Stanna i klassisk vy"
+    "message": "Stanna i Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Omfattning"
@@ -2094,10 +2088,10 @@
     "message": "Startvy"
   },
   "viewWorkspace": {
-    "message": "Arbetsyta"
+    "message": "Uppgiftskort"
   },
   "viewClassic": {
-    "message": "Klassisk"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Levande arbetsyta"
@@ -2109,7 +2103,7 @@
     "message": "Skapa AI-sammanfattning?"
   },
   "briefConsentText": {
-    "message": "Titlar, adresser och utdragen text från sidorna i detta kort skickas för att skapa sammanfattningen (10 moln-AI-poäng eller gratis med din egen API-nyckel). Lagras aldrig och används inte för träning."
+    "message": "Det här kortets namn samt titlar, adresser och utdragen text från dess sidor skickas till nexuscortex.dev, som skickar dem vidare till vår AI-leverantör för att skriva sammanfattningen (10 moln-AI-poäng eller gratis med din egen API-nyckel). Vi sparar inget av det och använder det inte för att träna AI-modeller."
   },
   "briefUseByok": {
     "message": "Använd min egen API-nyckel"
@@ -2223,7 +2217,7 @@
     "message": "Ordna mina öppna flikar på 1 sekund"
   },
   "workspaceGuideClassic": {
-    "message": "Byt till klassisk snabbvalssida"
+    "message": "Byt till Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 flikar lagda i vila · $2 MB frigjort"
   },
   "workspaceSwitchedHint": {
-    "message": "Bytte till Arbetsyta — byt tillbaka till Klassisk när som helst uppe till höger."
+    "message": "Bytte till Uppgiftskort — byt tillbaka till Speed Dial när som helst uppe till höger."
   },
   "buyBriefPack": {
     "message": "+5 000 AI-poäng ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Saldo & API-nyckel"
   },
   "whatsNewActionTry": {
-    "message": "Visa Living Workspace"
+    "message": "Visa uppgiftskort"
   },
   "archiveStack": {
     "message": "Slutför och arkivera"
@@ -2430,7 +2424,7 @@
     "message": "Ordna $1 flikar"
   },
   "whatsNewKeepClassic": {
-    "message": "Klassisk vy orörd · Växla tillbaka när som helst"
+    "message": "Speed Dial orörd · Växla tillbaka när som helst"
   },
   "whatsNewProGift": {
     "message": "✦ Pro-tackgåva: 2 000 utgångsfria moln-AI-poäng upplåsta (200 sammanfattningar eller 2 000 AI-grupperingar)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 gratis AI-poäng · 4-protokolls BYOK gratis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Lokalt först · Aldrig sparat eller tränat"
+    "message": "🔒 Lokalt · Vi sparar inte AI-förfrågningar"
   },
   "whatsNewActionOrganize": {
     "message": "Ordna $1 flikar (vik ihop för att frigöra $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Skicka domäner och titlar för AI-gruppering?"
   },
   "aiClusterConsentBody": {
-    "message": "Endast domäner, sidtitlar och befintliga kortnamn skickas för semantisk gruppering (1 moln-AI-poäng eller gratis med din egen API-nyckel). URL-parametrar, cookies och sidtext lämnar aldrig webbläsaren."
+    "message": "Webbplatsdomäner, sidtitlar och befintliga kortnamn skickas till nexuscortex.dev, som skickar dem vidare till vår AI-leverantör för att föreslå grupper (1 moln-AI-poäng), eller direkt till din egen AI-leverantör om du har angett en API-nyckel (gratis). URL-parametrar, cookies och sidtext skickas inte för det här. Vi sparar inget av det och använder det inte för att träna AI-modeller."
   },
   "aiClusterDone": {
     "message": "AI ordnade i $1 uppgiftskort"
@@ -2562,10 +2556,10 @@
     "message": "Öppna flikar, flikgrupper och nyligen stängda"
   },
   "permCoreTabsDesc": {
-    "message": "Driver arbetsyta, flera fönster, lokala ögonblicksbilder och återställning. Lämnar aldrig webbläsaren."
+    "message": "Driver Levande arbetsyta, organisering i flera fönster, minnesräknare i verktygsfältet, lokala ögonblicksbilder och fönsteråterställning. Vi ser aldrig dina flikar om du inte använder en AI-funktion."
   },
   "tabsAllow": {
-    "message": "Se flikarna som är öppna i den här webbläsaren och de som stängdes nyligen, för att växla till en eller lägga till den som webbplats. Tabdial läser dem bara på den här datorn; de skickas ingenstans."
+    "message": "Se flikarna som är öppna i den här webbläsaren och de som stängdes nyligen, för att växla till en eller lägga till den som webbplats. Vi ser dem aldrig om du inte använder en AI-funktion."
   },
   "tabsOff": {
     "message": "Sluta läsa flikar"
@@ -2574,17 +2568,17 @@
     "message": "När du tillåter kan du även spara och öppna fliksessioner här."
   },
   "permTabsAskNote": {
-    "message": "Webbläsaren ber nu om behörighet. Tabdial använder den bara för att se och ordna öppna och nyligen stängda flikar, bara på den här datorn, och skickar dem ingenstans.",
+    "message": "Webbläsaren ber nu om behörighet. Tabdial använder den för att visa, söka i och ordna dina öppna och nyligen stängda flikar. Vi ser dem aldrig om du inte använder en AI-funktion.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valfria funktioner"
   },
   "permBookmarksDesc": {
-    "message": "Bläddra och sök i bokmärken i sidopanelen eller importera en mapp."
+    "message": "Bläddra och sök i bokmärken i sidopanelen och i sökrutan, eller importera en mapp."
   },
   "permHistoryDesc": {
-    "message": "Sök i historik i sidopanelen och via z i adressfältet."
+    "message": "Sök i historik i sidopanelen, i sökrutan och via Hoppa (z) i adressfältet."
   },
   "permManagementDesc": {
     "message": "Visa och växla installerade tillägg från sidopanelen."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 i det här fönstret)"
+  },
+  "welcomePickSites": {
+    "message": "Välj webbplatserna du öppnar oftast"
+  },
+  "welcomeBringTitle": {
+    "message": "Eller ta dem med dig"
+  },
+  "welcomeLookLabel": {
+    "message": "Utseende"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Öppna uppgiftskort"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Quản lý tab AI & Quay số nhanh"
+    "message": "Tabdial – Quay số nhanh trực quan cho thẻ mới"
   },
   "appDesc": {
-    "message": "Quay số nhanh & quản lý tab: gom tab thành thẻ việc, tiết kiệm RAM và tóm tắt AI có trích dẫn. Key riêng miễn phí, không thuê bao."
+    "message": "Quay số nhanh cho thẻ mới: trang web xếp theo nhóm và thư mục, sao lưu hằng ngày, ảnh nền. Mã nguồn mở, không cần tài khoản."
   },
   "actionTitle": {
     "message": "Thêm trang này vào Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Trang $1"
-  },
-  "welcomeTitle": {
-    "message": "Trang web yêu thích, chỉ một cú nhấp"
-  },
-  "welcomeText": {
-    "message": "Bắt đầu với những trang bạn truy cập nhiều nhất, tự thêm trang hoặc mang trang web từ một công cụ quay số nhanh khác sang."
   },
   "starterBrowseSites": {
     "message": "Duyệt trang web phổ biến"
@@ -349,7 +343,7 @@
     "message": "Chủ đề"
   },
   "themeBrowser": {
-    "message": "Giống trình duyệt"
+    "message": "Trình duyệt"
   },
   "themeLight": {
     "message": "Sáng"
@@ -982,10 +976,10 @@
     "message": "Lịch sử"
   },
   "bookmarksAllow": {
-    "message": "Xem dấu trang của trình duyệt tại đây, để mở hoặc thêm chúng làm trang web. Tabdial chỉ đọc chúng trên máy tính này; không bao giờ gửi đi đâu."
+    "message": "Xem dấu trang của trình duyệt tại đây, để mở hoặc thêm chúng làm trang web. Khi đó ô tìm kiếm cũng sẽ tìm trong đó. Tabdial chỉ đọc chúng trên máy tính này; không bao giờ gửi đi đâu."
   },
   "historyAllow": {
-    "message": "Xem các trang bạn đã truy cập tuần này, để mở hoặc thêm chúng làm trang web. Khi đó Nhảy cũng tìm trong lịch sử duyệt web. Tabdial chỉ đọc lịch sử trên máy tính này; không bao giờ gửi đi đâu."
+    "message": "Xem các trang bạn đã truy cập tuần này, để mở hoặc thêm chúng làm trang web. Khi đó Nhảy và ô tìm kiếm cũng tìm trong lịch sử duyệt web. Tabdial chỉ đọc lịch sử trên máy tính này; không bao giờ gửi đi đâu."
   },
   "allow": {
     "message": "Cho phép"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Mở từng trang web không có hình thu nhỏ trong một cửa sổ nhỏ tạm thời và lưu ảnh màn hình đầu tiên của trang web đó. Chỉ chạy trong trình duyệt này; địa chỉ và hình ảnh không bao giờ rời khỏi nó."
+    "message": "Mở từng trang web không có hình thu nhỏ trong một cửa sổ nhỏ tạm thời và lưu ảnh màn hình đầu tiên của trang web đó. Chỉ chạy trong trình duyệt này; chúng tôi không bao giờ xem địa chỉ hay hình ảnh."
   },
   "thumbsProgress": {
     "message": "Chụp hình thu nhỏ: $1 của $2",
@@ -2046,7 +2040,7 @@
     "message": "Chỉ xem trước trực tiếp — mở khóa Pro để lưu vĩnh viễn."
   },
   "whatsNewTip": {
-    "message": "Thẻ tác vụ Living Workspace & tóm tắt AI mới — bảng quay số cổ điển của bạn vẫn nguyên vẹn."
+    "message": "Thẻ công việc Living Workspace & tóm tắt AI mới — Quay số nhanh của bạn vẫn nguyên vẹn."
   },
   "whatsNewOpen": {
     "message": "Xem thử 30 giây"
@@ -2058,7 +2052,7 @@
     "message": "Tặng 100 tín dụng AI đám mây không cần đăng nhập · Khóa API riêng miễn phí mãi mãi"
   },
   "whatsNewDone": {
-    "message": "Giữ giao diện cổ điển"
+    "message": "Giữ Quay số nhanh"
   },
   "sortScopeLegend": {
     "message": "Phạm vi"
@@ -2094,10 +2088,10 @@
     "message": "Chế độ trang chủ"
   },
   "viewWorkspace": {
-    "message": "Không gian làm việc"
+    "message": "Thẻ công việc"
   },
   "viewClassic": {
-    "message": "Cổ điển"
+    "message": "Quay số nhanh"
   },
   "workspaceTitle": {
     "message": "Không gian làm việc sống động"
@@ -2109,7 +2103,7 @@
     "message": "Tạo bản tóm tắt AI?"
   },
   "briefConsentText": {
-    "message": "Tiêu đề, địa chỉ và nội dung trích xuất của các trang trong thẻ này sẽ được gửi để tạo bản tóm tắt (10 tín dụng AI đám mây hoặc miễn phí với khóa API riêng). Không bao giờ lưu trữ hay dùng để huấn luyện."
+    "message": "Tên thẻ này cùng tiêu đề, địa chỉ và nội dung trích xuất của các trang bên trong được gửi tới nexuscortex.dev, nơi chuyển tiếp tới nhà cung cấp AI của chúng tôi để viết bản tóm tắt (10 tín dụng AI đám mây hoặc miễn phí với khóa API riêng). Chúng tôi không lưu lại bất cứ thứ gì hay dùng nó để huấn luyện mô hình AI."
   },
   "briefUseByok": {
     "message": "Dùng khóa API của riêng tôi"
@@ -2223,7 +2217,7 @@
     "message": "Sắp xếp các thẻ đang mở trong 1 giây"
   },
   "workspaceGuideClassic": {
-    "message": "Chuyển sang quay số nhanh cổ điển"
+    "message": "Chuyển sang Quay số nhanh"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "Đã thu gọn $1 tab · giải phóng $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "Đã chuyển sang Không gian làm việc — có thể quay lại Cổ điển bất cứ lúc nào ở góc trên bên phải."
+    "message": "Đã chuyển sang Thẻ công việc — có thể quay lại Quay số nhanh bất cứ lúc nào ở góc trên bên phải."
   },
   "buyBriefPack": {
     "message": "+5.000 tín dụng AI ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Hạn mức & API Key"
   },
   "whatsNewActionTry": {
-    "message": "Xem Living Workspace"
+    "message": "Xem thẻ công việc"
   },
   "archiveStack": {
     "message": "Hoàn tất & lưu trữ"
@@ -2430,7 +2424,7 @@
     "message": "Gom gọn $1 thẻ"
   },
   "whatsNewKeepClassic": {
-    "message": "Giao diện cổ điển giữ nguyên · Chuyển lại bất cứ lúc nào"
+    "message": "Quay số nhanh giữ nguyên · Chuyển lại bất cứ lúc nào"
   },
   "whatsNewProGift": {
     "message": "✦ Quà tri ân Pro: đã mở khóa 2.000 tín dụng AI đám mây không hết hạn (200 bản tóm tắt hoặc 2.000 lần nhóm AI)"
@@ -2442,7 +2436,7 @@
     "message": "✦ Tặng 100 tín dụng AI · BYOK 4 giao thức miễn phí"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Ưu tiên cục bộ · Không lưu hay huấn luyện"
+    "message": "🔒 Cục bộ · Chúng tôi không lưu yêu cầu AI"
   },
   "whatsNewActionOrganize": {
     "message": "Sắp xếp $1 tab (thu gọn để giải phóng $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Gửi tên miền và tiêu đề tab để AI phân nhóm?"
   },
   "aiClusterConsentBody": {
-    "message": "Chỉ gửi tên miền, tiêu đề trang và tên thẻ hiện có để gom nhóm theo ngữ nghĩa (1 tín dụng AI đám mây hoặc miễn phí với khóa API riêng). Tham số URL, cookie và nội dung trang không bao giờ rời khỏi trình duyệt."
+    "message": "Tên miền trang web, tiêu đề trang và tên thẻ hiện có được gửi tới nexuscortex.dev, nơi chuyển tiếp tới nhà cung cấp AI của chúng tôi để gợi ý nhóm (1 tín dụng AI đám mây), hoặc gửi thẳng tới nhà cung cấp AI riêng của bạn nếu bạn đã nhập khóa API (miễn phí). Tham số URL, cookie và nội dung trang không được gửi cho tác vụ này. Chúng tôi không lưu lại bất cứ thứ gì hay dùng nó để huấn luyện mô hình AI."
   },
   "aiClusterDone": {
     "message": "AI đã sắp xếp thành $1 thẻ tác vụ"
@@ -2562,10 +2556,10 @@
     "message": "Tab đang mở, nhóm tab & mới đóng"
   },
   "permCoreTabsDesc": {
-    "message": "Dùng cho không gian làm việc, nhiều cửa sổ, ảnh chụp nhanh cục bộ và khôi phục cửa sổ. Không rời khỏi trình duyệt."
+    "message": "Vận hành Không gian làm việc sống động, sắp xếp nhiều cửa sổ, bộ đếm bộ nhớ trên thanh công cụ, ảnh chụp nhanh cục bộ và khôi phục cửa sổ. Chúng tôi không bao giờ xem thẻ của bạn trừ khi bạn dùng tính năng AI."
   },
   "tabsAllow": {
-    "message": "Xem các thẻ đang mở trong trình duyệt này và các thẻ đã đóng gần đây để chuyển tới hoặc thêm làm trang web. Tabdial chỉ đọc trên máy tính này; chúng không được gửi đi đâu."
+    "message": "Xem các thẻ đang mở trong trình duyệt này và các thẻ đã đóng gần đây để chuyển tới hoặc thêm làm trang web. Chúng tôi không bao giờ xem chúng trừ khi bạn dùng tính năng AI."
   },
   "tabsOff": {
     "message": "Dừng đọc thẻ"
@@ -2574,17 +2568,17 @@
     "message": "Sau khi cấp quyền, bạn cũng có thể lưu và mở lại các phiên thẻ tại đây."
   },
   "permTabsAskNote": {
-    "message": "Tiếp theo trình duyệt sẽ xin quyền. Tabdial chỉ dùng quyền này để xem và sắp xếp các thẻ đang mở và vừa đóng, chỉ trên máy tính này, và không gửi đi đâu.",
+    "message": "Tiếp theo trình duyệt sẽ xin quyền. Tabdial dùng quyền này để hiển thị, tìm kiếm và sắp xếp các thẻ đang mở và vừa đóng. Chúng tôi không bao giờ xem chúng trừ khi bạn dùng tính năng AI.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Tính năng tùy chọn"
   },
   "permBookmarksDesc": {
-    "message": "Duyệt và tìm dấu trang trong ngăn kéo hoặc nhập theo thư mục."
+    "message": "Duyệt và tìm dấu trang trong ngăn kéo và ô tìm kiếm, hoặc nhập theo thư mục."
   },
   "permHistoryDesc": {
-    "message": "Tìm lịch sử gần đây trong ngăn kéo và phím tắt z trên thanh địa chỉ."
+    "message": "Tìm lịch sử trong ngăn kéo, ô tìm kiếm và Nhảy (z) trên thanh địa chỉ."
   },
   "permManagementDesc": {
     "message": "Xem và bật/tắt tiện ích đã cài ngay trong ngăn kéo."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 trong cửa sổ này)"
+  },
+  "welcomePickSites": {
+    "message": "Chọn các trang bạn mở thường xuyên"
+  },
+  "welcomeBringTitle": {
+    "message": "Hoặc mang chúng theo"
+  },
+  "welcomeLookLabel": {
+    "message": "Giao diện"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Mở thẻ công việc"
   }
 }

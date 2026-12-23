@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Gestor de Separadores IA e Speed Dial"
+    "message": "Tabdial – Speed Dial visual para o novo separador"
   },
   "appDesc": {
-    "message": "Speed dial e gestor de separadores: agrupe em cartões, poupe RAM e crie resumos IA com fontes. BYOK grátis, sem subscrição."
+    "message": "Speed Dial para o novo separador: os seus sites em grupos e pastas, cópias diárias e fotos de fundo. Código aberto, sem conta."
   },
   "actionTitle": {
     "message": "Adicionar esta página ao Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Página $1"
-  },
-  "welcomeTitle": {
-    "message": "Os seus sites favoritos à distância de um clique"
-  },
-  "welcomeText": {
-    "message": "Comece pelos sites que mais visita, adicione os seus ou traga os seus atalhos de outra extensão de marcação rápida."
   },
   "starterBrowseSites": {
     "message": "Explorar sites populares"
@@ -349,7 +343,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Igual ao navegador"
+    "message": "Navegador"
   },
   "themeLight": {
     "message": "Claro"
@@ -982,10 +976,10 @@
     "message": "Histórico"
   },
   "bookmarksAllow": {
-    "message": "Veja aqui os marcadores do seu navegador, para os abrir ou adicionar como atalhos. O Tabdial lê-os só neste computador; nunca são enviados para lado nenhum."
+    "message": "Veja aqui os marcadores do seu navegador, para os abrir ou adicionar como atalhos. A caixa de pesquisa passa também a procurar neles. O Tabdial lê-os só neste computador; nunca são enviados para lado nenhum."
   },
   "historyAllow": {
-    "message": "Veja aqui as páginas que visitou esta semana, para as abrir ou adicionar como atalhos. O Ir direto passa a procurar também no histórico de navegação. O Tabdial lê o histórico só neste computador; nunca é enviado para lado nenhum."
+    "message": "Veja aqui as páginas que visitou esta semana, para as abrir ou adicionar como atalhos. O Ir direto e a caixa de pesquisa passam a procurar também no histórico de navegação. O Tabdial lê o histórico só neste computador; nunca é enviado para lado nenhum."
   },
   "allow": {
     "message": "Permitir"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Abra cada site sem miniatura numa pequena janela temporária e guarde uma imagem do primeiro ecrã. Funciona apenas neste browser; os endereços e as fotos nunca saem de lá."
+    "message": "Abra cada site sem miniatura numa pequena janela temporária e guarde uma imagem do primeiro ecrã. Funciona apenas neste browser; nunca vemos os endereços nem as imagens."
   },
   "thumbsProgress": {
     "message": "Capturar miniaturas: $1 de $2",
@@ -2046,7 +2040,7 @@
     "message": "Apenas pré-visualização — desbloqueie o Pro para guardar permanentemente."
   },
   "whatsNewTip": {
-    "message": "Novos cartões Living Workspace e resumos IA — a sua marcação rápida clássica mantém-se intacta."
+    "message": "Novos cartões Living Workspace e resumos IA — o seu Speed Dial mantém-se intacto."
   },
   "whatsNewOpen": {
     "message": "Pré-visualizar 30 s"
@@ -2058,7 +2052,7 @@
     "message": "100 créditos de IA na nuvem grátis sem conta · A sua própria chave de API grátis para sempre"
   },
   "whatsNewDone": {
-    "message": "Manter vista clássica"
+    "message": "Manter Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Âmbito"
@@ -2094,10 +2088,10 @@
     "message": "Vista inicial"
   },
   "viewWorkspace": {
-    "message": "Espaço de trabalho"
+    "message": "Cartões de tarefa"
   },
   "viewClassic": {
-    "message": "Clássico"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Espaço de trabalho vivo"
@@ -2109,7 +2103,7 @@
     "message": "Gerar um resumo com IA?"
   },
   "briefConsentText": {
-    "message": "Os títulos, endereços e texto extraído das páginas deste cartão são enviados para gerar o resumo (10 créditos de IA na nuvem, ou gratuito com a sua chave de API). Nunca guardados nem usados para treino."
+    "message": "O nome deste cartão e os títulos, endereços e texto extraído das suas páginas vão para nexuscortex.dev, que os envia ao nosso fornecedor de IA para gerar o resumo (10 créditos de IA na nuvem, ou gratuito com a sua chave de API). Não guardamos nada disso nem o usamos para treinar modelos de IA."
   },
   "briefUseByok": {
     "message": "Usar a minha chave API"
@@ -2223,7 +2217,7 @@
     "message": "Organizar os separadores abertos em 1 segundo"
   },
   "workspaceGuideClassic": {
-    "message": "Mudar para a marcação rápida clássica"
+    "message": "Mudar para Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 separadores guardados · $2 MB libertados"
   },
   "workspaceSwitchedHint": {
-    "message": "Mudou para Espaço de trabalho — volte para Clássico a qualquer momento no canto superior direito."
+    "message": "Mudou para Cartões de tarefa — volte para Speed Dial a qualquer momento no canto superior direito."
   },
   "buyBriefPack": {
     "message": "+5 000 créditos de IA ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Saldo e chave API"
   },
   "whatsNewActionTry": {
-    "message": "Explorar Living Workspace"
+    "message": "Ver cartões de tarefa"
   },
   "archiveStack": {
     "message": "Concluir e arquivar"
@@ -2430,7 +2424,7 @@
     "message": "Organizar $1 separadores"
   },
   "whatsNewKeepClassic": {
-    "message": "Grelha clássica intacta · Mude quando quiser"
+    "message": "Speed Dial intacto · Mude quando quiser"
   },
   "whatsNewProGift": {
     "message": "✦ Oferta Pro: 2 000 créditos de IA na nuvem sem validade desbloqueados (200 resumos ou 2 000 agrupamentos IA)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 créditos de IA grátis · BYOK 4 protocolos grátis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Local primeiro · Sem guardar nem treinar"
+    "message": "🔒 Local · Não guardamos pedidos de IA"
   },
   "whatsNewActionOrganize": {
     "message": "Organizar $1 separadores (recolha para libertar $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Enviar domínios e títulos para agrupar com IA?"
   },
   "aiClusterConsentBody": {
-    "message": "Apenas domínios, títulos e nomes de cartões existentes são enviados para agrupamento semântico (1 crédito de IA na nuvem, ou gratuito com a sua chave de API). Parâmetros de URL, cookies e texto nunca saem do navegador nem são guardados ou usados para treino."
+    "message": "Domínios de sites, títulos de páginas e nomes de cartões existentes vão para nexuscortex.dev, que os envia ao nosso fornecedor de IA para sugerir grupos (1 crédito de IA na nuvem), ou diretamente para o seu próprio fornecedor de IA se introduziu uma chave de API (gratuito). Parâmetros de URL, cookies e texto das páginas não são enviados para isto. Não guardamos nada disso nem o usamos para treinar modelos de IA."
   },
   "aiClusterDone": {
     "message": "A IA organizou em $1 cartões de tarefa"
@@ -2562,10 +2556,10 @@
     "message": "Separadores abertos, grupos e fechados recentemente"
   },
   "permCoreTabsDesc": {
-    "message": "Alimenta o espaço de trabalho, várias janelas, instantâneos locais e restauro. Nunca sai do navegador."
+    "message": "Alimenta o Espaço de trabalho vivo, a organização em várias janelas, a contagem de memória na barra de ferramentas, os instantâneos locais e o restauro de janelas. Nunca vemos os seus separadores, a menos que utilize uma funcionalidade de IA."
   },
   "tabsAllow": {
-    "message": "Veja os separadores abertos neste navegador e os fechados recentemente, para mudar para um ou adicioná-lo como atalho. O Tabdial lê-os apenas neste computador; não são enviados para lado nenhum."
+    "message": "Veja os separadores abertos neste navegador e os fechados recentemente, para mudar para um ou adicioná-lo como atalho. Nunca os vemos, a menos que utilize uma funcionalidade de IA."
   },
   "tabsOff": {
     "message": "Parar de ler separadores"
@@ -2574,17 +2568,17 @@
     "message": "Depois de permitir, também pode guardar e reabrir sessões de separadores aqui."
   },
   "permTabsAskNote": {
-    "message": "Em seguida o navegador vai pedir autorização. O Tabdial usa-a apenas para ver e organizar os separadores abertos e fechados recentemente, só neste computador, e não os envia para lado nenhum.",
+    "message": "Em seguida o navegador vai pedir autorização. O Tabdial usa-a para mostrar, pesquisar e organizar os separadores abertos e fechados recentemente. Nunca os vemos, a menos que utilize uma funcionalidade de IA.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funcionalidades opcionais"
   },
   "permBookmarksDesc": {
-    "message": "Explorar e pesquisar marcadores no painel ou importar uma pasta."
+    "message": "Explorar e pesquisar marcadores no painel e na caixa de pesquisa, ou importar uma pasta."
   },
   "permHistoryDesc": {
-    "message": "Pesquisar histórico recente no painel e no atalho z da barra de endereços."
+    "message": "Pesquisar histórico no painel, na caixa de pesquisa e no Ir direto (z) da barra de endereços."
   },
   "permManagementDesc": {
     "message": "Ver e ativar ou desativar extensões a partir do painel."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 nesta janela)"
+  },
+  "welcomePickSites": {
+    "message": "Escolha os sites que abre mais vezes"
+  },
+  "welcomeBringTitle": {
+    "message": "Ou traga-os consigo"
+  },
+  "welcomeLookLabel": {
+    "message": "Visual"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Abrir cartões de tarefa"
   }
 }

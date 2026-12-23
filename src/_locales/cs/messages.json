@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI správce karet a rychlá volba"
+    "message": "Tabdial – rychlá volba s náhledy pro novou kartu"
   },
   "appDesc": {
-    "message": "Rychlá volba a správce karet: seskupte karty, šetřete RAM a získejte AI souhrny se zdroji. Vlastní klíč zdarma, bez předplatného."
+    "message": "Rychlá volba pro novou kartu: vaše weby ve skupinách a složkách, denní zálohy a fotky na pozadí. Open source, bez účtu."
   },
   "actionTitle": {
     "message": "Přidat tuto stránku do Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Stránka $1"
-  },
-  "welcomeTitle": {
-    "message": "Oblíbené weby na jedno kliknutí"
-  },
-  "welcomeText": {
-    "message": "Začněte weby, které navštěvujete nejčastěji, přidejte vlastní nebo si přeneste weby z jiné rychlé volby."
   },
   "starterBrowseSites": {
     "message": "Procházet oblíbené weby"
@@ -361,7 +355,7 @@
     "message": "Motiv"
   },
   "themeBrowser": {
-    "message": "Podle prohlížeče"
+    "message": "Prohlížeč"
   },
   "themeLight": {
     "message": "Světlý"
@@ -997,10 +991,10 @@
     "message": "Historie"
   },
   "bookmarksAllow": {
-    "message": "Prohlížejte si tu záložky prohlížeče, otevírejte je nebo je přidávejte jako weby. Tabdial je čte jen v tomto počítači; nikam se neodesílají."
+    "message": "Prohlížejte si tu záložky prohlížeče, otevírejte je nebo je přidávejte jako weby. Vyhledávací pole pak hledá i v nich. Tabdial je čte jen v tomto počítači; nikam se neodesílají."
   },
   "historyAllow": {
-    "message": "Prohlížejte si stránky, které jste tento týden navštívili, otevírejte je nebo je přidávejte jako weby. Skok pak hledá i v historii prohlížení. Tabdial ji čte jen v tomto počítači; nikam se neodesílá."
+    "message": "Prohlížejte si stránky, které jste tento týden navštívili, otevírejte je nebo je přidávejte jako weby. Skok a vyhledávací pole pak hledají i v historii prohlížení. Tabdial ji čte jen v tomto počítači; nikam se neodesílá."
   },
   "allow": {
     "message": "Povolit"
@@ -1730,7 +1724,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Otevřete každý web bez náhledu v malém dočasném okně a uložte obrázek jeho první obrazovky. Spustí se pouze v tomto prohlížeči; adresy a obrázky ho nikdy neopustí."
+    "message": "Otevřete každý web bez náhledu v malém dočasném okně a uložte obrázek jeho první obrazovky. Běží jen v tomto prohlížeči; adresy ani obrázky nikdy nevidíme."
   },
   "thumbsProgress": {
     "message": "Pořizování miniatur: $1 z $2",
@@ -2073,7 +2067,7 @@
     "message": "Jen živý náhled — pro trvalé uložení odemkněte Pro."
   },
   "whatsNewTip": {
-    "message": "Nové karty Living Workspace a AI souhrny — váš klasický rychlý přístup zůstává beze změny."
+    "message": "Nové karty Living Workspace a AI souhrny — vaše rychlá volba zůstává beze změny."
   },
   "whatsNewOpen": {
     "message": "30s ukázka"
@@ -2085,7 +2079,7 @@
     "message": "100 bezplatných cloudových AI kreditů bez přihlášení · Vlastní API klíč navždy zdarma"
   },
   "whatsNewDone": {
-    "message": "Zůstat u klasického zobrazení"
+    "message": "Zůstat u rychlé volby"
   },
   "sortScopeLegend": {
     "message": "Rozsah"
@@ -2121,10 +2115,10 @@
     "message": "Domovské zobrazení"
   },
   "viewWorkspace": {
-    "message": "Pracovní plocha"
+    "message": "Úkolové karty"
   },
   "viewClassic": {
-    "message": "Klasické"
+    "message": "Rychlá volba"
   },
   "workspaceTitle": {
     "message": "Živá pracovní plocha"
@@ -2136,7 +2130,7 @@
     "message": "Vytvořit AI přehled?"
   },
   "briefConsentText": {
-    "message": "Názvy, adresy a extrahovaný text stránek v této kartě se odešlou pro vytvoření přehledu (10 cloudových AI kreditů, nebo zdarma s vlastním API klíčem). Nikdy se neukládají ani nepoužívají k trénování."
+    "message": "Název této karty a názvy, adresy a extrahovaný text jejích stránek se odešlou na nexuscortex.dev, který je předá našemu poskytovateli AI pro vytvoření přehledu (10 cloudových AI kreditů, nebo zdarma s vlastním API klíčem). Nic z toho neuchováváme ani nepoužíváme k trénování modelů AI."
   },
   "briefUseByok": {
     "message": "Použít vlastní API klíč"
@@ -2250,7 +2244,7 @@
     "message": "Uspořádat otevřené karty za 1 sekundu"
   },
   "workspaceGuideClassic": {
-    "message": "Přepnout na klasickou rychlou volbu"
+    "message": "Přepnout na rychlou volbu"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2328,7 +2322,7 @@
     "message": "Uspáno $1 panelů · uvolněno $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "Přepnuto na Pracovní plochu — vpravo nahoře se můžete kdykoli vrátit na Klasické zobrazení."
+    "message": "Přepnuto na Úkolové karty — vpravo nahoře se můžete kdykoli vrátit na Rychlou volbu."
   },
   "buyBriefPack": {
     "message": "+5 000 AI kreditů ($$5)"
@@ -2412,7 +2406,7 @@
     "message": "Limit a API klíč"
   },
   "whatsNewActionTry": {
-    "message": "Zobrazit Living Workspace"
+    "message": "Zobrazit úkolové karty"
   },
   "archiveStack": {
     "message": "Dokončit a archivovat"
@@ -2457,7 +2451,7 @@
     "message": "Uspořádat $1 karet"
   },
   "whatsNewKeepClassic": {
-    "message": "Klasická mřížka beze změny · Kdykoli přepnete zpět"
+    "message": "Rychlá volba beze změny · Kdykoli přepnete zpět"
   },
   "whatsNewProGift": {
     "message": "✦ Dárek pro Pro: odemčeno 2 000 nevypršejících cloudových AI kreditů (200 přehledů nebo 2 000 AI seskupení)"
@@ -2469,7 +2463,7 @@
     "message": "✦ 100 AI kreditů zdarma · BYOK (4 protokoly) zdarma"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Lokálně · Bez ukládání a trénování"
+    "message": "🔒 Lokálně · Požadavky AI neukládáme"
   },
   "whatsNewActionOrganize": {
     "message": "Uspořádat $1 karet (sklizením uvolníte $2 MB)"
@@ -2493,7 +2487,7 @@
     "message": "Odeslat domény a názvy karet pro seskupení pomocí AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Pro sémantické seskupení se odesílají jen domény, názvy stránek a existující názvy karet (1 cloudový AI kredit, nebo zdarma s vlastním API klíčem). Parametry URL, cookies ani text stránek prohlížeč neopouštějí a neukládají se."
+    "message": "Domény webů, názvy stránek a existující názvy karet se odešlou na nexuscortex.dev, který je předá našemu poskytovateli AI, aby navrhl skupiny (1 cloudový AI kredit), nebo přímo vašemu poskytovateli AI, pokud jste zadali vlastní API klíč (zdarma). Parametry URL, cookies ani text stránek se k tomu neodesílají. Nic z toho neuchováváme ani nepoužíváme k trénování modelů AI."
   },
   "aiClusterDone": {
     "message": "AI roztřídila do $1 karet úkolů"
@@ -2589,10 +2583,10 @@
     "message": "Otevřené panely, skupiny a nedávno zavřené"
   },
   "permCoreTabsDesc": {
-    "message": "Pro pracovní plochu, více oken, lokální snímky a obnovu oken. Nikdy neopouští prohlížeč."
+    "message": "Pohání Živou pracovní plochu, uspořádání více oken, počítadlo paměti v liště nástrojů, lokální snímky a obnovu oken. Vaše karty nikdy nevidíme, ledaže použijete funkci AI."
   },
   "tabsAllow": {
-    "message": "Zobrazit karty otevřené v tomto prohlížeči a nedávno zavřené karty, abyste na ně mohli přejít nebo je přidat jako weby. Tabdial je čte jen v tomto počítači; nikam se neodesílají."
+    "message": "Zobrazit karty otevřené v tomto prohlížeči a nedávno zavřené karty, abyste na ně mohli přejít nebo je přidat jako weby. Nikdy je nevidíme, ledaže použijete funkci AI."
   },
   "tabsOff": {
     "message": "Přestat číst karty"
@@ -2601,17 +2595,17 @@
     "message": "Po povolení zde můžete také ukládat a znovu otevírat relace karet."
   },
   "permTabsAskNote": {
-    "message": "Prohlížeč vás teď požádá o povolení. Tabdial ho používá jen k zobrazení a uspořádání otevřených a nedávno zavřených karet, pouze v tomto počítači, a nikam je neodesílá.",
+    "message": "Prohlížeč vás teď požádá o povolení. Tabdial ho používá k zobrazení, vyhledávání a uspořádání otevřených a nedávno zavřených karet. Nikdy je nevidíme, ledaže použijete funkci AI.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Volitelné funkce"
   },
   "permBookmarksDesc": {
-    "message": "Procházejte a hledejte záložky v panelu nebo importujte složku."
+    "message": "Procházejte a hledejte záložky v panelu a ve vyhledávacím poli nebo importujte složku."
   },
   "permHistoryDesc": {
-    "message": "Prohledávejte historii v panelu i přes zkratku z v adresním řádku."
+    "message": "Prohledávejte historii v panelu, ve vyhledávacím poli i přes Skok (z) v adresním řádku."
   },
   "permManagementDesc": {
     "message": "Zobrazte a přepínejte nainstalovaná rozšíření z panelu."
@@ -2672,5 +2666,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 v tomto okně)"
+  },
+  "welcomePickSites": {
+    "message": "Vyberte weby, které otevíráte nejčastěji"
+  },
+  "welcomeBringTitle": {
+    "message": "Nebo je přeneste sem"
+  },
+  "welcomeLookLabel": {
+    "message": "Vzhled"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Otevřít úkolové karty"
   }
 }

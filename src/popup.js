@@ -144,7 +144,7 @@ async function initWorkspaceCard() {
     if (all) $('#ws-badge').title = allMeta;
     else $('#ws-badge').removeAttribute('title');
   };
-  $('#ws-title').textContent = t('viewWorkspace');
+  $('#ws-title').textContent = t('popupWorkspaceTitle');
   if (mode === 'ready') {
     $('#ws-organize-reclaim').textContent = t('organizeAndReclaim');
     $('#ws-organize').textContent = t('organizeOnly');
@@ -162,7 +162,7 @@ async function initWorkspaceCard() {
   } else {
     $('#ws-sub').textContent = t('popupWorkspaceHint');
     $('#ws-setup').textContent = t('workspaceGuideAction');
-    $('#ws-open').textContent = t('viewWorkspace');
+    $('#ws-open').textContent = t('popupOpenTaskCards');
   }
   show('#ws-badge', mode === 'ready');
   show('#ws-sub', mode !== 'ready');

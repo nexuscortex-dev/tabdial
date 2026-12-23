@@ -3,7 +3,7 @@ export const WHATS_NEW_ID = 'living-workspace-1';
 export const WHATS_NEW_BEATS = Object.freeze([0, 5.5, 10]);
 
 export const WHATS_NEW_VIDEO_BASE = 'https://nexuscortex.dev/tabdial/whatsnew/';
-export const WHATS_NEW_VIDEO_VERSION = 'v1';
+export const WHATS_NEW_VIDEO_VERSION = 'v2';
 export const WHATS_NEW_REMOTE_LANGS = Object.freeze(['en', 'zh', 'ru', 'ja', 'de']);
 
 const WHATS_NEW_FALLBACK_POSTER = 'whatsnew/demo-en-poster.webp';

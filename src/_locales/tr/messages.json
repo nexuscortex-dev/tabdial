@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI Sekme Yöneticisi ve Hızlı Erişim"
+    "message": "Tabdial – Yeni Sekme için Görsel Hızlı Erişim"
   },
   "appDesc": {
-    "message": "Hızlı erişim ve sekme yöneticisi: sekmeleri kartlara topla, RAM kazan ve kaynaklı AI özetleri al. BYOK ücretsiz, aboneliksiz."
+    "message": "Yeni sekme için hızlı erişim: siteleriniz gruplarda ve klasörlerde, günlük yedekler, fotoğraflı arka plan. Açık kaynak, hesapsız."
   },
   "actionTitle": {
     "message": "Bu sayfayı Tabdial'a ekle"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Sayfa $1"
-  },
-  "welcomeTitle": {
-    "message": "Sevdiğiniz siteler bir tık uzağınızda"
-  },
-  "welcomeText": {
-    "message": "En çok ziyaret ettiğiniz sitelerle başlayın, kendi sitelerinizi ekleyin ya da sitelerinizi başka bir hızlı erişim eklentisinden getirin."
   },
   "starterBrowseSites": {
     "message": "Popüler sitelere göz at"
@@ -349,7 +343,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Tarayıcıyla aynı"
+    "message": "Tarayıcı"
   },
   "themeLight": {
     "message": "Açık"
@@ -982,10 +976,10 @@
     "message": "Geçmiş"
   },
   "bookmarksAllow": {
-    "message": "Tarayıcınızın yer imlerini burada görün, açın ya da site olarak ekleyin. Tabdial onları yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
+    "message": "Tarayıcınızın yer imlerini burada görün, açın ya da site olarak ekleyin. Arama kutusu da o zaman bunlarda arar. Tabdial onları yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
   },
   "historyAllow": {
-    "message": "Bu hafta ziyaret ettiğiniz sayfaları görün, açın ya da site olarak ekleyin. Atla da o zaman tarama geçmişinizde arar. Tabdial onu yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
+    "message": "Bu hafta ziyaret ettiğiniz sayfaları görün, açın ya da site olarak ekleyin. Atla ve arama kutusu da o zaman tarama geçmişinizde arar. Tabdial onu yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
   },
   "allow": {
     "message": "İzin ver"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Her siteyi küçük resim olmadan küçük bir geçici pencerede açın ve ilk ekranının resmini kaydedin. Yalnızca bu tarayıcıda çalışır; adresler ve resimler asla oradan ayrılmıyor."
+    "message": "Küçük resmi olmayan her siteyi küçük bir geçici pencerede açın ve ilk ekranının resmini kaydedin. Yalnızca bu tarayıcıda çalışır; adresleri ve resimleri asla görmeyiz."
   },
   "thumbsProgress": {
     "message": "Küçük resimlerin yakalanması: $1 / $2",
@@ -2046,7 +2040,7 @@
     "message": "Yalnızca canlı önizleme — kalıcı kaydetmek için Pro kilidini açın."
   },
   "whatsNewTip": {
-    "message": "Yeni Living Workspace görev kartları ve YZ özetleri — klasik hızlı erişiminiz olduğu gibi duruyor."
+    "message": "Yeni Living Workspace görev kartları ve YZ özetleri — hızlı erişiminiz olduğu gibi duruyor."
   },
   "whatsNewOpen": {
     "message": "30 sn önizleme"
@@ -2058,7 +2052,7 @@
     "message": "Oturum açmadan 100 ücretsiz bulut YZ kredisi · Kendi API anahtarınız sonsuza dek ücretsiz"
   },
   "whatsNewDone": {
-    "message": "Klasik görünümde kal"
+    "message": "Hızlı Erişim’de kal"
   },
   "sortScopeLegend": {
     "message": "Kapsam"
@@ -2094,10 +2088,10 @@
     "message": "Ana görünüm"
   },
   "viewWorkspace": {
-    "message": "Çalışma Alanı"
+    "message": "Görev kartları"
   },
   "viewClassic": {
-    "message": "Klasik"
+    "message": "Hızlı Erişim"
   },
   "workspaceTitle": {
     "message": "Canlı çalışma alanı"
@@ -2109,7 +2103,7 @@
     "message": "Yapay zeka özeti oluşturulsun mu?"
   },
   "briefConsentText": {
-    "message": "Özet oluşturmak için bu karttaki sayfaların başlıkları, adresleri ve çıkarılan metni gönderilir (10 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). Asla saklanmaz ve eğitim için kullanılmaz."
+    "message": "Özet yazmak için bu kartın adı ile sayfalarının başlıkları, adresleri ve çıkarılan metni nexuscortex.dev'e gönderilir; o da bunları YZ sağlayıcımıza iletir (10 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). Bunların hiçbirini saklamayız ve YZ modellerini eğitmek için kullanmayız."
   },
   "briefUseByok": {
     "message": "Kendi API anahtarımı kullan"
@@ -2223,7 +2217,7 @@
     "message": "Açık sekmelerimi 1 saniyede düzenle"
   },
   "workspaceGuideClassic": {
-    "message": "Klasik hızlı erişime geç"
+    "message": "Hızlı Erişim’e geç"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 sekme toplandı · $2 MB açıldı"
   },
   "workspaceSwitchedHint": {
-    "message": "Çalışma Alanına geçildi — sağ üstten istediğiniz zaman Klasik görünüme dönebilirsiniz."
+    "message": "Görev kartlarına geçildi — sağ üstten istediğiniz zaman Hızlı Erişim’e dönebilirsiniz."
   },
   "buyBriefPack": {
     "message": "+5.000 YZ kredisi ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Kota ve API anahtarı"
   },
   "whatsNewActionTry": {
-    "message": "Living Workspace’e geç"
+    "message": "Görev kartlarına geç"
   },
   "archiveStack": {
     "message": "Tamamla ve arşivle"
@@ -2430,7 +2424,7 @@
     "message": "$1 sekmeyi topla"
   },
   "whatsNewKeepClassic": {
-    "message": "Klasik görünüm korundu · İstediğiniz an dönün"
+    "message": "Hızlı Erişim korundu · İstediğiniz an dönün"
   },
   "whatsNewProGift": {
     "message": "✦ Pro teşekkürü: süresiz 2.000 bulut YZ kredisi açıldı (200 özet veya 2.000 YZ gruplaması)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 ücretsiz YZ kredisi · 4 protokollü BYOK ücretsiz"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Önce yerel · İçerik saklanmaz ve eğitilmez"
+    "message": "🔒 Önce yerel · AI isteklerini saklamayız"
   },
   "whatsNewActionOrganize": {
     "message": "$1 sekmeyi düzenle (toplayınca $2 MB açılır)"
@@ -2466,7 +2460,7 @@
     "message": "Yapay zeka gruplaması için alan adları ve başlıklar gönderilsin mi?"
   },
   "aiClusterConsentBody": {
-    "message": "Anlamsal gruplama için yalnızca alan adları, sayfa başlıkları ve mevcut kart adları gönderilir (1 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). URL parametreleri, çerezler ve sayfa metni tarayıcıdan asla çıkmaz."
+    "message": "Site alan adları, sayfa başlıkları ve mevcut kart adları grup önermek için nexuscortex.dev'e gönderilir ve YZ sağlayıcımıza iletilir (1 bulut YZ kredisi) ya da bir API anahtarı girdiyseniz doğrudan kendi YZ sağlayıcınıza gider (ücretsiz). Bunun için URL parametreleri, çerezler ve sayfa metni gönderilmez. Bunların hiçbirini saklamayız ve YZ modellerini eğitmek için kullanmayız."
   },
   "aiClusterDone": {
     "message": "Yapay zeka $1 görev kartına ayırdı"
@@ -2562,10 +2556,10 @@
     "message": "Açık sekmeler, sekme grupları ve son kapatılanlar"
   },
   "permCoreTabsDesc": {
-    "message": "Çalışma alanı, çoklu pencere, yerel anlık görüntüler ve geri yükleme için kullanılır. Tarayıcınızdan asla çıkmaz."
+    "message": "Canlı çalışma alanını, çoklu pencere düzenlemeyi, araç çubuğu bellek sayısını, yerel anlık görüntüleri ve pencere geri yüklemeyi çalıştırır. Bir YZ özelliği kullanmadığınız sürece sekmelerinizi asla görmeyiz."
   },
   "tabsAllow": {
-    "message": "Bu tarayıcıda açık olan ve son kapatılan sekmeleri görün; birine geçin veya site olarak ekleyin. Tabdial bunları yalnızca bu bilgisayarda okur; hiçbir yere gönderilmez."
+    "message": "Bu tarayıcıda açık olan ve son kapatılan sekmeleri görün; birine geçin veya site olarak ekleyin. Bir YZ özelliği kullanmadığınız sürece bunları asla görmeyiz."
   },
   "tabsOff": {
     "message": "Sekmeleri okumayı durdur"
@@ -2574,17 +2568,17 @@
     "message": "İzin verdikten sonra sekme oturumlarını da buradan kaydedip yeniden açabilirsiniz."
   },
   "permTabsAskNote": {
-    "message": "Tarayıcı şimdi izin isteyecek. Tabdial bunu yalnızca açık ve yakın zamanda kapatılan sekmeleri görmek ve düzenlemek için, yalnızca bu bilgisayarda kullanır ve hiçbir yere göndermez.",
+    "message": "Tarayıcı şimdi izin isteyecek. Tabdial bunu açık ve yakın zamanda kapatılan sekmelerinizi göstermek, aramak ve düzenlemek için kullanır. Bir YZ özelliği kullanmadığınız sürece bunları asla görmeyiz.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "İsteğe bağlı özellikler"
   },
   "permBookmarksDesc": {
-    "message": "Çekmecede yer imlerine göz atın, arayın veya klasör içe aktarın."
+    "message": "Çekmecede ve arama kutusunda yer imlerine göz atın ve arayın veya klasör içe aktarın."
   },
   "permHistoryDesc": {
-    "message": "Çekmecede ve adres çubuğu z kısayolunda geçmişi arayın."
+    "message": "Çekmecede, arama kutusunda ve adres çubuğu Atla (z) kısayolunda geçmişi arayın."
   },
   "permManagementDesc": {
     "message": "Yüklü uzantıları çekmeceden görüntüleyip açıp kapatın."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 (bu pencerede $2)"
+  },
+  "welcomePickSites": {
+    "message": "En sık açtığınız siteleri seçin"
+  },
+  "welcomeBringTitle": {
+    "message": "Ya da yanınızda getirin"
+  },
+  "welcomeLookLabel": {
+    "message": "Görünüm"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Görev kartlarını aç"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Pengelola Tab AI & Speed Dial"
+    "message": "Tabdial – Speed Dial Visual untuk Tab Baru"
   },
   "appDesc": {
-    "message": "Speed dial & pengelola tab: rapikan tab ke kartu tugas, hemat RAM & ringkasan AI bersumber. BYOK gratis, tanpa langganan."
+    "message": "Speed dial untuk tab baru: situs Anda dalam grup dan folder, cadangan harian, latar foto. Sumber terbuka, tanpa akun."
   },
   "actionTitle": {
     "message": "Tambahkan halaman ini ke Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Halaman $1"
-  },
-  "welcomeTitle": {
-    "message": "Situs favorit Anda, sekali klik"
-  },
-  "welcomeText": {
-    "message": "Mulailah dengan situs yang paling sering Anda kunjungi, tambahkan situs sendiri, atau bawa situs Anda dari speed dial lain."
   },
   "starterBrowseSites": {
     "message": "Jelajahi situs populer"
@@ -349,7 +343,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Sama dengan browser"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Terang"
@@ -982,10 +976,10 @@
     "message": "Histori"
   },
   "bookmarksAllow": {
-    "message": "Lihat bookmark browser Anda di sini, untuk membukanya atau menambahkannya sebagai situs. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
+    "message": "Lihat bookmark browser Anda di sini, untuk membukanya atau menambahkannya sebagai situs. Kotak penelusuran juga akan mencari di dalamnya. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
   },
   "historyAllow": {
-    "message": "Lihat halaman yang Anda kunjungi minggu ini, untuk membukanya atau menambahkannya sebagai situs. Lompat juga akan mencari di histori penjelajahan. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
+    "message": "Lihat halaman yang Anda kunjungi minggu ini, untuk membukanya atau menambahkannya sebagai situs. Lompat dan kotak penelusuran juga akan mencari di histori penjelajahan. Tabdial hanya membacanya di komputer ini; tidak pernah dikirim ke mana pun."
   },
   "allow": {
     "message": "Izinkan"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Buka setiap situs tanpa thumbnail di jendela sementara kecil dan simpan gambar layar pertamanya. Hanya berjalan di browser ini; alamat dan gambar tidak pernah meninggalkannya."
+    "message": "Buka setiap situs tanpa thumbnail di jendela sementara kecil dan simpan gambar layar pertamanya. Hanya berjalan di browser ini; kami tidak pernah melihat alamat atau gambarnya."
   },
   "thumbsProgress": {
     "message": "Mengambil thumbnail: $1 dari $2",
@@ -2046,7 +2040,7 @@
     "message": "Hanya pratinjau langsung — buka Pro untuk menyimpan permanen."
   },
   "whatsNewTip": {
-    "message": "Kartu tugas Living Workspace & ringkasan AI baru — panggilan cepat klasik Anda tetap utuh."
+    "message": "Kartu tugas Living Workspace & ringkasan AI baru — Speed Dial Anda tetap utuh."
   },
   "whatsNewOpen": {
     "message": "Pratinjau 30 dtk"
@@ -2058,7 +2052,7 @@
     "message": "100 kredit AI cloud gratis tanpa login · Kunci API sendiri gratis selamanya"
   },
   "whatsNewDone": {
-    "message": "Tetap di tampilan klasik"
+    "message": "Tetap di Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Cakupan"
@@ -2094,10 +2088,10 @@
     "message": "Tampilan beranda"
   },
   "viewWorkspace": {
-    "message": "Ruang Kerja"
+    "message": "Kartu tugas"
   },
   "viewClassic": {
-    "message": "Klasik"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Ruang kerja hidup"
@@ -2109,7 +2103,7 @@
     "message": "Buat ringkasan AI?"
   },
   "briefConsentText": {
-    "message": "Judul, alamat, dan teks hasil ekstraksi halaman di kartu ini dikirim untuk membuat ringkasan (10 kredit AI cloud, atau gratis dengan kunci API sendiri). Tidak pernah disimpan atau dipakai melatih model."
+    "message": "Nama kartu ini serta judul, alamat, dan teks hasil ekstraksi halamannya dikirim ke nexuscortex.dev, yang meneruskannya ke penyedia AI kami untuk membuat ringkasan (10 kredit AI cloud, atau gratis dengan kunci API sendiri). Kami tidak menyimpan apa pun dari data tersebut dan tidak memakainya untuk melatih model AI."
   },
   "briefUseByok": {
     "message": "Pakai kunci API sendiri"
@@ -2223,7 +2217,7 @@
     "message": "Rapikan tab terbuka dalam 1 detik"
   },
   "workspaceGuideClassic": {
-    "message": "Beralih ke panggilan cepat klasik"
+    "message": "Beralih ke Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 tab ditidurkan · hemat $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "Beralih ke Ruang Kerja — kembali ke Klasik kapan saja di kanan atas."
+    "message": "Beralih ke Kartu tugas — kembali ke Speed Dial kapan saja di kanan atas."
   },
   "buyBriefPack": {
     "message": "+5.000 kredit AI ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Kuota & kunci API"
   },
   "whatsNewActionTry": {
-    "message": "Lihat Living Workspace"
+    "message": "Lihat kartu tugas"
   },
   "archiveStack": {
     "message": "Selesai & arsipkan"
@@ -2430,7 +2424,7 @@
     "message": "Rapikan $1 tab"
   },
   "whatsNewKeepClassic": {
-    "message": "Tampilan klasik tetap utuh · Ganti kapan saja"
+    "message": "Speed Dial tetap utuh · Ganti kapan saja"
   },
   "whatsNewProGift": {
     "message": "✦ Hadiah Pro: 2.000 kredit AI cloud tanpa kedaluwarsa aktif (200 ringkasan atau 2.000 pengelompokan AI)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 kredit AI gratis · BYOK 4 protokol gratis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Utamakan lokal · Tidak disimpan atau dilatih"
+    "message": "🔒 Lokal · Kami tidak menyimpan permintaan AI"
   },
   "whatsNewActionOrganize": {
     "message": "Rapikan $1 tab (simpan untuk bebaskan $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Kirim domain dan judul tab untuk pengelompokan AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Hanya domain, judul halaman, dan nama kartu yang ada yang dikirim untuk pengelompokan semantik (1 kredit AI cloud, atau gratis dengan kunci API sendiri). Parameter URL, cookie, dan isi halaman tidak pernah meninggalkan browser."
+    "message": "Domain situs, judul halaman, dan nama kartu yang ada dikirim ke nexuscortex.dev, yang meneruskannya ke penyedia AI kami untuk menyarankan grup (1 kredit AI cloud), atau langsung ke penyedia AI Anda sendiri jika Anda memasukkan kunci API (gratis). Parameter URL, cookie, dan teks halaman tidak dikirim untuk ini. Kami tidak menyimpan apa pun dari data tersebut dan tidak memakainya untuk melatih model AI."
   },
   "aiClusterDone": {
     "message": "AI mengelompokkan menjadi $1 kartu tugas"
@@ -2562,10 +2556,10 @@
     "message": "Tab terbuka, grup tab & baru ditutup"
   },
   "permCoreTabsDesc": {
-    "message": "Untuk ruang kerja, multi-jendela, cuplikan lokal, dan pemulihan jendela. Tidak pernah keluar dari browser."
+    "message": "Mendukung Ruang kerja hidup, penataan multi-jendela, hitungan memori bilah alat, cuplikan lokal, dan pemulihan jendela. Kami tidak pernah melihat tab Anda kecuali Anda memakai fitur AI."
   },
   "tabsAllow": {
-    "message": "Lihat tab yang terbuka di browser ini dan yang baru saja ditutup, untuk beralih ke salah satunya atau menambahkannya sebagai situs. Tabdial membacanya hanya di komputer ini; tidak dikirim ke mana pun."
+    "message": "Lihat tab yang terbuka di browser ini dan yang baru saja ditutup, untuk beralih ke salah satunya atau menambahkannya sebagai situs. Kami tidak pernah melihatnya kecuali Anda memakai fitur AI."
   },
   "tabsOff": {
     "message": "Berhenti membaca tab"
@@ -2574,17 +2568,17 @@
     "message": "Setelah diizinkan, Anda juga bisa menyimpan dan membuka ulang sesi tab di sini."
   },
   "permTabsAskNote": {
-    "message": "Selanjutnya, browser akan meminta izin. Tabdial hanya memakainya untuk melihat dan merapikan tab yang terbuka dan baru ditutup, hanya di komputer ini, dan tidak mengirimnya ke mana pun.",
+    "message": "Selanjutnya, browser akan meminta izin. Tabdial memakainya untuk menampilkan, mencari, dan merapikan tab Anda yang terbuka dan baru ditutup. Kami tidak pernah melihatnya kecuali Anda memakai fitur AI.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Fitur opsional"
   },
   "permBookmarksDesc": {
-    "message": "Telusuri dan cari markah di laci, atau impor folder."
+    "message": "Telusuri dan cari bookmark di laci dan kotak penelusuran, atau impor folder."
   },
   "permHistoryDesc": {
-    "message": "Cari riwayat terbaru di laci dan pintasan z di bilah alamat."
+    "message": "Cari histori di laci, kotak penelusuran, dan Lompat (z) di bilah alamat."
   },
   "permManagementDesc": {
     "message": "Lihat dan aktif/nonaktifkan ekstensi terpasang dari laci."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 di jendela ini)"
+  },
+  "welcomePickSites": {
+    "message": "Pilih situs yang paling sering dibuka"
+  },
+  "welcomeBringTitle": {
+    "message": "Atau bawa dari tempat lain"
+  },
+  "welcomeLookLabel": {
+    "message": "Tampilan"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Buka kartu tugas"
   }
 }

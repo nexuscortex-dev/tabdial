@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI 标签管理、快速拨号与新标签页"
+    "message": "Tabdial – 新标签页可视化快速拨号"
   },
   "appDesc": {
-    "message": "新标签页快速拨号与标签管理：一键收拢标签成任务卡释放内存，整组网页出带引用 AI 简报；自带 Key 永久免费、每日备份、无订阅。"
+    "message": "新标签页快速拨号：常用网站按分组和文件夹排好，每日自动备份，可换照片背景。开源，无需注册账号。"
   },
   "actionTitle": {
     "message": "将此页面添加到 Tabdial",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "第 $1 页"
-  },
-  "welcomeTitle": {
-    "message": "常用网站，一键直达",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "先从你最常访问的网站开始，也可以自己添加，或者把其他快速拨号里的网站搬过来。"
   },
   "starterBrowseSites": {
     "message": "挑选常用网站"
@@ -387,7 +380,7 @@
     "message": "主题"
   },
   "themeBrowser": {
-    "message": "跟随浏览器"
+    "message": "浏览器"
   },
   "themeLight": {
     "message": "浅色"
@@ -1050,10 +1043,10 @@
     "message": "浏览记录"
   },
   "bookmarksAllow": {
-    "message": "在这里查看浏览器的书签，可以直接打开，也可以添加为网站。Tabdial 只在这台电脑上读取书签，不会发送到任何地方。"
+    "message": "在这里查看浏览器的书签，可以直接打开，也可以添加为网站。搜索框也会同时在书签中查找。Tabdial 只在这台电脑上读取书签，不会发送到任何地方。"
   },
   "historyAllow": {
-    "message": "在这里查看本周访问过的网页，可以直接打开，也可以添加为网站。跳转也会同时在浏览记录中查找。Tabdial 只在这台电脑上读取浏览记录，不会发送到任何地方。"
+    "message": "在这里查看本周访问过的网页，可以直接打开，也可以添加为网站。跳转和搜索框也会同时在浏览记录中查找。Tabdial 只在这台电脑上读取浏览记录，不会发送到任何地方。"
   },
   "allow": {
     "message": "允许"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "在一个小型临时窗口中逐个打开缺少缩略图的网站，并保存其首屏截图。全程仅在此浏览器中运行；网址和图片永远不会离开本机。"
+    "message": "在一个小型临时窗口中逐个打开缺少缩略图的网站，并保存其首屏截图。全程仅在此浏览器中运行；我们永远看不到网址或图片。"
   },
   "thumbsProgress": {
     "message": "正在截取缩略图：$1/$2",
@@ -2115,7 +2108,7 @@
     "message": "当前为实时预览，解锁 Pro 后永久保存。"
   },
   "whatsNewTip": {
-    "message": "新增活桌面任务卡与整组网页 AI 简报，经典九宫格分毫未改。"
+    "message": "新增活桌面任务卡与整组网页 AI 简报，速拨分毫未改。"
   },
   "whatsNewOpen": {
     "message": "30 秒看效果"
@@ -2127,7 +2120,7 @@
     "message": "免登录送 100 云端 AI 点（10 次简报或 100 次分组）· 自有 Key 永久免费"
   },
   "whatsNewDone": {
-    "message": "先留在经典拨号盘"
+    "message": "先留在速拨"
   },
   "sortScopeLegend": {
     "message": "整理范围"
@@ -2163,10 +2156,10 @@
     "message": "主页视图"
   },
   "viewWorkspace": {
-    "message": "活桌面"
+    "message": "任务卡"
   },
   "viewClassic": {
-    "message": "经典"
+    "message": "速拨"
   },
   "workspaceTitle": {
     "message": "活任务桌面"
@@ -2178,7 +2171,7 @@
     "message": "生成 AI 简报？"
   },
   "briefConsentText": {
-    "message": "为生成简报，会发送当前这组网页的标题、地址与提纯正文（云端消耗 10 点，自带 API Key 永久免费）；不存储、不用于训练。"
+    "message": "此任务卡的名称以及其中网页的标题、地址与提纯正文会发送到 nexuscortex.dev，再转交我们的 AI 服务商生成简报（云端消耗 10 点，自带 API Key 免费）。我们不保存这些内容，也不用于训练 AI 模型。"
   },
   "briefUseByok": {
     "message": "改用自带 API Key"
@@ -2292,7 +2285,7 @@
     "message": "1 秒整理我当前打开的标签"
   },
   "workspaceGuideClassic": {
-    "message": "切换到经典九宫格"
+    "message": "切换到速拨"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "已收拢休眠 $1 个标签 · 预计释放 $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "已切到活桌面，右上角可随时切回经典拨号盘。"
+    "message": "已切到任务卡，右上角可随时切回速拨。"
   },
   "buyBriefPack": {
     "message": "¥19 加购 5,000 AI 点"
@@ -2454,7 +2447,7 @@
     "message": "查看额度 / 自带 Key"
   },
   "whatsNewActionTry": {
-    "message": "切换到活桌面看看"
+    "message": "切换到任务卡看看"
   },
   "archiveStack": {
     "message": "完成并归档"
@@ -2499,7 +2492,7 @@
     "message": "一键整理 $1 个标签"
   },
   "whatsNewKeepClassic": {
-    "message": "经典九宫格分毫未改 · 右上角随时切回"
+    "message": "速拨分毫未改 · 右上角随时切回"
   },
   "whatsNewProGift": {
     "message": "✦ Pro 老用户专属礼遇：已解锁 2,000 永不过期云端 AI 点（200 次简报或 2,000 次分组）"
@@ -2511,7 +2504,7 @@
     "message": "✦ 送 100 AI 点 · 4 协议自带 Key 免费"
   },
   "whatsNewTrust3": {
-    "message": "🔒 本地优先 · 不存正文不训练"
+    "message": "🔒 本地优先 · AI 请求内容我们不保存"
   },
   "whatsNewActionOrganize": {
     "message": "1 秒整理当前 $1 个标签（收拢可释放 $2 MB）"
@@ -2535,7 +2528,7 @@
     "message": "发送标签域名和标题进行 AI 归类？"
   },
   "aiClusterConsentBody": {
-    "message": "仅发送网页域名、标题与现有卡片名用于语义分组（云端消耗 1 点，自带 API Key 永久免费）；绝不发送 URL 路径参数、Cookie 或网页正文，不保存也不用于训练。"
+    "message": "网站域名、页面标题与现有卡片名会发送到 nexuscortex.dev，再转交我们的 AI 服务商建议分组（云端消耗 1 点）；若你填写了 API Key，则直接发送到你自己的 AI 服务商（免费）。此操作不会发送 URL 参数、Cookie 或网页正文。我们不保存这些内容，也不用于训练 AI 模型。"
   },
   "aiClusterDone": {
     "message": "AI 已归类为 $1 张任务卡"
@@ -2631,10 +2624,10 @@
     "message": "打开的标签页、标签组与最近关闭"
   },
   "permCoreTabsDesc": {
-    "message": "在本机整理多窗口标签、恢复关闭整窗、自动快照与地址栏切回，标签页数据绝不离开浏览器。"
+    "message": "驱动活任务桌面、多窗口整理、工具栏内存统计、本地快照与窗口恢复。除非你使用 AI 功能，否则我们永远看不到你的标签页。"
   },
   "tabsAllow": {
-    "message": "在这里查看浏览器中打开和最近关闭的标签页，可以切换过去或添加为网站。Tabdial 只在这台电脑上读取，不会发送到任何地方。"
+    "message": "在这里查看浏览器中打开和最近关闭的标签页，可以切换过去或添加为网站。除非你使用 AI 功能，否则我们永远看不到它们。"
   },
   "tabsOff": {
     "message": "停止读取标签页"
@@ -2643,17 +2636,17 @@
     "message": "授权后，还可以在这里一键保存和重开标签页会话。"
   },
   "permTabsAskNote": {
-    "message": "接下来浏览器会请你授权。Tabdial 只用它查看和整理打开及最近关闭的标签页，只在这台电脑上处理，不会发送到任何地方。",
+    "message": "接下来浏览器会请你授权。Tabdial 用它来显示、搜索和整理打开及最近关闭的标签页。除非你使用 AI 功能，否则我们永远看不到它们。",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "可选功能（按需开启）"
   },
   "permBookmarksDesc": {
-    "message": "在侧栏浏览和搜索书签，或按文件夹导入。"
+    "message": "在侧栏和搜索框浏览与搜索书签，或按文件夹导入。"
   },
   "permHistoryDesc": {
-    "message": "在侧栏和地址栏 z 跳转中搜索近期浏览历史。"
+    "message": "在侧栏、搜索框和地址栏跳转 (z) 中搜索浏览历史。"
   },
   "permManagementDesc": {
     "message": "在侧栏查看并快捷开关已安装的浏览器扩展。"
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1（当前窗口 $2）"
+  },
+  "welcomePickSites": {
+    "message": "选几个常用的网站"
+  },
+  "welcomeBringTitle": {
+    "message": "或者直接导入"
+  },
+  "welcomeLookLabel": {
+    "message": "外观"
+  },
+  "popupWorkspaceTitle": {
+    "message": "活桌面"
+  },
+  "popupOpenTaskCards": {
+    "message": "打开任务卡"
   }
 }

@@ -48,6 +48,7 @@
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></symbol>
   <symbol id="i-zen" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
 </svg>
 
 <div id="bg-layer" class="bg-layer" aria-hidden="true"></div>
@@ -65,14 +66,16 @@
     <button id="select" class="icon-btn select-btn" aria-pressed="false" data-i18n-aria="select" data-i18n-title="selectHint" hidden><svg class="i" aria-hidden="true"><use href="#i-select"/></svg></button>
   </div>
   <div id="view-switch" class="view-switch" role="group" data-i18n-aria="viewSwitch">
-    <button type="button" data-view="workspace" data-i18n="viewWorkspace"></button>
     <button type="button" data-view="classic" data-i18n="viewClassic"></button>
+    <button type="button" data-view="workspace" data-i18n="viewWorkspace"></button>
   </div>
   <button id="open-todo" class="icon-btn" aria-pressed="false" data-i18n-aria="todos"><svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg></button>
   <button id="open-notes" class="icon-btn" data-i18n-aria="notes"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></button>
   <button id="toggle-zen" class="icon-btn" aria-pressed="false" data-i18n-aria="shortcutZen"><svg class="i" aria-hidden="true"><use href="#i-zen"/></svg></button>
   <button id="open-settings" class="icon-btn" data-i18n-aria="settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
+  <button id="more-btn" class="icon-btn more-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu" popovertarget="header-more-menu" popovertargetaction="toggle" data-i18n-aria="moreOptions"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
 </header>
+<div id="header-more-menu" class="menu header-more-menu" popover="auto" role="menu" data-i18n-aria="moreOptions"></div>
 
 <main class="wrap">
   <div class="hero">
@@ -692,14 +695,6 @@
           <span data-i18n="presetBoard"></span>
         </button>
       </div>
-      <details id="spaces-section" class="look-fine" open tabindex="-1">
-        <summary><span data-i18n="spacesTitle"></span><span class="pro-pill" data-i18n="proBadge"></span></summary>
-        <div class="look-fine-body">
-          <p class="hint" data-i18n="spacesHint"></p>
-          <ul id="space-list" class="space-list"></ul>
-          <div class="row"><button type="button" id="space-new" class="btn secondary" data-i18n="spaceNew"></button></div>
-        </div>
-      </details>
       <h3 data-i18n="background"></h3>
       <div class="swatches">
         <button type="button" class="swatch" data-bg="" data-i18n-title="bgDefault" data-i18n-aria="bgDefault"></button>
@@ -791,6 +786,14 @@
             <span class="range-head"><span data-i18n="titleSize"></span><output id="text-out"></output></span>
             <input id="text" type="range" min="11" max="20">
           </label>
+        </div>
+      </details>
+      <details id="spaces-section" class="look-fine" tabindex="-1">
+        <summary><span data-i18n="spacesTitle"></span><span class="pro-pill" data-i18n="proBadge"></span></summary>
+        <div class="look-fine-body">
+          <p class="hint" data-i18n="spacesHint"></p>
+          <ul id="space-list" class="space-list"></ul>
+          <div class="row"><button type="button" id="space-new" class="btn secondary" data-i18n="spaceNew"></button></div>
         </div>
       </details>
       <label class="check"><input id="titles-on" type="checkbox"><span data-i18n="showTitles"></span></label>

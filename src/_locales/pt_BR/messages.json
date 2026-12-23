@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Gerenciador de Abas IA e Speed Dial"
+    "message": "Tabdial – Speed Dial visual para a nova guia"
   },
   "appDesc": {
-    "message": "Speed dial e gerenciador de abas: agrupe em cartões, economize RAM e gere resumos IA com fontes. BYOK grátis, sem assinatura."
+    "message": "Speed Dial para a nova guia: seus sites em grupos e pastas, backup diário e fotos de fundo. Código aberto, sem conta."
   },
   "actionTitle": {
     "message": "Adicionar esta página ao Tabdial",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "Página $1"
-  },
-  "welcomeTitle": {
-    "message": "Seus sites favoritos a um clique",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "Comece pelos sites que você mais visita, adicione os seus próprios ou traga seus atalhos de outra extensão de discagem rápida."
   },
   "starterBrowseSites": {
     "message": "Explorar sites populares"
@@ -387,7 +380,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Igual ao navegador"
+    "message": "Navegador"
   },
   "themeLight": {
     "message": "Claro"
@@ -1050,10 +1043,10 @@
     "message": "Histórico"
   },
   "bookmarksAllow": {
-    "message": "Veja aqui os favoritos do seu navegador, para abri-los ou adicioná-los como atalhos. O Tabdial os lê só neste computador; eles nunca são enviados para lugar nenhum."
+    "message": "Veja aqui os favoritos do seu navegador, para abri-los ou adicioná-los como atalhos. A caixa de pesquisa passa a procurar neles também. O Tabdial os lê só neste computador; eles nunca são enviados para lugar nenhum."
   },
   "historyAllow": {
-    "message": "Veja aqui as páginas que você visitou nesta semana, para abri-las ou adicioná-las como atalhos. O Ir direto passa a procurar também no histórico de navegação. O Tabdial lê o histórico só neste computador; ele nunca é enviado para lugar nenhum."
+    "message": "Veja aqui as páginas que você visitou nesta semana, para abri-las ou adicioná-las como atalhos. O Ir direto e a caixa de pesquisa passam a procurar também no histórico de navegação. O Tabdial lê o histórico só neste computador; ele nunca é enviado para lugar nenhum."
   },
   "allow": {
     "message": "Permitir"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Abra cada site sem miniatura em uma pequena janela temporária e salve uma imagem da primeira tela. Funciona apenas neste navegador; os endereços e fotos nunca saem de lá."
+    "message": "Abra cada site sem miniatura em uma pequena janela temporária e salve uma imagem da primeira tela. Funciona apenas neste navegador; nunca vemos os endereços nem as imagens."
   },
   "thumbsProgress": {
     "message": "Capturando miniaturas: $1 de $2",
@@ -2115,7 +2108,7 @@
     "message": "Apenas prévia ao vivo — desbloqueie o Pro para salvar permanentemente."
   },
   "whatsNewTip": {
-    "message": "Novos cartões Living Workspace e resumos IA — sua discagem rápida clássica segue intacta."
+    "message": "Novos cartões Living Workspace e resumos IA — seu Speed Dial segue intacto."
   },
   "whatsNewOpen": {
     "message": "Prévia de 30 s"
@@ -2127,7 +2120,7 @@
     "message": "100 créditos de IA na nuvem grátis sem login · Sua própria chave de API grátis para sempre"
   },
   "whatsNewDone": {
-    "message": "Ficar na grade clássica"
+    "message": "Ficar no Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Escopo"
@@ -2163,10 +2156,10 @@
     "message": "Visualização inicial"
   },
   "viewWorkspace": {
-    "message": "Espaço de trabalho"
+    "message": "Cartões de tarefa"
   },
   "viewClassic": {
-    "message": "Clássico"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Espaço de trabalho vivo"
@@ -2178,7 +2171,7 @@
     "message": "Gerar um resumo com IA?"
   },
   "briefConsentText": {
-    "message": "Títulos, endereços e texto extraído das páginas deste cartão são enviados para gerar o resumo (10 créditos de IA na nuvem, ou grátis com sua chave de API). Nunca armazenados nem usados para treinamento."
+    "message": "O nome deste cartão e os títulos, endereços e texto extraído de suas páginas vão para nexuscortex.dev, que os repassa ao nosso provedor de IA para gerar o resumo (10 créditos de IA na nuvem, ou grátis com sua chave de API). Não guardamos nada disso nem usamos para treinar modelos de IA."
   },
   "briefUseByok": {
     "message": "Usar minha própria chave API"
@@ -2292,7 +2285,7 @@
     "message": "Organizar minhas abas abertas em 1 segundo"
   },
   "workspaceGuideClassic": {
-    "message": "Alternar para a discagem rápida clássica"
+    "message": "Alternar para Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "$1 abas guardadas · $2 MB liberados"
   },
   "workspaceSwitchedHint": {
-    "message": "Alternado para Espaço de trabalho — volte para Clássico quando quiser no canto superior direito."
+    "message": "Alternado para Cartões de tarefa — volte para Speed Dial quando quiser no canto superior direito."
   },
   "buyBriefPack": {
     "message": "+5.000 créditos de IA ($$5)"
@@ -2454,7 +2447,7 @@
     "message": "Saldo e chave API"
   },
   "whatsNewActionTry": {
-    "message": "Conhecer Living Workspace"
+    "message": "Ver cartões de tarefa"
   },
   "archiveStack": {
     "message": "Concluir e arquivar"
@@ -2499,7 +2492,7 @@
     "message": "Organizar $1 abas"
   },
   "whatsNewKeepClassic": {
-    "message": "Grade clássica intacta · Alterne quando quiser"
+    "message": "Speed Dial intacto · Alterne quando quiser"
   },
   "whatsNewProGift": {
     "message": "✦ Presente Pro: 2.000 créditos de IA na nuvem sem validade liberados (200 resumos ou 2.000 agrupamentos IA)"
@@ -2511,7 +2504,7 @@
     "message": "✦ 100 créditos de IA grátis · BYOK 4 protocolos grátis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Local primeiro · Sem salvar nem treinar"
+    "message": "🔒 Local primeiro · Não guardamos pedidos IA"
   },
   "whatsNewActionOrganize": {
     "message": "Organizar $1 abas (recolha para liberar $2 MB)"
@@ -2535,7 +2528,7 @@
     "message": "Enviar domínios e títulos para agrupar com IA?"
   },
   "aiClusterConsentBody": {
-    "message": "Apenas domínios, títulos e nomes de cartões existentes são enviados para agrupamento semântico (1 crédito de IA na nuvem, ou grátis com sua chave de API). Parâmetros de URL, cookies e texto nunca saem do navegador nem são salvos ou usados para treinamento."
+    "message": "Domínios de sites, títulos de páginas e nomes de cartões existentes vão para nexuscortex.dev, que os repassa ao nosso provedor de IA para sugerir grupos (1 crédito de IA na nuvem), ou direto ao seu próprio provedor de IA se você informou uma chave de API (grátis). Parâmetros de URL, cookies e texto de página não são enviados para isso. Não guardamos nada disso nem usamos para treinar modelos de IA."
   },
   "aiClusterDone": {
     "message": "A IA organizou em $1 cartões de tarefa"
@@ -2631,10 +2624,10 @@
     "message": "Abas abertas, grupos e fechadas recentemente"
   },
   "permCoreTabsDesc": {
-    "message": "Alimenta o espaço de trabalho, organização multi-janela, snapshots locais e restauração. Nunca sai do navegador."
+    "message": "Alimenta o Espaço de trabalho vivo, a organização em várias janelas, o contador de memória na barra de ferramentas, os snapshots locais e a restauração de janelas. Nunca vemos suas abas, a menos que você use um recurso de IA."
   },
   "tabsAllow": {
-    "message": "Veja as abas abertas neste navegador e as fechadas recentemente, para mudar para uma ou adicioná-la como atalho. O Tabdial as lê apenas neste computador; elas não são enviadas a lugar nenhum."
+    "message": "Veja as abas abertas neste navegador e as fechadas recentemente, para mudar para uma ou adicioná-la como atalho. Nunca as vemos, a menos que você use um recurso de IA."
   },
   "tabsOff": {
     "message": "Parar de ler abas"
@@ -2643,17 +2636,17 @@
     "message": "Depois de permitir, você também pode salvar e reabrir sessões de abas aqui."
   },
   "permTabsAskNote": {
-    "message": "Em seguida o navegador vai pedir permissão. O Tabdial a usa só para ver e organizar as abas abertas e fechadas recentemente, apenas neste computador, e não as envia para lugar nenhum.",
+    "message": "Em seguida o navegador vai pedir permissão. O Tabdial a usa para mostrar, pesquisar e organizar suas abas abertas e fechadas recentemente. Nunca as vemos, a menos que você use um recurso de IA.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Recursos opcionais"
   },
   "permBookmarksDesc": {
-    "message": "Navegar e buscar favoritos na gaveta ou importar uma pasta."
+    "message": "Navegar e buscar favoritos na gaveta e na caixa de pesquisa, ou importar uma pasta."
   },
   "permHistoryDesc": {
-    "message": "Buscar histórico recente na gaveta e no atalho z da barra de endereços."
+    "message": "Buscar histórico na gaveta, na caixa de pesquisa e no Ir direto (z) da barra de endereços."
   },
   "permManagementDesc": {
     "message": "Ver e alternar extensões instaladas direto na gaveta."
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 nesta janela)"
+  },
+  "welcomePickSites": {
+    "message": "Escolha os sites que você mais abre"
+  },
+  "welcomeBringTitle": {
+    "message": "Ou traga-os com você"
+  },
+  "welcomeLookLabel": {
+    "message": "Visual"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Abrir cartões de tarefa"
   }
 }

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI タブ管理・スピードダイヤル"
+    "message": "Tabdial – 新しいタブのビジュアル スピードダイヤル"
   },
   "appDesc": {
-    "message": "新しいタブのスピードダイヤル＆タブ管理。開いたタブをタスクカードに整理してメモリ解放、引用付き AI 要約もワンクリック。自分の API キー無料、毎日バックアップ、サブスクなし。"
+    "message": "新しいタブのスピードダイヤル。いつものサイトをグループとフォルダに整理、毎日自動バックアップ、写真の背景。オープンソース、アカウント不要。"
   },
   "actionTitle": {
     "message": "このページを Tabdial に追加",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "ページ $1"
-  },
-  "welcomeTitle": {
-    "message": "お気に入りのサイトに、ワンクリックで",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "まずはよく見るサイトや好きなサイトを追加しましょう。ほかのスピードダイヤルからサイトを引き継ぐこともできます。"
   },
   "starterBrowseSites": {
     "message": "定番サイトから選ぶ"
@@ -387,7 +380,7 @@
     "message": "テーマ"
   },
   "themeBrowser": {
-    "message": "ブラウザに合わせる"
+    "message": "ブラウザ"
   },
   "themeLight": {
     "message": "ライト"
@@ -1050,10 +1043,10 @@
     "message": "履歴"
   },
   "bookmarksAllow": {
-    "message": "ブラウザのブックマークをここに表示し、開いたりサイトとして追加したりできます。Tabdial はブックマークをこのパソコン上でのみ読み取り、どこにも送信しません。"
+    "message": "ブラウザのブックマークをここに表示し、開いたりサイトとして追加したりできます。検索ボックスでもブックマークから探せるようになります。Tabdial はブックマークをこのパソコン上でのみ読み取り、どこにも送信しません。"
   },
   "historyAllow": {
-    "message": "今週訪れたページをここに表示し、開いたりサイトとして追加したりできます。ジャンプも閲覧履歴から探すようになります。Tabdial は閲覧履歴をこのパソコン上でのみ読み取り、どこにも送信しません。"
+    "message": "今週訪れたページをここに表示し、開いたりサイトとして追加したりできます。ジャンプと検索ボックスも閲覧履歴から探すようになります。Tabdial は閲覧履歴をこのパソコン上でのみ読み取り、どこにも送信しません。"
   },
   "allow": {
     "message": "許可"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "サムネイルのないサイトを小さな一時ウィンドウで順に開き、表示された画面をサムネイルとして保存します。このブラウザ内だけで動作し、アドレスや画像が外部に送信されることはありません。"
+    "message": "サムネイルのないサイトを小さな一時ウィンドウで順に開き、最初の画面を画像として保存します。このブラウザ内だけで動作し、運営側がアドレスや画像を見ることはありません。"
   },
   "thumbsProgress": {
     "message": "サムネイルを取得中：$1 / $2",
@@ -2115,7 +2108,7 @@
     "message": "ライブプレビュー中です — Pro をアンロックすると保存できます。"
   },
   "whatsNewTip": {
-    "message": "リビングワークスペースと複数ページ AI ブリーフが登場。従来のスピードダイヤルはそのままです。"
+    "message": "Living Workspace のタスクカードと複数ページ AI ブリーフが登場。スピードダイヤルはそのままです。"
   },
   "whatsNewOpen": {
     "message": "30秒プレビュー"
@@ -2127,7 +2120,7 @@
     "message": "サインイン不要で 100 AI クレジット無料 · 自分の API キーはずっと無料"
   },
   "whatsNewDone": {
-    "message": "従来の画面のままにする"
+    "message": "スピードダイヤルのままにする"
   },
   "sortScopeLegend": {
     "message": "整理範囲"
@@ -2163,10 +2156,10 @@
     "message": "ホーム表示"
   },
   "viewWorkspace": {
-    "message": "ワークスペース"
+    "message": "タスクカード"
   },
   "viewClassic": {
-    "message": "クラシック"
+    "message": "スピードダイヤル"
   },
   "workspaceTitle": {
     "message": "リビングワークスペース"
@@ -2178,7 +2171,7 @@
     "message": "AI 要約を作成しますか？"
   },
   "briefConsentText": {
-    "message": "要約を作成するため、このカードのページタイトル・URL・抽出した本文を送信します（クラウド 10 クレジット消費／自分の API キーなら無料）。保存や学習には一切使用しません。"
+    "message": "要約を作成するため、このカードの名前とページのタイトル・URL・抽出した本文を nexuscortex.dev に送信し、当社の AI プロバイダーへ渡します（クラウド AI 10 クレジット消費／自分の API キーなら無料）。運営側では内容を一切保存せず、AI モデルの学習にも使用しません。"
   },
   "briefUseByok": {
     "message": "自分の API キーを使う"
@@ -2292,7 +2285,7 @@
     "message": "開いているタブを 1 秒で整理"
   },
   "workspaceGuideClassic": {
-    "message": "クラシックなスピードダイヤルに切り替え"
+    "message": "スピードダイヤルに切り替え"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "$1 件のタブをスリープ · 約 $2 MB 解放"
   },
   "workspaceSwitchedHint": {
-    "message": "ワークスペースに切り替えました — 右上からいつでもクラシックに戻せます。"
+    "message": "タスクカードに切り替えました — 右上からいつでもスピードダイヤルに戻せます。"
   },
   "buyBriefPack": {
     "message": "+5,000 AI クレジット ($$5)"
@@ -2454,7 +2447,7 @@
     "message": "残数と API キー"
   },
   "whatsNewActionTry": {
-    "message": "リビングワークスペースを見る"
+    "message": "タスクカードを見る"
   },
   "archiveStack": {
     "message": "完了してアーカイブ"
@@ -2499,7 +2492,7 @@
     "message": "$1 個のタブを整理"
   },
   "whatsNewKeepClassic": {
-    "message": "従来のスピードダイヤルは不変 · いつでも切替可能"
+    "message": "スピードダイヤルは不変 · いつでも切替可能"
   },
   "whatsNewProGift": {
     "message": "✦ Pro ユーザー特典：無期限クラウド AI 2,000 クレジット付与済み（要約 200回／分類 2,000回）"
@@ -2511,7 +2504,7 @@
     "message": "✦ 100 AI クレジット無料 · 4プロトコル BYOK 無料"
   },
   "whatsNewTrust3": {
-    "message": "🔒 ローカル優先 · 本文の保存・学習なし"
+    "message": "🔒 ローカル優先 · 運営側で AI リクエストを保存せず"
   },
   "whatsNewActionOrganize": {
     "message": "$1 個のタブを整理（片付けると $2 MB 解放）"
@@ -2535,7 +2528,7 @@
     "message": "AI 分類のためドメインとタイトルを送信しますか？"
   },
   "aiClusterConsentBody": {
-    "message": "意味による分類のため、ドメイン・タイトル・既存カード名のみを送信します（クラウド 1 クレジット消費／自分の API キーなら無料）。URL パラメータ・Cookie・本文は送信せず、保存や学習にも使いません。"
+    "message": "グループを提案するため、ドメイン・ページタイトル・既存カード名を nexuscortex.dev に送信し、当社の AI プロバイダーへ渡します（クラウド AI 1 クレジット消費）。自分の API キーを入力した場合は、そのプロバイダーへ直接送信されます（無料）。URL パラメータ・Cookie・本文はこの処理では送信しません。運営側では内容を一切保存せず、AI モデルの学習にも使用しません。"
   },
   "aiClusterDone": {
     "message": "AI が $1 枚のタスクカードに整理しました"
@@ -2631,10 +2624,10 @@
     "message": "開いているタブ・タブグループ・最近閉じたウィンドウ"
   },
   "permCoreTabsDesc": {
-    "message": "ワークスペース整理、複数ウィンドウ切替、メモリ節約表示、自動スナップショット、ウィンドウ復元に使用。外部へ送信しません。"
+    "message": "リビングワークスペース、複数ウィンドウ整理、ツールバーのメモリ表示、ローカルスナップショット、ウィンドウ復元に利用します。AI 機能を使わない限り、運営側がタブを見ることはありません。"
   },
   "tabsAllow": {
-    "message": "このブラウザで開いているタブと最近閉じたタブをここに表示し、切り替えたりサイトとして追加したりできます。Tabdial はこのパソコン上だけで読み取り、どこにも送信しません。"
+    "message": "このブラウザで開いているタブと最近閉じたタブをここに表示し、切り替えたりサイトとして追加したりできます。AI 機能を使わない限り、運営側がそれらを見ることはありません。"
   },
   "tabsOff": {
     "message": "タブの読み取りを停止"
@@ -2643,17 +2636,17 @@
     "message": "許可すると、開いているタブをセッションとして保存・復元できます。"
   },
   "permTabsAskNote": {
-    "message": "次にブラウザが許可を求めます。Tabdial は開いているタブと最近閉じたタブを見て整理するためだけに使い、このパソコンの中だけで処理し、どこにも送信しません。",
+    "message": "次にブラウザが許可を求めます。Tabdial は開いているタブと最近閉じたタブの表示・検索・整理に使います。AI 機能を使わない限り、運営側がそれらを見ることはありません。",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "オプション機能"
   },
   "permBookmarksDesc": {
-    "message": "ドロワーでブックマークを検索・閲覧、またはフォルダ単位でインポートします。"
+    "message": "ドロワーや検索ボックスでブックマークを閲覧・検索、またはフォルダをインポートします。"
   },
   "permHistoryDesc": {
-    "message": "ドロワーやアドレスバーの z ジャンプで閲覧履歴を検索します。"
+    "message": "ドロワー、検索ボックス、アドレスバーのジャンプ（z）で閲覧履歴を検索します。"
   },
   "permManagementDesc": {
     "message": "インストール済みの拡張機能をドロワーから確認・切替します。"
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1（このウィンドウでは $2）"
+  },
+  "welcomePickSites": {
+    "message": "よく開くサイトを選んでください"
+  },
+  "welcomeBringTitle": {
+    "message": "または取り込む"
+  },
+  "welcomeLookLabel": {
+    "message": "外観"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "タスクカードを開く"
   }
 }

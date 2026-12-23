@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Gestionnaire d’onglets IA & Speed Dial"
+    "message": "Tabdial – Speed Dial visuel pour le nouvel onglet"
   },
   "appDesc": {
-    "message": "Speed dial et gestionnaire d’onglets : cartes de tâches, gain de RAM et synthèses IA citées. BYOK gratuit, sans abonnement."
+    "message": "Speed Dial pour le nouvel onglet : vos sites en groupes et dossiers, copies quotidiennes, fonds photo. Open source, sans compte."
   },
   "actionTitle": {
     "message": "Ajouter cette page à Tabdial",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "Page $1"
-  },
-  "welcomeTitle": {
-    "message": "Vos sites préférés, à un clic",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "Commencez par les sites que vous visitez le plus, ajoutez les vôtres ou récupérez vos raccourcis d'une autre extension de speed dial."
   },
   "starterBrowseSites": {
     "message": "Parcourir les sites populaires"
@@ -387,7 +380,7 @@
     "message": "Thème"
   },
   "themeBrowser": {
-    "message": "Comme le navigateur"
+    "message": "Navigateur"
   },
   "themeLight": {
     "message": "Clair"
@@ -1050,10 +1043,10 @@
     "message": "Historique"
   },
   "bookmarksAllow": {
-    "message": "Voyez ici les favoris de votre navigateur, pour les ouvrir ou les ajouter comme raccourcis. Tabdial les lit uniquement sur cet ordinateur ; ils ne sont jamais envoyés nulle part."
+    "message": "Voyez ici les favoris de votre navigateur, pour les ouvrir ou les ajouter comme raccourcis. Le champ de recherche y cherche alors aussi. Tabdial les lit uniquement sur cet ordinateur ; ils ne sont jamais envoyés nulle part."
   },
   "historyAllow": {
-    "message": "Voyez ici les pages visitées cette semaine, pour les ouvrir ou les ajouter comme raccourcis. L'accès direct cherche alors aussi dans l'historique de navigation. Tabdial le lit uniquement sur cet ordinateur ; il n'est jamais envoyé nulle part."
+    "message": "Voyez ici les pages visitées cette semaine, pour les ouvrir ou les ajouter comme raccourcis. L'accès direct et le champ de recherche cherchent alors aussi dans l'historique de navigation. Tabdial le lit uniquement sur cet ordinateur ; il n'est jamais envoyé nulle part."
   },
   "allow": {
     "message": "Autoriser"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Ouvrez chaque site sans vignette dans une petite fenêtre temporaire et enregistrez une image de son premier écran. Fonctionne uniquement dans ce navigateur ; les adresses et les photos ne le quittent plus."
+    "message": "Ouvrez chaque site sans vignette dans une petite fenêtre temporaire et enregistrez une image de son premier écran. Fonctionne uniquement dans ce navigateur ; nous ne voyons jamais les adresses ni les images."
   },
   "thumbsProgress": {
     "message": "Capture des vignettes : $1 sur $2",
@@ -2115,7 +2108,7 @@
     "message": "Aperçu en direct uniquement — débloquez Pro pour enregistrer durablement."
   },
   "whatsNewTip": {
-    "message": "Nouveaux cartes Living Workspace et briefings IA — votre speed dial classique reste intact."
+    "message": "Nouvelles cartes Living Workspace et briefings IA — votre Speed Dial reste intact."
   },
   "whatsNewOpen": {
     "message": "Aperçu 30 s"
@@ -2127,7 +2120,7 @@
     "message": "100 crédits IA cloud offerts sans compte · Votre propre clé API gratuite à vie"
   },
   "whatsNewDone": {
-    "message": "Rester sur le cadran classique"
+    "message": "Rester sur Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Portée"
@@ -2163,10 +2156,10 @@
     "message": "Vue d’accueil"
   },
   "viewWorkspace": {
-    "message": "Espace de travail"
+    "message": "Cartes de tâches"
   },
   "viewClassic": {
-    "message": "Classique"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Espace de travail vivant"
@@ -2178,7 +2171,7 @@
     "message": "Générer une synthèse IA ?"
   },
   "briefConsentText": {
-    "message": "Les titres, adresses et textes extraits des pages de cette carte sont envoyés pour générer la synthèse (10 crédits IA cloud, ou gratuit avec votre clé API). Rien n'est conservé ni utilisé pour l'entraînement."
+    "message": "Le nom de cette carte ainsi que les titres, adresses et textes extraits de ses pages sont envoyés à nexuscortex.dev, qui les transmet à notre fournisseur IA pour générer la synthèse (10 crédits IA cloud, ou gratuit avec votre clé API). Nous n'en conservons rien et ne l'utilisons pas pour entraîner des modèles IA."
   },
   "briefUseByok": {
     "message": "Utiliser ma propre clé API"
@@ -2292,7 +2285,7 @@
     "message": "Organiser mes onglets ouverts en 1 seconde"
   },
   "workspaceGuideClassic": {
-    "message": "Passer à l’accès rapide classique"
+    "message": "Passer à Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "$1 onglets rangés · $2 Mo libérés"
   },
   "workspaceSwitchedHint": {
-    "message": "Basculé vers l’Espace de travail — revenez au mode Classique à tout moment en haut à droite."
+    "message": "Basculé vers les Cartes de tâches — revenez à Speed Dial à tout moment en haut à droite."
   },
   "buyBriefPack": {
     "message": "+5 000 crédits IA (5 $$)"
@@ -2454,7 +2447,7 @@
     "message": "Solde et clé API"
   },
   "whatsNewActionTry": {
-    "message": "Découvrir Living Workspace"
+    "message": "Voir les cartes de tâches"
   },
   "archiveStack": {
     "message": "Terminer et archiver"
@@ -2499,7 +2492,7 @@
     "message": "Ranger $1 onglets"
   },
   "whatsNewKeepClassic": {
-    "message": "Speed dial classique intact · Bascule à tout moment"
+    "message": "Speed Dial intact · Bascule à tout moment"
   },
   "whatsNewProGift": {
     "message": "✦ Cadeau Pro : 2 000 crédits IA cloud sans expiration débloqués (200 synthèses ou 2 000 classements IA)"
@@ -2511,7 +2504,7 @@
     "message": "✦ 100 crédits IA offerts · BYOK 4 protocoles gratuit"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Local d’abord · Ni stocké ni entraîné"
+    "message": "🔒 Local · On ne garde pas vos requêtes IA"
   },
   "whatsNewActionOrganize": {
     "message": "Organiser $1 onglets (rangez-les pour libérer $2 MB)"
@@ -2535,7 +2528,7 @@
     "message": "Envoyer les domaines et titres pour le regroupement IA ?"
   },
   "aiClusterConsentBody": {
-    "message": "Seuls les domaines, titres de page et noms de cartes existants sont envoyés pour le classement sémantique (1 crédit IA cloud, ou gratuit avec votre clé API). Paramètres d'URL, cookies et contenu ne quittent jamais le navigateur et ne sont ni stockés ni utilisés pour l'entraînement."
+    "message": "Les domaines, titres de page et noms de cartes existants sont envoyés à nexuscortex.dev, qui les transmet à notre fournisseur IA pour suggérer des groupes (1 crédit IA cloud), ou directement à votre propre fournisseur IA si vous avez saisi une clé API (gratuit). Les paramètres d'URL, cookies et textes de page ne sont pas envoyés pour cela. Nous n'en conservons rien et ne l'utilisons pas pour entraîner des modèles IA."
   },
   "aiClusterDone": {
     "message": "L'IA a organisé $1 cartes de tâches"
@@ -2631,10 +2624,10 @@
     "message": "Onglets ouverts, groupes et fermés récemment"
   },
   "permCoreTabsDesc": {
-    "message": "Alimente l’espace de travail, le classement multi-fenêtres, les instantanés locaux et la restauration. Ne quitte jamais le navigateur."
+    "message": "Alimente l’Espace de travail vivant, le classement multi-fenêtres, le compteur de mémoire dans la barre d’outils, les instantanés locaux et la restauration de fenêtres. Nous ne voyons jamais vos onglets, sauf si vous utilisez une fonction IA."
   },
   "tabsAllow": {
-    "message": "Voyez les onglets ouverts dans ce navigateur et ceux fermés récemment, pour y passer ou les ajouter comme raccourcis. Tabdial les lit seulement sur cet ordinateur ; ils ne sont envoyés nulle part."
+    "message": "Voyez les onglets ouverts dans ce navigateur et ceux fermés récemment, pour y passer ou les ajouter comme raccourcis. Nous ne les voyons jamais, sauf si vous utilisez une fonction IA."
   },
   "tabsOff": {
     "message": "Arrêter de lire les onglets"
@@ -2643,17 +2636,17 @@
     "message": "Une fois autorisé, vous pouvez aussi enregistrer et rouvrir des sessions d’onglets ici."
   },
   "permTabsAskNote": {
-    "message": "Le navigateur va ensuite vous demander l’autorisation. Tabdial s’en sert uniquement pour voir et ranger les onglets ouverts et récemment fermés, sur cet ordinateur seulement, et ne les envoie nulle part.",
+    "message": "Le navigateur va ensuite vous demander l’autorisation. Tabdial s’en sert pour afficher, rechercher et ranger vos onglets ouverts et récemment fermés. Nous ne les voyons jamais, sauf si vous utilisez une fonction IA.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Fonctions facultatives"
   },
   "permBookmarksDesc": {
-    "message": "Parcourir et rechercher vos favoris dans le tiroir ou importer un dossier."
+    "message": "Parcourir et rechercher vos favoris dans le tiroir et le champ de recherche, ou importer un dossier."
   },
   "permHistoryDesc": {
-    "message": "Rechercher l’historique récent dans le tiroir et via la commande z."
+    "message": "Rechercher l’historique dans le tiroir, le champ de recherche et via l’accès direct (z)."
   },
   "permManagementDesc": {
     "message": "Afficher et activer/désactiver vos extensions depuis le tiroir."
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 dans cette fenêtre)"
+  },
+  "welcomePickSites": {
+    "message": "Choisissez vos sites favoris"
+  },
+  "welcomeBringTitle": {
+    "message": "Ou importez-les"
+  },
+  "welcomeLookLabel": {
+    "message": "Style"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Ouvrir les cartes"
   }
 }

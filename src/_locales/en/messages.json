@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI Tab Manager & Speed Dial"
+    "message": "Tabdial – Visual Speed Dial for New Tab"
   },
   "appDesc": {
-    "message": "Speed dial & tab manager for your new tab: group tabs into task cards, save RAM & stream cited AI briefs. Free BYOK, no subs."
+    "message": "Speed dial for your new tab: your sites in groups and folders, daily backups, photo backgrounds. Open source, no account."
   },
   "actionTitle": {
     "message": "Add this page to Tabdial",
@@ -47,13 +47,6 @@
   "importedPage": {
     "message": "Page $1",
     "description": "Name of a group made from the second, third… page of an imported Infinity New Tab backup (its first page goes into Home). $1 = the page number."
-  },
-  "welcomeTitle": {
-    "message": "Your favorite sites, one click away",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "Start with the sites you visit most, add your own, or bring your dials over from another speed dial."
   },
   "starterBrowseSites": {
     "message": "Browse popular sites"
@@ -425,8 +418,7 @@
     "description": "Label of the choice between light and dark colors."
   },
   "themeBrowser": {
-    "message": "Same as the browser",
-    "description": "Theme: light or dark as the browser is."
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Light"
@@ -1155,11 +1147,11 @@
     "description": "Drawer tab: the pages visited this week."
   },
   "bookmarksAllow": {
-    "message": "See your browser's bookmarks here, to open them or add them as dials. Tabdial reads them only on this computer; they are never sent anywhere.",
+    "message": "See your browser's bookmarks here, to open them or add them as dials. The search box then looks in them too. Tabdial reads them only on this computer; they are never sent anywhere.",
     "description": "Drawer, before the user allows reading bookmarks (the browser then asks too)."
   },
   "historyAllow": {
-    "message": "See the pages you visited this week, to open them or add them as dials. Jump then looks in your browsing history too. Tabdial reads it only on this computer; it is never sent anywhere.",
+    "message": "See the pages you visited this week, to open them or add them as dials. Jump and the search box then look in your browsing history too. Tabdial reads it only on this computer; it is never sent anywhere.",
     "description": "Drawer, before the user allows reading the history. It is the same permission as Jump's."
   },
   "allow": {
@@ -2020,7 +2012,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Open each site without a thumbnail in a small temporary window and save a picture of its first screen. Runs only in this browser; the addresses and pictures never leave it."
+    "message": "Open each site without a thumbnail in a small temporary window and save a picture of its first screen. Runs only in this browser; we never see the addresses or the pictures."
   },
   "thumbsProgress": {
     "message": "Capturing thumbnails: $1 of $2",
@@ -2374,7 +2366,7 @@
     "message": "Live preview only — unlock Pro to save permanently."
   },
   "whatsNewTip": {
-    "message": "New Living Workspace task cards & multi-page AI briefs — your classic speed dial stays untouched."
+    "message": "New Living Workspace task cards & multi-page AI briefs — your speed dial stays untouched."
   },
   "whatsNewOpen": {
     "message": "30s preview"
@@ -2386,7 +2378,7 @@
     "message": "100 free cloud AI credits with no sign-in · Bring your own API key free forever"
   },
   "whatsNewDone": {
-    "message": "Stay on classic dial"
+    "message": "Stay on speed dial"
   },
   "sortScopeLegend": {
     "message": "Scope"
@@ -2422,10 +2414,10 @@
     "message": "Home view"
   },
   "viewWorkspace": {
-    "message": "Workspace"
+    "message": "Task cards"
   },
   "viewClassic": {
-    "message": "Classic"
+    "message": "Speed dial"
   },
   "workspaceTitle": {
     "message": "Living workspace"
@@ -2437,7 +2429,7 @@
     "message": "Generate an AI brief?"
   },
   "briefConsentText": {
-    "message": "The titles, addresses and extracted text of the pages in this stack are sent to generate the brief (10 cloud AI credits, or free with your own API key). Never stored or used for training."
+    "message": "This card's name and its pages' titles, addresses and extracted text go to nexuscortex.dev, which passes them to our AI provider to write the brief (10 cloud AI credits, or free with your own API key). We don't keep any of it or use it to train AI models."
   },
   "briefUseByok": {
     "message": "Use my own API key"
@@ -2551,7 +2543,7 @@
     "message": "Tidy my open tabs in 1 second"
   },
   "workspaceGuideClassic": {
-    "message": "Switch to the classic speed dial"
+    "message": "Switch to Speed dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2629,7 +2621,7 @@
     "message": "Tucked $1 tabs away · freed $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "Switched to Workspace — switch back to Classic anytime at the top right."
+    "message": "Switched to Task cards — switch back to Speed dial anytime at the top right."
   },
   "buyBriefPack": {
     "message": "+5,000 AI credits ($$5)"
@@ -2713,7 +2705,7 @@
     "message": "Quota & API key"
   },
   "whatsNewActionTry": {
-    "message": "Switch to Living Workspace"
+    "message": "Switch to Task cards"
   },
   "archiveStack": {
     "message": "Complete & archive"
@@ -2758,7 +2750,7 @@
     "message": "Organize $1 tabs"
   },
   "whatsNewKeepClassic": {
-    "message": "Classic speed dial untouched · Switch back anytime"
+    "message": "Speed dial untouched · Switch back anytime"
   },
   "whatsNewProGift": {
     "message": "✦ Pro thank-you gift: 2,000 never-expiring cloud AI credits unlocked (200 briefs or 2,000 AI groupings)"
@@ -2770,7 +2762,7 @@
     "message": "✦ 100 free AI credits · 4-protocol BYOK free"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Local-first · Never stored or trained"
+    "message": "🔒 Local-first · We don't keep AI requests"
   },
   "whatsNewActionOrganize": {
     "message": "Organize $1 open tabs (tuck away to free $2 MB)"
@@ -2794,7 +2786,7 @@
     "message": "Send tab domains & titles for AI grouping?"
   },
   "aiClusterConsentBody": {
-    "message": "Only site domains, page titles, and existing card names are sent for semantic grouping (1 cloud AI credit, or free with your own API key). URL parameters, cookies, and page text never leave your browser and are never stored or trained on."
+    "message": "Site domains, page titles and existing card names go to nexuscortex.dev, which passes them to our AI provider to suggest groups (1 cloud AI credit), or straight to your own AI provider if you entered an API key (free). URL parameters, cookies and page text are not sent for this. We don't keep any of it or use it to train AI models."
   },
   "aiClusterDone": {
     "message": "AI organized into $1 task cards"
@@ -2890,10 +2882,10 @@
     "message": "Open tabs, tab groups & recently closed"
   },
   "permCoreTabsDesc": {
-    "message": "Powers Living Workspace, multi-window organize, toolbar memory count, local snapshots and window restore. Never leaves your browser."
+    "message": "Powers Living Workspace, multi-window organize, toolbar memory count, local snapshots and window restore. We never see your tabs unless you use an AI feature."
   },
   "tabsAllow": {
-    "message": "See the tabs open in this browser and the ones closed recently, to switch to one or add it as a dial. Tabdial reads them only on this computer; they are never sent anywhere.",
+    "message": "See the tabs open in this browser and the ones closed recently, to switch to one or add it as a dial. We never see them unless you use an AI feature.",
     "description": "Drawer, before the user allows reading tabs (the browser then asks too)."
   },
   "tabsOff": {
@@ -2904,17 +2896,17 @@
     "message": "Once allowed, you can also save and reopen tab sessions here."
   },
   "permTabsAskNote": {
-    "message": "Your browser will ask for permission next. Tabdial uses it only to see and organize your open and recently closed tabs, on this computer only, and sends them nowhere.",
+    "message": "Your browser will ask for permission next. Tabdial uses it to show, search and organize your open and recently closed tabs. We never see them unless you use an AI feature.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optional features"
   },
   "permBookmarksDesc": {
-    "message": "Browse and search bookmarks in the drawer, or import a folder."
+    "message": "Browse and search bookmarks in the drawer and the search box, or import a folder."
   },
   "permHistoryDesc": {
-    "message": "Search recent history in the drawer and address bar Jump (z)."
+    "message": "Search history in the drawer, the search box and address bar Jump (z)."
   },
   "permManagementDesc": {
     "message": "View and toggle your installed extensions from the drawer."
@@ -2975,5 +2967,20 @@
   "columnsHere": {
     "message": "$1 ($2 in this window)",
     "description": "The value beside the Dials per row slider when the window holds fewer than chosen. $1 = the number chosen, $2 = how many fit in a row in this window."
+  },
+  "welcomePickSites": {
+    "message": "Pick the sites you open most"
+  },
+  "welcomeBringTitle": {
+    "message": "Or bring them with you"
+  },
+  "welcomeLookLabel": {
+    "message": "Look"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Open task cards"
   }
 }

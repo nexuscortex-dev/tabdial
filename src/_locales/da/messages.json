@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI fane-manager & Speed Dial"
+    "message": "Tabdial – visuel Speed Dial til ny fane"
   },
   "appDesc": {
-    "message": "Speed dial og fane-manager: saml faner i kort, spar RAM og få AI-resuméer med kilder. Gratis BYOK, intet abonnement."
+    "message": "Speed Dial til den nye fane: dine websteder i grupper og mapper, daglig sikkerhedskopi og fotobaggrunde. Open source, ingen konto."
   },
   "actionTitle": {
     "message": "Føj siden til Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Side $1"
-  },
-  "welcomeTitle": {
-    "message": "Dine yndlingswebsteder, ét klik væk"
-  },
-  "welcomeText": {
-    "message": "Start med de websteder, du besøger mest, tilføj dine egne, eller tag dine websteder med fra et andet hurtigopkald."
   },
   "starterBrowseSites": {
     "message": "Gennemse populære sider"
@@ -349,7 +343,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Som browseren"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Lyst"
@@ -982,10 +976,10 @@
     "message": "Historik"
   },
   "bookmarksAllow": {
-    "message": "Se browserens bogmærker her for at åbne dem eller tilføje dem som websteder. Tabdial læser dem kun på denne computer; de sendes aldrig nogen steder hen."
+    "message": "Se browserens bogmærker her for at åbne dem eller tilføje dem som websteder. Søgefeltet søger så også i dem. Tabdial læser dem kun på denne computer; de sendes aldrig nogen steder hen."
   },
   "historyAllow": {
-    "message": "Se de sider, du har besøgt i denne uge, for at åbne dem eller tilføje dem som websteder. Hop søger så også i browserhistorikken. Tabdial læser den kun på denne computer; den sendes aldrig nogen steder hen."
+    "message": "Se de sider, du har besøgt i denne uge, for at åbne dem eller tilføje dem som websteder. Hop og søgefeltet søger så også i browserhistorikken. Tabdial læser den kun på denne computer; den sendes aldrig nogen steder hen."
   },
   "allow": {
     "message": "Tillad"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Åbn hvert websted uden et miniaturebillede i et lille midlertidigt vindue, og gem et billede af dets første skærmbillede. Kører kun i denne browser; adresserne og billederne forlader det aldrig."
+    "message": "Åbn hvert websted uden et miniaturebillede i et lille midlertidigt vindue, og gem et billede af dets første skærmbillede. Kører kun i denne browser; vi ser aldrig adresserne eller billederne."
   },
   "thumbsProgress": {
     "message": "Optagelse af thumbnails: $1 af $2",
@@ -2046,7 +2040,7 @@
     "message": "Kun forhåndsvisning — lås Pro op for at gemme permanent."
   },
   "whatsNewTip": {
-    "message": "Nye Living Workspace-opgavekort & AI-resuméer — din klassiske hurtigstart er uændret."
+    "message": "Nye Living Workspace-opgavekort & AI-resuméer — din Speed Dial er uændret."
   },
   "whatsNewOpen": {
     "message": "30 sek. smugkig"
@@ -2058,7 +2052,7 @@
     "message": "100 gratis cloud AI-point uden login · Din egen API-nøgle gratis for altid"
   },
   "whatsNewDone": {
-    "message": "Bliv på klassisk visning"
+    "message": "Bliv på Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Omfang"
@@ -2094,10 +2088,10 @@
     "message": "Startvisning"
   },
   "viewWorkspace": {
-    "message": "Arbejdsområde"
+    "message": "Opgavekort"
   },
   "viewClassic": {
-    "message": "Klassisk"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Levende arbejdsområde"
@@ -2109,7 +2103,7 @@
     "message": "Generer et AI-resumé?"
   },
   "briefConsentText": {
-    "message": "Titler, adresser og udtrukket tekst fra siderne i dette kort sendes for at lave resuméet (10 cloud AI-point eller gratis med din egen API-nøgle). Gemmes aldrig og bruges ikke til træning."
+    "message": "Dette korts navn samt titler, adresser og udtrukket tekst fra dets sider sendes til nexuscortex.dev, som sender det videre til vores AI-udbyder for at lave resuméet (10 cloud AI-point eller gratis med din egen API-nøgle). Vi gemmer intet af det og bruger det ikke til at træne AI-modeller."
   },
   "briefUseByok": {
     "message": "Brug min egen API-nøgle"
@@ -2223,7 +2217,7 @@
     "message": "Ryd op i åbne faner på 1 sekund"
   },
   "workspaceGuideClassic": {
-    "message": "Skift til klassisk hurtigvalg"
+    "message": "Skift til Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 faner lagt i dvale · $2 MB frigjort"
   },
   "workspaceSwitchedHint": {
-    "message": "Skiftede til Arbejdsområde — skift tilbage til Klassisk når som helst øverst til højre."
+    "message": "Skiftede til Opgavekort — skift tilbage til Speed Dial når som helst øverst til højre."
   },
   "buyBriefPack": {
     "message": "+5.000 AI-point ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Saldo og API-nøgle"
   },
   "whatsNewActionTry": {
-    "message": "Se Living Workspace"
+    "message": "Se opgavekort"
   },
   "archiveStack": {
     "message": "Fuldfør og arkivér"
@@ -2430,7 +2424,7 @@
     "message": "Saml $1 faner"
   },
   "whatsNewKeepClassic": {
-    "message": "Klassisk visning uændret · Skift tilbage når som helst"
+    "message": "Speed Dial uændret · Skift tilbage når som helst"
   },
   "whatsNewProGift": {
     "message": "✦ Pro-tak: 2.000 udløbsfrie cloud AI-point låst op (200 resuméer eller 2.000 AI-grupperinger)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 gratis AI-point · 4-protokol BYOK gratis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Lokalt først · Aldrig gemt eller trænet"
+    "message": "🔒 Lokalt · Vi gemmer ikke AI-forespørgsler"
   },
   "whatsNewActionOrganize": {
     "message": "Organisér $1 faner (fold sammen og frigør $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Send domæner og titler til AI-gruppering?"
   },
   "aiClusterConsentBody": {
-    "message": "Kun domæner, sidetitler og eksisterende kortnavne sendes til semantisk gruppering (1 cloud AI-point eller gratis med din egen API-nøgle). URL-parametre, cookies og sidetekst forlader aldrig browseren og gemmes aldrig."
+    "message": "Webstedsdomæner, sidetitler og eksisterende kortnavne sendes til nexuscortex.dev, som sender dem videre til vores AI-udbyder for at foreslå grupper (1 cloud AI-point), eller direkte til din egen AI-udbyder, hvis du har indtastet en API-nøgle (gratis). URL-parametre, cookies og sidetekst sendes ikke til dette. Vi gemmer intet af det og bruger det ikke til at træne AI-modeller."
   },
   "aiClusterDone": {
     "message": "AI organiserede i $1 opgavekort"
@@ -2562,10 +2556,10 @@
     "message": "Åbne faner, fanegrupper og nyligt lukkede"
   },
   "permCoreTabsDesc": {
-    "message": "Driver arbejdsområde, flere vinduer, lokale snapshots og gendannelse. Forlader aldrig browseren."
+    "message": "Driver Levende arbejdsområde, organisering på tværs af vinduer, hukommelsestæller på værktøjslinjen, lokale snapshots og gendannelse af vinduer. Vi ser aldrig dine faner, medmindre du bruger en AI-funktion."
   },
   "tabsAllow": {
-    "message": "Se de faner, der er åbne i denne browser, og dem der er lukket for nylig, for at skifte til en eller tilføje den som websted. Tabdial læser dem kun på denne computer; de sendes ingen steder."
+    "message": "Se de faner, der er åbne i denne browser, og dem der er lukket for nylig, for at skifte til en eller tilføje den som websted. Vi ser dem aldrig, medmindre du bruger en AI-funktion."
   },
   "tabsOff": {
     "message": "Stop med at læse faner"
@@ -2574,17 +2568,17 @@
     "message": "Når det er tilladt, kan du også gemme og genåbne fanesessioner her."
   },
   "permTabsAskNote": {
-    "message": "Browseren beder dig nu om tilladelse. Tabdial bruger den kun til at se og ordne åbne og nyligt lukkede faner, kun på denne computer, og sender dem ingen steder hen.",
+    "message": "Browseren beder dig nu om tilladelse. Tabdial bruger den til at vise, søge i og ordne dine åbne og nyligt lukkede faner. Vi ser dem aldrig, medmindre du bruger en AI-funktion.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Valgfrie funktioner"
   },
   "permBookmarksDesc": {
-    "message": "Gennemse og søg i bogmærker i skuffen, eller importer en mappe."
+    "message": "Gennemse og søg i bogmærker i skuffen og i søgefeltet, eller importer en mappe."
   },
   "permHistoryDesc": {
-    "message": "Søg i historik i skuffen og med z i adresselinjen."
+    "message": "Søg i historik i skuffen, i søgefeltet og med Hop (z) i adresselinjen."
   },
   "permManagementDesc": {
     "message": "Vis og slå installerede udvidelser til eller fra fra skuffen."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 i dette vindue)"
+  },
+  "welcomePickSites": {
+    "message": "Vælg de sider, du åbner oftest"
+  },
+  "welcomeBringTitle": {
+    "message": "Eller tag dem med"
+  },
+  "welcomeLookLabel": {
+    "message": "Udseende"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Åbn opgavekort"
   }
 }

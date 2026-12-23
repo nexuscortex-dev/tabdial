@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI lapkezelő és gyorshívó"
+    "message": "Tabdial – vizuális gyorstárcsázó az új lapon"
   },
   "appDesc": {
-    "message": "Gyorshívó és lapkezelő: rendezd a lapokat kártyákba, spórolj RAM-ot és kérj forrásos AI-összegzést. BYOK ingyen, előfizetés nélkül."
+    "message": "Gyorstárcsázó az új lapon: oldalai csoportokban és mappákban, napi mentések, fotós hátterek. Nyílt forráskódú, fiók nélkül."
   },
   "actionTitle": {
     "message": "Oldal hozzáadása a Tabdialhoz"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "$1. oldal"
-  },
-  "welcomeTitle": {
-    "message": "Kedvenc oldalai egy kattintásnyira"
-  },
-  "welcomeText": {
-    "message": "Kezdje a leggyakrabban látogatott oldalakkal, adjon hozzá sajátokat, vagy hozza át oldalait egy másik gyorstárcsázóból."
   },
   "starterBrowseSites": {
     "message": "Népszerű webhelyek böngészése"
@@ -349,7 +343,7 @@
     "message": "Téma"
   },
   "themeBrowser": {
-    "message": "A böngészőével azonos"
+    "message": "Böngésző"
   },
   "themeLight": {
     "message": "Világos"
@@ -982,10 +976,10 @@
     "message": "Előzmények"
   },
   "bookmarksAllow": {
-    "message": "Itt láthatja a böngésző könyvjelzőit, megnyithatja őket, vagy oldalként hozzáadhatja. A Tabdial csak ezen a számítógépen olvassa őket; sehová nem küldi el."
+    "message": "Itt láthatja a böngésző könyvjelzőit, megnyithatja őket, vagy oldalként hozzáadhatja. Ekkor a keresőmező is keres bennük. A Tabdial csak ezen a számítógépen olvassa őket; sehová nem küldi el."
   },
   "historyAllow": {
-    "message": "Itt láthatja az ezen a héten meglátogatott oldalakat, megnyithatja őket, vagy oldalként hozzáadhatja. Ekkor az Ugrás az előzményekben is keres. A Tabdial csak ezen a számítógépen olvassa; sehová nem küldi el."
+    "message": "Itt láthatja az ezen a héten meglátogatott oldalakat, megnyithatja őket, vagy oldalként hozzáadhatja. Ekkor az Ugrás és a keresőmező az előzményekben is keres. A Tabdial csak ezen a számítógépen olvassa; sehová nem küldi el."
   },
   "allow": {
     "message": "Engedélyezés"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Nyissa meg az egyes webhelyeket miniatűr nélkül egy kis ideiglenes ablakban, és mentse el az első képernyő képét. Csak ebben a böngészőben fut; a címek és képek soha nem hagyják el."
+    "message": "Nyissa meg a miniatűr nélküli webhelyeket egyenként egy kis ideiglenes ablakban, és mentse el az első képernyő képét. Csak ebben a böngészőben fut; a címeket és a képeket soha nem látjuk."
   },
   "thumbsProgress": {
     "message": "Miniatűrök rögzítése: $1 / $2",
@@ -2046,7 +2040,7 @@
     "message": "Csak élő előnézet — oldd fel a Pro-t a végleges mentéshez."
   },
   "whatsNewTip": {
-    "message": "Új Living Workspace feladatkártyák és AI-összegzések — a klasszikus gyorshívó változatlan."
+    "message": "Új Living Workspace feladatkártyák és AI-összegzések — a gyorstárcsázó változatlan."
   },
   "whatsNewOpen": {
     "message": "30 mp bemutató"
@@ -2058,7 +2052,7 @@
     "message": "100 ingyenes felhő AI-kredit bejelentkezés nélkül · Saját API-kulcs örökre ingyen"
   },
   "whatsNewDone": {
-    "message": "Maradok a klasszikus nézetnél"
+    "message": "Maradok a gyorstárcsázón"
   },
   "sortScopeLegend": {
     "message": "Hatókör"
@@ -2094,10 +2088,10 @@
     "message": "Kezdőnézet"
   },
   "viewWorkspace": {
-    "message": "Munkatér"
+    "message": "Feladatkártyák"
   },
   "viewClassic": {
-    "message": "Klasszikus"
+    "message": "Gyorstárcsázó"
   },
   "workspaceTitle": {
     "message": "Élő munkatér"
@@ -2109,7 +2103,7 @@
     "message": "AI-összefoglaló készítése?"
   },
   "briefConsentText": {
-    "message": "Az összefoglalóhoz a kártya oldalainak címei, URL-jei és kinyert szövege kerül elküldésre (10 felhő AI-kredit, vagy ingyenes saját API-kulccsal). Soha nem tároljuk és nem használjuk tanításra."
+    "message": "A kártya neve, valamint oldalainak címei, URL-jei és kinyert szövege a nexuscortex.dev-re kerül, amely továbbítja azokat AI-szolgáltatónknak az összefoglaló elkészítéséhez (10 felhő AI-kredit, vagy ingyenes saját API-kulccsal). Ezek egyikét sem tároljuk, és nem használjuk AI-modellek tanítására."
   },
   "briefUseByok": {
     "message": "Saját API-kulcs használata"
@@ -2223,7 +2217,7 @@
     "message": "Nyitott lapok rendezése 1 másodperc alatt"
   },
   "workspaceGuideClassic": {
-    "message": "Váltás a klasszikus gyorshívóra"
+    "message": "Váltás a gyorstárcsázóra"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 lap eltéve · $2 MB felszabadítva"
   },
   "workspaceSwitchedHint": {
-    "message": "Átváltva a Munkatérre — a jobb felső sarokban bármikor visszaválthatsz Klasszikusra."
+    "message": "Átváltva a Feladatkártyákra — a jobb felső sarokban bármikor visszaválthat a Gyorstárcsázóra."
   },
   "buyBriefPack": {
     "message": "+5 000 AI-kredit ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Keret és API-kulcs"
   },
   "whatsNewActionTry": {
-    "message": "Living Workspace megnyitása"
+    "message": "Feladatkártyák megnyitása"
   },
   "archiveStack": {
     "message": "Kész és archiválás"
@@ -2430,7 +2424,7 @@
     "message": "$1 lap rendezése"
   },
   "whatsNewKeepClassic": {
-    "message": "Klasszikus rács változatlan · Bármikor visszaváltható"
+    "message": "Gyorstárcsázó változatlan · Bármikor visszaváltható"
   },
   "whatsNewProGift": {
     "message": "✦ Pro köszönetajándék: 2 000 lejárat nélküli felhő AI-kredit feloldva (200 összefoglaló vagy 2 000 AI-csoportosítás)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 ingyenes AI-kredit · 4 protokollos BYOK ingyen"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Helyi első · Nincs tárolás vagy tanítás"
+    "message": "🔒 Helyi első · Nem tartunk meg AI-kéréseket"
   },
   "whatsNewActionOrganize": {
     "message": "$1 lap rendezése (elrejtéssel $2 MB szabadítható fel)"
@@ -2466,7 +2460,7 @@
     "message": "Elküldjük a domaineket és címeket AI-csoportosításhoz?"
   },
   "aiClusterConsentBody": {
-    "message": "A szemantikus csoportosításhoz csak domainek, oldalcímek és meglévő kártyanevek kerülnek elküldésre (1 felhő AI-kredit, vagy ingyenes saját API-kulccsal). URL-paraméterek, sütik és oldalszöveg soha nem hagyják el a böngészőt."
+    "message": "A domainek, oldalcímek és meglévő kártyanevek a nexuscortex.dev-re kerülnek, amely továbbítja azokat AI-szolgáltatónknak csoportok javaslatához (1 felhő AI-kredit), vagy közvetlenül az Ön saját AI-szolgáltatójának, ha adott meg API-kulcsot (ingyenes). Ehhez nem kerülnek elküldésre URL-paraméterek, sütik és oldalszöveg. Ezek egyikét sem tároljuk, és nem használjuk AI-modellek tanítására."
   },
   "aiClusterDone": {
     "message": "Az AI $1 feladatkártyába rendezte"
@@ -2562,10 +2556,10 @@
     "message": "Nyitott lapok, lapcsoportok és nemrég bezártak"
   },
   "permCoreTabsDesc": {
-    "message": "A munkaterülethez, több ablakhoz, helyi pillanatképekhez és visszaállításhoz. Soha nem hagyja el a böngészőt."
+    "message": "Az Élő munkateret, a többablakos rendezést, az eszköztár memóriaszámlálóját, a helyi pillanatképeket és az ablakok visszaállítását működteti. Soha nem látjuk a lapjait, kivéve ha AI-funkciót használ."
   },
   "tabsAllow": {
-    "message": "Nézd meg a böngészőben megnyitott és a nemrég bezárt lapokat, hogy átválthass rájuk vagy oldalként hozzáadd őket. A Tabdial csak ezen a számítógépen olvassa őket; sehová nem küldi el."
+    "message": "Nézze meg a böngészőben megnyitott és a nemrég bezárt lapokat, hogy átválthasson rájuk vagy oldalként hozzáadhassa őket. Soha nem látjuk őket, kivéve ha AI-funkciót használ."
   },
   "tabsOff": {
     "message": "Lapok olvasásának leállítása"
@@ -2574,17 +2568,17 @@
     "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
   },
   "permTabsAskNote": {
-    "message": "A böngésző most engedélyt kér. A Tabdial csak a megnyitott és nemrég bezárt lapok megtekintésére és rendezésére használja, csak ezen a számítógépen, és sehová sem küldi őket.",
+    "message": "A böngésző most engedélyt kér. A Tabdial a megnyitott és nemrég bezárt lapok megjelenítésére, keresésére és rendezésére használja. Soha nem látjuk őket, kivéve ha AI-funkciót használ.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Opcionális funkciók"
   },
   "permBookmarksDesc": {
-    "message": "Könyvjelzők böngészése és keresése a fiókban, vagy mappa importálása."
+    "message": "Könyvjelzők böngészése és keresése a fiókban és a keresőmezőben, vagy mappa importálása."
   },
   "permHistoryDesc": {
-    "message": "Előzmények keresése a fiókban és a címsor z parancsával."
+    "message": "Előzmények keresése a fiókban, a keresőmezőben és a címsor Ugrás (z) parancsával."
   },
   "permManagementDesc": {
     "message": "Telepített bővítmények megtekintése és kapcsolása a fiókból."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 (ebben az ablakban $2)"
+  },
+  "welcomePickSites": {
+    "message": "Válassza ki a leggyakoribb oldalait"
+  },
+  "welcomeBringTitle": {
+    "message": "Vagy hozza magával őket"
+  },
+  "welcomeLookLabel": {
+    "message": "Megjelenés"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Feladatkártyák megnyitása"
   }
 }

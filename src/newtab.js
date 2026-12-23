@@ -20,7 +20,7 @@ import { isRemotePhoto, photoThumbOf, builtinPhoto } from './photos.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint } from './siteicons.js';
-import { rowFit, screenFit } from './layout.js';
+import { rowFit, screenFit, clampTodoShare, scrollFadeState } from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
 import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
 import { findDuplicates, findMessyTitles, applyTitleRenames, undoTitleRenames, checkLinks } from './cleanup.js';
@@ -513,6 +513,7 @@ function render() {
   if (!shownGroups.some((g) => g.id === state.activeGroup) && shownGroups[0]) state.activeGroup = shownGroups[0].id;
   renderSpaceSelect();
   const nav = $('#groups');
+  const navAt = nav.scrollLeft;
   nav.replaceChildren(...shownGroups.map((g) => {
     const b = document.createElement('button');
     if (g.team) { // the team mark
@@ -616,6 +617,8 @@ function render() {
     }));
   } catch {}
   fitGrid(); // again, now the tiles are in: a scrollbar they bring or take away changes the room, and glide must see the final places
+  nav.scrollLeft = navAt;
+  revealGroup();
   balance();
   clearClock(); // the lift moved the clock: a card that steps aside from it is placed again
   if (before) glide(before);
@@ -758,7 +761,109 @@ function fitGrid() {
   board.style.setProperty('--card-w', `${(board.clientWidth - (cardFit - 1) * gap) / cardFit}px`);
   board.classList.toggle('few', board.children.length <= cardFit);
 }
-addEventListener('resize', () => { fitGrid(); balance(); clearClock(); placeInlineSettings(); });
+// Fade the leading/trailing edge of the group strip only while it actually overflows (scrollFadeState handles RTL).
+function updateGroupsFade() {
+  const nav = $('#groups');
+  if (!nav) return;
+  const { start, end } = scrollFadeState(nav.scrollLeft, nav.clientWidth, nav.scrollWidth);
+  nav.classList.toggle('fade-start', start);
+  nav.classList.toggle('fade-end', end);
+}
+// The active group in sight in a strip too narrow for all, when it changes or the strip's room does: not at every
+// render, which would undo the user's own scrolling. Only the strip moves, never the page.
+let revealed = '';
+function revealGroup(always = false) {
+  const nav = $('#groups');
+  const tab = nav.querySelector('[aria-current="true"]');
+  if (tab && nav.clientWidth && (always || revealed !== tab.dataset.group)) {
+    revealed = tab.dataset.group;
+    const [box, at] = [nav.getBoundingClientRect(), tab.getBoundingClientRect()];
+    const pad = Math.max(0, Math.min(28, (box.width - at.width) / 2)); // clear of the fade
+    if (at.left < box.left + pad) nav.scrollLeft += at.left - box.left - pad;
+    else if (at.right > box.right - pad) nav.scrollLeft += at.right - box.right + pad;
+  }
+  updateGroupsFade();
+}
+$('#groups')?.addEventListener('scroll', updateGroupsFade, { passive: true });
+new ResizeObserver(() => revealGroup(true)).observe($('#groups'));
+
+// Narrow header More popover: mirrors #view-switch, #sort-group and #select straight from the live controls.
+const NARROW_BAR = 900; // px, as in newtab.css
+const headerMoreMenu = $('#header-more-menu');
+const headerMoreBtn = $('#more-btn');
+function syncHeaderMoreMenu() {
+  if (!headerMoreMenu) return;
+  const items = [];
+  for (const orig of document.querySelectorAll('#view-switch button')) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitemradio');
+    const selected = orig.getAttribute('aria-pressed') === 'true';
+    item.setAttribute('aria-checked', String(selected));
+    item.textContent = orig.textContent;
+    item.addEventListener('click', () => {
+      headerMoreMenu.hidePopover();
+      orig.click();
+    });
+    items.push(item);
+  }
+  const inWorkspace = document.body.dataset.homeView === 'workspace';
+  const actions = [];
+  const sortBtn = $('#sort-group');
+  if (!inWorkspace && sortBtn && !sortBtn.hidden) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitem');
+    item.append(icon('i-sort'), document.createTextNode(sortBtn.getAttribute('aria-label') || t('sortGroup')));
+    item.addEventListener('click', () => {
+      headerMoreMenu.hidePopover();
+      sortBtn.click();
+    });
+    actions.push(item);
+  }
+  const selectBtn = $('#select');
+  if (!inWorkspace && selectBtn && !selectBtn.hidden) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitemcheckbox');
+    item.setAttribute('aria-checked', selectBtn.getAttribute('aria-pressed') || 'false');
+    item.append(icon('i-select'), document.createTextNode(t('select')));
+    item.addEventListener('click', () => {
+      headerMoreMenu.hidePopover();
+      selectBtn.click();
+    });
+    actions.push(item);
+  }
+  if (actions.length) items.push(document.createElement('hr'), ...actions);
+  headerMoreMenu.replaceChildren(...items);
+}
+function positionHeaderMoreMenu() {
+  if (!headerMoreMenu || !headerMoreBtn) return;
+  const r = headerMoreBtn.getBoundingClientRect();
+  const [w, h] = [headerMoreMenu.offsetWidth, headerMoreMenu.offsetHeight];
+  const left = Math.min(Math.max(8, rtl() ? r.left : r.right - w), innerWidth - w - 8);
+  const below = r.bottom + 8;
+  headerMoreMenu.style.left = `${left}px`;
+  headerMoreMenu.style.top = `${below + h > innerHeight - 8 ? Math.max(8, r.top - h - 8) : below}px`;
+}
+headerMoreMenu?.addEventListener('beforetoggle', (e) => {
+  if (e.newState === 'open') syncHeaderMoreMenu();
+  headerMoreBtn?.setAttribute('aria-expanded', String(e.newState === 'open'));
+});
+headerMoreMenu?.addEventListener('toggle', (e) => {
+  headerMoreBtn?.setAttribute('aria-expanded', String(e.newState === 'open'));
+  if (e.newState !== 'open') return;
+  positionHeaderMoreMenu();
+  menuButtons(headerMoreMenu)[0]?.focus();
+});
+
+addEventListener('resize', () => {
+  if (headerMoreMenu?.matches(':popover-open')) innerWidth > NARROW_BAR ? headerMoreMenu.hidePopover() : positionHeaderMoreMenu();
+  fitGrid();
+  balance();
+  clearClock();
+  placeInlineSettings();
+});
 // The grid or the board coming back on the page (from the Living Workspace, say) or changing width without the window
 // doing so: lay it out again. fitGrid sets nothing that changes it again: an icon grid's width follows --c, which a
 // second call leaves as it is.
@@ -1170,7 +1275,7 @@ function wireMenuKeys(menu) {
     next.focus();
   });
 }
-for (const menu of [dialMenu, folderMenu]) wireMenuKeys(menu);
+for (const menu of [dialMenu, folderMenu, headerMoreMenu]) wireMenuKeys(menu);
 // A fresh keydown is never the one that closed a menu; this runs before the menu and folder handlers below.
 addEventListener('keydown', () => { menuEscapeKey = null; }, true);
 addEventListener('pointerdown', (e) => {
@@ -1423,6 +1528,7 @@ $('#select-done').addEventListener('click', endPicking);
 // Esc and Delete, unless a dialog over the list has the keys (naming a new group) or the cursor is in a field
 document.addEventListener('keydown', (e) => {
   if (!picking || document.body.classList.contains('zen') || document.querySelector('dialog[open]:not(#folder-dialog)')) return;
+  if (e.key === 'Escape' && headerMoreMenu.matches(':popover-open')) return; // that Escape is the menu's
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endPicking(); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && !e.target.closest('input, textarea, select, [contenteditable]')) {
     e.preventDefault();
@@ -1575,6 +1681,10 @@ function welcomePresets() {
   wrap.className = 'welcome-presets';
   wrap.setAttribute('role', 'group');
   wrap.setAttribute('aria-label', t('lookPresets'));
+  const label = document.createElement('span');
+  label.className = 'welcome-presets-label';
+  label.textContent = t('welcomeLookLabel');
+  wrap.append(label);
   const current = activePreset(state.settings);
   for (const [id, key] of [['frosted', 'presetFrosted'], ['glass', 'presetGlass'], ['night', 'presetNight'], ['board', 'presetBoard']]) {
     const pill = document.createElement('button');
@@ -1582,10 +1692,16 @@ function welcomePresets() {
     pill.className = 'welcome-preset';
     pill.dataset.preset = id;
     pill.setAttribute('aria-pressed', String(id === current));
-    const dot = document.createElement('span');
-    dot.className = 'welcome-preset-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    pill.append(dot, t(key));
+    const img = new Image();
+    img.className = 'welcome-preset-img';
+    img.src = `presets/${id}.webp`;
+    img.alt = '';
+    img.width = 66;
+    img.height = 40;
+    img.draggable = false;
+    const text = document.createElement('span');
+    text.textContent = t(key);
+    pill.append(img, text);
     pill.addEventListener('click', () => {
       applyPreset(state.settings, id);
       syncLookControls();
@@ -1678,18 +1794,19 @@ function welcome() {
   const li = document.createElement('li');
   li.className = 'empty';
   const first = !countDials(state);
-  const heading = document.createElement('h2');
-  heading.textContent = t(first ? 'welcomeTitle' : 'emptyGroupTitle');
-  const text = document.createElement('p');
-  text.textContent = t(first ? 'welcomeText' : 'emptyGroupText');
-  const importLink = document.createElement('button');
-  importLink.className = 'link-btn';
-  importLink.textContent = t('importFromOther');
-  importLink.addEventListener('click', () => {
+  const openImportSettings = () => {
     $('#open-settings').click();
     showTab('data');
-  });
+  };
   if (!first) {
+    const heading = document.createElement('h2');
+    heading.textContent = t('emptyGroupTitle');
+    const text = document.createElement('p');
+    text.textContent = t('emptyGroupText');
+    const importLink = document.createElement('button');
+    importLink.className = 'link-btn';
+    importLink.textContent = t('importFromOther');
+    importLink.addEventListener('click', openImportSettings);
     const top = document.createElement('button');
     top.className = 'btn';
     top.textContent = t('addYourMostVisited');
@@ -1706,12 +1823,18 @@ function welcome() {
       const note = document.createElement('p');
       note.className = 'status most-visited-status';
       note.setAttribute('role', 'status');
+      note.setAttribute('aria-live', 'polite');
       note.textContent = topSitesCardNote;
       li.append(note);
     }
     return li;
   }
 
+  li.classList.add('empty-first');
+  const mainCol = document.createElement('div');
+  mainCol.className = 'welcome-main';
+  const mainHeading = document.createElement('h2');
+  mainHeading.textContent = t('welcomePickSites');
   const primary = document.createElement('button');
   primary.id = 'starter-primary';
   primary.className = 'btn';
@@ -1725,27 +1848,39 @@ function welcome() {
   const row = document.createElement('div');
   row.className = 'row';
   row.append(primary, organize);
+  mainCol.append(mainHeading, starterGrid(primary), row);
   refreshStarterOrganize(organize);
 
-  const tryRow = document.createElement('div');
-  tryRow.className = 'welcome-try';
-  const mostVisited = document.createElement('button');
-  mostVisited.className = 'link-btn';
-  mostVisited.textContent = t('addYourMostVisited');
-  mostVisited.addEventListener('click', addTopSites);
+  const sideCol = document.createElement('div');
+  sideCol.className = 'welcome-side';
+  const sideHeading = document.createElement('h2');
+  sideHeading.textContent = t('welcomeBringTitle');
+  const importOther = document.createElement('button');
+  importOther.type = 'button';
+  importOther.className = 'btn secondary';
+  importOther.textContent = t('importFromOther');
+  importOther.addEventListener('click', openImportSettings);
   const browserImport = document.createElement('button');
-  browserImport.className = 'link-btn';
+  browserImport.type = 'button';
+  browserImport.className = 'btn secondary';
   browserImport.textContent = t('bookmarksImportButton');
   browserImport.addEventListener('click', openBookmarkImport);
-  tryRow.append(mostVisited, browserImport, importLink);
-  li.append(heading, text, starterGrid(primary), row, welcomePresets(), tryRow);
+  const mostVisited = document.createElement('button');
+  mostVisited.type = 'button';
+  mostVisited.className = 'btn secondary';
+  mostVisited.textContent = t('addYourMostVisited');
+  mostVisited.addEventListener('click', addTopSites);
+  sideCol.append(sideHeading, importOther, browserImport, mostVisited);
   if (topSitesCardNote) {
     const note = document.createElement('p');
     note.className = 'status most-visited-status';
     note.setAttribute('role', 'status');
+    note.setAttribute('aria-live', 'polite');
     note.textContent = topSitesCardNote;
-    li.append(note);
+    sideCol.append(note);
   }
+
+  li.append(mainCol, sideCol, welcomePresets());
   return li;
 }
 
@@ -4144,7 +4279,8 @@ function clearClock() {
   if (card.bottom <= text.top || card.top >= text.bottom || card.right <= text.left || card.left >= text.right) return;
   const right = card.left + card.width / 2 > innerWidth / 2;
   const dx = right ? text.right + 12 - card.left : text.left - 12 - card.right;
-  if (right ? card.right + dx <= innerWidth - 8 : card.left + dx >= 8) todoCard.style.setProperty('--dx', `${dx}px`);
+  const pad = parseFloat(getComputedStyle(todoCard).getPropertyValue('--todo-pad')) || 8;
+  if (right ? card.right + dx <= innerWidth - pad : card.left + dx >= pad) todoCard.style.setProperty('--dx', `${dx}px`);
 }
 
 // A due date as the list shows it: today, tomorrow or yesterday by name, else the day; then the time, if there is one.
@@ -4413,11 +4549,11 @@ $('.todo-bar').addEventListener('pointerdown', (e) => {
   const bar = e.currentTarget;
   const { left, top, width, height } = todoCard.getBoundingClientRect();
   const [dx, dy] = [e.clientX - left, e.clientY - top];
-  const share = (n, room) => Math.round(Math.min(1, Math.max(0, n / room || 0)) * 1000) / 1000;
+  const pad = parseFloat(getComputedStyle(todoCard).getPropertyValue('--todo-pad')) || 0;
   let spot = null;
   const move = (ev) => {
     todoCard.style.removeProperty('--dx'); // stepped aside from the clock (clearClock): where it is held is where it goes
-    placeTodo(...(spot = [share(ev.clientX - dx, innerWidth - width), share(ev.clientY - dy, innerHeight - height)]));
+    placeTodo(...(spot = [clampTodoShare(ev.clientX - dx, innerWidth, width, pad), clampTodoShare(ev.clientY - dy, innerHeight, height, pad)]));
   };
   todoCard.classList.add('moving');
   bar.setPointerCapture(e.pointerId);
@@ -4948,6 +5084,7 @@ $('#open-settings').addEventListener('click', () => {
   $('#custom-css-status').textContent = '';
   $('#custom-css-unlock').hidden = unlocked;
   $('#import-sort-cta').hidden = true;
+  $('#spaces-section').open = workspaces().length > 0;
   showSpaces();
   showSyncStatus();
   showCode();
@@ -5858,7 +5995,8 @@ async function addTopSites(e) {
       note = document.createElement('p');
       note.className = 'status most-visited-status';
       note.setAttribute('role', 'status');
-      card.append(note);
+      note.setAttribute('aria-live', 'polite');
+      (card.querySelector('.welcome-side') || card).append(note);
     }
     note.textContent = text;
     topSitesCardNote = text;
@@ -6318,6 +6456,7 @@ function deleteWorkspace(id) {
   state.settings.workspaces = workspaces().filter((ws) => ws.id !== id);
   if (state.settings.activeWorkspace === id) state.settings.activeWorkspace = '';
   showSpaces();
+  if (settingsDialog.open) $('#space-new').focus(); // the button pressed is gone
   saveAndRender();
 }
 const spaceDialog = $('#space-dialog');
@@ -7541,7 +7680,7 @@ const workspaceApi = initWorkspace({
 render();
 tick();
 if (!photoAsked) freshPhoto(); // the kept photo of the day for its swatch (render asks when it is the background)
-document.fonts.ready.then(() => { clearClock(); placeInlineSettings(); }); // the clock's width in the font picked in Settings
+document.fonts.ready.then(() => { updateGroupsFade(); clearClock(); placeInlineSettings(); }); // the clock's width in the font picked in Settings
 // A page closed in the middle of a batch capture or icon fetch can't hand the host access back: a mark untouched
 // for three minutes means nobody is holding it any more (a hidden tab's timers only run once a minute).
 chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {

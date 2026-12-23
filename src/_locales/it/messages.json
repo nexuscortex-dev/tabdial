@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – Gestore schede IA e Speed Dial"
+    "message": "Tabdial – Speed Dial visivo per la nuova scheda"
   },
   "appDesc": {
-    "message": "Speed dial e gestore schede: raggruppa in schede, risparmia RAM e crea sintesi IA con fonti. BYOK gratis, nessun abbonamento."
+    "message": "Speed Dial per la nuova scheda: i tuoi siti in gruppi e cartelle, backup quotidiani, sfondi con foto. Open source, senza account."
   },
   "actionTitle": {
     "message": "Aggiungi questa pagina a Tabdial",
@@ -46,13 +46,6 @@
   },
   "importedPage": {
     "message": "Pagina $1"
-  },
-  "welcomeTitle": {
-    "message": "I tuoi siti preferiti, a un clic di distanza",
-    "description": "Heading on the empty new tab page right after install."
-  },
-  "welcomeText": {
-    "message": "Inizia dai siti che visiti di più, aggiungine altri tu o porta qui le tue scorciatoie da un'altra selezione rapida."
   },
   "starterBrowseSites": {
     "message": "Sfoglia i siti popolari"
@@ -387,7 +380,7 @@
     "message": "Tema"
   },
   "themeBrowser": {
-    "message": "Come il browser"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Chiaro"
@@ -1050,10 +1043,10 @@
     "message": "Cronologia"
   },
   "bookmarksAllow": {
-    "message": "Qui vedi i segnalibri del browser, per aprirli o aggiungerli come scorciatoie. Tabdial li legge solo su questo computer; non vengono mai inviati da nessuna parte."
+    "message": "Qui vedi i segnalibri del browser, per aprirli o aggiungerli come scorciatoie. La casella di ricerca cercherà anche tra questi. Tabdial li legge solo su questo computer; non vengono mai inviati da nessuna parte."
   },
   "historyAllow": {
-    "message": "Qui vedi le pagine visitate questa settimana, per aprirle o aggiungerle come scorciatoie. Anche il Salto rapido cercherà nella cronologia di navigazione. Tabdial la legge solo su questo computer; non viene mai inviata da nessuna parte."
+    "message": "Qui vedi le pagine visitate questa settimana, per aprirle o aggiungerle come scorciatoie. Anche il Salto rapido e la casella di ricerca cercheranno nella cronologia di navigazione. Tabdial la legge solo su questo computer; non viene mai inviata da nessuna parte."
   },
   "allow": {
     "message": "Consenti"
@@ -1772,7 +1765,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Apri ciascun sito senza miniatura in una piccola finestra temporanea e salva un'immagine della sua prima schermata. Funziona solo in questo browser; gli indirizzi e le immagini non lo lasciano mai."
+    "message": "Apri ciascun sito senza miniatura in una piccola finestra temporanea e salva un'immagine della sua prima schermata. Funziona solo in questo browser; non vediamo mai gli indirizzi né le immagini."
   },
   "thumbsProgress": {
     "message": "Catturare le miniature: $1 di $2",
@@ -2115,7 +2108,7 @@
     "message": "Solo anteprima dal vivo — sblocca Pro per salvare in modo permanente."
   },
   "whatsNewTip": {
-    "message": "Nuove schede Living Workspace e briefing IA — la tua selezione rapida classica resta intatta."
+    "message": "Nuove schede Living Workspace e briefing IA — il tuo Speed Dial resta intatto."
   },
   "whatsNewOpen": {
     "message": "Anteprima 30 s"
@@ -2127,7 +2120,7 @@
     "message": "100 crediti IA cloud gratuiti senza account · La tua chiave API gratis per sempre"
   },
   "whatsNewDone": {
-    "message": "Resta sulla vista classica"
+    "message": "Resta su Speed Dial"
   },
   "sortScopeLegend": {
     "message": "Ambito"
@@ -2163,10 +2156,10 @@
     "message": "Vista iniziale"
   },
   "viewWorkspace": {
-    "message": "Spazio di lavoro"
+    "message": "Schede attività"
   },
   "viewClassic": {
-    "message": "Classico"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Spazio di lavoro vivo"
@@ -2178,7 +2171,7 @@
     "message": "Generare una sintesi IA?"
   },
   "briefConsentText": {
-    "message": "Titoli, indirizzi e testo estratto delle pagine di questa scheda vengono inviati per creare la sintesi (10 crediti IA cloud, o gratis con la tua chiave API). Mai archiviati né usati per addestramento."
+    "message": "Il nome di questa scheda e i titoli, gli indirizzi e il testo estratto delle sue pagine vengono inviati a nexuscortex.dev, che li passa al nostro fornitore IA per creare la sintesi (10 crediti IA cloud, o gratis con la tua chiave API). Non conserviamo nulla né lo usiamo per addestrare modelli IA."
   },
   "briefUseByok": {
     "message": "Usa la mia chiave API"
@@ -2292,7 +2285,7 @@
     "message": "Ordina le mie schede aperte in 1 secondo"
   },
   "workspaceGuideClassic": {
-    "message": "Passa alla composizione rapida classica"
+    "message": "Passa a Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2370,7 +2363,7 @@
     "message": "$1 schede messe a riposo · $2 MB liberati"
   },
   "workspaceSwitchedHint": {
-    "message": "Passato a Spazio di lavoro — torna a Classico in qualsiasi momento in alto a destra."
+    "message": "Passato a Schede attività — torna a Speed Dial in qualsiasi momento in alto a destra."
   },
   "buyBriefPack": {
     "message": "+5.000 crediti IA ($$5)"
@@ -2454,7 +2447,7 @@
     "message": "Quota e chiave API"
   },
   "whatsNewActionTry": {
-    "message": "Esplora Living Workspace"
+    "message": "Vedi schede attività"
   },
   "archiveStack": {
     "message": "Completa e archivia"
@@ -2499,7 +2492,7 @@
     "message": "Ordina $1 schede"
   },
   "whatsNewKeepClassic": {
-    "message": "Selezione classica intatta · Cambia quando vuoi"
+    "message": "Speed Dial intatto · Cambia quando vuoi"
   },
   "whatsNewProGift": {
     "message": "✦ Omaggio Pro: 2.000 crediti IA cloud senza scadenza sbloccati (200 sintesi o 2.000 raggruppamenti IA)"
@@ -2511,7 +2504,7 @@
     "message": "✦ 100 crediti IA gratis · BYOK 4 protocolli gratis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Prima in locale · Mai salvato o addestrato"
+    "message": "🔒 Locale · Non salviamo le richieste IA"
   },
   "whatsNewActionOrganize": {
     "message": "Organizza $1 schede (riponile per liberare $2 MB)"
@@ -2535,7 +2528,7 @@
     "message": "Inviare domini e titoli per il raggruppamento IA?"
   },
   "aiClusterConsentBody": {
-    "message": "Per il raggruppamento semantico vengono inviati solo domini, titoli e nomi delle schede esistenti (1 credito IA cloud, o gratis con la tua chiave API). Parametri URL, cookie e testo delle pagine non lasciano mai il browser né vengono archiviati o usati per addestramento."
+    "message": "I domini dei siti, i titoli delle pagine e i nomi delle schede esistenti vengono inviati a nexuscortex.dev, che li passa al nostro fornitore IA per suggerire gruppi (1 credito IA cloud), o direttamente al tuo fornitore IA se hai inserito una chiave API (gratis). Per questo non vengono inviati parametri URL, cookie né testo delle pagine. Non conserviamo nulla né lo usiamo per addestrare modelli IA."
   },
   "aiClusterDone": {
     "message": "L'IA ha organizzato $1 carte attività"
@@ -2631,10 +2624,10 @@
     "message": "Schede aperte, gruppi e chiuse di recente"
   },
   "permCoreTabsDesc": {
-    "message": "Alimenta spazio di lavoro, finestre multiple, istantanee locali e ripristino. Non lascia mai il browser."
+    "message": "Alimenta Spazio di lavoro vivo, riordino multi-finestra, conteggio memoria nella barra degli strumenti, istantanee locali e ripristino finestre. Non vediamo mai le tue schede a meno che tu non usi una funzione IA."
   },
   "tabsAllow": {
-    "message": "Vedi le schede aperte in questo browser e quelle chiuse di recente, per passarci o aggiungerle come scorciatoie. Tabdial le legge solo su questo computer; non vengono inviate da nessuna parte."
+    "message": "Vedi le schede aperte in questo browser e quelle chiuse di recente, per passarci o aggiungerle come scorciatoie. Non le vediamo mai a meno che tu non usi una funzione IA."
   },
   "tabsOff": {
     "message": "Smetti di leggere le schede"
@@ -2643,17 +2636,17 @@
     "message": "Dopo l’autorizzazione, puoi anche salvare e riaprire sessioni di schede qui."
   },
   "permTabsAskNote": {
-    "message": "Il browser ti chiederà ora l’autorizzazione. Tabdial la usa solo per vedere e riordinare le schede aperte e chiuse di recente, solo su questo computer, e non le invia da nessuna parte.",
+    "message": "Il browser ti chiederà ora l’autorizzazione. Tabdial la usa per mostrare, cercare e riordinare le tue schede aperte e chiuse di recente. Non le vediamo mai a meno che tu non usi una funzione IA.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Funzioni facoltative"
   },
   "permBookmarksDesc": {
-    "message": "Elenca e importa le cartelle dei segnalibri dal pannello."
+    "message": "Esplora e cerca segnalibri nel pannello e nella casella di ricerca, o importa una cartella."
   },
   "permHistoryDesc": {
-    "message": "Mostra la cronologia recente nel pannello e la cerca con z."
+    "message": "Cerca nella cronologia dal pannello, dalla casella di ricerca e con Salto rapido (z)."
   },
   "permManagementDesc": {
     "message": "Attiva o disattiva altre estensioni dal pannello."
@@ -2711,5 +2704,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 in questa finestra)"
+  },
+  "welcomePickSites": {
+    "message": "Scegli i siti che apri più spesso"
+  },
+  "welcomeBringTitle": {
+    "message": "Oppure portali con te"
+  },
+  "welcomeLookLabel": {
+    "message": "Aspetto"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Apri schede attività"
   }
 }

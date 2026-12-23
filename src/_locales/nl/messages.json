@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI-tabbladbeheer & Speed Dial"
+    "message": "Tabdial – Visuele Speed Dial voor nieuw tabblad"
   },
   "appDesc": {
-    "message": "Speed dial & tabbladbeheer: groepeer in kaarten, bespaar RAM en maak AI-samenvattingen met bronnen. Gratis BYOK, geen abo."
+    "message": "Speed Dial voor je nieuwe tabblad: je sites in groepen en mappen, dagelijkse back-ups, fotoachtergronden. Open source, geen account."
   },
   "actionTitle": {
     "message": "Deze pagina toevoegen aan Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "Pagina $1"
-  },
-  "welcomeTitle": {
-    "message": "Je favoriete sites, één klik verwijderd"
-  },
-  "welcomeText": {
-    "message": "Begin met de sites die je het vaakst bezoekt, voeg je eigen toe of haal je sites over uit een andere speed dial."
   },
   "starterBrowseSites": {
     "message": "Populaire sites bekijken"
@@ -349,7 +343,7 @@
     "message": "Thema"
   },
   "themeBrowser": {
-    "message": "Zoals de browser"
+    "message": "Browser"
   },
   "themeLight": {
     "message": "Licht"
@@ -982,10 +976,10 @@
     "message": "Geschiedenis"
   },
   "bookmarksAllow": {
-    "message": "Bekijk hier de bladwijzers van je browser om ze te openen of als site toe te voegen. Tabdial leest ze alleen op deze computer; ze worden nergens heen gestuurd."
+    "message": "Bekijk hier de bladwijzers van je browser om ze te openen of als site toe te voegen. Het zoekvak zoekt er dan ook in. Tabdial leest ze alleen op deze computer; ze worden nergens heen gestuurd."
   },
   "historyAllow": {
-    "message": "Bekijk de pagina's die je deze week hebt bezocht om ze te openen of als site toe te voegen. Springen zoekt dan ook in je browsegeschiedenis. Tabdial leest die alleen op deze computer; hij wordt nergens heen gestuurd."
+    "message": "Bekijk de pagina's die je deze week hebt bezocht om ze te openen of als site toe te voegen. Springen en het zoekvak zoeken dan ook in je browsegeschiedenis. Tabdial leest die alleen op deze computer; hij wordt nergens heen gestuurd."
   },
   "allow": {
     "message": "Toestaan"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Open elke site zonder miniatuur in een klein tijdelijk venster en sla een afbeelding van het eerste scherm op. Werkt alleen in deze browser; de adressen en foto's verlaten het nooit."
+    "message": "Open elke site zonder miniatuur in een klein tijdelijk venster en sla een afbeelding van het eerste scherm op. Werkt alleen in deze browser; wij zien de adressen en afbeeldingen nooit."
   },
   "thumbsProgress": {
     "message": "Miniaturen vastleggen: $1 van $2",
@@ -2046,7 +2040,7 @@
     "message": "Alleen live voorbeeld — ontgrendel Pro om blijvend op te slaan."
   },
   "whatsNewTip": {
-    "message": "Nieuwe Living Workspace-takenkaarten & AI-samenvattingen — je klassieke snelkiezer blijft ongewijzigd."
+    "message": "Nieuwe Living Workspace-taakkaarten & AI-samenvattingen — je Speed Dial blijft ongewijzigd."
   },
   "whatsNewOpen": {
     "message": "30s-voorbeeld"
@@ -2058,7 +2052,7 @@
     "message": "100 gratis cloud AI-credits zonder account · Eigen API-sleutel voor altijd gratis"
   },
   "whatsNewDone": {
-    "message": "Op klassiek overzicht blijven"
+    "message": "Op Speed Dial blijven"
   },
   "sortScopeLegend": {
     "message": "Bereik"
@@ -2094,10 +2088,10 @@
     "message": "Startweergave"
   },
   "viewWorkspace": {
-    "message": "Werkruimte"
+    "message": "Taakkaarten"
   },
   "viewClassic": {
-    "message": "Klassiek"
+    "message": "Speed Dial"
   },
   "workspaceTitle": {
     "message": "Levende werkruimte"
@@ -2109,7 +2103,7 @@
     "message": "AI-samenvatting maken?"
   },
   "briefConsentText": {
-    "message": "Titels, adressen en geëxtraheerde tekst van de pagina's in deze kaart worden verzonden voor de samenvatting (10 cloud AI-credits, of gratis met je eigen API-sleutel). Nooit opgeslagen of gebruikt voor training."
+    "message": "De naam van deze kaart en de titels, adressen en geëxtraheerde tekst van de pagina's gaan naar nexuscortex.dev, dat ze doorgeeft aan onze AI-provider om de samenvatting te schrijven (10 cloud AI-credits, of gratis met je eigen API-sleutel). Wij bewaren daar niets van en gebruiken het niet om AI-modellen te trainen."
   },
   "briefUseByok": {
     "message": "Mijn eigen API-sleutel gebruiken"
@@ -2223,7 +2217,7 @@
     "message": "Open tabbladen in 1 seconde ordenen"
   },
   "workspaceGuideClassic": {
-    "message": "Overschakelen naar klassieke snelkiezer"
+    "message": "Overschakelen naar Speed Dial"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "$1 tabbladen opgeborgen · $2 MB vrijgemaakt"
   },
   "workspaceSwitchedHint": {
-    "message": "Overgeschakeld naar Werkruimte — rechtsboven kun je altijd terug naar Klassiek."
+    "message": "Overgeschakeld naar Taakkaarten — rechtsboven kun je altijd terug naar Speed Dial."
   },
   "buyBriefPack": {
     "message": "+5.000 AI-credits ($$5)"
@@ -2385,7 +2379,7 @@
     "message": "Tegoed & API-sleutel"
   },
   "whatsNewActionTry": {
-    "message": "Living Workspace bekijken"
+    "message": "Taakkaarten bekijken"
   },
   "archiveStack": {
     "message": "Voltooien & archiveren"
@@ -2430,7 +2424,7 @@
     "message": "$1 tabbladen ordenen"
   },
   "whatsNewKeepClassic": {
-    "message": "Klassieke snelkiezer ongewijzigd · Altijd wisselen"
+    "message": "Speed Dial ongewijzigd · Altijd wisselen"
   },
   "whatsNewProGift": {
     "message": "✦ Pro-bedankje: 2.000 cloud AI-credits zonder vervaldatum ontgrendeld (200 samenvattingen of 2.000 AI-groeperingen)"
@@ -2442,7 +2436,7 @@
     "message": "✦ 100 gratis AI-credits · 4-protocol BYOK gratis"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Lokaal eerst · Nooit opgeslagen of getraind"
+    "message": "🔒 Lokaal · Wij bewaren geen AI-verzoeken"
   },
   "whatsNewActionOrganize": {
     "message": "$1 tabbladen ordenen (opbergen bespaart $2 MB)"
@@ -2466,7 +2460,7 @@
     "message": "Domeinen en titels verzenden voor AI-groepering?"
   },
   "aiClusterConsentBody": {
-    "message": "Alleen domeinen, paginatitels en bestaande kaartnamen worden verzonden voor semantische groepering (1 cloud AI-credit, of gratis met je eigen API-sleutel). URL-parameters, cookies en paginatekst verlaten je browser nooit."
+    "message": "Sitedomeinen, paginatitels en bestaande kaartnamen gaan naar nexuscortex.dev, dat ze doorgeeft aan onze AI-provider om groepen voor te stellen (1 cloud AI-credit), of rechtstreeks naar je eigen AI-provider als je een API-sleutel hebt ingevoerd (gratis). URL-parameters, cookies en paginatekst worden hiervoor niet verzonden. Wij bewaren daar niets van en gebruiken het niet om AI-modellen te trainen."
   },
   "aiClusterDone": {
     "message": "AI heeft geordend in $1 taakkaarten"
@@ -2562,10 +2556,10 @@
     "message": "Open tabbladen, tabgroepen & recent gesloten"
   },
   "permCoreTabsDesc": {
-    "message": "Voor werkruimte, meerdere vensters, lokale momentopnamen en herstel. Verlaat nooit je browser."
+    "message": "Voor Levende werkruimte, ordenen over meerdere vensters, geheugenteller in de werkbalk, lokale momentopnamen en vensters herstellen. Wij zien je tabbladen nooit, tenzij je een AI-functie gebruikt."
   },
   "tabsAllow": {
-    "message": "Bekijk de tabbladen die in deze browser open zijn en die onlangs zijn gesloten, om ernaar toe te gaan of ze als site toe te voegen. Tabdial leest ze alleen op deze computer; ze worden nergens heen gestuurd."
+    "message": "Bekijk de tabbladen die in deze browser open zijn en die onlangs zijn gesloten, om ernaar toe te gaan of ze als site toe te voegen. Wij zien ze nooit, tenzij je een AI-functie gebruikt."
   },
   "tabsOff": {
     "message": "Stoppen met tabbladen lezen"
@@ -2574,17 +2568,17 @@
     "message": "Na toestemming kun je hier ook tabbladsessies opslaan en heropenen."
   },
   "permTabsAskNote": {
-    "message": "De browser vraagt je zo om toestemming. Tabdial gebruikt die alleen om open en onlangs gesloten tabbladen te zien en te ordenen, alleen op deze computer, en stuurt ze nergens heen.",
+    "message": "De browser vraagt je zo om toestemming. Tabdial gebruikt die om open en onlangs gesloten tabbladen te tonen, te doorzoeken en te ordenen. Wij zien ze nooit, tenzij je een AI-functie gebruikt.",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "Optionele functies"
   },
   "permBookmarksDesc": {
-    "message": "Bladwijzers doorzoeken in het zijpaneel of een map importeren."
+    "message": "Bladwijzers bekijken en doorzoeken in het zijpaneel en het zoekvak, of een map importeren."
   },
   "permHistoryDesc": {
-    "message": "Recente geschiedenis doorzoeken in het zijpaneel en via z in de adresbalk."
+    "message": "Geschiedenis doorzoeken in het zijpaneel, het zoekvak en via Springen (z) in de adresbalk."
   },
   "permManagementDesc": {
     "message": "Geïnstalleerde extensies bekijken en schakelen vanuit het zijpaneel."
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1 ($2 in dit venster)"
+  },
+  "welcomePickSites": {
+    "message": "Kies de sites die je het meest opent"
+  },
+  "welcomeBringTitle": {
+    "message": "Of neem ze mee"
+  },
+  "welcomeLookLabel": {
+    "message": "Stijl"
+  },
+  "popupWorkspaceTitle": {
+    "message": "Living Workspace"
+  },
+  "popupOpenTaskCards": {
+    "message": "Taakkaarten openen"
   }
 }

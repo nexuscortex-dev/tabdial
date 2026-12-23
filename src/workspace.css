@@ -69,6 +69,7 @@ body[data-home-view="classic"] .live-tabs-bar {
 
 .view-switch {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 2px;
   margin-inline: auto 8px;
@@ -89,13 +90,14 @@ body[data-home-view="classic"] .live-tabs-bar {
   font: inherit;
   font-size: 12px;
   font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
   transition: color .18s ease, background .18s ease, box-shadow .18s ease, scale .18s ease;
 }
 .view-switch button[aria-pressed="true"] {
-  color: var(--ws-text);
-  background: var(--ws-glass-strong);
-  box-shadow: 0 4px 14px rgb(0 0 0 / .10), inset 0 1px 0 rgb(255 255 255 / .22);
+  color: light-dark(var(--ws-text), #fff);
+  background: light-dark(#fff, rgb(255 255 255 / .18));
+  box-shadow: 0 2px 8px light-dark(rgb(17 24 39 / .12), rgb(0 0 0 / .35)), inset 0 1px 0 light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .16));
 }
 .view-switch button:active { scale: .96; }
 
@@ -1277,11 +1279,15 @@ body:has(#stack-undo:not([hidden])) #file-access-hint { bottom: 154px; }
   @starting-style { .stack-card { opacity: 1; translate: none; scale: none; } }
 }
 @media (max-width: 680px) {
-  .view-switch { order: -1; margin-inline: 0; }
   .live-tabs-card { align-items: stretch; gap: 10px; }
   .workspace-stacks { gap: 15px; }
   .stack-inner { padding: 15px; }
-  .workspace-dock { border-radius: 20px; }
+  .workspace-dock { gap: 2px; padding: 6px; border-radius: 20px; }
+  .dock-item { width: 34px; height: 34px; border-radius: 12px; }
+}
+/* a phone-wide window: the first six sites, so the two buttons at the end stay inside */
+@media (max-width: 500px) {
+  .dock-item[data-url]:nth-child(n + 7) { display: none; }
 }
 #workspace[hidden], #workspace-dock[hidden], #live-tabs-bar[hidden], #stack-undo[hidden] { display: none !important; }
 

@@ -1,9 +1,9 @@
 {
   "appName": {
-    "message": "Tabdial – AI 分頁管理、快速撥號與新分頁"
+    "message": "Tabdial – 新分頁視覺化快速撥號"
   },
   "appDesc": {
-    "message": "新分頁快速撥號與分頁管理：一鍵收合分頁成任務卡釋放記憶體，整組網頁產出附引用 AI 簡報；自備 Key 永久免費、每日備份、無訂閱。"
+    "message": "新分頁快速撥號：常用網站依分組和資料夾排好，每日自動備份，可換照片背景。開源，免註冊帳號。"
   },
   "actionTitle": {
     "message": "將此頁面新增到 Tabdial"
@@ -37,12 +37,6 @@
   },
   "importedPage": {
     "message": "第 $1 頁"
-  },
-  "welcomeTitle": {
-    "message": "常用網站，一鍵直達"
-  },
-  "welcomeText": {
-    "message": "先從你最常訪問的網站開始，也可以自己新增，或者把其他快速撥號裡的網站搬過來。"
   },
   "starterBrowseSites": {
     "message": "挑選常用網站"
@@ -349,7 +343,7 @@
     "message": "主題"
   },
   "themeBrowser": {
-    "message": "跟隨瀏覽器"
+    "message": "瀏覽器"
   },
   "themeLight": {
     "message": "淺色"
@@ -982,10 +976,10 @@
     "message": "瀏覽記錄"
   },
   "bookmarksAllow": {
-    "message": "在這裡查看瀏覽器的書籤，可以直接開啟，也可以新增為網站。Tabdial 只在這台電腦上讀取書籤，不會發送到任何地方。"
+    "message": "在這裡查看瀏覽器的書籤，可以直接開啟，也可以新增為網站。搜尋框也會同時在書籤中查詢。Tabdial 只在這台電腦上讀取書籤，不會發送到任何地方。"
   },
   "historyAllow": {
-    "message": "在這裡查看本週訪問過的網頁，可以直接開啟，也可以新增為網站。跳轉也會同時在瀏覽記錄中查詢。Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。"
+    "message": "在這裡查看本週訪問過的網頁，可以直接開啟，也可以新增為網站。跳轉和搜尋框也會同時在瀏覽記錄中查詢。Tabdial 只在這台電腦上讀取瀏覽記錄，不會發送到任何地方。"
   },
   "allow": {
     "message": "允許"
@@ -1703,7 +1697,7 @@
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "在小型暫時視窗中逐一開啟缺少縮圖的網站，並儲存其首屏截圖。全程只在此瀏覽器中執行；網址和圖片絕不會離開本機。"
+    "message": "在小型暫時視窗中逐一開啟缺少縮圖的網站，並儲存其首屏截圖。全程只在此瀏覽器中執行；我們永遠看不到網址或圖片。"
   },
   "thumbsProgress": {
     "message": "正在截取縮圖：$1/$2",
@@ -2046,7 +2040,7 @@
     "message": "目前為即時預覽，解鎖 Pro 後永久儲存。"
   },
   "whatsNewTip": {
-    "message": "新增活桌面任務卡與整組網頁 AI 簡報，經典九宮格分毫未改。"
+    "message": "新增活桌面任務卡與整組網頁 AI 簡報，速撥分毫未改。"
   },
   "whatsNewOpen": {
     "message": "30 秒看效果"
@@ -2058,7 +2052,7 @@
     "message": "免登入送 100 雲端 AI 點（10 次簡報或 100 次分組）· 自有 Key 永久免費"
   },
   "whatsNewDone": {
-    "message": "先留在經典撥號盤"
+    "message": "先留在速撥"
   },
   "sortScopeLegend": {
     "message": "整理範圍"
@@ -2094,10 +2088,10 @@
     "message": "主頁視圖"
   },
   "viewWorkspace": {
-    "message": "活桌面"
+    "message": "任務卡"
   },
   "viewClassic": {
-    "message": "經典"
+    "message": "速撥"
   },
   "workspaceTitle": {
     "message": "活任務桌面"
@@ -2109,7 +2103,7 @@
     "message": "產生 AI 簡報？"
   },
   "briefConsentText": {
-    "message": "為產生簡報，會傳送此任務卡網頁的標題、網址與提純正文（雲端消耗 10 點，自有 API Key 永久免費）；不儲存也不用於訓練。"
+    "message": "此任務卡的名稱以及其中網頁的標題、網址與提純正文會傳送到 nexuscortex.dev，再轉交我們的 AI 服務商產生簡報（雲端消耗 10 點，自有 API Key 免費）。我們不儲存這些內容，也不用於訓練 AI 模型。"
   },
   "briefUseByok": {
     "message": "改用自帶 API Key"
@@ -2223,7 +2217,7 @@
     "message": "1 秒整理我目前開啟的分頁"
   },
   "workspaceGuideClassic": {
-    "message": "切換到經典九宮格"
+    "message": "切換到速撥"
   },
   "byokPreset_gemini": {
     "message": "Google Gemini"
@@ -2301,7 +2295,7 @@
     "message": "已收攏休眠 $1 個分頁 · 預計釋放 $2 MB"
   },
   "workspaceSwitchedHint": {
-    "message": "已切到活桌面，右上角可隨時切回經典九宮格。"
+    "message": "已切到任務卡，右上角可隨時切回速撥。"
   },
   "buyBriefPack": {
     "message": "+5,000 AI 點（$$5）"
@@ -2385,7 +2379,7 @@
     "message": "查看額度 / 自帶 Key"
   },
   "whatsNewActionTry": {
-    "message": "切換到活桌面看看"
+    "message": "切換到任務卡看看"
   },
   "archiveStack": {
     "message": "完成並封存"
@@ -2430,7 +2424,7 @@
     "message": "一鍵整理 $1 個分頁"
   },
   "whatsNewKeepClassic": {
-    "message": "經典九宮格分毫未改 · 右上角隨時切回"
+    "message": "速撥分毫未改 · 右上角隨時切回"
   },
   "whatsNewProGift": {
     "message": "✦ Pro 老用戶專屬禮遇：已解鎖 2,000 永不過期雲端 AI 點（200 次簡報或 2,000 次分組）"
@@ -2442,7 +2436,7 @@
     "message": "✦ 送 100 AI 點 · 4 協定自有 Key 免費"
   },
   "whatsNewTrust3": {
-    "message": "🔒 本機優先 · 不存內文不訓練"
+    "message": "🔒 本機優先 · AI 請求內容我們不儲存"
   },
   "whatsNewActionOrganize": {
     "message": "1 秒整理目前 $1 個分頁（收合可釋放 $2 MB）"
@@ -2466,7 +2460,7 @@
     "message": "傳送分頁網域與標題進行 AI 歸類？"
   },
   "aiClusterConsentBody": {
-    "message": "僅傳送網站網域、標題與現有卡片名稱進行語意分組（雲端消耗 1 點，自有 API Key 永久免費）；絕不傳送網址路徑參數、Cookie 或網頁正文，不儲存也不用於訓練。"
+    "message": "網站網域、頁面標題與現有卡片名稱會傳送到 nexuscortex.dev，再轉交我們的 AI 服務商建議分組（雲端消耗 1 點）；若你填寫了 API Key，則直接傳送到你自己的 AI 服務商（免費）。此操作不會傳送網址參數、Cookie 或網頁正文。我們不儲存這些內容，也不用於訓練 AI 模型。"
   },
   "aiClusterDone": {
     "message": "AI 已歸類為 $1 張任務卡"
@@ -2562,10 +2556,10 @@
     "message": "開啟的分頁、分頁群組與最近關閉"
   },
   "permCoreTabsDesc": {
-    "message": "用於活桌面整理、多視窗切換、工具列記憶體估算、本機自動快照與整窗還原，絕不上傳瀏覽紀錄。"
+    "message": "驅動活任務桌面、多視窗整理、工具列記憶體統計、本機快照與視窗還原。除非你使用 AI 功能，否則我們永遠看不到你的分頁。"
   },
   "tabsAllow": {
-    "message": "在這裡查看瀏覽器中開啟和最近關閉的分頁，可以切換過去或新增為網站。Tabdial 只在這台電腦上讀取，不會傳送到任何地方。"
+    "message": "在這裡查看瀏覽器中開啟和最近關閉的分頁，可以切換過去或新增為網站。除非你使用 AI 功能，否則我們永遠看不到它們。"
   },
   "tabsOff": {
     "message": "停止讀取分頁"
@@ -2574,17 +2568,17 @@
     "message": "授權後，也可在這裡一鍵儲存與重開分頁工作階段。"
   },
   "permTabsAskNote": {
-    "message": "接下來瀏覽器會請你授權。Tabdial 只用它查看和整理開啟及最近關閉的分頁，只在這台電腦上處理，不會傳送到任何地方。",
+    "message": "接下來瀏覽器會請你授權。Tabdial 用它來顯示、搜尋和整理開啟及最近關閉的分頁。除非你使用 AI 功能，否則我們永遠看不到它們。",
     "description": "Shown under the Living Workspace intro before the browser's permission prompt for reading tabs."
   },
   "permGroupOptional": {
     "message": "可選功能（按需開啟）"
   },
   "permBookmarksDesc": {
-    "message": "在側欄瀏覽與搜尋書籤，或依資料夾匯入。"
+    "message": "在側欄與搜尋框瀏覽與搜尋書籤，或依資料夾匯入。"
   },
   "permHistoryDesc": {
-    "message": "在側欄與網址列 z 跳轉中搜尋瀏覽紀錄。"
+    "message": "在側欄、搜尋框與網址列跳轉 (z) 中搜尋瀏覽紀錄。"
   },
   "permManagementDesc": {
     "message": "在側欄檢視並快速開關已安裝的擴充功能。"
@@ -2642,5 +2636,20 @@
   },
   "columnsHere": {
     "message": "$1（目前視窗 $2）"
+  },
+  "welcomePickSites": {
+    "message": "選幾個常用的網站"
+  },
+  "welcomeBringTitle": {
+    "message": "或者直接匯入"
+  },
+  "welcomeLookLabel": {
+    "message": "外觀"
+  },
+  "popupWorkspaceTitle": {
+    "message": "活桌面"
+  },
+  "popupOpenTaskCards": {
+    "message": "開啟任務卡"
   }
 }
