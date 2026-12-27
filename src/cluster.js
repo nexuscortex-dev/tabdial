@@ -4,6 +4,9 @@ import { resolveByokConfig, runByokMessages } from './brief.js';
 
 export const CLUSTER_ENDPOINT = 'https://nexuscortex.dev/api/tabdial/cluster';
 export const CLUSTER_CONSENT_KEY = 'tabdialClusterConsent';
+// 2: the dialog also names tab-group names, which grouping the tab strip sends. An older consent still covers task cards.
+export const CLUSTER_CONSENT_VERSION = 2;
+export const coversTabGroups = (consent) => consent?.v >= CLUSTER_CONSENT_VERSION;
 export const AUTO_CLUSTER_KEY = 'tabdialAutoCluster';
 
 const MAX_TABS = 80;
@@ -54,6 +57,16 @@ function jsonCandidate(raw) {
   const end = text.lastIndexOf('}');
   return start >= 0 && end > start ? text.slice(start, end + 1) : text;
 }
+
+// {"groups":[]}: there is nothing to group, which is an answer like any other.
+const saysNoGroups = (rawText) => {
+  try {
+    const { groups } = JSON.parse(jsonCandidate(rawText));
+    return Array.isArray(groups) && !groups.length;
+  } catch {
+    return false;
+  }
+};
 
 export function parseClusterResponse(rawText, validIndices) {
   let parsed;
@@ -316,7 +329,7 @@ export async function requestSmartCluster({
     const messages = buildClusterMessages({ tabs: sanitized, existingCards: cards, lang });
     const { text } = await runByokMessages(direct, messages, { signal, fetchImpl, maxTokens: 1600, temperature: 0.2 });
     const groups = parseClusterResponse(text, validIndices);
-    if (!groups.length) throw new Error('AI grouping returned no usable groups.');
+    if (!groups.length && !saysNoGroups(text)) throw new Error('AI grouping returned no usable groups.');
     return { groups, provider: 'byok', remaining: null, tier: null, period: null, packAvailable: null };
   }
 

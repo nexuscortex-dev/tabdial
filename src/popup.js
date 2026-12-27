@@ -1,10 +1,13 @@
 import { load, shortTitle, targetGroup } from './store.js';
 import { readOnly } from './team.js';
 import { dialsOf, sameUrl } from './merge.js';
-import { t, uiLanguage, direction } from './i18n.js';
-import { loadStacks, detectFileSchemeAccess } from './stacks.js';
+import { t, uiLanguage, direction, plural } from './i18n.js';
+import { loadStacks, detectFileSchemeAccess, normalTabs } from './stacks.js';
+import { resolveByokConfig } from './brief.js';
 import { summarizePopupWorkspace, launchWorkspaceIntent, markOrganizeAfterGrant, takeOrganizeAfterGrant } from './popup-workspace.js';
-import { hasCoreTabs, requestCoreTabs } from './permissions-center.js';
+import { hasCoreTabs, hasTabGroups, requestCoreTabs } from './permissions-center.js';
+import { aiLimitText } from './pay.js';
+import { AI_GROUP_SENT_KEY, AUTO_TAB_GROUPS_KEY, MAX_AI_GROUP_WINDOWS, TAB_GROUP_UNDO_TTL_MS, aiGroupWindowIds, aiStopKey } from './tab-groups.js';
 
 // Toolbar button: a small form for the page's title, group, folder and thumbnail. The service worker does the adding
 // (background.js), then this popup says so for a moment before closing. On a page a dial can't point to, it says so
@@ -123,18 +126,93 @@ const show = (sel, on = true) => { $(sel).hidden = !on; };
 async function initWorkspaceCard() {
   const fileAccessProbe = detectFileSchemeAccess().catch(() => ({ allowed: false, isFirefox: false }));
   const hasTabs = Boolean(chrome.tabs?.query) && await hasCoreTabs();
-  const [allTabs, { stacks }] = hasTabs
-    ? await Promise.all([chrome.tabs.query({}).catch(() => []), loadStacks().catch(() => ({ stacks: [] }))])
-    : [[], { stacks: [] }];
+  let hasGroupsPerm = hasTabs && await hasTabGroups();
+  const [allTabs, { stacks }, stored, tabGroups] = hasTabs
+    ? await Promise.all([
+      chrome.tabs.query({}).catch(() => []),
+      loadStacks().catch(() => ({ stacks: [] })),
+      chrome.storage.local.get([AUTO_TAB_GROUPS_KEY, 'tabdialBriefByok']).catch(() => ({})),
+      Promise.resolve().then(() => chrome.tabGroups.query({})).catch(() => []),
+    ])
+    : [[], { stacks: [] }, {}, []];
   const fileAccess = await fileAccessProbe;
   const windowTabs = !hasTabs ? [] : Number.isInteger(tab?.windowId)
     ? allTabs.filter((item) => item.windowId === tab.windowId)
     : await chrome.tabs.query({ currentWindow: true }).catch(() => []);
   const summary = summarizePopupWorkspace({ hasTabs, windowTabs, allTabs, stacks, allowFile: fileAccess.allowed === true });
-  const { mode, count, mb, allCount, allMb, windowCount, hasOtherWindows } = summary;
-  const showScope = mode === 'ready' && hasOtherWindows;
-  let activeScope = summary.defaultScope;
+  const { count, mb, allCount, allMb, windowCount, hasOtherWindows } = summary;
+  // Inside a private window nothing is saved or sent, so only grouping by hand is offered (its tabs aren't counted).
+  const incognito = tab?.incognito === true;
+  const mode = incognito && hasTabs ? 'ready' : summary.mode;
+  const showScope = mode === 'ready' && hasOtherWindows && !incognito;
+  let activeScope = incognito ? 'window' : summary.defaultScope;
+  let autoGroupOn = stored?.[AUTO_TAB_GROUPS_KEY] === true;
+  // AI grouping of all windows costs a cloud credit per window it sends; none with the user's own key.
+  const countCredits = async (tabs, groups) => {
+    if (resolveByokConfig(stored?.tabdialBriefByok)) return 0;
+    const sent = (await chrome.storage.session?.get?.(AI_GROUP_SENT_KEY).catch(() => ({})))?.[AI_GROUP_SENT_KEY];
+    return Math.min(MAX_AI_GROUP_WINDOWS,
+      aiGroupWindowIds(normalTabs(tabs), { existingGroups: Object.fromEntries(groups.map((group) => [group.id, group])), sent }).length);
+  };
+  let aiCredits = hasTabs ? await countCredits(allTabs, tabGroups) : 0;
+  // Grouping and undo change what is loose.
+  const recount = async () => {
+    aiCredits = await countCredits(await chrome.tabs.query({}).catch(() => []), await Promise.resolve().then(() => chrome.tabGroups.query({})).catch(() => []));
+  };
+  let undoTimer = 0;
+  let noticeTimer = 0;
+  let liveUndo = null; // the undo on offer, until it lapses
+  let bannerGen = 0;
+  let autoSwitchBusy = false;
   const allMeta = t('popupAllWindowsMeta', String(allCount), String(windowCount));
+  const stopBannerTimers = () => {
+    clearInterval(undoTimer);
+    clearTimeout(noticeTimer);
+    undoTimer = 0;
+    noticeTimer = 0;
+  };
+  window.addEventListener('pagehide', stopBannerTimers);
+  const renderUndoBanner = (record) => {
+    bannerGen++;
+    stopBannerTimers();
+    const banner = $('#ws-undo-banner');
+    const text = $('#ws-undo-text');
+    const undoBtn = $('#ws-undo-btn');
+    const groupBtn = $('#ws-group-tabs');
+    liveUndo = record;
+    if (!record) {
+      banner.hidden = true;
+      if (mode === 'ready' && groupBtn) groupBtn.textContent = t('groupOpenTabsAction');
+      return;
+    }
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((record.at + TAB_GROUP_UNDO_TTL_MS - Date.now()) / 1000));
+      if (left <= 0) {
+        liveUndo = null;
+        stopBannerTimers();
+        banner.hidden = true;
+        if (mode === 'ready' && groupBtn) groupBtn.textContent = t('groupOpenTabsAction');
+        return;
+      }
+      text.textContent = plural(record.groupCount || 1, 'tabGroupsDoneShort');
+      undoBtn.textContent = t('tabGroupsUndoShort', String(left));
+      undoBtn.hidden = false;
+      banner.hidden = false;
+      if (mode === 'ready' && groupBtn) groupBtn.textContent = t('regroupOpenTabsAction');
+    };
+    tick();
+    undoTimer = setInterval(tick, 500);
+  };
+  const showNoticeBanner = (message, ms = 3000) => {
+    bannerGen++;
+    stopBannerTimers();
+    const banner = $('#ws-undo-banner');
+    $('#ws-undo-text').textContent = message;
+    $('#ws-undo-btn').hidden = true;
+    banner.hidden = false;
+    if (mode === 'ready') $('#ws-group-tabs').textContent = t('groupOpenTabsAction');
+    noticeTimer = setTimeout(() => { banner.hidden = true; }, ms);
+  };
   const renderScope = () => {
     const all = activeScope === 'all';
     $('#ws-scope-window').setAttribute('aria-pressed', String(!all));
@@ -143,11 +221,17 @@ async function initWorkspaceCard() {
     $('#ws-badge').textContent = all ? t('popupWorkspaceMeta', String(allCount), `~${allMb}`) : t('popupWorkspaceMeta', String(count), `~${mb}`);
     if (all) $('#ws-badge').title = allMeta;
     else $('#ws-badge').removeAttribute('title');
+    showNote(all && aiCredits ? plural(aiCredits, 'aiGroupCredits') : '');
+  };
+  const showNote = (message) => {
+    $('#ws-note').textContent = message;
+    show('#ws-note', Boolean(message));
   };
   $('#ws-title').textContent = t('popupWorkspaceTitle');
   if (mode === 'ready') {
-    $('#ws-organize-reclaim').textContent = t('organizeAndReclaim');
-    $('#ws-organize').textContent = t('organizeOnly');
+    $('#ws-group-tabs').textContent = t('groupOpenTabsAction');
+    $('#ws-group-ai').textContent = `✦ ${t('aiGroupTabsShort')}`;
+    $('#ws-organize-reclaim').textContent = t('popupTuckCards');
     $('#ws-brief').textContent = `✦ ${t('popupAiBrief')}`;
     if (showScope) {
       $('#ws-scope').setAttribute('aria-label', t('organizeScopeLabel'));
@@ -164,14 +248,159 @@ async function initWorkspaceCard() {
     $('#ws-setup').textContent = t('workspaceGuideAction');
     $('#ws-open').textContent = t('popupOpenTaskCards');
   }
-  show('#ws-badge', mode === 'ready');
+  const windowId = Number.isInteger(tab?.windowId) ? tab.windowId : null;
+  if (hasTabs) {
+    $('#ws-auto-label').textContent = t('autoGroupNewTabs');
+    $('#ws-auto-sub').textContent = t('autoGroupNewTabsSub');
+    $('#ws-auto-switch').setAttribute('aria-checked', String(autoGroupOn));
+    $('#ws-auto-switch').addEventListener('click', async () => {
+      if (autoSwitchBusy) return;
+      autoSwitchBusy = true;
+      $('#ws-auto-switch').disabled = true;
+      try {
+        const next = !autoGroupOn;
+        if (next && !hasGroupsPerm) {
+          const asked = requestCoreTabs(); // synchronous inside click
+          markOrganizeAfterGrant(windowId, Date.now(), chrome.storage, { action: 'enable_auto_tab_groups' });
+          const granted = await asked.catch(() => false);
+          if (!granted) {
+            await takeOrganizeAfterGrant();
+            return;
+          }
+          hasGroupsPerm = await hasTabGroups();
+          if (!hasGroupsPerm) {
+            await takeOrganizeAfterGrant();
+            return;
+          }
+          const reclaimed = await takeOrganizeAfterGrant();
+          if (reclaimed !== null) {
+            autoGroupOn = true;
+            await chrome.storage.local.set({ [AUTO_TAB_GROUPS_KEY]: true }).catch(() => {});
+          } else {
+            const latest = await chrome.storage.local.get(AUTO_TAB_GROUPS_KEY).catch(() => ({}));
+            autoGroupOn = latest?.[AUTO_TAB_GROUPS_KEY] === true;
+          }
+          $('#ws-auto-switch').setAttribute('aria-checked', String(autoGroupOn));
+          return;
+        }
+        autoGroupOn = next;
+        $('#ws-auto-switch').setAttribute('aria-checked', String(autoGroupOn));
+        await chrome.storage.local.set({ [AUTO_TAB_GROUPS_KEY]: autoGroupOn }).catch(() => {});
+      } finally {
+        autoSwitchBusy = false;
+        $('#ws-auto-switch').disabled = false;
+      }
+    });
+    const initGen = bannerGen;
+    chrome.runtime.sendMessage({ readTabGroupUndo: true, incognito }).then((reply) => {
+      if (bannerGen === initGen && reply?.undo) renderUndoBanner(reply.undo);
+    }).catch(() => {});
+  }
+  show('#ws-badge', mode === 'ready' && !incognito);
   show('#ws-sub', mode !== 'ready');
-  show('#ws-organize-reclaim', mode === 'ready');
-  show('#ws-sub-actions', mode === 'ready');
+  show('#ws-undo-banner', false);
+  show('#ws-group-row', mode === 'ready');
+  show('#ws-group-ai', !incognito);
+  show('#ws-organize-reclaim', mode === 'ready' && !incognito);
+  show('#ws-sub-actions', mode === 'ready' && !incognito);
+  show('#ws-auto-row', hasTabs);
   show('#ws-scope', showScope);
   show('#ws-setup', mode === 'setup');
   show('#ws-open', mode === 'empty');
-  const windowId = Number.isInteger(tab?.windowId) ? tab.windowId : null;
+  const setActionButtonsDisabled = (disabled) => {
+    for (const button of wsCard.querySelectorAll('button')) {
+      if (button.id === 'ws-auto-switch' || button.id === 'ws-undo-btn') continue;
+      button.disabled = disabled;
+    }
+    if (!disabled && mode === 'ready') renderScope();
+  };
+  const runGroupAction = async (groupMode) => {
+    if (!hasGroupsPerm) {
+      const grantAction = groupMode === 'ai' ? 'ai_group_tabs' : 'group_tabs';
+      const asked = requestCoreTabs(); // first: synchronous inside click before any await
+      markOrganizeAfterGrant(windowId, Date.now(), chrome.storage, { action: grantAction, allWindows: activeScope === 'all' });
+      setActionButtonsDisabled(true);
+      const granted = await asked.catch(() => false);
+      if (!granted) {
+        await takeOrganizeAfterGrant();
+        setActionButtonsDisabled(false);
+        return;
+      }
+      hasGroupsPerm = await hasTabGroups();
+      if (!hasGroupsPerm) {
+        await takeOrganizeAfterGrant();
+        setActionButtonsDisabled(false);
+        return;
+      }
+      const reclaimed = await takeOrganizeAfterGrant();
+      if (reclaimed === null) {
+        // Background permissions.onAdded already claimed the mark and ran the action; just refresh undo status.
+        setActionButtonsDisabled(false);
+        const gen = bannerGen;
+        chrome.runtime.sendMessage({ readTabGroupUndo: true, incognito }).then((reply) => {
+          if (bannerGen === gen && reply?.undo) renderUndoBanner(reply.undo);
+        }).catch(() => {});
+        return;
+      }
+    }
+    setActionButtonsDisabled(true);
+    let res = null;
+    try {
+      res = await chrome.runtime.sendMessage({
+        groupOpenTabs: {
+          windowId, // with all windows it only says which one goes first
+          allWindows: activeScope === 'all',
+          mode: groupMode,
+        },
+      });
+    } catch {}
+    // Only a missing consent goes on in the new tab page, which asks for it. Out of credits stays here: that page would
+    // just send the same AI request again.
+    if (groupMode === 'ai' && res?.code === 'needs_consent' && !res.partialApplied) {
+      try {
+        await launchWorkspaceIntent('ai_group_tabs', { windowId, allWindows: activeScope === 'all' });
+        window.close();
+        return;
+      } catch {
+        setActionButtonsDisabled(false);
+        return;
+      }
+    }
+    await recount();
+    setActionButtonsDisabled(false);
+    if (groupMode === 'ai') showNote(res?.ok && res.leftWindows ? plural(res.leftWindows, res.ownKey ? 'aiGroupWindowsLeftOwnKey' : 'aiGroupWindowsLeft') : '');
+    const outOfCredits = res?.code === 'limit_reached' || res?.code === 'free_pool_exhausted';
+    const stop = aiStopKey(res);
+    const why = groupMode === 'ai' && res?.code !== 'tabs_busy' ? 'aiClusterFailed' : 'tabGroupsFailed';
+    const failure = stop ? plural(res.leftWindows, stop) : (outOfCredits && aiLimitText(res)) || t(why);
+    if (res?.changed && (res.ok || res.partialApplied)) { // some windows may be done even when a later one failed
+      if (res.undoAt) renderUndoBanner({ at: res.undoAt, groupCount: res.groupCount, tabCount: res.tabCount });
+      else {
+        renderUndoBanner(null);
+        showNoticeBanner(plural(res.groupCount, 'tabGroupsDoneShort'), 6000);
+      }
+      if (!res.ok) showNote(failure);
+    } else if (res?.ok) say(t('tabGroupsNoChange'));
+    else say(failure, outOfCredits ? 8000 : undefined); // out of credits is a sentence or two: time to read it
+  };
+  // A message never takes the place of an undo still on offer: it goes under the buttons then.
+  const say = (message, ms) => {
+    if (!liveUndo) return showNoticeBanner(message, ms);
+    renderUndoBanner(liveUndo);
+    showNote(message);
+  };
+  $('#ws-group-tabs').addEventListener('click', () => { runGroupAction('local'); });
+  $('#ws-group-ai').addEventListener('click', () => { runGroupAction('ai'); });
+  $('#ws-undo-btn').addEventListener('click', async () => {
+    const undoBtn = $('#ws-undo-btn');
+    undoBtn.disabled = true;
+    const res = await chrome.runtime.sendMessage({ undoTabGroups: true, incognito }).catch(() => null);
+    undoBtn.disabled = false;
+    await recount();
+    if (mode === 'ready') renderScope();
+    renderUndoBanner(null);
+    if (!res?.restored) showNoticeBanner(t('tabGroupsUndoFailed'), 6000);
+  });
   const wire = (sel, action, scoped = true) => $(sel).addEventListener('click', async () => {
     const buttons = wsCard.querySelectorAll('button');
     for (const button of buttons) button.disabled = true; // one click, one launch
@@ -185,7 +414,6 @@ async function initWorkspaceCard() {
     window.close();
   });
   wire('#ws-organize-reclaim', 'organize_reclaim');
-  wire('#ws-organize', 'organize');
   wire('#ws-brief', 'brief');
   $('#ws-setup').addEventListener('click', () => {
     const asked = requestCoreTabs(); // first: within the click, before any await

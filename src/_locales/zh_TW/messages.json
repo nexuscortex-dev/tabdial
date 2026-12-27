@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "搜尋書籤和瀏覽記錄"
   },
+  "drawerSearchTabs": {
+    "message": "搜尋開啟與關閉過的分頁"
+  },
   "notes": {
     "message": "筆記"
   },
@@ -2337,7 +2340,7 @@
     "message": "這些頁面已開啟，但正文仍在載入或位於受保護的內嵌區域，暫未讀取到正文（本次未扣 AI 點數）。"
   },
   "briefInsufficientCredits": {
-    "message": "目前剩餘 $1 點（產生簡報需 $2 點，仍可用於 $1 次 AI 分組）。"
+    "message": "目前剩餘 $1 點。產生簡報需 $2 點，AI 分頁分組仍可使用。"
   },
   "briefOpenAndRead": {
     "message": "開啟頁面並讀取正文"
@@ -2460,13 +2463,16 @@
     "message": "傳送分頁網域與標題進行 AI 歸類？"
   },
   "aiClusterConsentBody": {
-    "message": "網站網域、頁面標題與現有卡片名稱會傳送到 nexuscortex.dev，再轉交我們的 AI 服務商建議分組（雲端消耗 1 點）；若你填寫了 API Key，則直接傳送到你自己的 AI 服務商（免費）。此操作不會傳送網址參數、Cookie 或網頁正文。我們不儲存這些內容，也不用於訓練 AI 模型。"
+    "message": "網站網域、頁面標題與現有卡片或分頁群組名稱會傳送到 nexuscortex.dev，再轉交我們的 AI 服務商建議分組（雲端扣點：歸類成任務卡每次 1 點，分頁群組每個視窗 1 點）；若你填寫了 API Key，則直接傳送到你自己的 AI 服務商（免費）。此操作不會傳送網址參數、Cookie 或網頁正文。我們不儲存這些內容，也不用於訓練 AI 模型。"
   },
   "aiClusterDone": {
     "message": "AI 已歸類為 $1 張任務卡"
   },
   "aiClusterFailed": {
     "message": "AI 歸類暫時無法使用，請稍後再試。"
+  },
+  "aiClusterNothing": {
+    "message": "AI 沒找到可以歸類的分頁。"
   },
   "aiClusterContinue": {
     "message": "繼續"
@@ -2541,7 +2547,7 @@
     "message": "整理範圍"
   },
   "organizeThisWindow": {
-    "message": "整理此視窗"
+    "message": "收回進卡"
   },
   "aiClusterOptions": {
     "message": "AI 分類選項"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "鋪滿卡片"
+  },
+  "groupOpenTabsAction": {
+    "message": "分成分頁群組"
+  },
+  "regroupOpenTabsAction": {
+    "message": "重新分成分頁群組"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI 群組"
+  },
+  "popupTuckCards": {
+    "message": "收回進任務卡"
+  },
+  "autoGroupNewTabs": {
+    "message": "新開分頁自動歸組"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "本機規則 · 不關分頁"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ 已歸為 $1 個分頁群組"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ 已歸為 $1 個分頁群組"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 個分頁"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 個分頁"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 個分頁群組"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 個分頁群組"
+  },
+  "tabGroupsUndoShort": {
+    "message": "復原 ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "已將 $1歸為 $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "目前無需新建分頁群組"
+  },
+  "tabGroupsFailed": {
+    "message": "分頁分組沒有成功，請再試一次。"
+  },
+  "tabGroupsUndoFailed": {
+    "message": "復原分組沒有成功。"
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI：最多 $1 點（每個視窗 1 點）"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI：最多 $1 點（每個視窗 1 點）"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "還有 $1 個視窗沒有傳送：AI 分組每分鐘最多 8 個視窗。"
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "還有 $1 個視窗沒有傳送：AI 分組每分鐘最多 8 個視窗。"
+  },
+  "aiFreePoolFull": {
+    "message": "今天所有使用者共用的免費 AI 點數已用完。請明天再試、解鎖 Tabdial Pro，或在設定中加入自己的 API Key。"
+  },
+  "aiOutFreePack": {
+    "message": "AI 點數用完了。請加購 5,000 AI 點、解鎖 Tabdial Pro，或在設定中加入自己的 API Key。"
+  },
+  "aiOutFree": {
+    "message": "AI 點數用完了。請解鎖 Tabdial Pro，或在設定中加入自己的 API Key。"
+  },
+  "aiOutProPack": {
+    "message": "AI 點數用完了。請加購 5,000 AI 點，或在設定中加入自己的 API Key。"
+  },
+  "aiOutPro": {
+    "message": "AI 點數用完了。請在設定中加入自己的 API Key。"
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "還有 $1 個視窗沒有傳送：一次最多 8 個視窗，再按一次繼續。"
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "還有 $1 個視窗沒有傳送：一次最多 8 個視窗，再按一次繼續。"
+  },
+  "aiGroupLeftRate_one": {
+    "message": "還有 $1 個視窗沒有分組：請求太頻繁，請等一分鐘再試。"
+  },
+  "aiGroupLeftRate_other": {
+    "message": "還有 $1 個視窗沒有分組：請求太頻繁，請等一分鐘再試。"
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "還有 $1 個視窗沒有分組：AI 點數用完了。"
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "還有 $1 個視窗沒有分組：AI 點數用完了。"
+  },
+  "aiGroupTabStripAction": {
+    "message": "用 AI 分組未進命名群組的分頁"
+  },
+  "groupWindowShort": {
+    "message": "分組"
+  },
+  "groupAllWindowsShort": {
+    "message": "全部視窗分組 ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "全部收回 ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "未命名分頁群組"
   }
 }

@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Søk i bokmerker og historikk"
   },
+  "drawerSearchTabs": {
+    "message": "Søk i åpne og lukkede faner"
+  },
   "notes": {
     "message": "Notater"
   },
@@ -2337,7 +2340,7 @@
     "message": "Disse sidene er åpne, men hovedteksten laster fortsatt eller ligger i en beskyttet ramme (ingen poeng brukt)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI-poeng igjen (sammendrag krever $2; du kan fortsatt kjøre $1 AI-grupperinger)."
+    "message": "AI-poeng igjen: $1. Et sammendrag krever $2; AI-gruppering av faner virker fortsatt."
   },
   "briefOpenAndRead": {
     "message": "Åpne sider og les"
@@ -2460,13 +2463,16 @@
     "message": "Sende domener og titler for AI-gruppering?"
   },
   "aiClusterConsentBody": {
-    "message": "Nettstedsdomener, sidetitler og eksisterende kortnavn sendes til nexuscortex.dev, som sender dem videre til AI-leverandøren vår for å foreslå grupper (1 sky-AI-poeng), eller direkte til din egen AI-leverandør hvis du har lagt inn en API-nøkkel (gratis). URL-parametere, informasjonskapsler og sidetekst sendes ikke til dette. Vi lagrer ingenting av det og bruker det ikke til å trene AI-modeller."
+    "message": "Domener, sidetitler og navn på eksisterende kort eller fanegrupper sendes til nexuscortex.dev og vår AI-leverandør (sky-AI-poeng: 1 per gang for oppgavekort, 1 per vindu for fanegrupper), eller rett til din egen leverandør med API-nøkkel (gratis). URL-parametere, informasjonskapsler og sidetekst sendes ikke. Ingenting lagres eller brukes til trening."
   },
   "aiClusterDone": {
     "message": "AI organiserte i $1 oppgavekort"
   },
   "aiClusterFailed": {
     "message": "AI-gruppering er midlertidig utilgjengelig. Prøv igjen senere."
+  },
+  "aiClusterNothing": {
+    "message": "AI fant ingenting å gruppere."
   },
   "aiClusterContinue": {
     "message": "Fortsett"
@@ -2478,7 +2484,7 @@
     "message": "Gjør åpne faner om til oppgavekort og KI-oppsummeringer"
   },
   "popupAiBrief": {
-    "message": "KI-oppsummering"
+    "message": "KI-resymé"
   },
   "organizeAllWindows": {
     "message": "Alle vinduer ($1)"
@@ -2541,7 +2547,7 @@
     "message": "Omfang for rydding"
   },
   "organizeThisWindow": {
-    "message": "Rydd vindu"
+    "message": "Til kort"
   },
   "aiClusterOptions": {
     "message": "AI-grupperingsvalg"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Fyll kort"
+  },
+  "groupOpenTabsAction": {
+    "message": "Grupper faner"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Grupper på nytt"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Til kort"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-grupper nye"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokalt · holder dem åpne"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 gruppe"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 grupper"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 fane"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 faner"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 gruppe"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 grupper"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Angre ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 i $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Ingen nye grupper"
+  },
+  "tabGroupsFailed": {
+    "message": "Fanene kunne ikke grupperes. Prøv igjen."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Grupperingen kunne ikke angres."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: opptil $1 poeng (1 per vindu)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: opptil $1 poeng (1 per vindu)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 vindu til ble ikke sendt: AI grupperer 8 vinduer i minuttet."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 vinduer til ble ikke sendt: AI grupperer 8 vinduer i minuttet."
+  },
+  "aiFreePoolFull": {
+    "message": "Dagens gratis AI-poeng for alle brukere er brukt opp. Prøv igjen i morgen, lås opp Tabdial Pro, eller legg til din egen API-nøkkel i Innstillinger."
+  },
+  "aiOutFreePack": {
+    "message": "AI-poengene er brukt opp. Kjøp en pakke med +5 000 poeng, lås opp Tabdial Pro, eller legg til din egen API-nøkkel i Innstillinger."
+  },
+  "aiOutFree": {
+    "message": "AI-poengene er brukt opp. Lås opp Tabdial Pro, eller legg til din egen API-nøkkel i Innstillinger."
+  },
+  "aiOutProPack": {
+    "message": "AI-poengene er brukt opp. Kjøp en pakke med +5 000 poeng, eller legg til din egen API-nøkkel i Innstillinger."
+  },
+  "aiOutPro": {
+    "message": "AI-poengene er brukt opp. Legg til din egen API-nøkkel i Innstillinger."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 vindu til ble ikke sendt: høyst 8 vinduer om gangen. Klikk igjen for å fortsette."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 vinduer til ble ikke sendt: høyst 8 vinduer om gangen. Klikk igjen for å fortsette."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 vindu ble ikke gruppert: for mange forespørsler. Vent et minutt og prøv igjen."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 vinduer ble ikke gruppert: for mange forespørsler. Vent et minutt og prøv igjen."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 vindu ble ikke gruppert: AI-poengene er brukt opp."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 vinduer ble ikke gruppert: AI-poengene er brukt opp."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: grupper faner utenfor navngitte grupper"
+  },
+  "groupWindowShort": {
+    "message": "Grupper"
+  },
+  "groupAllWindowsShort": {
+    "message": "Alle ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kort ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Fanegruppe uten tittel"
   }
 }

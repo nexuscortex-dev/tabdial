@@ -1014,6 +1014,9 @@
   "drawerSearch": {
     "message": "Caută în marcaje și istoric"
   },
+  "drawerSearchTabs": {
+    "message": "Caută în filele deschise și închise"
+  },
   "notes": {
     "message": "Notițe"
   },
@@ -1458,13 +1461,13 @@
     "message": "Dacă ai un singur grup, Tabdial sugerează în schimb grupuri noi pentru teme obișnuite."
   },
   "sortPreviewReview": {
-    "message": "Acesta este ceea ce sugerează Sort. Deblocați pentru a aplica sugestii ca acestea cu un singur clic."
+    "message": "Acesta este ceea ce sugerează Sort. Deblochează pentru a aplica sugestii ca acestea cu un singur clic."
   },
   "sortPreviewUsed": {
-    "message": "Previzualizările gratuite pentru această săptămână sunt epuizate. Deblocați pentru a sorta oricând doriți."
+    "message": "Previzualizările gratuite pentru această săptămână sunt epuizate. Deblochează pentru a sorta oricând dorești."
   },
   "sortReviewCategories": {
-    "message": "Aceste site-uri par să se potrivească acestor noi grupuri. Debifați pe orice doriți să lăsați aici."
+    "message": "Aceste site-uri par să se potrivească acestor noi grupuri. Debifează-le pe cele pe care vrei să le lași aici."
   },
   "sortNothingCategories": {
     "message": "Nicio sugestie: niciunul dintre aceste site-uri nu se încadrează în mod clar într-unul dintre grupurile de categorii."
@@ -1720,11 +1723,11 @@
     "message": "Elimină de pe pagina principală"
   },
   "thumbsCapture": {
-    "message": "Capturați miniaturile lipsă",
+    "message": "Capturează miniaturile lipsă",
     "description": "Button and dialog title for batch capture of missing webpage thumbnails."
   },
   "thumbsHint": {
-    "message": "Deschideți fiecare site fără o miniatură într-o fereastră temporară mică și salvați o imagine a primului său ecran. Rulează numai în acest browser; nu vedem niciodată adresele sau imaginile."
+    "message": "Deschide fiecare site fără o miniatură într-o fereastră temporară mică și salvează o imagine a primului său ecran. Rulează numai în acest browser; nu vedem niciodată adresele sau imaginile."
   },
   "thumbsProgress": {
     "message": "Capturarea miniaturilor: $1 de $2",
@@ -2364,7 +2367,7 @@
     "message": "Aceste pagini sunt deschise, dar textul principal încă se încarcă sau este într-un cadru protejat (fără credite consumate)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 credite AI rămase (sintezele necesită $2; poți rula încă $1 grupări AI)."
+    "message": "Credite AI rămase: $1. O sinteză necesită $2; gruparea filelor cu AI funcționează în continuare."
   },
   "briefOpenAndRead": {
     "message": "Deschide paginile și citește"
@@ -2487,13 +2490,16 @@
     "message": "Trimiți domeniile și titlurile pentru gruparea AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Domeniile site-urilor, titlurile paginilor și numele cardurilor existente merg la nexuscortex.dev, care le trimite furnizorului nostru AI pentru a sugera grupuri (1 credit AI cloud), sau direct către propriul tău furnizor AI dacă ai introdus o cheie API (gratuit). Parametrii URL, cookie-urile și textul paginilor nu sunt trimise pentru asta. Nu păstrăm nimic din toate acestea și nu le folosim pentru antrenarea modelelor AI."
+    "message": "Domeniile, titlurile paginilor și numele cardurilor sau grupurilor de file existente merg la nexuscortex.dev și la furnizorul nostru AI (credite AI cloud: 1 per rulare pentru cardurile de sarcini, 1 per fereastră pentru grupurile de file), sau direct la furnizorul tău dacă ai introdus o cheie API (gratuit). Parametrii URL, cookie-urile și textul paginilor nu sunt trimise. Nu păstrăm nimic și nu antrenăm modele."
   },
   "aiClusterDone": {
     "message": "AI a organizat în $1 carduri de sarcini"
   },
   "aiClusterFailed": {
     "message": "Gruparea AI este temporar indisponibilă. Încearcă din nou."
+  },
+  "aiClusterNothing": {
+    "message": "AI nu a găsit nimic de clasificat."
   },
   "aiClusterContinue": {
     "message": "Continuă"
@@ -2568,7 +2574,7 @@
     "message": "Domeniu de organizare"
   },
   "organizeThisWindow": {
-    "message": "Organizează fereastra"
+    "message": "În carduri"
   },
   "aiClusterOptions": {
     "message": "Opțiuni de grupare AI"
@@ -2656,13 +2662,13 @@
     "message": "Firefox blochează deschiderea directă a fișierelor locale — calea a fost copiată."
   },
   "columnsFit_one": {
-    "message": "În această fereastră încape doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+    "message": "În această fereastră încape doar $1 pe rând. Lărgește fereastra pentru mai multe."
   },
   "columnsFit_other": {
-    "message": "În această fereastră încap doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+    "message": "În această fereastră încap doar $1 pe rând. Lărgește fereastra pentru mai multe."
   },
   "columnsFit_few": {
-    "message": "În această fereastră încap doar $1 pe rând. Lărgiți fereastra pentru mai multe."
+    "message": "În această fereastră încap doar $1 pe rând. Lărgește fereastra pentru mai multe."
   },
   "columnsHere": {
     "message": "$1 ($2 în această fereastră)"
@@ -2690,5 +2696,140 @@
   },
   "imageFitCover": {
     "message": "Umple"
+  },
+  "groupOpenTabsAction": {
+    "message": "Grupează file"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Regrupează"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "În carduri"
+  },
+  "autoGroupNewTabs": {
+    "message": "Autogrupează file noi"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Local · rămân deschise"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 grup"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 de grupuri"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ $1 grupuri"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 filă"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 de file"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1 file"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 grup"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 de grupuri"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1 grupuri"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Anulează ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 în $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Nu sunt necesare grupuri noi"
+  },
+  "tabGroupsFailed": {
+    "message": "Filele nu au putut fi grupate. Încearcă din nou."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Gruparea nu a putut fi anulată."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: cel mult $1 credit (1 pe fereastră)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: cel mult $1 de credite (1 pe fereastră)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ AI: cel mult $1 credite (1 pe fereastră)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Ferestre netrimise: $1. AI grupează 8 ferestre pe minut."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Ferestre netrimise: $1. AI grupează 8 ferestre pe minut."
+  },
+  "aiFreePoolFull": {
+    "message": "Creditele AI gratuite de astăzi pentru toți utilizatorii s-au epuizat. Încearcă din nou mâine, deblochează Tabdial Pro sau adaugă cheia ta API în Setări."
+  },
+  "aiOutFreePack": {
+    "message": "Creditele AI s-au epuizat. Cumpără un pachet de +5.000 de credite, deblochează Tabdial Pro sau adaugă cheia ta API în Setări."
+  },
+  "aiOutFree": {
+    "message": "Creditele AI s-au epuizat. Deblochează Tabdial Pro sau adaugă cheia ta API în Setări."
+  },
+  "aiOutProPack": {
+    "message": "Creditele AI s-au epuizat. Cumpără un pachet de +5.000 de credite sau adaugă cheia ta API în Setări."
+  },
+  "aiOutPro": {
+    "message": "Creditele AI s-au epuizat. Adaugă cheia ta API în Setări."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Ferestre netrimise: $1. Cel mult 8 ferestre odată. Dă clic din nou pentru a continua."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "Ferestre netrimise: $1. Cel mult 8 ferestre odată. Dă clic din nou pentru a continua."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Ferestre netrimise: $1. Cel mult 8 ferestre odată. Dă clic din nou pentru a continua."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "Ferestre negrupate: $1. Prea multe solicitări. Așteaptă un minut și încearcă din nou."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "Ferestre negrupate: $1. Prea multe solicitări. Așteaptă un minut și încearcă din nou."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "Ferestre negrupate: $1. Prea multe solicitări. Așteaptă un minut și încearcă din nou."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "Ferestre negrupate: $1. Creditele AI s-au epuizat."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "Ferestre negrupate: $1. Creditele AI s-au epuizat."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "Ferestre negrupate: $1. Creditele AI s-au epuizat."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "Ferestre netrimise: $1. AI grupează 8 ferestre pe minut."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: grupează filele din afara grupurilor cu nume"
+  },
+  "groupWindowShort": {
+    "message": "Grupează"
+  },
+  "groupAllWindowsShort": {
+    "message": "Toate ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Carduri ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Grup de file fără titlu"
   }
 }

@@ -8,6 +8,56 @@ export function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
 }
 
+// One holder of `name` at a time, across every page of the extension and its background. A page that hangs while holding
+// it must not stop the others for good: when it hasn't come free in LOCK_WAIT, `missed` runs instead, without it.
+export const LOCK_WAIT = 10_000;
+export async function locked(name, work, missed = work) {
+  if (!globalThis.navigator?.locks) return work();
+  const give = new AbortController();
+  const timer = setTimeout(() => give.abort(), LOCK_WAIT);
+  const run = () => { clearTimeout(timer); return work(); };
+  try {
+    // Firefox gives private windows locks of their own: there the background takes the shared one for the page.
+    return await (globalThis.chrome?.extension?.inIncognitoContext ? heldByBackground(name, give, run)
+      : navigator.locks.request(name, { signal: give.signal }, run));
+  } catch (err) {
+    if (!give.signal.aborted) throw err;
+    return missed();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Read again when a read held up past LOCK_WAIT: another page may have given up on the lock and written meanwhile.
+// Stop after three reads so a persistently slow read cannot loop forever.
+export async function readAgain(read) {
+  for (let i = 0; ; i++) {
+    const since = Date.now();
+    const got = await read();
+    if (Date.now() - since <= LOCK_WAIT || i === 2) return got;
+  }
+}
+
+// `work` while the background holds `name` for this page: from its word that it does until the port closes, as it also
+// does when the page is closed. A background that can't be reached counts as a wait given up.
+function heldByBackground(name, give, work) {
+  const port = chrome.runtime.connect({ name: `lock:${name}` });
+  return new Promise((resolve, reject) => {
+    let got = false;
+    give.signal.addEventListener('abort', () => { port.disconnect(); reject(give.signal.reason); });
+    port.onDisconnect.addListener(() => { if (!got) give.abort(); });
+    port.onMessage.addListener(() => { got = true; resolve(Promise.resolve().then(work).finally(() => port.disconnect())); });
+  });
+}
+
+// The background's end of that port (background.js).
+export function holdLockFor(port) {
+  if (!port.name.startsWith('lock:')) return;
+  let open = true;
+  const closed = new Promise((resolve) => port.onDisconnect.addListener(() => { open = false; resolve(); }));
+  navigator.locks.request(port.name.slice(5), () => { if (open) port.postMessage('held'); return closed; });
+}
+
 // The address to store, or '' if it isn't one. With a scheme, it's taken as typed; without one, it gets https:// and
 // must name a real-looking host (a dot, localhost or a port), so a stray word or a typo like "githubcom" is refused.
 export function normalizeUrl(raw) {
@@ -74,8 +124,12 @@ export function fillImages(groups, from) {
   const byUrl = new Map(dials.filter((d) => d.image).map((d) => [d.url, d.image]));
   const icons = new Map(dials.filter((d) => d.icon).map((d) => [d.url, d.icon]));
   for (const d of groups.flatMap(dialsOf)) {
-    d.image ||= byId.get(d.id) || byUrl.get(d.url) || '';
-    if (!d.icon && icons.has(d.url)) d.icon = icons.get(d.url);
+    if (!d.image) {
+      const img = byId.get(d.id) || byUrl.get(d.url) || '';
+      if (img) { d.image = img; delete d.pic; }
+      else d.image = '';
+    }
+    if (!d.icon && icons.has(d.url)) { d.icon = icons.get(d.url); delete d.ico; }
   }
 }
 
@@ -97,8 +151,8 @@ export const countDials = (state) => state?.groups.reduce((n, g) => n + dialsOf(
 const cloneItems = (items) => (items || []).map((d) => (Array.isArray(d.dials) ? { ...d, dials: cloneItems(d.dials) } : { ...d }));
 const cloneGroups = (groups) => (groups || []).map((g) => ({ ...g, dials: cloneItems(g.dials) }));
 const copyMedia = (to, from) => {
-  if (!to.image && from?.image) to.image = from.image;
-  if (!to.icon && from?.icon) to.icon = from.icon;
+  if (!to.image && from?.image) { to.image = from.image; delete to.pic; }
+  if (!to.icon && from?.icon) { to.icon = from.icon; delete to.ico; }
   if (!to.image && !to.pic && from?.pic) to.pic = from.pic; // a picture's name only while the picture itself is missing
   if (!to.icon && !to.ico && from?.ico) to.ico = from.ico;
 };
@@ -186,16 +240,32 @@ ${item.title || ''}` : String(item.name || ''),
 
 const siblingsOf = (index, node) => (node.parentId ? index.entries.get(node.parentId)?.childIds || [] : index.rootIds);
 
-// Whether this item changed places among the brothers and sisters that are in both lists. Insertions and deletions
-// around it don't count; swapping it with another one does.
+// Which of the brothers and sisters two lists share were moved: those outside the longest run that kept its order.
+// Of runs equally long, the one holding the earliest of `before` stays, so every computer picks the same ones.
+function movedBetween(before, after) {
+  const at = new Map(after.map((id, i) => [id, i]));
+  const ids = before.filter((id) => at.has(id));
+  const run = ids.map(() => 1); // how long the longest run starting at each is
+  for (let i = ids.length - 2; i >= 0; i--) {
+    for (let j = i + 1; j < ids.length; j++) if (at.get(ids[j]) > at.get(ids[i])) run[i] = Math.max(run[i], run[j] + 1);
+  }
+  let need = Math.max(0, ...run);
+  let last = -1;
+  return new Set(ids.filter((id, i) => {
+    if (run[i] !== need || at.get(id) < last) return true;
+    need--;
+    last = at.get(id);
+    return false;
+  }));
+}
+
+// Whether this item was itself moved among its brothers and sisters. Insertions and deletions around it don't count,
+// and neither does another item moved past it.
+const movedLists = new WeakMap(); // by one side's list: it is compared with a single base list
 function reordered(base, side, baseIndex, sideIndex) {
-  const before = siblingsOf(baseIndex, base);
   const after = siblingsOf(sideIndex, side);
-  const both = before.filter((id) => after.includes(id));
-  if (both.length < 2) return false;
-  const pos = (list) => new Map(list.map((id, i) => [id, i]));
-  const [b, s] = [pos(before), pos(after)];
-  return both.some((other) => other !== base.id && (b.get(base.id) < b.get(other)) !== (s.get(side.id) < s.get(other)));
+  if (!movedLists.has(after)) movedLists.set(after, movedBetween(siblingsOf(baseIndex, base), after));
+  return movedLists.get(after).has(side.id);
 }
 
 const modified = (base, side, baseIndex, sideIndex) => base.content !== side.content || base.parentId !== side.parentId
@@ -219,9 +289,8 @@ function touchedContainers(baseIndex, sideIndex) {
   return touched;
 }
 
-// Merge the order of one list of children. When nobody reordered what was already there, this computer's order stays
-// and what only the other side has goes after it, as the union merge has always ordered it. If one side reordered,
-// that side's order is taken; if both did, this computer wins.
+// Merge the order of one list of children. If only this computer reordered what was already there, its order is taken;
+// else the other side's, which is what is stored already, so two computers merging the same two changes agree.
 function mergeOrder(baseIds, mineIds, theirsIds, finalIds) {
   const wanted = new Set(finalIds);
   const project = (ids) => (ids || []).filter((id) => wanted.has(id));
@@ -231,11 +300,15 @@ function mergeOrder(baseIds, mineIds, theirsIds, finalIds) {
     const common = (a || []).filter((id) => (b || []).includes(id));
     return JSON.stringify((a || []).filter((id) => common.includes(id))) !== JSON.stringify((b || []).filter((id) => common.includes(id)));
   };
-  const mineMoved = relative(baseIds, mineIds);
-  const theirsMoved = relative(baseIds, theirsIds);
-  const [first, second] = mineMoved !== theirsMoved ? (mineMoved ? [mine, theirs] : [theirs, mine]) : [mine, theirs];
+  const mineFirst = relative(baseIds, mineIds) && !relative(baseIds, theirsIds);
+  const [first, second] = mineFirst ? [mine, theirs] : [theirs, mine];
   const out = first.filter((id, i) => first.indexOf(id) === i);
-  for (const id of second) if (!out.includes(id)) out.push(id);
+  // What only the second list has goes before the next one both have, so a new folder or a dragged site stays in place.
+  second.forEach((id, i) => {
+    if (out.includes(id)) return;
+    const next = second.slice(i + 1).find((x) => first.includes(x));
+    out.splice(next ? out.indexOf(next) : out.length, 0, id);
+  });
   for (const id of finalIds) if (!out.includes(id)) out.push(id);
   return out;
 }
@@ -261,8 +334,9 @@ function adoptBaseGroupIds(groups, baseGroups) {
 }
 
 // Merge two versions of a personal or team list against the version both started from. Everything is matched by id;
-// the shape of the inputs is the groups' local shape, not the string lists sync stores.
-export function mergeGroupLists(baseGroups, mineGroups, theirsGroups) {
+// the shape of the inputs is the groups' local shape, not the string lists sync stores. When `media` is given,
+// mergeDialMedia runs before deduplication so a duplicate URL never hides one side's picture change.
+export function mergeGroupLists(baseGroups, mineGroups, theirsGroups, media = null) {
   mineGroups ||= [];
   theirsGroups ||= [];
   if (!baseGroups?.length) return unionGroups(mineGroups, theirsGroups);
@@ -395,6 +469,59 @@ export function mergeGroupLists(baseGroups, mineGroups, theirsGroups) {
   };
 
   const out = groupOrder.map(materialize);
+  if (media) mergeDialMedia(out, baseGroups, mineGroups, theirsGroups, media);
   out.forEach((g) => dedupeGroup(g, mineIds));
   return out;
+}
+
+// One value changed against the version both sides started from: the side that changed it wins, and this computer if both did.
+export const pickChanged = (base, mine, theirs) => (mine === base ? theirs : mine);
+
+// Returned when a local picture is absent from the hash map built before an await, so it counts as changed here.
+export const LOCAL_CHANGED = Symbol('local-changed');
+
+// mergeGroupLists keeps this computer's pictures because browser sync carries none. Sync codes, teams and WebDAV do
+// carry them (by picture name for sync codes and teams, or the raw value for WebDAV). Merge image and icon across
+// `base`, `mine` and `theirs` matched by id: one side's change (or removal) wins, both changed keeps this computer's,
+// and when the two sides disagree on a dial's URL its icon follows the side that owns the merged URL.
+export function mergeDialMedia(merged, base, mine, theirs, { named = true, refOf } = {}) {
+  const index = (groups) => new Map((groups || []).flatMap(dialsOf).map((d) => [d.id, d]));
+  const [b, m, t] = [base, mine, theirs].map(index);
+  const valueOf = (dial, key, field, isMine) => (named
+    ? (isMine && refOf ? refOf(dial, key, field) : (dial[key] || ''))
+    : (dial[field] || ''));
+
+  for (const d of (merged || []).flatMap(dialsOf)) {
+    const [bd, md, td] = [b.get(d.id), m.get(d.id), t.get(d.id)];
+    if (!md || !td) continue;
+    if (named && !bd) continue;
+    const diffUrl = urlKey(md.url) !== urlKey(td.url);
+    const followTheirs = diffUrl && urlKey(d.url) === urlKey(td.url);
+
+    for (const [name, field] of [['pic', 'image'], ['ico', 'icon']]) {
+      const [own, other] = [valueOf(md, name, field, true), valueOf(td, name, field, false)];
+      let chosen;
+      if (field === 'icon' && diffUrl) chosen = followTheirs ? other : own;
+      else if (own === other) chosen = own;
+      else if (!bd) chosen = own || other;
+      else chosen = pickChanged(valueOf(bd, name, field, false), own, other);
+
+      if (named) {
+        const localVal = chosen === own ? (field === 'icon' ? md.icon : md.image) : '';
+        if (localVal) {
+          d[field] = localVal;
+          delete d[name];
+        } else {
+          if (name === 'pic') d.image = ''; else delete d[field];
+          if (chosen && chosen !== LOCAL_CHANGED) d[name] = chosen; else delete d[name];
+        }
+      } else {
+        if (chosen) d[field] = chosen;
+        else if (name === 'pic') d.image = '';
+        else delete d[field];
+        if (d[field]) delete d[name];
+      }
+    }
+  }
+  return merged;
 }

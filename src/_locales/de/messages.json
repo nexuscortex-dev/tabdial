@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "Lesezeichen und Verlauf durchsuchen"
   },
+  "drawerSearchTabs": {
+    "message": "Offene und geschlossene Tabs durchsuchen"
+  },
   "notes": {
     "message": "Notizen"
   },
@@ -2405,7 +2408,7 @@
     "message": "Diese Seiten sind offen, aber der Haupttext lädt noch oder liegt in einem geschützten Frame (keine Punkte verbraucht)."
   },
   "briefInsufficientCredits": {
-    "message": "Noch $1 KI-Punkte übrig (Berichte benötigen $2; $1 KI-Gruppierungen sind weiter möglich)."
+    "message": "Verbleibende KI-Punkte: $1. Ein Bericht benötigt $2; die KI-Gruppierung von Tabs geht weiterhin."
   },
   "briefOpenAndRead": {
     "message": "Seiten öffnen & lesen"
@@ -2528,13 +2531,16 @@
     "message": "Domains und Titel für die KI-Gruppierung senden?"
   },
   "aiClusterConsentBody": {
-    "message": "Websitedomains, Seitentitel und vorhandene Kartennamen gehen an nexuscortex.dev und von dort an unseren KI-Anbieter, um Gruppen vorzuschlagen (1 Cloud-KI-Punkt), oder direkt an Ihren eigenen KI-Anbieter, falls Sie einen API-Schlüssel eingegeben haben (kostenlos). URL-Parameter, Cookies und Seitentext werden dafür nicht gesendet. Wir speichern nichts davon und nutzen es nicht zum Trainieren von KI-Modellen."
+    "message": "Websitedomains, Seitentitel und vorhandene Karten- oder Tabgruppennamen gehen an nexuscortex.dev und von dort an unseren KI-Anbieter, um Gruppen vorzuschlagen (Cloud-KI-Punkte: 1 pro Durchlauf für Aufgabenkarten, 1 pro Fenster für Tabgruppen), oder direkt an Ihren eigenen KI-Anbieter, falls Sie einen API-Schlüssel eingegeben haben (kostenlos). URL-Parameter, Cookies und Seitentext werden dafür nicht gesendet. Wir speichern nichts davon und nutzen es nicht zum Trainieren von KI-Modellen."
   },
   "aiClusterDone": {
     "message": "KI hat in $1 Aufgabenkarten sortiert"
   },
   "aiClusterFailed": {
     "message": "KI-Gruppierung ist vorübergehend nicht verfügbar. Bitte später erneut versuchen."
+  },
+  "aiClusterNothing": {
+    "message": "Die KI hat nichts zum Sortieren gefunden."
   },
   "aiClusterContinue": {
     "message": "Fortfahren"
@@ -2609,7 +2615,7 @@
     "message": "Ordnungsbereich"
   },
   "organizeThisWindow": {
-    "message": "Fenster ordnen"
+    "message": "Als Karten"
   },
   "aiClusterOptions": {
     "message": "KI-Gruppierungsoptionen"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "Füllen"
+  },
+  "groupOpenTabsAction": {
+    "message": "Tabs gruppieren"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Neu gruppieren"
+  },
+  "aiGroupTabsShort": {
+    "message": "KI"
+  },
+  "popupTuckCards": {
+    "message": "Als Karten"
+  },
+  "autoGroupNewTabs": {
+    "message": "Neue Tabs gruppieren"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokal · Tabs bleiben offen"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 Tabgruppe"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 Tabgruppen"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 Tab"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 Tabs"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 Gruppe"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 Gruppen"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Zurück ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 in $2 sortiert"
+  },
+  "tabGroupsNoChange": {
+    "message": "Keine neuen Gruppen nötig"
+  },
+  "tabGroupsFailed": {
+    "message": "Die Tabs konnten nicht gruppiert werden. Bitte versuchen Sie es erneut."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Die Gruppierung konnte nicht rückgängig gemacht werden."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ KI: bis zu $1 Punkt (1 pro Fenster)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ KI: bis zu $1 Punkte (1 pro Fenster)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 weiteres Fenster wurde nicht gesendet: Die KI gruppiert 8 Fenster pro Minute."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 weitere Fenster wurden nicht gesendet: Die KI gruppiert 8 Fenster pro Minute."
+  },
+  "aiFreePoolFull": {
+    "message": "Die heutigen kostenlosen KI-Punkte für alle Nutzer sind aufgebraucht. Versuchen Sie es morgen wieder, schalten Sie Tabdial Pro frei oder tragen Sie in den Einstellungen Ihren eigenen API-Schlüssel ein."
+  },
+  "aiOutFreePack": {
+    "message": "Die KI-Punkte sind aufgebraucht. Kaufen Sie ein Paket mit +5.000 Punkten, schalten Sie Tabdial Pro frei oder tragen Sie in den Einstellungen Ihren eigenen API-Schlüssel ein."
+  },
+  "aiOutFree": {
+    "message": "Die KI-Punkte sind aufgebraucht. Schalten Sie Tabdial Pro frei oder tragen Sie in den Einstellungen Ihren eigenen API-Schlüssel ein."
+  },
+  "aiOutProPack": {
+    "message": "Die KI-Punkte sind aufgebraucht. Kaufen Sie ein Paket mit +5.000 Punkten oder tragen Sie in den Einstellungen Ihren eigenen API-Schlüssel ein."
+  },
+  "aiOutPro": {
+    "message": "Die KI-Punkte sind aufgebraucht. Tragen Sie in den Einstellungen Ihren eigenen API-Schlüssel ein."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 weiteres Fenster wurde nicht gesendet: höchstens 8 Fenster auf einmal. Zum Fortfahren erneut klicken."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 weitere Fenster wurden nicht gesendet: höchstens 8 Fenster auf einmal. Zum Fortfahren erneut klicken."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 Fenster wurde nicht gruppiert: zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es erneut."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 Fenster wurden nicht gruppiert: zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es erneut."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 Fenster wurde nicht gruppiert: Die KI-Punkte sind aufgebraucht."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 Fenster wurden nicht gruppiert: Die KI-Punkte sind aufgebraucht."
+  },
+  "aiGroupTabStripAction": {
+    "message": "KI: Tabs ohne benannte Gruppe ordnen"
+  },
+  "groupWindowShort": {
+    "message": "Gruppen"
+  },
+  "groupAllWindowsShort": {
+    "message": "Alle ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Karten ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Tabgruppe ohne Titel"
   }
 }

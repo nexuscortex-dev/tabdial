@@ -163,7 +163,7 @@
     "message": "$1 موقع"
   },
   "nDials_two": {
-    "message": "$1 موقعان"
+    "message": "موقعان ($1)"
   },
   "nDials_few": {
     "message": "$1 مواقع"
@@ -178,7 +178,7 @@
     "message": "$1 مجموعة"
   },
   "nGroups_two": {
-    "message": "$1 مجموعتان"
+    "message": "مجموعتان ($1)"
   },
   "nGroups_few": {
     "message": "$1 مجموعات"
@@ -193,7 +193,7 @@
     "message": "$1 موقع"
   },
   "nSites_two": {
-    "message": "$1 موقعان"
+    "message": "موقعان ($1)"
   },
   "nSites_few": {
     "message": "$1 مواقع"
@@ -208,7 +208,7 @@
     "message": "$1 صورة مصغّرة"
   },
   "nThumbnails_two": {
-    "message": "$1 صورتان مصغّرتان"
+    "message": "صورتان مصغّرتان ($1)"
   },
   "nThumbnails_few": {
     "message": "$1 صور مصغّرة"
@@ -883,7 +883,7 @@
     "message": "$1 مجموعة فريق"
   },
   "nTeamGroups_two": {
-    "message": "$1 مجموعتا فريق"
+    "message": "مجموعتا فريق ($1)"
   },
   "nTeamGroups_few": {
     "message": "$1 مجموعات فريق"
@@ -1044,6 +1044,9 @@
   "drawerSearch": {
     "message": "البحث في الإشارات المرجعية والسجل"
   },
+  "drawerSearchTabs": {
+    "message": "البحث في علامات التبويب المفتوحة والمغلقة"
+  },
   "notes": {
     "message": "الملاحظات"
   },
@@ -1186,7 +1189,7 @@
     "message": "$1 مهمة"
   },
   "nTodos_two": {
-    "message": "$1 مهمتان"
+    "message": "مهمتان ($1)"
   },
   "nTodos_few": {
     "message": "$1 مهام"
@@ -1216,7 +1219,7 @@
     "message": "$1 ملاحظة"
   },
   "nNotes_two": {
-    "message": "$1 ملاحظتان"
+    "message": "ملاحظتان ($1)"
   },
   "nNotes_few": {
     "message": "$1 ملاحظات"
@@ -1252,7 +1255,7 @@
     "message": "$1 عنصر"
   },
   "nItems_two": {
-    "message": "$1 عنصران"
+    "message": "عنصران ($1)"
   },
   "nItems_few": {
     "message": "$1 عناصر"
@@ -2418,7 +2421,7 @@
     "message": "هذه الصفحات مفتوحة لكن النص الرئيسي لا يزال قيد التحميل أو داخل إطار محمي (لم تُخصم نقاط)."
   },
   "briefInsufficientCredits": {
-    "message": "متبقي $1 نقطة AI (الملخص يحتاج $2؛ لا يزال بإمكانك تشغيل $1 تجميعات ذكية)."
+    "message": "نقاط الذكاء الاصطناعي المتبقية: $1. يحتاج الملخص إلى $2، وما زال تجميع التبويبات بالذكاء الاصطناعي يعمل."
   },
   "briefOpenAndRead": {
     "message": "فتح الصفحات وقراءة النص"
@@ -2541,13 +2544,16 @@
     "message": "إرسال نطاقات وعناوين التبويبات للتصنيف بالذكاء الاصطناعي؟"
   },
   "aiClusterConsentBody": {
-    "message": "تُرسَل نطاقات المواقع وعناوين الصفحات وأسماء البطاقات الحالية إلى nexuscortex.dev، الذي يمرّرها إلى مزوّد الذكاء الاصطناعي لدينا لاقتراح مجموعات (نقطة ذكاء اصطناعي سحابية واحدة)، أو مباشرةً إلى مزوّد الذكاء الاصطناعي الخاص بك إذا أدخلت مفتاح API (مجانًا). لا تُرسَل معاملات الروابط أو ملفات الارتباط أو نص الصفحات لهذا الغرض. لا نحتفظ بأي شيء من ذلك ولا نستخدمه لتدريب نماذج الذكاء الاصطناعي."
+    "message": "تُرسل نطاقات المواقع وعناوين الصفحات وأسماء البطاقات أو مجموعات التبويبات الحالية إلى nexuscortex.dev ثم إلى مزوّد الذكاء الاصطناعي لدينا (نقاط الذكاء الاصطناعي السحابي: نقطة لكل عملية ترتيب في بطاقات المهام، ونقطة لكل نافذة عند تجميع التبويبات)، أو مباشرةً إلى مزوّدك عند إدخال مفتاح API (مجانًا). لا تُرسل معاملات الروابط أو ملفات تعريف الارتباط أو نص الصفحات. لا نحتفظ بأي منها ولا نستخدمها لتدريب النماذج."
   },
   "aiClusterDone": {
     "message": "رتّب الذكاء الاصطناعي $1 بطاقات مهام"
   },
   "aiClusterFailed": {
     "message": "التصنيف بالذكاء الاصطناعي غير متاح مؤقتًا. يرجى المحاولة لاحقًا."
+  },
+  "aiClusterNothing": {
+    "message": "لم يجد الذكاء الاصطناعي ما يمكن تصنيفه."
   },
   "aiClusterContinue": {
     "message": "متابعة"
@@ -2622,7 +2628,7 @@
     "message": "نطاق التنظيم"
   },
   "organizeThisWindow": {
-    "message": "تنظيم النافذة"
+    "message": "إلى البطاقات"
   },
   "aiClusterOptions": {
     "message": "خيارات التجميع بالذكاء الاصطناعي"
@@ -2750,5 +2756,188 @@
   },
   "imageFitCover": {
     "message": "ملء البطاقة"
+  },
+  "groupOpenTabsAction": {
+    "message": "تجميع التبويبات"
+  },
+  "regroupOpenTabsAction": {
+    "message": "إعادة التجميع"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "إلى البطاقات"
+  },
+  "autoGroupNewTabs": {
+    "message": "تجميع الجديد تلقائيًا"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "محليًا · تبقى مفتوحة"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 مجموعة"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 مجموعة"
+  },
+  "tabGroupsDoneShort_two": {
+    "message": "✓ مجموعتان ($1)"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ $1 مجموعات"
+  },
+  "tabGroupsDoneShort_many": {
+    "message": "✓ $1 مجموعة"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 تبويب"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 تبويب"
+  },
+  "tabGroupsTabs_two": {
+    "message": "تبويبين ($1)"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1 تبويبات"
+  },
+  "tabGroupsTabs_many": {
+    "message": "$1 تبويبًا"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 مجموعة"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 مجموعة"
+  },
+  "tabGroupsInto_two": {
+    "message": "مجموعتين ($1)"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1 مجموعات"
+  },
+  "tabGroupsInto_many": {
+    "message": "$1 مجموعة"
+  },
+  "tabGroupsUndoShort": {
+    "message": "تراجع ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "تم تجميع $1 في $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "لا حاجة لمجموعات جديدة"
+  },
+  "tabGroupsFailed": {
+    "message": "تعذّر تجميع التبويبات. حاول مرة أخرى."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "تعذّر التراجع عن التجميع."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: حتى $1 نقطة (نقطة لكل نافذة)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: حتى $1 نقطة (نقطة لكل نافذة)"
+  },
+  "aiGroupCredits_two": {
+    "message": "✦ AI: حتى نقطتين ($1) (نقطة لكل نافذة)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ AI: حتى $1 نقاط (نقطة لكل نافذة)"
+  },
+  "aiGroupCredits_many": {
+    "message": "✦ AI: حتى $1 نقطة (نقطة لكل نافذة)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "لم تُرسَل نافذة أخرى ($1): يستقبل التجميع بالذكاء الاصطناعي 8 نوافذ في الدقيقة."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "لم تُرسَل $1 نافذة أخرى: يستقبل التجميع بالذكاء الاصطناعي 8 نوافذ في الدقيقة."
+  },
+  "aiFreePoolFull": {
+    "message": "نفدت اليوم نقاط الذكاء الاصطناعي المجانية المخصّصة لجميع المستخدمين. أعد المحاولة غدًا، أو افتح Tabdial Pro، أو أضف مفتاح API الخاص بك في الإعدادات."
+  },
+  "aiOutFreePack": {
+    "message": "نفدت نقاط الذكاء الاصطناعي. اشترِ حزمة +5,000 نقطة، أو افتح Tabdial Pro، أو أضف مفتاح API الخاص بك في الإعدادات."
+  },
+  "aiOutFree": {
+    "message": "نفدت نقاط الذكاء الاصطناعي. افتح Tabdial Pro أو أضف مفتاح API الخاص بك في الإعدادات."
+  },
+  "aiOutProPack": {
+    "message": "نفدت نقاط الذكاء الاصطناعي. اشترِ حزمة +5,000 نقطة أو أضف مفتاح API الخاص بك في الإعدادات."
+  },
+  "aiOutPro": {
+    "message": "نفدت نقاط الذكاء الاصطناعي. أضف مفتاح API الخاص بك في الإعدادات."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "لم تُرسَل نافذة أخرى ($1): 8 نوافذ كحدّ أقصى في المرة الواحدة. انقر مرة أخرى للمتابعة."
+  },
+  "aiGroupWindowsLeftOwnKey_two": {
+    "message": "لم تُرسَل نافذتان أخريان ($1): 8 نوافذ كحدّ أقصى في المرة الواحدة. انقر مرة أخرى للمتابعة."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "لم تُرسَل $1 نوافذ أخرى: 8 نوافذ كحدّ أقصى في المرة الواحدة. انقر مرة أخرى للمتابعة."
+  },
+  "aiGroupWindowsLeftOwnKey_many": {
+    "message": "لم تُرسَل $1 نافذة أخرى: 8 نوافذ كحدّ أقصى في المرة الواحدة. انقر مرة أخرى للمتابعة."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "لم تُرسَل $1 نافذة أخرى: 8 نوافذ كحدّ أقصى في المرة الواحدة. انقر مرة أخرى للمتابعة."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "لم تُجمَّع نافذة ($1): طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "لم تُجمَّع $1 نافذة: طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "aiGroupLeftRate_two": {
+    "message": "لم تُجمَّع نافذتان ($1): طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "لم تُجمَّع $1 نوافذ: طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "aiGroupLeftRate_many": {
+    "message": "لم تُجمَّع $1 نافذة: طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "لم تُجمَّع نافذة ($1): نفدت نقاط الذكاء الاصطناعي."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "لم تُجمَّع $1 نافذة: نفدت نقاط الذكاء الاصطناعي."
+  },
+  "aiGroupLeftCredits_two": {
+    "message": "لم تُجمَّع نافذتان ($1): نفدت نقاط الذكاء الاصطناعي."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "لم تُجمَّع $1 نوافذ: نفدت نقاط الذكاء الاصطناعي."
+  },
+  "aiGroupLeftCredits_many": {
+    "message": "لم تُجمَّع $1 نافذة: نفدت نقاط الذكاء الاصطناعي."
+  },
+  "aiGroupWindowsLeft_two": {
+    "message": "لم تُرسَل نافذتان أخريان ($1): يستقبل التجميع بالذكاء الاصطناعي 8 نوافذ في الدقيقة."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "لم تُرسَل $1 نوافذ أخرى: يستقبل التجميع بالذكاء الاصطناعي 8 نوافذ في الدقيقة."
+  },
+  "aiGroupWindowsLeft_many": {
+    "message": "لم تُرسَل $1 نافذة أخرى: يستقبل التجميع بالذكاء الاصطناعي 8 نوافذ في الدقيقة."
+  },
+  "aiGroupTabStripAction": {
+    "message": "بالذكاء الاصطناعي: تجميع التبويبات خارج المجموعات المسمّاة"
+  },
+  "groupWindowShort": {
+    "message": "تجميع"
+  },
+  "groupAllWindowsShort": {
+    "message": "الكل ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "بطاقات ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "مجموعة تبويبات بلا عنوان"
   }
 }

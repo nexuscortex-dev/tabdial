@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "搜索书签和浏览记录"
   },
+  "drawerSearchTabs": {
+    "message": "搜索打开和关闭过的标签页"
+  },
   "notes": {
     "message": "笔记"
   },
@@ -2405,7 +2408,7 @@
     "message": "这些页面已打开，但正文仍在加载或位于受保护的内嵌区域，暂未读取到正文（本次未扣 AI 点数）。"
   },
   "briefInsufficientCredits": {
-    "message": "当前剩余 $1 点（生成简报需 $2 点，仍可用于 $1 次 AI 分组）。"
+    "message": "当前剩余 $1 点。生成简报需 $2 点，AI 标签分组仍可使用。"
   },
   "briefOpenAndRead": {
     "message": "打开页面并读取正文"
@@ -2528,13 +2531,16 @@
     "message": "发送标签域名和标题进行 AI 归类？"
   },
   "aiClusterConsentBody": {
-    "message": "网站域名、页面标题与现有卡片名会发送到 nexuscortex.dev，再转交我们的 AI 服务商建议分组（云端消耗 1 点）；若你填写了 API Key，则直接发送到你自己的 AI 服务商（免费）。此操作不会发送 URL 参数、Cookie 或网页正文。我们不保存这些内容，也不用于训练 AI 模型。"
+    "message": "网站域名、页面标题和现有卡片或标签组名会发送到 nexuscortex.dev，再转交我们的 AI 服务商生成分组建议（消耗云端 AI 额度：归类成任务卡每次 1 点，分标签组每个窗口 1 点）；如果你填了自己的 API Key，则直接发给你的服务商（免费）。不会发送网址参数、Cookie 或页面正文。我们不保存这些内容，也不会用于训练 AI 模型。"
   },
   "aiClusterDone": {
     "message": "AI 已归类为 $1 张任务卡"
   },
   "aiClusterFailed": {
     "message": "AI 归类暂时不可用，请稍后重试。"
+  },
+  "aiClusterNothing": {
+    "message": "AI 没找到可以归类的标签。"
   },
   "aiClusterContinue": {
     "message": "继续"
@@ -2609,7 +2615,7 @@
     "message": "整理范围"
   },
   "organizeThisWindow": {
-    "message": "整理此窗"
+    "message": "回收进卡"
   },
   "aiClusterOptions": {
     "message": "AI 归类选项"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "铺满卡片"
+  },
+  "groupOpenTabsAction": {
+    "message": "自动分标签组"
+  },
+  "regroupOpenTabsAction": {
+    "message": "重新分标签组"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI 标签组"
+  },
+  "popupTuckCards": {
+    "message": "回收进任务卡"
+  },
+  "autoGroupNewTabs": {
+    "message": "新开标签自动归组"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "本地规则 · 不关标签"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ 已归为 $1 个标签组"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ 已归为 $1 个标签组"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 个标签"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 个标签"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 个标签组"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 个标签组"
+  },
+  "tabGroupsUndoShort": {
+    "message": "撤销 ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "已将 $1归为 $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "当前无需新建标签组"
+  },
+  "tabGroupsFailed": {
+    "message": "分标签组没有成功，请再试一次。"
+  },
+  "tabGroupsUndoFailed": {
+    "message": "撤销分组没有成功。"
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI：最多 $1 点（每个窗口 1 点）"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI：最多 $1 点（每个窗口 1 点）"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "还有 $1 个窗口没有发送：AI 分组每分钟最多 8 个窗口。"
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "还有 $1 个窗口没有发送：AI 分组每分钟最多 8 个窗口。"
+  },
+  "aiFreePoolFull": {
+    "message": "今天所有用户共享的免费 AI 点数已用完。请明天再试、解锁 Tabdial Pro，或在设置中添加自己的 API Key。"
+  },
+  "aiOutFreePack": {
+    "message": "AI 点数用完了。请加购 5,000 AI 点、解锁 Tabdial Pro，或在设置中添加自己的 API Key。"
+  },
+  "aiOutFree": {
+    "message": "AI 点数用完了。请解锁 Tabdial Pro，或在设置中添加自己的 API Key。"
+  },
+  "aiOutProPack": {
+    "message": "AI 点数用完了。请加购 5,000 AI 点，或在设置中添加自己的 API Key。"
+  },
+  "aiOutPro": {
+    "message": "AI 点数用完了。请在设置中添加自己的 API Key。"
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "还有 $1 个窗口没有发送：一次最多 8 个窗口，再点一次继续。"
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "还有 $1 个窗口没有发送：一次最多 8 个窗口，再点一次继续。"
+  },
+  "aiGroupLeftRate_one": {
+    "message": "还有 $1 个窗口没有分组：请求太频繁，请等一分钟再试。"
+  },
+  "aiGroupLeftRate_other": {
+    "message": "还有 $1 个窗口没有分组：请求太频繁，请等一分钟再试。"
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "还有 $1 个窗口没有分组：AI 点数用完了。"
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "还有 $1 个窗口没有分组：AI 点数用完了。"
+  },
+  "aiGroupTabStripAction": {
+    "message": "用 AI 分组未进命名组的标签页"
+  },
+  "groupWindowShort": {
+    "message": "分标签组"
+  },
+  "groupAllWindowsShort": {
+    "message": "全部分标签组 ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "全部回收 ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "未命名标签组"
   }
 }

@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Pesquisar marcadores e histórico"
   },
+  "drawerSearchTabs": {
+    "message": "Pesquisar separadores abertos e fechados"
+  },
   "notes": {
     "message": "Notas"
   },
@@ -2337,7 +2340,7 @@
     "message": "Estas páginas estão abertas, mas o texto principal ainda está a carregar ou numa moldura protegida (nenhum crédito usado)."
   },
   "briefInsufficientCredits": {
-    "message": "Restam $1 créditos de IA (resumos usam $2; ainda pode fazer $1 agrupamentos com IA)."
+    "message": "Créditos de IA restantes: $1. Um resumo usa $2; o agrupamento de separadores com IA continua a funcionar."
   },
   "briefOpenAndRead": {
     "message": "Abrir páginas e ler"
@@ -2460,13 +2463,16 @@
     "message": "Enviar domínios e títulos para agrupar com IA?"
   },
   "aiClusterConsentBody": {
-    "message": "Domínios de sites, títulos de páginas e nomes de cartões existentes vão para nexuscortex.dev, que os envia ao nosso fornecedor de IA para sugerir grupos (1 crédito de IA na nuvem), ou diretamente para o seu próprio fornecedor de IA se introduziu uma chave de API (gratuito). Parâmetros de URL, cookies e texto das páginas não são enviados para isto. Não guardamos nada disso nem o usamos para treinar modelos de IA."
+    "message": "Domínios, títulos e nomes de cartões ou grupos de separadores existentes seguem para nexuscortex.dev e para o nosso fornecedor de IA (créditos de IA na nuvem: 1 por vez nos cartões de tarefa, 1 por janela nos grupos de separadores), ou diretamente para o seu se tiver indicado uma chave API (grátis). Parâmetros de URL, cookies e texto das páginas não são enviados. Não guardamos nada nem usamos para treinar modelos."
   },
   "aiClusterDone": {
     "message": "A IA organizou em $1 cartões de tarefa"
   },
   "aiClusterFailed": {
     "message": "O agrupamento por IA está temporariamente indisponível. Tente novamente."
+  },
+  "aiClusterNothing": {
+    "message": "A IA não encontrou nada para classificar."
   },
   "aiClusterContinue": {
     "message": "Continuar"
@@ -2541,7 +2547,7 @@
     "message": "Âmbito da organização"
   },
   "organizeThisWindow": {
-    "message": "Organizar janela"
+    "message": "Em cartões"
   },
   "aiClusterOptions": {
     "message": "Opções de agrupamento IA"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Preencher"
+  },
+  "groupOpenTabsAction": {
+    "message": "Agrupar separadores"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Reagrupar"
+  },
+  "aiGroupTabsShort": {
+    "message": "IA"
+  },
+  "popupTuckCards": {
+    "message": "Em cartões"
+  },
+  "autoGroupNewTabs": {
+    "message": "Autoagrupar novos"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Local · mantém abertos"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 grupo"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 grupos"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 separador"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 separadores"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 grupo"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 grupos"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Anular ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 em $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Sem novos grupos"
+  },
+  "tabGroupsFailed": {
+    "message": "Não foi possível agrupar os separadores. Tente novamente."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Não foi possível anular o agrupamento."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ IA: até $1 crédito (1 por janela)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ IA: até $1 créditos (1 por janela)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Não foi enviada $1 janela: a IA agrupa 8 janelas por minuto."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Não foram enviadas $1 janelas: a IA agrupa 8 janelas por minuto."
+  },
+  "aiFreePoolFull": {
+    "message": "Os créditos de IA gratuitos de hoje para todos os utilizadores esgotaram-se. Tente novamente amanhã, desbloqueie o Tabdial Pro ou adicione a sua própria chave API nas Definições."
+  },
+  "aiOutFreePack": {
+    "message": "Os créditos de IA esgotaram-se. Compre um pacote de +5 000 créditos, desbloqueie o Tabdial Pro ou adicione a sua própria chave API nas Definições."
+  },
+  "aiOutFree": {
+    "message": "Os créditos de IA esgotaram-se. Desbloqueie o Tabdial Pro ou adicione a sua própria chave API nas Definições."
+  },
+  "aiOutProPack": {
+    "message": "Os créditos de IA esgotaram-se. Compre um pacote de +5 000 créditos ou adicione a sua própria chave API nas Definições."
+  },
+  "aiOutPro": {
+    "message": "Os créditos de IA esgotaram-se. Adicione a sua própria chave API nas Definições."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Não foi enviada $1 janela: no máximo 8 janelas de cada vez. Clique novamente para continuar."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Não foram enviadas $1 janelas: no máximo 8 janelas de cada vez. Clique novamente para continuar."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 janela não foi agrupada: demasiados pedidos. Aguarde um minuto e tente novamente."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 janelas não foram agrupadas: demasiados pedidos. Aguarde um minuto e tente novamente."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 janela não foi agrupada: os créditos de IA esgotaram-se."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 janelas não foram agrupadas: os créditos de IA esgotaram-se."
+  },
+  "aiGroupTabStripAction": {
+    "message": "IA: agrupar separadores sem grupo com nome"
+  },
+  "groupWindowShort": {
+    "message": "Agrupar"
+  },
+  "groupAllWindowsShort": {
+    "message": "Todos ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Cartões ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Grupo de separadores sem título"
   }
 }

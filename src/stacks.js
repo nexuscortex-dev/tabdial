@@ -1,4 +1,4 @@
-import { hostOf, normalizeUrl, urlKey } from './merge.js';
+import { hostOf, locked, normalizeUrl, readAgain, urlKey } from './merge.js';
 import { packFor } from './sitepack.js';
 
 export const MAX_STACKS = 40;
@@ -45,14 +45,20 @@ const reclaimableTabUrl = (tab, allowFile = false) => tabUrlOf(tab, allowFile, t
 
 const keyOf = (raw) => urlKey(stackUrl(raw) || raw);
 
+// A private window's tabs are never saved, sent, counted or closed in bulk. Extension pages read the open tabs through these.
+export const normalTabs = (tabs) => asArray(tabs).filter((tab) => tab?.incognito !== true);
+export const queryNormalTabs = async (query) => normalTabs(await chrome.tabs.query(query));
+
 export function isCapturableTab(tab, currentTabId, { allowFile = false } = {}) {
   return Boolean(isObject(tab) && tabUrlOf(tab, allowFile)
+    && tab.incognito !== true
     && tab.pinned !== true
     && tab.audible !== true
     && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
 }
 
 export const isReclaimableTab = (tab, currentTabId, { allowFile = false } = {}) => Boolean(isObject(tab) && reclaimableTabUrl(tab, allowFile)
+  && tab.incognito !== true
   && tab.pinned !== true
   && tab.audible !== true
   && (currentTabId === undefined || currentTabId === null || tab.id !== currentTabId));
@@ -160,7 +166,7 @@ export function isBlankNewTab(tab, ownNewTabUrl = '') {
 export function reclaimableNewTabs(tabs, currentTabId, ownNewTabUrl = '') {
   const out = [];
   const seen = new Set();
-  for (const tab of asArray(tabs)) {
+  for (const tab of normalTabs(tabs)) {
     if (!Number.isInteger(tab?.id) || tab.id === currentTabId || seen.has(tab.id) || !isBlankNewTab(tab, ownNewTabUrl)) continue;
     seen.add(tab.id);
     out.push(tab);
@@ -170,7 +176,7 @@ export function reclaimableNewTabs(tabs, currentTabId, ownNewTabUrl = '') {
 
 export function skippedFileTabs(tabs, currentTabId, { allowFile = false } = {}) {
   if (allowFile === true) return [];
-  return asArray(tabs).filter((tab) => isObject(tab)
+  return normalTabs(tabs).filter((tab) => isObject(tab)
     && tab.pinned !== true
     && tab.audible !== true
     && tab.id !== currentTabId
@@ -224,12 +230,12 @@ const SITE_SUFFIXES = new Set([
   'npmjs', 'chatgpt', 'openai', 'devcommunity', 'devto', 'substack', 'bilibili', '哔哩哔哩', '知乎', '小红书', '微博',
   '掘金', '简书', 'csdn', '百度', 'baidu', '维基百科',
 ]);
-const CJK_PART = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
-const CJK_STOP = /为什么|什么|如何|怎么|怎样|[的了吗和在与是及或就把被从向对个为]/g;
+export const CJK_PART = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu;
+export const CJK_STOP = /为什么|什么|如何|怎么|怎样|[的了吗和在与是及或就把被从向对个为]/g;
 
 const suffixKey = (text) => text.toLowerCase().replace(/[\s._-]+/g, '');
 
-function stripSiteSuffix(title) {
+export function stripSiteSuffix(title) {
   let out = String(title || '').replace(/\s+/g, ' ').trim();
   for (let n = 0; n < 3; n++) {
     const match = out.match(/^(.*?)(?:\s+[-–—·]\s*|\s*\|\s*)([^-|–—·]{1,60})$/);
@@ -239,7 +245,7 @@ function stripSiteSuffix(title) {
   return out;
 }
 
-function titleTokens(title) {
+export function titleTokens(title) {
   const cleaned = stripSiteSuffix(title);
   const tokens = new Set();
   for (const match of cleaned.toLowerCase().matchAll(/[a-z0-9]+/g)) {
@@ -253,7 +259,7 @@ function titleTokens(title) {
   return tokens;
 }
 
-function similarity(a, b) {
+export function similarity(a, b) {
   if (!a.size || !b.size) return null;
   let shared = 0;
   for (const token of a) if (b.has(token)) shared++;
@@ -289,7 +295,7 @@ const mergeCjkBigrams = (tokens, titles = []) => {
   return cleaned;
 };
 
-function sharedTitleName(entries) {
+export function sharedTitleName(entries) {
   const titles = entries.map((entry) => stripSiteSuffix(entry.title));
   const counts = new Map();
   const positions = new Map();
@@ -323,7 +329,7 @@ const RESERVED_PROJECT_OWNERS = new Set([
   'search', 'dashboard', 'help', 'admin', '-',
 ]);
 
-function projectOf(url) {
+export function projectOf(url) {
   try {
     const parsed = new URL(url);
     const host = hostOf(url).toLowerCase();
@@ -368,8 +374,17 @@ export function rootDomainOf(host) {
 const AI_CATEGORY_HOSTS = new Set([
   'chatgpt.com', 'chat.openai.com', 'claude.ai', 'deepseek.com', 'chat.deepseek.com', 'gemini.google.com',
   'perplexity.ai', 'poe.com', 'grok.com', 'huggingface.co', 'kimi.moonshot.cn', 'kimi.com', 'doubao.com',
-  'tongyi.aliyun.com', 'yuanbao.tencent.com', 'aistudio.google.com',
+  'tongyi.aliyun.com', 'yuanbao.tencent.com', 'aistudio.google.com', 'openai.com', 'platform.openai.com',
+  'console.anthropic.com', 'anthropic.com', 'openrouter.ai', 'x.ai', 'copilot.microsoft.com', 'mistral.ai',
+  'chat.mistral.ai', 'notebooklm.google.com', 'manus.im', 'v0.dev', 'bolt.new', 'lovable.dev', 'cursor.com', 'coze.com',
+  'coze.cn', 'qwen.ai', 'chat.qwen.ai', 'wenxin.baidu.com', 'yiyan.baidu.com', 'chatglm.cn', 'zhipuai.cn', 'chat.z.ai',
 ]);
+const SEARCH_ENGINE_HOSTS = new Set([
+  'bing.com', 'cn.bing.com', 'baidu.com', 'duckduckgo.com', 'search.yahoo.com', 'search.yahoo.co.jp', 'search.brave.com',
+  'kagi.com', 'yandex.com', 'yandex.ru', 'ya.ru', 'sogou.com', 'so.com', 'ecosia.org', 'startpage.com',
+]);
+// google.com, google.de, google.co.jp, google.com.hk; never a product subdomain such as docs.google.com.
+const GOOGLE_SEARCH_HOST = /^google\.(?:com|[a-z]{2}|com?\.[a-z]{2})$/;
 const PACK_CATEGORY_KEYS = {
   work: 'catWork',
   dev: 'catDev',
@@ -381,9 +396,16 @@ const PACK_CATEGORY_KEYS = {
   reading: 'catReading',
 };
 
+// A general search engine's own pages. What was searched for says nothing about a kind of site.
+export function isSearchEngineUrl(url) {
+  const host = hostOf(url).toLowerCase();
+  return SEARCH_ENGINE_HOSTS.has(host) || GOOGLE_SEARCH_HOST.test(host);
+}
+
 export function localCategoryOf(url) {
   const host = hostOf(url).toLowerCase();
   if (AI_CATEGORY_HOSTS.has(host)) return 'catAI';
+  if (isSearchEngineUrl(url)) return '';
   const site = packFor(url);
   return PACK_CATEGORY_KEYS[site?.category] || '';
 }
@@ -982,12 +1004,14 @@ export function loadStacks() {
       const legacy = sanitizeStacks(got.tabdial?.settings?.stacks || []);
       record = legacy.length ? await writeStacksRecord(legacy) : { rev: '', stacks: [] };
       if (got.tabdial?.settings && Object.hasOwn(got.tabdial.settings, 'stacks')) {
-        const fresh = (await chrome.storage.local.get('tabdial')).tabdial;
-        if (fresh?.settings && Object.hasOwn(fresh.settings, 'stacks')) {
-          const copy = cloneData(fresh);
-          delete copy.settings.stacks;
-          await chrome.storage.local.set({ tabdial: copy });
-        }
+        await locked('tabdial-write', async () => { // store.js writes the same record
+          const fresh = (await readAgain(() => chrome.storage.local.get('tabdial'))).tabdial;
+          if (fresh?.settings && Object.hasOwn(fresh.settings, 'stacks')) {
+            const copy = cloneData(fresh);
+            delete copy.settings.stacks;
+            await chrome.storage.local.set({ tabdial: copy });
+          }
+        });
       }
     }
     rememberRecord(record);
@@ -1000,6 +1024,10 @@ function queueStacks(work) {
   const done = mem.queue.then(work);
   mem.queue = done.catch(() => {});
   return done;
+}
+export async function whenStacksSaved() {
+  const mem = memory();
+  for (let p; p !== mem.queue;) { p = mem.queue; await p; }
 }
 
 // Serialize one page's stack writes, then reconcile them with additions another page may have committed meanwhile.

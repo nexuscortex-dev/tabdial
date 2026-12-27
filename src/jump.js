@@ -3,7 +3,7 @@
 // in background.js; the browsing history is turned on and off in Settings.
 import { dialsOf, urlKey } from './merge.js';
 import { buildSearchUrl } from './search.js';
-import { isArchivedStack, loadStacks } from './stacks.js';
+import { isArchivedStack, loadStacks, queryNormalTabs } from './stacks.js';
 import { hasCoreTabs } from './permissions-center.js';
 
 // zoxide's frecency: the visits, weighted by how long ago the last one was.
@@ -67,7 +67,7 @@ export async function jumpList(state) {
   ]);
   // ponytail: the newest 5000 pages only; raise it if old favorites go missing. startTime: the default is the last day.
   const pages = allowed ? await chrome.history.search({ text: '', startTime: 0, maxResults: 5000 }) : [];
-  const tabs = tabsAllowed ? await Promise.resolve().then(() => chrome.tabs.query({})).catch(() => []) : [];
+  const tabs = tabsAllowed ? await queryNormalTabs({}).catch(() => []) : [];
   return { allowed, list: candidates(state.groups.flatMap(dialsOf), pages.filter((p) => /^https?:/.test(p.url)), Date.now(), { tabs, stacks }) };
 }
 

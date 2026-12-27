@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Cari bookmark dan histori"
   },
+  "drawerSearchTabs": {
+    "message": "Cari tab terbuka dan tertutup"
+  },
   "notes": {
     "message": "Catatan"
   },
@@ -2337,7 +2340,7 @@
     "message": "Halaman ini terbuka, tetapi teks utama masih dimuat atau berada dalam bingkai terproteksi (tidak ada kredit terpakai)."
   },
   "briefInsufficientCredits": {
-    "message": "Sisa $1 kredit AI (ringkasan butuh $2; Anda masih bisa menjalankan $1 pengelompokan AI)."
+    "message": "Sisa kredit AI: $1. Ringkasan butuh $2; pengelompokan tab dengan AI masih bisa."
   },
   "briefOpenAndRead": {
     "message": "Buka halaman & baca"
@@ -2460,13 +2463,16 @@
     "message": "Kirim domain dan judul tab untuk pengelompokan AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Domain situs, judul halaman, dan nama kartu yang ada dikirim ke nexuscortex.dev, yang meneruskannya ke penyedia AI kami untuk menyarankan grup (1 kredit AI cloud), atau langsung ke penyedia AI Anda sendiri jika Anda memasukkan kunci API (gratis). Parameter URL, cookie, dan teks halaman tidak dikirim untuk ini. Kami tidak menyimpan apa pun dari data tersebut dan tidak memakainya untuk melatih model AI."
+    "message": "Domain situs, judul halaman, serta nama kartu atau grup tab yang ada dikirim ke nexuscortex.dev lalu ke penyedia AI kami (kredit AI cloud: 1 per proses untuk kartu tugas, 1 per jendela untuk grup tab), atau langsung ke penyedia Anda jika memakai API key sendiri (gratis). Parameter URL, cookie, dan teks halaman tidak dikirim. Tidak ada yang disimpan atau dipakai melatih model."
   },
   "aiClusterDone": {
     "message": "AI mengelompokkan menjadi $1 kartu tugas"
   },
   "aiClusterFailed": {
     "message": "Pengelompokan AI sedang tidak tersedia. Silakan coba lagi."
+  },
+  "aiClusterNothing": {
+    "message": "AI tidak menemukan apa pun untuk dikelompokkan."
   },
   "aiClusterContinue": {
     "message": "Lanjutkan"
@@ -2541,7 +2547,7 @@
     "message": "Cakupan pengaturan"
   },
   "organizeThisWindow": {
-    "message": "Atur jendela"
+    "message": "Ke kartu"
   },
   "aiClusterOptions": {
     "message": "Opsi pengelompokan AI"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Isi penuh"
+  },
+  "groupOpenTabsAction": {
+    "message": "Kelompokkan tab"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Kelompokkan ulang"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Ke kartu"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-grup tab baru"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokal · tab tetap terbuka"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 grup tab"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 grup tab"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 tab"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 tab"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 grup"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 grup"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Urung ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 jadi $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Belum perlu grup baru"
+  },
+  "tabGroupsFailed": {
+    "message": "Tab tidak dapat dikelompokkan. Silakan coba lagi."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Pengelompokan tidak dapat diurungkan."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: maks. $1 kredit (1 per jendela)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: maks. $1 kredit (1 per jendela)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 jendela lagi tidak dikirim: AI mengelompokkan 8 jendela per menit."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 jendela lagi tidak dikirim: AI mengelompokkan 8 jendela per menit."
+  },
+  "aiFreePoolFull": {
+    "message": "Kredit AI gratis hari ini untuk semua pengguna sudah habis. Coba lagi besok, buka Tabdial Pro, atau tambahkan kunci API Anda sendiri di Setelan."
+  },
+  "aiOutFreePack": {
+    "message": "Kredit AI habis. Beli paket +5.000 kredit, buka Tabdial Pro, atau tambahkan kunci API Anda sendiri di Setelan."
+  },
+  "aiOutFree": {
+    "message": "Kredit AI habis. Buka Tabdial Pro atau tambahkan kunci API Anda sendiri di Setelan."
+  },
+  "aiOutProPack": {
+    "message": "Kredit AI habis. Beli paket +5.000 kredit atau tambahkan kunci API Anda sendiri di Setelan."
+  },
+  "aiOutPro": {
+    "message": "Kredit AI habis. Tambahkan kunci API Anda sendiri di Setelan."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 jendela lagi tidak dikirim: maksimal 8 jendela sekaligus. Klik lagi untuk melanjutkan."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 jendela lagi tidak dikirim: maksimal 8 jendela sekaligus. Klik lagi untuk melanjutkan."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 jendela belum dikelompokkan: terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 jendela belum dikelompokkan: terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 jendela belum dikelompokkan: kredit AI habis."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 jendela belum dikelompokkan: kredit AI habis."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: kelompokkan tab di luar grup bernama"
+  },
+  "groupWindowShort": {
+    "message": "Grup"
+  },
+  "groupAllWindowsShort": {
+    "message": "Semua ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kartu ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Grup tab tanpa judul"
   }
 }

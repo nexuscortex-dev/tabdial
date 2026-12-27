@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "ブックマークと履歴を検索"
   },
+  "drawerSearchTabs": {
+    "message": "開いているタブと閉じたタブを検索"
+  },
   "notes": {
     "message": "メモ"
   },
@@ -2405,7 +2408,7 @@
     "message": "ページは開いていますが、本文が読み込み中または保護されたフレーム内にあるため取得できませんでした（クレジット未消費）。"
   },
   "briefInsufficientCredits": {
-    "message": "残り $1 クレジット（要約には $2 必要ですが、AI 分類はまだ $1 回使えます）。"
+    "message": "AI クレジット残り $1。要約には $2 必要です。AI のタブ分類はまだ使えます。"
   },
   "briefOpenAndRead": {
     "message": "ページを開いて本文を読む"
@@ -2528,13 +2531,16 @@
     "message": "AI 分類のためドメインとタイトルを送信しますか？"
   },
   "aiClusterConsentBody": {
-    "message": "グループを提案するため、ドメイン・ページタイトル・既存カード名を nexuscortex.dev に送信し、当社の AI プロバイダーへ渡します（クラウド AI 1 クレジット消費）。自分の API キーを入力した場合は、そのプロバイダーへ直接送信されます（無料）。URL パラメータ・Cookie・本文はこの処理では送信しません。運営側では内容を一切保存せず、AI モデルの学習にも使用しません。"
+    "message": "サイトのドメイン、ページタイトル、既存のカード名またはタブグループ名が nexuscortex.dev に送信され、AI プロバイダーでグループ案を作成します（クラウド AI クレジットの消費：タスクカードへの分類は 1 回につき 1、タブのグループ化は 1 ウィンドウにつき 1）。自分の API キーを設定している場合は、そのプロバイダーへ直接送信されます（無料）。URL パラメーター、Cookie、ページ本文は送信されません。データは保存されず、AI の学習にも使われません。"
   },
   "aiClusterDone": {
     "message": "AI が $1 枚のタスクカードに整理しました"
   },
   "aiClusterFailed": {
     "message": "AI 分類は一時的に利用できません。しばらくしてからお試しください。"
+  },
+  "aiClusterNothing": {
+    "message": "AI が分類できるタブは見つかりませんでした。"
   },
   "aiClusterContinue": {
     "message": "続行"
@@ -2609,7 +2615,7 @@
     "message": "整理の対象"
   },
   "organizeThisWindow": {
-    "message": "このウィンドウを整理"
+    "message": "カードへ収納"
   },
   "aiClusterOptions": {
     "message": "AI 整理オプション"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "埋める"
+  },
+  "groupOpenTabsAction": {
+    "message": "タブをグループ化"
+  },
+  "regroupOpenTabsAction": {
+    "message": "再グループ化"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "カードへ収納"
+  },
+  "autoGroupNewTabs": {
+    "message": "新規タブを自動分類"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "ローカル処理・閉じない"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 グループ作成"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 グループ作成"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 個のタブ"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 個のタブ"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 個のグループ"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 個のグループ"
+  },
+  "tabGroupsUndoShort": {
+    "message": "戻す ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1を$2にまとめました"
+  },
+  "tabGroupsNoChange": {
+    "message": "新しいグループは不要です"
+  },
+  "tabGroupsFailed": {
+    "message": "タブをグループ化できませんでした。もう一度お試しください。"
+  },
+  "tabGroupsUndoFailed": {
+    "message": "グループ化を元に戻せませんでした。"
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI：最大 $1 クレジット（1 ウィンドウにつき 1）"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI：最大 $1 クレジット（1 ウィンドウにつき 1）"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "残り $1 ウィンドウは送信していません。AI 分類は 1 分間に 8 ウィンドウまでです。"
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "残り $1 ウィンドウは送信していません。AI 分類は 1 分間に 8 ウィンドウまでです。"
+  },
+  "aiFreePoolFull": {
+    "message": "本日分の無料 AI クレジット（全ユーザー共通）はなくなりました。明日もう一度試すか、Tabdial Pro をアンロックするか、設定で自分の API キーを追加してください。"
+  },
+  "aiOutFreePack": {
+    "message": "AI クレジットがなくなりました。+5,000 クレジットのパックを購入するか、Tabdial Pro をアンロックするか、設定で自分の API キーを追加してください。"
+  },
+  "aiOutFree": {
+    "message": "AI クレジットがなくなりました。Tabdial Pro をアンロックするか、設定で自分の API キーを追加してください。"
+  },
+  "aiOutProPack": {
+    "message": "AI クレジットがなくなりました。+5,000 クレジットのパックを購入するか、設定で自分の API キーを追加してください。"
+  },
+  "aiOutPro": {
+    "message": "AI クレジットがなくなりました。設定で自分の API キーを追加してください。"
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "残り $1 ウィンドウは送信していません。一度に送れるのは 8 ウィンドウまでです。もう一度クリックすると続きます。"
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "残り $1 ウィンドウは送信していません。一度に送れるのは 8 ウィンドウまでです。もう一度クリックすると続きます。"
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 ウィンドウは分類できませんでした。リクエストが多すぎます。1 分ほど待ってからもう一度お試しください。"
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 ウィンドウは分類できませんでした。リクエストが多すぎます。1 分ほど待ってからもう一度お試しください。"
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 ウィンドウは分類できませんでした。AI クレジットがなくなりました。"
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 ウィンドウは分類できませんでした。AI クレジットがなくなりました。"
+  },
+  "aiGroupTabStripAction": {
+    "message": "名前付きグループ外のタブを AI で分類"
+  },
+  "groupWindowShort": {
+    "message": "グループ化"
+  },
+  "groupAllWindowsShort": {
+    "message": "全て分類 ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "全て収納 ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "無題のタブグループ"
   }
 }

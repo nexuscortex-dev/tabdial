@@ -56,7 +56,7 @@ const newestFirst = (list) => [...list].sort((a, b) => b.at - a.at);
 export function buildSnapshot(tabs, { tabGroups = {}, reason = 'auto', now = Date.now(), id } = {}) {
   const byWindow = new Map();
   for (const tab of Array.isArray(tabs) ? tabs : []) {
-    if (!isObject(tab) || !webUrl(tab.url)) continue;
+    if (!isObject(tab) || tab.incognito === true || !webUrl(tab.url)) continue;
     const windowId = Number.isFinite(tab.windowId) ? tab.windowId : -1;
     if (!byWindow.has(windowId)) byWindow.set(windowId, []);
     byWindow.get(windowId).push(tab);

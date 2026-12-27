@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "Cerca nei segnalibri e nella cronologia"
   },
+  "drawerSearchTabs": {
+    "message": "Cerca tra schede aperte e chiuse"
+  },
   "notes": {
     "message": "Note"
   },
@@ -2405,7 +2408,7 @@
     "message": "Queste pagine sono aperte, ma il testo principale sta ancora caricando o è in un frame protetto (nessun credito usato)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 crediti IA rimasti (le sintesi richiedono $2; puoi ancora eseguire $1 raggruppamenti IA)."
+    "message": "Crediti IA rimasti: $1. Una sintesi ne richiede $2; il raggruppamento IA delle schede funziona ancora."
   },
   "briefOpenAndRead": {
     "message": "Apri pagine e leggi"
@@ -2528,13 +2531,16 @@
     "message": "Inviare domini e titoli per il raggruppamento IA?"
   },
   "aiClusterConsentBody": {
-    "message": "I domini dei siti, i titoli delle pagine e i nomi delle schede esistenti vengono inviati a nexuscortex.dev, che li passa al nostro fornitore IA per suggerire gruppi (1 credito IA cloud), o direttamente al tuo fornitore IA se hai inserito una chiave API (gratis). Per questo non vengono inviati parametri URL, cookie né testo delle pagine. Non conserviamo nulla né lo usiamo per addestrare modelli IA."
+    "message": "Domini, titoli e nomi delle schede attività o dei gruppi di schede esistenti vengono inviati a nexuscortex.dev e al nostro provider IA (crediti IA cloud: 1 a volta per le schede attività, 1 a finestra per i gruppi di schede), oppure direttamente al tuo provider se hai inserito una chiave API (gratis). Parametri URL, cookie e testo delle pagine non vengono inviati. Non conserviamo nulla né lo usiamo per addestrare modelli."
   },
   "aiClusterDone": {
     "message": "L'IA ha organizzato $1 carte attività"
   },
   "aiClusterFailed": {
     "message": "Il raggruppamento IA non è al momento disponibile. Riprova più tardi."
+  },
+  "aiClusterNothing": {
+    "message": "L'IA non ha trovato nulla da classificare."
   },
   "aiClusterContinue": {
     "message": "Continua"
@@ -2609,7 +2615,7 @@
     "message": "Ambito di organizzazione"
   },
   "organizeThisWindow": {
-    "message": "Organizza finestra"
+    "message": "In schede"
   },
   "aiClusterOptions": {
     "message": "Opzioni di raggruppamento IA"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "Riempi"
+  },
+  "groupOpenTabsAction": {
+    "message": "Raggruppa schede"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Raggruppa ancora"
+  },
+  "aiGroupTabsShort": {
+    "message": "IA"
+  },
+  "popupTuckCards": {
+    "message": "In schede"
+  },
+  "autoGroupNewTabs": {
+    "message": "Raggruppa nuove schede"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Locale · restano aperte"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 gruppo"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 gruppi"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 scheda"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 schede"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 gruppo"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 gruppi"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Annulla ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 in $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Nessun nuovo gruppo"
+  },
+  "tabGroupsFailed": {
+    "message": "Impossibile raggruppare le schede. Riprova."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Impossibile annullare il raggruppamento."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ IA: fino a $1 credito (1 per finestra)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ IA: fino a $1 crediti (1 per finestra)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 finestra non inviata: l’IA raggruppa 8 finestre al minuto."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 finestre non inviate: l’IA raggruppa 8 finestre al minuto."
+  },
+  "aiFreePoolFull": {
+    "message": "I crediti IA gratuiti di oggi per tutti gli utenti sono esauriti. Riprova domani, sblocca Tabdial Pro o aggiungi la tua chiave API nelle Impostazioni."
+  },
+  "aiOutFreePack": {
+    "message": "Crediti IA esauriti. Acquista un pacchetto da +5.000 crediti, sblocca Tabdial Pro o aggiungi la tua chiave API nelle Impostazioni."
+  },
+  "aiOutFree": {
+    "message": "Crediti IA esauriti. Sblocca Tabdial Pro o aggiungi la tua chiave API nelle Impostazioni."
+  },
+  "aiOutProPack": {
+    "message": "Crediti IA esauriti. Acquista un pacchetto da +5.000 crediti o aggiungi la tua chiave API nelle Impostazioni."
+  },
+  "aiOutPro": {
+    "message": "Crediti IA esauriti. Aggiungi la tua chiave API nelle Impostazioni."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 finestra non inviata: al massimo 8 finestre alla volta. Fai di nuovo clic per continuare."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 finestre non inviate: al massimo 8 finestre alla volta. Fai di nuovo clic per continuare."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 finestra non raggruppata: troppe richieste. Attendi un minuto e riprova."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 finestre non raggruppate: troppe richieste. Attendi un minuto e riprova."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 finestra non raggruppata: crediti IA esauriti."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 finestre non raggruppate: crediti IA esauriti."
+  },
+  "aiGroupTabStripAction": {
+    "message": "IA: raggruppa le schede fuori dai gruppi con nome"
+  },
+  "groupWindowShort": {
+    "message": "Gruppi"
+  },
+  "groupAllWindowsShort": {
+    "message": "Tutte ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Schede ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Gruppo di schede senza titolo"
   }
 }

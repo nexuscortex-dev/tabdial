@@ -10,8 +10,13 @@ export const ORGANIZE_AFTER_GRANT_KEY = 'tabdialOrganizeAfterGrant';
 export const ORGANIZE_AFTER_GRANT_TTL_MS = 30_000; // the prompt's lifetime, not more: a later grant elsewhere must not organize
 const shortArea = (storage) => storage?.session ?? storage?.local;
 
-export function markOrganizeAfterGrant(windowId, now = Date.now(), storage = globalThis.chrome?.storage) {
-  return Promise.resolve(shortArea(storage)?.set({ [ORGANIZE_AFTER_GRANT_KEY]: { windowId: Number.isInteger(windowId) ? windowId : null, at: now } }))
+const GRANT_CONTINUATION_ACTIONS = new Set(['organize', 'organize_reclaim', 'group_tabs', 'ai_group_tabs', 'enable_auto_tab_groups']);
+
+export function markOrganizeAfterGrant(windowId, now = Date.now(), storage = globalThis.chrome?.storage, { action = '', allWindows = false } = {}) {
+  const record = { windowId: Number.isInteger(windowId) ? windowId : null, at: now };
+  if (typeof action === 'string' && GRANT_CONTINUATION_ACTIONS.has(action)) record.action = action;
+  if (allWindows === true) record.allWindows = true;
+  return Promise.resolve(shortArea(storage)?.set({ [ORGANIZE_AFTER_GRANT_KEY]: record }))
     .catch(() => {});
 }
 
@@ -25,7 +30,7 @@ export async function takeOrganizeAfterGrant(now = Date.now(), storage = globalT
   await area.remove(ORGANIZE_AFTER_GRANT_KEY).catch(() => {});
   return Number.isFinite(mark.at) && now - mark.at >= 0 && now - mark.at <= ORGANIZE_AFTER_GRANT_TTL_MS ? mark : null;
 }
-export const POPUP_ACTIONS = ['organize', 'organize_reclaim', 'brief', 'open'];
+export const POPUP_ACTIONS = ['organize', 'organize_reclaim', 'brief', 'open', 'group_tabs', 'ai_group_tabs'];
 
 // Shared multi-window scope summary for both the new-tab live bar (workspace.js) and the toolbar popup (popup.js).
 // Decouples scope ("this window" vs "all windows") from action ("organize & reclaim" vs "organize only").

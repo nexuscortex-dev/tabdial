@@ -1014,6 +1014,9 @@
   "drawerSearch": {
     "message": "Поиск по закладкам и истории"
   },
+  "drawerSearchTabs": {
+    "message": "Поиск по открытым и закрытым вкладкам"
+  },
   "notes": {
     "message": "Заметки"
   },
@@ -2364,7 +2367,7 @@
     "message": "Эти страницы открыты, но основной текст ещё загружается или находится в защищённом фрейме (кредиты не списаны)."
   },
   "briefInsufficientCredits": {
-    "message": "Осталось $1 AI-кредитов (для сводки нужно $2; ещё можно выполнить $1 AI-группировок)."
+    "message": "Осталось AI-кредитов: $1. Для сводки нужно $2; группировка вкладок с ИИ по-прежнему работает."
   },
   "briefOpenAndRead": {
     "message": "Открыть страницы и прочитать"
@@ -2487,13 +2490,16 @@
     "message": "Отправить домены и заголовки вкладок для группировки ИИ?"
   },
   "aiClusterConsentBody": {
-    "message": "Домены сайтов, заголовки страниц и существующие названия карточек отправляются на nexuscortex.dev, который передаёт их нашему ИИ-провайдеру для предложения групп (1 облачный AI-кредит), или напрямую вашему собственному ИИ-провайдеру, если вы ввели API-ключ (бесплатно). Параметры URL, cookie и текст страниц для этого не отправляются. Мы ничего из этого не сохраняем и не используем для обучения ИИ-моделей."
+    "message": "Домены, заголовки и названия существующих карточек или групп вкладок отправляются на nexuscortex.dev и нашему ИИ-провайдеру (облачные AI-кредиты: 1 за раз для карточек задач, 1 за каждое окно для групп вкладок), либо напрямую вашему провайдеру при своём API-ключе (бесплатно). Параметры URL, cookie и текст страниц не отправляются. Мы ничего не храним и не используем для обучения моделей."
   },
   "aiClusterDone": {
     "message": "ИИ распределил по $1 карточкам задач"
   },
   "aiClusterFailed": {
     "message": "Группировка ИИ временно недоступна. Попробуйте позже."
+  },
+  "aiClusterNothing": {
+    "message": "ИИ не нашёл, что раскладывать."
   },
   "aiClusterContinue": {
     "message": "Продолжить"
@@ -2568,7 +2574,7 @@
     "message": "Область сортировки"
   },
   "organizeThisWindow": {
-    "message": "Собрать окно"
+    "message": "В карточки"
   },
   "aiClusterOptions": {
     "message": "Настройки ИИ-группировки"
@@ -2690,5 +2696,140 @@
   },
   "imageFitCover": {
     "message": "Заполнить"
+  },
+  "groupOpenTabsAction": {
+    "message": "Сгруппировать"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Пересобрать"
+  },
+  "aiGroupTabsShort": {
+    "message": "ИИ"
+  },
+  "popupTuckCards": {
+    "message": "В карточки"
+  },
+  "autoGroupNewTabs": {
+    "message": "Автогруппировка новых"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Локально · вкладки открыты"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ Групп: $1"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ Групп: $1"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ Групп: $1"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Отмена ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Вкладок: $1 → групп: $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Новые группы не нужны"
+  },
+  "tabGroupsFailed": {
+    "message": "Не удалось сгруппировать вкладки. Повторите попытку."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Не удалось отменить группировку."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ ИИ: до $1 кредита (1 на окно)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ ИИ: до $1 кредитов (1 на окно)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ ИИ: до $1 кредитов (1 на окно)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Не отправлено окон: $1. ИИ группирует 8 окон в минуту."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Не отправлено окон: $1. ИИ группирует 8 окон в минуту."
+  },
+  "aiFreePoolFull": {
+    "message": "Бесплатные AI-кредиты на сегодня для всех пользователей закончились. Попробуйте завтра, откройте Tabdial Pro или добавьте свой API-ключ в разделе «Настройки»."
+  },
+  "aiOutFreePack": {
+    "message": "AI-кредиты закончились. Купите пакет +5 000 кредитов, откройте Tabdial Pro или добавьте свой API-ключ в разделе «Настройки»."
+  },
+  "aiOutFree": {
+    "message": "AI-кредиты закончились. Откройте Tabdial Pro или добавьте свой API-ключ в разделе «Настройки»."
+  },
+  "aiOutProPack": {
+    "message": "AI-кредиты закончились. Купите пакет +5 000 кредитов или добавьте свой API-ключ в разделе «Настройки»."
+  },
+  "aiOutPro": {
+    "message": "AI-кредиты закончились. Добавьте свой API-ключ в разделе «Настройки»."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Не отправлено окон: $1. За один раз не больше 8 окон. Нажмите ещё раз, чтобы продолжить."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "Не отправлено окон: $1. За один раз не больше 8 окон. Нажмите ещё раз, чтобы продолжить."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Не отправлено окон: $1. За один раз не больше 8 окон. Нажмите ещё раз, чтобы продолжить."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "Не сгруппировано окон: $1. Слишком много запросов. Подождите минуту и повторите."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "Не сгруппировано окон: $1. Слишком много запросов. Подождите минуту и повторите."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "Не сгруппировано окон: $1. Слишком много запросов. Подождите минуту и повторите."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "Не сгруппировано окон: $1. AI-кредиты закончились."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "Не сгруппировано окон: $1. AI-кредиты закончились."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "Не сгруппировано окон: $1. AI-кредиты закончились."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "Не отправлено окон: $1. ИИ группирует 8 окон в минуту."
+  },
+  "aiGroupTabStripAction": {
+    "message": "ИИ: сгруппировать вкладки вне групп с названием"
+  },
+  "groupWindowShort": {
+    "message": "В группы"
+  },
+  "groupAllWindowsShort": {
+    "message": "Все ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Карты ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Группа вкладок без названия"
   }
 }

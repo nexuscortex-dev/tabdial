@@ -1014,6 +1014,9 @@
   "drawerSearch": {
     "message": "Hľadať v záložkách a histórii"
   },
+  "drawerSearchTabs": {
+    "message": "Hľadať v otvorených a zatvorených kartách"
+  },
   "notes": {
     "message": "Poznámky"
   },
@@ -2364,7 +2367,7 @@
     "message": "Tieto stránky sú otvorené, ale hlavný text sa stále načítava alebo je v chránenom rámci (nestrhli sa žiadne kredity)."
   },
   "briefInsufficientCredits": {
-    "message": "Zostáva $1 AI kreditov (prehľad vyžaduje $2; stále môžete spustiť $1 AI zoskupení)."
+    "message": "Zostávajúce AI kredity: $1. Prehľad vyžaduje $2; AI zoskupovanie kariet funguje ďalej."
   },
   "briefOpenAndRead": {
     "message": "Otvoriť stránky a prečítať"
@@ -2487,13 +2490,16 @@
     "message": "Odoslať domény a názvy kariet na zoskupenie pomocou AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Domény webov, názvy stránok a existujúce názvy kariet sa odošlú na nexuscortex.dev, ktorý ich odovzdá nášmu poskytovateľovi AI na návrh skupín (1 cloudový AI kredit), alebo priamo vášmu vlastnému poskytovateľovi AI, ak ste zadali API kľúč (zadarmo). Parametre URL, cookies ani text stránok sa na to neodosielajú. Nič z toho neuchovávame ani nepoužívame na trénovanie modelov AI."
+    "message": "Domény, názvy stránok a názvy existujúcich kariet alebo skupín kariet idú na nexuscortex.dev a nášmu poskytovateľovi AI (cloudové AI kredity: 1 za každé roztriedenie do kariet úloh, 1 za každé okno pri skupinách kariet), alebo priamo vášmu poskytovateľovi s vlastným API kľúčom (zadarmo). Parametre URL, cookies ani text stránok sa neposielajú. Nič neukladáme ani nepoužívame na trénovanie modelov."
   },
   "aiClusterDone": {
     "message": "AI roztriedila do $1 kariet úloh"
   },
   "aiClusterFailed": {
     "message": "Zoskupenie pomocou AI je dočasne nedostupné. Skúste to znova."
+  },
+  "aiClusterNothing": {
+    "message": "AI nenašla nič na roztriedenie."
   },
   "aiClusterContinue": {
     "message": "Pokračovať"
@@ -2568,7 +2574,7 @@
     "message": "Rozsah usporiadania"
   },
   "organizeThisWindow": {
-    "message": "Usporiadať okno"
+    "message": "Do kariet"
   },
   "aiClusterOptions": {
     "message": "Možnosti AI zoskupovania"
@@ -2690,5 +2696,140 @@
   },
   "imageFitCover": {
     "message": "Vyplniť"
+  },
+  "groupOpenTabsAction": {
+    "message": "Zoskupiť karty"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Prezoskupiť"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Do kariet"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-skupiny pre nové"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokálne · ostanú otvorené"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ Skupín: $1"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ Skupín: $1"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ Skupín: $1"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Späť ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Karty: $1 → skupiny: $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Nové skupiny netreba"
+  },
+  "tabGroupsFailed": {
+    "message": "Karty sa nepodarilo zoskupiť. Skúste to znova."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Zoskupenie sa nepodarilo vrátiť späť."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: najviac $1 kredit (1 za okno)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: najviac $1 kreditov (1 za okno)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ AI: najviac $1 kredity (1 za okno)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 ďalšie okno sa neodoslalo: AI zoskupí najviac 8 okien za minútu."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 ďalších okien sa neodoslalo: AI zoskupí najviac 8 okien za minútu."
+  },
+  "aiFreePoolFull": {
+    "message": "Dnešné bezplatné AI kredity pre všetkých používateľov sa minuli. Skúste to zajtra, odomknite Tabdial Pro alebo pridajte vlastný API kľúč v Nastaveniach."
+  },
+  "aiOutFreePack": {
+    "message": "AI kredity sa minuli. Kúpte balík +5 000 kreditov, odomknite Tabdial Pro alebo pridajte vlastný API kľúč v Nastaveniach."
+  },
+  "aiOutFree": {
+    "message": "AI kredity sa minuli. Odomknite Tabdial Pro alebo pridajte vlastný API kľúč v Nastaveniach."
+  },
+  "aiOutProPack": {
+    "message": "AI kredity sa minuli. Kúpte balík +5 000 kreditov alebo pridajte vlastný API kľúč v Nastaveniach."
+  },
+  "aiOutPro": {
+    "message": "AI kredity sa minuli. Pridajte vlastný API kľúč v Nastaveniach."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 ďalšie okno sa neodoslalo: naraz najviac 8 okien. Pokračujte ďalším kliknutím."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "$1 ďalšie okná sa neodoslali: naraz najviac 8 okien. Pokračujte ďalším kliknutím."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 ďalších okien sa neodoslalo: naraz najviac 8 okien. Pokračujte ďalším kliknutím."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 okno sa nezoskupilo: priveľa požiadaviek. Počkajte minútu a skúste to znova."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 okien sa nezoskupilo: priveľa požiadaviek. Počkajte minútu a skúste to znova."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "$1 okná sa nezoskupili: priveľa požiadaviek. Počkajte minútu a skúste to znova."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 okno sa nezoskupilo: AI kredity sa minuli."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 okien sa nezoskupilo: AI kredity sa minuli."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "$1 okná sa nezoskupili: AI kredity sa minuli."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "$1 ďalšie okná sa neodoslali: AI zoskupí najviac 8 okien za minútu."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: zoskupiť karty mimo pomenovaných skupín"
+  },
+  "groupWindowShort": {
+    "message": "Zoskupiť"
+  },
+  "groupAllWindowsShort": {
+    "message": "Všetky ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Karty ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Skupina kariet bez názvu"
   }
 }

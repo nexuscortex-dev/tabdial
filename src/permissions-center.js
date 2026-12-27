@@ -22,10 +22,33 @@ export function requestCoreTabs() {
   return Promise.resolve(asked).then((granted) => granted === true, () => false);
 }
 
+// The same prompt plus one site's access (the user's own AI server), for a click that needs both: a browser shows one
+// permission prompt per click and refuses a second request, so the two are asked together or not at all.
+export function requestCoreTabsWithOrigin(originPattern) {
+  if (!originPattern) return requestCoreTabs();
+  let asked;
+  try {
+    asked = chrome.permissions.request({ permissions: CORE_TAB_PERMISSIONS, origins: [originPattern] });
+  } catch {
+    asked = false;
+  }
+  return Promise.resolve(asked).then((granted) => granted === true, () => false);
+}
+
 // Whether tabs may be read now. `tabs` alone decides: without it the Tabs API still answers, but with no addresses or titles.
 export async function hasCoreTabs() {
   try {
     return await chrome.permissions.contains({ permissions: ['tabs'] }) === true;
+  } catch {
+    return false;
+  }
+}
+
+// Whether native browser tab grouping can run right now: both APIs must exist and `tabs` + `tabGroups` must be granted.
+export async function hasTabGroups(chromeApi = globalThis.chrome) {
+  if (typeof chromeApi?.tabs?.group !== 'function' || typeof chromeApi?.tabGroups?.update !== 'function') return false;
+  try {
+    return await chromeApi?.permissions?.contains?.({ permissions: ['tabs', 'tabGroups'] }) === true;
   } catch {
     return false;
   }

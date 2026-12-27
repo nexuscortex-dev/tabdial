@@ -1178,6 +1178,10 @@
     "message": "Search bookmarks and history",
     "description": "Drawer: the search box over the bookmarks or the history (the tab open)."
   },
+  "drawerSearchTabs": {
+    "message": "Search open and closed tabs",
+    "description": "Drawer: the same search box on the Tabs tab, where it searches open tabs, recently closed ones and automatic snapshots."
+  },
   "notes": {
     "message": "Notes",
     "description": "Header button, the drawer it opens on the right, and its heading."
@@ -2663,7 +2667,7 @@
     "message": "These pages are open, but their main text is still loading or inside a protected embedded frame (no credits used)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI credits left (briefs use $2; you can still run $1 AI groupings)."
+    "message": "AI credits left: $1. A brief needs $2; AI tab grouping still works."
   },
   "briefOpenAndRead": {
     "message": "Open pages & read"
@@ -2786,13 +2790,16 @@
     "message": "Send tab domains & titles for AI grouping?"
   },
   "aiClusterConsentBody": {
-    "message": "Site domains, page titles and existing card names go to nexuscortex.dev, which passes them to our AI provider to suggest groups (1 cloud AI credit), or straight to your own AI provider if you entered an API key (free). URL parameters, cookies and page text are not sent for this. We don't keep any of it or use it to train AI models."
+    "message": "Site domains, page titles and existing card or tab-group names go to nexuscortex.dev, which passes them to our AI provider to suggest groups (cloud AI credits: 1 per run for task cards, 1 per window for tab groups), or straight to your own AI provider if you entered an API key (free). URL parameters, cookies and page text are not sent for this. We don't keep any of it or use it to train AI models."
   },
   "aiClusterDone": {
     "message": "AI organized into $1 task cards"
   },
   "aiClusterFailed": {
     "message": "AI grouping is temporarily unavailable. Please try again."
+  },
+  "aiClusterNothing": {
+    "message": "AI found nothing to group."
   },
   "aiClusterContinue": {
     "message": "Continue"
@@ -2867,7 +2874,7 @@
     "message": "Organize scope"
   },
   "organizeThisWindow": {
-    "message": "Organize window"
+    "message": "Tuck to cards"
   },
   "aiClusterOptions": {
     "message": "AI grouping options"
@@ -2994,5 +3001,117 @@
   "imageFitCover": {
     "message": "Fill card",
     "description": "Fills the dial card with the picture."
+  },
+  "groupOpenTabsAction": {
+    "message": "Group tabs"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Regroup tabs"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Tuck to cards"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-group new tabs"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Local rules · keeps tabs open"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 tab group"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 tab groups"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 tab"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 tabs"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 tab group"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 tab groups"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Undo ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Grouped $1 into $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "No new tab groups needed"
+  },
+  "tabGroupsFailed": {
+    "message": "Couldn't group the tabs. Please try again."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Couldn't undo the grouping."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: up to $1 credit (1 per window)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: up to $1 credits (1 per window)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 more window was not sent: AI grouping takes 8 windows a minute."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 more windows were not sent: AI grouping takes 8 windows a minute."
+  },
+  "aiFreePoolFull": {
+    "message": "Today's free AI credits for all users are used up. Try again tomorrow, unlock Tabdial Pro, or add your own API key in Settings."
+  },
+  "aiOutFreePack": {
+    "message": "AI credits used up. Buy a +5,000 credit pack, unlock Tabdial Pro, or add your own API key in Settings."
+  },
+  "aiOutFree": {
+    "message": "AI credits used up. Unlock Tabdial Pro or add your own API key in Settings."
+  },
+  "aiOutProPack": {
+    "message": "AI credits used up. Buy a +5,000 credit pack or add your own API key in Settings."
+  },
+  "aiOutPro": {
+    "message": "AI credits used up. Add your own API key in Settings."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 more window was not sent: at most 8 windows at a time. Click again to continue."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 more windows were not sent: at most 8 windows at a time. Click again to continue."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 window wasn't grouped: too many requests. Wait a minute, then try again."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 windows weren't grouped: too many requests. Wait a minute, then try again."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 window wasn't grouped: AI credits ran out."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 windows weren't grouped: AI credits ran out."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI group tabs outside named groups"
+  },
+  "groupWindowShort": {
+    "message": "Group"
+  },
+  "groupAllWindowsShort": {
+    "message": "Group all ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Tuck all ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Untitled tab group",
+    "description": "Heading of a browser tab group without a name, in the lists of open tabs."
   }
 }

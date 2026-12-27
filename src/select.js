@@ -55,6 +55,39 @@ export function remove(state, ids) {
   return record;
 }
 
+// Clear picture ids that only resolve inside the group the item is leaving.
+function clearRefs(item) {
+  for (const d of dialsOf({ dials: [item] })) {
+    delete d.pic;
+    delete d.ico;
+  }
+}
+
+// One dial or folder dragged (newtab.js): before another, or into a folder, or with a dial into a new one (`folder`,
+// its id and name). Nothing is taken out unless it has somewhere to go: a drop on itself, into itself, or with either
+// side gone meanwhile changes nothing and returns false.
+function lift(state, id, targetId) {
+  const from = locate(state, id);
+  const to = locate(state, targetId);
+  if (!from || !to || id === targetId || to.chain.some((f) => f.id === id)) return null;
+  return from.list.splice(from.index, 1)[0];
+}
+export function placeBefore(state, id, beforeId) {
+  const item = lift(state, id, beforeId);
+  if (!item) return false;
+  const { list, index } = locate(state, beforeId);
+  list.splice(index, 0, item);
+  return true;
+}
+export function putInto(state, id, targetId, folder) {
+  const item = lift(state, id, targetId);
+  if (!item) return false;
+  const { list, index } = locate(state, targetId);
+  if (list[index].dials) list[index].dials.push(item);
+  else list[index] = { ...folder, dials: [list[index], item] };
+  return true;
+}
+
 // To the end of another group. One whose address that group has already stays where it is: `kept`.
 export function moveTo(state, ids, groupId, newGroup = false) {
   const to = state.groups.find((g) => g.id === groupId);
@@ -63,7 +96,10 @@ export function moveTo(state, ids, groupId, newGroup = false) {
   const going = places.filter((at) => !kept.includes(at.list[at.index]));
   const record = { ...remember(state, 'move', going), ...(newGroup && { newGroup: groupId }) };
   const items = going.map((at) => at.list[at.index]);
-  for (const at of [...going].reverse()) at.list.splice(at.index, 1);
+  for (const at of [...going].reverse()) {
+    const [item] = at.list.splice(at.index, 1);
+    if (at.group.team !== to.team) clearRefs(item);
+  }
   to?.dials.push(...items);
   return { record, moved: items, kept };
 }
@@ -273,13 +309,23 @@ export function undo(state, record) {
   for (const p of record.places) {
     const now = locate(state, p.id);
     if (record.kind === 'delete' ? now : !now) continue;
-    back.push([p, now ? now.list.splice(now.index, 1)[0] : p.copy]);
+    back.push([p, now ? now.list.splice(now.index, 1)[0] : p.copy, now?.group]);
   }
   // all out first, and the folders that left empty gone, so that each goes back among the same neighbours
   state.groups.forEach((g) => prune(g.dials));
-  for (const [p, item] of back.sort(([a], [b]) => a.index - b.index)) {
+  for (const [p, item, fromGroup] of back.sort(([a], [b]) => a.index - b.index)) {
     const group = state.groups.find((g) => g.id === p.group);
     if (!group) continue;
+    if (fromGroup && fromGroup.team !== group.team) {
+      const origById = new Map(dialsOf({ dials: [p.copy] }).map((d) => [d.id, d]));
+      for (const d of dialsOf({ dials: [item] })) {
+        delete d.pic;
+        delete d.ico;
+        const orig = origById.get(d.id);
+        if (orig && !d.image && orig.pic) d.pic = orig.pic;
+        if (orig && !d.icon && orig.ico) d.ico = orig.ico;
+      }
+    }
     let list = group.dials;
     for (const step of p.path) {
       const at = locate(state, step.id);

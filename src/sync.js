@@ -7,21 +7,27 @@
 // ("between browsers", below) it goes through nexuscortex.dev, encrypted, to every browser that has the code, and so
 // do the dials' thumbnails and their sites' icons ("pictures", at the end).
 //
-// Layout in chrome.storage.sync: `meta` = { rev, n } names the chunks `c:<rev>:0` … `c:<rev>:<n-1>`. Every write uses a new rev and then
-// drops the chunks it replaced, so a reader never mixes two writes, even when two computers write at once.
+// Layout in chrome.storage.sync: `meta` = { rev, n, v } names the chunks `c:<rev>:0` … `c:<rev>:<n-1>`. Every write
+// uses a new rev and then drops the chunks it replaced, so a reader never mixes two writes, even when two computers
+// write at once.
 // Rules that keep dials from being lost:
 //   1. Changes this computer hasn't sent yet are never replaced: a list from elsewhere is merged into them.
-//   2. A computer that has never synced sends nothing until it has merged what the others already have.
+//   2. A list this computer hasn't merged yet isn't written over, and one that has never synced sends nothing before it
+//      has merged what the others have.
 //   3. While this computer's own write is on its way, lists read from sync are ignored.
-// ponytail: the browser's own sync has no versions, so two writes in the same moment still end in the last one;
-// the three-way merge when the other is next read is what keeps one side's deletions and the other's changes both true.
+// The browser's sync keeps only the last write, so each says which writes its list holds (`v`, "versions" below): a
+// list from a computer that hadn't seen this one's changes is merged with them, against the last list both had, rather
+// than taken as the newer one. Known limits: 1.2.9's writes carry no `v`, and `old` only tells when the latest of them
+// was, so added dials can still be lost while some computers run 1.2.9, those added offline on one before it upgraded
+// among them; and a browser profile copied to another computer writes under the same id, unnoticed when the copy's
+// write comes through a third one.
 //
 // The pure helpers are unit-tested in Node; pull() and push() are tested there against a fake chrome.storage.
 import { validPlace } from './weather.js';
 import { liveId } from './live.js';
 import { MAX_CUSTOM_CSS, isMeshBackground, presetById, sanitizeCustomCss, validGroupLooks } from './look.js';
 import { validWorkspaces } from './workspaces.js';
-import { addMissing, dialsOf, fillImages, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
+import { addMissing, dialsOf, fillImages, LOCAL_CHANGED, locked, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
 import * as todos from './todos.js';
@@ -39,6 +45,10 @@ export const newRev = () => `${Date.now().toString(36).padStart(9, '0')}-${Math.
 const revTime = (rev) => parseInt(rev.slice(0, 9), 36);
 // The list's chunks are c:…, the notes' n:… (below), each named by its own meta item.
 const chunkKeys = (rev, n, prefix = 'c') => Array.from({ length: n }, (_, i) => `${prefix}:${rev}:${i}`);
+// The list's chunks from writes that were interrupted or overtaken a while before the one `meta` names.
+const leftovers = (items) => (items.meta ? Object.keys(items).filter((k) => k.startsWith('c:') && revTime(k.slice(2)) < revTime(items.meta.rev) - STALE_MS) : []);
+// What Settings says when the browser refuses a write. Its limit on how often is called a quota too: nothing is full.
+const refusal = (err, full) => (/quota/i.test(err.message) && !/MAX_WRITE_OPERATIONS/.test(err.message) ? t(full) : err.message);
 
 // The dial list as a string, so two lists compare with ===: [[groupId, name, [[dialId, url, title], ...]], ...]. A folder
 // sits among its group's dials as [folderId, name, [...]]: its third item is a list, not a title, of dials and folders.
@@ -88,13 +98,73 @@ function parseList(list) {
 // The synced rows as groups in the shape the page keeps them.
 const groupsOf = (groups) => groups.map(([id, name, ds]) => ({ id, name, dials: itemsOf(ds) }));
 
+// Resolve a dial's picture name synchronously from `state` and `idsByData` (data → id). A local data URL absent from
+// the map was set after `have` was built, so LOCAL_CHANGED guarantees it counts as changed on this computer.
+export function localMediaRef(d, name, field, idsByData, maxData = MAX_DATA) {
+  const data = field === 'icon' ? (d.icon?.startsWith('data:') ? d.icon : '') : (d.image || '');
+  if (!data) return d[name] || '';
+  if (!data.startsWith('data:')) return data;
+  if (data.length > maxData) return '';
+  return idsByData.get(data) || LOCAL_CHANGED;
+}
+
+export const invertPictures = (have) => new Map([...(have || [])].map(([id, data]) => [data, id]));
+
+function sameListNow(groups, list, idsByData) {
+  const ref = (d, name, field) => localMediaRef(d, name, field, idsByData);
+  const walk = (items) => {
+    const out = [];
+    for (const d of items) {
+      if (d.dials) {
+        const rows = walk(d.dials);
+        if (!rows) return null;
+        out.push([d.id, d.name, rows]);
+      } else {
+        const row = [d.id, d.url, d.title, ref(d, 'pic', 'image'), ref(d, 'ico', 'icon')];
+        if (row[3] === LOCAL_CHANGED || row[4] === LOCAL_CHANGED) return null;
+        while (row.length > 3 && !row.at(-1)) row.pop();
+        out.push(row);
+      }
+    }
+    return out;
+  };
+  const out = [];
+  for (const g of groups) {
+    const rows = walk(g.dials);
+    if (!rows) return false;
+    out.push([g.id, g.name, rows]);
+  }
+  return JSON.stringify(out) === list;
+}
+
+export function clearMediaRefs(groups) {
+  let cleared = false;
+  for (const d of (groups || []).flatMap(dialsOf)) {
+    if ('pic' in d) { delete d.pic; cleared = true; }
+    if ('ico' in d) { delete d.ico; cleared = true; }
+  }
+  return cleared;
+}
+
+export function keepOversized(next, prevGroups) {
+  const oldById = new Map(prevGroups.flatMap(dialsOf).map((d) => [d.id, d]));
+  for (const d of next.flatMap(dialsOf)) {
+    const old = oldById.get(d.id);
+    if (!old) continue;
+    if (!d.image && !d.pic && old.image?.startsWith('data:') && old.image.length > MAX_DATA) d.image = old.image;
+    if (!d.icon && !d.ico && old.icon?.startsWith('data:') && old.icon.length > MAX_DATA) d.icon = old.icon;
+  }
+}
+
 // Take the synced list as it is. From the browser's sync it has no pictures: each dial keeps its thumbnail from this
 // computer (matched by id, then address). The site's list says which pictures the dials have: `have` is those this
 // browser has, by id (picturesOf).
 export function applyList(state, list, have) {
   const own = groupsOf(parseList(list));
-  if (have) own.flatMap(dialsOf).forEach((d) => withPictures(d, have));
-  else fillImages(own, state.groups);
+  if (have) {
+    own.flatMap(dialsOf).forEach((d) => withPictures(d, have));
+    keepOversized(own, ownGroups(state.groups));
+  } else fillImages(own, state.groups);
   state.groups = withTeamGroups(state.groups, own);
   if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
 }
@@ -104,44 +174,118 @@ export function applyList(state, list, have) {
 // With the site's list (`have`, as in applyList), a dial that is here without a thumbnail or an icon takes the one the
 // list has for it: a browser that joins with the same sites and no pictures gets them, and doesn't take them away.
 // With `base` (the list as the two sides last met), the merge is a three-way one: a deletion made on one side isn't
-// undone by the other side's unchanged copy (merge.js mergeGroupLists).
+// undone by the other side's unchanged copy (merge.js mergeGroupLists). When `have` is present, picture names are
+// computed synchronously from `state` and `have` at merge time so edits made during earlier awaits are not lost.
 export function mergeList(state, list, have, base = null) {
   const groups = parseList(list);
   if (base) {
     let before = null;
     try { before = groupsOf(parseList(base)); } catch {}
     if (before) {
-      const merged = mergeGroupLists(before, ownGroups(state.groups), groupsOf(groups));
+      const mineNow = ownGroups(state.groups);
+      const idsByData = have && invertPictures(have);
+      const merged = mergeGroupLists(before, mineNow, groupsOf(groups), have && {
+        named: true,
+        refOf: (d, name, field) => localMediaRef(d, name, field, idsByData),
+      });
       if (have) merged.flatMap(dialsOf).forEach((d) => withPictures(d, have));
       state.groups = withTeamGroups(state.groups, merged);
       if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
       return;
     }
   }
-  const here = new Set(ownGroups(state.groups).flatMap((g) => dialsOf(g).map((d) => d.id)));
+  const ownDials = ownGroups(state.groups).flatMap(dialsOf);
+  const allById = new Map(ownDials.map((d) => [d.id, d]));
   for (const [id, name, ds] of groups) {
     let group = ownGroups(state.groups).find((g) => g.id === id || g.name.toLowerCase() === name.toLowerCase());
     if (!group) state.groups.push(group = { id, name, dials: [] });
     const items = itemsOf(ds);
     if (have) {
-      const mine = new Map(dialsOf(group).flatMap((d) => [[urlKey(d.url), d], [d.id, d]]));
+      const groupByUrl = new Map(dialsOf(group).map((d) => [urlKey(d.url), d]));
       for (const theirs of dialsOf({ dials: items })) {
-        const d = mine.get(theirs.id) || mine.get(urlKey(theirs.url));
+        const d = allById.get(theirs.id) || groupByUrl.get(urlKey(theirs.url));
         if (d && !d.image && !d.pic && theirs.pic) d.pic = theirs.pic;
-        if (d && !d.icon && !d.ico && theirs.ico) d.ico = theirs.ico;
+        if (d && !d.icon && !d.ico && theirs.ico && urlKey(d.url) === urlKey(theirs.url)) d.ico = theirs.ico; // an icon is its address's
         withPictures(d || theirs, have);
       }
     }
-    addMissing(group, pick(items, (d) => !here.has(d.id)));
+    addMissing(group, pick(items, (d) => !allById.has(d.id)));
   }
+}
+
+// ---------- versions ----------
+// `v` = { computer's id: how many lists it has written }. `old` stands for the writes of 1.2.9 and before, which have
+// none, by the time of the latest. `syncSeen.v` is what this computer's list holds; `revV`, where it differs, is what
+// the write `rev` itself holds. `syncClient` = { id, seq } is this computer's, kept for good: no count is used twice.
+const newId = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+const validVector = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length <= 300
+  && Object.entries(v).every(([id, count]) => /^(old|[a-z0-9]{8})$/.test(id) && Number.isSafeInteger(count) && count > 0);
+const holds = (a, b) => Object.entries(b).every(([id, count]) => count <= (a[id] || 0));
+const join = (a, b) => Object.fromEntries(Object.keys({ ...a, ...b }).map((id) => [id, Math.max(a[id] || 0, b[id] || 0)]));
+const total = (v) => Object.values(v).reduce((sum, count) => sum + count, 0);
+// A write without `v` is 1.2.9's: it counts as written over `held`.
+const vectorOf = (meta, held) => (validVector(meta.v) ? meta.v : join(held, { old: revTime(meta.rev) || 0 }));
+// What this computer's list holds. A record 1.2.9 left says nothing: it holds that write's while sync still names it.
+const heldBy = (seen, meta) => seen?.v || (seen?.rev ? vectorOf(meta?.rev === seen.rev ? meta : { rev: seen.rev }, {}) : {});
+const fact = (seen, held = seen.v) => ({ rev: seen.rev, v: seen.revV || held, list: seen.list });
+
+// Lists this computer has had (`syncHistory`), to find the one two writes both came from. Each entry stays true, so it
+// is never cleared. Any list both came from loses no dial, an older one only brings back more deleted ones: when there
+// are too many, every other one of the older half goes.
+const HISTORY = 20;
+const HISTORY_CHARS = 250_000;
+async function remember(was) {
+  const { syncHistory = [] } = await chrome.storage.local.get('syncHistory');
+  if (syncHistory.some((h) => h.rev === was.rev)) return;
+  let kept = [...syncHistory, was];
+  while (kept.length > 1 && (kept.length > HISTORY || kept.reduce((sum, h) => sum + h.list.length, 0) > HISTORY_CHARS)) {
+    const thinned = kept.filter((_, i) => i >= kept.length >> 1 || i % 2 === 0);
+    kept = thinned.length < kept.length ? thinned : kept.slice(1);
+  }
+  await chrome.storage.local.set({ syncHistory: kept });
+}
+
+// What to do with a write `seen` (the record with a rev, if any) doesn't name: merge it against `base`, the list both
+// came from (none: keep both), or `keep` this computer's list as it is. `v` is what the list holds afterwards, `revV`
+// what the write holds, and `renew` says another computer has been writing under this one's id.
+function meet(seen, meta, client, history) {
+  const held = heldBy(seen, meta);
+  const revV = vectorOf(meta, held);
+  const forward = { v: revV, revV, base: seen?.list };
+  if (!seen?.v) return forward; // the first meeting, or the first after an upgrade: read as 1.2.9 reads it
+  const inMine = holds(held, revV);
+  const back = inMine && history.some((h) => h.rev === meta.rev) && { v: held, revV, keep: true }; // an older write again
+  if (!validVector(meta.v)) return back || forward;
+  // Another's count above this one's, or a write that says it holds only what this computer has, yet never was here.
+  const renew = revV[client?.id] > client?.seq || (inMine && !back);
+  if (renew) return { v: join(held, revV), revV, renew };
+  if (back) return back;
+  if (holds(revV, held)) return forward; // its writer had seen all this computer has
+  let from;
+  for (const h of [...history, fact(seen)]) {
+    if (holds(held, h.v) && holds(revV, h.v) && (!from || total(h.v) >= total(from.v))) from = h;
+  }
+  return { v: join(held, revV), revV, base: from?.list };
 }
 
 const syncOn = (state) => state.settings.sync !== false;
 const sending = (seen) => seen?.sendingSince && Date.now() - seen.sendingSince < STALE_MS;
-// What this computer last saw (`syncSeen`) belongs to one way only: { rev, n, list } is from the browser's sync,
+// What this computer last saw (`syncSeen`) belongs to one way only: { rev, n, list, v } is from the browser's sync,
 // { space, version, list } from the site. After a change of way, the other's record counts as never synced (rule 2).
-const viaBrowser = (seen) => (seen?.space ? undefined : seen);
+// While push() writes, the record also holds what it is writing, `sending`: once the browser's sync names that write
+// (`meta`), it has been seen, whether or not push() got as far as noting it (a page closed, another tab saving).
+const viaBrowser = (seen, meta) => (seen?.space ? undefined : meta && seen?.sending?.rev === meta.rev ? seen.sending : seen);
 const viaSite = (seen, space) => (seen?.space === space ? seen : null);
+
+// A list short of its chunks is left alone, whoever wrote it, for minutes counted by this computer's clock from when it
+// first saw it so: a write may still be arriving (the old chunks can go before the new `meta` comes), and another
+// computer's clock says nothing. Notes that moment (`syncShort`) and says whether the time is up.
+async function stayedShort(rev) {
+  const { syncShort } = await chrome.storage.local.get('syncShort');
+  if (syncShort?.rev === rev && syncShort.since <= Date.now()) return Date.now() - syncShort.since >= 5 * STALE_MS;
+  await chrome.storage.local.set({ syncShort: { rev, since: Date.now() } }); // or anew: the clock was set back
+  return false;
+}
 
 // Bring in the list from Chrome sync. Returns null if there was nothing new, else the `syncSeen` record the caller
 // must store in the same write as the changed state (store.js syncNow): a page closed in between must not leave the
@@ -151,16 +295,29 @@ export async function pull(state) {
   const items = await chrome.storage.sync.get(null);
   if (items.syncCode) return null; // the list comes from the site: pullSite()
   const list = unpack(items);
-  const syncSeen = viaBrowser((await chrome.storage.local.get('syncSeen')).syncSeen);
+  if (list !== null) await chrome.storage.local.remove('syncShort');
+  else if (items.meta) await stayedShort(items.meta.rev);
+  const syncSeen = viaBrowser((await chrome.storage.local.get('syncSeen')).syncSeen, items.meta);
   if (!list || syncSeen?.rev === items.meta.rev || sending(syncSeen)) return null;
-  const unsent = syncSeen?.list ? listJson(state) !== syncSeen.list : ownGroups(state.groups).some((g) => g.dials.length);
-  if (unsent) mergeList(state, list, null, syncSeen?.list);
-  else applyList(state, list);
-  // Chunks from writes that were interrupted or overtaken a while ago.
-  const oldest = revTime(items.meta.rev) - STALE_MS;
-  const leftovers = Object.keys(items).filter((k) => k.startsWith('c:') && revTime(k.slice(2)) < oldest);
-  if (leftovers.length) await chrome.storage.sync.remove(leftovers);
-  return { rev: items.meta.rev, n: items.meta.n, list };
+  const { syncError } = await chrome.storage.local.get('syncError');
+  try { parseList(list); } catch {
+    await chrome.storage.local.set({ syncError: t('syncUnreadable') }); // push() leaves such a list, so say why
+    return null;
+  }
+  const known = syncSeen?.rev ? syncSeen : undefined;
+  const { syncClient, syncHistory = [] } = await chrome.storage.local.get(['syncClient', 'syncHistory']);
+  const { v, revV, base, keep, renew } = meet(known, items.meta, syncClient, syncHistory);
+  // No await from here to the merge: a dial added between the two would be written over.
+  if (!keep) {
+    const unsent = base ? listJson(state) !== base : ownGroups(state.groups).some((g) => g.dials.length);
+    if (unsent) mergeList(state, list, null, base);
+    else applyList(state, list);
+  }
+  if (known) await remember(fact(known, heldBy(known, items.meta)));
+  if (syncError === t('syncUnreadable')) await chrome.storage.local.set({ syncError: '' });
+  const old = leftovers(items);
+  if (old.length) await chrome.storage.sync.remove(old).catch(() => {});
+  return { rev: items.meta.rev, n: items.meta.n, list, v, ...(revV !== v && { revV }), ...((renew || known?.renew) && { renew: true }) };
 }
 
 // Send the list to Chrome sync if it changed. A failure (quota, rate limit) is kept for Settings to show,
@@ -170,20 +327,39 @@ export async function push(state) {
   if (!syncOn(state)) return null;
   const code = await syncCode();
   if (code) return await siteAllowed() ? pushSite(state, code) : null;
+  // One page at a time: two pushing at once would count the same write twice. Without the lock in time, a later save sends.
+  await locked('tabdial-sync-push', () => pushList(state), () => {});
+}
+
+async function pushList(state) {
   const list = listJson(state);
-  const syncSeen = viaBrowser((await chrome.storage.local.get('syncSeen')).syncSeen);
-  if (list === syncSeen?.list) return;
-  if (!syncSeen?.rev && (await chrome.storage.sync.get('meta')).meta) return; // rule 2: pull() merges first
+  const there = await chrome.storage.sync.get(null);
+  const { meta } = there;
+  const short = meta && unpack(there) === null;
+  const syncSeen = viaBrowser((await chrome.storage.local.get('syncSeen')).syncSeen, meta);
+  if (short) { // one that stays short is sent again, or sending would stop for good: by a computer that has synced
+    if (!syncSeen?.rev || !(await stayedShort(meta.rev))) return;
+  } else if (list === syncSeen?.list || (meta && meta.rev !== syncSeen?.rev)) return; // nothing new, or rule 2: pull() merges first
   const rev = newRev();
   const items = pack(list, rev);
-  await chrome.storage.local.set({ syncSeen: { ...syncSeen, sendingSince: Date.now() } }); // rule 3
+  const { syncClient } = await chrome.storage.local.get('syncClient');
+  const client = { id: !syncClient || syncSeen?.renew ? newId() : syncClient.id, seq: (syncClient?.seq || 0) + 1 };
+  // Over a list short of its chunks too, only what this computer holds: its writer, back, merges the two.
+  const held = heldBy(syncSeen, meta);
+  const v = items.meta.v = { ...held, [client.id]: client.seq };
+  await chrome.storage.local.set({ syncClient: client }); // before the write: a count skipped is fine, one used twice isn't
+  if (syncSeen?.rev) await remember(fact(syncSeen, held));
+  await chrome.storage.local.set({ syncSeen: { ...syncSeen, sendingSince: Date.now(), sending: { rev, n: items.meta.n, list, v } } }); // rule 3
   try {
     await chrome.storage.sync.set(items);
-    if (syncSeen?.rev) await chrome.storage.sync.remove(chunkKeys(syncSeen.rev, syncSeen.n));
-    await chrome.storage.local.set({ syncSeen: { rev, n: items.meta.n, list }, syncError: '' });
+    // Only tidying: the list is sent whether or not the old chunks go, and a later send tries those again.
+    const old = [...(syncSeen?.rev ? chunkKeys(syncSeen.rev, syncSeen.n) : []), ...leftovers(there)];
+    if (old.length) await chrome.storage.sync.remove(old).catch(() => {});
+    await chrome.storage.local.set({ syncSeen: { rev, n: items.meta.n, list, v }, syncError: '' });
+    await chrome.storage.local.remove('syncShort');
   } catch (err) {
     await (syncSeen ? chrome.storage.local.set({ syncSeen }) : chrome.storage.local.remove('syncSeen'));
-    await chrome.storage.local.set({ syncError: /quota/i.test(err.message) ? t('syncTooLong') : err.message });
+    await chrome.storage.local.set({ syncError: refusal(err, 'syncTooLong') });
   }
 }
 
@@ -370,7 +546,7 @@ export async function pushNotes(state, kind = 'notes') {
     await chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null)).filter(old));
     await chrome.storage.local.set({ [seenKey]: { rev, n: items[kind].n, notes, ...(repeats && { repeats }) } });
   } catch (err) {
-    await chrome.storage.local.set({ syncError: /quota/i.test(err.message) ? t(tooLong) : err.message });
+    await chrome.storage.local.set({ syncError: refusal(err, tooLong) });
   }
 }
 
@@ -422,14 +598,42 @@ async function keysOf(code) {
   return { credential: await part('Tabdial sync credential'), key: await part('Tabdial sync key') };
 }
 
+export const syncSpaceOf = async (code) => {
+  const parsed = parseCode(code);
+  return parsed ? (await keysOf(parsed)).credential : null;
+};
+
 // The list no longer travels in the browser's sync: left there, a later "Stop" would bring back what it held.
 const leaveBrowserSync = async () => chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null))
   .filter((k) => ['meta', 'notes', 'todos', 'todoRepeats'].includes(k) || /^[cnt]:/.test(k)));
 
+const clearSiteSeen = async () => {
+  const { syncSeen } = await chrome.storage.local.get('syncSeen');
+  if (syncSeen?.space) await chrome.storage.local.remove('syncSeen');
+};
+
+// Handle a chrome.storage.sync change to syncCode on an open tab. Switching codes is left to pullSite(), whose
+// !seen check drops stale names only once the new space is actually reached, so a brief C -> D -> C keeps both
+// syncSeen and pending picture names. Only when the code is gone and own groups carry pic/ico do we drop the site
+// baseline and clear them. Returns true when the caller should save and redraw.
+export async function syncCodeChanged(state, { oldValue, newValue }) {
+  if (!oldValue || newValue || oldValue === newValue) return false;
+  if (await syncCode()) return false;
+  const own = ownGroups(state.groups);
+  if (!own.flatMap(dialsOf).some((d) => 'pic' in d || 'ico' in d)) return false;
+  await clearSiteSeen();
+  if (await syncCode()) return false;
+  return clearMediaRefs(own);
+}
+
 // "stopped": the list was deleted from another of the user's browsers ("Stop everywhere"). This browser keeps its dials
-// and goes back to the browser's own sync.
-const stopped = async (err) => {
-  if (err.code === 'stopped') await chrome.storage.sync.remove('syncCode');
+// and goes back to the browser's own sync. Unfetched pic/ico names from the stopped code can never be resolved again.
+const stopped = async (err, state) => {
+  if (err.code === 'stopped') {
+    await chrome.storage.sync.remove('syncCode');
+    await clearSiteSeen();
+    if (state) clearMediaRefs(ownGroups(state.groups));
+  }
   throw err;
 };
 
@@ -464,11 +668,13 @@ export async function useCode(text) {
 // Settings: stop here (this browser, and through its own sync the same browser on the user's other computers), or
 // everywhere: then the list is deleted from the site, and the other browsers stop when they next ask for it. Every
 // browser keeps its dials.
-export async function stopSync(everywhere) {
+export async function stopSync(everywhere, state) {
   const code = await syncCode();
   if (code && everywhere) await ask('delete', { credential: (await keysOf(code)).credential }, SITE);
   await chrome.storage.sync.remove('syncCode');
   await chrome.storage.local.remove('syncStacksPending');
+  await clearSiteSeen();
+  if (state) clearMediaRefs(ownGroups(state.groups));
 }
 
 // Ask the site for the list: at most once a minute per computer unless `now`, and never while a page is loading
@@ -484,9 +690,11 @@ export async function pullSite(state, now = false) {
   await chrome.storage.local.set({ syncCheckedAt: Date.now() });
   const { credential, key } = await keysOf(code);
   const answer = await ask('read', { credential, version: viaSite(sent, credential)?.version || 0 }, SITE).catch(async (err) => {
-    if (err.code !== 'none') return stopped(err);
+    if (err.code !== 'none') return stopped(err, state);
     if (!viaSite(sent, credential)) {
       await chrome.storage.sync.remove('syncCode');
+      if (sent?.space) await chrome.storage.local.remove('syncSeen');
+      clearMediaRefs(ownGroups(state.groups));
       throw err;
     }
     await chrome.storage.local.set({ syncSeen: { space: credential, version: 0, list: '' } });
@@ -500,9 +708,13 @@ export async function pullSite(state, now = false) {
   const seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
   if (seen?.version >= answer.version) return null;
   const unsent = seen ? await siteList(state, key) !== seen.list : ownGroups(state.groups).some((g) => g.dials.length);
+  // No baseline for this space means any local pic/ico names belong to a previous space and must not enter it.
+  if (!seen) clearMediaRefs(ownGroups(state.groups));
   const { stacks } = await loadStacks();
   const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
-  if (unsent) mergeList(state, list, have, seen?.list);
+  // Check synchronously again after awaiting stacks and picture hashes in case the user edited a dial meanwhile.
+  const changedNow = seen ? !sameListNow(ownGroups(state.groups), seen.list, invertPictures(have)) : ownGroups(state.groups).some((g) => g.dials.length);
+  if (unsent || changedNow) mergeList(state, list, have, seen?.list);
   else applyList(state, list, have);
   if (!seen) await leaveBrowserSync();
   return { space: credential, version: answer.version, list, look: look ? takeLook(state, lookOf(look), seen?.look) : seen?.look,
@@ -537,7 +749,7 @@ async function pushSite(state, code, withLook = false) {
       const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)), stacks: stacksIndex }), pictures }, SITE).catch((err) => {
         if (err.code === 'conflict') return err.answer;
         if (err.code === 'none') return { version: 0 }; // the site has lost the list: store it again
-        return stopped(err);
+        return stopped(err, state);
       });
       if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats, ...(seen.stacksBase && { stacksBase: seen.stacksBase }) };
       else if (answer.payload) {
@@ -773,7 +985,7 @@ export async function sendBatches(key, have, wanted, put, left) {
 // A note's body and pictures come the same way: the body first, then the pictures it names. So do the bodies of the task
 // cards the list named and this browser lacked (`syncStacksPending`), which are merged into its own; that counts as
 // something coming only if a card changed.
-export async function fetchPictures(state) {
+export async function fetchPictures(state, fetched = null) {
   const waiting = () => ownGroups(state.groups).flatMap(dialsOf).filter((d) => d.pic || d.ico);
   const pending = await stacksPending();
   const code = (waiting().length || namedIn(state.notes).length || pending.length) && syncOn(state) && await syncCode();
@@ -781,13 +993,14 @@ export async function fetchPictures(state) {
   const { credential, key } = await keysOf(code);
   const stacks = { wanted: pending.map((p) => p.body), have: new Map() };
   let got = false;
-  while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes, stacks)) got = true;
+  while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes, stacks, fetched)) got = true;
   return (stacks.have.size && await takeFetchedStacks(credential, pending, stacks.have)) || got;
 }
 
 // `get` asks the site for some of the pictures these dials (and notes) name; one that isn't what its id says is left out.
 // `stacks` ({ wanted: ids of task card bodies, have: Map filled with those that came }) asks for those bodies too.
-export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted: [], have: new Map() }) {
+// When `fetched` (Map) is given, every verified entry is recorded in it so store.js can patch the freshest stored state.
+export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted: [], have: new Map() }, fetched = null) {
   let got = false;
   const bodies = new Set(stacks.wanted.filter((id) => !stacks.have.has(id)));
   for (let asking = [...new Set(waiting.flatMap((d) => [d.pic, d.ico]).concat(namedIn(notes), [...bodies]).filter(isPicture))]; asking.length;) {
@@ -799,6 +1012,7 @@ export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted
     }
     if (!have.size) asking = asking.slice(BATCH); // the site has none of these yet
     else {
+      if (fetched) for (const [id, data] of have) if (!bodies.has(id)) fetched.set(id, data);
       const images = new Map([...have].filter(([, data]) => data.startsWith('data:image/'))); // a note's body is text
       waiting.forEach((d) => withPictures(d, images));
       fill(notes, have);

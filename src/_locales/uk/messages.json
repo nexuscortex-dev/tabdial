@@ -1014,6 +1014,9 @@
   "drawerSearch": {
     "message": "Пошук у закладках та історії"
   },
+  "drawerSearchTabs": {
+    "message": "Пошук у відкритих і закритих вкладках"
+  },
   "notes": {
     "message": "Нотатки"
   },
@@ -2364,7 +2367,7 @@
     "message": "Ці сторінки відкриті, але основний текст ще завантажується або міститься в захищеному фреймі (кредити не списано)."
   },
   "briefInsufficientCredits": {
-    "message": "Залишилось $1 AI-кредитів (для зведення потрібно $2; ви ще можете виконати $1 AI-групувань)."
+    "message": "Залишилось AI-кредитів: $1. Для зведення потрібно $2; групування вкладок із ШІ досі працює."
   },
   "briefOpenAndRead": {
     "message": "Відкрити сторінки й прочитати"
@@ -2487,13 +2490,16 @@
     "message": "Надіслати домени й заголовки вкладок для групування ШІ?"
   },
   "aiClusterConsentBody": {
-    "message": "Домени сайтів, заголовки сторінок і наявні назви карток надсилаються на nexuscortex.dev, який передає їх нашому ШІ-провайдеру для пропозиції груп (1 хмарний AI-кредит), або напряму вашому власному ШІ-провайдеру, якщо ви ввели API-ключ (безкоштовно). Параметри URL, cookie та текст сторінок для цього не надсилаються. Ми нічого з цього не зберігаємо і не використовуємо для навчання ШІ-моделей."
+    "message": "Домени, заголовки й назви наявних карток або груп вкладок надсилаються на nexuscortex.dev і нашому ШІ-провайдеру (хмарні AI-кредити: 1 за раз для карток завдань, 1 за кожне вікно для груп вкладок), або прямо вашому провайдеру з власним API-ключем (безплатно). Параметри URL, cookie і текст сторінок не надсилаються. Нічого не зберігається й не йде на навчання моделей."
   },
   "aiClusterDone": {
     "message": "ШІ розподілив на $1 карток завдань"
   },
   "aiClusterFailed": {
     "message": "Групування ШІ тимчасово недоступне. Спробуйте пізніше."
+  },
+  "aiClusterNothing": {
+    "message": "ШІ не знайшов, що розкладати."
   },
   "aiClusterContinue": {
     "message": "Продовжити"
@@ -2568,7 +2574,7 @@
     "message": "Область упорядкування"
   },
   "organizeThisWindow": {
-    "message": "Упорядкувати вікно"
+    "message": "У картки"
   },
   "aiClusterOptions": {
     "message": "Параметри ШІ-групування"
@@ -2690,5 +2696,140 @@
   },
   "imageFitCover": {
     "message": "Заповнити"
+  },
+  "groupOpenTabsAction": {
+    "message": "Згрупувати"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Перезібрати"
+  },
+  "aiGroupTabsShort": {
+    "message": "ШІ"
+  },
+  "popupTuckCards": {
+    "message": "У картки"
+  },
+  "autoGroupNewTabs": {
+    "message": "Автогрупування нових"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Локально · не закриває"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ Груп: $1"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ Груп: $1"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ Груп: $1"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Скас. ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Вкладок: $1 → груп: $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Нові групи не потрібні"
+  },
+  "tabGroupsFailed": {
+    "message": "Не вдалося згрупувати вкладки. Спробуйте ще раз."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Не вдалося скасувати групування."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ ШІ: до $1 кредиту (1 на вікно)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ ШІ: до $1 кредитів (1 на вікно)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ ШІ: до $1 кредитів (1 на вікно)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Не надіслано вікон: $1. ШІ групує 8 вікон на хвилину."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Не надіслано вікон: $1. ШІ групує 8 вікон на хвилину."
+  },
+  "aiFreePoolFull": {
+    "message": "Безкоштовні AI-кредити на сьогодні для всіх користувачів закінчилися. Спробуйте завтра, розблокуйте Tabdial Pro або додайте власний API-ключ у розділі «Налаштування»."
+  },
+  "aiOutFreePack": {
+    "message": "AI-кредити закінчилися. Купіть пакет +5 000 кредитів, розблокуйте Tabdial Pro або додайте власний API-ключ у розділі «Налаштування»."
+  },
+  "aiOutFree": {
+    "message": "AI-кредити закінчилися. Розблокуйте Tabdial Pro або додайте власний API-ключ у розділі «Налаштування»."
+  },
+  "aiOutProPack": {
+    "message": "AI-кредити закінчилися. Купіть пакет +5 000 кредитів або додайте власний API-ключ у розділі «Налаштування»."
+  },
+  "aiOutPro": {
+    "message": "AI-кредити закінчилися. Додайте власний API-ключ у розділі «Налаштування»."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Не надіслано вікон: $1. За один раз не більше 8 вікон. Натисніть ще раз, щоб продовжити."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "Не надіслано вікон: $1. За один раз не більше 8 вікон. Натисніть ще раз, щоб продовжити."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Не надіслано вікон: $1. За один раз не більше 8 вікон. Натисніть ще раз, щоб продовжити."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "Не згруповано вікон: $1. Забагато запитів. Зачекайте хвилину й спробуйте ще раз."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "Не згруповано вікон: $1. Забагато запитів. Зачекайте хвилину й спробуйте ще раз."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "Не згруповано вікон: $1. Забагато запитів. Зачекайте хвилину й спробуйте ще раз."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "Не згруповано вікон: $1. AI-кредити закінчилися."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "Не згруповано вікон: $1. AI-кредити закінчилися."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "Не згруповано вікон: $1. AI-кредити закінчилися."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "Не надіслано вікон: $1. ШІ групує 8 вікон на хвилину."
+  },
+  "aiGroupTabStripAction": {
+    "message": "ШІ: згрупувати вкладки поза групами з назвою"
+  },
+  "groupWindowShort": {
+    "message": "У групи"
+  },
+  "groupAllWindowsShort": {
+    "message": "Усі ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Картки ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Група вкладок без назви"
   }
 }

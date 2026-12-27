@@ -103,6 +103,16 @@ export async function noteBriefQuota({ remaining, tier, period, limit, packAvail
   return next;
 }
 
+// Out of cloud AI credits, in the page's language, told apart as the server's limitErrorMessage (web/api/purchases.js)
+// does. Any other code keeps the server's own words.
+export function aiLimitText({ code, remaining, required, tier, packAvailable, message } = {}) {
+  if (code === 'free_pool_exhausted') return t('aiFreePoolFull');
+  if (code !== 'limit_reached') return message || '';
+  if (remaining > 0) return t('briefInsufficientCredits', remaining, required || 10);
+  if (tier === 'pro') return t(packAvailable ? 'aiOutProPack' : 'aiOutPro');
+  return t(packAvailable ? 'aiOutFreePack' : 'aiOutFree');
+}
+
 export const isPaid = async () => Boolean((await chrome.storage.local.get('paid')).paid);
 export const hasAskedToPay = async () => Boolean(await storedPurchaseId());
 

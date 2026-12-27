@@ -313,6 +313,18 @@ export async function permissionNote(text) {
   return was && !(await historyOn()) ? t('jumpHistoryAgain', t('jumpHistory')) : '';
 }
 
+// Shrink inline data images that exceed `maxLen` through the caller's compressor (canvas lives in newtab.js, keeping
+// this module testable in Node). Failures and non-smaller outputs leave the original image intact so imports never break.
+export async function shrinkImportedImages(groups, shrink, maxLen) {
+  const dials = groups.flatMap(dialsOf).filter((d) => typeof d.image === 'string' && /^data:image\//i.test(d.image) && d.image.length > maxLen);
+  for (const d of dials) {
+    try {
+      const next = await shrink(d.image);
+      if (typeof next === 'string' && next && next.length < d.image.length) d.image = next;
+    } catch {}
+  }
+}
+
 // Merge imported groups into state: same-named groups are combined, and so are same-named folders in them, and dials
 // already there (same address) are skipped, except that an imported thumbnail or icon fills one the dial is missing
 // (e.g. after its list came back from sync without images). A folder with no dial in it, however deep, is left out.
@@ -332,8 +344,8 @@ export function mergeImport(state, groups) {
     const items = g.dials.map(item);
     for (const d of dialsOf({ dials: items })) {
       const have = dialsOf(target).find((x) => x.url === d.url);
-      if (have && !have.image && d.image) { have.image = d.image; thumbnails++; }
-      if (have && !have.icon && !have.ico && d.icon) have.icon = d.icon;
+      if (have && !have.image && d.image) { have.image = d.image; delete have.pic; thumbnails++; }
+      if (have && !have.icon && d.icon) { have.icon = d.icon; delete have.ico; }
     }
     const before = added;
     added += addMissing(target, items);

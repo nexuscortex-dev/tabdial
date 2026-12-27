@@ -751,7 +751,7 @@
     "message": "\"$1\" grubunu düzenle"
   },
   "sortAbout": {
-    "message": "Tabdial, \"$2\" içindeki $1 için daha uygun bir grup önerebilir. Bunun için sitelerin adlarını (example.com gibi) ve başlıklarını, ayrıca diğer gruplarınızın adlarını ve birkaç sitesini nexuscortex.dev'e gönderir; o da ABD'deki bir yapay zekâ hizmeti olan TypeSafe'e sorar. Bunların hiçbirini saklamayız. Siz onaylamadan hiçbir şey taşınmaz."
+    "message": "Tabdial, \"$2\" içindeki $1 için daha uygun bir grup önerebilir. Bunun için sitelerin adlarını (example.com gibi) ve başlıklarını, ayrıca diğer gruplarınızın adlarını ve birkaç sitesini nexuscortex.dev'e gönderir; o da ABD'deki bir YZ hizmeti olan TypeSafe'e sorar. Bunların hiçbirini saklamayız. Siz onaylamadan hiçbir şey taşınmaz."
   },
   "sortContinue": {
     "message": "Devam"
@@ -998,6 +998,9 @@
   },
   "drawerSearch": {
     "message": "Yer imlerinde ve geçmişte ara"
+  },
+  "drawerSearchTabs": {
+    "message": "Açık ve kapatılan sekmelerde ara"
   },
   "notes": {
     "message": "Notlar"
@@ -1821,7 +1824,7 @@
     "message": "Yeni gruplar"
   },
   "sortAboutFolders": {
-    "message": "Tabdial, \"$2\" içindeki $1 öğesini klasörlere düzenleyebilir. Bunun için site adlarını (example.com gibi) ve başlıklarını, ayrıca bu gruptaki klasör adlarını ve birkaç site adını nexuscortex.dev adresine gönderir; o da ABD'deki yapay zeka hizmeti TypeSafe'e sorar. Hiçbirini saklamayız. Siz onaylayana kadar hiçbir şey taşınmaz."
+    "message": "Tabdial, \"$2\" içindeki $1 öğesini klasörlere düzenleyebilir. Bunun için site adlarını (example.com gibi) ve başlıklarını, ayrıca bu gruptaki klasör adlarını ve birkaç site adını nexuscortex.dev adresine gönderir; o da ABD'deki YZ hizmeti TypeSafe'e sorar. Hiçbirini saklamayız. Siz onaylayana kadar hiçbir şey taşınmaz."
   },
   "sortAllowNewFolders": {
     "message": "Uygun klasör yoksa yeni klasör öner"
@@ -1854,7 +1857,7 @@
     "message": "Hedefte zaten bulunan $1 atlandı."
   },
   "proFeatureSort": {
-    "message": "Yapay Zeka Düzenleme — siteleri doğru grup veya klasörlere ayırın"
+    "message": "YZ Düzenleme — siteleri doğru grup veya klasörlere ayırın"
   },
   "proFeatureCleanup": {
     "message": "Kitaplık temizliği — kopyaları silin, başlıkları sadeleştirin, bozuk bağlantıları bulun"
@@ -2073,7 +2076,7 @@
     "message": "Standart kategorilerle yeniden oluştur"
   },
   "sortAboutAll": {
-    "message": "Tabdial, tüm kişisel gruplarınızdaki $1 için yeniden sıralama önerebilir. Bunun için alan adları (ör. example.com), başlıklar ve örnek sitelerle hedef grup adları nexuscortex.dev adresine gönderilir ve ABD’deki TypeSafe yapay zeka hizmetine sorulur. Ekip grupları hariçtir. Hiçbir veri saklanmaz ve siz onaylamadan hiçbir şey taşınmaz."
+    "message": "Tabdial, tüm kişisel gruplarınızdaki $1 için yeniden sıralama önerebilir. Bunun için alan adları (ör. example.com), başlıklar ve örnek sitelerle hedef grup adları nexuscortex.dev adresine gönderilir ve ABD’deki TypeSafe YZ hizmetine sorulur. Ekip grupları hariçtir. Hiçbir veri saklanmaz ve siz onaylamadan hiçbir şey taşınmaz."
   },
   "sortLimitNote": {
     "message": "Tek seferde yalnızca ilk 500 site sıralanır."
@@ -2100,7 +2103,7 @@
     "message": "Tümünü geri yükle"
   },
   "briefConsentTitle": {
-    "message": "Yapay zeka özeti oluşturulsun mu?"
+    "message": "YZ özeti oluşturulsun mu?"
   },
   "briefConsentText": {
     "message": "Özet yazmak için bu kartın adı ile sayfalarının başlıkları, adresleri ve çıkarılan metni nexuscortex.dev'e gönderilir; o da bunları YZ sağlayıcımıza iletir (10 bulut YZ kredisi veya kendi API anahtarınızla ücretsiz). Bunların hiçbirini saklamayız ve YZ modellerini eğitmek için kullanmayız."
@@ -2112,7 +2115,7 @@
     "message": "Devam et"
   },
   "byokTitle": {
-    "message": "Bulut AI ve kendi API anahtarınız"
+    "message": "Bulut YZ ve kendi API anahtarınız"
   },
   "byokHint": {
     "message": "Kendi API anahtarınız (isteğe bağlı, ücretsiz). Anahtarınız yalnızca bu tarayıcıda kalır; asla senkronize edilmez veya yedeklere eklenmez."
@@ -2211,7 +2214,7 @@
     "message": "Sekmeleriniz görev olarak canlansın"
   },
   "workspaceGuideText": {
-    "message": "Açık sekmelerinizi düzenli görev kartlarına toplayın. Bağlamını, notlarını, yapılacaklarını ve yapay zeka özetini koruyun — gerektiğinde tüm sahneyi tek tıkla geri getirin."
+    "message": "Açık sekmelerinizi düzenli görev kartlarına toplayın. Bağlamını, notlarını, yapılacaklarını ve YZ özetini koruyun — gerektiğinde tüm sahneyi tek tıkla geri getirin."
   },
   "workspaceGuideAction": {
     "message": "Açık sekmelerimi 1 saniyede düzenle"
@@ -2250,7 +2253,7 @@
     "message": "Takip"
   },
   "proCloudQuota": {
-    "message": "Bulut Yapay Zeka kredisi: $1 / $2 (özet 10 · grup 1)"
+    "message": "Bulut YZ kredisi: $1 / $2 (özet 10 · grup 1)"
   },
   "byokProtocol": {
     "message": "Protokol"
@@ -2268,7 +2271,7 @@
     "message": "Claude (Haiku 5.5)"
   },
   "briefNetworkError": {
-    "message": "Yapay zeka özeti hizmetine şu anda ulaşılamıyor. Ağınızı kontrol edin; kendi API anahtarınızı kullanıyorsanız anahtarı ve uç noktayı da kontrol edin."
+    "message": "YZ özeti hizmetine şu anda ulaşılamıyor. Ağınızı kontrol edin; kendi API anahtarınızı kullanıyorsanız anahtarı ve uç noktayı da kontrol edin."
   },
   "briefFillByok": {
     "message": "Kendi API anahtarınızı ekleyin"
@@ -2337,7 +2340,7 @@
     "message": "Bu sayfalar açık ancak ana metin hâlâ yükleniyor veya korumalı bir çerçevede (kredi düşülmedi)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 YZ kredisi kaldı (özetler $2 gerektirir; yine de $1 YZ gruplaması çalıştırabilirsiniz)."
+    "message": "Kalan YZ kredisi: $1. Bir özet $2 gerektirir; YZ ile sekme gruplama hâlâ çalışır."
   },
   "briefOpenAndRead": {
     "message": "Sayfaları aç ve oku"
@@ -2367,7 +2370,7 @@
     "message": "2. Uykuya al · anında geri al"
   },
   "whatsNewStep3": {
-    "message": "3. Tek tıkla yapay zeka özeti"
+    "message": "3. Tek tıkla YZ özeti"
   },
   "whatsNewPlayPause": {
     "message": "Demoyu oynat veya duraklat"
@@ -2436,7 +2439,7 @@
     "message": "✦ 100 ücretsiz YZ kredisi · 4 protokollü BYOK ücretsiz"
   },
   "whatsNewTrust3": {
-    "message": "🔒 Önce yerel · AI isteklerini saklamayız"
+    "message": "🔒 Önce yerel · YZ isteklerini saklamayız"
   },
   "whatsNewActionOrganize": {
     "message": "$1 sekmeyi düzenle (toplayınca $2 MB açılır)"
@@ -2445,28 +2448,31 @@
     "message": "Living Workspace ve YZ özetleri — açık sekmeleri görev kartlarında toplayın ve kaynaklı özetler alın"
   },
   "aiClusterAction": {
-    "message": "Yapay zeka ile düzenle"
+    "message": "YZ ile düzenle"
   },
   "aiClusterStash": {
-    "message": "Yapay zeka ile ayır"
+    "message": "YZ ile ayır"
   },
   "aiClusterAuto": {
-    "message": "Hızlı depoyu yapay zeka ile otomatik ayır"
+    "message": "Hızlı depoyu YZ ile otomatik ayır"
   },
   "aiClusterWorking": {
-    "message": "Yapay zeka düzenliyor…"
+    "message": "YZ düzenliyor…"
   },
   "aiClusterConsentTitle": {
-    "message": "Yapay zeka gruplaması için alan adları ve başlıklar gönderilsin mi?"
+    "message": "YZ gruplaması için alan adları ve başlıklar gönderilsin mi?"
   },
   "aiClusterConsentBody": {
-    "message": "Site alan adları, sayfa başlıkları ve mevcut kart adları grup önermek için nexuscortex.dev'e gönderilir ve YZ sağlayıcımıza iletilir (1 bulut YZ kredisi) ya da bir API anahtarı girdiyseniz doğrudan kendi YZ sağlayıcınıza gider (ücretsiz). Bunun için URL parametreleri, çerezler ve sayfa metni gönderilmez. Bunların hiçbirini saklamayız ve YZ modellerini eğitmek için kullanmayız."
+    "message": "Site alan adları, sayfa başlıkları ve mevcut kart veya sekme grubu adları grup önermek için nexuscortex.dev'e gönderilir ve YZ sağlayıcımıza iletilir (bulut YZ kredisi: görev kartları için her seferinde 1, sekme grupları için pencere başına 1) ya da bir API anahtarı girdiyseniz doğrudan kendi YZ sağlayıcınıza gider (ücretsiz). Bunun için URL parametreleri, çerezler ve sayfa metni gönderilmez. Bunların hiçbirini saklamayız ve YZ modellerini eğitmek için kullanmayız."
   },
   "aiClusterDone": {
-    "message": "Yapay zeka $1 görev kartına ayırdı"
+    "message": "YZ $1 görev kartına ayırdı"
   },
   "aiClusterFailed": {
-    "message": "Yapay zeka gruplaması geçici olarak kullanılamıyor. Lütfen tekrar deneyin."
+    "message": "YZ gruplaması geçici olarak kullanılamıyor. Lütfen tekrar deneyin."
+  },
+  "aiClusterNothing": {
+    "message": "YZ düzenlenecek bir şey bulamadı."
   },
   "aiClusterContinue": {
     "message": "Devam et"
@@ -2475,7 +2481,7 @@
     "message": "$1 sekme · $2 MB"
   },
   "popupWorkspaceHint": {
-    "message": "Açık sekmeleri görev kartlarına ve yapay zeka özetlerine dönüştür"
+    "message": "Açık sekmeleri görev kartlarına ve YZ özetlerine dönüştür"
   },
   "popupAiBrief": {
     "message": "YZ özeti"
@@ -2541,10 +2547,10 @@
     "message": "Düzenleme kapsamı"
   },
   "organizeThisWindow": {
-    "message": "Pencereyi düzenle"
+    "message": "Kartlara al"
   },
   "aiClusterOptions": {
-    "message": "Yapay zekâ gruplama seçenekleri"
+    "message": "YZ gruplama seçenekleri"
   },
   "permissionsTab": {
     "message": "İzinler"
@@ -2593,7 +2599,7 @@
     "message": "Web sayfası içeriğine erişim (varsayılan kapalı)"
   },
   "briefKeepAccessLabel": {
-    "message": "Yapay zekâ özetleri için sayfa erişimini hatırla (tekrar sorma)"
+    "message": "YZ özetleri için sayfa erişimini hatırla (tekrar sorma)"
   },
   "briefKeepAccessDesc": {
     "message": "Varsayılan olarak özetler yalnızca karttaki siteleri ister ve hemen geri bırakır. İstediğiniz zaman iptal edebilirsiniz."
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Doldur"
+  },
+  "groupOpenTabsAction": {
+    "message": "Sekmeleri grupla"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Yeniden grupla"
+  },
+  "aiGroupTabsShort": {
+    "message": "YZ"
+  },
+  "popupTuckCards": {
+    "message": "Kartlara al"
+  },
+  "autoGroupNewTabs": {
+    "message": "Yenileri oto-grupla"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Yerel · sekmeler açık kalır"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 sekme grubu"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 sekme grubu"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 sekme"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 sekme"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 gruba"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 gruba"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Geri al ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 $2 alındı"
+  },
+  "tabGroupsNoChange": {
+    "message": "Yeni grup gerekmiyor"
+  },
+  "tabGroupsFailed": {
+    "message": "Sekmeler gruplanamadı. Lütfen tekrar deneyin."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Gruplama geri alınamadı."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ YZ: en fazla $1 kredi (pencere başına 1)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ YZ: en fazla $1 kredi (pencere başına 1)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 pencere daha gönderilmedi: YZ dakikada 8 pencere gruplar."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 pencere daha gönderilmedi: YZ dakikada 8 pencere gruplar."
+  },
+  "aiFreePoolFull": {
+    "message": "Bugünün tüm kullanıcılara ayrılan ücretsiz YZ kredisi bitti. Yarın tekrar deneyin, Tabdial Pro'nun kilidini açın veya Ayarlar'a kendi API anahtarınızı ekleyin."
+  },
+  "aiOutFreePack": {
+    "message": "YZ kredisi bitti. +5.000 kredilik paket satın alın, Tabdial Pro'nun kilidini açın veya Ayarlar'a kendi API anahtarınızı ekleyin."
+  },
+  "aiOutFree": {
+    "message": "YZ kredisi bitti. Tabdial Pro'nun kilidini açın veya Ayarlar'a kendi API anahtarınızı ekleyin."
+  },
+  "aiOutProPack": {
+    "message": "YZ kredisi bitti. +5.000 kredilik paket satın alın veya Ayarlar'a kendi API anahtarınızı ekleyin."
+  },
+  "aiOutPro": {
+    "message": "YZ kredisi bitti. Ayarlar'a kendi API anahtarınızı ekleyin."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 pencere daha gönderilmedi: tek seferde en fazla 8 pencere. Devam etmek için yeniden tıklayın."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 pencere daha gönderilmedi: tek seferde en fazla 8 pencere. Devam etmek için yeniden tıklayın."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 pencere gruplanmadı: çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 pencere gruplanmadı: çok fazla istek. Bir dakika bekleyip tekrar deneyin."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 pencere gruplanmadı: YZ kredisi bitti."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 pencere gruplanmadı: YZ kredisi bitti."
+  },
+  "aiGroupTabStripAction": {
+    "message": "YZ: adlı gruplarda olmayan sekmeleri grupla"
+  },
+  "groupWindowShort": {
+    "message": "Grupla"
+  },
+  "groupAllWindowsShort": {
+    "message": "Tümü ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kartlar ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Başlıksız sekme grubu"
   }
 }

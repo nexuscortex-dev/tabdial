@@ -1,13 +1,13 @@
-import { load, save, loadSaved, sendLook, syncNow, syncSite, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
-import { parseImport, exportState, mergeImport, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
+import { load, reload, save, loadSaved, sendLook, syncNow, syncSite, fetchTeamMedia, setOnFetched, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
+import { parseImport, exportState, mergeImport, shrinkImportedImages, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
 import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups, withTeamGroups } from './merge.js';
-import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
+import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, clearMediaRefs, syncCodeChanged, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
 import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, togglePin, noteToMarkdown } from './notes.js';
 import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
-import { readOnly, refreshTeams, fetchTeamPictures, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
+import { readOnly, refreshTeams, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
 import { isPaid, recheckPaid, hasAskedToPay, openPaymentPage, getEntitlementCached, unlockWithKey, refreshEntitlement, hasAnyPurchase } from './pay.js';
 import { suggestMoves, loose, sortableDials, allSortableDials, topFolders, folderOf as folderPathOf } from './sort.js';
-import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress } from './select.js';
+import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress, placeBefore, putInto } from './select.js';
 import { jumpList, jump, matching, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
 import { DEFAULT_ENGINE, MAX_CUSTOM_ENGINES, engineBadge, enginesFor, matchEnginePrefix, nextEngine, normalizeCustomEngine, resolveEngine } from './search.js';
 import { getDrive, connectDrive, backUpToDrive, readDriveBackup, disconnectDrive, signInNeeded, identity } from './drive.js';
@@ -33,11 +33,12 @@ import { catalog, starterSites } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
 import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
-import { loadStacks, saveStacks, upsertStacks, cachedStacks } from './stacks.js';
+import { loadStacks, saveStacks, upsertStacks, cachedStacks, queryNormalTabs } from './stacks.js';
 import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, hasFreshPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, feedbackPageUrl } from './rating.js';
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
 import { BRIEF_KEEP_PERMISSIONS, CORE_TAB_PERMISSIONS, hasCoreTabs, requestCoreTabs, summarizeGrantedPermissions } from './permissions-center.js';
-import { groupTabsByWindow, openTabSections, closedWindowRow, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin } from './newtab-logic.js';
+import { groupTabsByWindow, openTabSections, closedWindowRow, publicSessions, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin, whenDragEnds } from './newtab-logic.js';
+import { queryTabGroups, tabGroupRows } from './tab-group-list.js';
 import { browserOf, platformOf, keepButtonKey, keepTipPlacement, resolveKeepConfirm, FIRST_RUN_ORGANIZE_MIN, firstRunOrganizableTabs } from './onboarding.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -111,13 +112,14 @@ const adminTeams = () => Object.entries(state.teams).filter(([, team]) => team.a
 
 // Draw the change right away, then store it; a failed save is shown rather than lost silently. A team's problem
 // (another admin saved first, a refund) may have put the site's version back, so the page is drawn again; so it is
-// when the save brought dials another browser had synced meanwhile (sync.js).
-const saveAndRender = () => {
+// when the save brought dials another browser had synced meanwhile (sync.js). What the user isn't doing this moment
+// (a timer, the end of slow work) passes `redraw`, so that it isn't drawn under a drag.
+const saveAndRender = (draw = render) => {
   state.groups.forEach((g) => prune(g.dials)); // a folder exists only while it holds a dial (select.js)
-  render();
+  draw();
   shareLook();
   return save(state).then((merged) => { if (merged) drawPulled(); return true; },
-    (err) => { render(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); return false; });
+    (err) => { redraw(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); return false; });
 };
 
 // The settings for how the page looks go to the user's other computers and browsers (sync.js). A slider or the color
@@ -128,9 +130,10 @@ const saveAndRender = () => {
 let lookTimer;
 // What another browser changed has come in: the page is drawn again, and so is the live desk from the stored task cards.
 const drawPulled = () => {
-  render();
+  redraw();
   workspaceApi.refreshFromStorage().catch(() => {});
 };
+setOnFetched(drawPulled);
 function shareLook(pushWebDav = true) {
   clearTimeout(lookTimer);
   lookTimer = setTimeout(() => {
@@ -566,8 +569,13 @@ function updateHero() {
 // motion, or while Settings is open (its sliders redraw many times a second); never the first draw.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let drawn = false;
+// The group the page was last drawn with: a drop goes by what is on the screen, though another tab has since shown
+// another group or Space. shownGroup() is that group as it is now, if it is still there and may still be changed.
+let drawnGroup = '';
+const shownGroup = () => state.groups.find((g) => g.id === drawnGroup && !locked(g));
 
 function render() {
+  owed = false;
   if (countDials(state) > 0) starterSelectedKeys.clear();
   const before = drawn && !calm.matches && !document.hidden && !settingsDialog.open && $('#grid').children.length <= 150 ? places() : null;
   iconOf = new Map(state.groups.flatMap(dialsOf).filter((d) => d.icon).map((d) => [d.url, d.icon]));
@@ -661,7 +669,7 @@ function render() {
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', g.id);
     });
-    b.addEventListener('dragend', endGroupDrag);
+    b.addEventListener('dragend', endDrag);
     b.addEventListener('dragover', (e) => {
       if (dragGroupId) {
         if (dragGroupId === g.id) return;
@@ -681,19 +689,22 @@ function render() {
         const movingGroup = dragGroupId;
         const before = groupDropBefore(b, e);
         reorderGroup(movingGroup, g.id, before);
-        endGroupDrag(); // render() may already have removed the source button, so Firefox can miss its dragend
+        endDrag(); // render() may already have removed the source button, so Firefox can miss its dragend
         return;
       }
-      const added = adopt(g.id);
+      const to = state.groups.find((x) => x.id === g.id); // as it is now: the list may have been read again since
+      if (!to) return endDrag();
+      const added = adopt(to.id);
       // not into a group that has its address already (a folder: any of its dials')
       const item = listOf(dragId)?.find((d) => d.id === dragId);
-      if (item && groupOf(dragId) !== g && hasAddress(g, item)) return showError(t('alreadyIn', g.name), true);
-      if (moveDial(dragId, g.id) || added) saveAndRender();
+      if (item && groupOf(dragId) !== to && hasAddress(to, item)) return showError(t('alreadyIn', to.name), true);
+      if (moveDial(dragId, to.id) || added) saveAndRender();
     });
     return b;
   }));
 
   const group = activeGroup();
+  drawnGroup = group.id;
   const fixed = locked(group);
   const own = ownGroups(state.groups);
   const ownCount = own.length;
@@ -1178,16 +1189,19 @@ function boardCard(owner, items, fixed, ofGroup = false, partial = false) {
     if (!takes(e)) return;
     e.preventDefault();
     e.stopPropagation();
+    // the card's group or folder as it is now: the list may have been read again since the card was drawn
+    const into = state.groups.find((g) => g.id === owner.id) || findFolder(owner.id);
+    if (!into || !shownGroup()) return endDrag();
     adopt();
     if (!listOf(dragId) || inDragged(owner.id)) return endDrag();
-    if (isCard(dragId)) placeBefore(dragId, owner.id);
-    else owner.dials.push(take(dragId));
+    if (isCard(dragId)) placeBefore(state, dragId, owner.id);
+    else into.dials.push(take(dragId));
     saveAndRender();
   });
   return card;
 }
 // A folder of the group itself: one with a card of its own.
-const isCard = (id) => activeGroup().dials.some((d) => d.id === id && d.dials);
+const isCard = (id) => Boolean(shownGroup()?.dials.some((d) => d.id === id && d.dials));
 
 // A site's icon on the board: the browser's, else its first letter (as in thumbEl), with the same small-source rules.
 function siteIcon(url, title) {
@@ -2429,7 +2443,7 @@ async function fillSearchExtra(text, ask) {
       return;
     }
     const [tabs, tree, history] = await Promise.all([
-      tabsOn ? chrome.tabs.query({}).catch(() => []) : [],
+      tabsOn ? queryNormalTabs({}).catch(() => []) : [],
       bookmarksOn ? chrome.bookmarks.getTree().catch(() => []) : [],
       historyOn ? chrome.history.search({ text: '', startTime: 0, maxResults: 1500 }).catch(() => []) : [],
     ]);
@@ -2649,7 +2663,8 @@ function tick() {
   $('#clock').textContent = formatClock(now, uiLanguage(), state.settings.clock24 || '');
   $('#date').textContent = dateFormat.format(now);
   clearClock(); // the to-do card steps aside from the time as it is now
-  drawTodos(); // a to-do due moves on to today, or gone by, when its day or time comes
+  if (draggedTodo) owed = true; // not under the pointer: drawn when the drag ends
+  else drawTodos(); // a to-do due moves on to today, or gone by, when its day or time comes
   if (now.getMinutes() % 15 === 0) freshWeather(); // the hour moves on; a forecast older than an hour is asked again
   else drawWeather();
   clockTimer = setTimeout(tick, 60e3 - (now % 60e3));
@@ -2753,7 +2768,7 @@ async function drawMoving(bg) {
       showProgress('', null);
       videoPoster = '';
       chrome.storage.local.remove('videoPoster');
-      render();
+      redraw();
       return;
     }
     movingUrl = URL.createObjectURL(blob);
@@ -2768,7 +2783,7 @@ async function drawMoving(bg) {
       if (livePoster?.bg !== bg) {
         keepLivePoster(bg, blob).then((image) => {
           livePoster = { bg, image };
-          if (ask === movingAsk) render();
+          if (ask === movingAsk) redraw();
         }, () => {}); // the small still stays
       }
     }
@@ -2780,7 +2795,7 @@ async function drawMoving(bg) {
   }
 }
 addEventListener('online', () => {
-  if (movingFailed) { movingBg = ''; render(); }
+  if (movingFailed) { movingBg = ''; redraw(); }
   if (photoFailed) {
     photoBg = '';
     photoFailed = false;
@@ -2815,10 +2830,10 @@ async function drawBuiltinPhoto(bg) {
 async function freshPhoto() {
   photoAsked = true;
   dailyPhoto = await keptPhoto();
-  render();
+  redraw();
   if (state.settings.background === 'daily' && await refreshPhoto()) {
     dailyPhoto = await keptPhoto();
-    render();
+    redraw();
   }
 }
 
@@ -2827,6 +2842,15 @@ async function freshPhoto() {
 // goes before it; on the rest of the tile, it goes into the folder there, or a dial makes a folder with the dial
 // there. A folder dropped on a dial only ever goes before it, and never goes into itself or a folder inside it.
 let dragId = null;
+let draggedTodo = null;
+// What comes from elsewhere is drawn once nothing is being dragged: a redraw takes the dragged tile, tab or to-do, and
+// the places to drop it, off the page under the pointer. The user's own changes are drawn at once (saveAndRender).
+let owed = false;
+const dragging = () => Boolean(dragId || dragNew || dragGroupId || draggedTodo);
+function redraw() {
+  if (dragging()) owed = true;
+  else render();
+}
 // A group tab is dragged to reorder the groups. It deliberately has its own state: `dragId` always means a dial or a
 // folder, and dropping one of those on a group tab must keep moving it into that group exactly as before.
 let dragGroupId = null;
@@ -2848,15 +2872,11 @@ function reorderGroup(id, targetId, before) {
   state.groups.splice(to + (before ? 0 : 1), 0, group);
   saveAndRender();
 }
-function endGroupDrag() {
-  dragGroupId = null;
-  document.querySelectorAll('#groups .dragging, #groups .drop-before, #groups .drop-after').forEach((n) => n.classList.remove('dragging', 'drop-before', 'drop-after'));
-}
 // A page dragged from the drawer (bookmarks and history) is a new dial that is in no list until it is dropped: adopt()
 // then puts it at the end of the group it lands in, or, if that group has the address already, drags that dial instead,
 // and the drop goes on as for any dial. True if a dial was added.
 let dragNew = null;
-function adopt(groupId = activeGroup().id) {
+function adopt(groupId = drawnGroup) {
   if (!dragNew) return false;
   const group = targetGroup(state, groupId);
   const same = dialsOf(group).find((d) => sameUrl(d.url, dragNew.url));
@@ -2865,10 +2885,14 @@ function adopt(groupId = activeGroup().id) {
   dragNew = null;
   return !same;
 }
+// The drag is over: its marks go, and what waited for it is drawn.
 function endDrag() {
-  dragId = dragNew = null;
-  document.querySelectorAll('.dragging, .drop-before, .drop-into').forEach((n) => n.classList.remove('dragging', 'drop-before', 'drop-into'));
+  dragId = dragNew = dragGroupId = draggedTodo = null;
+  document.querySelectorAll('.dragging, .drop-before, .drop-after, .drop-into').forEach((n) => n.classList.remove('dragging', 'drop-before', 'drop-after', 'drop-into'));
+  for (const x of todoCard.querySelectorAll('[data-drop]')) delete x.dataset.drop;
+  if (owed) render();
 }
+whenDragEnds(() => { if (dragging()) endDrag(); });
 
 const dropsInto = (li, e) => {
   const r = li.getBoundingClientRect();
@@ -2882,19 +2906,6 @@ const inDragged = (id) => { const f = findFolder(dragId); return Boolean(f) && (
 function take(id) {
   const list = listOf(id);
   return list.splice(list.findIndex((d) => d.id === id), 1)[0];
-}
-function placeBefore(id, beforeId) {
-  const item = take(id);
-  const list = listOf(beforeId);
-  list.splice(list.findIndex((d) => d.id === beforeId), 0, item);
-}
-function putInto(id, targetId) {
-  const dial = take(id);
-  const folder = findFolder(targetId);
-  if (folder) return folder.dials.push(dial);
-  const list = listOf(targetId);
-  const i = list.findIndex((d) => d.id === targetId);
-  list[i] = { id: uid(), name: t('folder'), dials: [list[i], dial] };
 }
 
 function wireDrag(li) {
@@ -2916,11 +2927,11 @@ function wireDrag(li) {
   li.addEventListener('drop', (e) => {
     if (card()) return;
     e.preventDefault();
+    if (!shownGroup() || !listOf(li.dataset.id)) return endDrag(); // deleted meanwhile: a drawer page is not added either
     adopt();
-    if (inDragged(li.dataset.id) || !listOf(dragId) || !listOf(li.dataset.id)) return; // or gone meanwhile
-    if (dropsInto(li, e)) putInto(dragId, li.dataset.id);
-    else placeBefore(dragId, li.dataset.id);
-    saveAndRender();
+    const moved = dropsInto(li, e) ? putInto(state, dragId, li.dataset.id, { id: uid(), name: t('folder') })
+      : placeBefore(state, dragId, li.dataset.id);
+    if (moved) saveAndRender();
   });
 }
 // Dropping on the "+" tile moves the dial or folder to the end; a dial from a folder leaves it.
@@ -2928,8 +2939,10 @@ $('#grid').addEventListener('dragover', (e) => { if (dragId && e.target.closest(
 $('#grid').addEventListener('drop', (e) => {
   if (!dragId || !e.target.closest('.add')) return;
   e.preventDefault();
+  const group = shownGroup();
+  if (!group) return endDrag();
   adopt();
-  if (listOf(dragId)) { activeGroup().dials.push(take(dragId)); saveAndRender(); }
+  if (listOf(dragId)) { group.dials.push(take(dragId)); saveAndRender(); }
 });
 
 // Returns true if the dial or folder moved; the caller saves. It goes to the end of the group, a dial from a folder
@@ -2938,7 +2951,9 @@ function moveDial(id, groupId) {
   const from = groupOf(id);
   const to = state.groups.find((g) => g.id === groupId);
   if (!from || !to || locked(from) || locked(to) || to.dials.some((d) => d.id === id)) return false;
-  to.dials.push(take(id));
+  const item = take(id);
+  if (from.team !== to.team) clearMediaRefs([{ dials: [item] }]);
+  to.dials.push(item);
   return true;
 }
 
@@ -2950,6 +2965,9 @@ const dialDialog = $('#dial-dialog');
 const dialForm = $('#dial-form');
 let editingId = null; // by id, not object: the state is reloaded when another tab or computer changes it
 let initialDialImage = ''; // original dial.image as opened, preserved byte-for-byte when image and fit are unchanged
+let initialHasPic = false; // whether the dial opened with a picture still being fetched (dial.pic) and no image yet
+let imageCleared = false; // whether the user clicked "Remove image" during this opening
+let imageTouched = false; // whether the user changed image, fit, or cleared it during this opening
 let pendingImage = '';
 let pendingFit = ''; // manual override ('contain' | 'cover'), or '' for auto
 let previewToken = 0;
@@ -2977,6 +2995,8 @@ function makeCustomIcon() {
   customIconColor = customColorButtons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.color || CUSTOM_ICON_COLORS[0];
   pendingImage = buildCustomIconDataUrl({ text: $('#custom-icon-text').value, color: customIconColor });
   pendingFit = '';
+  imageCleared = false;
+  imageTouched = true;
   dialForm.imageUrl.value = '';
   refreshPreview();
 }
@@ -3008,6 +3028,7 @@ for (const b of fitButtons) {
     const next = b.dataset.fit;
     if (next !== 'contain' && next !== 'cover') return;
     pendingFit = next;
+    imageTouched = true;
     refreshPreview();
   });
 }
@@ -3019,7 +3040,7 @@ function refreshPreview() {
   const shown = pendingImage ? withImageFit(pendingImage, pendingFit) : fetched;
   $('#dial-preview').replaceWith(Object.assign(thumbEl(url, shown, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
   $('#dial-preview').classList.add('preview');
-  $('#clear-image').hidden = !pendingImage;
+  $('#clear-image').hidden = !(pendingImage || (initialHasPic && !imageCleared));
   fitGroup.hidden = !pendingImage;
   if (!pendingImage) {
     markFitButtons('');
@@ -3053,6 +3074,9 @@ function refreshPreview() {
 function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   editingId = copy ? null : dial?.id ?? null;
   initialDialImage = copy ? '' : dial?.image || '';
+  initialHasPic = !copy && !initialDialImage && Boolean(dial?.pic);
+  imageCleared = false;
+  imageTouched = false;
   pendingFit = imageFit(initialDialImage);
   pendingImage = pendingFit ? withImageFit(initialDialImage, '') : initialDialImage;
   pendingIcon = copy ? '' : dial?.icon || '';
@@ -3269,7 +3293,7 @@ function hintTitle(url) {
     const allowed = (permission) => chrome.permissions.contains({ permissions: [permission] }).catch(() => false);
     const [tabsOn, bookmarksOn, historyOn] = await Promise.all([hasCoreTabs(), allowed('bookmarks'), allowed('history')]);
     const [tabs, tree, history] = await Promise.all([
-      tabsOn ? chrome.tabs.query({}).catch(() => []) : [],
+      tabsOn ? queryNormalTabs({}).catch(() => []) : [],
       bookmarksOn ? chrome.bookmarks.getTree().catch(() => []) : [],
       historyOn ? chrome.history.search({ text: hostOf(url), startTime: 0, maxResults: 200 }).catch(() => []) : [],
     ]);
@@ -3289,14 +3313,16 @@ dialForm.imageFile.addEventListener('change', async () => {
   try {
     pendingImage = await readDialImage(file, 640, MAX_DATA - IMAGE_FIT_RESERVE);
     pendingFit = '';
+    imageCleared = false;
+    imageTouched = true;
     refreshPreview();
   } catch {
     showError(t('imageUnreadable'));
   }
 });
-dialForm.imageUrl.addEventListener('change', () => { pendingImage = withImageFit(dialForm.imageUrl.value.trim(), ''); pendingFit = ''; refreshPreview(); });
+dialForm.imageUrl.addEventListener('change', () => { pendingImage = withImageFit(dialForm.imageUrl.value.trim(), ''); pendingFit = ''; imageCleared = false; imageTouched = true; refreshPreview(); });
 $('#dial-from-drawer').addEventListener('click', () => { dialDialog.close(); $('#open-drawer').click(); });
-$('#clear-image').addEventListener('click', () => { pendingImage = ''; pendingFit = ''; dialForm.imageUrl.value = ''; refreshPreview(); });
+$('#clear-image').addEventListener('click', () => { pendingImage = ''; pendingFit = ''; imageCleared = true; imageTouched = true; dialForm.imageUrl.value = ''; refreshPreview(); });
 
 // "Fetch title & icon": the background script reads the one site's page (hires.js siteMeta), with access to that site
 // alone, asked for inside the click and given back after, unless something else keeps it (WebDAV's server, the AI key's
@@ -3361,9 +3387,11 @@ dialDialog.addEventListener('close', () => {
   let dial = editingId && findDial(editingId);
   if (dial) {
     // What a synced list still names for the dial (sync.js) goes with what it was for: a thumbnail the user has just
-    // changed or cleared, the icon of the site it no longer opens.
-    if (fields.image !== (dial.image || '')) delete dial.pic;
+    // changed or cleared (including while the picture was still being fetched), the icon of the site it no longer opens.
+    const imageUntouched = !imageTouched && !imageCleared;
+    if (imageCleared || (!imageUntouched && fields.image !== (dial.image || ''))) delete dial.pic;
     if (url !== dial.url) ['icon', 'ico'].forEach((key) => delete dial[key]);
+    if (imageUntouched) delete fields.image;
     Object.assign(dial, fields);
   }
   else dial = addDial(state, groupId, fields); // a new dial, or one removed elsewhere while this dialog was open
@@ -3375,13 +3403,20 @@ dialDialog.addEventListener('close', () => {
   // into the group. A dial that is there already stays where it is.
   const folder = findFolder(dialForm.folder.value);
   if (dialForm.folder.value === NEW_FOLDER) {
+    const from = groupOf(dial.id);
     const group = targetGroup(state, groupId);
-    const list = groupOf(dial.id) === group ? listOf(dial.id) : group.dials;
+    const list = from === group ? listOf(dial.id) : group.dials;
     const i = list.findIndex((d) => d.id === dial.id);
     take(dial.id);
+    if (from && group && from.team !== group.team) clearMediaRefs([{ dials: [dial] }]);
     list.splice(i < 0 ? list.length : i, 0, { id: uid(), name: t('folder'), dials: [dial] });
   } else if (!folder) moveDial(dial.id, groupId);
-  else if (folderOf(dial.id) !== folder) folder.dials.push(take(dial.id));
+  else if (folderOf(dial.id) !== folder) {
+    const from = groupOf(dial.id);
+    const to = groupOf(folder.id);
+    if (from && to && from.team !== to.team) clearMediaRefs([{ dials: [dial] }]);
+    folder.dials.push(take(dial.id));
+  }
   saveAndRender().then((saved) => { if (adding && saved) afterNewDial(dial); });
   if (pendingSharp) { // "Get sharper icons" asked inside the save: fetch this one's icon too, silently
     const granted = pendingSharp;
@@ -3529,7 +3564,10 @@ $('#menu-left').addEventListener('click', () => { groupMenu.hidePopover(); moveG
 $('#menu-right').addEventListener('click', () => { groupMenu.hidePopover(); moveGroup(menuGroupId, 1); });
 // A new team group with a copy of the group's dials, published to the team when saved.
 function copyToTeam(group, team) {
-  const again = (d) => ({ ...d, id: uid(), ...(d.dials && { dials: d.dials.map(again) }) });
+  const again = (d) => {
+    const { pic, ico, ...rest } = d;
+    return { ...rest, id: uid(), ...(d.dials && { dials: d.dials.map(again) }) };
+  };
   const copy = { ...again(group), team };
   state.groups.push(copy);
   if (activeWorkspaceObj()) state.settings.activeWorkspace = ''; // team groups sit outside Spaces
@@ -3589,7 +3627,10 @@ async function showDrawer() {
   const list = LISTS[tab];
   const allowed = tab === 'tabs' ? await hasCoreTabs() : await chrome.permissions.contains({ permissions: list.permissions }).catch(() => false);
   $('#drawer-allow').hidden = allowed;
-  $('#drawer-search').hidden = !allowed || tab === 'extensions'; // a short list; the box says bookmarks and history
+  const search = $('#drawer-search');
+  search.hidden = !allowed || tab === 'extensions'; // a short list
+  search.placeholder = t(tab === 'tabs' ? 'drawerSearchTabs' : 'drawerSearch');
+  search.setAttribute('aria-label', search.placeholder);
   $('#drawer-allow-text').textContent = t(list.allow);
   $('#drawer-tabs-session-hint').hidden = tab !== 'tabs';
   $('#drawer-off').hidden = !allowed;
@@ -3927,7 +3968,7 @@ function snapshotsBox(snapshots) {
 async function saveWindowTabs() {
   let tabs = [];
   try {
-    tabs = await chrome.tabs.query({ currentWindow: true });
+    tabs = await queryNormalTabs({ currentWindow: true });
   } catch (err) {
     showError(err.message);
     return;
@@ -3948,22 +3989,34 @@ async function saveWindowTabs() {
   state.groups.push(group);
   includeInActiveWorkspace(group.id);
   state.activeGroup = group.id;
-  await saveAndRender();
+  await saveAndRender(redraw);
   drawer.close();
   showError(t('tabsSessionSaved', plural(sites.length, 'nDials'), name), true);
 }
 
 const sectionHeading = ({ key, number }) => (key === 'tabsCurrentWindow' ? t('tabsCurrentWindow') : key === 'tabsOtherWindow' ? t('tabsOtherWindow', String(number)) : t('tabsOpen'));
 
-// A window's heading in the Tabs tab with its one-click organize: the same per-window action as the Open Windows rail.
+// A window's heading in the Tabs tab with its in-place tab grouping and tuck-to-cards actions.
 function windowHeading(section, windowId) {
   const li = Object.assign(document.createElement('li'), { className: 'day drawer-section-head' });
+  const actions = Object.assign(document.createElement('span'), { className: 'drawer-win-actions' });
+  const groupBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'drawer-win-group', textContent: t('groupWindowShort') });
+  groupBtn.addEventListener('click', async () => {
+    groupBtn.disabled = true;
+    try {
+      drawer.close();
+      await workspaceApi?.groupWindow?.(windowId);
+    } finally {
+      groupBtn.disabled = false;
+    }
+  });
   const organize = Object.assign(document.createElement('button'), { type: 'button', className: 'drawer-win-organize', textContent: t('organizeThisWindow') });
   organize.addEventListener('click', () => {
     drawer.close();
     workspaceApi?.organizeWindow?.(windowId);
   });
-  li.append(Object.assign(document.createElement('span'), { textContent: sectionHeading(section) }), organize);
+  actions.append(groupBtn, organize);
+  li.append(Object.assign(document.createElement('span'), { textContent: sectionHeading(section) }), actions);
   return li;
 }
 
@@ -3983,20 +4036,20 @@ async function tabItems(query) {
 
   const currentWindowId = () => Promise.resolve().then(() => chrome.windows.getCurrent()).then((win) => win?.id)
     .catch(() => chrome.tabs.query({ currentWindow: true }).then((tabs) => tabs[0]?.windowId, () => undefined));
-  let openTabs = [], currentId;
+  let openTabs = [], currentId, tabGroups = [];
   try {
-    [openTabs, currentId] = await Promise.all([chrome.tabs.query({}), currentWindowId()]);
+    [openTabs, currentId, tabGroups] = await Promise.all([queryNormalTabs({}), currentWindowId(), queryTabGroups()]);
   } catch {}
   const groups = groupTabsByWindow(openTabs, currentId, (tab) => match(tab.title, tab.url));
   for (const [i, section] of openTabSections(groups).entries()) {
     items.push(windowHeading(section, groups[i].windowId));
-    items.push(...section.tabs.map(tabItem));
+    items.push(...tabGroupRows(section.tabs, tabGroups, tabItem, words.length > 0));
   }
 
   if (chrome.sessions?.getRecentlyClosed) {
     let sessions = [];
     try {
-      sessions = await chrome.sessions.getRecentlyClosed({ maxResults: 15 });
+      sessions = publicSessions(await chrome.sessions.getRecentlyClosed({ maxResults: 15 }));
     } catch {}
     const closed = sessions.flatMap((session) => {
       if (session.tab) return match(session.tab.title, session.tab.url) ? [sessionItem(session)] : [];
@@ -4160,7 +4213,7 @@ function keepNote() {
   if (!note || html === note.html) return;
   edit(note, html);
   shownRev = note.rev;
-  saveAndRender().then(() => { $('#note-status').textContent = t('noteSaved'); });
+  saveAndRender(redraw).then(() => { $('#note-status').textContent = t('noteSaved'); });
 }
 const changed = () => {
   markEmpty();
@@ -4419,7 +4472,6 @@ const todoCard = $('#todo');
 const todoById = (id) => state.todos.find((x) => x.id === id);
 const placeTodo = (x, y) => { todoCard.style.setProperty('--x', x); todoCard.style.setProperty('--y', y); };
 const editingTodo = () => document.activeElement?.matches('.todo-list .text');
-let draggedTodo = null;
 // What the list on screen shows; it is drawn again only when that changes, so a click on it isn't lost to a redraw.
 const todosNow = () => `${dayOf(new Date())} ${state.todos.map((x) => x.rev + sectionOf(x.due)).join()}`;
 let todosDrawn = '';
@@ -4565,9 +4617,7 @@ function todoItem({ id, text: words, done, due: when, repeat }, part) {
   });
   li.addEventListener('dragend', () => {
     li.draggable = false;
-    draggedTodo = null;
-    li.classList.remove('dragging');
-    for (const x of todoCard.querySelectorAll('[data-drop]')) delete x.dataset.drop;
+    endDrag();
   });
   const due = Object.assign(document.createElement('button'), { type: 'button', className: 'icon-btn due' });
   due.append(icon('i-calendar'), document.createElement('span'));
@@ -5275,6 +5325,7 @@ $('#open-settings').addEventListener('click', () => {
   showPlus();
   refreshPaid();
   $('#team-status').textContent = '';
+  $('#team-list').replaceChildren();
   showTeams();
   chrome.permissions.contains({ permissions: ['history'] }).then((on) => { $('#jump-history').checked = on; });
   refreshProDiscovery();
@@ -5389,12 +5440,12 @@ $('#sync-on').addEventListener('change', async (e) => {
   state.settings.sync = e.target.checked;
   showCode();
   if (e.target.checked) await rejoin();
-  await saveAndRender();
+  await saveAndRender(redraw);
   showSyncStatus();
 });
 // Keep this computer's dials and add what the other computers or browsers have; the save that follows sends the result.
 async function rejoin() {
-  await chrome.storage.local.remove('syncSeen');
+  await chrome.storage.local.remove(['syncSeen', 'syncShort']);
   await syncNow(state);
   await syncSite(state, true).catch(() => {});
 }
@@ -5432,7 +5483,7 @@ $('#code-new').addEventListener('click', (e) => codeRun(e.currentTarget, async (
 }, true));
 async function syncWith(code) {
   await useCode(code);
-  if (await syncSite(state, true)) render();
+  if (await syncSite(state, true)) redraw();
   keepIcons();
   queueMomentRating();
   return t('syncCodeOn');
@@ -5457,14 +5508,14 @@ async function keepIcons() {
     } catch {} // that icon another time
   }
   // Nothing the user did: if another admin changed the team first, theirs is shown and nothing is said.
-  if (kept) await save(state).then(render, render);
+  if (kept) await save(state).then(redraw, redraw);
 }
 
 // The pictures the team dials name (team.js) come once the dials are drawn, and are stored when they have come. Those
 // an admin's earlier save couldn't send go now.
 async function teamPictures() {
   sendTeamPictures(state).catch(() => {});
-  if (await fetchTeamPictures(state).catch(() => false)) await saveAndRender();
+  if (await fetchTeamMedia(state).catch(() => false)) drawPulled();
 }
 $('#code-use').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
   const done = await syncWith($('#code-input').value);
@@ -5480,9 +5531,9 @@ for (const [id, text] of [['#code-copy', (code) => code], ['#code-link', codeLin
 for (const [id, everywhere] of [['#code-stop', false], ['#code-stop-all', true]]) {
   $(id).addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
     if (everywhere && !confirm(t('confirmSyncStopAll'))) return '';
-    await stopSync(everywhere);
+    await stopSync(everywhere, state);
     await rejoin(); // back to the browser's own sync
-    await saveAndRender();
+    await saveAndRender(redraw);
     return t('syncStopped');
   }));
 }
@@ -5546,7 +5597,7 @@ async function showBackups() {
         backupStatus(err.message);
         return;
       }
-      if (await saveAndRender()) queueMomentRating();
+      if (await saveAndRender(redraw)) queueMomentRating();
       showBackups();
       backupStatus(says('restoredCopy', 'restoredBefore'));
     });
@@ -5670,7 +5721,7 @@ async function showWebDavCopies() {
           if (!confirm(t('confirmWebDavRestore'))) return;
           const backup = await readWebDavBackup(name);
           const { added, thumbnails } = await applyBackupText(backup);
-          await saveAndRender();
+          await saveAndRender(redraw);
           await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
           if ($('#webdav-history').open) showWebDavCopies();
           backupStatus([t('webdavRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(backup)].filter(Boolean).join('\n'));
@@ -5796,7 +5847,9 @@ $('#drive-now').addEventListener('click', (e) => run(e.currentTarget, async () =
 // A backup file in Tabdial's export format, wherever it was read from: merge its dials and thumbnails, take its
 // background, layout, notes and to-dos, and say how much came in. Drive and WebDAV restores share this so they can't drift.
 async function applyBackupText(text) {
-  const { added, thumbnails } = mergeImport(state, parseImport(text));
+  const groups = parseImport(text);
+  await shrinkImportedImages(groups, shrinkDataImage, MAX_DATA);
+  const { added, thumbnails } = mergeImport(state, groups);
   const { settings, stacks: backupStacks } = JSON.parse(text);
   if (typeof settings?.background === 'string') state.settings.background = settings.background; // an uploaded picture too
   takeNotesAndTodos(text);
@@ -5809,7 +5862,7 @@ $('#drive-restore').addEventListener('click', (e) => run(e.currentTarget, async 
   if (!confirm(t('confirmDriveRestore'))) return;
   const text = await readDriveBackup();
   const { added, thumbnails } = await applyBackupText(text);
-  await saveAndRender();
+  await saveAndRender(redraw);
   await backUpToDrive(true); // the backup now holds this computer's dials too, and daily backups go on from here
   backupStatus([t('driveRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(text)].filter(Boolean).join('\n'));
 }));
@@ -5968,7 +6021,7 @@ $('#webdav-restore').addEventListener('click', (e) => {
     if (!confirm(t('confirmWebDavRestore'))) return;
     const text = await readWebDavBackup();
     const { added, thumbnails } = await applyBackupText(text);
-    await saveAndRender();
+    await saveAndRender(redraw);
     await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
     if ($('#webdav-history').open) showWebDavCopies();
     backupStatus([t('webdavRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(text)].filter(Boolean).join('\n'));
@@ -6002,7 +6055,7 @@ async function teamRun(button, work) {
     await work();
   } catch (err) {
     teamStatus(err.message);
-    if (err.code === 'not-member') { await saveAndRender(); showTeams(); }
+    if (err.code === 'not-member') { await saveAndRender(redraw); showTeams(); }
   } finally {
     button.disabled = false;
   }
@@ -6010,34 +6063,45 @@ async function teamRun(button, work) {
 
 async function showTeams() {
   $('#team-new-hint').textContent = t((await isPaid()) ? 'createTeamHint' : 'teamNeedsUnlock');
-  $('#team-list').replaceChildren(...Object.entries(state.teams).map(([id, team]) => {
+  const list = $('#team-list');
+  // Reuse each team's panel when its id and admin role are unchanged, so open content and in-flight requests stay live.
+  const prev = new Map([...list.children].map((li) => [li.dataset.team, { admin: li.dataset.admin, panel: li.querySelector(':scope > .teams') }]));
+  const focused = document.activeElement;
+  let keepFocus = null;
+  const items = Object.entries(state.teams).map(([id, team]) => {
+    const admin = team.admin ? '1' : '0';
     const li = document.createElement('li');
     li.className = 'plus';
+    li.dataset.team = id;
+    li.dataset.admin = admin;
     const head = document.createElement('p');
     head.append(Object.assign(document.createElement('b'), { textContent: team.name }),
       ` · ${t(team.admin ? 'teamAdmin' : 'teamMember')} · ${plural(state.groups.filter((g) => g.team === id).length, 'nTeamGroups')}`);
-    const panel = document.createElement('div');
-    panel.className = 'teams';
+    const kept = prev.get(id);
+    const panel = kept && kept.admin === admin && kept.panel ? kept.panel : Object.assign(document.createElement('div'), { className: 'teams' });
+    if (panel === kept?.panel && focused && panel.contains(focused)) keepFocus = focused;
     const row = document.createElement('div');
     row.className = 'row';
     if (team.admin) row.append(smallButton('membersAndLink', () => showMembers(id, panel)), smallButton('dailyCopies', () => showCopies(id, panel)));
     row.append(smallButton('leaveTeam', async () => {
       if (!confirm(t('confirmLeaveTeam', team.name))) return;
       await leaveTeam(state, id);
-      await saveAndRender();
+      await saveAndRender(redraw);
       showTeams();
       teamStatus(t('leftTeam', team.name));
     }));
     if (team.admin) row.append(smallButton('deleteTeam', async () => {
       if (!confirm(t('confirmDeleteTeam', team.name))) return;
       await deleteTeam(state, id);
-      await saveAndRender();
+      await saveAndRender(redraw);
       showTeams();
       teamStatus(t('deletedTeam', team.name));
     }, 'danger'));
     li.append(head, ...(team.admin && team.frozen ? [hintEl(t('teamFrozen'))] : []), row, panel);
     return li;
-  }));
+  });
+  list.replaceChildren(...items);
+  if (keepFocus?.isConnected && document.activeElement !== keepFocus && typeof keepFocus.focus === 'function') keepFocus.focus({ preventScroll: true });
 }
 
 // The invite link (copy, replace) and the members with the names they gave: make admin or member, remove.
@@ -6067,7 +6131,7 @@ async function showMembers(id, panel) {
       await setAdmin(state, id, m.id, !m.admin);
       if (m.you) { // no longer an admin here
         state.teams[id].admin = false;
-        await saveAndRender();
+        await saveAndRender(redraw);
         return showTeams();
       }
       await showMembers(id, panel);
@@ -6093,7 +6157,7 @@ async function showCopies(id, panel) {
     li.append(Object.assign(document.createElement('span'), { textContent: dayLabel(day) }), smallButton('restore', async () => {
       if (!confirm(t('confirmRestoreTeamCopy', dayLabel(day), state.teams[id].name))) return;
       await restoreCopy(state, id, day);
-      await saveAndRender();
+      await saveAndRender(redraw);
       teamPictures();
       teamStatus(t('teamCopyRestored', dayLabel(day)));
     }));
@@ -6120,7 +6184,7 @@ $('#team-create').addEventListener('click', (e) => {
     if (!name || !me) return (name ? $('#team-me') : $('#team-name')).focus();
     const group = await createTeam(state, name, me);
     state.activeGroup = group.id;
-    await saveAndRender();
+    await saveAndRender(redraw);
     $('#team-name').value = '';
     await showTeams();
     teamStatus(t('teamCreated', name));
@@ -6152,7 +6216,7 @@ joinDialog.addEventListener('close', async () => {
   if (joinDialog.returnValue !== 'join' || !name) return;
   try {
     await joinTeam(state, invite, name);
-    await saveAndRender();
+    await saveAndRender(redraw);
     teamPictures();
     showError(t('joinedTeam', invite.name), true);
     if (settingsDialog.open) showTeams();
@@ -6210,7 +6274,7 @@ async function addTopSites(e) {
       : t('mostVisitedNone');
     if (added) {
       topSitesCardNote = '';
-      await saveAndRender();
+      await saveAndRender(redraw);
     }
     show(message);
     if (added) showSharpTip(); // sites that just arrived in bulk may still have small icons
@@ -6285,7 +6349,7 @@ $('#weather-on').addEventListener('change', async (e) => {
   }
   state.settings.weatherOn = e.target.checked;
   showWeatherSettings();
-  saveAndRender(); // render asks for the forecast (drawWeather)
+  saveAndRender(redraw); // render asks for the forecast (drawWeather)
   if (e.target.checked && !state.settings.weatherAt) $('#place').focus();
 });
 $('#temp-unit').addEventListener('change', (e) => {
@@ -6352,7 +6416,7 @@ $('#bg-video-file').addEventListener('change', async (e) => {
     videoPoster = await keepUpload(file);
     movingBg = ''; // a new video under the same name
     state.settings.background = 'video';
-    saveAndRender();
+    saveAndRender(redraw);
   } catch (err) {
     showProgress('', null);
     showError(t(err.message === 'size' ? 'videoTooBig' : 'videoUnreadable'));
@@ -6365,7 +6429,7 @@ $('#bg-file').addEventListener('change', async (e) => {
   try {
     // No larger than the screen can show, and kept as the file it is when it fits: compressing it again only costs sharpness.
     state.settings.background = await readAsDataUrl(file, Math.max(2560, Math.max(screen.width, screen.height) * devicePixelRatio), 3e6);
-    saveAndRender();
+    saveAndRender(redraw);
   } catch {
     showError(t('imageUnreadable'));
   }
@@ -6390,7 +6454,7 @@ async function mergeBookmarkGroups(groups) {
     return 0;
   }
   if (groupIds.length) state.activeGroup = groupIds[0];
-  await saveAndRender();
+  await saveAndRender(redraw);
   const message = t('bookmarksImportDone', plural(added, 'nDials'));
   offerUndo(message, { importedIds, createdGroups });
   if (settingsDialog.open) $('#import-status').textContent = message;
@@ -6604,7 +6668,7 @@ function applyScheduledSpace() {
   state.settings.activeWorkspace = hit.id;
   const visible = visibleNow();
   if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) state.activeGroup = visible[0].id;
-  saveAndRender();
+  saveAndRender(redraw);
 }
 const backgroundChoices = (select) => {
   const choices = [...document.querySelectorAll('.swatch[data-bg]')].map((sw) => [sw.dataset.bg, sw.getAttribute('data-i18n-title')]).filter(([v, k]) => v && k);
@@ -6984,7 +7048,7 @@ $('#session-form').addEventListener('submit', async (e) => {
   if (!session) { showError(t('tabsSessionEmpty'), true); return; }
   state.settings.savedSessions = addSession(state.settings.savedSessions, session);
   $('#session-name').value = '';
-  await saveAndRender();
+  await saveAndRender(redraw);
   renderSavedSessions();
 });
 
@@ -7053,7 +7117,7 @@ function flushCustomCssSave() {
   if (!customCssSaveTimer) return;
   clearTimeout(customCssSaveTimer);
   customCssSaveTimer = null;
-  saveAndRender();
+  saveAndRender(redraw);
 }
 function cancelCustomCssSave() {
   clearTimeout(customCssSaveTimer);
@@ -7074,7 +7138,7 @@ $('#custom-css-input').addEventListener('input', (e) => {
   cancelCustomCssSave();
   customCssSaveTimer = setTimeout(() => {
     customCssSaveTimer = null;
-    saveAndRender();
+    saveAndRender(redraw);
   }, 400);
 });
 $('#custom-css-input').addEventListener('change', flushCustomCssSave);
@@ -7145,7 +7209,7 @@ async function startThumbs(group, granted) {
         if (!live) return;
         live.image = image;
         delete live.pic; // the picture a synced list or a team still named for it (sync.js)
-        saveChain = saveChain.then(() => saveAndRender());
+        saveChain = saveChain.then(() => saveAndRender(redraw));
       },
       onProgress: ({ done, total, error }) => {
         if (error && !firstError) firstError = error;
@@ -7277,7 +7341,7 @@ async function startSharp(dials, granted, say) {
   const askSave = () => {
     dirty = true;
     if (saveTimer) return;
-    saveTimer = setTimeout(() => { saveTimer = null; savedAt = Date.now(); saveAndRender(); }, Math.max(0, 1000 - (Date.now() - savedAt)));
+    saveTimer = setTimeout(() => { saveTimer = null; savedAt = Date.now(); saveAndRender(redraw); }, Math.max(0, 1000 - (Date.now() - savedAt)));
   };
   try {
     const result = await sharpen(targets, {
@@ -7304,7 +7368,7 @@ async function startSharp(dials, granted, say) {
     say(err.message);
   } finally {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-    if (dirty) await saveAndRender();
+    if (dirty) await saveAndRender(redraw);
     sharpAbort = null;
     button.disabled = false;
     $('#sharp-cancel').hidden = true;
@@ -7398,11 +7462,20 @@ function takeNotesAndTodos(text) {
   return [state.notes.filter((n) => !had.has(n.id) && !noteBlank(n.html)).length, state.todos.filter((x) => !had.has(x.id)).length];
 }
 
+let importing = false;
+const setImportBusy = (busy) => {
+  $('#import-file').disabled = busy;
+  $('#import-paste').disabled = busy;
+};
 async function importText(text) {
+  if (importing) return;
+  importing = true;
+  setImportBusy(true);
   const status = $('#import-status');
   try {
     const groups = parseImport(text);
     await fetchIcons(groups);
+    await shrinkImportedImages(groups, shrinkDataImage, MAX_DATA);
     const only = state.groups.length === 1 ? state.groups[0] : null;
     const emptyHome = only && ownGroups(state.groups).length === 1 && !locked(only) && !dialsOf(only).length ? only : null;
     const beforeGroups = new Set(state.groups.map((group) => group.id));
@@ -7419,7 +7492,7 @@ async function importText(text) {
       const parsed = JSON.parse(text);
       if (parsed?.app === 'tabdial' && Array.isArray(parsed.stacks)) await saveStacks((existing) => upsertStacks(existing, parsed.stacks));
     } catch {}
-    await saveAndRender();
+    await saveAndRender(redraw);
     status.textContent = added && thumbnails ? t('importedAndRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails'))
       : added ? t('imported', plural(added, 'nDials'))
       : thumbnails ? t('restoredThumbnails', plural(thumbnails, 'nThumbnails'))
@@ -7432,16 +7505,27 @@ async function importText(text) {
     showSharpTip(); // sites that just arrived in bulk may still have small icons
   } catch (err) {
     status.textContent = err.message;
+  } finally {
+    importing = false;
+    setImportBusy(false);
   }
 }
 $('#import-file').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   e.target.value = '';
-  if (file) importText(await file.text());
+  if (!file || importing) return;
+  setImportBusy(true);
+  try {
+    await importText(await file.text());
+  } finally {
+    if (!importing) setImportBusy(false);
+  }
 });
 $('#import-paste').addEventListener('click', () => {
-  importText($('#import-text').value);
+  if (importing) return;
+  const text = $('#import-text').value;
   $('#import-text').value = '';
+  importText(text);
 });
 
 // Resize uploads so a photo doesn't bloat storage. A picture that is already small enough, in pixels and at most
@@ -7466,6 +7550,14 @@ function readAsDataUrl(file, maxSide, keepBytes = 0) {
     img.onerror = reject;
     img.src = URL.createObjectURL(file);
   });
+}
+
+async function shrinkDataImage(image) {
+  const fit = imageFit(image);
+  const clean = fit ? withImageFit(image, '') : image;
+  const blob = await (await fetch(clean)).blob();
+  const shrunk = await readDialImage(blob, 640, MAX_DATA - IMAGE_FIT_RESERVE);
+  return fit ? withImageFit(shrunk, fit) : shrunk;
 }
 
 // Dial dialog uploads keep transparency (WebP, falling back to PNG when WebP encoding is unavailable) while opaque
@@ -7517,18 +7609,27 @@ async function readDialImage(file, maxSide = 640, maxLen = MAX_DATA - IMAGE_FIT_
   }
 }
 
+// The page's list is read again; whether what is stored is another one, by its revision.
+async function takeStored() {
+  const next = await reload();
+  if (next.rev === state.rev) return false;
+  if (dragging()) next.activeGroup = state.activeGroup; // the drop goes by the group on the screen
+  state = next;
+  return true;
+}
 // Keep open tabs in sync when another tab (or the toolbar button) changes the data.
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'sync') { // another computer changed the list, or the user joined or left a team (here or on another computer)
-    if (Object.keys(changes).some((key) => key !== 'teams' && key !== 'purchaseId' && key !== 'syncCode')) state = await load();
+    // The browser's sync tells of this page's own writes to it too: with nothing new to show, nothing is drawn.
+    const news = Object.keys(changes).some((key) => key !== 'teams' && key !== 'purchaseId' && key !== 'syncCode') && await takeStored();
     const teamsChanged = changes.teams && await refreshTeams(state);
-    if (teamsChanged) await saveAndRender();
-    else render();
+    if (teamsChanged) await saveAndRender(redraw);
+    else if (news || changes.teams || changes.syncCode) redraw();
     if (teamsChanged) teamPictures();
-    // Not for this page's own joining or creating, which changes nothing here: drawing the list again would close
-    // the invite link Settings has just opened under the new team.
+    // Skip when this page's own joining or creating echoes back unchanged; showTeams() keeps open panels when it does redraw.
     if (settingsDialog.open && (teamsChanged || !changes.teams)) showTeams();
     if (changes.syncCode) { // a sync code came from, or was dropped on, another computer (this page's own is up to date)
+      if (await syncCodeChanged(state, changes.syncCode)) await saveAndRender(redraw);
       syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(keepIcons);
       if (settingsDialog.open) showCode();
     }
@@ -7552,8 +7653,8 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'local' && (changes.paid || changes.entitlement || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup or entitlement refresh ran
   if (area !== 'local' || !changes.tabdial) return;
   if (changes.tabdial.newValue?.rev === state.rev || loadSaved(changes.tabdial.newValue?.rev)) return; // our own save
-  state = await load();
-  render();
+  await takeStored();
+  redraw(); // even if the page holds that list already: a save of its own may have taken the other's in without drawing
 });
 
 // ---------- one-time prompts ----------
@@ -7885,7 +7986,7 @@ $('#jump-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed') 
 chrome.storage.local.get(['videoPoster', 'livePoster']).then(({ videoPoster: p, livePoster: l }) => { // for the next draw; the video itself comes in drawMoving
   videoPoster = typeof p === 'string' ? p : '';
   livePoster ??= typeof l?.bg === 'string' && typeof l.image === 'string' ? l : null; // unless one was made meanwhile
-  if (isMoving(state.settings.background)) render();
+  if (isMoving(state.settings.background)) redraw();
 });
 function openByokSettings() {
   if (!settingsDialog.open) $('#open-settings').click();
@@ -7896,7 +7997,7 @@ function openByokSettings() {
 const workspaceApi = initWorkspace({
   getState: () => state,
   saveAndRender,
-  renderOnly: render,
+  renderOnly: redraw, // never during a drag but for what comes of itself
   openAddSite: () => openDialDialog(null),
   isFirstRunEmpty: () => countDials(state) === 0 && cachedStacks().length === 0,
   onLiveTabsChanged: () => {
@@ -7927,7 +8028,7 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
 });
 initKeepTip().then((shown) => shown || showWhatsNewTip()).then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip()).then((shown) => shown || startRatingTracks());
 recheckPaid();
-const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(), () => {}).then(teamPictures);
+const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(redraw), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.
 syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(() => teamsReady).then(keepIcons);
 syncWebDavQuietly(); // throttled inside syncWebDav; never awaited here, so the first paint never waits for WebDAV

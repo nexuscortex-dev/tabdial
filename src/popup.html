@@ -58,9 +58,63 @@
   }
   .ws-sub { margin: 0; font-size: 12px; color: var(--ink-2); }
   .ws-actions { display: grid; gap: 6px; }
+  .ws-group-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
   .ws-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .ws-card button { padding: 7px 8px; border: 1px solid var(--line); background: var(--field); font-size: 13px; }
-  .ws-card button:not(.ws-primary):hover { background: var(--hover); }
+  .ws-card button:not(.ws-primary):not(.ws-ai-btn):hover { background: var(--hover); }
+  .ws-card .ws-ai-btn {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+    background: light-dark(#eef3ff, #222c44);
+    color: var(--accent);
+    font-weight: 600;
+    padding-inline: 10px;
+  }
+  .ws-card .ws-ai-btn:hover:not(:disabled) {
+    background: light-dark(#e2ebff, #2a3654);
+  }
+  .ws-undo-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 8px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    color: var(--ok);
+    background: light-dark(#e9f8ef, #152b20);
+    border: 1px solid light-dark(#b7e4c7, #27553c);
+  }
+  .ws-undo-banner span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-undo-banner:has(.ws-undo-btn[hidden]) span { white-space: normal; } /* a notice, not a result: may be a sentence */
+  .ws-card .ws-undo-btn {
+    width: auto; flex: none; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid light-dark(#93d4ad, #357150); background: var(--field); color: var(--ok);
+  }
+  .ws-auto-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-top: 6px; margin-top: 2px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  }
+  .ws-auto-copy { min-width: 0; display: grid; gap: 1px; }
+  .ws-auto-copy strong { font-size: 12px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-auto-copy small { font-size: 10.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-card .ws-switch {
+    position: relative; flex: none; width: 34px; height: 20px; padding: 0; border-radius: 999px;
+    border: 1px solid var(--line); background: light-dark(#d8dde6, #323b4a); cursor: pointer;
+    transition: background .16s ease, border-color .16s ease;
+  }
+  .ws-card .ws-switch::after {
+    content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .24); transition: transform .16s ease;
+  }
+  .ws-card .ws-switch[aria-checked="true"] {
+    background: var(--accent); border-color: var(--accent);
+  }
+  .ws-card .ws-switch[aria-checked="true"]::after {
+    transform: translateX(14px);
+  }
+  :dir(rtl) .ws-card .ws-switch[aria-checked="true"]::after {
+    transform: translateX(-14px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ws-card .ws-switch, .ws-card .ws-switch::after { transition: none; }
+  }
+  .ws-card .ws-switch:hover { background: light-dark(#ccd3df, #3c4657); }
+  .ws-card .ws-switch[aria-checked="true"]:hover { background: var(--accent); filter: brightness(1.06); }
   .ws-scope {
     display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 9px; border: 1px solid var(--line);
     background: light-dark(rgb(15 23 42 / .05), rgb(255 255 255 / .05));
@@ -69,6 +123,7 @@
     min-block-size: 28px; padding-block: 4px; padding-inline: 6px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500;
     background: transparent; color: var(--ink-2);
   }
+  .ws-card .ws-scope button, #ws-setup { white-space: normal; } /* long languages take a second line, never cut */
   @media (hover: hover) {
     .ws-card .ws-scope button:not([aria-pressed="true"]):not(:disabled):hover { background: var(--hover); color: var(--ink); }
   }
@@ -98,15 +153,30 @@
     <span id="ws-badge" class="ws-badge" hidden></span>
   </div>
   <p id="ws-sub" class="ws-sub" hidden></p>
+  <div id="ws-undo-banner" class="ws-undo-banner" role="status" hidden>
+    <span id="ws-undo-text"></span>
+    <button id="ws-undo-btn" class="ws-undo-btn" type="button"></button>
+  </div>
   <div id="ws-scope" class="ws-scope" role="group" hidden>
     <button id="ws-scope-window" type="button" aria-pressed="true"></button>
     <button id="ws-scope-all" type="button" aria-pressed="false"></button>
   </div>
   <div class="ws-actions">
-    <button id="ws-organize-reclaim" class="ws-primary" type="button" hidden></button>
+    <div id="ws-group-row" class="ws-group-row" hidden>
+      <button id="ws-group-tabs" class="ws-primary" type="button"></button>
+      <button id="ws-group-ai" class="ws-ai-btn" type="button"></button>
+    </div>
+    <p id="ws-note" class="ws-sub" role="status" hidden></p>
     <div class="ws-sub-actions" id="ws-sub-actions" hidden>
-      <button id="ws-organize" type="button"></button>
+      <button id="ws-organize-reclaim" type="button" hidden></button>
       <button id="ws-brief" type="button"></button>
+    </div>
+    <div id="ws-auto-row" class="ws-auto-row" hidden>
+      <div class="ws-auto-copy">
+        <strong id="ws-auto-label"></strong>
+        <small id="ws-auto-sub"></small>
+      </div>
+      <button id="ws-auto-switch" class="ws-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ws-auto-label"></button>
     </div>
     <button id="ws-setup" class="ws-primary" type="button" hidden></button>
     <button id="ws-open" type="button" hidden></button>

@@ -1014,6 +1014,9 @@
   "drawerSearch": {
     "message": "Szukaj w zakładkach i historii"
   },
+  "drawerSearchTabs": {
+    "message": "Szukaj w otwartych i zamkniętych kartach"
+  },
   "notes": {
     "message": "Notatki"
   },
@@ -2364,7 +2367,7 @@
     "message": "Te strony są otwarte, ale główna treść nadal się ładuje lub znajduje się w chronionej ramce (nie zużyto kredytów)."
   },
   "briefInsufficientCredits": {
-    "message": "Pozostało $1 kredytów AI (podsumowanie wymaga $2; nadal możesz wykonać $1 grupowań AI)."
+    "message": "Pozostałe kredyty AI: $1. Podsumowanie wymaga $2; grupowanie kart przez AI nadal działa."
   },
   "briefOpenAndRead": {
     "message": "Otwórz strony i przeczytaj"
@@ -2487,13 +2490,16 @@
     "message": "Wysłać domeny i tytuły kart do grupowania AI?"
   },
   "aiClusterConsentBody": {
-    "message": "Domeny witryn, tytuły stron i nazwy istniejących kart są wysyłane do nexuscortex.dev, który przekazuje je naszemu dostawcy AI, aby zaproponować grupy (1 kredyt AI w chmurze), albo bezpośrednio do Twojego własnego dostawcy AI, jeśli podano klucz API (za darmo). Parametry URL, pliki cookie i treść stron nie są do tego wysyłane. Niczego z tego nie przechowujemy ani nie używamy do trenowania modeli AI."
+    "message": "Domeny, tytuły stron oraz nazwy istniejących kart i grup kart trafiają do nexuscortex.dev i naszego dostawcy AI (kredyty AI w chmurze: 1 za każde sortowanie w karty zadań, 1 za każde okno przy grupowaniu kart) albo prosto do Twojego dostawcy z własnym kluczem API (za darmo). Parametry URL, pliki cookie i treść stron nie są wysyłane. Nic nie jest zapisywane ani używane do trenowania modeli."
   },
   "aiClusterDone": {
     "message": "AI utworzyło $1 kart zadań"
   },
   "aiClusterFailed": {
     "message": "Grupowanie AI jest tymczasowo niedostępne. Spróbuj ponownie."
+  },
+  "aiClusterNothing": {
+    "message": "AI nie znalazła niczego do uporządkowania."
   },
   "aiClusterContinue": {
     "message": "Kontynuuj"
@@ -2505,7 +2511,7 @@
     "message": "Zamień otwarte karty w karty zadań i podsumowania AI"
   },
   "popupAiBrief": {
-    "message": "Podsumowanie AI"
+    "message": "Skrót AI"
   },
   "organizeAllWindows": {
     "message": "Wszystkie okna ($1)"
@@ -2568,7 +2574,7 @@
     "message": "Zakres porządkowania"
   },
   "organizeThisWindow": {
-    "message": "Uporządkuj okno"
+    "message": "Do kart"
   },
   "aiClusterOptions": {
     "message": "Opcje grupowania AI"
@@ -2690,5 +2696,140 @@
   },
   "imageFitCover": {
     "message": "Wypełnij"
+  },
+  "groupOpenTabsAction": {
+    "message": "Grupuj karty"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Przegrupuj"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Do kart"
+  },
+  "autoGroupNewTabs": {
+    "message": "Autogrupowanie nowych"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokalnie · karty otwarte"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ Grup: $1"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ Grup: $1"
+  },
+  "tabGroupsDoneShort_few": {
+    "message": "✓ Grup: $1"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1"
+  },
+  "tabGroupsTabs_few": {
+    "message": "$1"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1"
+  },
+  "tabGroupsInto_few": {
+    "message": "$1"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Cofnij ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Karty: $1 → grupy: $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Nie potrzeba nowych grup"
+  },
+  "tabGroupsFailed": {
+    "message": "Nie udało się pogrupować kart. Spróbuj ponownie."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Nie udało się cofnąć grupowania."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: maks. $1 kredyt (1 za okno)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: maks. $1 kredytów (1 za okno)"
+  },
+  "aiGroupCredits_few": {
+    "message": "✦ AI: maks. $1 kredyty (1 za okno)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Niewysłane okna: $1. AI grupuje 8 okien na minutę."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Niewysłane okna: $1. AI grupuje 8 okien na minutę."
+  },
+  "aiFreePoolFull": {
+    "message": "Dzisiejsze darmowe kredyty AI dla wszystkich użytkowników się wyczerpały. Spróbuj ponownie jutro, odblokuj Tabdial Pro albo dodaj własny klucz API w Ustawieniach."
+  },
+  "aiOutFreePack": {
+    "message": "Skończyły się kredyty AI. Kup pakiet +5 000 kredytów, odblokuj Tabdial Pro albo dodaj własny klucz API w Ustawieniach."
+  },
+  "aiOutFree": {
+    "message": "Skończyły się kredyty AI. Odblokuj Tabdial Pro albo dodaj własny klucz API w Ustawieniach."
+  },
+  "aiOutProPack": {
+    "message": "Skończyły się kredyty AI. Kup pakiet +5 000 kredytów albo dodaj własny klucz API w Ustawieniach."
+  },
+  "aiOutPro": {
+    "message": "Skończyły się kredyty AI. Dodaj własny klucz API w Ustawieniach."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Niewysłane okna: $1. Naraz najwyżej 8 okien. Kliknij ponownie, aby kontynuować."
+  },
+  "aiGroupWindowsLeftOwnKey_few": {
+    "message": "Niewysłane okna: $1. Naraz najwyżej 8 okien. Kliknij ponownie, aby kontynuować."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Niewysłane okna: $1. Naraz najwyżej 8 okien. Kliknij ponownie, aby kontynuować."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "Niezgrupowane okna: $1. Za dużo żądań. Odczekaj minutę i spróbuj ponownie."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "Niezgrupowane okna: $1. Za dużo żądań. Odczekaj minutę i spróbuj ponownie."
+  },
+  "aiGroupLeftRate_few": {
+    "message": "Niezgrupowane okna: $1. Za dużo żądań. Odczekaj minutę i spróbuj ponownie."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "Niezgrupowane okna: $1. Skończyły się kredyty AI."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "Niezgrupowane okna: $1. Skończyły się kredyty AI."
+  },
+  "aiGroupLeftCredits_few": {
+    "message": "Niezgrupowane okna: $1. Skończyły się kredyty AI."
+  },
+  "aiGroupWindowsLeft_few": {
+    "message": "Niewysłane okna: $1. AI grupuje 8 okien na minutę."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: pogrupuj karty spoza nazwanych grup"
+  },
+  "groupWindowShort": {
+    "message": "Grupuj"
+  },
+  "groupAllWindowsShort": {
+    "message": "Wszystkie ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Do kart ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Grupa kart bez tytułu"
   }
 }

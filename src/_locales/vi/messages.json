@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Tìm trong dấu trang và lịch sử"
   },
+  "drawerSearchTabs": {
+    "message": "Tìm thẻ đang mở và đã đóng"
+  },
   "notes": {
     "message": "Ghi chú"
   },
@@ -2337,7 +2340,7 @@
     "message": "Các trang này đang mở nhưng nội dung chính vẫn đang tải hoặc nằm trong khung được bảo vệ (không trừ tín dụng)."
   },
   "briefInsufficientCredits": {
-    "message": "Còn $1 tín dụng AI (tóm tắt cần $2; bạn vẫn có thể chạy $1 lần nhóm AI)."
+    "message": "Tín dụng AI còn lại: $1. Một bản tóm tắt cần $2; vẫn nhóm thẻ bằng AI được."
   },
   "briefOpenAndRead": {
     "message": "Mở trang & đọc nội dung"
@@ -2460,13 +2463,16 @@
     "message": "Gửi tên miền và tiêu đề tab để AI phân nhóm?"
   },
   "aiClusterConsentBody": {
-    "message": "Tên miền trang web, tiêu đề trang và tên thẻ hiện có được gửi tới nexuscortex.dev, nơi chuyển tiếp tới nhà cung cấp AI của chúng tôi để gợi ý nhóm (1 tín dụng AI đám mây), hoặc gửi thẳng tới nhà cung cấp AI riêng của bạn nếu bạn đã nhập khóa API (miễn phí). Tham số URL, cookie và nội dung trang không được gửi cho tác vụ này. Chúng tôi không lưu lại bất cứ thứ gì hay dùng nó để huấn luyện mô hình AI."
+    "message": "Tên miền, tiêu đề trang và tên thẻ việc hoặc nhóm thẻ hiện có được gửi tới nexuscortex.dev rồi tới nhà cung cấp AI của chúng tôi (tín dụng AI đám mây: 1 mỗi lần với thẻ công việc, 1 mỗi cửa sổ với nhóm thẻ), hoặc thẳng tới nhà cung cấp của bạn nếu dùng API key riêng (miễn phí). Tham số URL, cookie và nội dung trang không được gửi. Chúng tôi không lưu trữ hay dùng để huấn luyện mô hình."
   },
   "aiClusterDone": {
     "message": "AI đã sắp xếp thành $1 thẻ tác vụ"
   },
   "aiClusterFailed": {
     "message": "Phân nhóm bằng AI tạm thời không khả dụng. Vui lòng thử lại."
+  },
+  "aiClusterNothing": {
+    "message": "AI không tìm thấy gì để phân loại."
   },
   "aiClusterContinue": {
     "message": "Tiếp tục"
@@ -2541,7 +2547,7 @@
     "message": "Phạm vi sắp xếp"
   },
   "organizeThisWindow": {
-    "message": "Sắp xếp cửa sổ"
+    "message": "Vào thẻ việc"
   },
   "aiClusterOptions": {
     "message": "Tùy chọn nhóm bằng AI"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Lấp đầy"
+  },
+  "groupOpenTabsAction": {
+    "message": "Nhóm thẻ"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Nhóm lại"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Vào thẻ việc"
+  },
+  "autoGroupNewTabs": {
+    "message": "Tự nhóm thẻ mới"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Cục bộ · giữ thẻ mở"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 nhóm thẻ"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 nhóm thẻ"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 thẻ"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 thẻ"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 nhóm"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 nhóm"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Hoàn tác ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 vào $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Chưa cần nhóm mới"
+  },
+  "tabGroupsFailed": {
+    "message": "Không nhóm được các thẻ. Vui lòng thử lại."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Không hoàn tác được việc nhóm thẻ."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: tối đa $1 tín dụng (1 mỗi cửa sổ)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: tối đa $1 tín dụng (1 mỗi cửa sổ)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Còn $1 cửa sổ chưa gửi: AI nhóm 8 cửa sổ mỗi phút."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Còn $1 cửa sổ chưa gửi: AI nhóm 8 cửa sổ mỗi phút."
+  },
+  "aiFreePoolFull": {
+    "message": "Tín dụng AI miễn phí hôm nay cho mọi người dùng đã hết. Hãy thử lại vào ngày mai, mở khóa Tabdial Pro, hoặc thêm khóa API của riêng bạn trong Cài đặt."
+  },
+  "aiOutFreePack": {
+    "message": "Đã hết tín dụng AI. Mua gói +5.000 tín dụng, mở khóa Tabdial Pro hoặc thêm khóa API của riêng bạn trong Cài đặt."
+  },
+  "aiOutFree": {
+    "message": "Đã hết tín dụng AI. Mở khóa Tabdial Pro hoặc thêm khóa API của riêng bạn trong Cài đặt."
+  },
+  "aiOutProPack": {
+    "message": "Đã hết tín dụng AI. Mua gói +5.000 tín dụng hoặc thêm khóa API của riêng bạn trong Cài đặt."
+  },
+  "aiOutPro": {
+    "message": "Đã hết tín dụng AI. Thêm khóa API của riêng bạn trong Cài đặt."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Còn $1 cửa sổ chưa gửi: mỗi lần tối đa 8 cửa sổ. Nhấp lại để tiếp tục."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Còn $1 cửa sổ chưa gửi: mỗi lần tối đa 8 cửa sổ. Nhấp lại để tiếp tục."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "Còn $1 cửa sổ chưa nhóm: quá nhiều yêu cầu. Hãy đợi một phút rồi thử lại."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "Còn $1 cửa sổ chưa nhóm: quá nhiều yêu cầu. Hãy đợi một phút rồi thử lại."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "Còn $1 cửa sổ chưa nhóm: đã hết tín dụng AI."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "Còn $1 cửa sổ chưa nhóm: đã hết tín dụng AI."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI nhóm các thẻ ngoài nhóm có tên"
+  },
+  "groupWindowShort": {
+    "message": "Nhóm"
+  },
+  "groupAllWindowsShort": {
+    "message": "Tất cả ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Thu gọn ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Nhóm thẻ không tiêu đề"
   }
 }

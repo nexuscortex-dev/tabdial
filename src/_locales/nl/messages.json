@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Zoeken in bladwijzers en geschiedenis"
   },
+  "drawerSearchTabs": {
+    "message": "Zoeken in open en gesloten tabbladen"
+  },
   "notes": {
     "message": "Notities"
   },
@@ -2337,7 +2340,7 @@
     "message": "Deze pagina's zijn open, maar de hoofdtekst laadt nog of staat in een beveiligd frame (geen credits verbruikt)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI-credits over (samenvattingen kosten $2; je kunt nog $1 AI-groeperingen uitvoeren)."
+    "message": "Resterende AI-credits: $1. Een samenvatting kost $2; tabbladen groeperen met AI werkt nog."
   },
   "briefOpenAndRead": {
     "message": "Pagina's openen en lezen"
@@ -2460,13 +2463,16 @@
     "message": "Domeinen en titels verzenden voor AI-groepering?"
   },
   "aiClusterConsentBody": {
-    "message": "Sitedomeinen, paginatitels en bestaande kaartnamen gaan naar nexuscortex.dev, dat ze doorgeeft aan onze AI-provider om groepen voor te stellen (1 cloud AI-credit), of rechtstreeks naar je eigen AI-provider als je een API-sleutel hebt ingevoerd (gratis). URL-parameters, cookies en paginatekst worden hiervoor niet verzonden. Wij bewaren daar niets van en gebruiken het niet om AI-modellen te trainen."
+    "message": "Domeinen, paginatitels en namen van bestaande kaarten of tabgroepen gaan naar nexuscortex.dev en onze AI-provider (cloud AI-credits: 1 per keer voor taakkaarten, 1 per venster voor tabgroepen), of rechtstreeks naar je eigen provider met een API-sleutel (gratis). URL-parameters, cookies en paginatekst worden niet verzonden. We bewaren niets en trainen er geen modellen mee."
   },
   "aiClusterDone": {
     "message": "AI heeft geordend in $1 taakkaarten"
   },
   "aiClusterFailed": {
     "message": "AI-groepering is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+  },
+  "aiClusterNothing": {
+    "message": "AI vond niets om te ordenen."
   },
   "aiClusterContinue": {
     "message": "Doorgaan"
@@ -2478,7 +2484,7 @@
     "message": "Zet open tabbladen om in taakkaarten en AI-samenvattingen"
   },
   "popupAiBrief": {
-    "message": "AI-samenvatting"
+    "message": "AI-overzicht"
   },
   "organizeAllWindows": {
     "message": "Alle vensters ($1)"
@@ -2541,7 +2547,7 @@
     "message": "Ordeningsbereik"
   },
   "organizeThisWindow": {
-    "message": "Venster ordenen"
+    "message": "Naar kaarten"
   },
   "aiClusterOptions": {
     "message": "AI-groeperingsopties"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Vullen"
+  },
+  "groupOpenTabsAction": {
+    "message": "Tabbladen groeperen"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Opnieuw groeperen"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Naar kaarten"
+  },
+  "autoGroupNewTabs": {
+    "message": "Nieuwe auto-groeperen"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokaal · blijft open"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 groep"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 groepen"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 tabblad"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 tabbladen"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 groep"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 groepen"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Herstel ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 in $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Geen nieuwe groepen nodig"
+  },
+  "tabGroupsFailed": {
+    "message": "De tabbladen konden niet worden gegroepeerd. Probeer het opnieuw."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Het groeperen kon niet ongedaan worden gemaakt."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: maximaal $1 credit (1 per venster)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: maximaal $1 credits (1 per venster)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 venster niet verzonden: AI groepeert 8 vensters per minuut."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 vensters niet verzonden: AI groepeert 8 vensters per minuut."
+  },
+  "aiFreePoolFull": {
+    "message": "De gratis AI-credits van vandaag voor alle gebruikers zijn op. Probeer het morgen opnieuw, ontgrendel Tabdial Pro of voeg je eigen API-sleutel toe in Instellingen."
+  },
+  "aiOutFreePack": {
+    "message": "De AI-credits zijn op. Koop een pakket van +5.000 credits, ontgrendel Tabdial Pro of voeg je eigen API-sleutel toe in Instellingen."
+  },
+  "aiOutFree": {
+    "message": "De AI-credits zijn op. Ontgrendel Tabdial Pro of voeg je eigen API-sleutel toe in Instellingen."
+  },
+  "aiOutProPack": {
+    "message": "De AI-credits zijn op. Koop een pakket van +5.000 credits of voeg je eigen API-sleutel toe in Instellingen."
+  },
+  "aiOutPro": {
+    "message": "De AI-credits zijn op. Voeg je eigen API-sleutel toe in Instellingen."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 venster niet verzonden: maximaal 8 vensters per keer. Klik nog eens om door te gaan."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 vensters niet verzonden: maximaal 8 vensters per keer. Klik nog eens om door te gaan."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 venster niet gegroepeerd: te veel aanvragen. Wacht een minuut en probeer het opnieuw."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 vensters niet gegroepeerd: te veel aanvragen. Wacht een minuut en probeer het opnieuw."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 venster niet gegroepeerd: de AI-credits zijn op."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 vensters niet gegroepeerd: de AI-credits zijn op."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: tabbladen buiten benoemde groepen groeperen"
+  },
+  "groupWindowShort": {
+    "message": "Groeperen"
+  },
+  "groupAllWindowsShort": {
+    "message": "Alle ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kaarten ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Tabgroep zonder titel"
   }
 }

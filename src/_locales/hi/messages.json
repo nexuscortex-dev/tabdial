@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "बुकमार्क और इतिहास में खोजें"
   },
+  "drawerSearchTabs": {
+    "message": "खुले और बंद टैब में खोजें"
+  },
   "notes": {
     "message": "नोट"
   },
@@ -2337,7 +2340,7 @@
     "message": "ये पेज खुले हैं, लेकिन मुख्य टेक्स्ट अभी लोड हो रहा है या सुरक्षित फ़्रेम में है (कोई क्रेडिट खर्च नहीं हुआ)।"
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI क्रेडिट बचे हैं (ब्रीफ़ के लिए $2 चाहिए; आप अभी भी $1 AI ग्रुपिंग चला सकते हैं)।"
+    "message": "बचे हुए AI क्रेडिट: $1। ब्रीफ़ के लिए $2 चाहिए; AI टैब ग्रुपिंग अभी भी चलती है।"
   },
   "briefOpenAndRead": {
     "message": "पेज खोलें और पढ़ें"
@@ -2460,13 +2463,16 @@
     "message": "AI समूहन के लिए डोमेन और शीर्षक भेजें?"
   },
   "aiClusterConsentBody": {
-    "message": "समूह सुझाने के लिए साइट डोमेन, पेज शीर्षक और मौजूदा कार्ड नाम nexuscortex.dev को भेजे जाते हैं, जो इन्हें हमारे AI प्रदाता को भेजता है (1 क्लाउड AI क्रेडिट), या यदि आपने API कुंजी डाली है तो सीधे आपके अपने AI प्रदाता को (मुफ़्त)। इसके लिए URL पैरामीटर, कुकीज़ और पेज टेक्स्ट नहीं भेजे जाते। हम इनमें से कुछ भी नहीं रखते और न ही AI मॉडल के प्रशिक्षण के लिए उपयोग करते हैं।"
+    "message": "साइट डोमेन, पेज शीर्षक और मौजूदा कार्ड या टैब-समूह नाम nexuscortex.dev व हमारे AI प्रदाता को समूह सुझाव के लिए भेजे जाते हैं (क्लाउड AI क्रेडिट: टास्क कार्ड के लिए हर बार 1, टैब समूहों के लिए हर विंडो 1), या आपकी API कुंजी होने पर सीधे आपके प्रदाता को (निःशुल्क)। URL पैरामीटर, कुकीज़ और पेज टेक्स्ट नहीं भेजे जाते। कुछ भी सेव या मॉडल प्रशिक्षण में उपयोग नहीं होता।"
   },
   "aiClusterDone": {
     "message": "AI ने $1 टास्क कार्ड में व्यवस्थित किया"
   },
   "aiClusterFailed": {
     "message": "AI समूहन अस्थायी रूप से अनुपलब्ध है। कृपया फिर प्रयास करें।"
+  },
+  "aiClusterNothing": {
+    "message": "AI को वर्गीकृत करने लायक कुछ नहीं मिला।"
   },
   "aiClusterContinue": {
     "message": "जारी रखें"
@@ -2541,7 +2547,7 @@
     "message": "व्यवस्थित करने का दायरा"
   },
   "organizeThisWindow": {
-    "message": "विंडो व्यवस्थित करें"
+    "message": "कार्ड में रखें"
   },
   "aiClusterOptions": {
     "message": "AI समूहन विकल्प"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "भरें"
+  },
+  "groupOpenTabsAction": {
+    "message": "टैब समूह बनाएँ"
+  },
+  "regroupOpenTabsAction": {
+    "message": "फिर समूह बनाएँ"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "कार्ड में रखें"
+  },
+  "autoGroupNewTabs": {
+    "message": "नए टैब ऑटो-ग्रुप करें"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "लोकल नियम · टैब खुले रहेंगे"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 टैब समूह"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 टैब समूह"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 टैब"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 टैब"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 समूह"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 समूहों"
+  },
+  "tabGroupsUndoShort": {
+    "message": "पूर्ववत ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 $2 में व्यवस्थित"
+  },
+  "tabGroupsNoChange": {
+    "message": "नए समूह की ज़रूरत नहीं"
+  },
+  "tabGroupsFailed": {
+    "message": "टैब समूहित नहीं हो सके। फिर कोशिश करें।"
+  },
+  "tabGroupsUndoFailed": {
+    "message": "समूह बनाना पूर्ववत नहीं हो सका।"
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: अधिकतम $1 क्रेडिट (हर विंडो 1)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: अधिकतम $1 क्रेडिट (हर विंडो 1)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 और विंडो नहीं भेजी गई: AI ग्रुपिंग एक मिनट में 8 विंडो लेती है।"
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 और विंडो नहीं भेजी गईं: AI ग्रुपिंग एक मिनट में 8 विंडो लेती है।"
+  },
+  "aiFreePoolFull": {
+    "message": "आज के लिए सभी उपयोगकर्ताओं के मुफ़्त AI क्रेडिट खत्म हो गए हैं। कल फिर कोशिश करें, Tabdial Pro अनलॉक करें, या सेटिंग में अपनी API कुंजी जोड़ें।"
+  },
+  "aiOutFreePack": {
+    "message": "AI क्रेडिट खत्म हो गए। +5,000 क्रेडिट पैक खरीदें, Tabdial Pro अनलॉक करें, या सेटिंग में अपनी API कुंजी जोड़ें।"
+  },
+  "aiOutFree": {
+    "message": "AI क्रेडिट खत्म हो गए। Tabdial Pro अनलॉक करें, या सेटिंग में अपनी API कुंजी जोड़ें।"
+  },
+  "aiOutProPack": {
+    "message": "AI क्रेडिट खत्म हो गए। +5,000 क्रेडिट पैक खरीदें, या सेटिंग में अपनी API कुंजी जोड़ें।"
+  },
+  "aiOutPro": {
+    "message": "AI क्रेडिट खत्म हो गए। सेटिंग में अपनी API कुंजी जोड़ें।"
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 और विंडो नहीं भेजी गई: एक बार में अधिकतम 8 विंडो। जारी रखने के लिए फिर क्लिक करें।"
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 और विंडो नहीं भेजी गईं: एक बार में अधिकतम 8 विंडो। जारी रखने के लिए फिर क्लिक करें।"
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 विंडो समूहित नहीं हुई: बहुत अधिक अनुरोध। एक मिनट रुककर फिर कोशिश करें।"
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 विंडो समूहित नहीं हुईं: बहुत अधिक अनुरोध। एक मिनट रुककर फिर कोशिश करें।"
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 विंडो समूहित नहीं हुई: AI क्रेडिट खत्म हो गए।"
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 विंडो समूहित नहीं हुईं: AI क्रेडिट खत्म हो गए।"
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI से नाम वाले समूहों से बाहर के टैब समूहित करें"
+  },
+  "groupWindowShort": {
+    "message": "समूह"
+  },
+  "groupAllWindowsShort": {
+    "message": "सभी ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "कार्ड ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "बिना शीर्षक टैब समूह"
   }
 }

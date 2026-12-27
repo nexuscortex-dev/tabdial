@@ -22,7 +22,7 @@ export async function captureTab(tab) {
   return shrinkShot(await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 80 }));
 }
 
-export const missingThumbs = (dials) => dials.filter((d) => !d.image && /^https?:/.test(d.url || ''));
+export const missingThumbs = (dials) => dials.filter((d) => !d.image && !d.pic && /^https?:/.test(d.url || ''));
 
 const abortError = () => Object.assign(new Error('The batch capture was cancelled.'), { name: 'AbortError' });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

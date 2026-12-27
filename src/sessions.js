@@ -37,7 +37,7 @@ export function captureSession(tabs, { id, name, now = Date.now() } = {}) {
   const seen = new Set();
   const captured = [];
   for (const tab of Array.isArray(tabs) ? tabs : []) {
-    const url = webUrl(tab?.url);
+    const url = tab?.incognito === true ? '' : webUrl(tab?.url);
     if (!url || seen.has(url)) continue;
     seen.add(url);
     const title = typeof tab?.title === 'string' ? tab.title : '';

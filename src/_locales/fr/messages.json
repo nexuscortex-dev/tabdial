@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "Rechercher dans les favoris et l'historique"
   },
+  "drawerSearchTabs": {
+    "message": "Rechercher onglets ouverts et fermés"
+  },
   "notes": {
     "message": "Notes"
   },
@@ -2405,7 +2408,7 @@
     "message": "Ces pages sont ouvertes, mais leur texte principal charge encore ou se trouve dans un cadre protégé (aucun crédit utilisé)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 crédits IA restants (les synthèses demandent $2 ; vous pouvez encore lancer $1 classements IA)."
+    "message": "Crédits IA restants : $1. Une synthèse en demande $2 ; le classement des onglets par IA reste possible."
   },
   "briefOpenAndRead": {
     "message": "Ouvrir les pages et lire"
@@ -2528,13 +2531,16 @@
     "message": "Envoyer les domaines et titres pour le regroupement IA ?"
   },
   "aiClusterConsentBody": {
-    "message": "Les domaines, titres de page et noms de cartes existants sont envoyés à nexuscortex.dev, qui les transmet à notre fournisseur IA pour suggérer des groupes (1 crédit IA cloud), ou directement à votre propre fournisseur IA si vous avez saisi une clé API (gratuit). Les paramètres d'URL, cookies et textes de page ne sont pas envoyés pour cela. Nous n'en conservons rien et ne l'utilisons pas pour entraîner des modèles IA."
+    "message": "Les domaines, titres de pages et noms de cartes ou groupes d'onglets existants sont envoyés à nexuscortex.dev puis à notre fournisseur d'IA (crédits IA cloud : 1 par tri en cartes de tâches, 1 par fenêtre pour les groupes d’onglets), ou directement au vôtre si vous avez saisi une clé API (gratuit). Les paramètres d'URL, cookies et textes de page ne sont pas envoyés. Rien n'est conservé ni utilisé pour entraîner des modèles."
   },
   "aiClusterDone": {
     "message": "L'IA a organisé $1 cartes de tâches"
   },
   "aiClusterFailed": {
     "message": "Le regroupement IA est temporairement indisponible. Veuillez réessayer."
+  },
+  "aiClusterNothing": {
+    "message": "L'IA n'a rien trouvé à classer."
   },
   "aiClusterContinue": {
     "message": "Continuer"
@@ -2609,7 +2615,7 @@
     "message": "Portée du classement"
   },
   "organizeThisWindow": {
-    "message": "Classer la fenêtre"
+    "message": "En cartes"
   },
   "aiClusterOptions": {
     "message": "Options de classement IA"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "Remplir"
+  },
+  "groupOpenTabsAction": {
+    "message": "Grouper onglets"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Regrouper"
+  },
+  "aiGroupTabsShort": {
+    "message": "IA"
+  },
+  "popupTuckCards": {
+    "message": "En cartes"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-grouper nouveaux"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Local · onglets ouverts"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 groupe"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 groupes"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 onglet"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 onglets"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 groupe"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 groupes"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Annuler ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "Classement : $1 en $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Aucun nouveau groupe utile"
+  },
+  "tabGroupsFailed": {
+    "message": "Impossible de grouper les onglets. Veuillez réessayer."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Impossible d'annuler le groupement."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ IA : jusqu’à $1 crédit (1 par fenêtre)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ IA : jusqu’à $1 crédits (1 par fenêtre)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 fenêtre non envoyée : l’IA groupe 8 fenêtres par minute."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 fenêtres non envoyées : l’IA groupe 8 fenêtres par minute."
+  },
+  "aiFreePoolFull": {
+    "message": "Les crédits IA gratuits du jour pour tous les utilisateurs sont épuisés. Réessayez demain, débloquez Tabdial Pro ou ajoutez votre propre clé API dans les Paramètres."
+  },
+  "aiOutFreePack": {
+    "message": "Crédits IA épuisés. Achetez un pack de +5 000 crédits, débloquez Tabdial Pro ou ajoutez votre propre clé API dans les Paramètres."
+  },
+  "aiOutFree": {
+    "message": "Crédits IA épuisés. Débloquez Tabdial Pro ou ajoutez votre propre clé API dans les Paramètres."
+  },
+  "aiOutProPack": {
+    "message": "Crédits IA épuisés. Achetez un pack de +5 000 crédits ou ajoutez votre propre clé API dans les Paramètres."
+  },
+  "aiOutPro": {
+    "message": "Crédits IA épuisés. Ajoutez votre propre clé API dans les Paramètres."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 fenêtre non envoyée : 8 fenêtres au maximum à la fois. Cliquez de nouveau pour continuer."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 fenêtres non envoyées : 8 fenêtres au maximum à la fois. Cliquez de nouveau pour continuer."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 fenêtre non groupée : trop de demandes. Attendez une minute, puis réessayez."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 fenêtres non groupées : trop de demandes. Attendez une minute, puis réessayez."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 fenêtre non groupée : crédits IA épuisés."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 fenêtres non groupées : crédits IA épuisés."
+  },
+  "aiGroupTabStripAction": {
+    "message": "IA : grouper les onglets hors groupes nommés"
+  },
+  "groupWindowShort": {
+    "message": "Grouper"
+  },
+  "groupAllWindowsShort": {
+    "message": "Tout ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Cartes ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Groupe d’onglets sans titre"
   }
 }

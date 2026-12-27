@@ -1066,6 +1066,9 @@
   "drawerSearch": {
     "message": "Buscar en marcadores e historial"
   },
+  "drawerSearchTabs": {
+    "message": "Buscar pestañas abiertas y cerradas"
+  },
   "notes": {
     "message": "Notas"
   },
@@ -2405,7 +2408,7 @@
     "message": "Estas páginas están abiertas, pero el texto principal sigue cargando o está en un marco protegido (no se gastaron créditos)."
   },
   "briefInsufficientCredits": {
-    "message": "Quedan $1 créditos de IA (los resúmenes usan $2; aún puedes hacer $1 agrupaciones con IA)."
+    "message": "Créditos de IA restantes: $1. Un resumen usa $2; la agrupación de pestañas con IA sigue funcionando."
   },
   "briefOpenAndRead": {
     "message": "Abrir páginas y leer"
@@ -2528,13 +2531,16 @@
     "message": "¿Enviar dominios y títulos para agrupar con IA?"
   },
   "aiClusterConsentBody": {
-    "message": "Los dominios de los sitios, títulos de página y nombres de tarjetas existentes se envían a nexuscortex.dev, que los pasa a nuestro proveedor de IA para sugerir grupos (1 crédito IA en la nube), o directamente a tu propio proveedor de IA si introdujiste una clave API (gratis). Para esto no se envían parámetros de URL, cookies ni texto de página. No guardamos nada ni lo usamos para entrenar modelos de IA."
+    "message": "Los dominios, títulos y nombres de tarjetas o grupos de pestañas existentes se envían a nexuscortex.dev y a nuestro proveedor de IA para sugerir grupos (créditos de IA en la nube: 1 por vez para las tarjetas de tareas, 1 por ventana para los grupos de pestañas), o directamente al tuyo si añadiste una clave API (gratis). No se envían parámetros de URL, cookies ni texto de la página. No guardamos nada ni se usa para entrenar IA."
   },
   "aiClusterDone": {
     "message": "La IA organizó $1 tarjetas de tareas"
   },
   "aiClusterFailed": {
     "message": "La agrupación con IA no está disponible en este momento. Inténtalo de nuevo."
+  },
+  "aiClusterNothing": {
+    "message": "La IA no encontró nada que clasificar."
   },
   "aiClusterContinue": {
     "message": "Continuar"
@@ -2609,7 +2615,7 @@
     "message": "Alcance de organización"
   },
   "organizeThisWindow": {
-    "message": "Organizar ventana"
+    "message": "A tarjetas"
   },
   "aiClusterOptions": {
     "message": "Opciones de agrupación IA"
@@ -2728,5 +2734,116 @@
   },
   "imageFitCover": {
     "message": "Rellenar"
+  },
+  "groupOpenTabsAction": {
+    "message": "Agrupar pestañas"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Reagrupar"
+  },
+  "aiGroupTabsShort": {
+    "message": "IA"
+  },
+  "popupTuckCards": {
+    "message": "A tarjetas"
+  },
+  "autoGroupNewTabs": {
+    "message": "Autoagrupar nuevas"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Local · no cierra pestañas"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 grupo"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 grupos"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 pestaña"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 pestañas"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 grupo"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 grupos"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Deshacer ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 en $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "No hacen falta más grupos"
+  },
+  "tabGroupsFailed": {
+    "message": "No se pudieron agrupar las pestañas. Inténtalo de nuevo."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "No se pudo deshacer la agrupación."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ IA: hasta $1 crédito (1 por ventana)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ IA: hasta $1 créditos (1 por ventana)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Quedó $1 ventana sin enviar: la IA agrupa 8 ventanas por minuto."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Quedaron $1 ventanas sin enviar: la IA agrupa 8 ventanas por minuto."
+  },
+  "aiFreePoolFull": {
+    "message": "Los créditos de IA gratuitos de hoy para todos los usuarios se han agotado. Vuelve a intentarlo mañana, desbloquea Tabdial Pro o añade tu propia clave API en Configuración."
+  },
+  "aiOutFreePack": {
+    "message": "Se agotaron los créditos de IA. Compra un paquete de +5.000 créditos, desbloquea Tabdial Pro o añade tu propia clave API en Configuración."
+  },
+  "aiOutFree": {
+    "message": "Se agotaron los créditos de IA. Desbloquea Tabdial Pro o añade tu propia clave API en Configuración."
+  },
+  "aiOutProPack": {
+    "message": "Se agotaron los créditos de IA. Compra un paquete de +5.000 créditos o añade tu propia clave API en Configuración."
+  },
+  "aiOutPro": {
+    "message": "Se agotaron los créditos de IA. Añade tu propia clave API en Configuración."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Quedó $1 ventana sin enviar: como máximo 8 ventanas cada vez. Haz clic otra vez para continuar."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Quedaron $1 ventanas sin enviar: como máximo 8 ventanas cada vez. Haz clic otra vez para continuar."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 ventana sin agrupar: demasiadas solicitudes. Espera un minuto y vuelve a intentarlo."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 ventanas sin agrupar: demasiadas solicitudes. Espera un minuto y vuelve a intentarlo."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 ventana sin agrupar: se agotaron los créditos de IA."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 ventanas sin agrupar: se agotaron los créditos de IA."
+  },
+  "aiGroupTabStripAction": {
+    "message": "IA: agrupar pestañas sin grupo con nombre"
+  },
+  "groupWindowShort": {
+    "message": "Agrupar"
+  },
+  "groupAllWindowsShort": {
+    "message": "Todo ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Tarjetas ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Grupo de pestañas sin título"
   }
 }

@@ -10,8 +10,8 @@
 // marked with `team`, and state.teams[id] holds what this computer knows of the team: { name, version, admin, frozen,
 // list }, `list` being the team groups as the site last had them, so an admin's save can tell what changed.
 import { uid, normalizeUrl } from './store.js';
-import { dialsOf, mergeGroupLists, pick } from './merge.js';
-import { fetchInto, isPicture, picturesOf, refs, sendBatches, withPictures } from './sync.js';
+import { dialsOf, LOCAL_CHANGED, mergeGroupLists, ownGroups, pick } from './merge.js';
+import { fetchInto, invertPictures, isPicture, keepOversized, localMediaRef, picturesOf, refs, sendBatches, syncCode, withPictures } from './sync.js';
 import { storedPurchaseId } from './pay.js';
 import { t } from './i18n.js';
 
@@ -107,14 +107,31 @@ export async function teamGroups(state, id, key) {
   return Promise.all(groupsOf(state, id).map(item));
 }
 
-// Put the team as the site has it into the state. Team groups the member already has stay where they placed them,
-// new ones go after all the other groups, and ones the admins deleted go. A dial shows the pictures the team names
-// for it: those this computer already has are put in, the rest stay named until they are fetched (fetchTeamPictures).
-export async function applyTeam(state, id, key, { name, groups }, version) {
-  const have = await picturesOf(groupsOf(state, id), key);
-  const named = (v) => typeof v === 'string' && v;
+const named = (v) => typeof v === 'string' && v;
+
+function listFrom(groups, orderIds) {
+  const sanitize = (d) => (Array.isArray(d.dials) ? { id: String(d.id), name: String(d.name || ''), dials: d.dials.map(sanitize) }
+    : { id: String(d.id), url: normalizeUrl(d.url), title: String(d.title || ''), ...(named(d.pic) && { pic: d.pic }), ...(named(d.ico) && { ico: d.ico }) });
+  const byId = new Map(groups.map((g) => [String(g.id), { id: String(g.id), name: String(g.name), dials: pick(g.dials.map(sanitize), (d) => d.url) }]));
+  const ordered = orderIds.map((gid) => byId.get(gid)).filter(Boolean);
+  for (const [gid, g] of byId) if (!orderIds.includes(gid)) ordered.push(g);
+  return JSON.stringify(ordered);
+}
+
+function setTeamGroups(state, id, name, groups, version, listGroups, have, preserveLocal = false) {
+  const prev = groupsOf(state, id);
   const dial = (d) => {
-    const out = { id: String(d.id), url: normalizeUrl(d.url), title: String(d.title || ''), image: '', ...(named(d.pic) && { pic: d.pic }), ...(named(d.ico) && { ico: d.ico }) };
+    const localPic = preserveLocal && d.image ? d.image : '';
+    const localIcon = preserveLocal && d.icon ? d.icon : '';
+    const out = {
+      id: String(d.id),
+      url: normalizeUrl(d.url),
+      title: String(d.title || ''),
+      image: localPic,
+      ...(localIcon && { icon: localIcon }),
+      ...(!localPic && named(d.pic) && { pic: d.pic }),
+      ...(!localIcon && named(d.ico) && { ico: d.ico }),
+    };
     withPictures(out, have);
     return out;
   };
@@ -123,12 +140,78 @@ export async function applyTeam(state, id, key, { name, groups }, version) {
   const byId = new Map(groups.map((g) => [String(g.id), fresh(g)]));
   state.groups = state.groups.filter((g) => g.team !== id || byId.has(g.id)).map((g) => (g.team === id ? byId.get(g.id) : g));
   for (const g of byId.values()) if (!state.groups.includes(g)) state.groups.push(g);
-  state.teams[id] = { ...state.teams[id], name: String(name), version, list: JSON.stringify(await teamGroups(state, id, key)) };
+  const next = groupsOf(state, id);
+  keepOversized(next, prev);
+  // Keep team.list in this computer's group order so keeping local placement never looks like an unsent change.
+  const list = listFrom(listGroups, next.map((g) => g.id));
+  state.teams[id] = { ...state.teams[id], name: String(name), version, list };
   if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
 }
 
-// Takes the team off this computer: its groups go, dials copied from it stay.
+// Put the team as the site has it into the state. Team groups the member already has stay where they placed them,
+// new ones go after all the other groups, and ones the admins deleted go. A dial shows the pictures the team names
+// for it: those this computer already has are put in, the rest stay named until they are fetched (fetchTeamPictures).
+export async function applyTeam(state, id, key, { name, groups }, version) {
+  const have = await picturesOf(groupsOf(state, id), key);
+  setTeamGroups(state, id, name, groups, version, groups, have);
+}
+
+function sameTeamListNow(groups, list, idsByData) {
+  const ref = (d, name, field) => localMediaRef(d, name, field, idsByData);
+  const walk = (items) => {
+    const out = [];
+    for (const d of items) {
+      if (d.dials) {
+        const rows = walk(d.dials);
+        if (!rows) return null;
+        out.push({ id: d.id, name: d.name, dials: rows });
+      } else {
+        const pic = ref(d, 'pic', 'image');
+        const ico = ref(d, 'ico', 'icon');
+        if (pic === LOCAL_CHANGED || ico === LOCAL_CHANGED) return null;
+        out.push({ id: d.id, url: d.url, title: d.title, ...(pic && { pic }), ...(ico && { ico }) });
+      }
+    }
+    return out;
+  };
+  const out = [];
+  for (const g of groups) {
+    const rows = walk(g.dials);
+    if (!rows) return false;
+    out.push({ id: g.id, name: g.name, dials: rows });
+  }
+  return JSON.stringify(out) === list;
+}
+
+// Compute picture hashes before merging, then read this computer's latest team groups synchronously so edits
+// (pictures, titles, additions, deletions) made while a save or check was in flight are never overwritten.
+async function mergeTeam(state, id, key, latest, version, prevList = state.teams[id].list) {
+  const have = await picturesOf(groupsOf(state, id), key);
+  const idsByData = invertPictures(have);
+  const mineNow = groupsOf(state, id);
+  if (prevList && sameTeamListNow(mineNow, prevList, idsByData)) {
+    setTeamGroups(state, id, latest.name, latest.groups, version, latest.groups, have, false);
+    return;
+  }
+  const before = prevList ? JSON.parse(prevList) : [];
+  const merged = mergeGroupLists(before, mineNow, latest.groups, {
+    named: true,
+    refOf: (d, name, field) => localMediaRef(d, name, field, idsByData),
+  });
+  setTeamGroups(state, id, latest.name, merged, version, latest.groups, have, true);
+}
+
+// Takes the team off this computer: its groups go, dials copied from it stay (without picture ids that belonged to the team).
 export async function dropTeam(state, id) {
+  const refsFrom = (groups) => groups.flatMap(dialsOf).flatMap((d) => [d.pic, d.ico]).filter(Boolean);
+  let teamRefs;
+  try { teamRefs = new Set([...refsFrom(groupsOf(state, id)), ...refsFrom(JSON.parse(state.teams[id]?.list || '[]'))]); }
+  catch { teamRefs = new Set(refsFrom(groupsOf(state, id))); }
+  const noCode = !(await syncCode());
+  for (const d of ownGroups(state.groups).flatMap(dialsOf)) {
+    if (d.pic && (noCode || teamRefs.has(d.pic))) delete d.pic;
+    if (d.ico && (noCode || teamRefs.has(d.ico))) delete d.ico;
+  }
   state.groups = state.groups.filter((g) => g.team !== id);
   delete state.teams[id];
   if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
@@ -163,13 +246,17 @@ export async function refreshTeams(state) {
 }
 
 async function check(state, id, { credential, key }) {
+  const prevList = state.teams[id]?.list;
   const answer = await ask('check', { team: id, credential, version: state.teams[id]?.version || 0 }).catch(async (err) => {
     if (err.code === 'not-member') await dropTeam(state, id); // removed, or the team was deleted
     throw err;
   });
   const team = answer.payload && await opened(key, answer, state.teams[id]?.version);
   state.teams[id] = { ...state.teams[id], admin: answer.admin, frozen: answer.frozen };
-  if (team) await applyTeam(state, id, key, team, answer.version);
+  if (team) {
+    if (!readOnly(state, { team: id }) && prevList) await mergeTeam(state, id, key, team, answer.version, prevList);
+    else await applyTeam(state, id, key, team, answer.version);
+  }
   // Someone who can't change the team (any more) sees it as the site has it, whatever a page did meanwhile.
   else if (readOnly(state, { team: id }) && await differs(state, id, key)) {
     await applyTeam(state, id, key, { name: state.teams[id].name, groups: JSON.parse(state.teams[id].list) }, state.teams[id].version);
@@ -178,17 +265,17 @@ async function check(state, id, { credential, key }) {
 
 // store.js save(): sends what an admin changed in each team, based on the version it was changed from, and returns the
 // problems to show. Another admin's save in between, a refund or a lost admin role puts the site's version back.
-export async function publishTeams(state) {
+export async function publishTeams(state, onMerged) {
   const problems = [];
   const ids = Object.keys(state.teams || {});
   const mine = ids.length ? await memberships() : {};
   for (const id of ids) {
-    if (mine[id] && await pending(state, id, mine[id].key)) await publish(state, id).catch((err) => problems.push(err));
+    if (mine[id] && await pending(state, id, mine[id].key)) await publish(state, id, onMerged).catch((err) => problems.push(err));
   }
   return problems;
 }
 
-async function publish(state, id) {
+async function publish(state, id, onMerged) {
   let team = state.teams[id];
   const { credential, key } = await credentials(id);
   let conflicts = 0;
@@ -205,15 +292,14 @@ async function publish(state, id) {
         const latest = await opened(key, err.answer, team.version);
         if (conflicts === 2) {
           await applyTeam(state, id, key, latest, err.answer.version);
+          onMerged?.();
           throw new TeamError(t('teamConflict', team.name), err.code);
         }
         conflicts++;
-        // Both admins started from team.list. Put their two sets of changes together, make the site's version the
-        // new starting point, and try the same save again with the merged groups.
-        const merged = mergeGroupLists(JSON.parse(team.list), groups, latest.groups);
-        await applyTeam(state, id, key, { name: latest.name, groups: merged }, err.answer.version);
+        await mergeTeam(state, id, key, latest, err.answer.version);
         team = state.teams[id];
-        team.list = JSON.stringify(latest.groups);
+        onMerged?.();
+        if (!(await differs(state, id, key))) return;
         continue;
       }
       if (err.code === 'not-member') await dropTeam(state, id);
@@ -350,12 +436,17 @@ export function sendTeamPictures(state) {
 
 // Fetch the pictures the team dials name that this computer lacks. Returns whether any came; the caller saves. One
 // the site doesn't have yet (the admin's browser is still sending it) is asked for again with the next new tab.
-export async function fetchTeamPictures(state) {
+// When `fetchedMaps` (Map of teamId → Map) is given, verified entries are recorded per team for safe patching.
+export async function fetchTeamPictures(state, fetchedMaps = null) {
   let got = false;
   for (const id of Object.keys(state.teams)) {
     const waiting = groupsOf(state, id).flatMap(dialsOf).filter((d) => d.pic || d.ico);
     const { credential, key } = waiting.length && (await memberships())[id] || {};
-    if (key && await fetchInto(waiting, key, (ids) => ask('get', { team: id, credential, ids })).catch(() => false)) got = true;
+    const fetched = fetchedMaps ? new Map() : null;
+    if (key && await fetchInto(waiting, key, (ids) => ask('get', { team: id, credential, ids }), [], undefined, fetched).catch(() => false)) {
+      got = true;
+      if (fetched?.size) fetchedMaps.set(id, fetched);
+    }
   }
   return got;
 }

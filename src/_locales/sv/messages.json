@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Sök i bokmärken och historik"
   },
+  "drawerSearchTabs": {
+    "message": "Sök i öppna och stängda flikar"
+  },
   "notes": {
     "message": "Anteckningar"
   },
@@ -2337,7 +2340,7 @@
     "message": "Dessa sidor är öppna, men huvudtexten laddas fortfarande eller finns i en skyddad ram (inga poäng användes)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI-poäng kvar (sammanfattningar kräver $2; du kan fortfarande köra $1 AI-grupperingar)."
+    "message": "AI-poäng kvar: $1. En sammanfattning kräver $2; AI-gruppering av flikar fungerar fortfarande."
   },
   "briefOpenAndRead": {
     "message": "Öppna sidor och läs"
@@ -2460,13 +2463,16 @@
     "message": "Skicka domäner och titlar för AI-gruppering?"
   },
   "aiClusterConsentBody": {
-    "message": "Webbplatsdomäner, sidtitlar och befintliga kortnamn skickas till nexuscortex.dev, som skickar dem vidare till vår AI-leverantör för att föreslå grupper (1 moln-AI-poäng), eller direkt till din egen AI-leverantör om du har angett en API-nyckel (gratis). URL-parametrar, cookies och sidtext skickas inte för det här. Vi sparar inget av det och använder det inte för att träna AI-modeller."
+    "message": "Domäner, sidtitlar och namn på befintliga kort eller flikgrupper skickas till nexuscortex.dev och vår AI-leverantör (moln-AI-poäng: 1 per gång för uppgiftskort, 1 per fönster för flikgrupper), eller direkt till din egen leverantör med API-nyckel (gratis). URL-parametrar, cookies och sidtext skickas inte. Inget sparas eller används för träning."
   },
   "aiClusterDone": {
     "message": "AI ordnade i $1 uppgiftskort"
   },
   "aiClusterFailed": {
     "message": "AI-gruppering är tillfälligt otillgänglig. Försök igen senare."
+  },
+  "aiClusterNothing": {
+    "message": "AI hittade inget att ordna."
   },
   "aiClusterContinue": {
     "message": "Fortsätt"
@@ -2478,7 +2484,7 @@
     "message": "Förvandla öppna flikar till uppgiftskort och AI-sammanfattningar"
   },
   "popupAiBrief": {
-    "message": "AI-sammanfattning"
+    "message": "AI-översikt"
   },
   "organizeAllWindows": {
     "message": "Alla fönster ($1)"
@@ -2541,7 +2547,7 @@
     "message": "Omfång för sortering"
   },
   "organizeThisWindow": {
-    "message": "Ordna fönster"
+    "message": "Till kort"
   },
   "aiClusterOptions": {
     "message": "AI-grupperingsalternativ"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Fyll kort"
+  },
+  "groupOpenTabsAction": {
+    "message": "Gruppera flikar"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Gruppera igen"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Till kort"
+  },
+  "autoGroupNewTabs": {
+    "message": "Auto-gruppera nya"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Lokalt · förblir öppna"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 grupp"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 grupper"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 flik"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 flikar"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 grupp"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 grupper"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Ångra ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 i $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Inga nya grupper behövs"
+  },
+  "tabGroupsFailed": {
+    "message": "Flikarna kunde inte grupperas. Försök igen."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Grupperingen kunde inte ångras."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: upp till $1 poäng (1 per fönster)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: upp till $1 poäng (1 per fönster)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 fönster till skickades inte: AI grupperar 8 fönster i minuten."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 fönster till skickades inte: AI grupperar 8 fönster i minuten."
+  },
+  "aiFreePoolFull": {
+    "message": "Dagens gratis AI-poäng för alla användare är slut. Försök igen i morgon, lås upp Tabdial Pro eller lägg till din egen API-nyckel i Inställningar."
+  },
+  "aiOutFreePack": {
+    "message": "AI-poängen är slut. Köp ett paket med +5 000 poäng, lås upp Tabdial Pro eller lägg till din egen API-nyckel i Inställningar."
+  },
+  "aiOutFree": {
+    "message": "AI-poängen är slut. Lås upp Tabdial Pro eller lägg till din egen API-nyckel i Inställningar."
+  },
+  "aiOutProPack": {
+    "message": "AI-poängen är slut. Köp ett paket med +5 000 poäng eller lägg till din egen API-nyckel i Inställningar."
+  },
+  "aiOutPro": {
+    "message": "AI-poängen är slut. Lägg till din egen API-nyckel i Inställningar."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 fönster till skickades inte: högst 8 fönster åt gången. Klicka igen för att fortsätta."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 fönster till skickades inte: högst 8 fönster åt gången. Klicka igen för att fortsätta."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 fönster grupperades inte: för många förfrågningar. Vänta en minut och försök igen."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 fönster grupperades inte: för många förfrågningar. Vänta en minut och försök igen."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 fönster grupperades inte: AI-poängen är slut."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 fönster grupperades inte: AI-poängen är slut."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: gruppera flikar utanför namngivna grupper"
+  },
+  "groupWindowShort": {
+    "message": "Gruppera"
+  },
+  "groupAllWindowsShort": {
+    "message": "Alla ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kort ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Flikgrupp utan titel"
   }
 }

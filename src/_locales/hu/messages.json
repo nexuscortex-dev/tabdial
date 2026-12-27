@@ -505,7 +505,7 @@
     "message": "Ez a másolat már nem érhető el."
   },
   "unlockPitch": {
-    "message": "Oldd fel a Tabdial Prót: 2 000 lejárat nélküli felhő AI-kredit (200 összefoglaló vagy 2 000 AI-csoportosítás), AI rendezés, könyvtár-ellenőrzés, Munkaterek, mentett munkamenetek, csoport-kinézetek és Csapatok."
+    "message": "Oldja fel a Tabdial Prót: 2 000 lejárat nélküli felhő AI-kredit (200 összefoglaló vagy 2 000 AI-csoportosítás), AI rendezés, könyvtár-ellenőrzés, Munkaterek, mentett munkamenetek, csoport-kinézetek és Csapatok."
   },
   "unlockTerms": {
     "message": "Egyszeri $$9, nincs előfizetés. Nem elégedett? Írjon nekünk 30 napon belül, és a teljes összeget visszatérítjük."
@@ -700,7 +700,7 @@
     "message": "Lépésenkénti útmutatók:"
   },
   "fvdPaste": {
-    "message": "FVD Speed Dialról vagy OneTabról váltasz? Illeszd be az exportált szöveget"
+    "message": "FVD Speed Dialról vagy OneTabról vált? Illessze be az exportált szöveget"
   },
   "pastedText": {
     "message": "Exportált szöveg beillesztése"
@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Keresés a könyvjelzőkben és az előzményekben"
   },
+  "drawerSearchTabs": {
+    "message": "Keresés nyitott és bezárt lapok között"
+  },
   "notes": {
     "message": "Jegyzetek"
   },
@@ -1240,7 +1243,7 @@
     "description": "Firefox's own button that keeps the extension's page. Translate with Firefox's own words exactly."
   },
   "keepTipText": {
-    "message": "Ha a böngésző fent rákérdez, kattints a „$1” gombra, hogy a Tabdial maradjon az új lap."
+    "message": "Ha a böngésző fent rákérdez, kattintson a „$1” gombra, hogy a Tabdial maradjon az új lap."
   },
   "mostVisitedDenied": {
     "message": "Semmi sem lett hozzáadva: a Tabdialnak szüksége van az Ön engedélyére a leggyakrabban látogatott oldalak olvasásához.",
@@ -1278,7 +1281,7 @@
     "message": "Időjárás: $1"
   },
   "placeNone": {
-    "message": "Keresd meg a településed, és válaszd ki."
+    "message": "Keresse meg a települését, és válassza ki."
   },
   "placeSearching": {
     "message": "Keresés…"
@@ -1287,7 +1290,7 @@
     "message": "Nincs ilyen nevű hely."
   },
   "placeFailed": {
-    "message": "A keresés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra."
+    "message": "A keresés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra."
   },
   "tempUnit": {
     "message": "Hőmérséklet"
@@ -1296,7 +1299,7 @@
     "message": "Automatikus"
   },
   "weatherHint": {
-    "message": "Amit beírsz, majd a hely koordinátái a nexuscortex.dev-re kerülnek, amely az OpenStreetMaptől és a MET Norwaytől kérdez. Más adat rólad nem megy velük."
+    "message": "Amit beír, majd a hely koordinátái a nexuscortex.dev-re kerülnek, amely az OpenStreetMaptől és a MET Norwaytől kérdez. Más adat Önről nem megy velük."
   },
   "weatherBy": {
     "message": "Előrejelzés: MET Norway, yr.no"
@@ -1332,19 +1335,19 @@
     "message": "Saját videó"
   },
   "videoTooBig": {
-    "message": "Túl nagy a videó. Válassz 60 MB alattit."
+    "message": "Túl nagy a videó. Válasszon 60 MB alattit."
   },
   "videoUnreadable": {
-    "message": "Ez a videó itt nem játszható le. Próbálj MP4 vagy WebM fájlt."
+    "message": "Ez a videó itt nem játszható le. Próbáljon MP4 vagy WebM fájlt."
   },
   "liveFailed": {
-    "message": "Nem sikerült letölteni a mozgó hátteret. Ellenőrizd a kapcsolatot, és válaszd ki újra."
+    "message": "Nem sikerült letölteni a mozgó hátteret. Ellenőrizze a kapcsolatot, és válassza ki újra."
   },
   "extensions": {
     "message": "Bővítmények"
   },
   "extensionsAllow": {
-    "message": "Ahhoz, hogy a többi bővítményed itt megjelenjen, és be- vagy kikapcsolhasd, megnyithasd a beállításaikat vagy eltávolíthasd őket, a Tabdialnak engedély kell a bővítmények kezeléséhez. A lista ezen a számítógépen marad."
+    "message": "Ahhoz, hogy a többi bővítménye itt megjelenjen, és be- vagy kikapcsolhassa, megnyithassa a beállításaikat vagy eltávolíthassa őket, a Tabdialnak engedély kell a bővítmények kezeléséhez. A lista ezen a számítógépen marad."
   },
   "extensionsOff": {
     "message": "Bővítmények kezelésének leállítása"
@@ -1372,7 +1375,7 @@
     "description": "Button in the rating prompt: ask again later."
   },
   "rateAsk": {
-    "message": "Jól működik számodra a Tabdial?"
+    "message": "Jól működik az Ön számára a Tabdial?"
   },
   "rateYes": {
     "message": "Igen, szuper"
@@ -1381,7 +1384,7 @@
     "message": "Lehetne jobb"
   },
   "rateFeedbackPrompt": {
-    "message": "Köszönjük — írd meg, min javíthatnánk."
+    "message": "Köszönjük — írja meg, min javíthatnánk."
   },
   "rateSendFeedback": {
     "message": "Visszajelzés küldése"
@@ -1486,7 +1489,7 @@
     "message": "Áthelyezve a következő határidőre ($1)."
   },
   "extensionsFirefoxNote": {
-    "message": "A Firefox itt csak témák váltását engedélyezi a Tabdial számára. Más kiegészítők kezeléséhez vagy eltávolításához nyisd meg az about:addons oldalt."
+    "message": "A Firefox itt csak témák váltását engedélyezi a Tabdial számára. Más kiegészítők kezeléséhez vagy eltávolításához nyissa meg az about:addons oldalt."
   },
   "sortIncludeFolders": {
     "message": "Mappákban lévő hivatkozások bevonása"
@@ -1555,7 +1558,7 @@
     "message": "Könyvjelzőmappák importálása"
   },
   "bookmarksImportText": {
-    "message": "Válaszd ki azokat a könyvjelzőmappákat, amelyek csoportokká váljanak. A beágyazott mappák beágyazottak maradnak, a csoportban már szereplő webhelyek pedig kimaradnak."
+    "message": "Válassza ki azokat a könyvjelzőmappákat, amelyek csoportokká váljanak. A beágyazott mappák beágyazottak maradnak, a csoportban már szereplő webhelyek pedig kimaradnak."
   },
   "bookmarksImportNoFolders": {
     "message": "Nem található webhelyeket tartalmazó könyvjelzőmappa."
@@ -1821,13 +1824,13 @@
     "message": "Új csoportok"
   },
   "sortAboutFolders": {
-    "message": "A Tabdial mappákba rendezheti a(z) „$2” csoport $1 elemét. Ehhez elküldi a webhelyek nevét (pl. example.com) és címét, valamint a csoport mappáinak nevét néhány webhelyükkel együtt a nexuscortex.dev oldalra, amely az egyesült államokbeli TypeSafe MI-szolgáltatást kérdezi meg. Ebből semmit nem őrzünk meg. Semmi nem mozdul, amíg meg nem erősíted."
+    "message": "A Tabdial mappákba rendezheti a(z) „$2” csoport $1 elemét. Ehhez elküldi a webhelyek nevét (pl. example.com) és címét, valamint a csoport mappáinak nevét néhány webhelyükkel együtt a nexuscortex.dev oldalra, amely az egyesült államokbeli TypeSafe MI-szolgáltatást kérdezi meg. Ebből semmit nem őrzünk meg. Semmi nem mozdul, amíg meg nem erősíti."
   },
   "sortAllowNewFolders": {
     "message": "Új mappák javaslata, ha egyik sem illik"
   },
   "sortReviewFolders": {
-    "message": "Ezek az oldalak az alábbi mappákba illenek. Vedd ki a pipát azoktól, amelyeket itt hagynál."
+    "message": "Ezek az oldalak az alábbi mappákba illenek. Vegye ki a pipát azoktól, amelyeket itt hagyna."
   },
   "sortNothingFolders": {
     "message": "Nincs javaslat: egyik oldal sem illik egyértelműen egy mappába."
@@ -1854,22 +1857,22 @@
     "message": "Kihagyva $1, mert már a célhelyen vannak."
   },
   "proFeatureSort": {
-    "message": "MI-rendezés — rendezd oldalaidat csoportokba vagy mappákba"
+    "message": "MI-rendezés — rendezze oldalait csoportokba vagy mappákba"
   },
   "proFeatureCleanup": {
     "message": "Takarítás — duplikátumok törlése, címek tisztítása, hibás linkek ellenőrzése"
   },
   "proFeatureSpaces": {
-    "message": "Terek — válaszd külön a munkát és a magánéletet időzített váltással"
+    "message": "Terek — válassza külön a munkát és a magánéletet időzített váltással"
   },
   "proFeatureSessions": {
     "message": "Mentett munkamenetek — nyitott lapok mentése és megnyitása egy kattintással"
   },
   "proFeatureLook": {
-    "message": "Csoportonkénti háttér és egyéni CSS — szabd testre minden csoportot"
+    "message": "Csoportonkénti háttér és egyéni CSS — szabja testre minden csoportot"
   },
   "proFeatureTeams": {
-    "message": "Csapatok — ossz meg titkosított csoportokat kollégáiddal"
+    "message": "Csapatok — osszon meg titkosított csoportokat kollégáival"
   },
   "cleanupTitle": {
     "message": "Gyűjtemény takarítása"
@@ -1878,7 +1881,7 @@
     "message": "Gyűjtemény ellenőrzése"
   },
   "cleanupIntro": {
-    "message": "Keress duplikált oldalakat, tisztítsd meg a hosszú címeket vagy ellenőrizd a hibás linkeket. A vizsgálat ingyenes; az alkalmazás a feloldással jár."
+    "message": "Keressen duplikált oldalakat, tisztítsa meg a hosszú címeket vagy ellenőrizze a hibás linkeket. A vizsgálat ingyenes; az alkalmazás a feloldással jár."
   },
   "cleanupTabDuplicates": {
     "message": "Duplikátumok"
@@ -1890,7 +1893,7 @@
     "message": "Hibás linkek"
   },
   "cleanupNoDuplicates": {
-    "message": "Nem található duplikált oldal a csoportjaidban."
+    "message": "Nem található duplikált oldal a csoportjaiban."
   },
   "cleanupNoMessyTitles": {
     "message": "Minden oldalcím már rendezett."
@@ -1914,7 +1917,7 @@
     "message": "$1 / $2 ellenőrzése…"
   },
   "cleanupLinksHint": {
-    "message": "Közvetlenül a böngésződből ellenőrzi az oldalakat sütik nélkül. Semmi nem megy a nexuscortex.dev oldalra."
+    "message": "Közvetlenül a böngészőjéből ellenőrzi az oldalakat sütik nélkül. Semmi nem megy a nexuscortex.dev oldalra."
   },
   "cleanupNoBroken": {
     "message": "$1 ellenőrizve — nincs hibás link."
@@ -1935,7 +1938,7 @@
     "message": "Terek"
   },
   "spacesHint": {
-    "message": "Válts munkahelyi és személyes beállítások között saját csoportokkal, témával, háttérrel, elrendezéssel és időzítéssel."
+    "message": "Váltson munkahelyi és személyes beállítások között saját csoportokkal, témával, háttérrel, elrendezéssel és időzítéssel."
   },
   "spaceAll": {
     "message": "Minden csoport"
@@ -1965,7 +1968,7 @@
     "message": "Tér törlése"
   },
   "spaceNeedsUnlock": {
-    "message": "Az ingyenes verzió 1 teret tartalmaz. Oldd fel a Pro-t akár 10 térhez és időzített váltáshoz."
+    "message": "Az ingyenes verzió 1 teret tartalmaz. Oldja fel a Pro-t akár 10 térhez és időzített váltáshoz."
   },
   "sessionsTitle": {
     "message": "Mentett munkamenetek"
@@ -1980,7 +1983,7 @@
     "message": "Megnyitás"
   },
   "sessionEmpty": {
-    "message": "Mentsd el a nyitott lapokat újrahasznosítható munkamenetként."
+    "message": "Mentse el a nyitott lapokat újrahasznosítható munkamenetként."
   },
   "sessionNeedsUnlock": {
     "message": "A mentett munkamenetek a feloldással érhetők el."
@@ -1998,7 +2001,7 @@
     "message": "Egyéni CSS"
   },
   "customCssHint": {
-    "message": "Szabd testre a színeket, térközöket vagy betűket helyben. A külső @import és http(s) URL-ek adatvédelmi okból eltávolításra kerülnek."
+    "message": "Szabja testre a színeket, térközöket vagy betűket helyben. A külső @import és http(s) URL-ek adatvédelmi okból eltávolításra kerülnek."
   },
   "customCssClear": {
     "message": "CSS törlése"
@@ -2013,7 +2016,7 @@
     "message": "A Tabdial Pro fel van oldva"
   },
   "proUnlockedNote": {
-    "message": "Minden Pro funkció aktív ebben a böngészőben. Ugorj bármelyikhez közvetlenül alább."
+    "message": "Minden Pro funkció aktív ebben a böngészőben. Ugorjon bármelyikhez közvetlenül alább."
   },
   "proActionTry": {
     "message": "Ingyenes próba"
@@ -2037,7 +2040,7 @@
     "message": "Az időzített automatikus váltás a Tabdial Pro része."
   },
   "previewOnlyHint": {
-    "message": "Csak élő előnézet — oldd fel a Pro-t a végleges mentéshez."
+    "message": "Csak élő előnézet — oldja fel a Pro-t a végleges mentéshez."
   },
   "whatsNewTip": {
     "message": "Új Living Workspace feladatkártyák és AI-összegzések — a gyorstárcsázó változatlan."
@@ -2073,7 +2076,7 @@
     "message": "Újraépítés alapértelmezett kategóriákkal"
   },
   "sortAboutAll": {
-    "message": "A Tabdial képes újrasorolni $1 elemet az összes személyes csoportod között. Ehhez a domainneveket (pl. example.com), a címeket és a célcsoportok neveit néhány példával elküldi a nexuscortex.dev oldalnak, amely az amerikai TypeSafe AI-szolgáltatást kérdezi meg. A csapatcsoportok kimaradnak. Semmit nem tárolunk, és semmi sem mozdul a megerősítésedig."
+    "message": "A Tabdial képes újrasorolni $1 elemet az összes személyes csoportja között. Ehhez a domainneveket (pl. example.com), a címeket és a célcsoportok neveit néhány példával elküldi a nexuscortex.dev oldalnak, amely az amerikai TypeSafe AI-szolgáltatást kérdezi meg. A csapatcsoportok kimaradnak. Semmit nem tárolunk, és semmi sem mozdul a megerősítéséig."
   },
   "sortLimitNote": {
     "message": "Egyszerre legfeljebb az első 500 webhely rendezhető."
@@ -2154,7 +2157,7 @@
     "message": "Csoport olvasása…"
   },
   "briefEmpty": {
-    "message": "Készíts tömör összefoglalót ezekről az oldalakról."
+    "message": "Készítsen tömör összefoglalót ezekről az oldalakról."
   },
   "briefFailed": {
     "message": "Nem sikerült elkészíteni az összefoglalót."
@@ -2172,7 +2175,7 @@
     "message": "Újragenerálás"
   },
   "briefFollowPlaceholder": {
-    "message": "Kérdezz rá tovább…"
+    "message": "Kérdezzen rá tovább…"
   },
   "briefSend": {
     "message": "Küldés"
@@ -2208,10 +2211,10 @@
     "message": "Jegyzetek"
   },
   "workspaceGuideTitle": {
-    "message": "A lapjaid, feladatként életre kelve"
+    "message": "A lapjai, feladatként életre kelve"
   },
   "workspaceGuideText": {
-    "message": "Rendezd nyitott lapjaidat átlátható feladatkártyákba. Őrizd meg a kontextust, jegyzeteket, teendőket és az AI-összefoglalót — majd nyisd vissza az egész munkakörnyezetet, amikor kell."
+    "message": "Rendezze nyitott lapjait átlátható feladatkártyákba. Őrizze meg a kontextust, jegyzeteket, teendőket és az AI-összefoglalót — majd nyissa vissza az egész munkakörnyezetet, amikor kell."
   },
   "workspaceGuideAction": {
     "message": "Nyitott lapok rendezése 1 másodperc alatt"
@@ -2235,7 +2238,7 @@
     "message": "Egyéni"
   },
   "byokInvalid": {
-    "message": "Ellenőrizd az alap URL-t, a modellt és az API-kulcsot. A localhost kivételével HTTPS szükséges."
+    "message": "Ellenőrizze az alap URL-t, a modellt és az API-kulcsot. A localhost kivételével HTTPS szükséges."
   },
   "byokSaved": {
     "message": "Csak ebben a böngészőben mentve."
@@ -2268,7 +2271,7 @@
     "message": "Claude (Haiku 5.5)"
   },
   "briefNetworkError": {
-    "message": "Az AI-összefoglaló szolgáltatás most nem érhető el. Ellenőrizd a hálózatot; saját API-kulcs esetén a kulcsot és a végpontot is."
+    "message": "Az AI-összefoglaló szolgáltatás most nem érhető el. Ellenőrizze a hálózatot; saját API-kulcs esetén a kulcsot és a végpontot is."
   },
   "briefFillByok": {
     "message": "Saját API-kulcs megadása"
@@ -2301,7 +2304,7 @@
     "message": "+5 000 AI-kredit ($$5)"
   },
   "briefPackHint": {
-    "message": "Pro nem szükséges. Soha nem jár le (~500 összefoglaló vagy 5 000 AI-csoportosítás). Vagy add meg saját API-kulcsod lent ingyen."
+    "message": "Pro nem szükséges. Soha nem jár le (~500 összefoglaló vagy 5 000 AI-csoportosítás). Vagy adja meg saját API-kulcsát lent ingyen."
   },
   "briefUnlockPro": {
     "message": "Pro feloldása ($$9, 2 000 kredit)"
@@ -2337,7 +2340,7 @@
     "message": "Ezek az oldalak nyitva vannak, de a fő szöveg még töltődik vagy védett keretben van (nem vontunk le kreditet)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI-kredit maradt (az összefoglaló $2 kreditet kér; még $1 AI-csoportosítást futtathatsz)."
+    "message": "Megmaradt AI-kredit: $1. Az összefoglaló $2 kreditet kér; a lapok AI-csoportosítása továbbra is működik."
   },
   "briefOpenAndRead": {
     "message": "Oldalak megnyitása és olvasás"
@@ -2415,7 +2418,7 @@
     "message": "Minden kártya lent az archívumban található. Bármikor visszaállítható."
   },
   "workspaceGuideEstimate": {
-    "message": "$1 nyitott lap itt · rendezd és tedd el, hogy $2 MB szabaduljon fel"
+    "message": "$1 nyitott lap itt · rendezze és tegye el, hogy $2 MB szabaduljon fel"
   },
   "whatsNewTipLive": {
     "message": "$1 nyitott lap — rendezze feladatkártyába és AI-összegzésbe 1 mp alatt"
@@ -2460,13 +2463,16 @@
     "message": "Elküldjük a domaineket és címeket AI-csoportosításhoz?"
   },
   "aiClusterConsentBody": {
-    "message": "A domainek, oldalcímek és meglévő kártyanevek a nexuscortex.dev-re kerülnek, amely továbbítja azokat AI-szolgáltatónknak csoportok javaslatához (1 felhő AI-kredit), vagy közvetlenül az Ön saját AI-szolgáltatójának, ha adott meg API-kulcsot (ingyenes). Ehhez nem kerülnek elküldésre URL-paraméterek, sütik és oldalszöveg. Ezek egyikét sem tároljuk, és nem használjuk AI-modellek tanítására."
+    "message": "A domainek, oldalcímek és a meglévő kártyák vagy lapcsoportok nevei a nexuscortex.dev-re kerülnek, amely továbbítja azokat AI-szolgáltatónknak csoportok javaslatához (felhő AI-kredit: feladatkártyáknál futtatásonként 1, lapcsoportoknál ablakonként 1), vagy közvetlenül az Ön saját AI-szolgáltatójának, ha adott meg API-kulcsot (ingyenes). Ehhez nem kerülnek elküldésre URL-paraméterek, sütik és oldalszöveg. Ezek egyikét sem tároljuk, és nem használjuk AI-modellek tanítására."
   },
   "aiClusterDone": {
     "message": "Az AI $1 feladatkártyába rendezte"
   },
   "aiClusterFailed": {
-    "message": "Az AI-csoportosítás átmenetileg nem érhető el. Próbáld újra később."
+    "message": "Az AI-csoportosítás átmenetileg nem érhető el. Próbálja újra később."
+  },
+  "aiClusterNothing": {
+    "message": "Az AI nem talált mit rendezni."
   },
   "aiClusterContinue": {
     "message": "Folytatás"
@@ -2475,7 +2481,7 @@
     "message": "$1 lap · $2 MB"
   },
   "popupWorkspaceHint": {
-    "message": "Rendezd a nyitott lapokat feladatkártyákba és AI-összefoglalókba"
+    "message": "Rendezze a nyitott lapokat feladatkártyákba és AI-összefoglalókba"
   },
   "popupAiBrief": {
     "message": "AI-összefoglaló"
@@ -2490,10 +2496,10 @@
     "message": "Nyitott lapok ($1)"
   },
   "workspaceOpenTabsDragHint": {
-    "message": "Húzz bármely lapot egy feladatkártyára"
+    "message": "Húzzon bármely lapot egy feladatkártyára"
   },
   "workspaceDropToAdd": {
-    "message": "Dobd ide a hozzáadáshoz"
+    "message": "Dobja ide a hozzáadáshoz"
   },
   "tabsCurrentWindow": {
     "message": "Aktuális ablak"
@@ -2541,7 +2547,7 @@
     "message": "Rendezési hatókör"
   },
   "organizeThisWindow": {
-    "message": "Ablak rendezése"
+    "message": "Kártyákba"
   },
   "aiClusterOptions": {
     "message": "AI-csoportosítási beállítások"
@@ -2565,7 +2571,7 @@
     "message": "Lapok olvasásának leállítása"
   },
   "tabsSessionAllowHint": {
-    "message": "Engedélyezés után itt lapmunkameneteket is menthetsz és megnyithatsz."
+    "message": "Engedélyezés után itt lapmunkameneteket is menthet és megnyithat."
   },
   "permTabsAskNote": {
     "message": "A böngésző most engedélyt kér. A Tabdial a megnyitott és nemrég bezárt lapok megjelenítésére, keresésére és rendezésére használja. Soha nem látjuk őket, kivéve ha AI-funkciót használ.",
@@ -2614,7 +2620,7 @@
     "message": "Helyi fájl"
   },
   "fileTabsSkippedHint": {
-    "message": "$1 helyi fájllap elrakásához kapcsold be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban."
+    "message": "$1 helyi fájllap elrakásához kapcsolja be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban."
   },
   "fileTabsSkippedFirefox": {
     "message": "$1 helyi fájllap nyitva maradt — a Firefox tiltja a bővítményeknek a helyi fájlok újranyitását."
@@ -2623,7 +2629,7 @@
     "message": "Beállítások megnyitása"
   },
   "fileTabAccessRequired": {
-    "message": "Kapcsold be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban a helyi fájlok megnyitásához."
+    "message": "Kapcsolja be a „Hozzáférés engedélyezése a fájl URL-címeihez” opciót a bővítmény beállításaiban a helyi fájlok megnyitásához."
   },
   "fileTabCopiedFirefox": {
     "message": "A Firefox tiltja a helyi fájlok közvetlen megnyitását — elérési út másolva."
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Kitöltés"
+  },
+  "groupOpenTabsAction": {
+    "message": "Lapok csoportosítása"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Újracsoportosítás"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Kártyákba"
+  },
+  "autoGroupNewTabs": {
+    "message": "Újak automatikus csoport."
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Helyi · nyitva maradnak"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 csoport"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 csoport"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 lap"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 lap"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 csoportba"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 csoportba"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Vissza ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 $2 rendezve"
+  },
+  "tabGroupsNoChange": {
+    "message": "Nem kell új csoport"
+  },
+  "tabGroupsFailed": {
+    "message": "A lapokat nem sikerült csoportosítani. Kérjük, próbálja újra."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "A csoportosítást nem sikerült visszavonni."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: legfeljebb $1 kredit (ablakonként 1)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: legfeljebb $1 kredit (ablakonként 1)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 további ablak nem lett elküldve: az AI percenként 8 ablakot csoportosít."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 további ablak nem lett elküldve: az AI percenként 8 ablakot csoportosít."
+  },
+  "aiFreePoolFull": {
+    "message": "A mai ingyenes AI-kreditek minden felhasználó számára elfogytak. Próbálja újra holnap, oldja fel a Tabdial Pro verziót, vagy adja meg a saját API-kulcsát a Beállításokban."
+  },
+  "aiOutFreePack": {
+    "message": "Elfogytak az AI-kreditek. Vegyen +5 000 kredites csomagot, oldja fel a Tabdial Pro verziót, vagy adja meg a saját API-kulcsát a Beállításokban."
+  },
+  "aiOutFree": {
+    "message": "Elfogytak az AI-kreditek. Oldja fel a Tabdial Pro verziót, vagy adja meg a saját API-kulcsát a Beállításokban."
+  },
+  "aiOutProPack": {
+    "message": "Elfogytak az AI-kreditek. Vegyen +5 000 kredites csomagot, vagy adja meg a saját API-kulcsát a Beállításokban."
+  },
+  "aiOutPro": {
+    "message": "Elfogytak az AI-kreditek. Adja meg a saját API-kulcsát a Beállításokban."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 további ablak nem lett elküldve: egyszerre legfeljebb 8 ablak. A folytatáshoz kattintson újra."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 további ablak nem lett elküldve: egyszerre legfeljebb 8 ablak. A folytatáshoz kattintson újra."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 ablak nem lett csoportosítva: túl sok kérés. Várjon egy percet, majd próbálja újra."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 ablak nem lett csoportosítva: túl sok kérés. Várjon egy percet, majd próbálja újra."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 ablak nem lett csoportosítva: elfogytak az AI-kreditek."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 ablak nem lett csoportosítva: elfogytak az AI-kreditek."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: a megnevezett csoportokon kívüli lapok rendezése"
+  },
+  "groupWindowShort": {
+    "message": "Csoport"
+  },
+  "groupAllWindowsShort": {
+    "message": "Mind ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kártyák ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Cím nélküli lapcsoport"
   }
 }

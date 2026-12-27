@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "북마크와 방문 기록 검색"
   },
+  "drawerSearchTabs": {
+    "message": "열린 탭과 닫은 탭 검색"
+  },
   "notes": {
     "message": "메모"
   },
@@ -2337,7 +2340,7 @@
     "message": "페이지가 열려 있지만 본문이 아직 로딩 중이거나 보호된 프레임 안에 있어 읽지 못했습니다(크레딧 미차감)."
   },
   "briefInsufficientCredits": {
-    "message": "남은 AI 크레딧 $1 (브리핑은 $2 필요 · AI 분류는 $1회 더 가능)."
+    "message": "남은 AI 크레딧: $1. 브리핑에는 $2이 필요합니다. AI 탭 분류는 계속 쓸 수 있습니다."
   },
   "briefOpenAndRead": {
     "message": "페이지 열고 본문 읽기"
@@ -2460,13 +2463,16 @@
     "message": "AI 분류를 위해 도메인과 제목을 보낼까요?"
   },
   "aiClusterConsentBody": {
-    "message": "그룹 제안을 위해 사이트 도메인, 페이지 제목, 기존 카드 이름을 nexuscortex.dev로 보내며, 여기에서 저희 AI 제공자에게 전달합니다(클라우드 AI 1 크레딧 사용). API 키를 입력했다면 본인 AI 제공자에게 직접 전송됩니다(무료). URL 매개변수·쿠키·본문은 이 작업에 전송되지 않습니다. 저희는 이 중 어떤 것도 보관하지 않으며 AI 모델 학습에 사용하지 않습니다."
+    "message": "사이트 도메인, 페이지 제목, 기존 카드 또는 탭 그룹 이름이 nexuscortex.dev로 전송되어 AI 제공업체에서 그룹을 제안합니다(클라우드 AI 크레딧 차감: 작업 카드 분류는 1회당 1, 탭 그룹화는 창당 1). 직접 API 키를 입력한 경우 해당 제공업체로 바로 전송됩니다(무료). URL 매개변수, 쿠키, 페이지 본문은 전송되지 않습니다. 내용은 저장되지 않으며 AI 학습에 사용되지 않습니다."
   },
   "aiClusterDone": {
     "message": "AI가 $1개의 작업 카드로 정리했습니다"
   },
   "aiClusterFailed": {
     "message": "AI 분류를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "aiClusterNothing": {
+    "message": "AI가 분류할 탭을 찾지 못했습니다."
   },
   "aiClusterContinue": {
     "message": "계속"
@@ -2541,7 +2547,7 @@
     "message": "정리 범위"
   },
   "organizeThisWindow": {
-    "message": "이 창 정리"
+    "message": "카드로 보관"
   },
   "aiClusterOptions": {
     "message": "AI 분류 옵션"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "채우기"
+  },
+  "groupOpenTabsAction": {
+    "message": "탭 그룹 정리"
+  },
+  "regroupOpenTabsAction": {
+    "message": "다시 그룹화"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "카드로 보관"
+  },
+  "autoGroupNewTabs": {
+    "message": "새 탭 자동 그룹화"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "로컬 규칙 · 탭 유지"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ 탭 그룹 $1개"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ 탭 그룹 $1개"
+  },
+  "tabGroupsTabs_one": {
+    "message": "탭 $1개"
+  },
+  "tabGroupsTabs_other": {
+    "message": "탭 $1개"
+  },
+  "tabGroupsInto_one": {
+    "message": "그룹 $1개"
+  },
+  "tabGroupsInto_other": {
+    "message": "그룹 $1개"
+  },
+  "tabGroupsUndoShort": {
+    "message": "실행 취소 ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1를 $2로 묶었습니다"
+  },
+  "tabGroupsNoChange": {
+    "message": "새 탭 그룹이 필요 없습니다"
+  },
+  "tabGroupsFailed": {
+    "message": "탭을 그룹으로 묶지 못했습니다. 다시 시도해 주세요."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "그룹화를 되돌리지 못했습니다."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: 최대 크레딧 $1 (창당 1)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: 최대 크레딧 $1 (창당 1)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "창 $1개는 보내지 않았습니다. AI 분류는 1분에 창 8개까지입니다."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "창 $1개는 보내지 않았습니다. AI 분류는 1분에 창 8개까지입니다."
+  },
+  "aiFreePoolFull": {
+    "message": "오늘 모든 사용자에게 제공되는 무료 AI 크레딧이 소진되었습니다. 내일 다시 시도하거나, Tabdial Pro를 잠금 해제하거나, 설정에서 내 API 키를 추가하세요."
+  },
+  "aiOutFreePack": {
+    "message": "AI 크레딧이 모두 소진되었습니다. +5,000 크레딧 팩을 구매하거나, Tabdial Pro를 잠금 해제하거나, 설정에서 내 API 키를 추가하세요."
+  },
+  "aiOutFree": {
+    "message": "AI 크레딧이 모두 소진되었습니다. Tabdial Pro를 잠금 해제하거나 설정에서 내 API 키를 추가하세요."
+  },
+  "aiOutProPack": {
+    "message": "AI 크레딧이 모두 소진되었습니다. +5,000 크레딧 팩을 구매하거나 설정에서 내 API 키를 추가하세요."
+  },
+  "aiOutPro": {
+    "message": "AI 크레딧이 모두 소진되었습니다. 설정에서 내 API 키를 추가하세요."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "창 $1개는 보내지 않았습니다. 한 번에 최대 8개까지입니다. 다시 클릭하면 이어서 합니다."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "창 $1개는 보내지 않았습니다. 한 번에 최대 8개까지입니다. 다시 클릭하면 이어서 합니다."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "창 $1개는 분류하지 못했습니다. 요청이 너무 많습니다. 1분 뒤에 다시 시도해 주세요."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "창 $1개는 분류하지 못했습니다. 요청이 너무 많습니다. 1분 뒤에 다시 시도해 주세요."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "창 $1개는 분류하지 못했습니다. AI 크레딧이 모두 소진되었습니다."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "창 $1개는 분류하지 못했습니다. AI 크레딧이 모두 소진되었습니다."
+  },
+  "aiGroupTabStripAction": {
+    "message": "이름 있는 그룹 밖의 탭을 AI로 묶기"
+  },
+  "groupWindowShort": {
+    "message": "그룹화"
+  },
+  "groupAllWindowsShort": {
+    "message": "전체 묶기 ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "전체 보관 ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "제목 없는 탭 그룹"
   }
 }

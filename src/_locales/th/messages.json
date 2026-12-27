@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "ค้นหาบุ๊กมาร์กและประวัติ"
   },
+  "drawerSearchTabs": {
+    "message": "ค้นหาแท็บที่เปิดและปิดแล้ว"
+  },
   "notes": {
     "message": "โน้ต"
   },
@@ -2337,7 +2340,7 @@
     "message": "หน้าเหล่านี้เปิดอยู่ แต่เนื้อหาหลักกำลังโหลดหรืออยู่ในเฟรมที่ป้องกันไว้ (ไม่หักเครดิต)"
   },
   "briefInsufficientCredits": {
-    "message": "เหลือ $1 เครดิต AI (สรุปใช้ $2 เครดิต แต่ยังจัดกลุ่ม AI ได้อีก $1 ครั้ง)"
+    "message": "เครดิต AI คงเหลือ: $1 การสรุปใช้ $2 เครดิต แต่ยังจัดกลุ่มแท็บด้วย AI ได้"
   },
   "briefOpenAndRead": {
     "message": "เปิดหน้าเว็บและอ่านเนื้อหา"
@@ -2460,13 +2463,16 @@
     "message": "ส่งโดเมนและชื่อแท็บเพื่อจัดกลุ่มด้วย AI หรือไม่?"
   },
   "aiClusterConsentBody": {
-    "message": "โดเมนเว็บไซต์ ชื่อหน้า และชื่อการ์ดที่มีอยู่จะถูกส่งไปยัง nexuscortex.dev ซึ่งจะส่งต่อให้ผู้ให้บริการ AI ของเราเพื่อแนะนำกลุ่ม (ใช้ 1 เครดิต AI คลาวด์) หรือส่งตรงไปยังผู้ให้บริการ AI ของคุณเองหากคุณกรอกคีย์ API (ฟรี) พารามิเตอร์ URL คุกกี้ และข้อความบนหน้าจะไม่ถูกส่งสำหรับขั้นตอนนี้ เราไม่เก็บข้อมูลเหล่านี้ไว้เลยและไม่นำไปฝึกโมเดล AI"
+    "message": "โดเมน ชื่อหน้า และชื่อการ์ดหรือกลุ่มแท็บที่มีอยู่จะถูกส่งไปยัง nexuscortex.dev และผู้ให้บริการ AI ของเรา (เครดิต AI คลาวด์: การ์ดงานครั้งละ 1 เครดิต กลุ่มแท็บหน้าต่างละ 1 เครดิต) หรือส่งตรงไปยังผู้ให้บริการของคุณหากใส่ API Key (ฟรี) ไม่ส่งพารามิเตอร์ URL คุกกี้ หรือเนื้อหาหน้า เราไม่เก็บข้อมูลและไม่นำไปฝึกโมเดล"
   },
   "aiClusterDone": {
     "message": "AI จัดกลุ่มเป็น $1 การ์ดงานแล้ว"
   },
   "aiClusterFailed": {
     "message": "การจัดกลุ่มด้วย AI ไม่พร้อมใช้งานชั่วคราว กรุณาลองใหม่ภายหลัง"
+  },
+  "aiClusterNothing": {
+    "message": "AI ไม่พบแท็บที่จัดกลุ่มได้"
   },
   "aiClusterContinue": {
     "message": "ดำเนินการต่อ"
@@ -2541,7 +2547,7 @@
     "message": "ขอบเขตการจัดระเบียบ"
   },
   "organizeThisWindow": {
-    "message": "จัดระเบียบหน้าต่าง"
+    "message": "เก็บเข้าการ์ด"
   },
   "aiClusterOptions": {
     "message": "ตัวเลือกจัดกลุ่มด้วย AI"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "เต็มกรอบ"
+  },
+  "groupOpenTabsAction": {
+    "message": "จัดกลุ่มแท็บ"
+  },
+  "regroupOpenTabsAction": {
+    "message": "จัดกลุ่มใหม่"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "เก็บเข้าการ์ด"
+  },
+  "autoGroupNewTabs": {
+    "message": "จัดกลุ่มแท็บใหม่อัตโนมัติ"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "ในเครื่อง · ไม่ปิดแท็บ"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 กลุ่มแท็บ"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 กลุ่มแท็บ"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 แท็บ"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 แท็บ"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 กลุ่ม"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 กลุ่ม"
+  },
+  "tabGroupsUndoShort": {
+    "message": "เลิกทำ ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "จัด $1 เป็น $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "ยังไม่ต้องสร้างกลุ่มใหม่"
+  },
+  "tabGroupsFailed": {
+    "message": "จัดกลุ่มแท็บไม่สำเร็จ โปรดลองอีกครั้ง"
+  },
+  "tabGroupsUndoFailed": {
+    "message": "เลิกทำการจัดกลุ่มไม่สำเร็จ"
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: สูงสุด $1 เครดิต (หน้าต่างละ 1)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: สูงสุด $1 เครดิต (หน้าต่างละ 1)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "ยังไม่ได้ส่งอีก $1 หน้าต่าง: AI จัดกลุ่มได้ 8 หน้าต่างต่อนาที"
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "ยังไม่ได้ส่งอีก $1 หน้าต่าง: AI จัดกลุ่มได้ 8 หน้าต่างต่อนาที"
+  },
+  "aiFreePoolFull": {
+    "message": "เครดิต AI ฟรีของวันนี้สำหรับผู้ใช้ทุกคนหมดแล้ว ลองใหม่พรุ่งนี้ ปลดล็อก Tabdial Pro หรือเพิ่มคีย์ API ของคุณเองในการตั้งค่า"
+  },
+  "aiOutFreePack": {
+    "message": "เครดิต AI หมดแล้ว ซื้อแพ็ก +5,000 เครดิต ปลดล็อก Tabdial Pro หรือเพิ่มคีย์ API ของคุณเองในการตั้งค่า"
+  },
+  "aiOutFree": {
+    "message": "เครดิต AI หมดแล้ว ปลดล็อก Tabdial Pro หรือเพิ่มคีย์ API ของคุณเองในการตั้งค่า"
+  },
+  "aiOutProPack": {
+    "message": "เครดิต AI หมดแล้ว ซื้อแพ็ก +5,000 เครดิต หรือเพิ่มคีย์ API ของคุณเองในการตั้งค่า"
+  },
+  "aiOutPro": {
+    "message": "เครดิต AI หมดแล้ว เพิ่มคีย์ API ของคุณเองในการตั้งค่า"
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "ยังไม่ได้ส่งอีก $1 หน้าต่าง: ส่งได้ครั้งละไม่เกิน 8 หน้าต่าง คลิกอีกครั้งเพื่อทำต่อ"
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "ยังไม่ได้ส่งอีก $1 หน้าต่าง: ส่งได้ครั้งละไม่เกิน 8 หน้าต่าง คลิกอีกครั้งเพื่อทำต่อ"
+  },
+  "aiGroupLeftRate_one": {
+    "message": "ยังไม่ได้จัดกลุ่ม $1 หน้าต่าง: มีคำขอมากเกินไป รอหนึ่งนาทีแล้วลองอีกครั้ง"
+  },
+  "aiGroupLeftRate_other": {
+    "message": "ยังไม่ได้จัดกลุ่ม $1 หน้าต่าง: มีคำขอมากเกินไป รอหนึ่งนาทีแล้วลองอีกครั้ง"
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "ยังไม่ได้จัดกลุ่ม $1 หน้าต่าง: เครดิต AI หมดแล้ว"
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "ยังไม่ได้จัดกลุ่ม $1 หน้าต่าง: เครดิต AI หมดแล้ว"
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI จัดกลุ่มแท็บที่อยู่นอกกลุ่มที่มีชื่อ"
+  },
+  "groupWindowShort": {
+    "message": "จัดกลุ่ม"
+  },
+  "groupAllWindowsShort": {
+    "message": "ทั้งหมด ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "เก็บ ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "กลุ่มแท็บไม่มีชื่อ"
   }
 }

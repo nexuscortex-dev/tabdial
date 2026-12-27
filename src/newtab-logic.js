@@ -30,6 +30,27 @@ export function openTabSections(groups) {
     : { key: 'tabsOtherWindow', number: group.number, tabs: group.tabs }));
 }
 
+// One window's tabs as the tab strip shows them: `{ tab }` for a loose tab, `{ group, tabs }` for a native tab group, at
+// the place of its first tab. A group there is no information about (no permission, just removed) leaves its tabs loose.
+export function tabGroupSegments(tabs, groups = []) {
+  const known = new Map(groups.map((group) => [group.id, group]));
+  const made = new Map();
+  const segments = [];
+  for (const tab of tabs) {
+    const group = known.get(tab.groupId);
+    if (!group) segments.push({ tab });
+    else if (made.has(group.id)) made.get(group.id).tabs.push(tab);
+    else {
+      made.set(group.id, { group, tabs: [tab] });
+      segments.push(made.get(group.id));
+    }
+  }
+  return segments;
+}
+
+// Recently closed tabs and windows, without what was closed in a private window.
+export const publicSessions = (sessions) => sessions.filter((session) => ![session?.tab, session?.window, ...(session?.window?.tabs || [])].some((x) => x?.incognito === true));
+
 // A recently closed window (`session.window`) as a row: how many tabs, the first two sites and the id to restore it by,
 // or null when it isn't one or none of its tabs match the search.
 export function closedWindowRow(session, keep = () => true) {
@@ -84,4 +105,13 @@ export function protectedOrigins({ webdav = null, byok = null } = {}) {
 // before), nothing else needs it, and the access isn't just part of the all-sites one held by a running batch job.
 export function mayReleaseOrigin({ pattern, hadBefore, granted, protectedList = [], allUrlsHeld = false }) {
   return Boolean(pattern) && granted === true && !hadBefore && !allUrlsHeld && !protectedList.includes(pattern);
+}
+
+// Calls `end` when a drag may be over. dragend says so, but a source taken off the page may get none (Firefox): so does a
+// drop anywhere, once its handlers have run, the pointer moving with no button held, which no drag allows, and the next
+// press, for a drag by touch.
+export function whenDragEnds(end) {
+  document.addEventListener('drop', () => setTimeout(end), true);
+  document.addEventListener('pointermove', (e) => { if (!e.buttons) end(); });
+  document.addEventListener('pointerdown', end, true);
 }

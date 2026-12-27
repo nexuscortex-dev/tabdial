@@ -524,51 +524,6 @@ function mergeLook(mine, theirs, base) {
   return out;
 }
 
-// mergeGroupLists keeps this computer's pictures first because a browser sync list may not carry them. The WebDAV
-// document does carry them, so merge image and icon as fields of their own: an unchanged side takes the other side's
-// new picture, or its removal, instead of pushing its old cache back.
-const mediaIndex = (groups) => {
-  const out = new Map();
-  const walk = (items) => {
-    for (const d of items || []) Array.isArray(d.dials) ? walk(d.dials) : out.set(d.id, d);
-  };
-  walk((groups || []).flatMap((g) => g.dials || []));
-  return out;
-};
-const mediaValue = (dial, field) => dial?.[field] || '';
-const chooseMedia = (base, mine, theirs, id, field) => {
-  const [b, m, r] = [base.get(id), mine.get(id), theirs.get(id)];
-  if (!m) return mediaValue(r, field);
-  if (!r) return mediaValue(m, field);
-  const [mv, rv] = [mediaValue(m, field), mediaValue(r, field)];
-  if (mv === rv) return mv;
-  if (!b) return mv || rv;
-  const bv = mediaValue(b, field);
-  if (bv === mv) return rv;
-  if (bv === rv) return mv;
-  return mv;
-};
-function mergeMedia(groups, mine, theirs, base) {
-  const [mb, mm, mr] = [mediaIndex(base), mediaIndex(mine), mediaIndex(theirs)];
-  const walk = (items) => {
-    for (const d of items) {
-      if (Array.isArray(d.dials)) {
-        walk(d.dials);
-        continue;
-      }
-      if (!mm.has(d.id) || !mr.has(d.id)) continue;
-      d.image = chooseMedia(mb, mm, mr, d.id, 'image');
-      const icon = chooseMedia(mb, mm, mr, d.id, 'icon');
-      if (icon) d.icon = icon;
-      else delete d.icon;
-      if (d.image) delete d.pic;
-      if (d.icon) delete d.ico;
-    }
-  };
-  walk(groups.flatMap((g) => g.dials));
-  return groups;
-}
-
 // Two computers can concurrently delete the other's last remaining group. The list still may not become empty:
 // deterministically bring back the first group of the last meeting, so both computers settle on the same survivor.
 function ensureGroup(groups, mine, theirs, base) {
@@ -590,9 +545,10 @@ function mergeData(mine, theirs, seen, protectBackground = false) {
     if (base && Object.hasOwn(base.look, 'background')) mineLook.background = base.look.background;
     else if (Object.hasOwn(theirs.look, 'background')) mineLook.background = theirs.look.background;
   }
-  const mergedGroups = mergeGroupLists(base?.groups || [], mine.groups, theirs.groups);
+  // WebDAV carries the pictures themselves, so merge image and icon before deduplication via mergeDialMedia.
+  const mergedGroups = mergeGroupLists(base?.groups || [], mine.groups, theirs.groups, { named: false });
   return {
-    groups: mergeMedia(ensureGroup(mergedGroups, mine.groups, theirs.groups, base?.groups), mine.groups, theirs.groups, base?.groups),
+    groups: ensureGroup(mergedGroups, mine.groups, theirs.groups, base?.groups),
     notes: mergeNotes(mine.notes, theirs.notes, noteRevs),
     todos: todos.mergeTodos(jsonClone(mine.todos), todos.synced(theirs.todos), todoRows, todos.repeatsOf(theirs.todos), base ? todos.repeatsOf(base.todos) : undefined),
     look: mergeLook(mineLook, theirs.look, base?.look),

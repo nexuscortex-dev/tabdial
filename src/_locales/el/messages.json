@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Αναζήτηση σε σελιδοδείκτες και ιστορικό"
   },
+  "drawerSearchTabs": {
+    "message": "Αναζήτηση σε ανοιχτές και κλειστές καρτέλες"
+  },
   "notes": {
     "message": "Σημειώσεις"
   },
@@ -2337,7 +2340,7 @@
     "message": "Αυτές οι σελίδες είναι ανοιχτές, αλλά το κύριο κείμενο φορτώνει ακόμη ή βρίσκεται σε προστατευμένο πλαίσιο (δεν χρεώθηκαν μονάδες)."
   },
   "briefInsufficientCredits": {
-    "message": "Απομένουν $1 μονάδες AI (οι συνόψεις απαιτούν $2· μπορείτε ακόμη να εκτελέσετε $1 ομαδοποιήσεις AI)."
+    "message": "Μονάδες AI που απομένουν: $1. Μια σύνοψη απαιτεί $2· η ομαδοποίηση καρτελών με AI λειτουργεί ακόμη."
   },
   "briefOpenAndRead": {
     "message": "Άνοιγμα σελίδων και ανάγνωση"
@@ -2460,13 +2463,16 @@
     "message": "Αποστολή τομέων και τίτλων για ομαδοποίηση με AI;"
   },
   "aiClusterConsentBody": {
-    "message": "Οι τομείς ιστότοπων, οι τίτλοι σελίδων και τα υπάρχοντα ονόματα καρτών στέλνονται στο nexuscortex.dev, που τα προωθεί στον δικό μας πάροχο AI για να προτείνει ομάδες (1 μονάδα AI cloud), ή απευθείας στον δικό σας πάροχο AI αν έχετε εισαγάγει κλειδί API (δωρεάν). Παράμετροι URL, cookies και κείμενο σελίδων δεν αποστέλλονται γι’ αυτό. Δεν κρατάμε τίποτα από αυτά ούτε τα χρησιμοποιούμε για εκπαίδευση μοντέλων AI."
+    "message": "Τα domains, οι τίτλοι σελίδων και τα ονόματα υπαρχουσών καρτών ή ομάδων καρτελών στέλνονται στο nexuscortex.dev και στον πάροχο AI μας (μονάδες AI cloud: 1 ανά φορά για κάρτες εργασιών, 1 ανά παράθυρο για ομάδες καρτελών), ή απευθείας στον δικό σας πάροχο με API key (δωρεάν). Παράμετροι URL, cookies και κείμενο σελίδων δεν στέλνονται. Δεν αποθηκεύουμε τίποτα ούτε εκπαιδεύουμε μοντέλα."
   },
   "aiClusterDone": {
     "message": "Η AI οργάνωσε $1 κάρτες εργασιών"
   },
   "aiClusterFailed": {
     "message": "Η ομαδοποίηση AI δεν είναι προσωρινά διαθέσιμη. Δοκιμάστε ξανά."
+  },
+  "aiClusterNothing": {
+    "message": "Το AI δεν βρήκε κάτι για ταξινόμηση."
   },
   "aiClusterContinue": {
     "message": "Συνέχεια"
@@ -2541,7 +2547,7 @@
     "message": "Εύρος οργάνωσης"
   },
   "organizeThisWindow": {
-    "message": "Οργάνωση παραθύρου"
+    "message": "Σε κάρτες"
   },
   "aiClusterOptions": {
     "message": "Επιλογές ομαδοποίησης AI"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Γέμισμα"
+  },
+  "groupOpenTabsAction": {
+    "message": "Ομαδοποίηση"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Νέα ομαδοποίηση"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Σε κάρτες"
+  },
+  "autoGroupNewTabs": {
+    "message": "Αυτόματη ομαδοποίηση"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Τοπικά · μένουν ανοιχτές"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 ομάδα"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 ομάδες"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 καρτέλα"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 καρτέλες"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 ομάδα"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 ομάδες"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Αναίρ. ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 σε $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Δεν χρειάζονται ομάδες"
+  },
+  "tabGroupsFailed": {
+    "message": "Η ομαδοποίηση των καρτελών απέτυχε. Δοκιμάστε ξανά."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Η αναίρεση της ομαδοποίησης απέτυχε."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: έως $1 μονάδα (1 ανά παράθυρο)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: έως $1 μονάδες (1 ανά παράθυρο)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "Δεν στάλθηκε $1 ακόμη παράθυρο: η AI ομαδοποιεί 8 παράθυρα το λεπτό."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "Δεν στάλθηκαν $1 ακόμη παράθυρα: η AI ομαδοποιεί 8 παράθυρα το λεπτό."
+  },
+  "aiFreePoolFull": {
+    "message": "Οι σημερινές δωρεάν μονάδες AI για όλους τους χρήστες εξαντλήθηκαν. Δοκιμάστε ξανά αύριο, ξεκλειδώστε το Tabdial Pro ή προσθέστε το δικό σας κλειδί API στις Ρυθμίσεις."
+  },
+  "aiOutFreePack": {
+    "message": "Τελείωσαν οι μονάδες AI. Αγοράστε πακέτο +5.000 μονάδων, ξεκλειδώστε το Tabdial Pro ή προσθέστε το δικό σας κλειδί API στις Ρυθμίσεις."
+  },
+  "aiOutFree": {
+    "message": "Τελείωσαν οι μονάδες AI. Ξεκλειδώστε το Tabdial Pro ή προσθέστε το δικό σας κλειδί API στις Ρυθμίσεις."
+  },
+  "aiOutProPack": {
+    "message": "Τελείωσαν οι μονάδες AI. Αγοράστε πακέτο +5.000 μονάδων ή προσθέστε το δικό σας κλειδί API στις Ρυθμίσεις."
+  },
+  "aiOutPro": {
+    "message": "Τελείωσαν οι μονάδες AI. Προσθέστε το δικό σας κλειδί API στις Ρυθμίσεις."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "Δεν στάλθηκε $1 ακόμη παράθυρο: έως 8 παράθυρα τη φορά. Κάντε ξανά κλικ για συνέχεια."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "Δεν στάλθηκαν $1 ακόμη παράθυρα: έως 8 παράθυρα τη φορά. Κάντε ξανά κλικ για συνέχεια."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 παράθυρο δεν ομαδοποιήθηκε: πάρα πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 παράθυρα δεν ομαδοποιήθηκαν: πάρα πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 παράθυρο δεν ομαδοποιήθηκε: τελείωσαν οι μονάδες AI."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 παράθυρα δεν ομαδοποιήθηκαν: τελείωσαν οι μονάδες AI."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: ομαδοποίηση καρτελών εκτός ομάδων με όνομα"
+  },
+  "groupWindowShort": {
+    "message": "Ομάδες"
+  },
+  "groupAllWindowsShort": {
+    "message": "Όλες ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Κάρτες ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Ομάδα καρτελών χωρίς τίτλο"
   }
 }

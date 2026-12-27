@@ -1,6 +1,6 @@
 // Tabdial 1.0's living workspace: tab stacks, lossless capture/undo, in-place AI briefs and the bottom dock.
 // Everything model- or page-shaped is built with createElement/textContent here; never innerHTML.
-import { t, uiLanguage } from './i18n.js';
+import { t, uiLanguage, plural } from './i18n.js';
 import { ensureDailyBackup, uid } from './store.js';
 import { hostOf, urlKey, dialsOf } from './merge.js';
 import { iconSourceFor } from './dialicon.js';
@@ -8,7 +8,7 @@ import { hostHue } from './siteicons.js';
 import {
   clusterTabs, updateStack, removeStack, removeTabFromStack,
   addTodoToStack, toggleStackTodo, matchOpenTabs, buildUndoSnapshot, estimateSavedMb,
-  isCapturableTab, reclaimableStackTabs, reclaimableTrackedTabs, reclaimableWindowTabs,
+  isCapturableTab, queryNormalTabs, reclaimableStackTabs, reclaimableTrackedTabs, reclaimableWindowTabs,
   isWebUrl, isFileUrl, fileDisplayInfo, tabDisplayHost, isBlankNewTab, reclaimableNewTabs, skippedFileTabs,
   detectFileSchemeAccess,
   mergeIncomingClusters, loadStacks, saveStacks, cachedStacks, stacksInitialized, ownStacksRev, STACKS_KEY,
@@ -17,13 +17,20 @@ import {
 } from './stacks.js';
 import { extractPageTextInTab } from './extract.js';
 import { BYOK_PRESETS, validByokConfig, resolveByokConfig, requestBrief, parseBriefBlocks, tokenizeCitations, formatSourceLocation, resolveFollowupContext } from './brief.js';
-import { purchaseId, noteBriefQuota } from './pay.js';
-import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, applyClusterResult, requestSmartCluster } from './cluster.js';
+import { purchaseId, noteBriefQuota, aiLimitText } from './pay.js';
+import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, CLUSTER_CONSENT_VERSION, applyClusterResult, coversTabGroups, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
 import { overrideMs } from './rating.js';
 import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
-import { groupTabsByWindow, openTabSections } from './newtab-logic.js';
-import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess, hasCoreTabs, requestCoreTabs } from './permissions-center.js';
+import { groupTabsByWindow, openTabSections, whenDragEnds } from './newtab-logic.js';
+import { queryTabGroups, tabGroupRows } from './tab-group-list.js';
+import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess, hasCoreTabs, hasTabGroups, requestCoreTabs, requestCoreTabsWithOrigin } from './permissions-center.js';
+import {
+  AUTO_TAB_GROUPS_KEY,
+  TAB_GROUP_UNDO_TTL_MS,
+  aiStopKey,
+  isGroupableTab,
+} from './tab-groups.js';
 import { isExtensionStoreUrl } from './onboarding.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -63,6 +70,7 @@ function briefPanelEl(id) {
 let hooks = null;
 let preloadPromise = null;
 let openTabs = [];
+let openGroups = [];
 let openFingerprint = '';
 let liveToken = 0;
 let undoSnapshot = null;
@@ -109,7 +117,9 @@ let whatsNewSeenCached = '';
 let whatsNewBlocking = false;
 let pendingBriefConsent = null;
 let clusterConsentCached = false;
+let tabGroupConsentCached = false;
 let autoClusterCached = false;
+let autoTabGroupsCached = false;
 let clusterRunning = false;
 let pendingClusterConsent = null;
 let queuedUndoAfterCluster = null;
@@ -120,6 +130,7 @@ let isFirefoxBrowser = false;
 let fileAccessProbe = null;
 let popupIntentTaking = false;
 let tabsGrantedCached = false;
+let tabGroupsGrantedCached = false;
 let lastAiClusteredStashSig = '';
 let lastAiClusteredGlobalSig = '';
 
@@ -133,11 +144,13 @@ const mode = () => (state().settings.homeView === 'workspace' && (stacks().lengt
 const canTabs = () => tabsGrantedCached && Boolean(chrome?.tabs?.query);
 // Asks the browser again; a change (allowed or taken back, here or in another page) redraws the desk and the capsule.
 async function hasTabsAccess() {
-  const granted = await hasCoreTabs();
+  const [granted, groupsGranted] = await Promise.all([hasCoreTabs(), hasTabGroups()]);
+  tabGroupsGrantedCached = granted && groupsGranted;
   if (granted !== tabsGrantedCached) {
     tabsGrantedCached = granted;
     if (!granted) {
       openTabs = [];
+      openGroups = [];
       openFingerprint = '';
     }
     if (hooks) setTimeout(tabsAccessChanged, 0);
@@ -231,6 +244,28 @@ function requestClusterCloudData() {
   return request;
 }
 
+// What AI tab grouping still needs, asked inside the click with one browser prompt at most (a second request in the same
+// click is refused). Reading tabs goes first, together with the user's own AI server when there is one; Firefox's consent
+// to send data waits for the next click: runAiTabStripGroupFlow opens the dialog again when it is still missing.
+function requestTabStripAccess(flow) {
+  if (!tabGroupsGrantedCached) {
+    flow.tabGroupsAccess = requestCoreTabsWithOrigin(byokOriginPattern(byokCached));
+    return;
+  }
+  flow.cloudDataAccess = requestClusterCloudData();
+  if (byokOriginPattern(byokCached)) flow.byokAccess = requestByokOriginAccess(byokCached);
+}
+
+async function byokOriginAllowed(cfg) {
+  const originPattern = byokOriginPattern(cfg);
+  if (!originPattern) return true;
+  try {
+    return await chrome.permissions.contains({ origins: [originPattern] }) === true;
+  } catch {
+    return false;
+  }
+}
+
 async function clusterCloudDataAllowed(byok, accessRequest = null) {
   if (byok || !askFirefoxCached) return true;
   if (accessRequest && await accessRequest.catch(() => false)) return true;
@@ -318,8 +353,8 @@ function relativeTime(at) {
 }
 
 // ---------- open-tab status: debounced queries, local DOM updates ----------
-function tabsFingerprint(tabs) {
-  return tabs.map((tab) => [
+function tabsFingerprint(tabs, groups = openGroups) {
+  return JSON.stringify(groups.map((group) => [group.id, group.title, group.color, group.collapsed])) + tabs.map((tab) => [
     tab.id, tab.url || '', tab.pendingUrl || '', tab.status || '', tab.active ? 1 : 0, tab.windowId, tab.index, tab.groupId, tab.pinned ? 1 : 0, tab.audible ? 1 : 0, tab.discarded ? 1 : 0,
   ].join(':')).join('|');
 }
@@ -333,18 +368,19 @@ async function queryOpenTabs() {
     return openQuery;
   }
   openQuery = (async () => {
-    let tabs;
+    let tabs, groups;
     try {
       if (!await hasTabsAccess() || document.hidden) return false;
-      tabs = await chrome.tabs.query({});
+      [tabs, groups] = await Promise.all([queryNormalTabs({}), queryTabGroups()]);
     } catch {
       return false;
     }
     try {
-      const fp = tabsFingerprint(tabs);
+      const fp = tabsFingerprint(tabs, groups);
       if (fp !== openFingerprint) {
         openFingerprint = fp;
         openTabs = tabs;
+        openGroups = groups;
         updateOpenIndicators();
       }
     } catch {}
@@ -365,6 +401,14 @@ let openRefreshTimer = 0;
 function scheduleOpenRefresh() {
   clearTimeout(openRefreshTimer);
   openRefreshTimer = setTimeout(queryOpenTabs, 150);
+}
+
+// `tabGroups` is optional: its events are only there once it is allowed, so this is asked again then.
+function watchTabGroups() {
+  for (const name of ['onCreated', 'onUpdated', 'onRemoved', 'onMoved']) {
+    const event = chrome.tabGroups?.[name];
+    if (event && !event.hasListener?.(scheduleOpenRefresh)) event.addListener(scheduleOpenRefresh);
+  }
 }
 
 // ---------- the live-tabs capsule and non-destructive organizing ----------
@@ -484,7 +528,8 @@ function liveBarCard(count, { scopeSwitch = null, allWindows = false } = {}) {
   const card = liveBarShell(t('liveTabsCount', String(count)));
   if (scopeSwitch) card.append(buildScopeSwitch(scopeSwitch));
   const controls = el('div', 'live-tabs-actions');
-  const action = liveBarButton('btn', t('collapseTabs'), () => organizeOpenTabs({ reclaim: false, allWindows }));
+  const groupAction = liveBarButton('btn', t('groupOpenTabsAction'), () => groupOpenTabsInPlace({ allWindows }));
+  const action = liveBarButton('btn secondary', t('collapseTabs'), () => organizeOpenTabs({ reclaim: false, allWindows }));
   const dismiss = button('live-tabs-dismiss', '');
   dismiss.type = 'button';
   dismiss.append(svgIcon('i-close'));
@@ -495,7 +540,7 @@ function liveBarCard(count, { scopeSwitch = null, allWindows = false } = {}) {
     chrome.storage.local.set({ classicLiveBarDismissed: true }).catch(() => {});
     liveBarClear();
   });
-  controls.append(action);
+  controls.append(groupAction, action);
   if (mode() === 'classic') controls.append(dismiss);
   card.append(controls);
   return card;
@@ -617,6 +662,7 @@ async function refreshLiveBar() {
     actions.append(
       liveBarButton('btn', t('organizeAndReclaim'), () => organizeOpenTabs({ reclaim: true, allWindows: wide })),
       liveBarButton('btn secondary', t('organizeOnly'), () => organizeOpenTabs({ reclaim: false, allWindows: wide })),
+      liveBarButton('btn secondary', t('groupOpenTabsAction'), () => groupOpenTabsInPlace({ allWindows: wide })),
     );
     card.append(actions);
     bar.replaceChildren(card);
@@ -630,6 +676,9 @@ async function refreshLiveBar() {
     if (summary.hasOtherWindows) card.append(buildScopeSwitch({ thisCount: thisWindow.count, allCount: allWindows.count, windowCount: summary.windowCount }));
     const actions = el('div', 'live-tabs-actions');
     actions.append(liveBarButton('btn', t('reclaimTrackedTabs', String(bucket.trackedCount)), () => reclaimTrackedTabs({ allWindows: wide })));
+    if (bucket.count >= 2) {
+      actions.append(liveBarButton('btn secondary', t('groupOpenTabsAction'), () => groupOpenTabsInPlace({ allWindows: wide })));
+    }
     card.append(actions);
     bar.replaceChildren(card);
     bar.hidden = false;
@@ -788,7 +837,7 @@ async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId 
       await mutateStacks((stored) => mergeIncomingClusters(stored, made), { redraw: false });
       manualWorkspaceEmpty = false;
       state().settings.homeView = 'workspace';
-      await hooks.saveAndRender();
+      await hooks.saveAndRender(hooks.renderOnly); // the grouping may have taken a while
       organized = true;
     }
   }
@@ -838,20 +887,28 @@ function ensureClusterConsentDialog() {
   });
   ok.addEventListener('click', () => {
     const pending = pendingClusterConsent;
-    const cloudDataAccess = requestClusterCloudData();
-    const byokAccess = requestByokOriginAccess(byokCached);
+    const flow = pending?.flow;
+    // The permission request comes first, inside the click. One prompt at most: with the user's own AI there is no cloud
+    // data consent to ask for, and tab grouping orders its own (requestTabStripAccess).
+    let cloudDataAccess = null;
+    if (flow?.kind === 'tab-groups') {
+      requestTabStripAccess(flow);
+    } else {
+      cloudDataAccess = requestClusterCloudData();
+      const byokAccess = requestByokOriginAccess(byokCached);
+      if (flow && cloudDataAccess) flow.cloudDataAccess = cloudDataAccess;
+      if (flow) flow.byokAccess = byokAccess;
+    }
     pendingClusterConsent = null;
     clusterConsentCached = true;
-    chrome.storage.local.set({ [CLUSTER_CONSENT_KEY]: { at: Date.now() } }).catch(() => {});
+    tabGroupConsentCached = true;
+    chrome.storage.local.set({ [CLUSTER_CONSENT_KEY]: { at: Date.now(), v: CLUSTER_CONSENT_VERSION } }).catch(() => {});
     if (dialog.open) dialog.close();
     if (pending?.afterConsent) pending.afterConsent(cloudDataAccess);
-    if (pending?.flow) {
-      if (cloudDataAccess) pending.flow.cloudDataAccess = cloudDataAccess;
-      if (byokAccess) pending.flow.byokAccess = byokAccess;
-      runClusterFlow(pending.flow).catch(() => showClusterFailure());
-    }
+    if (flow) (flow.kind === 'tab-groups' ? runAiTabStripGroupFlow(flow) : runClusterFlow(flow)).catch(() => showClusterNote());
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return; // the event comes late: already open again for the next question
     pendingClusterConsent = null;
     renderWorkspaceTools();
   });
@@ -882,7 +939,7 @@ function captureUndoForCluster() {
   const bar = $('#stack-undo');
   if (!bar || bar.hidden) return null;
   if (!undoSnapshot && !archivedUndoId) return null;
-  if (undoSnapshot?.kind === 'ai-cluster' || undoSnapshot?.kind === 'cluster-limit') return null;
+  if (undoSnapshot?.kind === 'ai-cluster' || undoSnapshot?.kind === 'cluster-limit' || undoSnapshot?.kind === 'tab-groups') return null;
   return {
     snapshot: undoSnapshot,
     archivedId: archivedUndoId,
@@ -912,11 +969,11 @@ function restoreQueuedUndoAfterCluster() {
   }, 15000);
 }
 
-function showClusterFailure() {
+function showClusterNote(key = 'aiClusterFailed') {
   const bar = $('#stack-undo');
   if (!bar || undoSnapshot || archivedUndoId) return;
   clearTimeout(undoTimer);
-  bar.querySelector('span').textContent = t('aiClusterFailed');
+  bar.querySelector('span').textContent = t(key);
   const btn = bar.querySelector('button');
   btn.hidden = true;
   bar.hidden = false;
@@ -930,7 +987,7 @@ function showClusterLimit(err) {
   queuedUndoAfterCluster = captureUndoForCluster();
   archivedUndoId = '';
   undoSnapshot = { kind: 'cluster-limit', closedTabs: [] };
-  bar.querySelector('span').textContent = err?.message || t('aiClusterFailed');
+  bar.querySelector('span').textContent = aiLimitText(err) || t('aiClusterFailed');
   const btn = bar.querySelector('button');
   btn.textContent = t('proTab');
   btn.hidden = false;
@@ -1021,7 +1078,7 @@ function beginStashCluster(stack, { userGesture = true, cloudDataAccess = null }
   const stashSig = aiTabsSignature(sourceTabs);
   if (stashSig && stashSig === lastAiClusteredStashSig) return;
   const targetIds = [stack.id];
-  const flow = { scope: 'stash', targetIds, sourceTabs, existingCards: existingClusterCardNames(new Set(targetIds)), cloudDataAccess, byokAccess: null };
+  const flow = { scope: 'stash', targetIds, sourceTabs, existingCards: existingClusterCardNames(new Set(targetIds)), cloudDataAccess, byokAccess: null, auto: !userGesture };
   if (!clusterConsentCached) {
     askClusterConsent(flow);
     return;
@@ -1030,7 +1087,7 @@ function beginStashCluster(stack, { userGesture = true, cloudDataAccess = null }
     flow.cloudDataAccess = requestClusterCloudData();
     flow.byokAccess = requestByokOriginAccess(byokCached);
   }
-  runClusterFlow(flow).catch(() => showClusterFailure());
+  runClusterFlow(flow).catch(() => showClusterNote());
 }
 
 function ordinaryClusterTargets() {
@@ -1059,7 +1116,7 @@ function beginGlobalCluster() {
   }
   flow.cloudDataAccess = requestClusterCloudData();
   flow.byokAccess = requestByokOriginAccess(byokCached);
-  runClusterFlow(flow).catch(() => showClusterFailure());
+  runClusterFlow(flow).catch(() => showClusterNote());
 }
 
 async function runClusterFlow(flow) {
@@ -1095,6 +1152,7 @@ async function runClusterFlow(flow) {
     if (!result.groups?.length) {
       recordClusteredSignatures(flow.scope);
       renderWorkspace();
+      if (!flow.auto) showClusterNote('aiClusterNothing');
       return true;
     }
     const now = Date.now();
@@ -1116,13 +1174,15 @@ async function runClusterFlow(flow) {
     recordClusteredSignatures(flow.scope);
     renderWorkspace();
     if (changed) showClusterUndo(before, result.groups.length);
+    else if (!flow.auto) showClusterNote('aiClusterNothing');
     return true;
   } catch (err) {
-    if (err?.code === 'limit_reached') {
-      noteBriefQuota({ remaining: Number.isFinite(err.remaining) ? err.remaining : 0, tier: err.tier, period: err.period, packAvailable: err.packAvailable }).catch(() => {});
+    if (err?.code === 'limit_reached' || err?.code === 'free_pool_exhausted') {
+      // A full free pool says nothing about the user's own balance.
+      if (err.code === 'limit_reached') noteBriefQuota({ remaining: Number.isFinite(err.remaining) ? err.remaining : 0, tier: err.tier, period: err.period, packAvailable: err.packAvailable }).catch(() => {});
       showClusterLimit(err);
     } else if (err?.name !== 'AbortError') {
-      showClusterFailure();
+      showClusterNote();
     }
     return false;
   } finally {
@@ -1187,6 +1247,185 @@ function positionAiMenu(menu, trigger) {
   menu.style.top = `${below + height > window.innerHeight - 8 ? Math.max(8, rect.top - height - 6) : below}px`;
 }
 
+function showTabGroupsNoChange(left) {
+  const bar = $('#stack-undo');
+  if (!bar || undoSnapshot || archivedUndoId) return;
+  clearTimeout(undoTimer);
+  bar.querySelector('span').textContent = withLeftWindows(t('tabGroupsNoChange'), left);
+  const btn = bar.querySelector('button');
+  if (btn) btn.hidden = true;
+  bar.hidden = false;
+  hideUndoBarAfter(4000);
+}
+
+// What AI grouping of all windows did, and the windows past the eight it sends a minute.
+const withLeftWindows = (message, { leftWindows, ownKey } = {}) => (leftWindows ? `${message} · ${plural(leftWindows, ownKey ? 'aiGroupWindowsLeftOwnKey' : 'aiGroupWindowsLeft')}` : message);
+
+// What was grouped, with the undo when the background could offer one (`undoAt`).
+function showTabGroupsUndo({ tabCount, groupCount, undoAt }, left) {
+  const bar = $('#stack-undo');
+  if (!bar) return;
+  clearTimeout(undoTimer);
+  if (undoSnapshot?.kind !== 'tab-groups') queuedUndoAfterCluster = captureUndoForCluster();
+  archivedUndoId = '';
+  undoSnapshot = undoAt ? { kind: 'tab-groups', closedTabs: [] } : null;
+  bar.querySelector('span').textContent = withLeftWindows(t('tabGroupsUndoBar', plural(tabCount, 'tabGroupsTabs'), plural(groupCount, 'tabGroupsInto')), left);
+  const btn = bar.querySelector('button');
+  btn.textContent = t('undo');
+  btn.hidden = !undoAt;
+  bar.hidden = false;
+  undoTimer = setTimeout(() => {
+    bar.hidden = true;
+    btn.hidden = false;
+    undoSnapshot = null;
+    restoreQueuedUndoAfterCluster();
+  }, overrideMs(window.__tabdialUndoMs, TAB_GROUP_UNDO_TTL_MS));
+}
+
+// A failure is always said: beside an undo still on offer, if there is one.
+function showTabGroupsFailure(message) {
+  const bar = $('#stack-undo');
+  if (!bar) return;
+  const text = bar.querySelector('span');
+  if (undoSnapshot || archivedUndoId) {
+    if (!text.textContent.includes(message)) text.textContent = `${text.textContent} · ${message}`;
+    return;
+  }
+  clearTimeout(undoTimer);
+  text.textContent = message;
+  bar.querySelector('button').hidden = true;
+  bar.hidden = false;
+  hideUndoBarAfter(6000);
+}
+
+async function groupOpenTabsInPlace({ allWindows = false, windowId = null } = {}) {
+  // Check cached grant synchronously BEFORE any await so requestCoreTabs runs inside the click gesture.
+  let grantPromise = null;
+  if (!tabGroupsGrantedCached) grantPromise = requestCoreTabs();
+  if (grantPromise) {
+    const granted = await grantPromise;
+    tabGroupsGrantedCached = granted && await hasTabGroups();
+    if (!tabGroupsGrantedCached) return { ok: false, code: 'missing_permission' };
+  } else if (!await hasTabGroups()) {
+    tabGroupsGrantedCached = false;
+    return { ok: false, code: 'missing_permission' };
+  }
+  // The worker does it. No answer is a failure to say, never a second run from here.
+  const res = await chrome.runtime.sendMessage({
+    groupOpenTabs: { windowId: allWindows ? null : windowId, allWindows: allWindows === true, mode: 'local' },
+  }).catch(() => null);
+  if (res?.changed) showTabGroupsUndo(res);
+  else if (res?.ok) showTabGroupsNoChange();
+  if (!res?.ok && res?.code !== 'missing_permission') showTabGroupsFailure(t('tabGroupsFailed'));
+  if (!res?.changed && !res?.ok) return res;
+  scheduleOpenRefresh();
+  refreshLiveBar();
+  return res;
+}
+
+async function runAiTabStripGroupFlow(flow) {
+  if (clusterRunning) return false;
+  clusterRunning = true;
+  renderWorkspaceTools();
+  try {
+    if (flow.tabGroupsAccess) await flow.tabGroupsAccess.catch(() => false);
+    if (!await hasTabGroups()) {
+      tabGroupsGrantedCached = false;
+      return false;
+    }
+    tabGroupsGrantedCached = true;
+    const byok = await byokConfig();
+    if (byok && flow.byokAccess && !(await flow.byokAccess.catch(() => false))) {
+      const err = new Error(t('aiClusterFailed'));
+      err.code = 'permission_denied';
+      throw err;
+    }
+    // Access this click couldn't ask for (it already asked for reading tabs) is asked from the dialog's next click; what
+    // the user just refused isn't asked again.
+    const cloudAllowed = await clusterCloudDataAllowed(byok, flow.cloudDataAccess);
+    if (!cloudAllowed || !(await byokOriginAllowed(byok))) {
+      if (cloudAllowed || !flow.cloudDataAccess) askClusterConsent({ kind: 'tab-groups', allWindows: flow.allWindows === true, windowId: flow.windowId });
+      return false;
+    }
+
+    // The worker does it, under its own lock and records. No answer is a failure to say: asking the AI again from here
+    // would send, and charge, the same windows twice.
+    const res = await chrome.runtime.sendMessage({
+      groupOpenTabs: {
+        windowId: flow.windowId, // with all windows it only says which one goes first
+        allWindows: flow.allWindows === true,
+        mode: 'ai',
+      },
+    }).catch(() => null);
+    if (!res) {
+      showTabGroupsFailure(t('aiClusterFailed'));
+      return false;
+    }
+    if (!res.ok) {
+      const outOfCredits = res.code === 'limit_reached' || res.code === 'free_pool_exhausted';
+      if (res.code === 'limit_reached') {
+        noteBriefQuota({ remaining: Number.isFinite(res.remaining) ? res.remaining : 0, tier: res.tier, period: res.period, packAvailable: res.packAvailable }).catch(() => {});
+      }
+      const stop = aiStopKey(res);
+      const why = stop ? plural(res.leftWindows, stop) : '';
+      // Windows done before the failure keep their undo: the failure is said beside it, never in its place.
+      if (res.partialApplied && res.changed) {
+        showTabGroupsUndo(res);
+        showTabGroupsFailure(why || (outOfCredits && aiLimitText(res)) || t(res.code === 'tabs_busy' ? 'tabGroupsFailed' : 'aiClusterFailed'));
+      } else if (why) showTabGroupsFailure(why);
+      else if (outOfCredits) showClusterLimit(res);
+      else if (res.code === 'needs_consent') askClusterConsent({ kind: 'tab-groups', allWindows: flow.allWindows === true, windowId: flow.windowId });
+      else showTabGroupsFailure(t(res.code === 'tabs_busy' ? 'tabGroupsFailed' : 'aiClusterFailed'));
+      scheduleOpenRefresh();
+      refreshLiveBar();
+      return false;
+    }
+    if (res.changed) showTabGroupsUndo(res, res);
+    else showTabGroupsNoChange(res);
+    scheduleOpenRefresh();
+    refreshLiveBar();
+    return true;
+  } catch {
+    showTabGroupsFailure(t('aiClusterFailed'));
+    return false;
+  } finally {
+    clusterRunning = false;
+    renderWorkspaceTools();
+  }
+}
+
+function beginAiTabStripGroup({ allWindows = false, windowId = null } = {}) {
+  if (clusterRunning) return;
+  const flow = { kind: 'tab-groups', allWindows: allWindows === true, windowId, tabGroupsAccess: null, cloudDataAccess: null, byokAccess: null };
+  if (!tabGroupConsentCached) {
+    askClusterConsent(flow);
+    return;
+  }
+  requestTabStripAccess(flow); // synchronous inside click gesture
+  runAiTabStripGroupFlow(flow).catch(() => showClusterNote());
+}
+
+async function setAutoTabGroups(enabled) {
+  autoTabGroupsCached = enabled;
+  await chrome.storage.local.set({ [AUTO_TAB_GROUPS_KEY]: enabled }).catch(() => {});
+  renderWorkspaceTools();
+}
+
+async function toggleAutoTabGroupsSwitch() {
+  const next = !autoTabGroupsCached;
+  let grantPromise = null;
+  if (next && !tabGroupsGrantedCached) grantPromise = requestCoreTabs(); // synchronous inside click gesture
+  if (grantPromise) {
+    const granted = await grantPromise;
+    tabGroupsGrantedCached = granted && await hasTabGroups();
+    if (!tabGroupsGrantedCached) return;
+  } else if (next && !await hasTabGroups()) {
+    tabGroupsGrantedCached = false;
+    return;
+  }
+  await setAutoTabGroups(next);
+}
+
 function ensureAiMenu() {
   let menu = $('#workspace-ai-menu');
   if (menu) return menu;
@@ -1195,13 +1434,33 @@ function ensureAiMenu() {
   menu.setAttribute('popover', 'auto');
   menu.setAttribute('role', 'group');
   menu.setAttribute('aria-label', t('aiClusterOptions'));
+
+  const aiGroupBtn = button('ws-ai-menu-action', `✦ ${t('aiGroupTabStripAction')}`);
+  aiGroupBtn.type = 'button';
+  aiGroupBtn.id = 'workspace-ai-group-tabs';
+  aiGroupBtn.addEventListener('click', () => {
+    if (menu.matches?.(':popover-open')) menu.hidePopover();
+    beginAiTabStripGroup();
+  });
+
+  const sep = el('div', 'ws-ai-menu-sep');
+  sep.setAttribute('aria-hidden', 'true');
+
+  const autoTabGroups = button('auto-cluster-switch', t('autoGroupNewTabs'));
+  autoTabGroups.type = 'button';
+  autoTabGroups.id = 'workspace-auto-tab-groups';
+  autoTabGroups.setAttribute('role', 'switch');
+  autoTabGroups.append(el('span', 'auto-cluster-track', ''));
+  autoTabGroups.addEventListener('click', () => { toggleAutoTabGroupsSwitch().catch(() => {}); });
+
   const auto = button('auto-cluster-switch', t('aiClusterAuto'));
   auto.type = 'button';
   auto.id = 'workspace-auto-cluster';
   auto.setAttribute('role', 'switch');
   auto.append(el('span', 'auto-cluster-track', ''));
   auto.addEventListener('click', toggleAutoClusterSwitch);
-  menu.append(auto);
+
+  menu.append(aiGroupBtn, sep, autoTabGroups, auto);
   menu.addEventListener('beforetoggle', (e) => {
     $('#workspace-ai-menu-btn')?.setAttribute('aria-expanded', String(e.newState === 'open'));
   });
@@ -1239,10 +1498,17 @@ function renderWorkspaceTools() {
   menuBtn.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
   menuBtn.setAttribute('popovertarget', 'workspace-ai-menu');
   menuBtn.setAttribute('popovertargetaction', 'toggle');
-  if (autoClusterCached) menuBtn.dataset.auto = 'true';
+  if (autoClusterCached || autoTabGroupsCached) menuBtn.dataset.auto = 'true';
   menuBtn.append(svgIcon('i-chevron-down'));
   const split = el('div', 'ws-ai-split');
   split.append(action, menuBtn);
+  const aiGroupBtn = $('#workspace-ai-group-tabs');
+  if (aiGroupBtn) aiGroupBtn.disabled = clusterRunning;
+  const autoTabGroups = $('#workspace-auto-tab-groups');
+  if (autoTabGroups) {
+    autoTabGroups.setAttribute('aria-checked', String(autoTabGroupsCached));
+    autoTabGroups.disabled = clusterRunning;
+  }
   const auto = $('#workspace-auto-cluster');
   auto.setAttribute('aria-checked', String(autoClusterCached));
   auto.disabled = clusterRunning;
@@ -1302,6 +1568,21 @@ function railTabRow(tab, tracked) {
   return row;
 }
 
+// One click, one run: grouping fires tab events that redraw the rail, so the state outlives the button that was clicked.
+let railGrouping = false;
+async function groupFromRail(btn, scope) {
+  if (railGrouping) return;
+  railGrouping = true;
+  btn.disabled = true;
+  try {
+    await groupOpenTabsInPlace(scope);
+  } catch {} finally {
+    railGrouping = false;
+    btn.disabled = false;
+    if (!btn.isConnected) renderOpenRail(); // redrawn meanwhile, with its buttons off
+  }
+}
+
 function renderOpenRail() {
   const workspace = $('#workspace');
   const rail = $('#workspace-rail');
@@ -1323,6 +1604,7 @@ function renderOpenRail() {
   workspace.dataset.rail = 'open';
   rail.setAttribute('aria-label', t('workspaceOpenTabs', String(webTabs.length)));
   const capturable = (tabs) => tabs.filter((tab) => isCapturableTab(tab, currentTabId, { allowFile: fileAccessAllowed })).length;
+  const groupable = (tabs) => tabs.filter((tab) => isGroupableTab(tab, { ownNewTabUrl: ownNewTabUrl(), allowFile: fileAccessAllowed })).length;
   const trackedKeys = new Set(activeWorkspaceStacks().flatMap((stack) => (Array.isArray(stack.tabs) ? stack.tabs : []).map((entry) => tabKey(entry.url))));
   const groups = groupTabsByWindow(openTabs, currentWindowId ?? openTabs.find((tab) => tab.id === currentTabId)?.windowId, isRailTab);
   const sections = openTabSections(groups);
@@ -1333,11 +1615,17 @@ function renderOpenRail() {
   const headTools = el('div', 'rail-head-tools');
   if (groups.length > 1) {
     const allCount = capturable(webTabs);
-    const all = button('rail-organize-all', t('organizeAllWindows', String(allCount)));
+    const allGroupable = groupable(webTabs);
+    const groupAll = button('rail-group-all', t('groupAllWindowsShort', String(allGroupable)));
+    groupAll.type = 'button';
+    groupAll.title = t('groupOpenTabsAction'); // most languages' short label has no verb
+    groupAll.disabled = railGrouping || allGroupable < 2;
+    groupAll.addEventListener('click', () => groupFromRail(groupAll, { allWindows: true }));
+    const all = button('rail-organize-all', t('tuckAllWindowsShort', String(allCount)));
     all.type = 'button';
     all.disabled = allCount === 0;
     all.addEventListener('click', () => organizeOpenTabs({ reclaim: true, allWindows: true }));
-    headTools.append(all);
+    headTools.append(groupAll, all);
   }
   const close = button('rail-close');
   close.type = 'button';
@@ -1348,8 +1636,8 @@ function renderOpenRail() {
     setRailOpen(false);
     $('#workspace-rail-toggle')?.focus();
   });
-  headTools.append(close);
-  head.append(heading, headTools);
+  head.append(heading, close);
+  if (headTools.children.length) head.append(headTools); // a row of its own: beside the title it would squeeze it
 
   const body = el('div', 'rail-body');
   sections.forEach((section, i) => {
@@ -1359,19 +1647,27 @@ function renderOpenRail() {
     const winHead = el('div', 'rail-win-head');
     const name = el('span', 'rail-win-name', section.key === 'tabsOtherWindow' ? t('tabsOtherWindow', String(section.number)) : t(section.key));
     name.append(el('span', 'rail-win-count', String(group.tabs.length)));
+    const winActions = el('span', 'rail-win-actions');
+    const groupWin = button('rail-win-group', t('groupWindowShort'));
+    groupWin.type = 'button';
+    groupWin.disabled = railGrouping || groupable(group.tabs) < 2;
+    groupWin.addEventListener('click', () => groupFromRail(groupWin, { windowId: group.windowId }));
     const organize = button('rail-win-organize', t('organizeThisWindow'));
     organize.type = 'button';
     organize.disabled = capturable(group.tabs) === 0;
     organize.addEventListener('click', () => organizeOpenTabs({ reclaim: true, windowId: group.windowId }));
-    winHead.append(name, organize);
+    winActions.append(groupWin, organize);
+    winHead.append(name, winActions);
     const list = el('ul', 'rail-list');
-    list.append(...group.tabs.map((tab) => railTabRow(tab, trackedKeys.has(tabKey(tabHref(tab))))));
+    list.append(...tabGroupRows(group.tabs, openGroups, (tab) => railTabRow(tab, trackedKeys.has(tabKey(tabHref(tab))))));
     win.append(winHead, list);
     body.append(win);
   });
   const scroll = rail.querySelector('.rail-body')?.scrollTop || 0;
+  const focusedGroup = document.activeElement?.closest?.('#workspace-rail .tg-head')?.dataset.groupId;
   rail.replaceChildren(head, body);
   body.scrollTop = scroll;
+  if (focusedGroup) rail.querySelector(`.tg-head[data-group-id="${focusedGroup}"]`)?.focus({ preventScroll: true });
 }
 
 function showUndo(snapshot) {
@@ -1425,6 +1721,14 @@ async function restoreUndo() {
   if (snapshot.kind === 'cluster-limit') {
     hooks.openByokSettings?.();
     restoreQueuedUndoAfterCluster();
+    return;
+  }
+  if (snapshot.kind === 'tab-groups') {
+    const res = await chrome.runtime.sendMessage({ undoTabGroups: true, incognito: false }).catch(() => null);
+    restoreQueuedUndoAfterCluster();
+    if (!res?.restored) showTabGroupsFailure(t('tabGroupsUndoFailed'));
+    scheduleOpenRefresh();
+    refreshLiveBar();
     return;
   }
   if (snapshot.kind === 'ai-cluster') {
@@ -1560,6 +1864,7 @@ function renameStack(stack, titleEl) {
 
 // ---------- dragging a page onto a card ----------
 let draggingTab = null;
+let cardsOwed = false;
 
 function startTabDrag(e, node, payload) {
   draggingTab = payload;
@@ -1573,7 +1878,8 @@ function endTabDrag(node) {
   draggingTab = null;
   node?.classList.remove('is-dragging');
   for (const card of document.querySelectorAll('.stack-card.is-drop-target')) card.classList.remove('is-drop-target');
-  renderOpenRail();
+  if (cardsOwed) renderWorkspace(); // the rail with it
+  else renderOpenRail();
 }
 
 function dragPayload(e) {
@@ -1816,7 +2122,7 @@ async function refreshOpenTabsNow() {
   if (!await hasTabsAccess()) return;
   const accessProbe = refreshFileAccess();
   try {
-    const tabs = await chrome.tabs.query({});
+    const tabs = await queryNormalTabs({});
     openTabs = tabs;
     openFingerprint = tabsFingerprint(tabs);
     await accessProbe;
@@ -2563,12 +2869,7 @@ function renderBriefPanel(panel, stack) {
     const error = el('div', 'brief-error');
     const friendly = friendlyBriefFailure(run.error, run.provider);
     const byokSseError = !friendly && run.provider === 'byok' && run.error.fromSse === true;
-    const insufficientCredits = run.error.code === 'limit_reached' && Number.isFinite(run.error.remaining) && run.error.remaining > 0;
-    error.append(document.createTextNode(friendly
-      ? t('briefNetworkError')
-      : insufficientCredits
-        ? t('briefInsufficientCredits', String(run.error.remaining), String(run.error.required || 10))
-        : run.error.message || t('briefFailed')));
+    error.append(document.createTextNode(friendly ? t('briefNetworkError') : aiLimitText(run.error) || t('briefFailed')));
     if (friendly || byokSseError) {
       const actions = el('span', 'brief-error-actions');
       const byok = button('', t('briefFillByok'));
@@ -3364,6 +3665,8 @@ function updateOpenIndicators() {
 
 export function renderWorkspace() {
   if (!hooks) return;
+  if (draggingTab) { cardsOwed = true; return; } // the dragged row would leave the page (renderOpenRail waits too)
+  cardsOwed = false;
   applyView();
   renderWorkspaceTools();
   renderStacks();
@@ -3459,11 +3762,13 @@ function wireByok() {
 }
 
 async function primeBriefCache() {
-  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'whatsNewPending', 'whatsNewSeen', RAIL_OPEN_KEY]).catch(() => ({}));
+  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, AUTO_TAB_GROUPS_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'whatsNewPending', 'whatsNewSeen', RAIL_OPEN_KEY]).catch(() => ({}));
   byokCached = validByokConfig(got.tabdialBriefByok) ? got.tabdialBriefByok : null;
   briefConsentCached = Boolean(got.tabdialBriefConsent);
   clusterConsentCached = Boolean(got[CLUSTER_CONSENT_KEY]);
+  tabGroupConsentCached = coversTabGroups(got[CLUSTER_CONSENT_KEY]);
   autoClusterCached = got[AUTO_CLUSTER_KEY] === true;
+  autoTabGroupsCached = got[AUTO_TAB_GROUPS_KEY] === true;
   openRailOpen = got[RAIL_OPEN_KEY] === true;
   paidCached = Boolean(got.paid);
   packAvailableCached = got.entitlement?.packAvailable === true;
@@ -3481,6 +3786,8 @@ async function primeBriefCache() {
 async function refreshPermissionCaches() {
   briefKeepCached = hasBriefKeepAccess(await chrome.permissions.getAll?.().catch(() => ({})));
   await hasTabsAccess();
+  watchTabGroups();
+  scheduleOpenRefresh();
 }
 
 export function preloadWorkspace() {
@@ -3516,9 +3823,16 @@ function handleStorageChanges(changes, area) {
   if (area !== 'local') return;
   if (changes.tabdialBriefByok) byokCached = validByokConfig(changes.tabdialBriefByok.newValue) ? changes.tabdialBriefByok.newValue : null;
   if (changes.tabdialBriefConsent) briefConsentCached = Boolean(changes.tabdialBriefConsent.newValue);
-  if (changes[CLUSTER_CONSENT_KEY]) clusterConsentCached = Boolean(changes[CLUSTER_CONSENT_KEY].newValue);
+  if (changes[CLUSTER_CONSENT_KEY]) {
+    clusterConsentCached = Boolean(changes[CLUSTER_CONSENT_KEY].newValue);
+    tabGroupConsentCached = coversTabGroups(changes[CLUSTER_CONSENT_KEY].newValue);
+  }
   if (changes[AUTO_CLUSTER_KEY]) {
     autoClusterCached = changes[AUTO_CLUSTER_KEY].newValue === true;
+    renderWorkspaceTools();
+  }
+  if (changes[AUTO_TAB_GROUPS_KEY]) {
+    autoTabGroupsCached = changes[AUTO_TAB_GROUPS_KEY].newValue === true;
     renderWorkspaceTools();
   }
   if (changes[RAIL_OPEN_KEY]) {
@@ -3597,11 +3911,29 @@ async function consumePopupIntent() {
     const intent = await takePopupIntent();
     if (!intent || typeof intent !== 'object' || !(Date.now() - Number(intent.at) <= POPUP_INTENT_TTL_MS)) return;
     const action = intent.action;
-    if (!['open', 'organize', 'organize_reclaim', 'brief'].includes(action)) return;
+    if (!['open', 'organize', 'organize_reclaim', 'brief', 'group_tabs', 'ai_group_tabs'].includes(action)) return;
+    const allWindows = intent.allWindows === true;
+    if (action === 'group_tabs') {
+      await hasTabsAccess(); // refreshes the cached grant: with a stale one the next step would ask outside a click
+      if (!tabGroupsGrantedCached || !await hasTabGroups()) return;
+      await groupOpenTabsInPlace({ allWindows, windowId: allWindows ? null : intent.windowId });
+      return;
+    }
+    if (action === 'ai_group_tabs') {
+      if (!await hasTabsAccess()) return;
+      const byok = await byokConfig();
+      const hasByokOrigin = await byokOriginAllowed(byok);
+      const hasCloudConsent = await clusterCloudDataAllowed(byok);
+      if (!tabGroupsGrantedCached || !tabGroupConsentCached || !hasByokOrigin || !hasCloudConsent) {
+        askClusterConsent({ kind: 'tab-groups', allWindows, windowId: intent.windowId });
+        return;
+      }
+      await runAiTabStripGroupFlow({ kind: 'tab-groups', allWindows, windowId: intent.windowId });
+      return;
+    }
     setView('workspace');
     if (action === 'open') return;
     if (!await hasTabsAccess()) return;
-    const allWindows = intent.allWindows === true;
     await organizeOpenTabs({ reclaim: action === 'organize_reclaim', allWindows, windowId: allWindows ? null : intent.windowId });
     if (action !== 'brief') return;
     const stack = activeWorkspaceStacks()[0];
@@ -3620,10 +3952,13 @@ export function initWorkspace(options) {
   wireByok();
   wireBriefConsent();
   chrome.storage.onChanged?.addListener?.(handleStorageChanges);
+  whenDragEnds(() => { if (draggingTab) endTabDrag(); });
   chrome.permissions?.onAdded?.addListener?.(refreshPermissionCaches);
   chrome.permissions?.onRemoved?.addListener?.(refreshPermissionCaches);
   chrome.tabs?.onCreated?.addListener?.(scheduleOpenRefresh);
   chrome.tabs?.onRemoved?.addListener?.(scheduleOpenRefresh);
+  chrome.tabs?.onMoved?.addListener?.(scheduleOpenRefresh);
+  watchTabGroups();
   chrome.tabs?.onUpdated?.addListener?.((tabId, changeInfo) => {
     if (changeInfo && ['status', 'url', 'pinned', 'audible', 'discarded', 'groupId'].some((key) => key in changeInfo)) scheduleOpenRefresh();
   });
@@ -3643,6 +3978,7 @@ export function initWorkspace(options) {
   return {
     render: renderWorkspace,
     refreshLiveBar,
+    groupWindow: (windowId) => groupOpenTabsInPlace({ windowId }),
     organizeWindow: (windowId) => organizeOpenTabs({ reclaim: true, windowId }),
     openWorkspace: () => setView('workspace'),
     countWindowTabs: async () => {

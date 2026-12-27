@@ -999,6 +999,9 @@
   "drawerSearch": {
     "message": "Hae kirjanmerkeistä ja historiasta"
   },
+  "drawerSearchTabs": {
+    "message": "Hae avoimista ja suljetuista välilehdistä"
+  },
   "notes": {
     "message": "Muistiinpanot"
   },
@@ -2337,7 +2340,7 @@
     "message": "Nämä sivut ovat auki, mutta pääteksti latautuu yhä tai on suojatussa kehyksessä (krediittejä ei kulunut)."
   },
   "briefInsufficientCredits": {
-    "message": "$1 AI-krediittiä jäljellä (tiivistelmä vaatii $2; voit yhä tehdä $1 AI-ryhmittelyä)."
+    "message": "Tekoälykrediittejä jäljellä: $1. Tiivistelmä vaatii $2; välilehtien tekoälyryhmittely toimii yhä."
   },
   "briefOpenAndRead": {
     "message": "Avaa sivut ja lue"
@@ -2460,13 +2463,16 @@
     "message": "Lähetetäänkö verkkotunnukset ja otsikot tekoälyryhmittelyyn?"
   },
   "aiClusterConsentBody": {
-    "message": "Sivustojen verkkotunnukset, sivujen otsikot ja olemassa olevien korttien nimet lähetetään nexuscortex.dev-palveluun, joka välittää ne tekoälypalveluntarjoajallemme ryhmien ehdottamiseksi (1 pilvi-AI-krediitti), tai suoraan omalle tekoälypalveluntarjoajallesi, jos olet syöttänyt API-avaimen (ilmaiseksi). URL-parametreja, evästeitä tai sivutekstiä ei lähetetä tätä varten. Emme säilytä mitään tästä emmekä käytä sitä tekoälymallien koulutukseen."
+    "message": "Toimialueet, sivuotsikot sekä olemassa olevien korttien tai välilehtiryhmien nimet lähetetään nexuscortex.dev:iin ja AI-palveluumme (pilvi-AI-krediitit: 1 per kerta tehtäväkorteissa, 1 per ikkuna välilehtiryhmissä), tai suoraan omalle palvelullesi API-avaimella (ilmainen). URL-parametreja, evästeitä tai sivutekstiä ei lähetetä. Mitään ei tallenneta eikä käytetä mallien kouluttamiseen."
   },
   "aiClusterDone": {
     "message": "Tekoäly järjesti $1 tehtäväkortiksi"
   },
   "aiClusterFailed": {
     "message": "Tekoälyryhmittely ei ole tilapäisesti käytettävissä. Yritä uudelleen."
+  },
+  "aiClusterNothing": {
+    "message": "Tekoäly ei löytänyt mitään luokiteltavaa."
   },
   "aiClusterContinue": {
     "message": "Jatka"
@@ -2478,7 +2484,7 @@
     "message": "Muuta avoimet välilehdet tehtäväkorteiksi ja tekoälytiivistelmiksi"
   },
   "popupAiBrief": {
-    "message": "Tekoälytiivistelmä"
+    "message": "AI-kooste"
   },
   "organizeAllWindows": {
     "message": "Kaikki ikkunat ($1)"
@@ -2541,7 +2547,7 @@
     "message": "Järjestelyalue"
   },
   "organizeThisWindow": {
-    "message": "Järjestä ikkuna"
+    "message": "Kortteihin"
   },
   "aiClusterOptions": {
     "message": "Tekoälyryhmittelyn asetukset"
@@ -2660,5 +2666,116 @@
   },
   "imageFitCover": {
     "message": "Täytä"
+  },
+  "groupOpenTabsAction": {
+    "message": "Ryhmittele välilehdet"
+  },
+  "regroupOpenTabsAction": {
+    "message": "Ryhmittele uudelleen"
+  },
+  "aiGroupTabsShort": {
+    "message": "AI"
+  },
+  "popupTuckCards": {
+    "message": "Kortteihin"
+  },
+  "autoGroupNewTabs": {
+    "message": "Autoryhmittely uusille"
+  },
+  "autoGroupNewTabsSub": {
+    "message": "Paikallinen · jäävät auki"
+  },
+  "tabGroupsDoneShort_one": {
+    "message": "✓ $1 ryhmä"
+  },
+  "tabGroupsDoneShort_other": {
+    "message": "✓ $1 ryhmää"
+  },
+  "tabGroupsTabs_one": {
+    "message": "$1 välilehti"
+  },
+  "tabGroupsTabs_other": {
+    "message": "$1 välilehteä"
+  },
+  "tabGroupsInto_one": {
+    "message": "$1 ryhmään"
+  },
+  "tabGroupsInto_other": {
+    "message": "$1 ryhmään"
+  },
+  "tabGroupsUndoShort": {
+    "message": "Kumoa ($1s)"
+  },
+  "tabGroupsUndoBar": {
+    "message": "$1 $2"
+  },
+  "tabGroupsNoChange": {
+    "message": "Uusia ryhmiä ei tarvita"
+  },
+  "tabGroupsFailed": {
+    "message": "Välilehtien ryhmittely epäonnistui. Yritä uudelleen."
+  },
+  "tabGroupsUndoFailed": {
+    "message": "Ryhmittelyn kumoaminen epäonnistui."
+  },
+  "aiGroupCredits_one": {
+    "message": "✦ AI: enintään $1 krediitti (1 per ikkuna)"
+  },
+  "aiGroupCredits_other": {
+    "message": "✦ AI: enintään $1 krediittiä (1 per ikkuna)"
+  },
+  "aiGroupWindowsLeft_one": {
+    "message": "$1 ikkuna jäi lähettämättä: tekoäly ryhmittelee 8 ikkunaa minuutissa."
+  },
+  "aiGroupWindowsLeft_other": {
+    "message": "$1 ikkunaa jäi lähettämättä: tekoäly ryhmittelee 8 ikkunaa minuutissa."
+  },
+  "aiFreePoolFull": {
+    "message": "Tämän päivän ilmaiset tekoälykrediitit kaikille käyttäjille on käytetty. Yritä huomenna uudelleen, avaa Tabdial Pro tai lisää oma API-avain Asetuksissa."
+  },
+  "aiOutFreePack": {
+    "message": "Tekoälykrediitit loppuivat. Osta +5 000 krediitin paketti, avaa Tabdial Pro tai lisää oma API-avain Asetuksissa."
+  },
+  "aiOutFree": {
+    "message": "Tekoälykrediitit loppuivat. Avaa Tabdial Pro tai lisää oma API-avain Asetuksissa."
+  },
+  "aiOutProPack": {
+    "message": "Tekoälykrediitit loppuivat. Osta +5 000 krediitin paketti tai lisää oma API-avain Asetuksissa."
+  },
+  "aiOutPro": {
+    "message": "Tekoälykrediitit loppuivat. Lisää oma API-avain Asetuksissa."
+  },
+  "aiGroupWindowsLeftOwnKey_one": {
+    "message": "$1 ikkuna jäi lähettämättä: enintään 8 ikkunaa kerralla. Jatka napsauttamalla uudelleen."
+  },
+  "aiGroupWindowsLeftOwnKey_other": {
+    "message": "$1 ikkunaa jäi lähettämättä: enintään 8 ikkunaa kerralla. Jatka napsauttamalla uudelleen."
+  },
+  "aiGroupLeftRate_one": {
+    "message": "$1 ikkuna jäi ryhmittelemättä: liikaa pyyntöjä. Odota minuutti ja yritä uudelleen."
+  },
+  "aiGroupLeftRate_other": {
+    "message": "$1 ikkunaa jäi ryhmittelemättä: liikaa pyyntöjä. Odota minuutti ja yritä uudelleen."
+  },
+  "aiGroupLeftCredits_one": {
+    "message": "$1 ikkuna jäi ryhmittelemättä: tekoälykrediitit loppuivat."
+  },
+  "aiGroupLeftCredits_other": {
+    "message": "$1 ikkunaa jäi ryhmittelemättä: tekoälykrediitit loppuivat."
+  },
+  "aiGroupTabStripAction": {
+    "message": "AI: ryhmittele nimettyjen ryhmien ulkopuoliset"
+  },
+  "groupWindowShort": {
+    "message": "Ryhmittele"
+  },
+  "groupAllWindowsShort": {
+    "message": "Kaikki ($1)"
+  },
+  "tuckAllWindowsShort": {
+    "message": "Kortit ($1)"
+  },
+  "tabGroupUntitled": {
+    "message": "Nimetön välilehtiryhmä"
   }
 }
