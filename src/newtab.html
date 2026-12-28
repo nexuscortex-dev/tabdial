@@ -7,7 +7,12 @@
 <title data-i18n="tabTitle"></title>
 <link rel="stylesheet" href="newtab.css">
 <link rel="stylesheet" href="picksites.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="apps.css">
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="suggest.css">
 <style id="custom-css"></style>
 <script type="module" src="newtab.js"></script>
 </head>
@@ -49,6 +54,10 @@
   <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></symbol>
   <symbol id="i-zen" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 
 <div id="bg-layer" class="bg-layer" aria-hidden="true"></div>
@@ -69,6 +78,7 @@
     <button type="button" data-view="classic" data-i18n="viewClassic"></button>
     <button type="button" data-view="workspace" data-i18n="viewWorkspace"></button>
   </div>
+  <button id="open-apps" class="icon-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="apps-panel" popovertarget="apps-panel" popovertargetaction="toggle" data-i18n-aria="googleApps"><svg class="i" aria-hidden="true"><use href="#i-apps"/></svg></button>
   <button id="open-todo" class="icon-btn" aria-pressed="false" data-i18n-aria="todos"><svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg></button>
   <button id="open-notes" class="icon-btn" data-i18n-aria="notes"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></button>
   <button id="toggle-zen" class="icon-btn" aria-pressed="false" data-i18n-aria="shortcutZen"><svg class="i" aria-hidden="true"><use href="#i-zen"/></svg></button>
@@ -76,6 +86,7 @@
   <button id="more-btn" class="icon-btn more-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu" popovertarget="header-more-menu" popovertargetaction="toggle" data-i18n-aria="moreOptions"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
 </header>
 <div id="header-more-menu" class="menu header-more-menu" popover="auto" role="menu" data-i18n-aria="moreOptions"></div>
+<section id="apps-panel" class="apps-panel" popover="auto" role="dialog" aria-labelledby="apps-panel-title"></section>
 
 <main class="wrap">
   <div class="hero">
@@ -92,7 +103,16 @@
       <button id="search-web-btn" class="search-action" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
     <button type="button" class="inline-settings" data-inline-settings="search" data-i18n-title="searchSettings" data-i18n-aria="searchSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
-    <ul id="search-extra" class="search-extra" data-i18n-aria="searchExtra" hidden></ul>
+    <div id="search-drop" class="search-drop" hidden>
+      <div id="suggest-best-row" class="suggest-best-row" hidden></div>
+      <ul id="suggest-more-dials" class="suggest-more-dials" hidden></ul>
+      <ul id="search-extra" class="search-extra" data-i18n-aria="searchExtra" hidden></ul>
+      <div id="suggest-web-row" class="suggest-web-row" hidden></div>
+      <hr id="suggest-sep" class="suggest-sep" hidden>
+      <ul id="suggest-list" class="suggest-list" data-i18n-aria="searchSuggestions" hidden></ul>
+      <div id="suggest-offer" class="suggest-offer" hidden></div>
+      <div id="suggest-foot" class="suggest-foot" hidden></div>
+    </div>
   </div>
   <div id="live-tabs-bar" class="live-tabs-bar" hidden></div>
   <section id="workspace" class="workspace" data-i18n-aria="workspaceTitle" hidden>
@@ -106,6 +126,7 @@
     </div>
   </section>
   <p id="team-note" class="team-note" hidden></p>
+  <section id="widget-row" class="widget-row" data-i18n-aria="widgetsHeading" hidden></section>
   <ol id="grid" class="grid" data-i18n-aria="speedDials"></ol>
   <p id="photo-credit" class="photo-credit" hidden><a id="photo-link" target="_blank"></a> · <a id="photo-license" target="_blank"></a></p>
   <!-- Settings › Layout › Board: the group's folders as open cards (newtab.js) -->
@@ -304,8 +325,16 @@
   <button type="button" id="dial-copy-url" data-i18n="copyLink"></button>
   <button type="button" id="dial-edit" data-i18n="edit"></button>
   <div id="dial-move-list" class="menu-more"></div>
+  <button type="button" id="dial-wide" hidden></button>
   <button type="button" id="dial-delete" class="danger" data-i18n="delete"></button>
 </div>
+<div id="widget-menu" class="menu" popover="auto" data-i18n-aria="widgetMenu">
+  <button type="button" id="widget-menu-edit" data-i18n="widgetEdit"></button>
+  <button type="button" id="widget-menu-left" data-i18n="moveLeft"></button>
+  <button type="button" id="widget-menu-right" data-i18n="moveRight"></button>
+  <button type="button" id="widget-menu-remove" class="danger" data-i18n="widgetRemove"></button>
+</div>
+<div id="widget-cal-popover" class="widget-cal-popover" popover="auto" role="dialog" data-i18n-aria="widgetCalendar"></div>
 <div id="folder-menu" class="menu" popover="manual">
   <button type="button" id="folder-open-all"></button>
   <button type="button" id="folder-menu-open" data-i18n="openFolder"></button>
@@ -401,8 +430,16 @@
 </dialog>
 
 <dialog id="dial-dialog" closedby="any" aria-labelledby="dial-heading">
-  <form method="dialog" id="dial-form">
+  <div class="dial-dialog-head">
     <h2 id="dial-heading"></h2>
+    <div id="add-mode-switch" class="add-mode-switch" role="tablist" hidden>
+      <button type="button" role="tab" data-add-mode="site" aria-selected="true" data-i18n="addTabSite"></button>
+      <button type="button" role="tab" data-add-mode="widget" aria-selected="false" data-i18n="addTabWidget"></button>
+    </div>
+    <button type="button" class="icon-btn dial-dialog-close" data-close data-i18n-title="close" data-i18n-aria="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="widget-picker-panel" class="widget-picker-panel" hidden></div>
+  <form method="dialog" id="dial-form">
     <label class="field"><span data-i18n="address"></span><input name="url" type="text" required placeholder="example.com" autocomplete="off"></label>
     <div class="dial-url-tools">
       <button type="button" id="dial-from-drawer" class="link-btn" data-i18n="addFromDrawer"></button>
@@ -460,6 +497,18 @@
 </dialog>
 
 <dialog id="pick-dialog" closedby="any" data-i18n-aria="pickSitesTitle"></dialog>
+
+<dialog id="widget-edit-dialog" closedby="any" aria-labelledby="widget-edit-heading">
+  <form method="dialog" id="widget-edit-form">
+    <h2 id="widget-edit-heading"></h2>
+    <div id="widget-edit-fields" class="w-edit-fields"></div>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn secondary" data-close data-i18n="cancel"></button>
+      <button value="save" class="btn" data-i18n="save"></button>
+    </div>
+  </form>
+</dialog>
 
 <dialog id="folder-dialog" closedby="any" data-i18n-aria="folder">
   <button id="folder-up" class="link-btn" type="button" hidden>‹ <span id="folder-up-name"></span></button>
@@ -712,16 +761,11 @@
         <button type="button" class="swatch daily" data-bg="daily" data-i18n-title="bgDaily" data-i18n-aria="bgDaily"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></button>
         <label class="swatch upload" data-i18n-title="uploadBackground"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><input id="bg-file" type="file" accept="image/*" class="vh" data-i18n-aria="uploadBackground"></label>
       </div>
-      <!-- Photos from Unsplash (docs/photos.md). data-tone: whether the clock goes dark (light) or light (dark) on it. -->
-      <div class="swatches">
-        <button type="button" class="swatch" data-bg="photos/lake.webp" data-tone="dark" data-i18n-title="bgLake" data-i18n-aria="bgLake"></button>
-        <button type="button" class="swatch" data-bg="photos/sea.webp" data-tone="light" data-i18n-title="bgSea" data-i18n-aria="bgSea"></button>
-        <button type="button" class="swatch" data-bg="photos/fog.webp" data-tone="light" data-i18n-title="bgFog" data-i18n-aria="bgFog"></button>
-        <button type="button" class="swatch" data-bg="photos/sunset.webp" data-tone="light" data-i18n-title="bgSunset" data-i18n-aria="bgSunset"></button>
-        <button type="button" class="swatch" data-bg="photos/forest.webp" data-tone="dark" data-i18n-title="bgForest" data-i18n-aria="bgForest"></button>
-        <button type="button" class="swatch" data-bg="photos/dunes.webp" data-tone="dark" data-i18n-title="bgDunes" data-i18n-aria="bgDunes"></button>
-        <button type="button" class="swatch" data-bg="photos/aurora.webp" data-tone="dark" data-i18n-title="bgAurora" data-i18n-aria="bgAurora"></button>
-        <button type="button" class="swatch" data-bg="photos/stars.webp" data-tone="dark" data-i18n-title="bgStars" data-i18n-aria="bgStars"></button>
+      <!-- Photos from Unsplash (docs/photos.md): filled from photos.js SETTINGS_PHOTOS. -->
+      <div id="bg-photo-swatches" class="swatches"></div>
+      <div class="gallery-open-row">
+        <button type="button" id="gallery-open" class="btn secondary" data-i18n="galleryOpen"></button>
+        <span id="gallery-current-name" class="gallery-current-name" hidden></span>
       </div>
       <!-- Moving backgrounds (live.js): clips from Wikimedia Commons, fetched once from nexuscortex.dev, or the user's own video. -->
       <p class="hint" data-i18n="liveHint"></p>
@@ -813,6 +857,7 @@
       <label class="check"><input id="search-on" type="checkbox"><span data-i18n="showSearchBox"></span></label>
       <label class="check"><input id="wheel-groups-on" type="checkbox"><span data-i18n="wheelGroups"></span></label>
       <label class="check"><input id="newtab-on" type="checkbox"><span data-i18n="openDialsInNewTab"></span></label>
+      <label class="check"><input id="google-apps-on" type="checkbox"><span data-i18n="showGoogleApps"></span></label>
       <label class="check"><input id="clock-on" type="checkbox"><span data-i18n="showClock"></span></label>
       <label id="clock-format-field" class="field" hidden><span data-i18n="clockFormat"></span>
         <select id="clock-format">
@@ -823,6 +868,10 @@
       </label>
       <label class="check"><input id="weather-on" type="checkbox"><span data-i18n="showWeather"></span></label>
       <div id="weather-set" class="weather-set" hidden>
+        <div id="weather-ask" class="weather-ask" hidden>
+          <p id="weather-ask-text" class="hint" data-i18n="weatherHint"></p>
+          <button type="button" id="weather-allow" class="btn" data-i18n="allow" aria-describedby="weather-ask-text"></button>
+        </div>
         <p id="place-now" class="hint"></p>
         <div class="row">
           <input id="place" type="search" maxlength="100" data-i18n-placeholder="placePlaceholder" data-i18n-aria="placePlaceholder" autocomplete="off" spellcheck="false">
@@ -837,7 +886,7 @@
             <option value="f">°F</option>
           </select>
         </label>
-        <p class="hint" data-i18n="weatherHint"></p>
+        <p id="weather-hint" class="hint" data-i18n="weatherHint"></p>
       </div>
       <label class="field"><span data-i18n="font"></span>
         <input id="font" type="text" list="fonts" maxlength="100" autocomplete="off" spellcheck="false">
@@ -883,6 +932,32 @@
       </div>
       <p id="sync-usage" class="hint"></p>
       <p id="sync-status" class="status" role="status"></p>
+      <div id="phone-section" class="phone-section">
+        <div class="phone-head">
+          <div class="phone-head-copy">
+            <h3 data-i18n="phoneTitle"></h3>
+            <p class="hint" data-i18n="phoneHint"></p>
+            <p id="phone-stored" class="hint" data-i18n="phoneStored"></p>
+          </div>
+          <button type="button" id="phone-on" class="perm-switch" role="switch" aria-checked="false" aria-describedby="phone-stored" data-i18n-aria="phoneTitle"><span class="perm-switch-track"></span></button>
+        </div>
+        <div id="phone-body" class="phone-body" hidden>
+          <div class="phone-card">
+            <img id="phone-qr" class="phone-qr" width="200" height="200" alt="" data-i18n-alt="phoneQrAlt">
+            <ul class="phone-notes">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="phoneRuleReadOnly"></span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="phoneRulePrivate"></span></li>
+              <li class="phone-warn"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="phoneRuleWarning"></span></li>
+            </ul>
+          </div>
+          <div class="row">
+            <button type="button" id="phone-copy" class="btn secondary" data-i18n="phoneCopyLink"></button>
+            <button type="button" id="phone-rotate" class="btn secondary" data-i18n="phoneRotate"></button>
+          </div>
+          <p id="phone-meta" class="hint" hidden></p>
+        </div>
+        <p id="phone-status" class="status" role="status"></p>
+      </div>
     </section>
     <section class="section" data-tab="jump">
       <p class="hint" data-i18n="jumpHint"></p>
@@ -1097,7 +1172,19 @@
   <button id="select-delete" type="button" class="btn danger act" data-i18n="delete"></button>
   <button id="select-done" type="button" class="btn" data-i18n="done"></button>
 </div>
+<aside id="first-day" class="first-day" data-i18n-aria="firstDayTitle" hidden></aside>
+<section id="first-day-place" class="first-day-place" data-i18n-aria="firstDayWeatherAsk" hidden></section>
 <div id="undo-bar" class="error note undo-bar" role="status" hidden><span></span><button type="button" class="link-btn" data-i18n="undo"></button></div>
+<dialog id="gallery-dialog" class="gallery-dialog" closedby="any" aria-labelledby="gallery-title">
+  <h2 id="gallery-title" class="gallery-title" data-i18n="galleryTitle"></h2>
+  <div id="gallery-chips" class="gallery-chips" role="group" data-i18n-aria="galleryTitle"></div>
+  <div id="gallery-grid" class="gallery-grid"></div>
+  <div class="gallery-footer">
+    <p id="gallery-status" class="gallery-status" role="status" aria-live="polite"></p>
+    <button type="button" id="gallery-restore" class="btn secondary" data-i18n="galleryRestore"></button>
+    <button type="button" id="gallery-done" class="btn" data-i18n="done"></button>
+  </div>
+</dialog>
 <p id="error" class="error" role="alert" hidden></p>
 <button type="button" id="zen-exit" class="zen-exit" data-i18n="zenModeHint" hidden></button>
 </body>

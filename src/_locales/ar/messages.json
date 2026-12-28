@@ -252,6 +252,93 @@
   "bgStars": {
     "message": "صورة سماء مليئة بالنجوم"
   },
+  "bgGlacier": {
+    "message": "صورة بحيرة جليدية"
+  },
+  "bgAutumnlake": {
+    "message": "صورة بحيرة في الخريف"
+  },
+  "bgSakura": {
+    "message": "صورة جبل فوجي وأزهار الكرز"
+  },
+  "bgDawnpeaks": {
+    "message": "صورة قمم عند الفجر"
+  },
+  "bgSnowrange": {
+    "message": "صورة جبال ثلجية وطريق"
+  },
+  "bgCanoe": {
+    "message": "صورة قارب أحمر بجانب بحيرة"
+  },
+  "bgRidge": {
+    "message": "صورة جبال وبحيرات"
+  },
+  "bgTurquoise": {
+    "message": "صورة خليج فيروزي"
+  },
+  "bgShore": {
+    "message": "صورة شاطئ رملي"
+  },
+  "bgCove": {
+    "message": "صورة قوس صخري على الساحل"
+  },
+  "bgCalmsea": {
+    "message": "صورة بحر هادئ"
+  },
+  "bgDusksea": {
+    "message": "صورة البحر عند الغسق"
+  },
+  "bgCloudsea": {
+    "message": "صورة بحر من السحب"
+  },
+  "bgPinksky": {
+    "message": "صورة سماء وردية"
+  },
+  "bgStreaks": {
+    "message": "صورة غروب مع سحب مخططة"
+  },
+  "bgFujiclouds": {
+    "message": "صورة سحب وردية"
+  },
+  "bgOverclouds": {
+    "message": "صورة الغسق فوق السحب"
+  },
+  "bgMistforest": {
+    "message": "صورة غابة خضراء ضبابية"
+  },
+  "bgSnowforest": {
+    "message": "صورة غابة ثلجية"
+  },
+  "bgAutumnaerial": {
+    "message": "صورة غابة خريفية من الأعلى"
+  },
+  "bgPinkdunes": {
+    "message": "صورة كثبان وردية"
+  },
+  "bgStarrydesert": {
+    "message": "صورة صحراء مرصعة بالنجوم"
+  },
+  "bgHills": {
+    "message": "صورة تلال خضراء"
+  },
+  "bgTeahills": {
+    "message": "صورة تلال الشاي"
+  },
+  "bgLavender": {
+    "message": "صورة خزامى"
+  },
+  "bgTulips": {
+    "message": "صورة أزهار التوليب"
+  },
+  "bgSkyline": {
+    "message": "صورة أفق المدينة"
+  },
+  "bgBluehour": {
+    "message": "صورة المدينة عند هبوط الليل"
+  },
+  "bgHazecity": {
+    "message": "صورة المدينة عند الغروب"
+  },
   "bgSunset": {
     "message": "صورة غروب في الجبال"
   },
@@ -291,6 +378,33 @@
   "searchEngineAdd": {
     "message": "إضافة محرك بحث"
   },
+  "searchSuggestions": {
+    "message": "اقتراحات البحث"
+  },
+  "searchSuggestToggle": {
+    "message": "الاقتراحات"
+  },
+  "searchSuggestAskTitle": {
+    "message": "هل تريد رؤية اقتراحات أثناء الكتابة؟ اختر محرك بحث"
+  },
+  "searchSuggestAskDesc": {
+    "message": "تُرسل الكلمات التي تكتبها إليه. سيطلب منك المتصفح السماح بذلك مرة واحدة."
+  },
+  "searchSuggestAskNo": {
+    "message": "لا، شكرًا"
+  },
+  "searchSuggestWith": {
+    "message": "ابحث في $1 عن «$2»"
+  },
+  "searchSuggestFrom": {
+    "message": "الاقتراحات من $1. انقر على الأيقونة يمينًا للتبديل."
+  },
+  "searchSuggestOff": {
+    "message": "إيقاف الاقتراحات"
+  },
+  "searchSuggestYourSite": {
+    "message": "موقعك، اضغط Enter للفتح"
+  },
   "searchEngineUrl": {
     "message": "رابط البحث (استخدم %s لموضع عبارة البحث)"
   },
@@ -308,6 +422,189 @@
   },
   "openInNewTab": {
     "message": "فتح في علامة تبويب جديدة"
+  },
+  "addDialogTitle": {
+    "message": "إضافة"
+  },
+  "addTabSite": {
+    "message": "موقع"
+  },
+  "addTabWidget": {
+    "message": "أداة"
+  },
+  "widgetCalendar": {
+    "message": "التقويم"
+  },
+  "widgetCalendarDesc": {
+    "message": "عرض التاريخ والشهر عند النقر"
+  },
+  "widgetCountdown": {
+    "message": "عدّ تنازلي"
+  },
+  "widgetCountdownDesc": {
+    "message": "أعياد الميلاد والامتحانات والمواعيد"
+  },
+  "widgetClock": {
+    "message": "الساعة العالمية"
+  },
+  "widgetClockDesc": {
+    "message": "حتى 3 مدن"
+  },
+  "widgetTimer": {
+    "message": "المؤقت"
+  },
+  "widgetTimerDesc": {
+    "message": "تركيز 25 دقيقة أو وقت مخصّص"
+  },
+  "widgetAlreadyHave": {
+    "message": "الطقس والمهام متاحان بالفعل:"
+  },
+  "widgetWeatherBtn": {
+    "message": "الطقس"
+  },
+  "widgetTodoBtn": {
+    "message": "المهام"
+  },
+  "widgetLimit": {
+    "message": "حتى $1 أدوات"
+  },
+  "widgetsHeading": {
+    "message": "أدوات الرئيسية"
+  },
+  "widgetOpenMonth": {
+    "message": "الشهر كاملًا"
+  },
+  "widgetPrevMonth": {
+    "message": "الشهر السابق"
+  },
+  "widgetNextMonth": {
+    "message": "الشهر التالي"
+  },
+  "widgetToday": {
+    "message": "اليوم"
+  },
+  "widgetYesterday": {
+    "message": "أمس"
+  },
+  "widgetTomorrow": {
+    "message": "غدًا"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "نفس الوقت"
+  },
+  "widgetHoursShort": {
+    "message": "$1 س"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 س $2 د"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 د"
+  },
+  "widgetDaysLeft_one": {
+    "message": "متبقٍ يوم واحد ($1)"
+  },
+  "widgetDaysLeft_two": {
+    "message": "يومان متبقيان ($1)"
+  },
+  "widgetDaysLeft_few": {
+    "message": "متبقٍ $1 أيام"
+  },
+  "widgetDaysLeft_many": {
+    "message": "متبقٍ $1 يومًا"
+  },
+  "widgetDaysLeft_other": {
+    "message": "متبقٍ $1 يوم"
+  },
+  "widgetDaysSince_one": {
+    "message": "قبل يوم واحد ($1)"
+  },
+  "widgetDaysSince_two": {
+    "message": "قبل يومين ($1)"
+  },
+  "widgetDaysSince_few": {
+    "message": "قبل $1 أيام"
+  },
+  "widgetDaysSince_many": {
+    "message": "قبل $1 يومًا"
+  },
+  "widgetDaysSince_other": {
+    "message": "قبل $1 يوم"
+  },
+  "widgetInvalidDate": {
+    "message": "تاريخ غير صالح"
+  },
+  "widgetUnknownZone": {
+    "message": "منطقة زمنية غير معروفة"
+  },
+  "widgetTimerStart": {
+    "message": "بدء"
+  },
+  "widgetTimerPause": {
+    "message": "إيقاف مؤقت"
+  },
+  "widgetTimerResume": {
+    "message": "استئناف"
+  },
+  "widgetTimerReset": {
+    "message": "إعادة ضبط"
+  },
+  "widgetTimerDone": {
+    "message": "انتهى الوقت"
+  },
+  "widgetTimerMinutes": {
+    "message": "الدقائق (1–180)"
+  },
+  "widgetMenu": {
+    "message": "خيارات الأداة"
+  },
+  "widgetEdit": {
+    "message": "تعديل…"
+  },
+  "widgetRemove": {
+    "message": "إزالة"
+  },
+  "widgetRemoved": {
+    "message": "تمت إزالة «$1»"
+  },
+  "widgetTitleLabel": {
+    "message": "العنوان"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "مثل: موعد التسليم، عيد ميلاد"
+  },
+  "widgetDateLabel": {
+    "message": "التاريخ"
+  },
+  "widgetCitySearch": {
+    "message": "ابحث عن مدينة أو دولة أو منطقة زمنية"
+  },
+  "widgetCityLabel": {
+    "message": "الاسم المعروض"
+  },
+  "widgetCityEmpty": {
+    "message": "لم تُضَف مدن بعد"
+  },
+  "widgetCityLimit": {
+    "message": "حتى $1 مدن"
+  },
+  "widgetCityNoMatch": {
+    "message": "لا توجد مدن مطابقة"
+  },
+  "enlargeDial": {
+    "message": "تكبير"
+  },
+  "restoreSize": {
+    "message": "الحجم العادي"
+  },
+  "wideDialLimit": {
+    "message": "حتى $1 موقعًا مكبّرًا"
   },
   "openDialsInNewTab": {
     "message": "فتح المواقع في علامة تبويب جديدة"
@@ -458,6 +755,69 @@
   },
   "syncStopAll": {
     "message": "الإيقاف في كل مكان والحذف"
+  },
+  "phoneTitle": {
+    "message": "عرض مواقعي على الهاتف"
+  },
+  "phoneHint": {
+    "message": "امسح الرمز بكاميرا هاتفك. دون تطبيق ودون حساب."
+  },
+  "phoneStored": {
+    "message": "عند التفعيل تُخزَّن قائمة مواقعك على nexuscortex.dev مشفّرةً، فلا يمكننا قراءتها. ويمكن لأي شخص لديه الرمز رؤيتها."
+  },
+  "phoneQrAlt": {
+    "message": "رمز QR لفتح مواقعك على الهاتف"
+  },
+  "phoneRuleReadOnly": {
+    "message": "للعرض والفتح فقط على الهاتف — لا يمكن تعديل شيء"
+  },
+  "phoneRulePrivate": {
+    "message": "الملاحظات والمهام وسجل التصفح لا تُضمَّن أبدًا"
+  },
+  "phoneRuleWarning": {
+    "message": "يمكن لأي شخص لديه هذا الرمز رؤية قائمة مواقعك — أبقِه خاصًا"
+  },
+  "phoneCopyLink": {
+    "message": "نسخ الرابط"
+  },
+  "phoneLinkCopied": {
+    "message": "تم نسخ الرابط. أبقِه خاصًا."
+  },
+  "phoneRotate": {
+    "message": "إنشاء رمز جديد (وإلغاء القديم)"
+  },
+  "phoneRotated": {
+    "message": "الرمز الجديد جاهز. أُلغي الرمز القديم."
+  },
+  "phoneRotatedPending": {
+    "message": "الرمز الجديد جاهز، لكن تعذّر حذف القديم الآن. ستُعاد المحاولة عند الاتصال."
+  },
+  "phoneOffPending": {
+    "message": "تم الإيقاف، لكن تعذّر حذف الرابط القديم الآن. ستُعاد المحاولة عند الاتصال."
+  },
+  "phoneOff": {
+    "message": "تم الإيقاف وحذف الرابط."
+  },
+  "phoneUnavailable": {
+    "message": "عرض الهاتف غير متاح بعد."
+  },
+  "phoneOffline": {
+    "message": "تعذّر الاتصال بالخادم. حاول مرة أخرى."
+  },
+  "phoneTooLong": {
+    "message": "قائمة مواقعك كبيرة جدًا لعرضها على الهاتف."
+  },
+  "phoneRateLimited": {
+    "message": "محاولات كثيرة جدًا. انتظر دقيقة من فضلك."
+  },
+  "phoneFailed": {
+    "message": "تعذّر تحديث عرض الهاتف. حاول مرة أخرى."
+  },
+  "phoneLastUpdated": {
+    "message": "آخر تحديث: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "فشل التحديث الأخير — ستُعاد المحاولة تلقائيًا."
   },
   "confirmSyncStopAll": {
     "message": "هل تريد إيقاف المزامنة بين المتصفحات في كل مكان؟ ستُحذف القائمة من nexuscortex.dev، وستتوقف متصفحاتك الأخرى عند فتح علامة تبويب جديدة في المرة القادمة. يحتفظ كل متصفح بمواقعه."
@@ -764,6 +1124,9 @@
   },
   "addedSites": {
     "message": "تمت إضافة $1."
+  },
+  "addedSitesTo": {
+    "message": "تمت إضافة $1 إلى «$2»."
   },
   "mostVisitedAlreadyHere": {
     "message": "مواقعك الأكثر زيارة موجودة هنا بالفعل."
@@ -1128,6 +1491,78 @@
   "todos": {
     "message": "المهام"
   },
+  "googleApps": {
+    "message": "تطبيقات Google"
+  },
+  "showGoogleApps": {
+    "message": "إظهار زر تطبيقات Google"
+  },
+  "appsPickForHome": {
+    "message": "أضف بعضها إلى الرئيسية"
+  },
+  "appsHideButton": {
+    "message": "إخفاء هذا الزر"
+  },
+  "appsAdd": {
+    "message": "إضافة إلى الرئيسية"
+  },
+  "appsAddCount_one": {
+    "message": "إضافة $1 إلى الرئيسية"
+  },
+  "appsAddCount_two": {
+    "message": "إضافة $1 إلى الرئيسية"
+  },
+  "appsAddCount_few": {
+    "message": "إضافة $1 إلى الرئيسية"
+  },
+  "appsAddCount_many": {
+    "message": "إضافة $1 إلى الرئيسية"
+  },
+  "appsAddCount_other": {
+    "message": "إضافة $1 إلى الرئيسية"
+  },
+  "appsAlreadyOnHome": {
+    "message": "مضاف"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "التقويم"
+  },
+  "appDocs": {
+    "message": "المستندات"
+  },
+  "appSheets": {
+    "message": "الجداول"
+  },
+  "appMaps": {
+    "message": "الخرائط"
+  },
+  "appPhotos": {
+    "message": "الصور"
+  },
+  "appTranslate": {
+    "message": "الترجمة"
+  },
+  "firstDayTitle": {
+    "message": "هل تريد إضافة شيء آخر؟"
+  },
+  "firstDayWeather": {
+    "message": "الطقس"
+  },
+  "firstDayWeatherAsk": {
+    "message": "أي مدينة للطقس؟"
+  },
+  "firstDayWeatherShow": {
+    "message": "عرض"
+  },
+  "firstDayWeatherHint": {
+    "message": "تُرسَل المدينة التي تكتبها إلى nexuscortex.dev لجلب الطقس. ولا يُقرأ موقعك أبدًا."
+  },
+  "firstDayClose": {
+    "message": "إغلاق وعدم السؤال مجدداً"
+  },
   "hideTodos": {
     "message": "إخفاء المهام"
   },
@@ -1408,6 +1843,93 @@
   },
   "liveHint": {
     "message": "خلفيات متحركة: تُنزّل مرة واحدة ثم تُشغّل من هذا الحاسوب. تستهلك بطارية أكثر قليلًا."
+  },
+  "galleryOpen": {
+    "message": "كل الخلفيات"
+  },
+  "galleryTitle": {
+    "message": "تغيير الخلفية"
+  },
+  "galleryCatAll": {
+    "message": "الكل"
+  },
+  "galleryCatMountains": {
+    "message": "جبال وبحيرات"
+  },
+  "galleryCatSea": {
+    "message": "بحر"
+  },
+  "galleryCatSky": {
+    "message": "سماء"
+  },
+  "galleryCatNature": {
+    "message": "غابات وصحراء"
+  },
+  "galleryCatFields": {
+    "message": "زهور وحقول"
+  },
+  "galleryCatCity": {
+    "message": "مدن"
+  },
+  "galleryCatLive": {
+    "message": "متحركة"
+  },
+  "galleryCatSolid": {
+    "message": "ألوان"
+  },
+  "galleryCatMine": {
+    "message": "صوري"
+  },
+  "galleryDailyTitle": {
+    "message": "صورة جديدة كل يوم"
+  },
+  "galleryDailyHint": {
+    "message": "تتغير يوميًا بدلًا من خلفية ثابتة"
+  },
+  "galleryLiveBadge": {
+    "message": "متحركة · طاقة أكثر"
+  },
+  "galleryUploadImage": {
+    "message": "استخدام صورتي"
+  },
+  "galleryMyImage": {
+    "message": "صورتي المرفوعة"
+  },
+  "galleryMyVideo": {
+    "message": "الفيديو المرفوع"
+  },
+  "galleryRestore": {
+    "message": "استعادة"
+  },
+  "galleryApplied": {
+    "message": "تم التطبيق — تظهر المعاينة بالخلف"
+  },
+  "galleryRestored": {
+    "message": "تمت الاستعادة إلى الخلفية السابقة"
+  },
+  "galleryLoadingPhoto": {
+    "message": "جارٍ تنزيل الصورة الكاملة…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "غير متصل — تُعرض المعاينة الآن وستُحمّل الصورة الكاملة عند الاتصال"
+  },
+  "galleryLoadingLive": {
+    "message": "جارٍ تنزيل الخلفية المتحركة…"
+  },
+  "galleryOfflineLive": {
+    "message": "غير متصل — ستُنزّل الخلفية المتحركة عند الاتصال"
+  },
+  "galleryOverriddenGroup": {
+    "message": "لهذه المجموعة خلفيتها الخاصة — التغيير هنا للمجموعات الأخرى"
+  },
+  "galleryOverriddenSpace": {
+    "message": "لهذه المساحة خلفيتها الخاصة — التغيير هنا للمساحات الأخرى"
+  },
+  "galleryFailedPhoto": {
+    "message": "تعذّر التنزيل — تُعرض المعاينة، انقر مجددًا للمحاولة"
+  },
+  "galleryLoadingVideo": {
+    "message": "جارٍ قراءة الفيديو…"
   },
   "bgLoading": {
     "message": "جارٍ تحميل الخلفية المتحركة"
@@ -2671,10 +3193,10 @@
     "message": "عرض الإضافات المثبتة وتبديلها من الدرج."
   },
   "permNotificationsTitle": {
-    "message": "تذكيرات المهام"
+    "message": "التذكيرات والمؤقت"
   },
   "permNotificationsDesc": {
-    "message": "إظهار إشعارات سطح المكتب عند حلول موعد مهمة."
+    "message": "إظهار إشعارات سطح المكتب عند حلول موعد مهمة أو انتهاء المؤقت."
   },
   "permGroupWeb": {
     "message": "قراءة محتوى مواقع الويب (معطّلة افتراضيًا)"

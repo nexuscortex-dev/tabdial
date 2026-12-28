@@ -228,6 +228,93 @@
   "bgStars": {
     "message": "Fotografie cu cerul înstelat"
   },
+  "bgGlacier": {
+    "message": "Fotografie cu un lac glaciar"
+  },
+  "bgAutumnlake": {
+    "message": "Fotografie cu un lac de toamnă"
+  },
+  "bgSakura": {
+    "message": "Fotografie cu Muntele Fuji și flori de cireș"
+  },
+  "bgDawnpeaks": {
+    "message": "Fotografie cu vârfuri în zori"
+  },
+  "bgSnowrange": {
+    "message": "Fotografie cu munți înzăpeziți și drum"
+  },
+  "bgCanoe": {
+    "message": "Fotografie cu o canoe roșie lângă lac"
+  },
+  "bgRidge": {
+    "message": "Fotografie cu munți și lacuri"
+  },
+  "bgTurquoise": {
+    "message": "Fotografie cu un golf turcoaz"
+  },
+  "bgShore": {
+    "message": "Fotografie cu o plajă cu nisip"
+  },
+  "bgCove": {
+    "message": "Fotografie cu un arc de stâncă pe coastă"
+  },
+  "bgCalmsea": {
+    "message": "Fotografie cu marea liniștită"
+  },
+  "bgDusksea": {
+    "message": "Fotografie cu marea în amurg"
+  },
+  "bgCloudsea": {
+    "message": "Fotografie cu o mare de nori"
+  },
+  "bgPinksky": {
+    "message": "Fotografie cu cerul roz"
+  },
+  "bgStreaks": {
+    "message": "Fotografie cu apus și nori dungați"
+  },
+  "bgFujiclouds": {
+    "message": "Fotografie cu nori roz"
+  },
+  "bgOverclouds": {
+    "message": "Fotografie cu amurg deasupra norilor"
+  },
+  "bgMistforest": {
+    "message": "Fotografie cu o pădure verde în ceață"
+  },
+  "bgSnowforest": {
+    "message": "Fotografie cu o pădure înzăpezită"
+  },
+  "bgAutumnaerial": {
+    "message": "Fotografie cu o pădure de toamnă de sus"
+  },
+  "bgPinkdunes": {
+    "message": "Fotografie cu dune roz"
+  },
+  "bgStarrydesert": {
+    "message": "Fotografie cu deșertul înstelat"
+  },
+  "bgHills": {
+    "message": "Fotografie cu dealuri verzi"
+  },
+  "bgTeahills": {
+    "message": "Fotografie cu dealuri de ceai"
+  },
+  "bgLavender": {
+    "message": "Fotografie cu lavandă"
+  },
+  "bgTulips": {
+    "message": "Fotografie cu lalele"
+  },
+  "bgSkyline": {
+    "message": "Fotografie cu silueta orașului"
+  },
+  "bgBluehour": {
+    "message": "Fotografie cu orașul la lăsarea serii"
+  },
+  "bgHazecity": {
+    "message": "Fotografie cu orașul la apus"
+  },
   "bgSunset": {
     "message": "Fotografie cu apus la munte"
   },
@@ -267,6 +354,33 @@
   "searchEngineAdd": {
     "message": "Adaugă motor de căutare"
   },
+  "searchSuggestions": {
+    "message": "Sugestii de căutare"
+  },
+  "searchSuggestToggle": {
+    "message": "Sugestii"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Vrei sugestii în timp ce tastezi? Alege un motor de căutare"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Cuvintele tastate îi sunt trimise. Browserul îți va cere permisiunea o singură dată."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nu, mulțumesc"
+  },
+  "searchSuggestWith": {
+    "message": "Caută „$2” cu $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Sugestii de la $1. Fă clic pe pictograma din stânga pentru a schimba."
+  },
+  "searchSuggestOff": {
+    "message": "Oprește sugestiile"
+  },
+  "searchSuggestYourSite": {
+    "message": "Site-ul tău, Enter deschide"
+  },
   "searchEngineUrl": {
     "message": "URL de căutare (folosește %s pentru termen)"
   },
@@ -284,6 +398,177 @@
   },
   "openInNewTab": {
     "message": "Deschide într-o filă nouă"
+  },
+  "addDialogTitle": {
+    "message": "Adaugă"
+  },
+  "addTabSite": {
+    "message": "Site"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Calendar"
+  },
+  "widgetCalendarDesc": {
+    "message": "Vezi data, clic pentru lună"
+  },
+  "widgetCountdown": {
+    "message": "Numărătoare inversă"
+  },
+  "widgetCountdownDesc": {
+    "message": "Zile de naștere, examene, termene"
+  },
+  "widgetClock": {
+    "message": "Ceas mondial"
+  },
+  "widgetClockDesc": {
+    "message": "Până la 3 orașe"
+  },
+  "widgetTimer": {
+    "message": "Temporizator"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min focus sau la alegere"
+  },
+  "widgetAlreadyHave": {
+    "message": "Vremea și sarcinile sunt deja aici:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Vreme"
+  },
+  "widgetTodoBtn": {
+    "message": "Sarcini"
+  },
+  "widgetLimit": {
+    "message": "Până la $1 widgeturi"
+  },
+  "widgetsHeading": {
+    "message": "Widgeturi principale"
+  },
+  "widgetOpenMonth": {
+    "message": "Toată luna"
+  },
+  "widgetPrevMonth": {
+    "message": "Luna anterioară"
+  },
+  "widgetNextMonth": {
+    "message": "Luna următoare"
+  },
+  "widgetToday": {
+    "message": "Azi"
+  },
+  "widgetYesterday": {
+    "message": "Ieri"
+  },
+  "widgetTomorrow": {
+    "message": "Mâine"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Aceeași oră"
+  },
+  "widgetHoursShort": {
+    "message": "$1 h"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 h $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Mai este $1 zi"
+  },
+  "widgetDaysLeft_few": {
+    "message": "Mai sunt $1 zile"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Mai sunt $1 de zile"
+  },
+  "widgetDaysSince_one": {
+    "message": "Acum $1 zi"
+  },
+  "widgetDaysSince_few": {
+    "message": "Acum $1 zile"
+  },
+  "widgetDaysSince_other": {
+    "message": "Acum $1 de zile"
+  },
+  "widgetInvalidDate": {
+    "message": "Dată invalidă"
+  },
+  "widgetUnknownZone": {
+    "message": "Fus orar necunoscut"
+  },
+  "widgetTimerStart": {
+    "message": "Start"
+  },
+  "widgetTimerPause": {
+    "message": "Pauză"
+  },
+  "widgetTimerResume": {
+    "message": "Continuă"
+  },
+  "widgetTimerReset": {
+    "message": "Resetează"
+  },
+  "widgetTimerDone": {
+    "message": "Timpul a expirat"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minute (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Opțiuni widget"
+  },
+  "widgetEdit": {
+    "message": "Editează…"
+  },
+  "widgetRemove": {
+    "message": "Elimină"
+  },
+  "widgetRemoved": {
+    "message": "Eliminat „$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "Titlu"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "ex. Lansare, Aniversare"
+  },
+  "widgetDateLabel": {
+    "message": "Dată"
+  },
+  "widgetCitySearch": {
+    "message": "Caută oraș, țară sau fus orar"
+  },
+  "widgetCityLabel": {
+    "message": "Nume afișat"
+  },
+  "widgetCityEmpty": {
+    "message": "Niciun oraș adăugat"
+  },
+  "widgetCityLimit": {
+    "message": "Până la $1 orașe"
+  },
+  "widgetCityNoMatch": {
+    "message": "Niciun oraș găsit"
+  },
+  "enlargeDial": {
+    "message": "Mărește"
+  },
+  "restoreSize": {
+    "message": "Mărime normală"
+  },
+  "wideDialLimit": {
+    "message": "Până la $1 de site-uri mărite"
   },
   "openDialsInNewTab": {
     "message": "Deschide site-urile într-o filă nouă"
@@ -434,6 +719,69 @@
   },
   "syncStopAll": {
     "message": "Oprește peste tot și șterge"
+  },
+  "phoneTitle": {
+    "message": "Vezi site-urile mele pe telefon"
+  },
+  "phoneHint": {
+    "message": "Scanează cu camera telefonului. Fără aplicație, fără cont."
+  },
+  "phoneStored": {
+    "message": "La activare, lista ta de site-uri este stocată criptat pe nexuscortex.dev, deci nu o putem citi. Oricine are codul o poate vedea."
+  },
+  "phoneQrAlt": {
+    "message": "Cod QR pentru a deschide site-urile pe telefon"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Pe telefon doar vezi și deschizi — nu se poate modifica nimic"
+  },
+  "phoneRulePrivate": {
+    "message": "Notițele, sarcinile și istoricul nu sunt incluse niciodată"
+  },
+  "phoneRuleWarning": {
+    "message": "Oricine are acest cod îți vede lista — păstrează-l privat"
+  },
+  "phoneCopyLink": {
+    "message": "Copiază linkul"
+  },
+  "phoneLinkCopied": {
+    "message": "Link copiat. Păstrează-l privat."
+  },
+  "phoneRotate": {
+    "message": "Cod nou (cel vechi expiră)"
+  },
+  "phoneRotated": {
+    "message": "Cod nou gata. Codul vechi nu mai este valabil."
+  },
+  "phoneRotatedPending": {
+    "message": "Cod nou gata, dar cel vechi nu a putut fi șters încă. Se va reîncerca online."
+  },
+  "phoneOffPending": {
+    "message": "Oprit, dar linkul vechi nu a putut fi șters încă. Se va reîncerca online."
+  },
+  "phoneOff": {
+    "message": "Oprit și șters."
+  },
+  "phoneUnavailable": {
+    "message": "Vizualizarea pe telefon nu este încă disponibilă."
+  },
+  "phoneOffline": {
+    "message": "Nu s-a putut contacta serverul. Încearcă din nou."
+  },
+  "phoneTooLong": {
+    "message": "Lista de site-uri este prea mare pentru telefon."
+  },
+  "phoneRateLimited": {
+    "message": "Prea multe încercări. Așteaptă un minut."
+  },
+  "phoneFailed": {
+    "message": "Nu s-a putut actualiza. Încearcă din nou."
+  },
+  "phoneLastUpdated": {
+    "message": "Ultima actualizare: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Ultima actualizare a eșuat — se va reîncerca automat."
   },
   "confirmSyncStopAll": {
     "message": "Oprești sincronizarea între browsere peste tot? Lista de pe nexuscortex.dev este ștearsă, iar celelalte browsere se opresc data viitoare când deschid o filă nouă. Fiecare browser își păstrează site-urile."
@@ -740,6 +1088,9 @@
   },
   "addedSites": {
     "message": "Adăugate: $1."
+  },
+  "addedSitesTo": {
+    "message": "Adăugat $1 în „$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Site-urile cele mai vizitate sunt deja aici."
@@ -1098,6 +1449,72 @@
   "todos": {
     "message": "Sarcini"
   },
+  "googleApps": {
+    "message": "Aplicații Google"
+  },
+  "showGoogleApps": {
+    "message": "Afișează butonul Aplicații Google"
+  },
+  "appsPickForHome": {
+    "message": "Adaugă câteva pe pagina principală"
+  },
+  "appsHideButton": {
+    "message": "Ascunde acest buton"
+  },
+  "appsAdd": {
+    "message": "Adaugă pe pagina principală"
+  },
+  "appsAddCount_one": {
+    "message": "Adaugă ($1)"
+  },
+  "appsAddCount_few": {
+    "message": "Adaugă ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Adaugă ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Adăugată"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Calendar"
+  },
+  "appDocs": {
+    "message": "Documente"
+  },
+  "appSheets": {
+    "message": "Foi de calcul"
+  },
+  "appMaps": {
+    "message": "Hărți"
+  },
+  "appPhotos": {
+    "message": "Foto"
+  },
+  "appTranslate": {
+    "message": "Traducere"
+  },
+  "firstDayTitle": {
+    "message": "Mai vrei ceva aici?"
+  },
+  "firstDayWeather": {
+    "message": "Vreme"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Vremea pentru ce oraș?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Afișează"
+  },
+  "firstDayWeatherHint": {
+    "message": "Orașul introdus este trimis la nexuscortex.dev pentru a afla vremea. Locația ta nu este citită."
+  },
+  "firstDayClose": {
+    "message": "Închide și nu mai întreba"
+  },
   "hideTodos": {
     "message": "Ascunde sarcinile"
   },
@@ -1354,6 +1771,93 @@
   },
   "liveHint": {
     "message": "Fundaluri animate: se descarcă o dată, apoi rulează de pe acest computer. Consumă puțin mai multă baterie."
+  },
+  "galleryOpen": {
+    "message": "Toate fundalurile"
+  },
+  "galleryTitle": {
+    "message": "Schimbă fundalul"
+  },
+  "galleryCatAll": {
+    "message": "Toate"
+  },
+  "galleryCatMountains": {
+    "message": "Munți și lacuri"
+  },
+  "galleryCatSea": {
+    "message": "Mare"
+  },
+  "galleryCatSky": {
+    "message": "Cer"
+  },
+  "galleryCatNature": {
+    "message": "Pădure și deșert"
+  },
+  "galleryCatFields": {
+    "message": "Flori și câmpuri"
+  },
+  "galleryCatCity": {
+    "message": "Oraș"
+  },
+  "galleryCatLive": {
+    "message": "Animate"
+  },
+  "galleryCatSolid": {
+    "message": "Culori"
+  },
+  "galleryCatMine": {
+    "message": "Imaginile mele"
+  },
+  "galleryDailyTitle": {
+    "message": "Una nouă în fiecare zi"
+  },
+  "galleryDailyHint": {
+    "message": "Se schimbă zilnic în loc de una fixă"
+  },
+  "galleryLiveBadge": {
+    "message": "Animat · mai multă baterie"
+  },
+  "galleryUploadImage": {
+    "message": "Folosește imaginea mea"
+  },
+  "galleryMyImage": {
+    "message": "Imaginea mea încărcată"
+  },
+  "galleryMyVideo": {
+    "message": "Videoclipul meu încărcat"
+  },
+  "galleryRestore": {
+    "message": "Restaurează"
+  },
+  "galleryApplied": {
+    "message": "Aplicat — previzualizare în spate"
+  },
+  "galleryRestored": {
+    "message": "S-a restaurat fundalul anterior"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Se descarcă fotografia completă…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — se afișează previzualizarea; fotografia se încarcă online"
+  },
+  "galleryLoadingLive": {
+    "message": "Se descarcă fundalul animat…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — fundalul animat se descarcă online"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Acest grup are propriul fundal — schimbarea se aplică celorlalte grupuri"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Acest spațiu are propriul fundal — schimbarea se aplică celorlalte spații"
+  },
+  "galleryFailedPhoto": {
+    "message": "Nu s-a putut descărca — previzualizare; faceți clic din nou pentru reîncercare"
+  },
+  "galleryLoadingVideo": {
+    "message": "Se încarcă videoclipul…"
   },
   "bgLoading": {
     "message": "Se încarcă fundalul animat"
@@ -2617,10 +3121,10 @@
     "message": "Vezi și activează/dezactivează extensiile instalate din sertar."
   },
   "permNotificationsTitle": {
-    "message": "Mementouri sarcini"
+    "message": "Mementouri și temporizator"
   },
   "permNotificationsDesc": {
-    "message": "Afișează notificări desktop când o sarcină ajunge la termen."
+    "message": "Afișează notificări desktop când o sarcină ajunge la termen sau un temporizator se încheie."
   },
   "permGroupWeb": {
     "message": "Citirea conținutului paginilor web (oprită implicit)"

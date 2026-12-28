@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Foto av en stjärnhimmel"
   },
+  "bgGlacier": {
+    "message": "Foto av en glaciärsjö"
+  },
+  "bgAutumnlake": {
+    "message": "Foto av en höstsjö"
+  },
+  "bgSakura": {
+    "message": "Foto av berget Fuji och körsbärsblommor"
+  },
+  "bgDawnpeaks": {
+    "message": "Foto av bergstoppar i gryningen"
+  },
+  "bgSnowrange": {
+    "message": "Foto av snöklädda berg och väg"
+  },
+  "bgCanoe": {
+    "message": "Foto av en röd kanot vid en sjö"
+  },
+  "bgRidge": {
+    "message": "Foto av berg och sjöar"
+  },
+  "bgTurquoise": {
+    "message": "Foto av en turkos vik"
+  },
+  "bgShore": {
+    "message": "Foto av en sandstrand"
+  },
+  "bgCove": {
+    "message": "Foto av en klippbåge vid kusten"
+  },
+  "bgCalmsea": {
+    "message": "Foto av ett lugnt hav"
+  },
+  "bgDusksea": {
+    "message": "Foto av havet i skymningen"
+  },
+  "bgCloudsea": {
+    "message": "Foto av ett hav av moln"
+  },
+  "bgPinksky": {
+    "message": "Foto av en rosa himmel"
+  },
+  "bgStreaks": {
+    "message": "Foto av solnedgång med randiga moln"
+  },
+  "bgFujiclouds": {
+    "message": "Foto av rosa moln"
+  },
+  "bgOverclouds": {
+    "message": "Foto av skymning ovanför molnen"
+  },
+  "bgMistforest": {
+    "message": "Foto av en dimmig grön skog"
+  },
+  "bgSnowforest": {
+    "message": "Foto av en snöklädd skog"
+  },
+  "bgAutumnaerial": {
+    "message": "Foto av en höstskog uppifrån"
+  },
+  "bgPinkdunes": {
+    "message": "Foto av rosa dyner"
+  },
+  "bgStarrydesert": {
+    "message": "Foto av en stjärnklar öken"
+  },
+  "bgHills": {
+    "message": "Foto av gröna kullar"
+  },
+  "bgTeahills": {
+    "message": "Foto av tekullar"
+  },
+  "bgLavender": {
+    "message": "Foto av lavendel"
+  },
+  "bgTulips": {
+    "message": "Foto av tulpaner"
+  },
+  "bgSkyline": {
+    "message": "Foto av en stadssilhuett"
+  },
+  "bgBluehour": {
+    "message": "Foto av en stad vid mörkrets inbrott"
+  },
+  "bgHazecity": {
+    "message": "Foto av en stad i solnedgången"
+  },
   "bgSunset": {
     "message": "Foto av solnedgång i bergen"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Lägg till sökmotor"
   },
+  "searchSuggestions": {
+    "message": "Sökförslag"
+  },
+  "searchSuggestToggle": {
+    "message": "Förslag"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Vill du se sökförslag medan du skriver? Välj sökmotor"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Det du skriver skickas dit. Webbläsaren frågar en gång om tillstånd."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nej tack"
+  },
+  "searchSuggestWith": {
+    "message": "Sök efter ”$2” med $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Förslag från $1. Klicka på ikonen till vänster för att byta."
+  },
+  "searchSuggestOff": {
+    "message": "Stäng av förslag"
+  },
+  "searchSuggestYourSite": {
+    "message": "Din webbplats, Enter öppnar"
+  },
   "searchEngineUrl": {
     "message": "Sök-URL (använd %s för sökord)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Öppna i ny flik"
+  },
+  "addDialogTitle": {
+    "message": "Lägg till"
+  },
+  "addTabSite": {
+    "message": "Webbplats"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Kalender"
+  },
+  "widgetCalendarDesc": {
+    "message": "Se datum, klicka för hela månaden"
+  },
+  "widgetCountdown": {
+    "message": "Nedräkning"
+  },
+  "widgetCountdownDesc": {
+    "message": "Födelsedagar, prov, deadlines"
+  },
+  "widgetClock": {
+    "message": "Världsklocka"
+  },
+  "widgetClockDesc": {
+    "message": "Upp till 3 städer"
+  },
+  "widgetTimer": {
+    "message": "Timer"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min fokus eller valfri tid"
+  },
+  "widgetAlreadyHave": {
+    "message": "Väder och att göra finns redan:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Väder"
+  },
+  "widgetTodoBtn": {
+    "message": "Att göra"
+  },
+  "widgetLimit": {
+    "message": "Upp till $1 widgets"
+  },
+  "widgetsHeading": {
+    "message": "Startside-widgets"
+  },
+  "widgetOpenMonth": {
+    "message": "Hela månaden"
+  },
+  "widgetPrevMonth": {
+    "message": "Föregående månad"
+  },
+  "widgetNextMonth": {
+    "message": "Nästa månad"
+  },
+  "widgetToday": {
+    "message": "Idag"
+  },
+  "widgetYesterday": {
+    "message": "Igår"
+  },
+  "widgetTomorrow": {
+    "message": "Imorgon"
+  },
+  "widgetAhead": {
+    "message": "$1 före"
+  },
+  "widgetBehind": {
+    "message": "$1 efter"
+  },
+  "widgetSameTime": {
+    "message": "Samma tid"
+  },
+  "widgetHoursShort": {
+    "message": "$1 tim"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 tim $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 dag kvar"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 dagar kvar"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 dag sedan"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 dagar sedan"
+  },
+  "widgetInvalidDate": {
+    "message": "Ogiltigt datum"
+  },
+  "widgetUnknownZone": {
+    "message": "Okänd tidszon"
+  },
+  "widgetTimerStart": {
+    "message": "Starta"
+  },
+  "widgetTimerPause": {
+    "message": "Pausa"
+  },
+  "widgetTimerResume": {
+    "message": "Fortsätt"
+  },
+  "widgetTimerReset": {
+    "message": "Återställ"
+  },
+  "widgetTimerDone": {
+    "message": "Tiden är ute"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minuter (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Widget-alternativ"
+  },
+  "widgetEdit": {
+    "message": "Redigera…"
+  },
+  "widgetRemove": {
+    "message": "Ta bort"
+  },
+  "widgetRemoved": {
+    "message": "Tog bort ”$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "Titel"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "t.ex. Födelsedag, Deadline"
+  },
+  "widgetDateLabel": {
+    "message": "Datum"
+  },
+  "widgetCitySearch": {
+    "message": "Sök stad, land eller tidszon"
+  },
+  "widgetCityLabel": {
+    "message": "Visningsnamn"
+  },
+  "widgetCityEmpty": {
+    "message": "Inga städer tillagda ännu"
+  },
+  "widgetCityLimit": {
+    "message": "Upp till $1 städer"
+  },
+  "widgetCityNoMatch": {
+    "message": "Inga matchande städer"
+  },
+  "enlargeDial": {
+    "message": "Förstora"
+  },
+  "restoreSize": {
+    "message": "Normal storlek"
+  },
+  "wideDialLimit": {
+    "message": "Upp till $1 förstorade webbplatser"
   },
   "openDialsInNewTab": {
     "message": "Öppna webbplatser i en ny flik"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Stoppa överallt och ta bort"
+  },
+  "phoneTitle": {
+    "message": "Se mina sidor i mobilen"
+  },
+  "phoneHint": {
+    "message": "Skanna med mobilkameran. Ingen app, inget konto."
+  },
+  "phoneStored": {
+    "message": "När du slår på detta lagras din sidlista krypterad på nexuscortex.dev, så vi kan inte läsa den. Alla med koden kan se den."
+  },
+  "phoneQrAlt": {
+    "message": "QR-kod för att öppna dina sidor i mobilen"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Endast visa och öppna i mobilen — inget kan ändras"
+  },
+  "phoneRulePrivate": {
+    "message": "Anteckningar, uppgifter och historik skickas aldrig med"
+  },
+  "phoneRuleWarning": {
+    "message": "Alla med den här koden kan se din lista — håll den privat"
+  },
+  "phoneCopyLink": {
+    "message": "Kopiera länk"
+  },
+  "phoneLinkCopied": {
+    "message": "Länk kopierad. Håll den privat."
+  },
+  "phoneRotate": {
+    "message": "Skaffa ny kod (den gamla slutar gälla)"
+  },
+  "phoneRotated": {
+    "message": "Ny kod klar. Den gamla gäller inte längre."
+  },
+  "phoneRotatedPending": {
+    "message": "Ny kod klar, men den gamla kunde inte tas bort ännu. Försöker igen online."
+  },
+  "phoneOffPending": {
+    "message": "Avstängd, men den gamla länken kunde inte tas bort ännu. Försöker igen online."
+  },
+  "phoneOff": {
+    "message": "Avstängd och borttagen."
+  },
+  "phoneUnavailable": {
+    "message": "Mobilvisning är inte öppen än."
+  },
+  "phoneOffline": {
+    "message": "Kunde inte nå servern. Försök igen."
+  },
+  "phoneTooLong": {
+    "message": "Din sidlista är för stor för mobilvisning."
+  },
+  "phoneRateLimited": {
+    "message": "För många försök. Vänta en minut."
+  },
+  "phoneFailed": {
+    "message": "Kunde inte uppdatera mobilvisning. Försök igen."
+  },
+  "phoneLastUpdated": {
+    "message": "Senast uppdaterad: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Senaste uppdateringen misslyckades — försöker igen automatiskt."
   },
   "confirmSyncStopAll": {
     "message": "Stoppa synkroniseringen mellan webbläsare överallt? Listan på nexuscortex.dev tas bort, och dina andra webbläsare slutar nästa gång de öppnar en ny flik. Varje webbläsare behåller sina webbplatser."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "Lade till $1."
+  },
+  "addedSitesTo": {
+    "message": "Lade till $1 i ”$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Dina mest besökta webbplatser finns redan här."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Att göra"
   },
+  "googleApps": {
+    "message": "Google-appar"
+  },
+  "showGoogleApps": {
+    "message": "Visa knappen Google-appar"
+  },
+  "appsPickForHome": {
+    "message": "Lägg några på startsidan"
+  },
+  "appsHideButton": {
+    "message": "Dölj den här knappen"
+  },
+  "appsAdd": {
+    "message": "Lägg till"
+  },
+  "appsAddCount_one": {
+    "message": "Lägg till ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Lägg till ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Tillagd"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Kalender"
+  },
+  "appDocs": {
+    "message": "Dokument"
+  },
+  "appSheets": {
+    "message": "Kalkylark"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Foto"
+  },
+  "appTranslate": {
+    "message": "Översätt"
+  },
+  "firstDayTitle": {
+    "message": "Vill du ha något mer här?"
+  },
+  "firstDayWeather": {
+    "message": "Väder"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Väder för vilken stad?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Visa"
+  },
+  "firstDayWeatherHint": {
+    "message": "Staden du skriver skickas till nexuscortex.dev för att hämta vädret. Din plats läses inte."
+  },
+  "firstDayClose": {
+    "message": "Stäng och fråga inte igen"
+  },
   "hideTodos": {
     "message": "Dölj att göra"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Rörliga bakgrunder: hämtas en gång och spelas sedan från den här datorn. De drar lite mer batteri."
+  },
+  "galleryOpen": {
+    "message": "Alla bakgrunder"
+  },
+  "galleryTitle": {
+    "message": "Byt bakgrund"
+  },
+  "galleryCatAll": {
+    "message": "Alla"
+  },
+  "galleryCatMountains": {
+    "message": "Berg och sjöar"
+  },
+  "galleryCatSea": {
+    "message": "Hav"
+  },
+  "galleryCatSky": {
+    "message": "Himmel"
+  },
+  "galleryCatNature": {
+    "message": "Skog och öken"
+  },
+  "galleryCatFields": {
+    "message": "Blommor och fält"
+  },
+  "galleryCatCity": {
+    "message": "Stad"
+  },
+  "galleryCatLive": {
+    "message": "Rörliga"
+  },
+  "galleryCatSolid": {
+    "message": "Färger"
+  },
+  "galleryCatMine": {
+    "message": "Mina bilder"
+  },
+  "galleryDailyTitle": {
+    "message": "Ny varje dag"
+  },
+  "galleryDailyHint": {
+    "message": "Byts dagligen i stället för fast"
+  },
+  "galleryLiveBadge": {
+    "message": "Rörlig · drar lite mer batteri"
+  },
+  "galleryUploadImage": {
+    "message": "Använd min bild"
+  },
+  "galleryMyImage": {
+    "message": "Min uppladdade bild"
+  },
+  "galleryMyVideo": {
+    "message": "Min uppladdade video"
+  },
+  "galleryRestore": {
+    "message": "Återställ"
+  },
+  "galleryApplied": {
+    "message": "Används — förhandsvisning bakom"
+  },
+  "galleryRestored": {
+    "message": "Återställd till föregående bakgrund"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Hämtar fullständig bild…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — visar förhandsvisning; full bild hämtas online"
+  },
+  "galleryLoadingLive": {
+    "message": "Hämtar rörlig bakgrund…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — rörlig bakgrund hämtas online"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Den här gruppen har en egen bakgrund — ändringen gäller andra grupper"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Det här utrymmet har en egen bakgrund — ändringen gäller andra utrymmen"
+  },
+  "galleryFailedPhoto": {
+    "message": "Kunde inte hämta — visar förhandsvisning; klicka igen för att försöka"
+  },
+  "galleryLoadingVideo": {
+    "message": "Läser in video…"
   },
   "bgLoading": {
     "message": "Läser in rörlig bakgrund"
@@ -2590,10 +3085,10 @@
     "message": "Visa och växla installerade tillägg från sidopanelen."
   },
   "permNotificationsTitle": {
-    "message": "Påminnelser för uppgifter"
+    "message": "Påminnelser och timer"
   },
   "permNotificationsDesc": {
-    "message": "Visa skrivbordsaviseringar när en uppgift förfaller."
+    "message": "Visa skrivbordsaviseringar när en uppgift förfaller eller en timer går ut."
   },
   "permGroupWeb": {
     "message": "Läsning av webbsideinnehåll (av som standard)"

@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "ภาพท้องฟ้าเต็มไปด้วยดาว"
   },
+  "bgGlacier": {
+    "message": "ภาพทะเลสาบธารน้ำแข็ง"
+  },
+  "bgAutumnlake": {
+    "message": "ภาพทะเลสาบในฤดูใบไม้ร่วง"
+  },
+  "bgSakura": {
+    "message": "ภาพภูเขาไฟฟูจิและดอกซากุระ"
+  },
+  "bgDawnpeaks": {
+    "message": "ภาพยอดเขาตอนรุ่งสาง"
+  },
+  "bgSnowrange": {
+    "message": "ภาพภูเขาหิมะและถนน"
+  },
+  "bgCanoe": {
+    "message": "ภาพเรือแคนูสีแดงริมทะเลสาบ"
+  },
+  "bgRidge": {
+    "message": "ภาพภูเขาและทะเลสาบ"
+  },
+  "bgTurquoise": {
+    "message": "ภาพอ่าวสีฟ้าเทอร์ควอยซ์"
+  },
+  "bgShore": {
+    "message": "ภาพชายหาดทราย"
+  },
+  "bgCove": {
+    "message": "ภาพซุ้มหินริมชายฝั่ง"
+  },
+  "bgCalmsea": {
+    "message": "ภาพทะเลสงบ"
+  },
+  "bgDusksea": {
+    "message": "ภาพทะเลยามพลบค่ำ"
+  },
+  "bgCloudsea": {
+    "message": "ภาพทะเลหมอกเมฆ"
+  },
+  "bgPinksky": {
+    "message": "ภาพท้องฟ้าสีชมพู"
+  },
+  "bgStreaks": {
+    "message": "ภาพพระอาทิตย์ตกกับเมฆเป็นริ้ว"
+  },
+  "bgFujiclouds": {
+    "message": "ภาพเมฆสีชมพู"
+  },
+  "bgOverclouds": {
+    "message": "ภาพพลบค่ำเหนือหมู่เมฆ"
+  },
+  "bgMistforest": {
+    "message": "ภาพป่าสีเขียวในสายหมอก"
+  },
+  "bgSnowforest": {
+    "message": "ภาพป่าหิมะ"
+  },
+  "bgAutumnaerial": {
+    "message": "ภาพป่าฤดูใบไม้ร่วงจากมุมสูง"
+  },
+  "bgPinkdunes": {
+    "message": "ภาพเนินทรายสีชมพู"
+  },
+  "bgStarrydesert": {
+    "message": "ภาพทะเลทรายใต้แสงดาว"
+  },
+  "bgHills": {
+    "message": "ภาพเนินเขาสีเขียว"
+  },
+  "bgTeahills": {
+    "message": "ภาพไร่ชาบนเนินเขา"
+  },
+  "bgLavender": {
+    "message": "ภาพดอกลาเวนเดอร์"
+  },
+  "bgTulips": {
+    "message": "ภาพดอกทิวลิป"
+  },
+  "bgSkyline": {
+    "message": "ภาพเส้นขอบฟ้าเมือง"
+  },
+  "bgBluehour": {
+    "message": "ภาพเมืองยามค่ำ"
+  },
+  "bgHazecity": {
+    "message": "ภาพเมืองยามพระอาทิตย์ตก"
+  },
   "bgSunset": {
     "message": "ภาพพระอาทิตย์ตกบนภูเขา"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "เพิ่มเครื่องมือค้นหา"
   },
+  "searchSuggestions": {
+    "message": "คำแนะนำการค้นหา"
+  },
+  "searchSuggestToggle": {
+    "message": "คำแนะนำ"
+  },
+  "searchSuggestAskTitle": {
+    "message": "ต้องการดูคำแนะนำขณะพิมพ์ไหม เลือกเครื่องมือค้นหา"
+  },
+  "searchSuggestAskDesc": {
+    "message": "คำที่คุณพิมพ์จะถูกส่งไปยังเครื่องมือนั้น เบราว์เซอร์จะขออนุญาตเพียงครั้งเดียว"
+  },
+  "searchSuggestAskNo": {
+    "message": "ไม่ต้อง"
+  },
+  "searchSuggestWith": {
+    "message": "ค้นหา “$2” ด้วย $1"
+  },
+  "searchSuggestFrom": {
+    "message": "คำแนะนำจาก $1 กดไอคอนทางซ้ายเพื่อเปลี่ยน"
+  },
+  "searchSuggestOff": {
+    "message": "ปิดคำแนะนำ"
+  },
+  "searchSuggestYourSite": {
+    "message": "เว็บไซต์ของคุณ กด Enter เพื่อเปิด"
+  },
   "searchEngineUrl": {
     "message": "URL สำหรับค้นหา (ใช้ %s แทนคำค้นหา)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "เปิดในแท็บใหม่"
+  },
+  "addDialogTitle": {
+    "message": "เพิ่ม"
+  },
+  "addTabSite": {
+    "message": "เว็บไซต์"
+  },
+  "addTabWidget": {
+    "message": "วิดเจ็ต"
+  },
+  "widgetCalendar": {
+    "message": "ปฏิทิน"
+  },
+  "widgetCalendarDesc": {
+    "message": "ดูวันที่ คลิกเพื่อดูทั้งเดือน"
+  },
+  "widgetCountdown": {
+    "message": "นับถอยหลัง"
+  },
+  "widgetCountdownDesc": {
+    "message": "วันเกิด การสอบ กำหนดส่ง"
+  },
+  "widgetClock": {
+    "message": "นาฬิกาโลก"
+  },
+  "widgetClockDesc": {
+    "message": "สูงสุด 3 เมือง"
+  },
+  "widgetTimer": {
+    "message": "ตัวจับเวลา"
+  },
+  "widgetTimerDesc": {
+    "message": "โฟกัส 25 นาที หรือตั้งเอง"
+  },
+  "widgetAlreadyHave": {
+    "message": "สภาพอากาศและรายการสิ่งที่ต้องทำมีอยู่แล้ว:"
+  },
+  "widgetWeatherBtn": {
+    "message": "สภาพอากาศ"
+  },
+  "widgetTodoBtn": {
+    "message": "สิ่งที่ต้องทำ"
+  },
+  "widgetLimit": {
+    "message": "สูงสุด $1 วิดเจ็ต"
+  },
+  "widgetsHeading": {
+    "message": "วิดเจ็ตหน้าแรก"
+  },
+  "widgetOpenMonth": {
+    "message": "ดูทั้งเดือน"
+  },
+  "widgetPrevMonth": {
+    "message": "เดือนก่อนหน้า"
+  },
+  "widgetNextMonth": {
+    "message": "เดือนถัดไป"
+  },
+  "widgetToday": {
+    "message": "วันนี้"
+  },
+  "widgetYesterday": {
+    "message": "เมื่อวาน"
+  },
+  "widgetTomorrow": {
+    "message": "พรุ่งนี้"
+  },
+  "widgetAhead": {
+    "message": "เร็วกว่า $1"
+  },
+  "widgetBehind": {
+    "message": "ช้ากว่า $1"
+  },
+  "widgetSameTime": {
+    "message": "เวลาเดียวกัน"
+  },
+  "widgetHoursShort": {
+    "message": "$1 ชม."
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 ชม. $2 นาที"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 นาที"
+  },
+  "widgetDaysLeft_one": {
+    "message": "อีก $1 วัน"
+  },
+  "widgetDaysLeft_other": {
+    "message": "อีก $1 วัน"
+  },
+  "widgetDaysSince_one": {
+    "message": "ผ่านมา $1 วัน"
+  },
+  "widgetDaysSince_other": {
+    "message": "ผ่านมา $1 วัน"
+  },
+  "widgetInvalidDate": {
+    "message": "วันที่ไม่ถูกต้อง"
+  },
+  "widgetUnknownZone": {
+    "message": "ไม่รู้จักเขตเวลา"
+  },
+  "widgetTimerStart": {
+    "message": "เริ่ม"
+  },
+  "widgetTimerPause": {
+    "message": "หยุดชั่วคราว"
+  },
+  "widgetTimerResume": {
+    "message": "ทำต่อ"
+  },
+  "widgetTimerReset": {
+    "message": "รีเซ็ต"
+  },
+  "widgetTimerDone": {
+    "message": "หมดเวลา"
+  },
+  "widgetTimerMinutes": {
+    "message": "นาที (1–180)"
+  },
+  "widgetMenu": {
+    "message": "ตัวเลือกวิดเจ็ต"
+  },
+  "widgetEdit": {
+    "message": "แก้ไข…"
+  },
+  "widgetRemove": {
+    "message": "ลบออก"
+  },
+  "widgetRemoved": {
+    "message": "ลบ “$1” แล้ว"
+  },
+  "widgetTitleLabel": {
+    "message": "ชื่อ"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "เช่น วันเกิด กำหนดส่ง"
+  },
+  "widgetDateLabel": {
+    "message": "วันที่"
+  },
+  "widgetCitySearch": {
+    "message": "ค้นหาเมือง ประเทศ หรือเขตเวลา"
+  },
+  "widgetCityLabel": {
+    "message": "ชื่อที่แสดง"
+  },
+  "widgetCityEmpty": {
+    "message": "ยังไม่ได้เพิ่มเมือง"
+  },
+  "widgetCityLimit": {
+    "message": "สูงสุด $1 เมือง"
+  },
+  "widgetCityNoMatch": {
+    "message": "ไม่พบเมืองที่ตรงกัน"
+  },
+  "enlargeDial": {
+    "message": "ขยายใหญ่"
+  },
+  "restoreSize": {
+    "message": "คืนขนาดเดิม"
+  },
+  "wideDialLimit": {
+    "message": "ขยายได้สูงสุด $1 เว็บไซต์"
   },
   "openDialsInNewTab": {
     "message": "เปิดเว็บไซต์ในแท็บใหม่"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "หยุดทุกที่และลบ"
+  },
+  "phoneTitle": {
+    "message": "ดูเว็บไซต์ของฉันบนมือถือ"
+  },
+  "phoneHint": {
+    "message": "สแกนด้วยกล้องมือถือ ไม่ต้องลงแอป ไม่ต้องสมัครบัญชี"
+  },
+  "phoneStored": {
+    "message": "เมื่อเปิดใช้ รายการเว็บไซต์ของคุณจะถูกเก็บแบบเข้ารหัสไว้ที่ nexuscortex.dev เราจึงอ่านไม่ได้ ใครก็ตามที่มีรหัสนี้สามารถดูได้"
+  },
+  "phoneQrAlt": {
+    "message": "คิวอาร์โค้ดสำหรับเปิดเว็บไซต์บนมือถือ"
+  },
+  "phoneRuleReadOnly": {
+    "message": "ดูและเปิดได้อย่างเดียวบนมือถือ แก้ไขไม่ได้"
+  },
+  "phoneRulePrivate": {
+    "message": "ไม่รวมโน้ต รายการที่ต้องทำ และประวัติการเข้าชม"
+  },
+  "phoneRuleWarning": {
+    "message": "ใครที่มีรหัสนี้จะเห็นรายการเว็บไซต์ของคุณ โปรดอย่าส่งต่อ"
+  },
+  "phoneCopyLink": {
+    "message": "คัดลอกลิงก์"
+  },
+  "phoneLinkCopied": {
+    "message": "คัดลอกลิงก์แล้ว โปรดเก็บเป็นส่วนตัว"
+  },
+  "phoneRotate": {
+    "message": "เปลี่ยนรหัสใหม่ (รหัสเก่าใช้ไม่ได้)"
+  },
+  "phoneRotated": {
+    "message": "รหัสใหม่พร้อมแล้ว รหัสเก่าถูกยกเลิกแล้ว"
+  },
+  "phoneRotatedPending": {
+    "message": "รหัสใหม่พร้อมแล้ว แต่ยังลบรหัสเก่าไม่ได้ จะลองอีกครั้งเมื่อออนไลน์"
+  },
+  "phoneOffPending": {
+    "message": "ปิดแล้ว แต่ยังลบลิงก์เก่าจากเซิร์ฟเวอร์ไม่ได้ จะลองอีกครั้งเมื่อออนไลน์"
+  },
+  "phoneOff": {
+    "message": "ปิดและลบลิงก์แล้ว"
+  },
+  "phoneUnavailable": {
+    "message": "ฟีเจอร์ดูบนมือถือยังไม่เปิดใช้งาน"
+  },
+  "phoneOffline": {
+    "message": "ติดต่อเซิร์ฟเวอร์ไม่ได้ โปรดลองอีกครั้ง"
+  },
+  "phoneTooLong": {
+    "message": "รายการเว็บไซต์ใหญ่เกินไปสำหรับมือถือ"
+  },
+  "phoneRateLimited": {
+    "message": "ลองบ่อยเกินไป โปรดรอสักครู่"
+  },
+  "phoneFailed": {
+    "message": "อัปเดตไม่สำเร็จ โปรดลองอีกครั้ง"
+  },
+  "phoneLastUpdated": {
+    "message": "อัปเดตล่าสุด: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "อัปเดตล่าสุดไม่สำเร็จ จะลองใหม่อัตโนมัติ"
   },
   "confirmSyncStopAll": {
     "message": "หยุดการซิงค์ระหว่างเบราว์เซอร์ทุกที่ไหม รายการใน nexuscortex.dev จะถูกลบ และเบราว์เซอร์อื่นจะหยุดเมื่อเปิดแท็บใหม่ครั้งถัดไป ทุกเบราว์เซอร์ยังเก็บเว็บไซต์ของตัวเองไว้"
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "เพิ่ม $1 แล้ว"
+  },
+  "addedSitesTo": {
+    "message": "เพิ่ม $1 ไปยัง “$2” แล้ว"
   },
   "mostVisitedAlreadyHere": {
     "message": "เว็บไซต์ที่คุณเข้าบ่อยที่สุดมีอยู่แล้ว"
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "สิ่งที่ต้องทำ"
   },
+  "googleApps": {
+    "message": "แอป Google"
+  },
+  "showGoogleApps": {
+    "message": "แสดงปุ่มแอป Google"
+  },
+  "appsPickForHome": {
+    "message": "เลือกเพิ่มลงหน้าแรก"
+  },
+  "appsHideButton": {
+    "message": "ซ่อนปุ่มนี้"
+  },
+  "appsAdd": {
+    "message": "เพิ่มลงหน้าแรก"
+  },
+  "appsAddCount_one": {
+    "message": "เพิ่มลงหน้าแรก ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "เพิ่มลงหน้าแรก ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "เพิ่มแล้ว"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "ปฏิทิน"
+  },
+  "appDocs": {
+    "message": "เอกสาร"
+  },
+  "appSheets": {
+    "message": "ชีต"
+  },
+  "appMaps": {
+    "message": "แผนที่"
+  },
+  "appPhotos": {
+    "message": "รูปภาพ"
+  },
+  "appTranslate": {
+    "message": "แปลภาษา"
+  },
+  "firstDayTitle": {
+    "message": "ต้องการเพิ่มอะไรอีกไหม?"
+  },
+  "firstDayWeather": {
+    "message": "สภาพอากาศ"
+  },
+  "firstDayWeatherAsk": {
+    "message": "ดูสภาพอากาศเมืองไหน?"
+  },
+  "firstDayWeatherShow": {
+    "message": "แสดง"
+  },
+  "firstDayWeatherHint": {
+    "message": "เมืองที่คุณพิมพ์จะถูกส่งไปที่ nexuscortex.dev เพื่อดูสภาพอากาศ ไม่มีการอ่านตำแหน่งของคุณ"
+  },
+  "firstDayClose": {
+    "message": "ปิดและไม่ต้องถามอีก"
+  },
   "hideTodos": {
     "message": "ซ่อนสิ่งที่ต้องทำ"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "พื้นหลังเคลื่อนไหว: ดาวน์โหลดครั้งเดียว แล้วเล่นจากคอมพิวเตอร์เครื่องนี้ ใช้แบตเตอรี่มากขึ้นเล็กน้อย"
+  },
+  "galleryOpen": {
+    "message": "พื้นหลังทั้งหมด"
+  },
+  "galleryTitle": {
+    "message": "เปลี่ยนพื้นหลัง"
+  },
+  "galleryCatAll": {
+    "message": "ทั้งหมด"
+  },
+  "galleryCatMountains": {
+    "message": "ภูเขาและทะเลสาบ"
+  },
+  "galleryCatSea": {
+    "message": "ทะเล"
+  },
+  "galleryCatSky": {
+    "message": "ท้องฟ้า"
+  },
+  "galleryCatNature": {
+    "message": "ป่าและทะเลทราย"
+  },
+  "galleryCatFields": {
+    "message": "ดอกไม้และทุ่งกว้าง"
+  },
+  "galleryCatCity": {
+    "message": "เมือง"
+  },
+  "galleryCatLive": {
+    "message": "เคลื่อนไหว"
+  },
+  "galleryCatSolid": {
+    "message": "สี"
+  },
+  "galleryCatMine": {
+    "message": "รูปของฉัน"
+  },
+  "galleryDailyTitle": {
+    "message": "เปลี่ยนใหม่ทุกวัน"
+  },
+  "galleryDailyHint": {
+    "message": "เปลี่ยนทุกวันแทนการใช้ภาพเดิม"
+  },
+  "galleryLiveBadge": {
+    "message": "เคลื่อนไหว · ใช้แบตเพิ่มเล็กน้อย"
+  },
+  "galleryUploadImage": {
+    "message": "ใช้รูปของฉัน"
+  },
+  "galleryMyImage": {
+    "message": "รูปที่อัปโหลด"
+  },
+  "galleryMyVideo": {
+    "message": "วิดีโอที่อัปโหลด"
+  },
+  "galleryRestore": {
+    "message": "คืนค่า"
+  },
+  "galleryApplied": {
+    "message": "เปลี่ยนแล้ว — ดูตัวอย่างด้านหลัง"
+  },
+  "galleryRestored": {
+    "message": "คืนค่าเป็นพื้นหลังก่อนหน้าแล้ว"
+  },
+  "galleryLoadingPhoto": {
+    "message": "กำลังดาวน์โหลดภาพความละเอียดเต็ม…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "ออฟไลน์ — แสดงภาพตัวอย่างก่อน และจะโหลดภาพเต็มเมื่อเชื่อมต่อ"
+  },
+  "galleryLoadingLive": {
+    "message": "กำลังดาวน์โหลดพื้นหลังเคลื่อนไหว…"
+  },
+  "galleryOfflineLive": {
+    "message": "ออฟไลน์ — จะดาวน์โหลดพื้นหลังเคลื่อนไหวเมื่อเชื่อมต่อ"
+  },
+  "galleryOverriddenGroup": {
+    "message": "กลุ่มนี้มีพื้นหลังของตัวเอง — การเปลี่ยนที่นี่ใช้กับกลุ่มอื่น"
+  },
+  "galleryOverriddenSpace": {
+    "message": "พื้นที่นี้มีพื้นหลังของตัวเอง — การเปลี่ยนที่นี่ใช้กับพื้นที่อื่น"
+  },
+  "galleryFailedPhoto": {
+    "message": "ดาวน์โหลดไม่สำเร็จ — แสดงภาพตัวอย่าง คลิกอีกครั้งเพื่อลองใหม่"
+  },
+  "galleryLoadingVideo": {
+    "message": "กำลังโหลดวิดีโอ…"
   },
   "bgLoading": {
     "message": "กำลังโหลดพื้นหลังเคลื่อนไหว"
@@ -2590,10 +3085,10 @@
     "message": "ดูและเปิด/ปิดส่วนขยายที่ติดตั้งไว้จากลิ้นชัก"
   },
   "permNotificationsTitle": {
-    "message": "การแจ้งเตือนสิ่งที่ต้องทำ"
+    "message": "การแจ้งเตือนและตัวจับเวลา"
   },
   "permNotificationsDesc": {
-    "message": "แสดงการแจ้งเตือนบนเดสก์ท็อปเมื่อถึงกำหนดงาน"
+    "message": "แสดงการแจ้งเตือนบนเดสก์ท็อปเมื่อถึงกำหนดงานหรือเมื่อตัวจับเวลาหมดเวลา"
   },
   "permGroupWeb": {
     "message": "การอ่านเนื้อหาเว็บไซต์ (ปิดไว้เป็นค่าเริ่มต้น)"

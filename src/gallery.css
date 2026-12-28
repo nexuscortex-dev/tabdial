@@ -1,0 +1,353 @@
+/* Background gallery dialog (opened from Settings › Appearance). */
+#settings-dialog.gallery-aside {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gallery-open-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+
+.gallery-current-name {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+#gallery-dialog {
+  width: min(980px, calc(100vw - 32px));
+  height: min(672px, calc(100vh - 48px));
+  padding: 22px 26px 18px;
+  border-radius: 26px;
+  overflow: hidden;
+  font-family: var(--sys);
+}
+
+#gallery-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep the real page behind sharp so users can judge wallpaper, dim, and blur directly. */
+#gallery-dialog::backdrop {
+  background-color: rgb(10 16 28 / .24);
+  backdrop-filter: none;
+}
+
+#gallery-dialog[open]::backdrop {
+  background-color: rgb(10 16 28 / .24);
+  backdrop-filter: none;
+}
+
+.gallery-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.gallery-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px 14px;
+}
+
+.gallery-chip {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .15s, color .15s;
+}
+
+.gallery-chip:hover {
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--ink) 8%);
+  color: var(--ink);
+}
+
+.gallery-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.gallery-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: -5px;
+  padding: 5px 5px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 12px;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gallery-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / .22);
+}
+
+.gallery-cell:focus-visible,
+.gallery-cell:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery-cell.is-selected {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-check {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .28);
+}
+
+.gallery-check .i {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+.gallery-cell.is-selected .gallery-check {
+  display: grid;
+}
+
+.gallery-cell-daily {
+  background: #111827;
+  color: #fff;
+}
+
+.gallery-collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  opacity: .52;
+}
+
+.gallery-collage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-daily-text {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-inline: 8px;
+  text-align: center;
+  text-shadow: 0 1px 6px rgb(0 0 0 / .9);
+}
+
+.gallery-daily-text .i {
+  width: 22px;
+  height: 22px;
+}
+
+.gallery-daily-text strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.gallery-daily-text span {
+  font-size: 12.5px;
+  opacity: .92;
+}
+
+.gallery-badge {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 44px);
+  padding-block: 3px;
+  padding-inline: 7px 9px;
+  border-radius: 999px;
+  background: rgb(17 24 39 / .74);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gallery-badge .i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.gallery-badge-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-cell-default {
+  background-image: var(--aurora);
+}
+
+.gallery-cell-color {
+  background-image: conic-gradient(from 90deg, #f87171, #fbbf24, #34d399, #60a5fa, #a78bfa, #f472b6, #f87171);
+}
+
+.gallery-cell-color.is-selected {
+  background-image: none;
+}
+
+.gallery-cell-color input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gallery-pill-label {
+  position: relative;
+  align-self: end;
+  justify-self: start;
+  margin: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(17 24 39 / .62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-cell-upload {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  border: 1.5px dashed light-dark(#9aa3b0, #5a6578);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  box-shadow: none;
+}
+
+.gallery-cell-upload:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.gallery-cell-upload .i {
+  width: 20px;
+  height: 20px;
+}
+
+.gallery-upload-label {
+  font-size: 14px;
+  font-weight: 600;
+  padding-inline: 8px;
+  text-align: center;
+}
+
+.gallery-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block-start: 14px;
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.gallery-status {
+  margin: 0;
+  margin-inline-end: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.gallery-status strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.gallery-footer .btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-chip { transition: none; }
+}

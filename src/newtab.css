@@ -890,6 +890,7 @@ dialog input[type=text]:focus-visible, dialog input[type=url]:focus-visible, dia
 .tabs label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* the padding leaves room for focus rings, which the scrolling would clip */
 .section { display: grid; align-content: start; gap: 10px; min-height: 0; margin: -4px; padding: 4px; overflow: auto; overscroll-behavior: contain; }
+#settings-dialog .section { margin-inline-end: -14px; padding-inline-end: 14px; } /* the scrollbar in the drawer's own margin, off the switches */
 .section[hidden] { display: none; }
 .swatches + .range { margin-top: 10px; }
 .section .field select { width: auto; justify-self: start; }
@@ -1009,6 +1010,8 @@ body[data-dial-style="icon"][data-tone="light"][data-bg-kind="photo"] #grid .add
 #clock-format-field, #title-place-field { margin-inline-start: 28px; }
 #clock-format-field[hidden], #title-place-field[hidden] { display: none; }
 .weather-set { display: grid; gap: 8px; margin-inline-start: 28px; }
+.weather-ask { display: grid; gap: 8px; justify-items: start; }
+.weather-ask[hidden] { display: none; }
 .weather-set .row { flex-wrap: nowrap; align-items: stretch; gap: 8px; }
 .weather-set #place { flex: 1; min-width: 0; }
 .weather-set .btn { flex: none; }

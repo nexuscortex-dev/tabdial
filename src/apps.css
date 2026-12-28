@@ -1,0 +1,389 @@
+/* Google apps popover panel + one-time first-day setup bar (apps.js, firstday.js). */
+
+/* Active state & suppress tooltip while the popover is open. */
+.bar > #open-apps[aria-expanded="true"] {
+  opacity: 1;
+  background: light-dark(#fff, rgb(255 255 255 / .18));
+  color: light-dark(#111827, #eef1f4);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+#open-apps[aria-expanded="true"]::after {
+  display: none;
+}
+
+/* Narrow header: fold Google apps button into the More popover like switcher/Sort/Select. */
+@media (max-width: 900px) {
+  #open-apps { display: none !important; }
+}
+
+.apps-panel {
+  position: fixed;
+  inset: auto;
+  width: min(336px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  margin: 0;
+  padding: 16px 14px 12px;
+  border: 0;
+  border-radius: 22px;
+  background: light-dark(rgb(255 255 255 / .93), rgb(22 26 34 / .93));
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: var(--shadow-hover);
+  color: var(--ink);
+  font-family: var(--sys);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .15s ease-out, transform .15s ease-out, display .15s allow-discrete, overlay .15s allow-discrete;
+}
+.apps-panel:popover-open {
+  display: block;
+  opacity: 1;
+  transform: none;
+  @starting-style { opacity: 0; transform: translateY(-6px); }
+}
+
+.apps-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 8px;
+}
+.apps-head h2 {
+  margin: 0;
+  margin-inline-end: auto;
+  font-size: 15px;
+  font-weight: 650;
+}
+.apps-pick-btn,
+.apps-hide-btn {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.apps-pick-btn { color: var(--accent); }
+.apps-pick-btn:hover { text-decoration: underline; text-underline-offset: 2px; }
+.apps-hide-btn {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.apps-hide-btn:hover { color: var(--ink); }
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.app-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  padding: 11px 4px 9px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .12s ease-out;
+}
+.app-item:hover:not(:disabled) {
+  background: light-dark(#eef2f9, rgb(255 255 255 / .08));
+}
+.app-item[aria-checked="true"] {
+  background: light-dark(#eaf1fe, color-mix(in srgb, var(--accent) 20%, transparent));
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.app-item.is-added {
+  opacity: .56;
+  cursor: default;
+}
+
+.apps-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+}
+.apps-ico img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+.apps-ico[data-bg="light"] {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(17 24 39 / .06);
+}
+.apps-ico[data-bg="light"] img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.apps-ico[data-bg="youtube"] {
+  background: #ff0000;
+}
+.apps-ico[data-bg="youtube"] img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.app-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-check {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid light-dark(#cbd5e1, #4b5563);
+  background: var(--surface);
+  color: #fff;
+}
+.app-check .i {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+  opacity: 0;
+}
+.app-item[aria-checked="true"] .app-check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.app-item[aria-checked="true"] .app-check .i {
+  opacity: 1;
+}
+.app-item.is-added .app-check {
+  display: none;
+}
+.app-added-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-top: -4px;
+}
+
+.apps-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 6px 0;
+  border-top: 1px solid var(--rule);
+}
+.apps-foot .btn {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+.apps-foot .btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* ---------- first-day bar ---------- */
+:root:has(body[data-home-view="classic"]:not(.zen, .selecting) #first-day:not([hidden])):not(:has(#live-tabs-bar:not([hidden]))) { --foot: 72px; }
+body[data-home-view="classic"]:has(#first-day:not([hidden])) main { padding-bottom: 104px; } /* the last row scrolls clear of it */
+
+.first-day {
+  position: fixed;
+  inset: auto 0 24px;
+  z-index: 9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  margin-inline: auto;
+  padding-block: 9px;
+  padding-inline: 22px 9px;
+  border-radius: 30px; /* pill on one row, clean capsule when wrapped */
+  background: light-dark(rgb(255 255 255 / .93), rgb(22 26 34 / .93));
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: var(--shadow-hover);
+  color: var(--ink);
+  font-family: var(--sys);
+}
+.first-day[hidden],
+body:is([data-home-view="workspace"], .zen, .selecting, :has(#live-tabs-bar:not([hidden]))) :is(.first-day, .first-day-place) { display: none; } /* the dock's, the selection bar's and the open-tabs bar's place */
+
+.fd-title {
+  margin: 0;
+  margin-inline-end: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.fd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.fd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .12s, background-color .12s, color .12s;
+}
+.fd-pill:hover {
+  background: var(--surface-2);
+}
+.fd-pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: light-dark(#eaf1fe, color-mix(in srgb, var(--accent) 22%, var(--surface)));
+  color: light-dark(#1d4ed8, #b3d0ff);
+}
+.fd-pill .i {
+  width: 16px;
+  height: 16px;
+}
+.fd-close {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  margin-inline-start: 2px;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+.fd-close:hover {
+  color: var(--ink);
+  background: rgb(127 127 127 / .12);
+}
+.fd-close .i {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .first-day {
+    bottom: 16px;
+    padding-inline: 14px 8px;
+  }
+  .fd-pill {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+/* City lookup popover above the first-day bar */
+.first-day-place {
+  position: fixed;
+  z-index: 10;
+  width: min(356px, calc(100vw - 24px));
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  background: light-dark(rgb(255 255 255 / .97), rgb(22 26 34 / .97));
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: var(--shadow-hover);
+  color: var(--ink);
+  font-family: var(--sys);
+}
+.first-day-place[hidden] { display: none; }
+
+.fd-place-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.fd-place-row {
+  display: flex;
+  gap: 8px;
+}
+.fd-place-row input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: 0;
+}
+.fd-place-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.fd-place-go {
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fd-places {
+  margin-top: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.fd-place-status {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+}
+.fd-place-hint {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+body.zen #apps-panel,
+body.zen #first-day,
+body.zen #first-day-place {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps-panel,
+  .apps-panel:popover-open {
+    transform: none;
+    transition-duration: .01s;
+  }
+}

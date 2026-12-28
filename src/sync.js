@@ -27,6 +27,8 @@ import { validPlace } from './weather.js';
 import { liveId } from './live.js';
 import { MAX_CUSTOM_CSS, isMeshBackground, presetById, sanitizeCustomCss, validGroupLooks } from './look.js';
 import { validWorkspaces } from './workspaces.js';
+import { validWidgets } from './widgets.js';
+import { validWideDials } from './widedials.js';
 import { addMissing, dialsOf, fillImages, LOCAL_CHANGED, locked, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
@@ -412,6 +414,9 @@ const LOOK = {
   weatherOn: (v) => typeof v === 'boolean', // the weather under the date (weather.js)
   weatherAt: validPlace, // its place: { name, where, lat, lon }
   tempUnit: (v) => ['c', 'f'].includes(v),
+  googleApps: (v) => typeof v === 'boolean', // the Google apps header button (apps.js)
+  widgets: validWidgets, // home page widgets, up to 3 (widgets.js)
+  wideDials: validWideDials, // enlarged dial ids, up to 24 (widedials.js)
 };
 // Those of these settings that `settings` has, each only as Tabdial writes it: whoever can write to the user's sync
 // could put anything there, and a background could then name a picture on a server of theirs.
@@ -422,48 +427,346 @@ export const lookOf = (settings) => Object.fromEntries(Object.keys(LOOK).filter(
 const canon = (v) => (Array.isArray(v) ? v.map(canon)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
 const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
-const readLook = async () => [(await chrome.storage.sync.get('look')).look, (await chrome.storage.local.get('lookSeen')).lookSeen];
+const readLook = async () => {
+  const [{ look }, { lookSeen, lookEdits, lookCarried, syncSeen }] = await Promise.all([
+    chrome.storage.sync.get('look'),
+    chrome.storage.local.get(['lookSeen', 'lookEdits', 'lookCarried', 'syncSeen']),
+  ]);
+  const siteLook = syncSeen?.space ? syncSeen.look : null;
+  return { look, seen: mergeSiteLook(lookSeen, siteLook), stored: { lookEdits, lookSeen, lookCarried, syncSeen }, prior: siteLook || lookCarried };
+};
 
 // Take into the settings what the synced look (`theirs`) changed since this computer last saw it, and return the
 // record of this meeting. The first time (no `seen`), a computer whose look is still as installed takes all of it; one
 // the user has set up keeps its own, and from then on gives and takes what changes.
-function takeLook(state, theirs, seen) {
-  if (!seen && !same(lookOf(state.settings), lookOf(NEW_LOOK))) return { theirs, mine: lookOf(state.settings) };
-  const uploaded = state.settings.background?.startsWith('data:');
-  const changed = Object.fromEntries(Object.entries(theirs)
-    .filter(([name, v]) => !same(v, seen?.theirs[name]) && !(name === 'background' && uploaded))
-    .map(([name, v]) => [name, name === 'customCss' ? sanitizeCustomCss(v) : v]));
-  Object.assign(state.settings, changed);
-  return { theirs, mine: { ...seen?.mine, ...changed } };
-}
-
+// `STAMPED` lists settings 1.3.0 doesn't know; every later added setting goes in this list too. Each is a
+// last-writer-wins register carrying a time in `setAt: { <name>: ms }` alongside the look (1.3.0 drops both together).
+// `extra` holds keys this version does not know or finds invalid (capped at MAX_EXTRA_BYTES); they are preserved in
+// `seen` and re-emitted on write, never applied to `state.settings`.
+// `lookKeys` tracks `Object.keys(LOOK).length` on `syncSeen` so an upgraded browser re-reads once with version 0.
+const STAMPED = ['widgets', 'wideDials', 'googleApps'];
+const STAMPED_SET = new Set(STAMPED);
+const LOOK_KEY_COUNT = Object.keys(LOOK).length;
+const MAX_EXTRA_BYTES = 2000;
 const LOOK_ITEM_BYTES = 7000;
 const jsonBytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
+const isPlainObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const droppedSet = (seen) => new Set(Array.isArray(seen?.dropped) ? seen.dropped.filter((k) => typeof k === 'string' && Object.hasOwn(LOOK, k)) : []);
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
-function browserLook(look) {
-  const out = { ...look };
-  const size = () => jsonBytes(out);
-  if (size() <= LOOK_ITEM_BYTES) return out;
+// A time is kept for a stamped name, and for a name this version doesn't know (a later version's, held in `extra`):
+// written back without it, that version would take an older value for the newer one.
+const timed = (name) => STAMPED_SET.has(name) || (!Object.hasOwn(LOOK, name) && !UNSAFE_KEYS.has(name));
+const readTimes = (raw) => (isPlainObj(raw)
+  ? Object.fromEntries(Object.entries(raw).filter(([name, v]) => timed(name) && typeof v === 'number' && Number.isFinite(v) && v > 0)) : {});
+// The times stored with a look, of what is in it.
+const readSetAt = (look) => (isPlainObj(look) ? buildSetAt(look, look.setAt) : {});
+const buildSetAt = (look, times) => Object.fromEntries(Object.entries(readTimes(times)).filter(([name]) => Object.hasOwn(look, name)));
+
+const withSetAt = (lookObj, times) => {
+  const clean = { ...lookObj };
+  delete clean.setAt;
+  const setAt = buildSetAt(clean, times);
+  return Object.keys(setAt).length ? { ...clean, setAt } : clean;
+};
+
+const nextStamp = (myAt, theirsAt) => Math.max(Date.now(), (myAt || 0) + 1, (theirsAt || 0) + 1);
+const editStamp = (edit, value, myAt, remoteAt) => (
+  edit && same(edit.v, value)
+    ? Math.max(edit.at, (myAt || 0) + 1, (remoteAt || 0) + 1)
+    : nextStamp(myAt, remoteAt)
+);
+
+function readLookEdits(raw) {
+  if (!isPlainObj(raw)) return {};
+  const out = {};
+  for (const name of STAMPED) {
+    const e = raw[name];
+    if (isPlainObj(e) && typeof e.at === 'number' && Number.isFinite(e.at) && e.at > 0 && Object.hasOwn(e, 'v') && LOOK[name](e.v)) {
+      out[name] = { at: e.at, v: e.v };
+    }
+  }
+  return out;
+}
+
+// When this computer's values of the settings with a time were set, for a meeting or a write: from the changes not sent
+// yet, which every save keeps, else from its records of the look (stored: lookSeen, lookCarried, syncSeen). What a place
+// hasn't yet, such as a code entered again, is as old as that, not new.
+function knownEdits(state, { lookEdits, lookSeen, lookCarried, syncSeen }) {
+  const local = lookOf(state?.settings);
+  const out = readLookEdits(lookEdits);
+  for (const name of STAMPED) {
+    if (!Object.hasOwn(local, name) || (out[name] && same(out[name].v, local[name]))) continue;
+    const at = Math.max(0, ...[lookSeen, lookCarried, syncSeen?.look].map((r) => (same(r?.mine?.[name], local[name]) && readTimes(r.at)[name]) || 0));
+    if (at) out[name] = { at, v: local[name] };
+  }
+  return out;
+}
+const EDIT_RECORDS = ['lookEdits', 'lookSeen', 'lookCarried', 'syncSeen'];
+
+// Track unsent local changes to STAMPED settings alongside the state (store.js writeHeld).
+// `last`: the record up to this write. What it has is no change made now, it only meets another record (`seen`): it
+// keeps its time.
+// Returns the new `lookEdits` object only when it differs from `prevEdits`, else null.
+export function nextLookEdits(state, seen, prevEdits, last = seen) {
+  const prev = readLookEdits(prevEdits);
+  const local = lookOf(state?.settings);
+  const myAt = readTimes(seen?.at);
+  const theirsAt = readTimes(seen?.theirsAt);
+  const next = {};
+  for (const name of STAMPED) {
+    if (!Object.hasOwn(local, name)) continue;
+    if (same(local[name], seen?.mine?.[name])) continue;
+    const at = same(last?.mine?.[name], local[name]) && readTimes(last.at)[name];
+    if (prev[name] && same(prev[name].v, local[name])) next[name] = prev[name];
+    else next[name] = { at: at || nextStamp(myAt[name], theirsAt[name]), v: structuredClone(local[name]) };
+  }
+  return same(next, prev) ? null : next;
+}
+
+// The newer stamped values and times of the record with the site, taken into the one with the browser's look.
+function mergeSiteLook(lookSeen, siteLook) {
+  if (!siteLook?.at || !lookSeen) return lookSeen;
+  const siteAt = readTimes(siteLook.at);
+  const prevAt = readTimes(lookSeen.at);
+  const nextAt = { ...prevAt };
+  const nextMine = { ...lookSeen.mine };
+  let changed = false;
+  for (const name of STAMPED) {
+    if (siteAt[name] > (prevAt[name] || 0) && Object.hasOwn(siteLook.mine || {}, name)) {
+      nextAt[name] = siteAt[name];
+      nextMine[name] = siteLook.mine[name];
+      changed = true;
+    }
+  }
+  return changed ? { ...lookSeen, mine: nextMine, at: nextAt } : lookSeen;
+}
+
+// What to store when a sync code is left, for this computer or, while it was off, by another: the times go into
+// `lookSeen`, and the whole record waits in `lookCarried`, the last state this computer shared, for a first meeting with
+// the browser's look or with a new code. Once it has met the browser's look, that is the last one (`metBrowser`): only
+// `from` stays, so the same record of the site, which may lie about for a while, isn't carried a second time.
+export function carriedLook({ lookSeen, lookCarried, syncSeen }) {
+  if (!syncSeen?.space) return {};
+  const from = carriedFrom(syncSeen);
+  if (wasLeft({ syncSeen, lookCarried })) return {};
+  const { look } = syncSeen;
+  if (!isPlainObj(look)) return lookCarried ? { lookCarried: { from } } : {};
+  const last = { from, theirs: look.theirs, mine: look.mine, at: look.at, theirsAt: look.theirsAt };
+  return lookSeen ? { lookSeen: mergeSiteLook(lookSeen, look), lookCarried: last } : { lookCarried: mergeSiteLook(last, lookCarried) };
+}
+// The record of a code that was left. One entered again finds it still there, older than what came after it.
+const carriedFrom = ({ space, version }) => `${space}|${version}`;
+export const wasLeft = ({ syncSeen, lookCarried }) => Boolean(syncSeen?.space) && lookCarried?.from === carriedFrom(syncSeen);
+export const metBrowser = (lookCarried) => (lookCarried?.theirs ? { lookCarried: { from: lookCarried.from } } : {});
+
+const carrySiteLook = async () => {
+  const carried = carriedLook(await chrome.storage.local.get(['lookSeen', 'lookCarried', 'syncSeen']));
+  if (Object.keys(carried).length) await chrome.storage.local.set(carried);
+};
+
+// A first meeting with the look under a new code, by a computer that has shared its look with the same computers before
+// (`browser`, the record with the browser's look, and `last`, the one with the code before): the last state they shared.
+function sharedBefore(browser, last) {
+  if (!last) return browser || undefined;
+  const untimed = (values) => Object.fromEntries(Object.entries(values || {}).filter(([name]) => !STAMPED_SET.has(name)));
+  const timedPart = browser || stampedPart(last);
+  return { theirs: { ...timedPart.theirs, ...untimed(last.theirs) }, mine: { ...timedPart.mine, ...untimed(last.mine) }, at: timedPart.at, theirsAt: timedPart.theirsAt };
+}
+
+// The changes not sent yet, in the records of what this computer shared, with their times. Returns what to store.
+function keptEdits(state, { lookSeen, lookCarried }, edits) {
+  const local = lookOf(state.settings);
+  const mine = Object.entries(readLookEdits(edits)).filter(([name, e]) => same(e.v, local[name]));
+  if (!mine.length) return {};
+  const look = { mine: Object.fromEntries(mine.map(([name, e]) => [name, e.v])), at: Object.fromEntries(mine.map(([name, e]) => [name, e.at])) };
+  if (lookSeen) return { lookSeen: mergeSiteLook(lookSeen, look) };
+  return { lookCarried: mergeSiteLook(lookCarried || { theirs: {}, mine: {}, at: {}, theirsAt: {} }, look) };
+}
+
+// Of a record of the look, the settings with a time: what this computer had of them, and since when.
+const stampedPart = (record) => {
+  const mine = Object.fromEntries(Object.entries(record?.mine || {}).filter(([name]) => STAMPED_SET.has(name)));
+  return { theirs: {}, mine, at: buildSetAt(mine, record?.at), theirsAt: {} };
+};
+
+export function extraLook(raw) {
+  if (!isPlainObj(raw)) return {};
+  const out = {};
+  for (const [name, v] of Object.entries(raw)) {
+    if (UNSAFE_KEYS.has(name) || name === 'setAt') continue;
+    if (Object.hasOwn(LOOK, name) && LOOK[name](v)) continue;
+    if (v === undefined || typeof v === 'function' || typeof v === 'symbol') continue;
+    try {
+      const candidate = { ...out, [name]: v };
+      if (jsonBytes(candidate) <= MAX_EXTRA_BYTES) out[name] = v;
+    } catch {}
+  }
+  return out;
+}
+
+export function hasResendLook(seen, state, rawLook = null) {
+  if (!seen?.at) return false;
+  const local = lookOf(state?.settings);
+  const myAt = readTimes(seen.at);
+  const remoteTimes = rawLook ? readSetAt(rawLook) : readTimes(seen.theirsAt);
+  const extra = rawLook ? extraLook(rawLook) : (seen.extra || {});
+  return STAMPED.some((name) => Object.hasOwn(local, name)
+    && same(local[name], seen.mine?.[name])
+    && (myAt[name] || 0) > 0
+    && (remoteTimes[name] || 0) < myAt[name]
+    && !Object.hasOwn(extra, name));
+}
+
+// Take in a look from the browser's sync or the site, against `seen`, the record of the last meeting there. At a first
+// meeting what the user has set up stays. But a computer that shared its look with the same computers another way
+// (`prior`, the record of that) has met them before: of a setting with a time the newer wins, as at any later meeting.
+function takeLook(state, look, seen, edits, prior = null) {
+  const theirs = lookOf(look);
+  const theirsAt = readSetAt(look);
+  const prevTheirsAt = readTimes(seen?.theirsAt);
+  const extra = extraLook(look);
+  const extraPart = Object.keys(extra).length ? { extra } : {};
+  const shared = seen ? null : stampedPart(prior);
+  if (!seen && !same(lookOf(state.settings), lookOf(NEW_LOOK))) {
+    const withTime = prior ? STAMPED : [];
+    const pick = (from) => Object.fromEntries(withTime.filter((name) => Object.hasOwn(from, name)).map((name) => [name, from[name]]));
+    const met = takeLook(state, withSetAt(pick(theirs), theirsAt), shared, edits);
+    const own = Object.fromEntries(Object.entries(lookOf(state.settings)).filter(([name]) => !withTime.includes(name)));
+    return { theirs: { ...theirs, ...met.theirs }, mine: { ...own, ...met.mine }, at: met.at, theirsAt: { ...theirsAt, ...met.theirsAt },
+      ...(met.held && { held: met.held }), ...extraPart };
+  }
+  seen ??= shared;
+  const uploaded = state.settings.background?.startsWith('data:');
+  const local = lookOf(state.settings);
+  const parsedEdits = readLookEdits(edits);
+  const myAt = readTimes(seen?.at);
+  const isUnsent = (name) => Object.hasOwn(local, name) && !same(local[name], seen?.mine?.[name]);
+  const heldAt = (name) => { // one kept at a first meeting has its time in another record (keptEdits)
+    const e = parsedEdits[name];
+    const at = e && same(e.v, local[name]) ? e.at : 0;
+    return isUnsent(name) ? at : Math.max(at, myAt[name] || 0);
+  };
+  const nextTheirs = { ...theirs };
+  const nextTheirsAt = { ...theirsAt };
+  const changed = {};
+  const kept = {}; // what is really there, of what an unsent change of ours is newer than (takeHeld)
+  for (const [name, v] of Object.entries(theirs)) {
+    if (name === 'background' && uploaded) continue;
+    const differsFromTheirs = !same(v, seen?.theirs?.[name]);
+    if (STAMPED_SET.has(name)) {
+      const t = theirsAt[name] || 0;
+      const unsent = isUnsent(name);
+      const held = heldAt(name);
+      const newerThere = t > (prevTheirsAt[name] || 0);
+      if (differsFromTheirs || (newerThere && t > held)) {
+        if (t < held) {
+          // Kept our newer unsent edit over a remote value newer than our last synced value: leave
+          // theirs/theirsAt as last seen so reverting the edit before sending still adopts it.
+          if (unsent && t > (myAt[name] || 0)) {
+            kept[name] = { v, at: t };
+            if (Object.hasOwn(seen?.theirs || {}, name)) nextTheirs[name] = seen.theirs[name];
+            else delete nextTheirs[name];
+            if (prevTheirsAt[name]) nextTheirsAt[name] = prevTheirsAt[name];
+            else delete nextTheirsAt[name];
+          }
+          if (!unsent) myAt[name] = held; // and goes there (lookResends)
+          continue; // ours is newer
+        }
+        changed[name] = v;
+        if (t) myAt[name] = t;
+        else delete myAt[name];
+      } else if (same(v, state.settings[name]) && t > (myAt[name] || 0)) {
+        myAt[name] = t;
+      }
+    } else if (differsFromTheirs) {
+      changed[name] = name === 'customCss' ? sanitizeCustomCss(v) : v;
+    }
+  }
+  Object.assign(state.settings, changed);
+  const dropped = droppedSet(seen);
+  for (const name of Object.keys(changed)) dropped.delete(name);
+  for (const name of Object.keys(theirs)) dropped.delete(name);
+  return {
+    theirs: nextTheirs,
+    mine: { ...seen?.mine, ...changed },
+    at: myAt,
+    theirsAt: nextTheirsAt,
+    ...(dropped.size && { dropped: [...dropped].sort() }),
+    ...(Object.keys(kept).length && { held: kept }),
+    ...extraPart,
+  };
+}
+
+// The user took back an unsent change that was newer than what another computer had set: that setting is theirs now.
+// The browser's sync can be read again for it; the site only answers with what is new, so its value was kept (`held`).
+// Returns the record to store with the changed state, or null.
+function takeHeld(state, seen) {
+  const local = lookOf(state.settings);
+  const back = Object.entries(seen?.held || {}).filter(([name, { v, at }]) => STAMPED_SET.has(name) && LOOK[name](v)
+    && same(local[name], seen.mine?.[name]) && at > (readTimes(seen.at)[name] || 0));
+  if (!back.length) return null;
+  const values = Object.fromEntries(back.map(([name, { v }]) => [name, v]));
+  const times = Object.fromEntries(back.map(([name, { at }]) => [name, at]));
+  Object.assign(state.settings, structuredClone(values));
+  const { held, ...rest } = seen;
+  const left = Object.fromEntries(Object.entries(held).filter(([name]) => !Object.hasOwn(values, name)));
+  return { ...rest, theirs: { ...seen.theirs, ...values }, mine: { ...seen.mine, ...values }, at: { ...seen.at, ...times }, theirsAt: { ...seen.theirsAt, ...times },
+    ...(Object.keys(left).length && { held: left }) };
+}
+
+function browserLook(look, extraKeys = [], times = {}) {
+  let out = { ...look };
+  delete out.setAt;
+  const full = () => withSetAt(out, times);
+  const size = () => jsonBytes(full());
+  if (size() <= LOOK_ITEM_BYTES) return full();
+  const extraLargest = extraKeys.filter((k) => Object.hasOwn(out, k)).sort((a, b) => jsonBytes(out[b]) - jsonBytes(out[a]) || a.localeCompare(b));
+  for (const key of extraLargest) {
+    if (size() <= LOOK_ITEM_BYTES) break;
+    delete out[key];
+  }
+  if (size() <= LOOK_ITEM_BYTES) return full();
   delete out.customCss;
   const largestFirst = Object.keys(out).sort((a, b) => jsonBytes(out[b]) - jsonBytes(out[a]) || a.localeCompare(b));
   for (const key of largestFirst) {
     if (size() <= LOOK_ITEM_BYTES) break;
     delete out[key];
   }
-  return out;
+  return full();
 }
 
 // What this computer changed in the look since that meeting.
-const lookChanges = (state, seen) => Object.fromEntries(Object.entries(lookOf(state.settings)).filter(([name, v]) => !same(v, seen?.mine[name])));
+const lookChanges = (state, seen) => Object.fromEntries(Object.entries(lookOf(state.settings)).filter(([name, v]) => !same(v, seen?.mine?.[name])));
+// Stamped names unchanged locally whose time here is newer than the time stored remotely (missing or older there).
+function lookResends(state, seen, remoteTimes, remoteExtra) {
+  const out = {};
+  const local = lookOf(state.settings);
+  const myAt = readTimes(seen?.at);
+  for (const name of STAMPED) {
+    if (!Object.hasOwn(local, name)) continue;
+    if (!same(local[name], seen?.mine?.[name])) continue;
+    if (!(myAt[name] > 0)) continue;
+    if ((remoteTimes[name] || 0) >= myAt[name]) continue;
+    if (Object.hasOwn(remoteExtra, name)) continue;
+    out[name] = local[name];
+  }
+  return out;
+}
 
 // Take what changed in the look the browser's sync holds. Returns null if nothing did, else the `lookSeen` record the
 // caller must store in the same write as the changed state, as with pull(). With a sync code the look comes with the
 // list: pullSite().
 export async function pullLook(state) {
   if (!syncOn(state) || await syncCode()) return null;
-  const [look, seen] = await readLook();
-  const theirs = lookOf(look);
-  return look && !same(theirs, seen?.theirs) ? takeLook(state, theirs, seen) : null;
+  const { look, seen, stored, prior } = await readLook();
+  if (!look) return null;
+  const changed = !same(lookOf(look), seen?.theirs)
+    || !same(extraLook(look), seen?.extra || {})
+    || !same(readSetAt(look), readTimes(seen?.theirsAt));
+  if (!changed) return null;
+  const next = takeLook(state, look, seen, knownEdits(state, stored), prior);
+  return same(next, seen) ? null : next;
 }
 
 // Send what this computer changed in the look. Not with every save: a slider saves many times a second, so the page
@@ -475,15 +778,104 @@ export async function pushLook(state) {
   if (!syncOn(state)) return null;
   const code = await syncCode();
   if (code) return await siteAllowed() ? pushSite(state, code, true) : null;
-  const [look, seen] = await readLook();
+  const { look, seen, stored } = await readLook();
   if (look && !seen) return null; // as rule 2: pullLook first
-  const changed = lookChanges(state, seen);
-  if (!Object.keys(changed).length) return null;
   const before = lookOf(look);
-  const writing = browserLook(lookOf({ ...look, ...changed }));
-  const sent = Object.fromEntries(Object.entries(changed).filter(([name, v]) => Object.hasOwn(writing, name) && same(writing[name], v)));
-  if (!same(writing, before)) await chrome.storage.sync.set({ look: writing });
-  await chrome.storage.local.set({ lookSeen: { theirs: lookOf({ ...seen?.theirs, ...sent }), mine: { ...seen?.mine, ...sent } } });
+  const beforeExtra = extraLook(look);
+  const beforeTimes = readSetAt(look);
+  const rawBefore = withSetAt({ ...beforeExtra, ...before }, beforeTimes);
+  const myAt = readTimes(seen?.at);
+  const theirsAt = readTimes(seen?.theirsAt);
+  const local = lookOf(state.settings);
+  const parsedEdits = knownEdits(state, stored);
+  const changed = lookChanges(state, seen);
+  // What another computer set later, and this one hasn't taken in yet, is not written over: pullLook takes it.
+  for (const name of Object.keys(changed)) {
+    const edit = parsedEdits[name];
+    if (edit && same(edit.v, local[name]) && beforeTimes[name] > Math.max(edit.at, theirsAt[name] || 0)) delete changed[name];
+  }
+  const changeTimes = { ...beforeTimes };
+  for (const name of Object.keys(changed)) {
+    if (STAMPED_SET.has(name)) {
+      changeTimes[name] = editStamp(parsedEdits[name], local[name], myAt[name], Math.max(theirsAt[name] || 0, beforeTimes[name] || 0));
+    }
+  }
+  const resends = lookResends(state, seen, beforeTimes, beforeExtra);
+  const droppedPrev = droppedSet(seen);
+
+  // Step 1: user's changes must never push other settings out when the change itself cannot fit.
+  const remaining = { ...changed };
+  const extraKeys = Object.keys(beforeExtra);
+  let writing = rawBefore;
+  if (Object.keys(remaining).length) {
+    for (;;) {
+      const merged = { ...beforeExtra, ...lookOf({ ...before, ...remaining }) };
+      const attempt = browserLook(merged, extraKeys, changeTimes);
+      const evictedChanges = Object.keys(remaining).filter((k) => !Object.hasOwn(attempt, k));
+      if (!evictedChanges.length) {
+        writing = attempt;
+        break;
+      }
+      for (const k of evictedChanges) delete remaining[k];
+      if (!Object.keys(remaining).length) {
+        writing = rawBefore;
+        break;
+      }
+    }
+  }
+
+  // Step 2: add resends (missing OR older timestamp remotely) and previously dropped keys ONLY if everything still fits with nothing removed.
+  const candidateTimes = { ...changeTimes };
+  const restoreKeys = [...new Set([...Object.keys(resends), ...droppedPrev])].sort();
+  for (const name of restoreKeys) {
+    if (Object.hasOwn(remaining, name)) continue;
+    const isResend = Object.hasOwn(resends, name);
+    if (Object.hasOwn(writing, name) && !isResend) continue;
+    if (!Object.hasOwn(local, name) || !same(local[name], seen?.mine?.[name])) continue;
+    if (STAMPED_SET.has(name) && Object.hasOwn(beforeExtra, name)) continue;
+    const trialTimes = { ...candidateTimes };
+    if (STAMPED_SET.has(name)) {
+      if (myAt[name] > 0) trialTimes[name] = myAt[name];
+      else if (beforeTimes[name] > 0) trialTimes[name] = beforeTimes[name];
+      else continue;
+    }
+    const trialBase = { ...writing };
+    delete trialBase.setAt;
+    trialBase[name] = local[name];
+    const trial = withSetAt(trialBase, trialTimes);
+    if (jsonBytes(trial) <= LOOK_ITEM_BYTES) {
+      writing = trial;
+      if (STAMPED_SET.has(name) && trialTimes[name]) candidateTimes[name] = trialTimes[name];
+    }
+  }
+
+  const writtenValid = lookOf(writing);
+  const writtenExtra = extraLook(writing);
+  const writtenTimes = readSetAt(writing);
+  const sent = Object.fromEntries(Object.entries(remaining).filter(([name, v]) => Object.hasOwn(writtenValid, name) && same(writtenValid[name], v)));
+  const restored = Object.fromEntries(restoreKeys.filter((name) => Object.hasOwn(writtenValid, name) && !Object.hasOwn(sent, name)).map((name) => [name, writtenValid[name]]));
+  const applied = { ...sent, ...restored };
+  const syncChanged = !same(writing, rawBefore);
+  const nextAt = { ...myAt };
+  for (const name of Object.keys(sent)) {
+    if (STAMPED_SET.has(name) && writtenTimes[name]) nextAt[name] = writtenTimes[name];
+  }
+  const nextDropped = new Set(droppedPrev);
+  for (const name of Object.keys(writtenValid)) nextDropped.delete(name);
+  for (const name of Object.keys(before)) {
+    if (!Object.hasOwn(writtenValid, name)) nextDropped.add(name);
+  }
+  const extraPart = Object.keys(writtenExtra).length ? { extra: writtenExtra } : {};
+  const nextSeen = {
+    theirs: lookOf({ ...seen?.theirs, ...applied }),
+    mine: { ...seen?.mine, ...sent },
+    at: nextAt,
+    theirsAt: readTimes({ ...readTimes(seen?.theirsAt), ...buildSetAt(applied, writtenTimes) }),
+    ...(nextDropped.size && { dropped: [...nextDropped].sort() }),
+    ...extraPart,
+  };
+  if (syncChanged) await chrome.storage.sync.set({ look: writing });
+  if (!same(nextSeen, stored.lookSeen)) await chrome.storage.local.set({ lookSeen: nextSeen, ...metBrowser(stored.lookCarried) });
   return null;
 }
 
@@ -607,9 +999,12 @@ export const syncSpaceOf = async (code) => {
 const leaveBrowserSync = async () => chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null))
   .filter((k) => ['meta', 'notes', 'todos', 'todoRepeats'].includes(k) || /^[cnt]:/.test(k)));
 
-const clearSiteSeen = async () => {
+export const clearSiteSeen = async () => {
   const { syncSeen } = await chrome.storage.local.get('syncSeen');
-  if (syncSeen?.space) await chrome.storage.local.remove('syncSeen');
+  if (syncSeen?.space) {
+    await carrySiteLook();
+    await chrome.storage.local.remove('syncSeen');
+  }
 };
 
 // Handle a chrome.storage.sync change to syncCode on an open tab. Switching codes is left to pullSite(), whose
@@ -619,6 +1014,7 @@ const clearSiteSeen = async () => {
 export async function syncCodeChanged(state, { oldValue, newValue }) {
   if (!oldValue || newValue || oldValue === newValue) return false;
   if (await syncCode()) return false;
+  await carrySiteLook();
   const own = ownGroups(state.groups);
   if (!own.flatMap(dialsOf).some((d) => 'pic' in d || 'ico' in d)) return false;
   await clearSiteSeen();
@@ -630,7 +1026,7 @@ export async function syncCodeChanged(state, { oldValue, newValue }) {
 // and goes back to the browser's own sync. Unfetched pic/ico names from the stopped code can never be resolved again.
 const stopped = async (err, state) => {
   if (err.code === 'stopped') {
-    await chrome.storage.sync.remove('syncCode');
+    await chrome.storage.sync.remove(['syncCode', 'syncCodeHere']);
     await clearSiteSeen();
     if (state) clearMediaRefs(ownGroups(state.groups));
   }
@@ -644,14 +1040,18 @@ export async function startSync(state) {
   const { credential, key } = await keysOf(code);
   const list = await siteList(state, key);
   const look = lookOf(state.settings);
+  const known = knownEdits(state, await chrome.storage.local.get(EDIT_RECORDS));
+  const now = Math.max(1, Date.now());
+  const startAt = Object.fromEntries(STAMPED.filter((name) => Object.hasOwn(look, name)).map((name) => [name, same(known[name]?.v, look[name]) ? known[name].at : now]));
+  const lookPayload = withSetAt(look, startAt);
   const { index: notes, bodies } = await siteNotes(state, key);
   const todo = todos.synced(state.todos);
   const repeats = todos.repeatsOf(state.todos);
   const { stacks, index: stacksIndex } = await siteStacks(key, []);
-  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look, notes, ...todos.forSite(todo, repeats), stacks: stacksIndex }), pictures: named(list, notes, bodies, stacksIndex) }, SITE);
+  const { version, missing = [] } = await ask('write', { credential, version: 0, payload: await seal(key, { v: 1, list, look: lookPayload, notes, ...todos.forSite(todo, repeats), stacks: stacksIndex }), pictures: named(list, notes, bodies, stacksIndex) }, SITE);
   // The time too: this page hears of its own new code (newtab.js) and needn't ask the site for what it just sent.
-  await chrome.storage.local.set({ syncSeen: { space: credential, version, list, look: { theirs: look, mine: look }, notes, todos: todo, todoRepeats: repeats, stacks: stacksIndex, stacksBase: stacks }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing, syncStacksPending: [] });
-  await chrome.storage.sync.set({ syncCode: code });
+  await chrome.storage.local.set({ syncSeen: { space: credential, version, lookKeys: LOOK_KEY_COUNT, list, look: { theirs: look, mine: look, at: startAt, theirsAt: startAt }, notes, todos: todo, todoRepeats: repeats, stacks: stacksIndex, stacksBase: stacks }, syncCheckedAt: Date.now(), syncError: '', syncWanted: missing, syncStacksPending: [] });
+  await chrome.storage.sync.set({ syncCode: code, syncCodeHere: code }); // the second for pullSite, on the user's other computers
   await leaveBrowserSync();
   return code;
 }
@@ -671,11 +1071,16 @@ export async function useCode(text) {
 export async function stopSync(everywhere, state) {
   const code = await syncCode();
   if (code && everywhere) await ask('delete', { credential: (await keysOf(code)).credential }, SITE);
-  await chrome.storage.sync.remove('syncCode');
+  await chrome.storage.sync.remove(['syncCode', 'syncCodeHere']);
   await chrome.storage.local.remove('syncStacksPending');
   await clearSiteSeen();
   if (state) clearMediaRefs(ownGroups(state.groups));
 }
+
+// The site has lost the list (`none`), or lost it and another browser stored its own again (its version is behind ours).
+// What this browser saw there last is then no base for a merge: what the other one never had would look deleted. The
+// look keeps its record, with its times: as new, it would win over what another computer set later.
+const startOver = ({ space, look }) => ({ space, version: 0, lookKeys: LOOK_KEY_COUNT, list: '', ...(look && { look }) });
 
 // Ask the site for the list: at most once a minute per computer unless `now`, and never while a page is loading
 // (store.js syncSite). Returns null if there was nothing new, else the `syncSeen` record to store with the changed
@@ -686,18 +1091,21 @@ export async function pullSite(state, now = false) {
   const code = syncOn(state) && await syncCode();
   if (!code || !(await siteAllowed())) return null;
   const { syncSeen: sent, syncCheckedAt = 0 } = await chrome.storage.local.get(['syncSeen', 'syncCheckedAt']);
+  const { credential, key } = await keysOf(code);
+  const prevSeen = viaSite(sent, credential);
+  // Taken in by a version that knew fewer settings: read it again whole. Until then pushSite doesn't write either.
+  const staleLookKeys = Boolean(prevSeen) && prevSeen.lookKeys !== LOOK_KEY_COUNT;
   if (!now && Date.now() - syncCheckedAt < CHECK_EVERY) return null;
   await chrome.storage.local.set({ syncCheckedAt: Date.now() });
-  const { credential, key } = await keysOf(code);
-  const answer = await ask('read', { credential, version: viaSite(sent, credential)?.version || 0 }, SITE).catch(async (err) => {
+  const answer = await ask('read', { credential, version: staleLookKeys ? 0 : (prevSeen?.version || 0) }, SITE).catch(async (err) => {
     if (err.code !== 'none') return stopped(err, state);
-    if (!viaSite(sent, credential)) {
-      await chrome.storage.sync.remove('syncCode');
-      if (sent?.space) await chrome.storage.local.remove('syncSeen');
+    if (!prevSeen) {
+      await chrome.storage.sync.remove(['syncCode', 'syncCodeHere']);
+      await clearSiteSeen();
       clearMediaRefs(ownGroups(state.groups));
       throw err;
     }
-    await chrome.storage.local.set({ syncSeen: { space: credential, version: 0, list: '' } });
+    await chrome.storage.local.set({ syncSeen: startOver(prevSeen) });
     return {};
   });
   if (!answer.payload) return null;
@@ -705,21 +1113,40 @@ export async function pullSite(state, now = false) {
   const repeats = repeatList(payloadRepeats);
   const todo = todos.fromSite(rows, dues, repeats);
   // Read again: while the site was answering, a save may have sent this browser's list, or been given this very one.
-  const seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
-  if (seen?.version >= answer.version) return null;
-  const unsent = seen ? await siteList(state, key) !== seen.list : ownGroups(state.groups).some((g) => g.dials.length);
-  // No baseline for this space means any local pic/ico names belong to a previous space and must not enter it.
-  if (!seen) clearMediaRefs(ownGroups(state.groups));
-  const { stacks } = await loadStacks();
-  const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
-  // Check synchronously again after awaiting stacks and picture hashes in case the user edited a dial meanwhile.
-  const changedNow = seen ? !sameListNow(ownGroups(state.groups), seen.list, invertPictures(have)) : ownGroups(state.groups).some((g) => g.dials.length);
-  if (unsent || changedNow) mergeList(state, list, have, seen?.list);
-  else applyList(state, list, have);
-  if (!seen) await leaveBrowserSync();
-  return { space: credential, version: answer.version, list, look: look ? takeLook(state, lookOf(look), seen?.look) : seen?.look,
-    notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos, repeats, seen?.todoRepeats), ...((repeats || seen?.todoRepeats) && { todoRepeats: repeats || seen.todoRepeats }),
-    ...await takeStacks(stackRows, seen, have) };
+  let seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
+  if (seen && seen.version === prevSeen?.version && answer.version < seen.version) seen = startOver(seen);
+  const needUpgradeRead = Boolean(seen) && seen.lookKeys !== LOOK_KEY_COUNT;
+  if (!needUpgradeRead && seen?.version >= answer.version) return null;
+  const sameVersionUpgrade = needUpgradeRead && seen.version === answer.version;
+  const { lookEdits, ...records } = await chrome.storage.local.get(['lookEdits', 'lookSeen', 'lookCarried']);
+  // First meeting, with a code made in this same browser: what is there grew out of the look its computers share
+  // already, so it is met as the next version of that. One that was entered here holds another browser's look, and
+  // this one keeps its own: a change of it not sent yet keeps its time, for when the code is given up.
+  const sharedHere = !seen && (await chrome.storage.sync.get('syncCodeHere')).syncCodeHere === code;
+  if (!seen) {
+    const carried = carriedLook({ ...records, syncSeen: sent });
+    Object.assign(records, carried);
+    if (!sharedHere) Object.assign(carried, keptEdits(state, records, lookEdits));
+    if (Object.keys(carried).length) await chrome.storage.local.set(carried);
+  }
+  const edits = knownEdits(state, { lookEdits, ...records, syncSeen: sent });
+  const lookBase = seen ? seen.look : sharedHere ? sharedBefore(records.lookSeen, records.lookCarried?.theirs && records.lookCarried) : undefined;
+  if (!sameVersionUpgrade) {
+    const unsent = seen ? await siteList(state, key) !== seen.list : ownGroups(state.groups).some((g) => g.dials.length);
+    // No baseline for this space means any local pic/ico names belong to a previous space and must not enter it.
+    if (!seen) clearMediaRefs(ownGroups(state.groups));
+    const { stacks } = await loadStacks();
+    const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
+    // Check synchronously again after awaiting stacks and picture hashes in case the user edited a dial meanwhile.
+    const changedNow = seen ? !sameListNow(ownGroups(state.groups), seen.list, invertPictures(have)) : ownGroups(state.groups).some((g) => g.dials.length);
+    if (unsent || changedNow) mergeList(state, list, have, seen?.list);
+    else applyList(state, list, have);
+    if (!seen) await leaveBrowserSync();
+    return { space: credential, version: answer.version, lookKeys: LOOK_KEY_COUNT, list, look: look ? takeLook(state, look, lookBase, edits) : seen?.look,
+      notes: takeNotes(state, notes, seen?.notes, have), todos: takeTodos(state, todo, seen?.todos, repeats, seen?.todoRepeats), ...((repeats || seen?.todoRepeats) && { todoRepeats: repeats || seen.todoRepeats }),
+      ...await takeStacks(stackRows, seen, have) };
+  }
+  return { ...seen, lookKeys: LOOK_KEY_COUNT, look: look ? takeLook(state, look, seen?.look, edits) : seen?.look };
 }
 
 // Send the list to the site if it changed. A failure is kept for Settings to show, and the next save or new tab tries
@@ -732,38 +1159,70 @@ async function pushSite(state, code, withLook = false) {
   const { credential, key } = await keysOf(code);
   let seen = viaSite((await chrome.storage.local.get('syncSeen')).syncSeen, credential);
   if (!seen) return null; // rule 2: pullSite() merges first
-  let merged = false;
+  const taken = takeHeld(state, seen.look);
+  if (taken) seen = { ...seen, look: taken };
+  let merged = Boolean(taken);
   try {
     // ponytail: three tries. Two browsers writing over each other for longer are settled by the next save.
     for (let tries = 3; tries--;) {
+      const needsUpgradeRead = seen.lookKeys !== LOOK_KEY_COUNT;
       const list = await siteList(state, key);
-      const changed = withLook ? lookChanges(state, seen.look) : {};
+      const parsedEdits = knownEdits(state, await chrome.storage.local.get(EDIT_RECORDS));
+      // The look waits until things are quiet. What has a time goes along with any write, though: without it, the site
+      // would get the value from before the change, and lose a newer one of another computer.
+      const unsent = lookChanges(state, seen.look);
+      const changed = withLook ? unsent : Object.fromEntries(Object.entries(unsent).filter(([name]) => STAMPED_SET.has(name)));
+      const myAt = readTimes(seen.look?.at);
+      const theirsAt = readTimes(seen.look?.theirsAt);
+      const extra = seen.look?.extra && Object.keys(seen.look.extra).length ? seen.look.extra : {};
+      const resends = withLook ? lookResends(state, seen.look, theirsAt, extra) : {};
+      const toSend = { ...resends, ...changed };
       const { index, bodies } = await siteNotes(state, key);
       const notes = withLook ? index : seen.notes; // as the site last had them, else
       const todo = withLook ? todos.synced(state.todos) : seen.todos;
       const repeats = withLook ? todos.repeatsOf(state.todos) : seen.todoRepeats;
       const { stacks, pending: heldStacks, index: stacksIndex } = await siteStacks(key); // task cards go with every write, not only the look's
-      if (list === seen.list && !Object.keys(changed).length && same(notes, seen.notes) && same(todo, seen.todos) && same(repeats, seen.todoRepeats) && same(stacksIndex, seen.stacks ?? [])) break;
-      const look = lookOf({ ...seen.look?.theirs, ...changed });
+      if (!needsUpgradeRead && list === seen.list && !(withLook && Object.keys(toSend).length) && same(notes, seen.notes) && same(todo, seen.todos) && same(repeats, seen.todoRepeats) && same(stacksIndex, seen.stacks ?? [])) break;
+      const writeTimes = { ...theirsAt };
+      for (const name of Object.keys(resends)) {
+        if (myAt[name] > 0) writeTimes[name] = myAt[name];
+      }
+      for (const name of Object.keys(changed)) {
+        if (STAMPED_SET.has(name)) writeTimes[name] = editStamp(parsedEdits[name], changed[name], myAt[name], theirsAt[name]);
+      }
+      const validLook = lookOf({ ...seen.look?.theirs, ...toSend });
+      const look = withSetAt({ ...extra, ...validLook }, writeTimes);
       const pictures = named(list, notes, bodies, stacksIndex); // this browser's bodies too, so the site keeps what a later write names
-      const answer = await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)), stacks: stacksIndex }), pictures }, SITE).catch((err) => {
-        if (err.code === 'conflict') return err.answer;
-        if (err.code === 'none') return { version: 0 }; // the site has lost the list: store it again
-        return stopped(err, state);
-      });
-      if (answer.version === 0) seen = { space: credential, version: 0, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats, ...(seen.stacksBase && { stacksBase: seen.stacksBase }) };
+      const answer = needsUpgradeRead
+        ? await ask('read', { credential, version: 0 }, SITE).catch((err) => {
+          if (err.code === 'none') return { version: 0 };
+          return stopped(err, state);
+        })
+        : await ask('write', { credential, version: seen.version, payload: await seal(key, { v: seen.version + 1, list, look, ...(notes && { notes }), ...(todo && todos.forSite(todo, repeats)), stacks: stacksIndex }), pictures }, SITE).catch((err) => {
+          if (err.code === 'conflict') return err.answer;
+          if (err.code === 'none') return { version: 0 }; // the site has lost the list: store it again
+          return stopped(err, state);
+        });
+      if (answer.version === 0) seen = { space: credential, version: 0, lookKeys: LOOK_KEY_COUNT, list: '', look: seen.look, notes: seen.notes, todos: seen.todos, todoRepeats: seen.todoRepeats, ...(seen.stacksBase && { stacksBase: seen.stacksBase }) };
       else if (answer.payload) {
+        if (answer.version < seen.version) seen = startOver(seen);
         const { list: theirs, look: theirLook, notes: theirNotes, todos: theirRows, dues, repeats: theirPayloadRepeats, stacks: theirStacks } = await opened(key, answer);
         const theirRepeats = repeatList(theirPayloadRepeats);
         const theirTodos = todos.fromSite(theirRows, dues, theirRepeats);
         const have = await picturesOf(ownGroups(state.groups), key, state.notes, stacks);
         mergeList(state, theirs, have, seen.list);
         merged = true;
-        seen = { space: credential, version: answer.version, list: theirs, look: theirLook ? takeLook(state, lookOf(theirLook), seen.look) : seen.look,
+        seen = { space: credential, version: answer.version, lookKeys: LOOK_KEY_COUNT, list: theirs, look: theirLook ? takeLook(state, theirLook, seen.look, knownEdits(state, await chrome.storage.local.get(EDIT_RECORDS))) : seen.look,
           notes: takeNotes(state, theirNotes, seen.notes, have), todos: takeTodos(state, theirTodos, seen.todos, theirRepeats, seen.todoRepeats), ...((theirRepeats || seen.todoRepeats) && { todoRepeats: theirRepeats || seen.todoRepeats }),
           ...await takeStacks(theirStacks, seen, have) };
       } else {
-        seen = { space: credential, version: answer.version, list, look: { theirs: look, mine: { ...seen.look?.mine, ...changed } }, notes, todos: todo, ...(repeats && { todoRepeats: repeats }), stacks: stacksIndex, stacksBase: sentStacks(stacks, heldStacks, seen.stacksBase) };
+        const nextAt = { ...myAt };
+        for (const name of Object.keys(changed)) {
+          if (STAMPED_SET.has(name) && writeTimes[name]) nextAt[name] = writeTimes[name];
+        }
+        const nextTheirsAt = readSetAt(look);
+        const extraPart = Object.keys(extra).length ? { extra } : {};
+        seen = { space: credential, version: answer.version, lookKeys: LOOK_KEY_COUNT, list, look: { theirs: validLook, mine: { ...seen.look?.mine, ...changed }, at: nextAt, theirsAt: nextTheirsAt, ...extraPart }, notes, todos: todo, ...(repeats && { todoRepeats: repeats }), stacks: stacksIndex, stacksBase: sentStacks(stacks, heldStacks, seen.stacksBase) };
         if (!merged) await chrome.storage.local.set({ syncSeen: seen });
         if (answer.missing?.length) await want(answer.missing);
       }

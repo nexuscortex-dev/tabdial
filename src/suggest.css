@@ -1,0 +1,111 @@
+/* Unified Search box dropdown: local matches (#search-extra), search-engine suggestions, one-time offer, and footer. */
+.search-drop {
+  position: absolute; z-index: 8; top: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0;
+  width: min(var(--search-w, 560px), calc(100vw - 32px)); max-height: min(460px, 72vh); overflow: auto; overscroll-behavior: contain;
+  padding: 6px; border-radius: 20px; text-align: start; text-shadow: none;
+  text-autospace: normal; /* an engine's name within Chinese or Japanese words */
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-hover);
+}
+:root[dir=rtl] .search-drop { translate: 50% 0; }
+.search-drop[hidden] { display: none; }
+body.zen .search-drop { display: none; }
+
+/* When inside .search-drop, #search-extra shares the outer card instead of drawing a second box. */
+.search-drop .search-extra {
+  position: static; transform: none; width: auto; max-height: none; overflow: visible;
+  padding: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+
+.suggest-best-row a,
+.suggest-more-dials a,
+.suggest-web-row a,
+.suggest-list a {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border-radius: 12px;
+  color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35;
+}
+.suggest-best-row a:hover,
+.suggest-more-dials a:hover,
+.suggest-web-row a:hover,
+.suggest-list a:hover { background: var(--surface-2); }
+.suggest-best-row a.search-default-active,
+.suggest-web-row a.search-default-active,
+.search-drop .search-extra a.search-default-active {
+  background: light-dark(color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 16%, transparent));
+}
+.suggest-best-row a.search-active,
+.suggest-more-dials a.search-active,
+.suggest-web-row a.search-active,
+.suggest-list a.search-active {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.suggest-best-row img,
+.suggest-best-row .host-badge,
+.suggest-more-dials img,
+.suggest-more-dials .host-badge { width: 22px; height: 22px; flex: none; border-radius: 6px; box-sizing: border-box; }
+.suggest-best-row img,
+.suggest-more-dials img { padding: 2px; background: light-dark(transparent, rgb(255 255 255 / .92)); }
+.suggest-more-dials { list-style: none; margin: 0; padding: 0; }
+.suggest-more-dials li { margin: 0; }
+.suggest-best-hint { flex: none; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.suggest-row-icon {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--ink-3);
+}
+.suggest-row-icon .i { width: 16px; height: 16px; }
+.suggest-row-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest-row-text strong { font-weight: 650; }
+
+.suggest-best-row[hidden],
+.suggest-more-dials[hidden],
+.suggest-web-row[hidden],
+.suggest-sep[hidden],
+.suggest-list[hidden],
+.suggest-offer[hidden],
+.suggest-foot[hidden] { display: none; }
+
+.suggest-sep { border: 0; border-top: 1px solid var(--rule); margin: 5px 10px; }
+.suggest-list { list-style: none; margin: 0; padding: 0; }
+.suggest-list li { margin: 0; }
+
+/* One-time opt-in offer under the search results. */
+.suggest-offer {
+  margin-top: 6px; padding: 12px 14px 14px; border-radius: 14px;
+  background: light-dark(rgb(17 24 39 / .04), rgb(255 255 255 / .06));
+}
+.search-drop:has(> .suggest-best-row[hidden]):has(> .suggest-more-dials[hidden]):has(> .search-extra[hidden]):has(> .suggest-web-row[hidden]) .suggest-offer { margin-top: 0; }
+.suggest-offer-title { margin: 0; font-size: 14px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.suggest-offer-desc { margin: 2px 0 10px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.suggest-offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.suggest-engine-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding-block: 6px; padding-inline: 8px 13px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(17 24 39 / .06);
+}
+.suggest-engine-btn:hover,
+.suggest-engine-btn:focus-visible { border-color: var(--accent); background: var(--surface-2); }
+.suggest-engine-btn .engine-badge-svg { width: 18px; height: 18px; }
+.suggest-dismiss {
+  margin-inline-start: auto; padding: 6px 8px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+.suggest-dismiss:hover,
+.suggest-dismiss:focus-visible { color: var(--ink); background: rgb(127 127 127 / .12); }
+
+/* Attribution footer with one-click turn-off. */
+.suggest-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 7px 10px 3px; font-size: 12.5px; color: var(--ink-2); line-height: 1.35;
+}
+.suggest-foot-text { margin-inline-end: auto; min-width: 0; }
+.suggest-off-btn {
+  flex: none; padding: 2px 4px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap;
+}
+.suggest-off-btn:hover,
+.suggest-off-btn:focus-visible { color: var(--ink); }
+
+.perm-role-tag { margin-inline-start: 6px; }

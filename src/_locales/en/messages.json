@@ -255,6 +255,93 @@
   "bgStars": {
     "message": "Starry sky photo"
   },
+  "bgGlacier": {
+    "message": "Glacier lake photo"
+  },
+  "bgAutumnlake": {
+    "message": "Autumn lake photo"
+  },
+  "bgSakura": {
+    "message": "Mount Fuji and cherry blossoms photo"
+  },
+  "bgDawnpeaks": {
+    "message": "Peaks at dawn photo"
+  },
+  "bgSnowrange": {
+    "message": "Snowy mountains and road photo"
+  },
+  "bgCanoe": {
+    "message": "Red canoe by a lake photo"
+  },
+  "bgRidge": {
+    "message": "Mountains and lakes photo"
+  },
+  "bgTurquoise": {
+    "message": "Turquoise bay photo"
+  },
+  "bgShore": {
+    "message": "Sandy beach photo"
+  },
+  "bgCove": {
+    "message": "Rock arch on the coast photo"
+  },
+  "bgCalmsea": {
+    "message": "Calm sea photo"
+  },
+  "bgDusksea": {
+    "message": "Sea at dusk photo"
+  },
+  "bgCloudsea": {
+    "message": "Sea of clouds photo"
+  },
+  "bgPinksky": {
+    "message": "Pink sky photo"
+  },
+  "bgStreaks": {
+    "message": "Sunset with streaked clouds photo"
+  },
+  "bgFujiclouds": {
+    "message": "Pink clouds photo"
+  },
+  "bgOverclouds": {
+    "message": "Dusk above the clouds photo"
+  },
+  "bgMistforest": {
+    "message": "Misty green forest photo"
+  },
+  "bgSnowforest": {
+    "message": "Snowy forest photo"
+  },
+  "bgAutumnaerial": {
+    "message": "Autumn forest from above photo"
+  },
+  "bgPinkdunes": {
+    "message": "Pink dunes photo"
+  },
+  "bgStarrydesert": {
+    "message": "Starry desert photo"
+  },
+  "bgHills": {
+    "message": "Green hills photo"
+  },
+  "bgTeahills": {
+    "message": "Tea hills photo"
+  },
+  "bgLavender": {
+    "message": "Lavender photo"
+  },
+  "bgTulips": {
+    "message": "Tulips photo"
+  },
+  "bgSkyline": {
+    "message": "City skyline photo"
+  },
+  "bgBluehour": {
+    "message": "City at nightfall photo"
+  },
+  "bgHazecity": {
+    "message": "City at sunset photo"
+  },
   "bgSunset": {
     "message": "Mountain sunset photo"
   },
@@ -301,6 +388,42 @@
     "message": "Add search engine",
     "description": "Button and dialog title for adding a custom search engine."
   },
+  "searchSuggestions": {
+    "message": "Search suggestions",
+    "description": "Aria label and Permissions Center tag for live search-engine suggestions."
+  },
+  "searchSuggestToggle": {
+    "message": "Suggestions",
+    "description": "Checkbox row in the search engine menu to turn search suggestions on or off."
+  },
+  "searchSuggestAskTitle": {
+    "message": "See search suggestions as you type? Pick an engine",
+    "description": "Heading on the one-time offer to turn on search suggestions while typing."
+  },
+  "searchSuggestAskDesc": {
+    "message": "What you type goes to it. Your browser will ask once to allow it.",
+    "description": "Short privacy note on the one-time search suggestions offer."
+  },
+  "searchSuggestAskNo": {
+    "message": "No thanks",
+    "description": "Dismiss button on the one-time search suggestions offer."
+  },
+  "searchSuggestWith": {
+    "message": "Search $1 for “$2”",
+    "description": "Row above search suggestions that searches with the chosen engine. $1 = engine name, $2 = typed query."
+  },
+  "searchSuggestFrom": {
+    "message": "Suggestions from $1. Click the icon on the left to switch.",
+    "description": "Footer line under search suggestions. $1 = engine name."
+  },
+  "searchSuggestOff": {
+    "message": "Turn off suggestions",
+    "description": "Button in the footer under search suggestions to turn them off."
+  },
+  "searchSuggestYourSite": {
+    "message": "Your site · Enter to open",
+    "description": "Hint at the end of the top matching site row in the search drop-down."
+  },
   "searchEngineUrl": {
     "message": "Search URL (use %s for query)",
     "description": "Field label for a custom search engine’s address. Keep %s unchanged."
@@ -324,6 +447,226 @@
   "openInNewTab": {
     "message": "Open in new tab",
     "description": "Dial context menu: open the site in a new tab."
+  },
+  "addDialogTitle": {
+    "message": "Add",
+    "description": "Title of the Add dialog when adding a new website or widget."
+  },
+  "addTabSite": {
+    "message": "Website",
+    "description": "Switch tab to add a website dial."
+  },
+  "addTabWidget": {
+    "message": "Widget",
+    "description": "Switch tab to add a home page widget."
+  },
+  "widgetCalendar": {
+    "message": "Calendar",
+    "description": "Name of the calendar widget."
+  },
+  "widgetCalendarDesc": {
+    "message": "See the date, click for the month",
+    "description": "Short description of the calendar widget."
+  },
+  "widgetCountdown": {
+    "message": "Countdown",
+    "description": "Name of the countdown widget."
+  },
+  "widgetCountdownDesc": {
+    "message": "Birthdays, exams, deadlines",
+    "description": "Short description of the countdown widget."
+  },
+  "widgetClock": {
+    "message": "World clock",
+    "description": "Name of the world clock widget."
+  },
+  "widgetClockDesc": {
+    "message": "Up to 3 cities",
+    "description": "Short description of the world clock widget."
+  },
+  "widgetTimer": {
+    "message": "Timer",
+    "description": "Name of the focus timer widget."
+  },
+  "widgetTimerDesc": {
+    "message": "Focus for 25 min, or set your own",
+    "description": "Short description of the focus timer widget."
+  },
+  "widgetAlreadyHave": {
+    "message": "Weather and to-dos are already here:",
+    "description": "Note at bottom of widget picker pointing to Weather and To-dos."
+  },
+  "widgetWeatherBtn": {
+    "message": "Weather",
+    "description": "Short button label to turn on Weather."
+  },
+  "widgetTodoBtn": {
+    "message": "To-dos",
+    "description": "Short button label to open To-dos."
+  },
+  "widgetLimit": {
+    "message": "Up to $1 widgets",
+    "description": "Message when the user tries to add more than the allowed widgets. $1 is the max count."
+  },
+  "widgetsHeading": {
+    "message": "Home widgets",
+    "description": "Screen-reader heading for the home page widgets row."
+  },
+  "widgetOpenMonth": {
+    "message": "Full month",
+    "description": "Hint on calendar widget to open the full month popover."
+  },
+  "widgetPrevMonth": {
+    "message": "Previous month",
+    "description": "Aria label for previous month button."
+  },
+  "widgetNextMonth": {
+    "message": "Next month",
+    "description": "Aria label for next month button."
+  },
+  "widgetToday": {
+    "message": "Today",
+    "description": "Label for today button and countdown when target date is today."
+  },
+  "widgetYesterday": {
+    "message": "Yesterday",
+    "description": "Day shift label when a city in world clock is on yesterday."
+  },
+  "widgetTomorrow": {
+    "message": "Tomorrow",
+    "description": "Day shift label when a city in world clock is on tomorrow."
+  },
+  "widgetAhead": {
+    "message": "$1 ahead",
+    "description": "Time difference label when a city is ahead of local time. $1 is duration."
+  },
+  "widgetBehind": {
+    "message": "$1 behind",
+    "description": "Time difference label when a city is behind local time. $1 is duration."
+  },
+  "widgetSameTime": {
+    "message": "Same time",
+    "description": "Label when a world clock city has the same time as local."
+  },
+  "widgetHoursShort": {
+    "message": "$1 h",
+    "description": "Whole hours duration for world clock offset. $1 is hours."
+  },
+  "widgetHoursMinShort": {
+    "message": "$1h $2m",
+    "description": "Hours and minutes duration for world clock offset. $1 is hours, $2 is minutes."
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min",
+    "description": "Minutes-only duration for world clock offset. $1 is minutes."
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 day left",
+    "description": "Countdown label for 1 day remaining. $1 is the count."
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 days left",
+    "description": "Countdown label for multiple days remaining. $1 is the count."
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 day ago",
+    "description": "Countdown label for 1 day elapsed. $1 is the count."
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 days ago",
+    "description": "Countdown label for multiple days elapsed. $1 is the count."
+  },
+  "widgetInvalidDate": {
+    "message": "Invalid date",
+    "description": "Shown when a countdown widget has an invalid date."
+  },
+  "widgetUnknownZone": {
+    "message": "Unknown time zone",
+    "description": "Shown when a world clock city has an unsupported time zone."
+  },
+  "widgetTimerStart": {
+    "message": "Start",
+    "description": "Button to start the timer widget."
+  },
+  "widgetTimerPause": {
+    "message": "Pause",
+    "description": "Button to pause the running timer widget."
+  },
+  "widgetTimerResume": {
+    "message": "Resume",
+    "description": "Button to resume the paused timer widget."
+  },
+  "widgetTimerReset": {
+    "message": "Reset",
+    "description": "Button to reset the timer widget."
+  },
+  "widgetTimerDone": {
+    "message": "Time’s up",
+    "description": "Message and notification body when a timer finishes."
+  },
+  "widgetTimerMinutes": {
+    "message": "Minutes (1–180)",
+    "description": "Label for timer duration input in minutes."
+  },
+  "widgetMenu": {
+    "message": "Widget options",
+    "description": "Aria label for a widget card options button."
+  },
+  "widgetEdit": {
+    "message": "Edit…",
+    "description": "Menu item to edit a widget."
+  },
+  "widgetRemove": {
+    "message": "Remove",
+    "description": "Menu item to remove a widget."
+  },
+  "widgetRemoved": {
+    "message": "Removed “$1”",
+    "description": "Undo bar message after removing a widget. $1 is the widget name."
+  },
+  "widgetTitleLabel": {
+    "message": "Title",
+    "description": "Label for countdown title input."
+  },
+  "widgetTitlePlaceholder": {
+    "message": "e.g. Launch, Birthday",
+    "description": "Placeholder for countdown title input."
+  },
+  "widgetDateLabel": {
+    "message": "Date",
+    "description": "Label for countdown date input."
+  },
+  "widgetCitySearch": {
+    "message": "Search city, country, or time zone",
+    "description": "Placeholder for world clock city search box."
+  },
+  "widgetCityLabel": {
+    "message": "Display name",
+    "description": "Aria label for custom city label input."
+  },
+  "widgetCityEmpty": {
+    "message": "No cities added yet",
+    "description": "Shown when no cities are selected in world clock editor."
+  },
+  "widgetCityLimit": {
+    "message": "Up to $1 cities",
+    "description": "Shown when user tries to add too many cities. $1 is the max count."
+  },
+  "widgetCityNoMatch": {
+    "message": "No matching cities",
+    "description": "Shown when city search has no results."
+  },
+  "enlargeDial": {
+    "message": "Enlarge",
+    "description": "Context menu item to enlarge a dial to two columns."
+  },
+  "restoreSize": {
+    "message": "Restore size",
+    "description": "Context menu item to restore an enlarged dial to normal size."
+  },
+  "wideDialLimit": {
+    "message": "Up to $1 enlarged sites",
+    "description": "Message when the user hits the enlarged dial limit. $1 is the max count."
   },
   "openDialsInNewTab": {
     "message": "Open sites in a new tab",
@@ -509,6 +852,74 @@
   "syncStopAll": {
     "message": "Stop everywhere and delete",
     "description": "Button: stop syncing between browsers in every browser and delete the list from nexuscortex.dev."
+  },
+  "phoneTitle": {
+    "message": "See my sites on a phone",
+    "description": "Section heading and switch label in Settings › Sync for the view-only phone QR link."
+  },
+  "phoneHint": {
+    "message": "Scan with your phone's camera. No app, no account."
+  },
+  "phoneStored": {
+    "message": "Turning this on stores your site list on nexuscortex.dev, encrypted so we can't read it. Anyone with the code can view it.",
+    "description": "Shown beside the switch before it is turned on: what is stored, where, and who can see it."
+  },
+  "phoneQrAlt": {
+    "message": "QR code to open your sites on a phone",
+    "description": "Alt text for the QR code image in Settings › Sync."
+  },
+  "phoneRuleReadOnly": {
+    "message": "View and open only on your phone — nothing can be changed"
+  },
+  "phoneRulePrivate": {
+    "message": "Notes, to-dos, and browsing history are never included"
+  },
+  "phoneRuleWarning": {
+    "message": "Anyone with this code can see your site list — keep it private"
+  },
+  "phoneCopyLink": {
+    "message": "Copy link"
+  },
+  "phoneLinkCopied": {
+    "message": "Link copied. Keep it private."
+  },
+  "phoneRotate": {
+    "message": "Get a new code (retires the old one)",
+    "description": "Button: create a new phone QR link and delete the old one."
+  },
+  "phoneRotated": {
+    "message": "New code ready. The old code is retired."
+  },
+  "phoneRotatedPending": {
+    "message": "New code ready, but the old one couldn't be deleted yet. Tabdial will retry when online."
+  },
+  "phoneOffPending": {
+    "message": "Turned off, but the old link couldn't be deleted yet. Tabdial will retry when online."
+  },
+  "phoneOff": {
+    "message": "Turned off and deleted."
+  },
+  "phoneUnavailable": {
+    "message": "Phone view isn't open yet."
+  },
+  "phoneOffline": {
+    "message": "Couldn't reach the server. Please try again."
+  },
+  "phoneTooLong": {
+    "message": "Your site list is too large for phone view."
+  },
+  "phoneRateLimited": {
+    "message": "Too many tries. Please wait a minute."
+  },
+  "phoneFailed": {
+    "message": "Couldn't update phone view. Please try again."
+  },
+  "phoneLastUpdated": {
+    "message": "Last updated: $1",
+    "description": "Timestamp of the last successful phone view upload. $1 = formatted date/time."
+  },
+  "phoneLastSyncFailed": {
+    "message": "Last update failed — will retry automatically."
   },
   "confirmSyncStopAll": {
     "message": "Stop syncing between browsers everywhere? The list on nexuscortex.dev is deleted, and your other browsers stop the next time they open a new tab. Each browser keeps its dials."
@@ -849,6 +1260,10 @@
   "addedSites": {
     "message": "Added $1.",
     "description": "$1 = nSites."
+  },
+  "addedSitesTo": {
+    "message": "Added $1 to “$2”.",
+    "description": "Undo bar message when sites are added into a group other than the one currently viewed. $1 is the count phrase, $2 is the group name."
   },
   "mostVisitedAlreadyHere": {
     "message": "Your most visited sites are already here."
@@ -1269,6 +1684,90 @@
     "message": "To-dos",
     "description": "The to-do list: its card's heading and the header button that shows it."
   },
+  "googleApps": {
+    "message": "Google apps",
+    "description": "Header button and popover listing Google apps."
+  },
+  "showGoogleApps": {
+    "message": "Show Google apps button",
+    "description": "Appearance checkbox that shows or hides the Google apps header button."
+  },
+  "appsPickForHome": {
+    "message": "Add some to home",
+    "description": "Link in the Google apps panel that enters selection mode to add apps as dials."
+  },
+  "appsHideButton": {
+    "message": "Hide this button",
+    "description": "Link in the Google apps panel that hides the header button."
+  },
+  "appsAdd": {
+    "message": "Add to home",
+    "description": "Confirm button in Google apps selection mode when nothing is ticked."
+  },
+  "appsAddCount_one": {
+    "message": "Add $1 to home",
+    "description": "Confirm button in Google apps selection mode with one app ticked."
+  },
+  "appsAddCount_other": {
+    "message": "Add $1 to home",
+    "description": "Confirm button in Google apps selection mode with several apps ticked."
+  },
+  "appsAlreadyOnHome": {
+    "message": "Added",
+    "description": "Label on a Google app that is already in the target group."
+  },
+  "appDrive": {
+    "message": "Drive",
+    "description": "Short label for Google Drive in the Google apps panel."
+  },
+  "appCalendar": {
+    "message": "Calendar",
+    "description": "Short label for Google Calendar in the Google apps panel."
+  },
+  "appDocs": {
+    "message": "Docs",
+    "description": "Short label for Google Docs in the Google apps panel."
+  },
+  "appSheets": {
+    "message": "Sheets",
+    "description": "Short label for Google Sheets in the Google apps panel."
+  },
+  "appMaps": {
+    "message": "Maps",
+    "description": "Short label for Google Maps in the Google apps panel."
+  },
+  "appPhotos": {
+    "message": "Photos",
+    "description": "Short label for Google Photos in the Google apps panel."
+  },
+  "appTranslate": {
+    "message": "Translate",
+    "description": "Short label for Google Translate in the Google apps panel."
+  },
+  "firstDayTitle": {
+    "message": "Want anything else here?",
+    "description": "Heading of the one-time first-day setup bar."
+  },
+  "firstDayWeather": {
+    "message": "Weather",
+    "description": "Weather toggle button in the first-day setup bar."
+  },
+  "firstDayWeatherAsk": {
+    "message": "Which city for weather?",
+    "description": "Prompt in the city box opened from the first-day bar."
+  },
+  "firstDayWeatherShow": {
+    "message": "Show",
+    "description": "Search button in the first-day weather city box."
+  },
+  "firstDayWeatherHint": {
+    "message": "The city you enter goes to nexuscortex.dev to look up the weather. Your own location is never read.",
+    "description": "Privacy note under the first-day weather city box."
+  },
+  "firstDayClose": {
+    "message": "Close and don't ask again",
+    "description": "Accessible label of the close button on the first-day bar."
+  },
   "hideTodos": {
     "message": "Hide to-dos"
   },
@@ -1577,6 +2076,122 @@
   "liveHint": {
     "message": "Moving backgrounds: downloaded once, then they play from this computer. They use a little more battery.",
     "description": "In Settings above the moving backgrounds."
+  },
+  "galleryOpen": {
+    "message": "All backgrounds",
+    "description": "Button under the background swatches in Settings to open the full background gallery."
+  },
+  "galleryTitle": {
+    "message": "Change background",
+    "description": "Title of the background gallery dialog."
+  },
+  "galleryCatAll": {
+    "message": "All",
+    "description": "Gallery category chip: all backgrounds."
+  },
+  "galleryCatMountains": {
+    "message": "Mountains & lakes",
+    "description": "Gallery category chip: mountain and lake photos."
+  },
+  "galleryCatSea": {
+    "message": "Sea",
+    "description": "Gallery category chip: sea and ocean photos."
+  },
+  "galleryCatSky": {
+    "message": "Sky",
+    "description": "Gallery category chip: sky, aurora, and star photos."
+  },
+  "galleryCatNature": {
+    "message": "Forest & desert",
+    "description": "Gallery category chip: forest and desert photos."
+  },
+  "galleryCatFields": {
+    "message": "Flowers & fields",
+    "description": "Gallery category chip: flower and field photos."
+  },
+  "galleryCatCity": {
+    "message": "City",
+    "description": "Gallery category chip: city photos."
+  },
+  "galleryCatLive": {
+    "message": "Moving",
+    "description": "Gallery category chip: moving/animated backgrounds."
+  },
+  "galleryCatSolid": {
+    "message": "Colors",
+    "description": "Gallery category chip: mesh gradients, default background, and solid colors."
+  },
+  "galleryCatMine": {
+    "message": "My images",
+    "description": "Gallery category chip: user uploaded images and videos."
+  },
+  "galleryDailyTitle": {
+    "message": "New every day",
+    "description": "Title on the daily photo cell in the background gallery."
+  },
+  "galleryDailyHint": {
+    "message": "Changes daily instead of staying fixed",
+    "description": "Short subtitle on the daily photo cell explaining it replaces a fixed background."
+  },
+  "galleryLiveBadge": {
+    "message": "Animated · uses more battery",
+    "description": "Short badge on animated background cells noting slightly higher battery use."
+  },
+  "galleryUploadImage": {
+    "message": "Use my image",
+    "description": "Label on the upload image cell in the background gallery."
+  },
+  "galleryMyImage": {
+    "message": "My uploaded image",
+    "description": "Name of the user uploaded image in the background gallery."
+  },
+  "galleryMyVideo": {
+    "message": "My uploaded video",
+    "description": "Name of the user uploaded video in the background gallery."
+  },
+  "galleryRestore": {
+    "message": "Restore",
+    "description": "Button in the background gallery footer to restore the background that was active when it opened."
+  },
+  "galleryApplied": {
+    "message": "Applied — previewing behind",
+    "description": "Footer status text after picking a background in the gallery."
+  },
+  "galleryRestored": {
+    "message": "Restored to the previous background",
+    "description": "Footer status text after clicking Restore in the gallery."
+  },
+  "galleryLoadingPhoto": {
+    "message": "Downloading full photo…",
+    "description": "Footer status text while a remote full-size photo downloads."
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — showing preview; full photo loads when online",
+    "description": "Footer status text when offline and showing a photo preview."
+  },
+  "galleryLoadingLive": {
+    "message": "Downloading moving background…",
+    "description": "Footer status text while a moving background video downloads."
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — moving background downloads when online",
+    "description": "Footer status text when offline and a moving background cannot download yet."
+  },
+  "galleryOverriddenGroup": {
+    "message": "This group has its own background — changes apply to other groups",
+    "description": "Footer status text in the background gallery when the current group has its own background override."
+  },
+  "galleryOverriddenSpace": {
+    "message": "This Space has its own background — changes apply to other Spaces",
+    "description": "Footer status text in the background gallery when the current Space has its own background override."
+  },
+  "galleryFailedPhoto": {
+    "message": "Couldn't download — showing preview; click again to retry",
+    "description": "Footer status text when online but downloading a full-size photo failed."
+  },
+  "galleryLoadingVideo": {
+    "message": "Loading video…",
+    "description": "Footer status text while reading an uploaded video."
   },
   "bgLoading": {
     "message": "Loading the moving background",
@@ -2919,10 +3534,10 @@
     "message": "View and toggle your installed extensions from the drawer."
   },
   "permNotificationsTitle": {
-    "message": "To-do reminders"
+    "message": "Reminders and timers"
   },
   "permNotificationsDesc": {
-    "message": "Show desktop notifications when a to-do is due."
+    "message": "Show desktop notifications when a to-do is due or a timer ends."
   },
   "permGroupWeb": {
     "message": "Website content access (off by default)"

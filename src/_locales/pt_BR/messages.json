@@ -253,6 +253,93 @@
   "bgStars": {
     "message": "Foto de céu estrelado"
   },
+  "bgGlacier": {
+    "message": "Foto de lago glacial"
+  },
+  "bgAutumnlake": {
+    "message": "Foto de lago no outono"
+  },
+  "bgSakura": {
+    "message": "Foto do Monte Fuji e flores de cerejeira"
+  },
+  "bgDawnpeaks": {
+    "message": "Foto de picos ao amanhecer"
+  },
+  "bgSnowrange": {
+    "message": "Foto de montanhas nevadas e estrada"
+  },
+  "bgCanoe": {
+    "message": "Foto de canoa vermelha à beira do lago"
+  },
+  "bgRidge": {
+    "message": "Foto de montanhas e lagos"
+  },
+  "bgTurquoise": {
+    "message": "Foto de baía azul-turquesa"
+  },
+  "bgShore": {
+    "message": "Foto de praia de areia"
+  },
+  "bgCove": {
+    "message": "Foto de arco de rocha na costa"
+  },
+  "bgCalmsea": {
+    "message": "Foto de mar calmo"
+  },
+  "bgDusksea": {
+    "message": "Foto de mar ao anoitecer"
+  },
+  "bgCloudsea": {
+    "message": "Foto de mar de nuvens"
+  },
+  "bgPinksky": {
+    "message": "Foto de céu rosa"
+  },
+  "bgStreaks": {
+    "message": "Foto de pôr do sol com nuvens alongadas"
+  },
+  "bgFujiclouds": {
+    "message": "Foto de nuvens rosas"
+  },
+  "bgOverclouds": {
+    "message": "Foto de crepúsculo acima das nuvens"
+  },
+  "bgMistforest": {
+    "message": "Foto de floresta verde com neblina"
+  },
+  "bgSnowforest": {
+    "message": "Foto de floresta nevada"
+  },
+  "bgAutumnaerial": {
+    "message": "Foto de floresta de outono vista de cima"
+  },
+  "bgPinkdunes": {
+    "message": "Foto de dunas rosas"
+  },
+  "bgStarrydesert": {
+    "message": "Foto de deserto estrelado"
+  },
+  "bgHills": {
+    "message": "Foto de colinas verdes"
+  },
+  "bgTeahills": {
+    "message": "Foto de colinas de chá"
+  },
+  "bgLavender": {
+    "message": "Foto de lavanda"
+  },
+  "bgTulips": {
+    "message": "Foto de tulipas"
+  },
+  "bgSkyline": {
+    "message": "Foto de horizonte urbano"
+  },
+  "bgBluehour": {
+    "message": "Foto de cidade ao cair da noite"
+  },
+  "bgHazecity": {
+    "message": "Foto de cidade ao pôr do sol"
+  },
   "bgSunset": {
     "message": "Foto de pôr do sol nas montanhas"
   },
@@ -292,6 +379,33 @@
   "searchEngineAdd": {
     "message": "Adicionar mecanismo de pesquisa"
   },
+  "searchSuggestions": {
+    "message": "Sugestões de pesquisa"
+  },
+  "searchSuggestToggle": {
+    "message": "Sugestões"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Ver sugestões enquanto digita? Escolha um buscador"
+  },
+  "searchSuggestAskDesc": {
+    "message": "O que você digita é enviado a ele. O navegador pedirá permissão uma vez."
+  },
+  "searchSuggestAskNo": {
+    "message": "Não, obrigado"
+  },
+  "searchSuggestWith": {
+    "message": "Pesquisar “$2” no $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Sugestões de $1. Clique no ícone à esquerda para trocar."
+  },
+  "searchSuggestOff": {
+    "message": "Desativar sugestões"
+  },
+  "searchSuggestYourSite": {
+    "message": "Seu site · Enter para abrir"
+  },
   "searchEngineUrl": {
     "message": "URL de pesquisa (use %s para o termo)"
   },
@@ -309,6 +423,171 @@
   },
   "openInNewTab": {
     "message": "Abrir em nova aba"
+  },
+  "addDialogTitle": {
+    "message": "Adicionar"
+  },
+  "addTabSite": {
+    "message": "Site"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Calendário"
+  },
+  "widgetCalendarDesc": {
+    "message": "Ver a data, clique para o mês"
+  },
+  "widgetCountdown": {
+    "message": "Contagem regressiva"
+  },
+  "widgetCountdownDesc": {
+    "message": "Aniversários, provas, prazos"
+  },
+  "widgetClock": {
+    "message": "Relógio mundial"
+  },
+  "widgetClockDesc": {
+    "message": "Até 3 cidades"
+  },
+  "widgetTimer": {
+    "message": "Temporizador"
+  },
+  "widgetTimerDesc": {
+    "message": "Foco de 25 min ou personalizado"
+  },
+  "widgetAlreadyHave": {
+    "message": "Clima e tarefas já estão disponíveis:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Clima"
+  },
+  "widgetTodoBtn": {
+    "message": "Tarefas"
+  },
+  "widgetLimit": {
+    "message": "Até $1 widgets"
+  },
+  "widgetsHeading": {
+    "message": "Widgets da página inicial"
+  },
+  "widgetOpenMonth": {
+    "message": "Mês inteiro"
+  },
+  "widgetPrevMonth": {
+    "message": "Mês anterior"
+  },
+  "widgetNextMonth": {
+    "message": "Próximo mês"
+  },
+  "widgetToday": {
+    "message": "Hoje"
+  },
+  "widgetYesterday": {
+    "message": "Ontem"
+  },
+  "widgetTomorrow": {
+    "message": "Amanhã"
+  },
+  "widgetAhead": {
+    "message": "$1 à frente"
+  },
+  "widgetBehind": {
+    "message": "$1 atrás"
+  },
+  "widgetSameTime": {
+    "message": "Mesmo horário"
+  },
+  "widgetHoursShort": {
+    "message": "$1 h"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 h $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Falta $1 dia"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Faltam $1 dias"
+  },
+  "widgetDaysSince_one": {
+    "message": "Há $1 dia"
+  },
+  "widgetDaysSince_other": {
+    "message": "Há $1 dias"
+  },
+  "widgetInvalidDate": {
+    "message": "Data inválida"
+  },
+  "widgetUnknownZone": {
+    "message": "Fuso horário desconhecido"
+  },
+  "widgetTimerStart": {
+    "message": "Iniciar"
+  },
+  "widgetTimerPause": {
+    "message": "Pausar"
+  },
+  "widgetTimerResume": {
+    "message": "Retomar"
+  },
+  "widgetTimerReset": {
+    "message": "Redefinir"
+  },
+  "widgetTimerDone": {
+    "message": "Tempo esgotado"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minutos (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Opções do widget"
+  },
+  "widgetEdit": {
+    "message": "Editar…"
+  },
+  "widgetRemove": {
+    "message": "Remover"
+  },
+  "widgetRemoved": {
+    "message": "“$1” removido"
+  },
+  "widgetTitleLabel": {
+    "message": "Título"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "ex.: Entrega, Aniversário"
+  },
+  "widgetDateLabel": {
+    "message": "Data"
+  },
+  "widgetCitySearch": {
+    "message": "Buscar cidade, país ou fuso horário"
+  },
+  "widgetCityLabel": {
+    "message": "Nome exibido"
+  },
+  "widgetCityEmpty": {
+    "message": "Nenhuma cidade adicionada"
+  },
+  "widgetCityLimit": {
+    "message": "Até $1 cidades"
+  },
+  "widgetCityNoMatch": {
+    "message": "Nenhuma cidade encontrada"
+  },
+  "enlargeDial": {
+    "message": "Aumentar"
+  },
+  "restoreSize": {
+    "message": "Tamanho normal"
+  },
+  "wideDialLimit": {
+    "message": "Até $1 sites aumentados"
   },
   "openDialsInNewTab": {
     "message": "Abrir sites em uma nova aba"
@@ -460,6 +739,69 @@
   },
   "syncStopAll": {
     "message": "Parar em todos e excluir"
+  },
+  "phoneTitle": {
+    "message": "Ver meus sites no celular"
+  },
+  "phoneHint": {
+    "message": "Escaneie com a câmera do celular. Sem app, sem conta."
+  },
+  "phoneStored": {
+    "message": "Ao ativar, sua lista de sites fica guardada em nexuscortex.dev, criptografada, então não conseguimos lê-la. Qualquer pessoa com o código pode vê-la."
+  },
+  "phoneQrAlt": {
+    "message": "QR code para abrir seus sites no celular"
+  },
+  "phoneRuleReadOnly": {
+    "message": "No celular é só ver e abrir — nada pode ser alterado"
+  },
+  "phoneRulePrivate": {
+    "message": "Notas, tarefas e histórico nunca são incluídos"
+  },
+  "phoneRuleWarning": {
+    "message": "Quem tiver este código vê sua lista de sites — não compartilhe"
+  },
+  "phoneCopyLink": {
+    "message": "Copiar link"
+  },
+  "phoneLinkCopied": {
+    "message": "Link copiado. Mantenha em sigilo."
+  },
+  "phoneRotate": {
+    "message": "Gerar novo código (o antigo expira)"
+  },
+  "phoneRotated": {
+    "message": "Novo código pronto. O antigo foi desativado."
+  },
+  "phoneRotatedPending": {
+    "message": "Novo código pronto, mas não foi possível excluir o antigo. Vamos tentar de novo online."
+  },
+  "phoneOffPending": {
+    "message": "Desativado, mas o link antigo ainda não foi excluído. Vamos tentar de novo online."
+  },
+  "phoneOff": {
+    "message": "Desativado e excluído."
+  },
+  "phoneUnavailable": {
+    "message": "A visualização no celular ainda não está aberta."
+  },
+  "phoneOffline": {
+    "message": "Não foi possível conectar ao servidor. Tente novamente."
+  },
+  "phoneTooLong": {
+    "message": "Sua lista de sites é grande demais para o celular."
+  },
+  "phoneRateLimited": {
+    "message": "Muitas tentativas. Aguarde um minuto."
+  },
+  "phoneFailed": {
+    "message": "Não foi possível atualizar. Tente novamente."
+  },
+  "phoneLastUpdated": {
+    "message": "Última atualização: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "A última atualização falhou — tentaremos novamente automaticamente."
   },
   "confirmSyncStopAll": {
     "message": "Parar a sincronização entre navegadores em todos eles? A lista em nexuscortex.dev é excluída, e seus outros navegadores param na próxima vez que abrirem uma nova guia. Cada navegador fica com seus atalhos."
@@ -793,6 +1135,9 @@
   "addedSites": {
     "message": "O Tabdial adicionou $1.",
     "description": "$1 = nSites."
+  },
+  "addedSitesTo": {
+    "message": "$1 adicionado a “$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Os sites que você mais visita já estão aqui."
@@ -1151,6 +1496,69 @@
   "todos": {
     "message": "Tarefas"
   },
+  "googleApps": {
+    "message": "Apps do Google"
+  },
+  "showGoogleApps": {
+    "message": "Mostrar botão Apps do Google"
+  },
+  "appsPickForHome": {
+    "message": "Adicionar ao início"
+  },
+  "appsHideButton": {
+    "message": "Ocultar este botão"
+  },
+  "appsAdd": {
+    "message": "Adicionar ao início"
+  },
+  "appsAddCount_one": {
+    "message": "Adicionar ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Adicionar ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Adicionado"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Agenda"
+  },
+  "appDocs": {
+    "message": "Docs"
+  },
+  "appSheets": {
+    "message": "Planilhas"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Fotos"
+  },
+  "appTranslate": {
+    "message": "Tradutor"
+  },
+  "firstDayTitle": {
+    "message": "Quer colocar mais alguma coisa?"
+  },
+  "firstDayWeather": {
+    "message": "Clima"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Clima de qual cidade?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Mostrar"
+  },
+  "firstDayWeatherHint": {
+    "message": "A cidade digitada é enviada a nexuscortex.dev para consultar a previsão do tempo. Sua localização não é lida."
+  },
+  "firstDayClose": {
+    "message": "Fechar e não perguntar mais"
+  },
   "hideTodos": {
     "message": "Ocultar tarefas"
   },
@@ -1395,6 +1803,93 @@
   },
   "liveHint": {
     "message": "Fundos em movimento: baixados uma vez, depois tocam a partir deste computador. Gastam um pouco mais de bateria."
+  },
+  "galleryOpen": {
+    "message": "Todos os fundos"
+  },
+  "galleryTitle": {
+    "message": "Trocar fundo"
+  },
+  "galleryCatAll": {
+    "message": "Todos"
+  },
+  "galleryCatMountains": {
+    "message": "Montanhas e lagos"
+  },
+  "galleryCatSea": {
+    "message": "Mar"
+  },
+  "galleryCatSky": {
+    "message": "Céu"
+  },
+  "galleryCatNature": {
+    "message": "Floresta e deserto"
+  },
+  "galleryCatFields": {
+    "message": "Flores e campos"
+  },
+  "galleryCatCity": {
+    "message": "Cidade"
+  },
+  "galleryCatLive": {
+    "message": "Em movimento"
+  },
+  "galleryCatSolid": {
+    "message": "Cores"
+  },
+  "galleryCatMine": {
+    "message": "Minhas imagens"
+  },
+  "galleryDailyTitle": {
+    "message": "Nova todo dia"
+  },
+  "galleryDailyHint": {
+    "message": "Muda diariamente em vez de ficar fixa"
+  },
+  "galleryLiveBadge": {
+    "message": "Em movimento · gasta mais bateria"
+  },
+  "galleryUploadImage": {
+    "message": "Usar minha imagem"
+  },
+  "galleryMyImage": {
+    "message": "Minha imagem enviada"
+  },
+  "galleryMyVideo": {
+    "message": "Meu vídeo enviado"
+  },
+  "galleryRestore": {
+    "message": "Restaurar"
+  },
+  "galleryApplied": {
+    "message": "Aplicado — prévia atrás"
+  },
+  "galleryRestored": {
+    "message": "Fundo anterior restaurado"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Baixando foto completa…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — mostrando prévia; a foto completa carrega online"
+  },
+  "galleryLoadingLive": {
+    "message": "Baixando fundo em movimento…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — o fundo em movimento baixa quando conectar"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Este grupo tem seu próprio fundo — a mudança vale para outros grupos"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Este espaço tem seu próprio fundo — a mudança vale para outros espaços"
+  },
+  "galleryFailedPhoto": {
+    "message": "Não foi possível baixar — mostrando prévia; clique de novo para tentar"
+  },
+  "galleryLoadingVideo": {
+    "message": "Carregando vídeo…"
   },
   "bgLoading": {
     "message": "Carregando o fundo em movimento"
@@ -2658,10 +3153,10 @@
     "message": "Ver e alternar extensões instaladas direto na gaveta."
   },
   "permNotificationsTitle": {
-    "message": "Lembretes de tarefas"
+    "message": "Lembretes e temporizador"
   },
   "permNotificationsDesc": {
-    "message": "Mostrar notificações quando uma tarefa vencer."
+    "message": "Mostrar notificações quando uma tarefa vencer ou um temporizador terminar."
   },
   "permGroupWeb": {
     "message": "Leitura de conteúdo de sites (desativada por padrão)"

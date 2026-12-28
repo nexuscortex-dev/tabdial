@@ -228,6 +228,93 @@
   "bgStars": {
     "message": "Zdjęcie gwiaździstego nieba"
   },
+  "bgGlacier": {
+    "message": "Zdjęcie jeziora lodowcowego"
+  },
+  "bgAutumnlake": {
+    "message": "Zdjęcie jesiennego jeziora"
+  },
+  "bgSakura": {
+    "message": "Zdjęcie góry Fudżi i kwiatów wiśni"
+  },
+  "bgDawnpeaks": {
+    "message": "Zdjęcie szczytów o świcie"
+  },
+  "bgSnowrange": {
+    "message": "Zdjęcie ośnieżonych gór i drogi"
+  },
+  "bgCanoe": {
+    "message": "Zdjęcie czerwonego kanu nad jeziorem"
+  },
+  "bgRidge": {
+    "message": "Zdjęcie gór i jezior"
+  },
+  "bgTurquoise": {
+    "message": "Zdjęcie turkusowej zatoki"
+  },
+  "bgShore": {
+    "message": "Zdjęcie piaszczystej plaży"
+  },
+  "bgCove": {
+    "message": "Zdjęcie skalnego łuku na wybrzeżu"
+  },
+  "bgCalmsea": {
+    "message": "Zdjęcie spokojnego morza"
+  },
+  "bgDusksea": {
+    "message": "Zdjęcie morza o zmierzchu"
+  },
+  "bgCloudsea": {
+    "message": "Zdjęcie morza chmur"
+  },
+  "bgPinksky": {
+    "message": "Zdjęcie różowego nieba"
+  },
+  "bgStreaks": {
+    "message": "Zdjęcie zachodu słońca z pasiastymi chmurami"
+  },
+  "bgFujiclouds": {
+    "message": "Zdjęcie różowych chmur"
+  },
+  "bgOverclouds": {
+    "message": "Zdjęcie zmierzchu ponad chmurami"
+  },
+  "bgMistforest": {
+    "message": "Zdjęcie mglistego zielonego lasu"
+  },
+  "bgSnowforest": {
+    "message": "Zdjęcie ośnieżonego lasu"
+  },
+  "bgAutumnaerial": {
+    "message": "Zdjęcie jesiennego lasu z góry"
+  },
+  "bgPinkdunes": {
+    "message": "Zdjęcie różowych wydm"
+  },
+  "bgStarrydesert": {
+    "message": "Zdjęcie gwiaździstej pustyni"
+  },
+  "bgHills": {
+    "message": "Zdjęcie zielonych wzgórz"
+  },
+  "bgTeahills": {
+    "message": "Zdjęcie wzgórz herbacianych"
+  },
+  "bgLavender": {
+    "message": "Zdjęcie lawendy"
+  },
+  "bgTulips": {
+    "message": "Zdjęcie tulipanów"
+  },
+  "bgSkyline": {
+    "message": "Zdjęcie panoramy miasta"
+  },
+  "bgBluehour": {
+    "message": "Zdjęcie miasta o zmroku"
+  },
+  "bgHazecity": {
+    "message": "Zdjęcie miasta o zachodzie słońca"
+  },
   "bgSunset": {
     "message": "Zdjęcie zachodu słońca w górach"
   },
@@ -267,6 +354,33 @@
   "searchEngineAdd": {
     "message": "Dodaj wyszukiwarkę"
   },
+  "searchSuggestions": {
+    "message": "Podpowiedzi wyszukiwania"
+  },
+  "searchSuggestToggle": {
+    "message": "Podpowiedzi"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Pokazywać podpowiedzi podczas pisania? Wybierz wyszukiwarkę"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Wpisywane słowa zostaną do niej wysłane. Przeglądarka poprosi o zgodę jeden raz."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nie, dziękuję"
+  },
+  "searchSuggestWith": {
+    "message": "Szukaj „$2” w $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Podpowiedzi z $1. Kliknij ikonę po lewej, aby zmienić."
+  },
+  "searchSuggestOff": {
+    "message": "Wyłącz podpowiedzi"
+  },
+  "searchSuggestYourSite": {
+    "message": "Twoja strona, Enter otwiera"
+  },
   "searchEngineUrl": {
     "message": "URL wyszukiwania (użyj %s dla zapytania)"
   },
@@ -284,6 +398,177 @@
   },
   "openInNewTab": {
     "message": "Otwórz w nowej karcie"
+  },
+  "addDialogTitle": {
+    "message": "Dodaj"
+  },
+  "addTabSite": {
+    "message": "Witryna"
+  },
+  "addTabWidget": {
+    "message": "Widżet"
+  },
+  "widgetCalendar": {
+    "message": "Kalendarz"
+  },
+  "widgetCalendarDesc": {
+    "message": "Data i cały miesiąc po kliknięciu"
+  },
+  "widgetCountdown": {
+    "message": "Odliczanie"
+  },
+  "widgetCountdownDesc": {
+    "message": "Urodziny, egzaminy, terminy"
+  },
+  "widgetClock": {
+    "message": "Zegar światowy"
+  },
+  "widgetClockDesc": {
+    "message": "Do 3 miast"
+  },
+  "widgetTimer": {
+    "message": "Minutnik"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min skupienia lub własny czas"
+  },
+  "widgetAlreadyHave": {
+    "message": "Pogoda i zadania już są:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Pogoda"
+  },
+  "widgetTodoBtn": {
+    "message": "Zadania"
+  },
+  "widgetLimit": {
+    "message": "Maksymalnie $1 widżety"
+  },
+  "widgetsHeading": {
+    "message": "Widżety strony głównej"
+  },
+  "widgetOpenMonth": {
+    "message": "Cały miesiąc"
+  },
+  "widgetPrevMonth": {
+    "message": "Poprzedni miesiąc"
+  },
+  "widgetNextMonth": {
+    "message": "Następny miesiąc"
+  },
+  "widgetToday": {
+    "message": "Dzisiaj"
+  },
+  "widgetYesterday": {
+    "message": "Wczoraj"
+  },
+  "widgetTomorrow": {
+    "message": "Jutro"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Ten sam czas"
+  },
+  "widgetHoursShort": {
+    "message": "$1 godz."
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 godz. $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Został $1 dzień"
+  },
+  "widgetDaysLeft_few": {
+    "message": "Zostały $1 dni"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Zostało $1 dni"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 dzień temu"
+  },
+  "widgetDaysSince_few": {
+    "message": "$1 dni temu"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 dni temu"
+  },
+  "widgetInvalidDate": {
+    "message": "Nieprawidłowa data"
+  },
+  "widgetUnknownZone": {
+    "message": "Nieznana strefa czasowa"
+  },
+  "widgetTimerStart": {
+    "message": "Start"
+  },
+  "widgetTimerPause": {
+    "message": "Pauza"
+  },
+  "widgetTimerResume": {
+    "message": "Wznów"
+  },
+  "widgetTimerReset": {
+    "message": "Resetuj"
+  },
+  "widgetTimerDone": {
+    "message": "Czas minął"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minuty (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Opcje widżetu"
+  },
+  "widgetEdit": {
+    "message": "Edytuj…"
+  },
+  "widgetRemove": {
+    "message": "Usuń"
+  },
+  "widgetRemoved": {
+    "message": "Usunięto „$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "Tytuł"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "np. Urodziny, Termin"
+  },
+  "widgetDateLabel": {
+    "message": "Data"
+  },
+  "widgetCitySearch": {
+    "message": "Szukaj miasta, kraju lub strefy"
+  },
+  "widgetCityLabel": {
+    "message": "Wyświetlana nazwa"
+  },
+  "widgetCityEmpty": {
+    "message": "Nie dodano jeszcze miast"
+  },
+  "widgetCityLimit": {
+    "message": "Maksymalnie $1 miasta"
+  },
+  "widgetCityNoMatch": {
+    "message": "Brak pasujących miast"
+  },
+  "enlargeDial": {
+    "message": "Powiększ"
+  },
+  "restoreSize": {
+    "message": "Zwykły rozmiar"
+  },
+  "wideDialLimit": {
+    "message": "Maksymalnie $1 powiększonych witryn"
   },
   "openDialsInNewTab": {
     "message": "Otwieraj strony w nowej karcie"
@@ -434,6 +719,69 @@
   },
   "syncStopAll": {
     "message": "Zatrzymaj wszędzie i usuń"
+  },
+  "phoneTitle": {
+    "message": "Zobacz moje strony na telefonie"
+  },
+  "phoneHint": {
+    "message": "Zeskanuj aparatem telefonu. Bez aplikacji i bez konta."
+  },
+  "phoneStored": {
+    "message": "Po włączeniu lista Twoich stron jest przechowywana na nexuscortex.dev w postaci zaszyfrowanej, więc nie możemy jej odczytać. Każdy, kto ma kod, może ją zobaczyć."
+  },
+  "phoneQrAlt": {
+    "message": "Kod QR do otwarcia stron na telefonie"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Na telefonie tylko podgląd i otwieranie — bez zmian"
+  },
+  "phoneRulePrivate": {
+    "message": "Notatki, zadania i historia przeglądania nigdy nie są wysyłane"
+  },
+  "phoneRuleWarning": {
+    "message": "Każdy z tym kodem zobaczy Twoją listę — nie udostępniaj go"
+  },
+  "phoneCopyLink": {
+    "message": "Kopiuj link"
+  },
+  "phoneLinkCopied": {
+    "message": "Link skopiowany. Zachowaj go dla siebie."
+  },
+  "phoneRotate": {
+    "message": "Nowy kod (stary przestanie działać)"
+  },
+  "phoneRotated": {
+    "message": "Nowy kod gotowy. Stary kod jest już nieważny."
+  },
+  "phoneRotatedPending": {
+    "message": "Nowy kod gotowy, ale starego nie udało się usunąć. Ponowimy próbę online."
+  },
+  "phoneOffPending": {
+    "message": "Wyłączono, ale starego linku nie udało się usunąć. Ponowimy próbę online."
+  },
+  "phoneOff": {
+    "message": "Wyłączono i usunięto."
+  },
+  "phoneUnavailable": {
+    "message": "Widok na telefon nie jest jeszcze dostępny."
+  },
+  "phoneOffline": {
+    "message": "Brak połączenia z serwerem. Spróbuj ponownie."
+  },
+  "phoneTooLong": {
+    "message": "Lista stron jest za duża dla widoku na telefon."
+  },
+  "phoneRateLimited": {
+    "message": "Za dużo prób. Poczekaj minutę."
+  },
+  "phoneFailed": {
+    "message": "Nie udało się zaktualizować widoku. Spróbuj ponownie."
+  },
+  "phoneLastUpdated": {
+    "message": "Ostatnia aktualizacja: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Ostatnia aktualizacja nie powiodła się — ponowimy próbę automatycznie."
   },
   "confirmSyncStopAll": {
     "message": "Zatrzymać synchronizację między przeglądarkami wszędzie? Lista na nexuscortex.dev zostanie usunięta, a inne przeglądarki zatrzymają się, gdy następnym razem otworzą nową kartę. Każda przeglądarka zachowa swoje strony."
@@ -740,6 +1088,9 @@
   },
   "addedSites": {
     "message": "Dodano: $1."
+  },
+  "addedSitesTo": {
+    "message": "Dodano $1 do „$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Twoje najczęściej odwiedzane strony już tu są."
@@ -1098,6 +1449,72 @@
   "todos": {
     "message": "Zadania"
   },
+  "googleApps": {
+    "message": "Aplikacje Google"
+  },
+  "showGoogleApps": {
+    "message": "Pokaż przycisk aplikacji Google"
+  },
+  "appsPickForHome": {
+    "message": "Dodaj wybrane na start"
+  },
+  "appsHideButton": {
+    "message": "Ukryj ten przycisk"
+  },
+  "appsAdd": {
+    "message": "Dodaj na start"
+  },
+  "appsAddCount_one": {
+    "message": "Dodaj ($1)"
+  },
+  "appsAddCount_few": {
+    "message": "Dodaj ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Dodaj ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Dodano"
+  },
+  "appDrive": {
+    "message": "Dysk"
+  },
+  "appCalendar": {
+    "message": "Kalendarz"
+  },
+  "appDocs": {
+    "message": "Dokumenty"
+  },
+  "appSheets": {
+    "message": "Arkusze"
+  },
+  "appMaps": {
+    "message": "Mapy"
+  },
+  "appPhotos": {
+    "message": "Zdjęcia"
+  },
+  "appTranslate": {
+    "message": "Tłumacz"
+  },
+  "firstDayTitle": {
+    "message": "Chcesz dodać coś jeszcze?"
+  },
+  "firstDayWeather": {
+    "message": "Pogoda"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Pogoda dla jakiego miasta?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Pokaż"
+  },
+  "firstDayWeatherHint": {
+    "message": "Wpisane miasto jest wysyłane do nexuscortex.dev, aby sprawdzić pogodę. Lokalizacja nie jest odczytywana."
+  },
+  "firstDayClose": {
+    "message": "Zamknij i nie pytaj ponownie"
+  },
   "hideTodos": {
     "message": "Ukryj zadania"
   },
@@ -1354,6 +1771,93 @@
   },
   "liveHint": {
     "message": "Ruchome tła: pobierane raz, potem odtwarzane z tego komputera. Zużywają trochę więcej baterii."
+  },
+  "galleryOpen": {
+    "message": "Wszystkie tła"
+  },
+  "galleryTitle": {
+    "message": "Zmień tło"
+  },
+  "galleryCatAll": {
+    "message": "Wszystkie"
+  },
+  "galleryCatMountains": {
+    "message": "Góry i jeziora"
+  },
+  "galleryCatSea": {
+    "message": "Morze"
+  },
+  "galleryCatSky": {
+    "message": "Niebo"
+  },
+  "galleryCatNature": {
+    "message": "Las i pustynia"
+  },
+  "galleryCatFields": {
+    "message": "Kwiaty i pola"
+  },
+  "galleryCatCity": {
+    "message": "Miasto"
+  },
+  "galleryCatLive": {
+    "message": "Ruchome"
+  },
+  "galleryCatSolid": {
+    "message": "Kolory"
+  },
+  "galleryCatMine": {
+    "message": "Moje obrazy"
+  },
+  "galleryDailyTitle": {
+    "message": "Nowe każdego dnia"
+  },
+  "galleryDailyHint": {
+    "message": "Zmienia się codziennie zamiast stałego"
+  },
+  "galleryLiveBadge": {
+    "message": "Animowane · więcej baterii"
+  },
+  "galleryUploadImage": {
+    "message": "Użyj mojego obrazu"
+  },
+  "galleryMyImage": {
+    "message": "Mój przesłany obraz"
+  },
+  "galleryMyVideo": {
+    "message": "Moje przesłane wideo"
+  },
+  "galleryRestore": {
+    "message": "Przywróć"
+  },
+  "galleryApplied": {
+    "message": "Zastosowano — podgląd w tle"
+  },
+  "galleryRestored": {
+    "message": "Przywrócono poprzednie tło"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Pobieranie pełnego zdjęcia…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — widać podgląd; pełne zdjęcie pobierze się po połączeniu"
+  },
+  "galleryLoadingLive": {
+    "message": "Pobieranie ruchomego tła…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — ruchome tło pobierze się po połączeniu"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Ta grupa ma własne tło — zmiana dotyczy pozostałych grup"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Ta przestrzeń ma własne tło — zmiana dotyczy pozostałych przestrzeni"
+  },
+  "galleryFailedPhoto": {
+    "message": "Nie udało się pobrać — widać podgląd; kliknij ponownie, aby ponowić"
+  },
+  "galleryLoadingVideo": {
+    "message": "Wczytywanie wideo…"
   },
   "bgLoading": {
     "message": "Wczytywanie ruchomego tła"
@@ -2617,10 +3121,10 @@
     "message": "Przeglądaj i przełączaj zainstalowane rozszerzenia w panelu."
   },
   "permNotificationsTitle": {
-    "message": "Przypomnienia o zadaniach"
+    "message": "Przypomnienia i minutnik"
   },
   "permNotificationsDesc": {
-    "message": "Wyświetlaj powiadomienia o terminie zadań."
+    "message": "Wyświetlaj powiadomienia o terminie zadań i o końcu odliczania minutnika."
   },
   "permGroupWeb": {
     "message": "Odczyt treści stron (domyślnie wyłączony)"

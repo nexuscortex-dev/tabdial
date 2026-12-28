@@ -253,6 +253,93 @@
   "bgStars": {
     "message": "星空の写真"
   },
+  "bgGlacier": {
+    "message": "氷河湖の写真"
+  },
+  "bgAutumnlake": {
+    "message": "秋の湖の写真"
+  },
+  "bgSakura": {
+    "message": "桜と富士山の写真"
+  },
+  "bgDawnpeaks": {
+    "message": "夜明けの峰々の写真"
+  },
+  "bgSnowrange": {
+    "message": "雪山と道の写真"
+  },
+  "bgCanoe": {
+    "message": "湖畔の赤いカヌーの写真"
+  },
+  "bgRidge": {
+    "message": "山々と湖の写真"
+  },
+  "bgTurquoise": {
+    "message": "エメラルドグリーンの湾の写真"
+  },
+  "bgShore": {
+    "message": "砂浜の写真"
+  },
+  "bgCove": {
+    "message": "海辺の岩のアーチの写真"
+  },
+  "bgCalmsea": {
+    "message": "穏やかな海の写真"
+  },
+  "bgDusksea": {
+    "message": "夕暮れの海の写真"
+  },
+  "bgCloudsea": {
+    "message": "雲海の写真"
+  },
+  "bgPinksky": {
+    "message": "ピンクの空の写真"
+  },
+  "bgStreaks": {
+    "message": "筋雲の夕焼けの写真"
+  },
+  "bgFujiclouds": {
+    "message": "ピンクの雲海の写真"
+  },
+  "bgOverclouds": {
+    "message": "雲の上の黄昏の写真"
+  },
+  "bgMistforest": {
+    "message": "霧に包まれた森の写真"
+  },
+  "bgSnowforest": {
+    "message": "雪の森の写真"
+  },
+  "bgAutumnaerial": {
+    "message": "上から見た紅葉の森の写真"
+  },
+  "bgPinkdunes": {
+    "message": "ピンクの砂丘の写真"
+  },
+  "bgStarrydesert": {
+    "message": "星空と砂漠の写真"
+  },
+  "bgHills": {
+    "message": "緑の丘の写真"
+  },
+  "bgTeahills": {
+    "message": "茶畑の丘の写真"
+  },
+  "bgLavender": {
+    "message": "ラベンダーの写真"
+  },
+  "bgTulips": {
+    "message": "チューリップの写真"
+  },
+  "bgSkyline": {
+    "message": "街のスカイラインの写真"
+  },
+  "bgBluehour": {
+    "message": "夜の始まりの街の写真"
+  },
+  "bgHazecity": {
+    "message": "夕焼けの街の写真"
+  },
   "bgSunset": {
     "message": "夕焼けの山の写真"
   },
@@ -292,6 +379,33 @@
   "searchEngineAdd": {
     "message": "検索エンジンを追加"
   },
+  "searchSuggestions": {
+    "message": "検索候補"
+  },
+  "searchSuggestToggle": {
+    "message": "検索候補"
+  },
+  "searchSuggestAskTitle": {
+    "message": "入力中に検索候補を表示しますか？検索エンジンを選択"
+  },
+  "searchSuggestAskDesc": {
+    "message": "入力した語句が送信されます。ブラウザの確認で「許可」を押してください。"
+  },
+  "searchSuggestAskNo": {
+    "message": "使わない"
+  },
+  "searchSuggestWith": {
+    "message": "$1 で「$2」を検索"
+  },
+  "searchSuggestFrom": {
+    "message": "候補の提供元: $1（左のアイコンから切り替え）"
+  },
+  "searchSuggestOff": {
+    "message": "候補をオフにする"
+  },
+  "searchSuggestYourSite": {
+    "message": "保存したサイト · Enter で開く"
+  },
   "searchEngineUrl": {
     "message": "検索 URL（検索語の位置に %s を指定）"
   },
@@ -309,6 +423,171 @@
   },
   "openInNewTab": {
     "message": "新しいタブで開く"
+  },
+  "addDialogTitle": {
+    "message": "追加"
+  },
+  "addTabSite": {
+    "message": "サイト"
+  },
+  "addTabWidget": {
+    "message": "ウィジェット"
+  },
+  "widgetCalendar": {
+    "message": "カレンダー"
+  },
+  "widgetCalendarDesc": {
+    "message": "日付を表示、クリックで月表示"
+  },
+  "widgetCountdown": {
+    "message": "カウントダウン"
+  },
+  "widgetCountdownDesc": {
+    "message": "誕生日・試験・締切"
+  },
+  "widgetClock": {
+    "message": "世界時計"
+  },
+  "widgetClockDesc": {
+    "message": "最大 3 都市"
+  },
+  "widgetTimer": {
+    "message": "タイマー"
+  },
+  "widgetTimerDesc": {
+    "message": "25 分集中、または自由に設定"
+  },
+  "widgetAlreadyHave": {
+    "message": "天気と ToDo はすでにあります："
+  },
+  "widgetWeatherBtn": {
+    "message": "天気"
+  },
+  "widgetTodoBtn": {
+    "message": "ToDo"
+  },
+  "widgetLimit": {
+    "message": "ウィジェットは最大 $1 個までです"
+  },
+  "widgetsHeading": {
+    "message": "ホームウィジェット"
+  },
+  "widgetOpenMonth": {
+    "message": "月を表示"
+  },
+  "widgetPrevMonth": {
+    "message": "前月"
+  },
+  "widgetNextMonth": {
+    "message": "翌月"
+  },
+  "widgetToday": {
+    "message": "今日"
+  },
+  "widgetYesterday": {
+    "message": "昨日"
+  },
+  "widgetTomorrow": {
+    "message": "明日"
+  },
+  "widgetAhead": {
+    "message": "$1 進み"
+  },
+  "widgetBehind": {
+    "message": "$1 遅れ"
+  },
+  "widgetSameTime": {
+    "message": "同じ時間"
+  },
+  "widgetHoursShort": {
+    "message": "$1 時間"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 時間 $2 分"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 分"
+  },
+  "widgetDaysLeft_one": {
+    "message": "あと $1 日"
+  },
+  "widgetDaysLeft_other": {
+    "message": "あと $1 日"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 日経過"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 日経過"
+  },
+  "widgetInvalidDate": {
+    "message": "無効な日付"
+  },
+  "widgetUnknownZone": {
+    "message": "不明なタイムゾーン"
+  },
+  "widgetTimerStart": {
+    "message": "開始"
+  },
+  "widgetTimerPause": {
+    "message": "一時停止"
+  },
+  "widgetTimerResume": {
+    "message": "再開"
+  },
+  "widgetTimerReset": {
+    "message": "リセット"
+  },
+  "widgetTimerDone": {
+    "message": "時間です"
+  },
+  "widgetTimerMinutes": {
+    "message": "分（1–180）"
+  },
+  "widgetMenu": {
+    "message": "ウィジェットの操作"
+  },
+  "widgetEdit": {
+    "message": "編集…"
+  },
+  "widgetRemove": {
+    "message": "削除"
+  },
+  "widgetRemoved": {
+    "message": "「$1」を削除しました"
+  },
+  "widgetTitleLabel": {
+    "message": "タイトル"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "例：誕生日、締切"
+  },
+  "widgetDateLabel": {
+    "message": "日付"
+  },
+  "widgetCitySearch": {
+    "message": "都市・国・タイムゾーンを検索"
+  },
+  "widgetCityLabel": {
+    "message": "表示名"
+  },
+  "widgetCityEmpty": {
+    "message": "都市がまだありません"
+  },
+  "widgetCityLimit": {
+    "message": "最大 $1 都市までです"
+  },
+  "widgetCityNoMatch": {
+    "message": "一致する都市がありません"
+  },
+  "enlargeDial": {
+    "message": "拡大"
+  },
+  "restoreSize": {
+    "message": "元のサイズに戻す"
+  },
+  "wideDialLimit": {
+    "message": "拡大できるサイトは最大 $1 件までです"
   },
   "openDialsInNewTab": {
     "message": "サイトを新しいタブで開く"
@@ -460,6 +739,69 @@
   },
   "syncStopAll": {
     "message": "すべてで停止して削除"
+  },
+  "phoneTitle": {
+    "message": "スマートフォンでマイサイトを見る"
+  },
+  "phoneHint": {
+    "message": "スマートフォンのカメラでスキャンしてください。アプリもアカウントも不要です。"
+  },
+  "phoneStored": {
+    "message": "オンにすると、サイト一覧が暗号化されて nexuscortex.dev に保存されます。運営側では読み取れませんが、コードを知っている人は閲覧できます。"
+  },
+  "phoneQrAlt": {
+    "message": "スマートフォンでサイトを開く QR コード"
+  },
+  "phoneRuleReadOnly": {
+    "message": "スマートフォンでは閲覧と移動のみ可能で、変更できません"
+  },
+  "phoneRulePrivate": {
+    "message": "メモ、ToDo、閲覧履歴は含まれません"
+  },
+  "phoneRuleWarning": {
+    "message": "このコードを知っている人はサイト一覧を見られます。共有しないでください"
+  },
+  "phoneCopyLink": {
+    "message": "リンクをコピー"
+  },
+  "phoneLinkCopied": {
+    "message": "リンクをコピーしました。他の人に共有しないでください。"
+  },
+  "phoneRotate": {
+    "message": "新しいコードに切り替える（古い方は無効）"
+  },
+  "phoneRotated": {
+    "message": "新しいコードに切り替えました。古いコードは無効になりました。"
+  },
+  "phoneRotatedPending": {
+    "message": "新しいコードに切り替えましたが、古いコードを削除できませんでした。オンライン時に再試行します。"
+  },
+  "phoneOffPending": {
+    "message": "オフにしましたが、古いリンクをサーバーから削除できませんでした。オンライン時に再試行します。"
+  },
+  "phoneOff": {
+    "message": "オフにしてリンクを削除しました。"
+  },
+  "phoneUnavailable": {
+    "message": "スマートフォン表示はまだ利用できません。"
+  },
+  "phoneOffline": {
+    "message": "サーバーに接続できませんでした。後でもう一度お試しください。"
+  },
+  "phoneTooLong": {
+    "message": "サイト一覧が大きすぎるため、スマートフォンに送信できません。"
+  },
+  "phoneRateLimited": {
+    "message": "操作が多すぎます。1分ほどお待ちください。"
+  },
+  "phoneFailed": {
+    "message": "更新できませんでした。もう一度お試しください。"
+  },
+  "phoneLastUpdated": {
+    "message": "最終更新: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "前回の更新に失敗しました。後で自動的に再試行します。"
   },
   "confirmSyncStopAll": {
     "message": "ブラウザ間の同期をすべてのブラウザで停止しますか？nexuscortex.dev 上の一覧は削除され、ほかのブラウザは次に新しいタブを開いたときに同期を停止します。サイトは各ブラウザに残ります。"
@@ -793,6 +1135,9 @@
   "addedSites": {
     "message": "$1 を追加しました。",
     "description": "$1 = nSites."
+  },
+  "addedSitesTo": {
+    "message": "$1を「$2」に追加しました。"
   },
   "mostVisitedAlreadyHere": {
     "message": "よく見るサイトはすでに追加されています。"
@@ -1151,6 +1496,69 @@
   "todos": {
     "message": "ToDo"
   },
+  "googleApps": {
+    "message": "Google アプリ"
+  },
+  "showGoogleApps": {
+    "message": "Google アプリボタンを表示"
+  },
+  "appsPickForHome": {
+    "message": "選んでホームに追加"
+  },
+  "appsHideButton": {
+    "message": "このボタンを隠す"
+  },
+  "appsAdd": {
+    "message": "ホームに追加"
+  },
+  "appsAddCount_one": {
+    "message": "ホームに追加（$1）"
+  },
+  "appsAddCount_other": {
+    "message": "ホームに追加（$1）"
+  },
+  "appsAlreadyOnHome": {
+    "message": "追加済み"
+  },
+  "appDrive": {
+    "message": "ドライブ"
+  },
+  "appCalendar": {
+    "message": "カレンダー"
+  },
+  "appDocs": {
+    "message": "ドキュメント"
+  },
+  "appSheets": {
+    "message": "スプレッドシート"
+  },
+  "appMaps": {
+    "message": "マップ"
+  },
+  "appPhotos": {
+    "message": "フォト"
+  },
+  "appTranslate": {
+    "message": "翻訳"
+  },
+  "firstDayTitle": {
+    "message": "ほかにも追加しますか？"
+  },
+  "firstDayWeather": {
+    "message": "天気"
+  },
+  "firstDayWeatherAsk": {
+    "message": "どの都市の天気を見ますか？"
+  },
+  "firstDayWeatherShow": {
+    "message": "表示"
+  },
+  "firstDayWeatherHint": {
+    "message": "入力した都市は、天気を調べるために nexuscortex.dev に送信されます。現在地は読み取りません。"
+  },
+  "firstDayClose": {
+    "message": "閉じて今後は表示しない"
+  },
   "hideTodos": {
     "message": "ToDo を隠す"
   },
@@ -1395,6 +1803,93 @@
   },
   "liveHint": {
     "message": "ライブ背景：一度ダウンロードすれば、以降はこのパソコン内で再生されます。バッテリー消費がやや増えます。"
+  },
+  "galleryOpen": {
+    "message": "すべての背景"
+  },
+  "galleryTitle": {
+    "message": "背景を変更"
+  },
+  "galleryCatAll": {
+    "message": "すべて"
+  },
+  "galleryCatMountains": {
+    "message": "山と湖"
+  },
+  "galleryCatSea": {
+    "message": "海"
+  },
+  "galleryCatSky": {
+    "message": "空"
+  },
+  "galleryCatNature": {
+    "message": "森と砂漠"
+  },
+  "galleryCatFields": {
+    "message": "花と野原"
+  },
+  "galleryCatCity": {
+    "message": "街"
+  },
+  "galleryCatLive": {
+    "message": "ライブ背景"
+  },
+  "galleryCatSolid": {
+    "message": "カラー"
+  },
+  "galleryCatMine": {
+    "message": "自分の画像"
+  },
+  "galleryDailyTitle": {
+    "message": "毎日変わる"
+  },
+  "galleryDailyHint": {
+    "message": "固定せず日替わりで表示"
+  },
+  "galleryLiveBadge": {
+    "message": "動く・少し電池を使います"
+  },
+  "galleryUploadImage": {
+    "message": "自分の画像を使う"
+  },
+  "galleryMyImage": {
+    "message": "アップロードした画像"
+  },
+  "galleryMyVideo": {
+    "message": "アップロードした動画"
+  },
+  "galleryRestore": {
+    "message": "元に戻す"
+  },
+  "galleryApplied": {
+    "message": "適用しました（後ろで確認できます）"
+  },
+  "galleryRestored": {
+    "message": "開く前の背景に戻しました"
+  },
+  "galleryLoadingPhoto": {
+    "message": "高画質の画像を読み込み中…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "オフラインのため縮小表示中（接続後に読み込みます）"
+  },
+  "galleryLoadingLive": {
+    "message": "ライブ背景をダウンロード中…"
+  },
+  "galleryOfflineLive": {
+    "message": "オフラインのため接続後にライブ背景をダウンロードします"
+  },
+  "galleryOverriddenGroup": {
+    "message": "このグループには個別の背景があります。ここでの変更は他のグループに適用されます"
+  },
+  "galleryOverriddenSpace": {
+    "message": "このスペースには個別の背景があります。ここでの変更は他のスペースに適用されます"
+  },
+  "galleryFailedPhoto": {
+    "message": "ダウンロードできませんでした。縮小表示中（もう一度クリックで再試行）"
+  },
+  "galleryLoadingVideo": {
+    "message": "動画を読み込み中…"
   },
   "bgLoading": {
     "message": "ライブ背景を読み込み中"
@@ -2658,10 +3153,10 @@
     "message": "インストール済みの拡張機能をドロワーから確認・切替します。"
   },
   "permNotificationsTitle": {
-    "message": "ToDo リマインダー"
+    "message": "リマインダーとタイマー"
   },
   "permNotificationsDesc": {
-    "message": "期限になった ToDo をデスクトップ通知でお知らせします。"
+    "message": "期限になった ToDo とタイマーの終了を、デスクトップ通知でお知らせします。"
   },
   "permGroupWeb": {
     "message": "ページ本文へのアクセス（既定でオフ）"

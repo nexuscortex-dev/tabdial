@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Yıldızlı gökyüzü fotoğrafı"
   },
+  "bgGlacier": {
+    "message": "Buzul gölü fotoğrafı"
+  },
+  "bgAutumnlake": {
+    "message": "Sonbahar gölü fotoğrafı"
+  },
+  "bgSakura": {
+    "message": "Fuji Dağı ve kiraz çiçekleri fotoğrafı"
+  },
+  "bgDawnpeaks": {
+    "message": "Şafakta dağ zirveleri fotoğrafı"
+  },
+  "bgSnowrange": {
+    "message": "Karlı dağlar ve yol fotoğrafı"
+  },
+  "bgCanoe": {
+    "message": "Göl kenarında kırmızı kano fotoğrafı"
+  },
+  "bgRidge": {
+    "message": "Dağlar ve göller fotoğrafı"
+  },
+  "bgTurquoise": {
+    "message": "Turkuaz koy fotoğrafı"
+  },
+  "bgShore": {
+    "message": "Kumsal fotoğrafı"
+  },
+  "bgCove": {
+    "message": "Kıyıda kaya kemeri fotoğrafı"
+  },
+  "bgCalmsea": {
+    "message": "Sakin deniz fotoğrafı"
+  },
+  "bgDusksea": {
+    "message": "Alacakaranlıkta deniz fotoğrafı"
+  },
+  "bgCloudsea": {
+    "message": "Bulut denizi fotoğrafı"
+  },
+  "bgPinksky": {
+    "message": "Pembe gökyüzü fotoğrafı"
+  },
+  "bgStreaks": {
+    "message": "Çizgili bulutlarla gün batımı fotoğrafı"
+  },
+  "bgFujiclouds": {
+    "message": "Pembe bulutlar fotoğrafı"
+  },
+  "bgOverclouds": {
+    "message": "Bulutların üzerinde alacakaranlık fotoğrafı"
+  },
+  "bgMistforest": {
+    "message": "Sisli yeşil orman fotoğrafı"
+  },
+  "bgSnowforest": {
+    "message": "Karlı orman fotoğrafı"
+  },
+  "bgAutumnaerial": {
+    "message": "Yukarıdan sonbahar ormanı fotoğrafı"
+  },
+  "bgPinkdunes": {
+    "message": "Pembe kum tepeleri fotoğrafı"
+  },
+  "bgStarrydesert": {
+    "message": "Yıldızlı çöl fotoğrafı"
+  },
+  "bgHills": {
+    "message": "Yeşil tepeler fotoğrafı"
+  },
+  "bgTeahills": {
+    "message": "Çay tepeleri fotoğrafı"
+  },
+  "bgLavender": {
+    "message": "Lavanta fotoğrafı"
+  },
+  "bgTulips": {
+    "message": "Laleler fotoğrafı"
+  },
+  "bgSkyline": {
+    "message": "Şehir silüeti fotoğrafı"
+  },
+  "bgBluehour": {
+    "message": "Gece çökerken şehir fotoğrafı"
+  },
+  "bgHazecity": {
+    "message": "Gün batımında şehir fotoğrafı"
+  },
   "bgSunset": {
     "message": "Dağlarda gün batımı fotoğrafı"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Arama motoru ekle"
   },
+  "searchSuggestions": {
+    "message": "Arama önerileri"
+  },
+  "searchSuggestToggle": {
+    "message": "Öneriler"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Yazarken arama önerileri görünsün mü? Bir motor seçin"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Yazdıklarınız ona gönderilir. Tarayıcınız bir kez izin isteyecektir."
+  },
+  "searchSuggestAskNo": {
+    "message": "Hayır, sağ ol"
+  },
+  "searchSuggestWith": {
+    "message": "$1 ile “$2” ara"
+  },
+  "searchSuggestFrom": {
+    "message": "$1 önerileri · değiştirmek için soldaki simgeye tıklayın"
+  },
+  "searchSuggestOff": {
+    "message": "Önerileri kapat"
+  },
+  "searchSuggestYourSite": {
+    "message": "Siteniz · Enter ile aç"
+  },
   "searchEngineUrl": {
     "message": "Arama URL'si (sorgu için %s kullanın)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Yeni sekmede aç"
+  },
+  "addDialogTitle": {
+    "message": "Ekle"
+  },
+  "addTabSite": {
+    "message": "Web sitesi"
+  },
+  "addTabWidget": {
+    "message": "Araç"
+  },
+  "widgetCalendar": {
+    "message": "Takvim"
+  },
+  "widgetCalendarDesc": {
+    "message": "Tarihi gör, ay için tıkla"
+  },
+  "widgetCountdown": {
+    "message": "Geri sayım"
+  },
+  "widgetCountdownDesc": {
+    "message": "Doğum günü, sınav, teslim"
+  },
+  "widgetClock": {
+    "message": "Dünya saati"
+  },
+  "widgetClockDesc": {
+    "message": "En fazla 3 şehir"
+  },
+  "widgetTimer": {
+    "message": "Zamanlayıcı"
+  },
+  "widgetTimerDesc": {
+    "message": "25 dk odak veya kendi süreniz"
+  },
+  "widgetAlreadyHave": {
+    "message": "Hava durumu ve yapılacaklar zaten var:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Hava durumu"
+  },
+  "widgetTodoBtn": {
+    "message": "Yapılacaklar"
+  },
+  "widgetLimit": {
+    "message": "En fazla $1 araç"
+  },
+  "widgetsHeading": {
+    "message": "Ana sayfa araçları"
+  },
+  "widgetOpenMonth": {
+    "message": "Tüm ay"
+  },
+  "widgetPrevMonth": {
+    "message": "Önceki ay"
+  },
+  "widgetNextMonth": {
+    "message": "Sonraki ay"
+  },
+  "widgetToday": {
+    "message": "Bugün"
+  },
+  "widgetYesterday": {
+    "message": "Dün"
+  },
+  "widgetTomorrow": {
+    "message": "Yarın"
+  },
+  "widgetAhead": {
+    "message": "$1 ileri"
+  },
+  "widgetBehind": {
+    "message": "$1 geri"
+  },
+  "widgetSameTime": {
+    "message": "Aynı saat"
+  },
+  "widgetHoursShort": {
+    "message": "$1 sa"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 sa $2 dk"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 dk"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 gün kaldı"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 gün kaldı"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 gün önce"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 gün önce"
+  },
+  "widgetInvalidDate": {
+    "message": "Geçersiz tarih"
+  },
+  "widgetUnknownZone": {
+    "message": "Bilinmeyen saat dilimi"
+  },
+  "widgetTimerStart": {
+    "message": "Başlat"
+  },
+  "widgetTimerPause": {
+    "message": "Duraklat"
+  },
+  "widgetTimerResume": {
+    "message": "Devam"
+  },
+  "widgetTimerReset": {
+    "message": "Sıfırla"
+  },
+  "widgetTimerDone": {
+    "message": "Süre doldu"
+  },
+  "widgetTimerMinutes": {
+    "message": "Dakika (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Araç seçenekleri"
+  },
+  "widgetEdit": {
+    "message": "Düzenle…"
+  },
+  "widgetRemove": {
+    "message": "Kaldır"
+  },
+  "widgetRemoved": {
+    "message": "“$1” kaldırıldı"
+  },
+  "widgetTitleLabel": {
+    "message": "Başlık"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "ör. Doğum günü, Teslim"
+  },
+  "widgetDateLabel": {
+    "message": "Tarih"
+  },
+  "widgetCitySearch": {
+    "message": "Şehir, ülke veya saat dilimi ara"
+  },
+  "widgetCityLabel": {
+    "message": "Görünen ad"
+  },
+  "widgetCityEmpty": {
+    "message": "Henüz şehir eklenmedi"
+  },
+  "widgetCityLimit": {
+    "message": "En fazla $1 şehir"
+  },
+  "widgetCityNoMatch": {
+    "message": "Eşleşen şehir yok"
+  },
+  "enlargeDial": {
+    "message": "Büyüt"
+  },
+  "restoreSize": {
+    "message": "Normal boyut"
+  },
+  "wideDialLimit": {
+    "message": "En fazla $1 büyütülmüş site"
   },
   "openDialsInNewTab": {
     "message": "Siteleri yeni sekmede aç"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Her yerde durdur ve sil"
+  },
+  "phoneTitle": {
+    "message": "Sitelerimi telefonda gör"
+  },
+  "phoneHint": {
+    "message": "Telefon kamerasıyla tarayın. Uygulama yok, hesap yok."
+  },
+  "phoneStored": {
+    "message": "Açtığınızda site listeniz nexuscortex.dev'de şifreli olarak saklanır, bu yüzden biz okuyamayız. Koda sahip olan herkes görebilir."
+  },
+  "phoneQrAlt": {
+    "message": "Sitelerinizi telefonda açmak için QR kodu"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Telefonda yalnızca görüntülenir ve açılır — değiştirilemez"
+  },
+  "phoneRulePrivate": {
+    "message": "Notlar, yapılacaklar ve tarama geçmişi asla dahil edilmez"
+  },
+  "phoneRuleWarning": {
+    "message": "Bu koda sahip herkes site listenizi görebilir — paylaşmayın"
+  },
+  "phoneCopyLink": {
+    "message": "Bağlantıyı kopyala"
+  },
+  "phoneLinkCopied": {
+    "message": "Bağlantı kopyalandı. Gizli tutun."
+  },
+  "phoneRotate": {
+    "message": "Yeni kod al (eskisi iptal olur)"
+  },
+  "phoneRotated": {
+    "message": "Yeni kod hazır. Eski kod iptal edildi."
+  },
+  "phoneRotatedPending": {
+    "message": "Yeni kod hazır ancak eskisi henüz silinemedi. Çevrimiçiyken tekrar denenecek."
+  },
+  "phoneOffPending": {
+    "message": "Kapatıldı ancak eski bağlantı henüz silinemedi. Çevrimiçiyken tekrar denenecek."
+  },
+  "phoneOff": {
+    "message": "Kapatıldı ve silindi."
+  },
+  "phoneUnavailable": {
+    "message": "Telefon görünümü henüz açık değil."
+  },
+  "phoneOffline": {
+    "message": "Sunucuya ulaşılamadı. Lütfen tekrar deneyin."
+  },
+  "phoneTooLong": {
+    "message": "Site listeniz telefon görünümü için çok büyük."
+  },
+  "phoneRateLimited": {
+    "message": "Çok fazla deneme. Lütfen bir dakika bekleyin."
+  },
+  "phoneFailed": {
+    "message": "Telefon görünümü güncellenemedi. Tekrar deneyin."
+  },
+  "phoneLastUpdated": {
+    "message": "Son güncelleme: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Son güncelleme başarısız oldu — otomatik olarak yeniden denenecek."
   },
   "confirmSyncStopAll": {
     "message": "Tarayıcılar arası eşitleme her yerde durdurulsun mu? nexuscortex.dev'deki liste silinir ve diğer tarayıcılarınız bir sonraki yeni sekmede durur. Her tarayıcı kendi sitelerini korur."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "$1 eklendi."
+  },
+  "addedSitesTo": {
+    "message": "$1, “$2” grubuna eklendi."
   },
   "mostVisitedAlreadyHere": {
     "message": "En çok ziyaret ettiğiniz siteler zaten burada."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Yapılacaklar"
   },
+  "googleApps": {
+    "message": "Google uygulamaları"
+  },
+  "showGoogleApps": {
+    "message": "Google uygulamaları düğmesini göster"
+  },
+  "appsPickForHome": {
+    "message": "Bazılarını ana sayfaya ekle"
+  },
+  "appsHideButton": {
+    "message": "Bu düğmeyi gizle"
+  },
+  "appsAdd": {
+    "message": "Ana sayfaya ekle"
+  },
+  "appsAddCount_one": {
+    "message": "Ekle ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Ekle ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Eklendi"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Takvim"
+  },
+  "appDocs": {
+    "message": "Dokümanlar"
+  },
+  "appSheets": {
+    "message": "E-Tablolar"
+  },
+  "appMaps": {
+    "message": "Haritalar"
+  },
+  "appPhotos": {
+    "message": "Fotoğraflar"
+  },
+  "appTranslate": {
+    "message": "Çeviri"
+  },
+  "firstDayTitle": {
+    "message": "Başka bir şey eklemek ister misiniz?"
+  },
+  "firstDayWeather": {
+    "message": "Hava durumu"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Hangi şehrin hava durumu?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Göster"
+  },
+  "firstDayWeatherHint": {
+    "message": "Yazdığınız şehir, hava durumuna bakmak için nexuscortex.dev'e gönderilir. Konumunuz okunmaz."
+  },
+  "firstDayClose": {
+    "message": "Kapat ve bir daha sorma"
+  },
   "hideTodos": {
     "message": "Yapılacakları gizle"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Hareketli arka planlar: bir kez indirilir, sonra bu bilgisayardan oynatılır. Biraz daha fazla pil kullanır."
+  },
+  "galleryOpen": {
+    "message": "Tüm arka planlar"
+  },
+  "galleryTitle": {
+    "message": "Arka planı değiştir"
+  },
+  "galleryCatAll": {
+    "message": "Tümü"
+  },
+  "galleryCatMountains": {
+    "message": "Dağlar ve göller"
+  },
+  "galleryCatSea": {
+    "message": "Deniz"
+  },
+  "galleryCatSky": {
+    "message": "Gökyüzü"
+  },
+  "galleryCatNature": {
+    "message": "Orman ve çöl"
+  },
+  "galleryCatFields": {
+    "message": "Çiçekler ve tarlalar"
+  },
+  "galleryCatCity": {
+    "message": "Şehir"
+  },
+  "galleryCatLive": {
+    "message": "Hareketli"
+  },
+  "galleryCatSolid": {
+    "message": "Renkler"
+  },
+  "galleryCatMine": {
+    "message": "Görsellerim"
+  },
+  "galleryDailyTitle": {
+    "message": "Her gün yeni"
+  },
+  "galleryDailyHint": {
+    "message": "Sabit kalmak yerine her gün değişir"
+  },
+  "galleryLiveBadge": {
+    "message": "Hareketli · biraz daha pil tüketir"
+  },
+  "galleryUploadImage": {
+    "message": "Kendi görselimi kullan"
+  },
+  "galleryMyImage": {
+    "message": "Yüklediğim görsel"
+  },
+  "galleryMyVideo": {
+    "message": "Yüklediğim video"
+  },
+  "galleryRestore": {
+    "message": "Geri yükle"
+  },
+  "galleryApplied": {
+    "message": "Uygulandı — önizleme arkada"
+  },
+  "galleryRestored": {
+    "message": "Önceki arka plan geri yüklendi"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Tam fotoğraf indiriliyor…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Çevrimdışı — önizleme gösteriliyor; çevrimiçi olunca tam fotoğraf yüklenir"
+  },
+  "galleryLoadingLive": {
+    "message": "Hareketli arka plan indiriliyor…"
+  },
+  "galleryOfflineLive": {
+    "message": "Çevrimdışı — hareketli arka plan çevrimiçi olunca indirilir"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Bu grubun kendi arka planı var — buradaki değişiklik diğer gruplara uygulanır"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Bu alanın kendi arka planı var — buradaki değişiklik diğer alanlara uygulanır"
+  },
+  "galleryFailedPhoto": {
+    "message": "İndirilemedi — önizleme gösteriliyor; yeniden denemek için tıklayın"
+  },
+  "galleryLoadingVideo": {
+    "message": "Video yükleniyor…"
   },
   "bgLoading": {
     "message": "Hareketli arka plan yükleniyor"
@@ -2590,10 +3085,10 @@
     "message": "Yüklü uzantıları çekmeceden görüntüleyip açıp kapatın."
   },
   "permNotificationsTitle": {
-    "message": "Görev hatırlatıcıları"
+    "message": "Hatırlatıcılar ve zamanlayıcı"
   },
   "permNotificationsDesc": {
-    "message": "Bir görevin zamanı geldiğinde masaüstü bildirimi göster."
+    "message": "Bir görevin zamanı geldiğinde veya zamanlayıcı bittiğinde masaüstü bildirimi göster."
   },
   "permGroupWeb": {
     "message": "Web sayfası içeriğine erişim (varsayılan kapalı)"

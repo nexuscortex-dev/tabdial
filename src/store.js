@@ -2,7 +2,7 @@
 // (the extension has unlimitedStorage). The dial list is also mirrored to Chrome sync or, with a sync code, to
 // nexuscortex.dev (sync.js). Team groups (team.js) sit among the user's own groups, but only the user's own groups are
 // synced, copied daily and backed up.
-import { pull, push, pullSite, pullLook, pushLook, pullNotes, pushNotes, syncCode, clearMediaRefs, sendPictures, fetchPictures, NEW_LOOK } from './sync.js';
+import { pull, push, pullSite, pullLook, pushLook, pullNotes, pushNotes, syncCode, clearMediaRefs, sendPictures, fetchPictures, NEW_LOOK, hasResendLook, nextLookEdits, carriedLook, metBrowser, wasLeft, clearSiteSeen } from './sync.js';
 import { fill, newNote } from './notes.js';
 import { addMissing, countDials, dialsOf, fillImages, itemsIn, locked, normalizeUrl, ownGroups, pick, readAgain, urlKey, withTeamGroups } from './merge.js';
 
@@ -76,7 +76,7 @@ export async function load(again = 2) {
           }
           if (same) clearMediaRefs(ownGroups(state.groups));
         } finally {
-          if (syncSeen?.space) await chrome.storage.local.remove('syncSeen');
+          if (syncSeen?.space) await clearSiteSeen();
         }
       })).catch(() => {}); // the page opens all the same, and the next load tries again
     }
@@ -262,7 +262,10 @@ export async function syncSite(state, now) {
     throw err;
   }
   let changed = Boolean(seen);
-  if (seen) await save(state, { syncSeen: seen });
+  if (seen) {
+    await save(state, { syncSeen: seen });
+    if (hasResendLook(seen.look, state)) sendLook(state).catch(() => {});
+  }
   else {
     changed = await queue(() => send(state));
     await sendPictures(state).catch(() => {});
@@ -274,6 +277,13 @@ export async function syncSite(state, now) {
     changed = true;
   }
   return changed;
+}
+
+export async function hasUnsentLook(state) {
+  const code = await syncCode();
+  const { lookSeen, syncSeen } = await chrome.storage.local.get(['lookSeen', 'syncSeen']);
+  const rawLook = code ? null : (await chrome.storage.sync.get('look')).look;
+  return hasResendLook(code ? syncSeen?.look : lookSeen, state, rawLook);
 }
 
 // How the page looks goes to the user's other computers when the page says things have been quiet (newtab.js
@@ -323,6 +333,24 @@ async function store(state, alsoStore) {
 
 const write = (state, alsoStore) => rewriting(() => writeHeld(state, alsoStore));
 
+// When each setting with a time was changed (sync.js nextLookEdits), for the write that stores the change. It is worked
+// out from the state in the moment of that write.
+async function lookEditsWith(alsoStore = {}) {
+  const code = await syncCode();
+  const stored = await chrome.storage.local.get(['lookEdits', 'syncSeen', 'lookSeen', 'lookCarried']);
+  // The code was given up while this computer was off: what came by it is carried over now, before this write or the
+  // next replaces its record. A value from there is no change made here.
+  const carried = code ? {} : carriedLook(stored);
+  const before = { ...stored, ...carried };
+  if (alsoStore.lookSeen) Object.assign(carried, metBrowser(before.lookCarried));
+  const lastSeen = ({ syncSeen, lookSeen, lookCarried }) => (code && !wasLeft({ syncSeen, lookCarried }) && syncSeen?.look) || lookSeen || lookCarried;
+  const seen = lastSeen({ ...stored, ...carried, ...alsoStore });
+  return (state) => {
+    const next = nextLookEdits(state, seen, stored.lookEdits, lastSeen(before));
+    return { ...carried, ...(next && { lookEdits: next }) };
+  };
+}
+
 async function writeHeld(state, alsoStore) {
   // Held up so long that another page gave up waiting for the lock and wrote without it (merge.js): look again.
   await readAgain(async () => {
@@ -331,7 +359,8 @@ async function writeHeld(state, alsoStore) {
   state.rev = uid();
   if (loading.has(state)) savedByLoad.add(state.rev);
   else changes++; // sendLook() and syncSite() write without save()
-  await chrome.storage.local.set({ [KEY]: state, savedRev: state.rev, ...alsoStore });
+  const edits = await lookEditsWith(alsoStore).catch(() => null); // the browser's sync may be off: this computer saves anyway
+  await chrome.storage.local.set({ [KEY]: state, savedRev: state.rev, ...edits?.(state), ...alsoStore });
   remember(state);
 }
 

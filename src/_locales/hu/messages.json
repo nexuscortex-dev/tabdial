@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Csillagos ég fotó"
   },
+  "bgGlacier": {
+    "message": "Gleccsertó fotó"
+  },
+  "bgAutumnlake": {
+    "message": "Őszi tó fotó"
+  },
+  "bgSakura": {
+    "message": "Fudzsi-hegy és cseresznyevirágzás fotó"
+  },
+  "bgDawnpeaks": {
+    "message": "Hegycsúcsok hajnalban fotó"
+  },
+  "bgSnowrange": {
+    "message": "Havas hegyek és út fotó"
+  },
+  "bgCanoe": {
+    "message": "Piros kenu a tóparton fotó"
+  },
+  "bgRidge": {
+    "message": "Hegyek és tavak fotó"
+  },
+  "bgTurquoise": {
+    "message": "Türkizkék öböl fotó"
+  },
+  "bgShore": {
+    "message": "Homokos tengerpart fotó"
+  },
+  "bgCove": {
+    "message": "Sziklaív a parton fotó"
+  },
+  "bgCalmsea": {
+    "message": "Nyugodt tenger fotó"
+  },
+  "bgDusksea": {
+    "message": "Tenger szürkületkor fotó"
+  },
+  "bgCloudsea": {
+    "message": "Felhőtenger fotó"
+  },
+  "bgPinksky": {
+    "message": "Rózsaszín égbolt fotó"
+  },
+  "bgStreaks": {
+    "message": "Naplemente csíkos felhőkkel fotó"
+  },
+  "bgFujiclouds": {
+    "message": "Rózsaszín felhők fotó"
+  },
+  "bgOverclouds": {
+    "message": "Szürkület a felhők felett fotó"
+  },
+  "bgMistforest": {
+    "message": "Ködös zöld erdő fotó"
+  },
+  "bgSnowforest": {
+    "message": "Havas erdő fotó"
+  },
+  "bgAutumnaerial": {
+    "message": "Őszi erdő felülről fotó"
+  },
+  "bgPinkdunes": {
+    "message": "Rózsaszín dűnék fotó"
+  },
+  "bgStarrydesert": {
+    "message": "Csillagos sivatag fotó"
+  },
+  "bgHills": {
+    "message": "Zöld dombok fotó"
+  },
+  "bgTeahills": {
+    "message": "Teadombok fotó"
+  },
+  "bgLavender": {
+    "message": "Levendula fotó"
+  },
+  "bgTulips": {
+    "message": "Tulipánok fotó"
+  },
+  "bgSkyline": {
+    "message": "Városi látkép fotó"
+  },
+  "bgBluehour": {
+    "message": "Város alkonyatkor fotó"
+  },
+  "bgHazecity": {
+    "message": "Város naplementekor fotó"
+  },
   "bgSunset": {
     "message": "Hegyi naplemente fotó"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Keresőmotor hozzáadása"
   },
+  "searchSuggestions": {
+    "message": "Keresési javaslatok"
+  },
+  "searchSuggestToggle": {
+    "message": "Javaslatok"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Lássa a keresési javaslatokat gépelés közben? Válasszon keresőt"
+  },
+  "searchSuggestAskDesc": {
+    "message": "A beírt szavak hozzá kerülnek. A böngésző egyszer engedélyt fog kérni."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nem, köszönöm"
+  },
+  "searchSuggestWith": {
+    "message": "„$2” keresése itt: $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Javaslatok innen: $1. A bal oldali ikonnal válthat."
+  },
+  "searchSuggestOff": {
+    "message": "Javaslatok kikapcsolása"
+  },
+  "searchSuggestYourSite": {
+    "message": "Saját oldal, Enter a megnyitáshoz"
+  },
   "searchEngineUrl": {
     "message": "Keresési URL (használja a %s jelet a keresőszóhoz)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Megnyitás új lapon"
+  },
+  "addDialogTitle": {
+    "message": "Hozzáadás"
+  },
+  "addTabSite": {
+    "message": "Webhely"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Naptár"
+  },
+  "widgetCalendarDesc": {
+    "message": "Dátum, kattintásra egész hónap"
+  },
+  "widgetCountdown": {
+    "message": "Visszaszámláló"
+  },
+  "widgetCountdownDesc": {
+    "message": "Születésnap, vizsga, határidő"
+  },
+  "widgetClock": {
+    "message": "Világóra"
+  },
+  "widgetClockDesc": {
+    "message": "Legfeljebb 3 város"
+  },
+  "widgetTimer": {
+    "message": "Időzítő"
+  },
+  "widgetTimerDesc": {
+    "message": "25 perc fókusz vagy saját idő"
+  },
+  "widgetAlreadyHave": {
+    "message": "Az időjárás és a teendők már megvannak:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Időjárás"
+  },
+  "widgetTodoBtn": {
+    "message": "Teendők"
+  },
+  "widgetLimit": {
+    "message": "Legfeljebb $1 widget"
+  },
+  "widgetsHeading": {
+    "message": "Kezdőlap widgetek"
+  },
+  "widgetOpenMonth": {
+    "message": "Egész hónap"
+  },
+  "widgetPrevMonth": {
+    "message": "Előző hónap"
+  },
+  "widgetNextMonth": {
+    "message": "Következő hónap"
+  },
+  "widgetToday": {
+    "message": "Ma"
+  },
+  "widgetYesterday": {
+    "message": "Tegnap"
+  },
+  "widgetTomorrow": {
+    "message": "Holnap"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Azonos idő"
+  },
+  "widgetHoursShort": {
+    "message": "$1 ó"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 ó $2 p"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 p"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 nap van hátra"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 nap van hátra"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 napja"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 napja"
+  },
+  "widgetInvalidDate": {
+    "message": "Érvénytelen dátum"
+  },
+  "widgetUnknownZone": {
+    "message": "Ismeretlen időzóna"
+  },
+  "widgetTimerStart": {
+    "message": "Indítás"
+  },
+  "widgetTimerPause": {
+    "message": "Szünet"
+  },
+  "widgetTimerResume": {
+    "message": "Folytatás"
+  },
+  "widgetTimerReset": {
+    "message": "Alaphelyzet"
+  },
+  "widgetTimerDone": {
+    "message": "Lejárt az idő"
+  },
+  "widgetTimerMinutes": {
+    "message": "Perc (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Widget beállításai"
+  },
+  "widgetEdit": {
+    "message": "Szerkesztés…"
+  },
+  "widgetRemove": {
+    "message": "Eltávolítás"
+  },
+  "widgetRemoved": {
+    "message": "„$1” eltávolítva"
+  },
+  "widgetTitleLabel": {
+    "message": "Cím"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "pl. Születésnap, Határidő"
+  },
+  "widgetDateLabel": {
+    "message": "Dátum"
+  },
+  "widgetCitySearch": {
+    "message": "Város, ország vagy időzóna keresése"
+  },
+  "widgetCityLabel": {
+    "message": "Megjelenített név"
+  },
+  "widgetCityEmpty": {
+    "message": "Még nincs hozzáadva város"
+  },
+  "widgetCityLimit": {
+    "message": "Legfeljebb $1 város"
+  },
+  "widgetCityNoMatch": {
+    "message": "Nincs találat"
+  },
+  "enlargeDial": {
+    "message": "Nagyítás"
+  },
+  "restoreSize": {
+    "message": "Normál méret"
+  },
+  "wideDialLimit": {
+    "message": "Legfeljebb $1 nagyított webhely"
   },
   "openDialsInNewTab": {
     "message": "Oldalak megnyitása új lapon"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Leállítás mindenhol és törlés"
+  },
+  "phoneTitle": {
+    "message": "Oldalaim megtekintése telefonon"
+  },
+  "phoneHint": {
+    "message": "Olvassa be a telefon kamerájával. App és fiók nélkül."
+  },
+  "phoneStored": {
+    "message": "Bekapcsoláskor az oldallistája titkosítva a nexuscortex.dev-re kerül, így mi nem tudjuk elolvasni. Akinél ott a kód, megnézheti."
+  },
+  "phoneQrAlt": {
+    "message": "QR-kód az oldalak megnyitásához telefonon"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Telefonon csak megtekintés és megnyitás — semmi nem módosítható"
+  },
+  "phoneRulePrivate": {
+    "message": "Jegyzetek, teendők és böngészési előzmények soha nem kerülnek bele"
+  },
+  "phoneRuleWarning": {
+    "message": "Aki látja ezt a kódot, látja az oldallistát is — ne ossza meg"
+  },
+  "phoneCopyLink": {
+    "message": "Hivatkozás másolása"
+  },
+  "phoneLinkCopied": {
+    "message": "Hivatkozás másolva. Tartsa titokban."
+  },
+  "phoneRotate": {
+    "message": "Új kód (a régi érvénytelen lesz)"
+  },
+  "phoneRotated": {
+    "message": "Új kód kész. A régi érvénytelenné vált."
+  },
+  "phoneRotatedPending": {
+    "message": "Új kód kész, de a régit nem sikerült törölni. Online állapotban újra próbáljuk."
+  },
+  "phoneOffPending": {
+    "message": "Kikapcsolva, de a régi hivatkozást nem sikerült törölni. Online állapotban újra próbáljuk."
+  },
+  "phoneOff": {
+    "message": "Kikapcsolva és törölve."
+  },
+  "phoneUnavailable": {
+    "message": "A telefonos nézet még nem érhető el."
+  },
+  "phoneOffline": {
+    "message": "Nem sikerült elérni a szervert. Próbálja újra."
+  },
+  "phoneTooLong": {
+    "message": "Az oldallista túl nagy a telefonos nézethez."
+  },
+  "phoneRateLimited": {
+    "message": "Túl sok próbálkozás. Várjon egy percet."
+  },
+  "phoneFailed": {
+    "message": "A telefonos nézet frissítése nem sikerült. Próbálja újra."
+  },
+  "phoneLastUpdated": {
+    "message": "Utoljára frissítve: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Az utolsó frissítés nem sikerült — automatikusan újrapróbáljuk."
   },
   "confirmSyncStopAll": {
     "message": "Mindenhol leállítja a böngészők közötti szinkronizálást? A nexuscortex.dev-en lévő lista törlődik, a többi böngészője pedig akkor áll le, amikor legközelebb új lapot nyit. Minden böngésző megtartja az oldalait."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "Hozzáadva: $1."
+  },
+  "addedSitesTo": {
+    "message": "$1 hozzáadva a(z) „$2” csoporthoz."
   },
   "mostVisitedAlreadyHere": {
     "message": "A leggyakrabban látogatott oldalai már itt vannak."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Teendők"
   },
+  "googleApps": {
+    "message": "Google-alkalmazások"
+  },
+  "showGoogleApps": {
+    "message": "Google-alkalmazások gomb megjelenítése"
+  },
+  "appsPickForHome": {
+    "message": "Hozzáadás a kezdőlapra"
+  },
+  "appsHideButton": {
+    "message": "Gomb elrejtése"
+  },
+  "appsAdd": {
+    "message": "Hozzáadás"
+  },
+  "appsAddCount_one": {
+    "message": "Hozzáadás ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Hozzáadás ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Hozzáadva"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Naptár"
+  },
+  "appDocs": {
+    "message": "Docs"
+  },
+  "appSheets": {
+    "message": "Sheets"
+  },
+  "appMaps": {
+    "message": "Térkép"
+  },
+  "appPhotos": {
+    "message": "Fotók"
+  },
+  "appTranslate": {
+    "message": "Fordító"
+  },
+  "firstDayTitle": {
+    "message": "Szeretne még valamit ide?"
+  },
+  "firstDayWeather": {
+    "message": "Időjárás"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Melyik város időjárása?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Megjelenítés"
+  },
+  "firstDayWeatherHint": {
+    "message": "A beírt várost az időjárás lekéréséhez elküldjük a nexuscortex.dev-nek. A helyzetét nem olvassuk."
+  },
+  "firstDayClose": {
+    "message": "Bezárás, ne kérdezze újra"
+  },
   "hideTodos": {
     "message": "Teendők elrejtése"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Mozgó hátterek: egyszer töltődnek le, aztán erről a számítógépről játszódnak le. Kicsit több akkut fogyasztanak."
+  },
+  "galleryOpen": {
+    "message": "Összes háttér"
+  },
+  "galleryTitle": {
+    "message": "Háttér módosítása"
+  },
+  "galleryCatAll": {
+    "message": "Összes"
+  },
+  "galleryCatMountains": {
+    "message": "Hegyek és tavak"
+  },
+  "galleryCatSea": {
+    "message": "Tenger"
+  },
+  "galleryCatSky": {
+    "message": "Égbolt"
+  },
+  "galleryCatNature": {
+    "message": "Erdő és sivatag"
+  },
+  "galleryCatFields": {
+    "message": "Virágok és mezők"
+  },
+  "galleryCatCity": {
+    "message": "Város"
+  },
+  "galleryCatLive": {
+    "message": "Mozgó"
+  },
+  "galleryCatSolid": {
+    "message": "Színek"
+  },
+  "galleryCatMine": {
+    "message": "Saját képek"
+  },
+  "galleryDailyTitle": {
+    "message": "Minden nap új"
+  },
+  "galleryDailyHint": {
+    "message": "Naponta változik állandó kép helyett"
+  },
+  "galleryLiveBadge": {
+    "message": "Mozgó · kissé több akkut használ"
+  },
+  "galleryUploadImage": {
+    "message": "Saját kép használata"
+  },
+  "galleryMyImage": {
+    "message": "Feltöltött képem"
+  },
+  "galleryMyVideo": {
+    "message": "Feltöltött videóm"
+  },
+  "galleryRestore": {
+    "message": "Visszaállítás"
+  },
+  "galleryApplied": {
+    "message": "Alkalmazva — előnézet hátul"
+  },
+  "galleryRestored": {
+    "message": "Előző háttér visszaállítva"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Teljes kép letöltése…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — előnézet látszik; a teljes kép online töltődik le"
+  },
+  "galleryLoadingLive": {
+    "message": "Mozgó háttér letöltése…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — a mozgó háttér online töltődik le"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Ennek a csoportnak saját háttere van — a módosítás más csoportokra érvényes"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Ennek a térnek saját háttere van — a módosítás más terekre érvényes"
+  },
+  "galleryFailedPhoto": {
+    "message": "A letöltés nem sikerült — előnézet látszik; kattintson újra"
+  },
+  "galleryLoadingVideo": {
+    "message": "Videó betöltése…"
   },
   "bgLoading": {
     "message": "Mozgó háttér betöltése"
@@ -2590,10 +3085,10 @@
     "message": "Telepített bővítmények megtekintése és kapcsolása a fiókból."
   },
   "permNotificationsTitle": {
-    "message": "Teendő-emlékeztetők"
+    "message": "Emlékeztetők és időzítő"
   },
   "permNotificationsDesc": {
-    "message": "Asztali értesítés megjelenítése egy teendő határidejekor."
+    "message": "Asztali értesítés megjelenítése egy teendő határidejekor vagy az időzítő lejártakor."
   },
   "permGroupWeb": {
     "message": "Weboldalak tartalmának olvasása (alapból kikapcsolva)"

@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "तारों भरे आसमान की फ़ोटो"
   },
+  "bgGlacier": {
+    "message": "ग्लेशियर झील की फ़ोटो"
+  },
+  "bgAutumnlake": {
+    "message": "पतझड़ की झील की फ़ोटो"
+  },
+  "bgSakura": {
+    "message": "माउंट फ़ूजी और चेरी ब्लॉसम की फ़ोटो"
+  },
+  "bgDawnpeaks": {
+    "message": "भोर में पहाड़ों की चोटियों की फ़ोटो"
+  },
+  "bgSnowrange": {
+    "message": "बर्फीले पहाड़ों और सड़क की फ़ोटो"
+  },
+  "bgCanoe": {
+    "message": "झील के किनारे लाल डोंगी की फ़ोटो"
+  },
+  "bgRidge": {
+    "message": "पहाड़ों और झीलों की फ़ोटो"
+  },
+  "bgTurquoise": {
+    "message": "फ़िरोज़ी खाड़ी की फ़ोटो"
+  },
+  "bgShore": {
+    "message": "रेतीले समुद्र तट की फ़ोटो"
+  },
+  "bgCove": {
+    "message": "तट पर चट्टानी मेहराब की फ़ोटो"
+  },
+  "bgCalmsea": {
+    "message": "शांत समुद्र की फ़ोटो"
+  },
+  "bgDusksea": {
+    "message": "संध्या के समय समुद्र की फ़ोटो"
+  },
+  "bgCloudsea": {
+    "message": "बादलों के सागर की फ़ोटो"
+  },
+  "bgPinksky": {
+    "message": "गुलाबी आसमान की फ़ोटो"
+  },
+  "bgStreaks": {
+    "message": "धारीदार बादलों के साथ सूर्यास्त की फ़ोटो"
+  },
+  "bgFujiclouds": {
+    "message": "गुलाबी बादलों की फ़ोटो"
+  },
+  "bgOverclouds": {
+    "message": "बादलों के ऊपर संध्या की फ़ोटो"
+  },
+  "bgMistforest": {
+    "message": "धुंध भरे हरे जंगल की फ़ोटो"
+  },
+  "bgSnowforest": {
+    "message": "बर्फीले जंगल की फ़ोटो"
+  },
+  "bgAutumnaerial": {
+    "message": "ऊपर से पतझड़ के जंगल की फ़ोटो"
+  },
+  "bgPinkdunes": {
+    "message": "गुलाबी टीलों की फ़ोटो"
+  },
+  "bgStarrydesert": {
+    "message": "तारों भरे रेगिस्तान की फ़ोटो"
+  },
+  "bgHills": {
+    "message": "हरी पहाड़ियों की फ़ोटो"
+  },
+  "bgTeahills": {
+    "message": "चाय की पहाड़ियों की फ़ोटो"
+  },
+  "bgLavender": {
+    "message": "लैवेंडर की फ़ोटो"
+  },
+  "bgTulips": {
+    "message": "ट्यूलिप की फ़ोटो"
+  },
+  "bgSkyline": {
+    "message": "शहर की क्षितिज रेखा की फ़ोटो"
+  },
+  "bgBluehour": {
+    "message": "रात घिरते समय शहर की फ़ोटो"
+  },
+  "bgHazecity": {
+    "message": "सूर्यास्त के समय शहर की फ़ोटो"
+  },
   "bgSunset": {
     "message": "पहाड़ों पर सूर्यास्त की फ़ोटो"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "सर्च इंजन जोड़ें"
   },
+  "searchSuggestions": {
+    "message": "खोज सुझाव"
+  },
+  "searchSuggestToggle": {
+    "message": "सुझाव"
+  },
+  "searchSuggestAskTitle": {
+    "message": "टाइप करते समय खोज सुझाव देखें? एक इंजन चुनें"
+  },
+  "searchSuggestAskDesc": {
+    "message": "आप जो टाइप करते हैं वह उसे भेजा जाता है। आपका ब्राउज़र एक बार अनुमति माँगेगा।"
+  },
+  "searchSuggestAskNo": {
+    "message": "नहीं, धन्यवाद"
+  },
+  "searchSuggestWith": {
+    "message": "$1 पर “$2” खोजें"
+  },
+  "searchSuggestFrom": {
+    "message": "$1 के सुझाव। बदलने के लिए बाईं ओर के आइकन पर क्लिक करें।"
+  },
+  "searchSuggestOff": {
+    "message": "सुझाव बंद करें"
+  },
+  "searchSuggestYourSite": {
+    "message": "आपकी साइट, Enter से खोलें"
+  },
   "searchEngineUrl": {
     "message": "खोज URL (क्वेरी के लिए %s उपयोग करें)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "नए टैब में खोलें"
+  },
+  "addDialogTitle": {
+    "message": "जोड़ें"
+  },
+  "addTabSite": {
+    "message": "वेबसाइट"
+  },
+  "addTabWidget": {
+    "message": "विजेट"
+  },
+  "widgetCalendar": {
+    "message": "कैलेंडर"
+  },
+  "widgetCalendarDesc": {
+    "message": "तारीख देखें, पूरे महीने के लिए क्लिक करें"
+  },
+  "widgetCountdown": {
+    "message": "काउंटडाउन"
+  },
+  "widgetCountdownDesc": {
+    "message": "जन्मदिन, परीक्षा, अंतिम तिथि"
+  },
+  "widgetClock": {
+    "message": "विश्व घड़ी"
+  },
+  "widgetClockDesc": {
+    "message": "अधिकतम 3 शहर"
+  },
+  "widgetTimer": {
+    "message": "टाइमर"
+  },
+  "widgetTimerDesc": {
+    "message": "25 मिनट फ़ोकस या अपनी अवधि चुनें"
+  },
+  "widgetAlreadyHave": {
+    "message": "मौसम और कार्य सूची पहले से उपलब्ध हैं:"
+  },
+  "widgetWeatherBtn": {
+    "message": "मौसम"
+  },
+  "widgetTodoBtn": {
+    "message": "कार्य"
+  },
+  "widgetLimit": {
+    "message": "अधिकतम $1 विजेट"
+  },
+  "widgetsHeading": {
+    "message": "होम विजेट"
+  },
+  "widgetOpenMonth": {
+    "message": "पूरा महीना"
+  },
+  "widgetPrevMonth": {
+    "message": "पिछला महीना"
+  },
+  "widgetNextMonth": {
+    "message": "अगला महीना"
+  },
+  "widgetToday": {
+    "message": "आज"
+  },
+  "widgetYesterday": {
+    "message": "कल (बीता)"
+  },
+  "widgetTomorrow": {
+    "message": "कल (आने वाला)"
+  },
+  "widgetAhead": {
+    "message": "$1 आगे"
+  },
+  "widgetBehind": {
+    "message": "$1 पीछे"
+  },
+  "widgetSameTime": {
+    "message": "समान समय"
+  },
+  "widgetHoursShort": {
+    "message": "$1 घं"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 घं $2 मि"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 मि"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 दिन शेष"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 दिन शेष"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 दिन पहले"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 दिन पहले"
+  },
+  "widgetInvalidDate": {
+    "message": "अमान्य तिथि"
+  },
+  "widgetUnknownZone": {
+    "message": "अज्ञात समय क्षेत्र"
+  },
+  "widgetTimerStart": {
+    "message": "शुरू करें"
+  },
+  "widgetTimerPause": {
+    "message": "रोकें"
+  },
+  "widgetTimerResume": {
+    "message": "जारी रखें"
+  },
+  "widgetTimerReset": {
+    "message": "रीसेट"
+  },
+  "widgetTimerDone": {
+    "message": "समय समाप्त"
+  },
+  "widgetTimerMinutes": {
+    "message": "मिनट (1–180)"
+  },
+  "widgetMenu": {
+    "message": "विजेट विकल्प"
+  },
+  "widgetEdit": {
+    "message": "संपादित करें…"
+  },
+  "widgetRemove": {
+    "message": "हटाएँ"
+  },
+  "widgetRemoved": {
+    "message": "“$1” हटाया गया"
+  },
+  "widgetTitleLabel": {
+    "message": "शीर्षक"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "जैसे: जन्मदिन, अंतिम तिथि"
+  },
+  "widgetDateLabel": {
+    "message": "तिथि"
+  },
+  "widgetCitySearch": {
+    "message": "शहर, देश या समय क्षेत्र खोजें"
+  },
+  "widgetCityLabel": {
+    "message": "प्रदर्शित नाम"
+  },
+  "widgetCityEmpty": {
+    "message": "अभी कोई शहर नहीं जोड़ा गया"
+  },
+  "widgetCityLimit": {
+    "message": "अधिकतम $1 शहर"
+  },
+  "widgetCityNoMatch": {
+    "message": "कोई मिलान शहर नहीं"
+  },
+  "enlargeDial": {
+    "message": "बड़ा करें"
+  },
+  "restoreSize": {
+    "message": "सामान्य आकार"
+  },
+  "wideDialLimit": {
+    "message": "अधिकतम $1 बड़ी साइटें"
   },
   "openDialsInNewTab": {
     "message": "साइटें नए टैब में खोलें"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "हर जगह बंद करें और मिटाएं"
+  },
+  "phoneTitle": {
+    "message": "फ़ोन पर मेरी साइटें देखें"
+  },
+  "phoneHint": {
+    "message": "फ़ोन के कैमरे से स्कैन करें। न ऐप, न खाता।"
+  },
+  "phoneStored": {
+    "message": "इसे चालू करने पर आपकी साइट सूची nexuscortex.dev पर एन्क्रिप्ट होकर रखी जाती है, इसलिए हम उसे पढ़ नहीं सकते। जिसके पास कोड है वह उसे देख सकता है।"
+  },
+  "phoneQrAlt": {
+    "message": "फ़ोन पर अपनी साइटें खोलने का QR कोड"
+  },
+  "phoneRuleReadOnly": {
+    "message": "फ़ोन पर केवल देखें और खोलें — कुछ बदला नहीं जा सकता"
+  },
+  "phoneRulePrivate": {
+    "message": "नोट्स, कार्य-सूची और ब्राउज़िंग इतिहास कभी शामिल नहीं होते"
+  },
+  "phoneRuleWarning": {
+    "message": "यह कोड जिसके पास होगा वह साइट सूची देख सकता है — इसे साझा न करें"
+  },
+  "phoneCopyLink": {
+    "message": "लिंक कॉपी करें"
+  },
+  "phoneLinkCopied": {
+    "message": "लिंक कॉपी हो गया। इसे निजी रखें।"
+  },
+  "phoneRotate": {
+    "message": "नया कोड बनाएँ (पुराना रद्द होगा)"
+  },
+  "phoneRotated": {
+    "message": "नया कोड तैयार है। पुराना कोड रद्द हो गया।"
+  },
+  "phoneRotatedPending": {
+    "message": "नया कोड तैयार है, पर पुराना हटाया नहीं जा सका। ऑनलाइन होने पर फिर कोशिश होगी।"
+  },
+  "phoneOffPending": {
+    "message": "बंद कर दिया गया, पर पुराना लिंक हटाया नहीं जा सका। ऑनलाइन होने पर फिर कोशिश होगी।"
+  },
+  "phoneOff": {
+    "message": "बंद करके लिंक हटा दिया गया।"
+  },
+  "phoneUnavailable": {
+    "message": "फ़ोन व्यू अभी उपलब्ध नहीं है।"
+  },
+  "phoneOffline": {
+    "message": "सर्वर से संपर्क नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "phoneTooLong": {
+    "message": "आपकी साइट सूची फ़ोन व्यू के लिए बहुत बड़ी है।"
+  },
+  "phoneRateLimited": {
+    "message": "बहुत ज़्यादा प्रयास। कृपया एक मिनट रुकें।"
+  },
+  "phoneFailed": {
+    "message": "फ़ोन व्यू अपडेट नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "phoneLastUpdated": {
+    "message": "अंतिम अपडेट: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "पिछला अपडेट विफल रहा — अपने-आप फिर कोशिश होगी।"
   },
   "confirmSyncStopAll": {
     "message": "हर जगह ब्राउज़रों के बीच सिंक बंद करें? nexuscortex.dev पर मौजूद सूची मिटा दी जाएगी, और आपके दूसरे ब्राउज़र अगली बार नया टैब खोलने पर रुक जाएंगे। हर ब्राउज़र अपनी साइटें रखेगा।"
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "$1 जोड़ी गईं।"
+  },
+  "addedSitesTo": {
+    "message": "$1 को “$2” में जोड़ा गया।"
   },
   "mostVisitedAlreadyHere": {
     "message": "आपकी सबसे ज़्यादा देखी गई साइटें पहले से यहां हैं।"
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "काम"
   },
+  "googleApps": {
+    "message": "Google ऐप्स"
+  },
+  "showGoogleApps": {
+    "message": "Google ऐप्स बटन दिखाएँ"
+  },
+  "appsPickForHome": {
+    "message": "कुछ को होम पर जोड़ें"
+  },
+  "appsHideButton": {
+    "message": "यह बटन छिपाएँ"
+  },
+  "appsAdd": {
+    "message": "होम पर जोड़ें"
+  },
+  "appsAddCount_one": {
+    "message": "जोड़ें ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "जोड़ें ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "जुड़ा हुआ"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "कैलेंडर"
+  },
+  "appDocs": {
+    "message": "Docs"
+  },
+  "appSheets": {
+    "message": "Sheets"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Photos"
+  },
+  "appTranslate": {
+    "message": "अनुवाद"
+  },
+  "firstDayTitle": {
+    "message": "यहाँ और कुछ जोड़ना है?"
+  },
+  "firstDayWeather": {
+    "message": "मौसम"
+  },
+  "firstDayWeatherAsk": {
+    "message": "किस शहर का मौसम देखें?"
+  },
+  "firstDayWeatherShow": {
+    "message": "दिखाएँ"
+  },
+  "firstDayWeatherHint": {
+    "message": "मौसम देखने के लिए आपका लिखा शहर nexuscortex.dev को भेजा जाता है। आपका स्थान नहीं पढ़ा जाता।"
+  },
+  "firstDayClose": {
+    "message": "बंद करें, फिर न पूछें"
+  },
   "hideTodos": {
     "message": "काम छिपाएं"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "चलती पृष्ठभूमि: एक बार डाउनलोड होती है, फिर इसी कंप्यूटर से चलती है। थोड़ी ज़्यादा बैटरी लगती है।"
+  },
+  "galleryOpen": {
+    "message": "सभी बैकग्राउंड"
+  },
+  "galleryTitle": {
+    "message": "बैकग्राउंड बदलें"
+  },
+  "galleryCatAll": {
+    "message": "सभी"
+  },
+  "galleryCatMountains": {
+    "message": "पहाड़ और झीलें"
+  },
+  "galleryCatSea": {
+    "message": "समुद्र"
+  },
+  "galleryCatSky": {
+    "message": "आसमान"
+  },
+  "galleryCatNature": {
+    "message": "जंगल और रेगिस्तान"
+  },
+  "galleryCatFields": {
+    "message": "फूल और मैदान"
+  },
+  "galleryCatCity": {
+    "message": "शहर"
+  },
+  "galleryCatLive": {
+    "message": "एनिमेटेड"
+  },
+  "galleryCatSolid": {
+    "message": "रंग"
+  },
+  "galleryCatMine": {
+    "message": "मेरी इमेज"
+  },
+  "galleryDailyTitle": {
+    "message": "हर दिन नई तस्वीर"
+  },
+  "galleryDailyHint": {
+    "message": "स्थिर तस्वीर के बजाय रोज़ बदलती है"
+  },
+  "galleryLiveBadge": {
+    "message": "एनिमेटेड · थोड़ी अधिक बैटरी"
+  },
+  "galleryUploadImage": {
+    "message": "मेरी इमेज चुनें"
+  },
+  "galleryMyImage": {
+    "message": "मेरी अपलोड की गई इमेज"
+  },
+  "galleryMyVideo": {
+    "message": "मेरा अपलोड किया गया वीडियो"
+  },
+  "galleryRestore": {
+    "message": "पुनर्स्थापित करें"
+  },
+  "galleryApplied": {
+    "message": "लागू हुआ — पीछे प्रीव्यू दिख रहा है"
+  },
+  "galleryRestored": {
+    "message": "पिछला बैकग्राउंड बहाल किया गया"
+  },
+  "galleryLoadingPhoto": {
+    "message": "पूरी फ़ोटो डाउनलोड हो रही है…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "ऑफ़लाइन — प्रीव्यू दिख रहा है; ऑनलाइन होने पर पूरी फ़ोटो लोड होगी"
+  },
+  "galleryLoadingLive": {
+    "message": "एनिमेटेड बैकग्राउंड डाउनलोड हो रहा है…"
+  },
+  "galleryOfflineLive": {
+    "message": "ऑफ़लाइन — ऑनलाइन होने पर एनिमेटेड बैकग्राउंड डाउनलोड होगा"
+  },
+  "galleryOverriddenGroup": {
+    "message": "इस समूह का अपना बैकग्राउंड है — यहाँ बदलाव अन्य समूहों के लिए हैं"
+  },
+  "galleryOverriddenSpace": {
+    "message": "इस स्पेस का अपना बैकग्राउंड है — यहाँ बदलाव अन्य स्पेस के लिए हैं"
+  },
+  "galleryFailedPhoto": {
+    "message": "डाउनलोड नहीं हो सका — प्रीव्यू दिख रहा है; फिर से कोशिश करने के लिए क्लिक करें"
+  },
+  "galleryLoadingVideo": {
+    "message": "वीडियो लोड हो रहा है…"
   },
   "bgLoading": {
     "message": "चलती पृष्ठभूमि लोड हो रही है"
@@ -2590,10 +3085,10 @@
     "message": "ड्रॉअर से इंस्टॉल किए गए एक्सटेंशन देखें और टॉगल करें।"
   },
   "permNotificationsTitle": {
-    "message": "कार्य रिमाइंडर"
+    "message": "रिमाइंडर और टाइमर"
   },
   "permNotificationsDesc": {
-    "message": "कार्य का समय होने पर डेस्कटॉप सूचना दिखाएँ।"
+    "message": "कार्य का समय होने पर या टाइमर पूरा होने पर डेस्कटॉप सूचना दिखाएँ।"
   },
   "permGroupWeb": {
     "message": "वेबसाइट सामग्री एक्सेस (डिफ़ॉल्ट रूप से बंद)"

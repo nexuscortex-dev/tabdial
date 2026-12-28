@@ -228,6 +228,93 @@
   "bgStars": {
     "message": "Фото зоряного неба"
   },
+  "bgGlacier": {
+    "message": "Фото льодовикового озера"
+  },
+  "bgAutumnlake": {
+    "message": "Фото осіннього озера"
+  },
+  "bgSakura": {
+    "message": "Фото гори Фудзі та сакури"
+  },
+  "bgDawnpeaks": {
+    "message": "Фото вершин на світанку"
+  },
+  "bgSnowrange": {
+    "message": "Фото засніжених гір і дороги"
+  },
+  "bgCanoe": {
+    "message": "Фото червоного каное біля озера"
+  },
+  "bgRidge": {
+    "message": "Фото гір і озер"
+  },
+  "bgTurquoise": {
+    "message": "Фото бірюзової бухти"
+  },
+  "bgShore": {
+    "message": "Фото піщаного пляжу"
+  },
+  "bgCove": {
+    "message": "Фото скельної арки на узбережжі"
+  },
+  "bgCalmsea": {
+    "message": "Фото спокійного моря"
+  },
+  "bgDusksea": {
+    "message": "Фото моря у сутінках"
+  },
+  "bgCloudsea": {
+    "message": "Фото моря хмар"
+  },
+  "bgPinksky": {
+    "message": "Фото рожевого неба"
+  },
+  "bgStreaks": {
+    "message": "Фото заходу сонця зі смугастими хмарами"
+  },
+  "bgFujiclouds": {
+    "message": "Фото рожевих хмар"
+  },
+  "bgOverclouds": {
+    "message": "Фото сутінків над хмарами"
+  },
+  "bgMistforest": {
+    "message": "Фото зеленого лісу в тумані"
+  },
+  "bgSnowforest": {
+    "message": "Фото засніженого лісу"
+  },
+  "bgAutumnaerial": {
+    "message": "Фото осіннього лісу згори"
+  },
+  "bgPinkdunes": {
+    "message": "Фото рожевих дюн"
+  },
+  "bgStarrydesert": {
+    "message": "Фото зоряної пустелі"
+  },
+  "bgHills": {
+    "message": "Фото зелених пагорбів"
+  },
+  "bgTeahills": {
+    "message": "Фото чайних пагорбів"
+  },
+  "bgLavender": {
+    "message": "Фото лаванди"
+  },
+  "bgTulips": {
+    "message": "Фото тюльпанів"
+  },
+  "bgSkyline": {
+    "message": "Фото міського силуету"
+  },
+  "bgBluehour": {
+    "message": "Фото міста надвечір"
+  },
+  "bgHazecity": {
+    "message": "Фото міста на заході сонця"
+  },
   "bgSunset": {
     "message": "Фото заходу сонця в горах"
   },
@@ -267,6 +354,33 @@
   "searchEngineAdd": {
     "message": "Додати пошукову систему"
   },
+  "searchSuggestions": {
+    "message": "Підказки пошуку"
+  },
+  "searchSuggestToggle": {
+    "message": "Підказки"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Показувати підказки під час введення? Оберіть пошуковик"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Те, що ви вводите, надсилається йому. Браузер один раз попросить дозвіл."
+  },
+  "searchSuggestAskNo": {
+    "message": "Не потрібно"
+  },
+  "searchSuggestWith": {
+    "message": "Шукати «$2» у $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Підказки від $1 · значок ліворуч дозволяє змінити"
+  },
+  "searchSuggestOff": {
+    "message": "Вимкнути підказки"
+  },
+  "searchSuggestYourSite": {
+    "message": "Ваш сайт · Enter відкриє"
+  },
   "searchEngineUrl": {
     "message": "URL пошуку (використовуйте %s для запиту)"
   },
@@ -284,6 +398,177 @@
   },
   "openInNewTab": {
     "message": "Відкрити в новій вкладці"
+  },
+  "addDialogTitle": {
+    "message": "Додати"
+  },
+  "addTabSite": {
+    "message": "Сайт"
+  },
+  "addTabWidget": {
+    "message": "Віджет"
+  },
+  "widgetCalendar": {
+    "message": "Календар"
+  },
+  "widgetCalendarDesc": {
+    "message": "Дата і місяць за кліком"
+  },
+  "widgetCountdown": {
+    "message": "Відлік днів"
+  },
+  "widgetCountdownDesc": {
+    "message": "Дні народження, іспити, дедлайни"
+  },
+  "widgetClock": {
+    "message": "Світовий час"
+  },
+  "widgetClockDesc": {
+    "message": "До 3 міст"
+  },
+  "widgetTimer": {
+    "message": "Таймер"
+  },
+  "widgetTimerDesc": {
+    "message": "25 хв фокусу або власний час"
+  },
+  "widgetAlreadyHave": {
+    "message": "Погода й справи вже є:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Погода"
+  },
+  "widgetTodoBtn": {
+    "message": "Справи"
+  },
+  "widgetLimit": {
+    "message": "Не більше $1 віджетів"
+  },
+  "widgetsHeading": {
+    "message": "Віджети головної"
+  },
+  "widgetOpenMonth": {
+    "message": "Увесь місяць"
+  },
+  "widgetPrevMonth": {
+    "message": "Попередній місяць"
+  },
+  "widgetNextMonth": {
+    "message": "Наступний місяць"
+  },
+  "widgetToday": {
+    "message": "Сьогодні"
+  },
+  "widgetYesterday": {
+    "message": "Учора"
+  },
+  "widgetTomorrow": {
+    "message": "Завтра"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Той самий час"
+  },
+  "widgetHoursShort": {
+    "message": "$1 год"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 год $2 хв"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 хв"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Залишився $1 день"
+  },
+  "widgetDaysLeft_few": {
+    "message": "Залишилося $1 дні"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Залишилося $1 днів"
+  },
+  "widgetDaysSince_one": {
+    "message": "Минув $1 день"
+  },
+  "widgetDaysSince_few": {
+    "message": "Минуло $1 дні"
+  },
+  "widgetDaysSince_other": {
+    "message": "Минуло $1 днів"
+  },
+  "widgetInvalidDate": {
+    "message": "Недійсна дата"
+  },
+  "widgetUnknownZone": {
+    "message": "Невідомий часовий пояс"
+  },
+  "widgetTimerStart": {
+    "message": "Старт"
+  },
+  "widgetTimerPause": {
+    "message": "Пауза"
+  },
+  "widgetTimerResume": {
+    "message": "Продовжити"
+  },
+  "widgetTimerReset": {
+    "message": "Скинути"
+  },
+  "widgetTimerDone": {
+    "message": "Час вийшов"
+  },
+  "widgetTimerMinutes": {
+    "message": "Хвилини (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Параметри віджета"
+  },
+  "widgetEdit": {
+    "message": "Змінити…"
+  },
+  "widgetRemove": {
+    "message": "Прибрати"
+  },
+  "widgetRemoved": {
+    "message": "Прибрано «$1»"
+  },
+  "widgetTitleLabel": {
+    "message": "Назва"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "напр. Новий рік, Дедлайн"
+  },
+  "widgetDateLabel": {
+    "message": "Дата"
+  },
+  "widgetCitySearch": {
+    "message": "Пошук міста, країни або поясу"
+  },
+  "widgetCityLabel": {
+    "message": "Відображувана назва"
+  },
+  "widgetCityEmpty": {
+    "message": "Міста ще не додані"
+  },
+  "widgetCityLimit": {
+    "message": "Не більше $1 міст"
+  },
+  "widgetCityNoMatch": {
+    "message": "Міст не знайдено"
+  },
+  "enlargeDial": {
+    "message": "Збільшити"
+  },
+  "restoreSize": {
+    "message": "Звичайний розмір"
+  },
+  "wideDialLimit": {
+    "message": "Не більше $1 збільшених сайтів"
   },
   "openDialsInNewTab": {
     "message": "Відкривати сайти в новій вкладці"
@@ -434,6 +719,69 @@
   },
   "syncStopAll": {
     "message": "Зупинити всюди й видалити"
+  },
+  "phoneTitle": {
+    "message": "Відкрити мої сайти на телефоні"
+  },
+  "phoneHint": {
+    "message": "Відскануйте камерою телефона. Без застосунку й акаунта."
+  },
+  "phoneStored": {
+    "message": "Після ввімкнення список ваших сайтів зберігається на nexuscortex.dev у зашифрованому вигляді, тож ми не можемо його прочитати. Його побачить кожен, хто має код."
+  },
+  "phoneQrAlt": {
+    "message": "QR-код для відкриття сайтів на телефоні"
+  },
+  "phoneRuleReadOnly": {
+    "message": "На телефоні лише перегляд і відкриття — змінювати не можна"
+  },
+  "phoneRulePrivate": {
+    "message": "Нотатки, справи та історія браузера ніколи не передаються"
+  },
+  "phoneRuleWarning": {
+    "message": "Кожен із цим кодом побачить список сайтів — не передавайте його"
+  },
+  "phoneCopyLink": {
+    "message": "Копіювати посилання"
+  },
+  "phoneLinkCopied": {
+    "message": "Посилання скопійовано. Тримайте його в таємниці."
+  },
+  "phoneRotate": {
+    "message": "Новий код (старий стане недійсним)"
+  },
+  "phoneRotated": {
+    "message": "Новий код готовий. Старий більше не діє."
+  },
+  "phoneRotatedPending": {
+    "message": "Новий код готовий, але старий не вдалося видалити. Повторимо спробу онлайн."
+  },
+  "phoneOffPending": {
+    "message": "Вимкнено, але старе посилання не вдалося видалити. Повторимо спробу онлайн."
+  },
+  "phoneOff": {
+    "message": "Вимкнено та видалено."
+  },
+  "phoneUnavailable": {
+    "message": "Перегляд на телефоні ще недоступний."
+  },
+  "phoneOffline": {
+    "message": "Не вдалося зв'язатися із сервером. Спробуйте ще раз."
+  },
+  "phoneTooLong": {
+    "message": "Список сайтів завеликий для телефона."
+  },
+  "phoneRateLimited": {
+    "message": "Забагато спроб. Зачекайте хвилину."
+  },
+  "phoneFailed": {
+    "message": "Не вдалося оновити. Спробуйте ще раз."
+  },
+  "phoneLastUpdated": {
+    "message": "Останнє оновлення: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Останнє оновлення не вдалося — повторимо автоматично."
   },
   "confirmSyncStopAll": {
     "message": "Зупинити синхронізацію між браузерами всюди? Список на nexuscortex.dev буде видалено, а інші браузери зупинять синхронізацію, коли в них відкриється нова вкладка. Кожен браузер збереже свої сайти."
@@ -740,6 +1088,9 @@
   },
   "addedSites": {
     "message": "Додано: $1."
+  },
+  "addedSitesTo": {
+    "message": "Додано $1 до «$2»."
   },
   "mostVisitedAlreadyHere": {
     "message": "Ваші найвідвідуваніші сайти вже тут."
@@ -1098,6 +1449,72 @@
   "todos": {
     "message": "Справи"
   },
+  "googleApps": {
+    "message": "Додатки Google"
+  },
+  "showGoogleApps": {
+    "message": "Показувати кнопку додатків Google"
+  },
+  "appsPickForHome": {
+    "message": "Додати на головну"
+  },
+  "appsHideButton": {
+    "message": "Сховати цю кнопку"
+  },
+  "appsAdd": {
+    "message": "Додати"
+  },
+  "appsAddCount_one": {
+    "message": "Додати ($1)"
+  },
+  "appsAddCount_few": {
+    "message": "Додати ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Додати ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Додано"
+  },
+  "appDrive": {
+    "message": "Диск"
+  },
+  "appCalendar": {
+    "message": "Календар"
+  },
+  "appDocs": {
+    "message": "Документи"
+  },
+  "appSheets": {
+    "message": "Таблиці"
+  },
+  "appMaps": {
+    "message": "Карти"
+  },
+  "appPhotos": {
+    "message": "Фото"
+  },
+  "appTranslate": {
+    "message": "Перекладач"
+  },
+  "firstDayTitle": {
+    "message": "Додати ще щось?"
+  },
+  "firstDayWeather": {
+    "message": "Погода"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Погода для якого міста?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Показати"
+  },
+  "firstDayWeatherHint": {
+    "message": "Введене місто надсилається на nexuscortex.dev, щоб дізнатися погоду. Ваше розташування не читається."
+  },
+  "firstDayClose": {
+    "message": "Закрити й більше не питати"
+  },
   "hideTodos": {
     "message": "Сховати справи"
   },
@@ -1354,6 +1771,93 @@
   },
   "liveHint": {
     "message": "Живі фони: завантажуються один раз, а потім відтворюються з цього комп'ютера. Витрачають трохи більше заряду."
+  },
+  "galleryOpen": {
+    "message": "Усі фони"
+  },
+  "galleryTitle": {
+    "message": "Змінити фон"
+  },
+  "galleryCatAll": {
+    "message": "Усі"
+  },
+  "galleryCatMountains": {
+    "message": "Гори й озера"
+  },
+  "galleryCatSea": {
+    "message": "Море"
+  },
+  "galleryCatSky": {
+    "message": "Небо"
+  },
+  "galleryCatNature": {
+    "message": "Ліс і пустеля"
+  },
+  "galleryCatFields": {
+    "message": "Квіти й поля"
+  },
+  "galleryCatCity": {
+    "message": "Місто"
+  },
+  "galleryCatLive": {
+    "message": "Живі"
+  },
+  "galleryCatSolid": {
+    "message": "Кольори"
+  },
+  "galleryCatMine": {
+    "message": "Мої зображення"
+  },
+  "galleryDailyTitle": {
+    "message": "Нове щодня"
+  },
+  "galleryDailyHint": {
+    "message": "Щодня новий фон замість одного й того самого"
+  },
+  "galleryLiveBadge": {
+    "message": "Живий · трохи більше заряду"
+  },
+  "galleryUploadImage": {
+    "message": "Вибрати своє зображення"
+  },
+  "galleryMyImage": {
+    "message": "Завантажене зображення"
+  },
+  "galleryMyVideo": {
+    "message": "Завантажене відео"
+  },
+  "galleryRestore": {
+    "message": "Відновити"
+  },
+  "galleryApplied": {
+    "message": "Застосовано — перегляд позаду"
+  },
+  "galleryRestored": {
+    "message": "Повернено попередній фон"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Завантаження повного фото…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Офлайн — показано прев’ю; повне фото завантажиться в мережі"
+  },
+  "galleryLoadingLive": {
+    "message": "Завантаження живого фону…"
+  },
+  "galleryOfflineLive": {
+    "message": "Офлайн — живий фон завантажиться в мережі"
+  },
+  "galleryOverriddenGroup": {
+    "message": "У цієї групи власний фон — тут змінюється фон інших груп"
+  },
+  "galleryOverriddenSpace": {
+    "message": "У цього простору власний фон — тут змінюється фон інших просторів"
+  },
+  "galleryFailedPhoto": {
+    "message": "Не вдалося завантажити — показано прев’ю; натисніть ще раз для повтору"
+  },
+  "galleryLoadingVideo": {
+    "message": "Завантаження відео…"
   },
   "bgLoading": {
     "message": "Завантажується живий фон"
@@ -2617,10 +3121,10 @@
     "message": "Перегляд і перемикання розширень із бічної панелі."
   },
   "permNotificationsTitle": {
-    "message": "Нагадування про завдання"
+    "message": "Нагадування і таймер"
   },
   "permNotificationsDesc": {
-    "message": "Показувати сповіщення, коли настає термін завдання."
+    "message": "Показувати сповіщення, коли настає термін завдання або закінчується таймер."
   },
   "permGroupWeb": {
     "message": "Читання вмісту сайтів (вимкнено за замовчуванням)"

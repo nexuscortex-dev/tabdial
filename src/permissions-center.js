@@ -72,9 +72,10 @@ export function hasBriefKeepAccess(all = {}) {
 }
 
 // Classify live `chrome.permissions.getAll()` into the optional features and website access shown in Settings › Permissions.
-export function summarizeGrantedPermissions(all = {}, { webdavOrigin = '', byokOrigin = '' } = {}) {
+export function summarizeGrantedPermissions(all = {}, { webdavOrigin = '', byokOrigin = '', suggestOrigins = [] } = {}) {
   const perms = new Set(Array.isArray(all?.permissions) ? all.permissions : []);
   const origins = Array.isArray(all?.origins) ? all.origins : [];
+  const suggestSet = new Set(Array.isArray(suggestOrigins) ? suggestOrigins : []);
   const optional = OPTIONAL_PERMISSION_ITEMS.map((item) => ({
     ...item,
     granted: item.id === 'tabs' ? perms.has('tabs') : item.permissions.every((p) => perms.has(p)), // tabs decides, as hasCoreTabs
@@ -84,7 +85,7 @@ export function summarizeGrantedPermissions(all = {}, { webdavOrigin = '', byokO
   for (const origin of origins) {
     if (typeof origin !== 'string' || !origin || isWildcardOrigin(origin) || seen.has(origin)) continue;
     seen.add(origin);
-    const role = origin === webdavOrigin ? 'webdav' : origin === byokOrigin ? 'byok' : 'site';
+    const role = origin === webdavOrigin ? 'webdav' : origin === byokOrigin ? 'byok' : suggestSet.has(origin) ? 'suggest' : 'site';
     const stripped = origin.replace(/\/\*$/, '/');
     const label = hostOf(stripped) || origin.replace(/\/\*$/, '');
     sites.push({ origin, label, role });

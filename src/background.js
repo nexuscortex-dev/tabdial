@@ -7,6 +7,7 @@ import { backUpWebDavIfDue, scheduleWebDav } from './webdav.js';
 import { jumpList, matching, jump, open } from './jump.js';
 import { t, uiLanguage } from './i18n.js';
 import { pending, remindAt } from './todos.js';
+import { WIDGET_TIMER_PREFIX, WIDGET_TIMERS_KEY, timerAlarmsFromMap, pruneOrphanTimers } from './widgets.js';
 import { captureTab } from './thumbs.js';
 import { siteIcon, siteMeta } from './hires.js';
 import { checkLink } from './cleanup.js';
@@ -221,7 +222,7 @@ chrome.runtime.onConnect.addListener(holdLockFor); // a private window's page bo
 // A new install opens the real new tab once; the keep-page tip waits for the first new tab the user opens.
 chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion } = {}) => {
   try {
-    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID, keepConfirmState: 'pending' }); // before opening tabs so the first real new tab never races install setup
+    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID, keepConfirmState: 'pending', firstDayBar: 'pending' }); // before opening tabs so the first real new tab never races install setup
     if (reason === 'update') {
       // Snapshots saved before 1.3.0 may hold private tabs and can't be told apart: where those were visible, start over.
       const [major, minor] = String(previousVersion).split('.').map(Number);
@@ -237,6 +238,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion } = {}) 
     if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
     await chrome.runtime.setUninstallURL(`https://nexuscortex.dev/tabdial/bye/?v=${chrome.runtime.getManifest().version}`);
     await planReminders(); // an update drops the alarms
+    await planWidgetTimers();
   } catch (err) {
     console.error('Tabdial setup failed', err);
   }
@@ -251,6 +253,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === 'drive') backUpIfDue().catch((err) => console.error('Drive backup failed', err));
   if (alarm.name === 'webdav') backUpWebDavIfDue().catch((err) => console.error('WebDAV backup failed', err));
   if (alarm.name.startsWith(REMIND)) remind(alarm.name).catch((err) => console.error('To-do reminder failed', err));
+  if (alarm.name.startsWith(WIDGET_TIMER_PREFIX)) fireWidgetTimer(alarm.name).catch((err) => console.error('Widget timer notification failed', err));
 });
 chrome.runtime.onStartup.addListener(async () => {
   await setupContextMenus();
@@ -258,6 +261,7 @@ chrome.runtime.onStartup.addListener(async () => {
   scheduleDrive().catch(() => {});
   scheduleWebDav().catch(() => {});
   planReminders().catch(() => {});
+  planWidgetTimers().catch(() => {});
 });
 
 // Automatic snapshots (snapshots.js): while the user has allowed reading tabs, the open windows are written down, locally
@@ -746,8 +750,46 @@ async function remind(name) {
   if (!todo || todo.done || todo.due !== due || !chrome.notifications) return;
   await chrome.notifications.create(name, { type: 'basic', iconUrl: chrome.runtime.getURL('icons/128.png'), title: t('todos'), message: todo.text });
 }
+async function planWidgetTimers(timersMap, widgets) {
+  if (timersMap === undefined) timersMap = (await chrome.storage.local.get(WIDGET_TIMERS_KEY))[WIDGET_TIMERS_KEY];
+  if (widgets === undefined) widgets = (await chrome.storage.local.get('tabdial')).tabdial?.settings?.widgets;
+  const want = timerAlarmsFromMap(timersMap, Date.now(), new Set((widgets || []).map((w) => w?.id)));
+  const have = (await chrome.alarms.getAll()).filter((a) => a.name.startsWith(WIDGET_TIMER_PREFIX)).map((a) => a.name);
+  await Promise.all([
+    ...have.filter((name) => !want.has(name)).map((name) => chrome.alarms.clear(name)),
+    ...[...want].filter(([name]) => !have.includes(name)).map(([name, when]) => chrome.alarms.create(name, { when })),
+  ]);
+}
+async function fireWidgetTimer(name) {
+  const [id, endAtStr] = name.slice(WIDGET_TIMER_PREFIX.length).split('|');
+  const endAt = Number(endAtStr);
+  const got = await chrome.storage.local.get([WIDGET_TIMERS_KEY, 'tabdial']);
+  const widgets = got.tabdial?.settings?.widgets;
+  if (!widgets?.some((w) => w?.id === id)) return;
+  const map = got[WIDGET_TIMERS_KEY] && typeof got[WIDGET_TIMERS_KEY] === 'object' ? got[WIDGET_TIMERS_KEY] : {};
+  const rec = map[id];
+  if (!rec || rec.endAt !== endAt || !chrome.notifications) return;
+  await chrome.notifications.create(name, {
+    type: 'basic',
+    iconUrl: chrome.runtime.getURL('icons/128.png'),
+    title: t('widgetTimer'),
+    message: t('widgetTimerDone'),
+  });
+}
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes.tabdial) planReminders(changes.tabdial.newValue?.todos || []).catch(() => {});
+  if (area === 'local' && changes.tabdial) {
+    planReminders(changes.tabdial.newValue?.todos || []).catch(() => {});
+    // The timers of widgets that are gone go too. Only here: a page may still have the list of a moment ago.
+    if (changes.tabdial.newValue) {
+      const widgets = changes.tabdial.newValue.settings?.widgets || []; // none at all, as after restoring an old backup
+      chrome.storage.local.get(WIDGET_TIMERS_KEY).then((got) => {
+        const { next, changed } = pruneOrphanTimers(got[WIDGET_TIMERS_KEY], widgets);
+        if (changed) chrome.storage.local.set({ [WIDGET_TIMERS_KEY]: next }).catch(() => {});
+        else planWidgetTimers(got[WIDGET_TIMERS_KEY], widgets).catch(() => {});
+      }).catch(() => {});
+    }
+  }
+  if (area === 'local' && WIDGET_TIMERS_KEY in changes) planWidgetTimers(changes[WIDGET_TIMERS_KEY].newValue).catch(() => {});
   if (area === 'local' && AUTO_TAB_GROUPS_KEY in changes) {
     autoGroupEnabled = changes[AUTO_TAB_GROUPS_KEY].newValue === true;
     autoGroupLoaded = true;
@@ -759,7 +801,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 // A click opens a new tab, which is Tabdial's page with the list. The API is there only once the permission is.
 chrome.notifications?.onClicked.addListener((name) => {
-  if (!name.startsWith(REMIND)) return;
+  if (!name.startsWith(REMIND) && !name.startsWith(WIDGET_TIMER_PREFIX)) return;
   chrome.notifications.clear(name);
   chrome.tabs.create({});
 });

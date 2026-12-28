@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Ảnh bầu trời sao"
   },
+  "bgGlacier": {
+    "message": "Ảnh hồ băng"
+  },
+  "bgAutumnlake": {
+    "message": "Ảnh hồ mùa thu"
+  },
+  "bgSakura": {
+    "message": "Ảnh núi Phú Sĩ và hoa anh đào"
+  },
+  "bgDawnpeaks": {
+    "message": "Ảnh đỉnh núi lúc bình minh"
+  },
+  "bgSnowrange": {
+    "message": "Ảnh núi tuyết và con đường"
+  },
+  "bgCanoe": {
+    "message": "Ảnh xuồng đỏ bên hồ"
+  },
+  "bgRidge": {
+    "message": "Ảnh núi và hồ"
+  },
+  "bgTurquoise": {
+    "message": "Ảnh vịnh xanh ngọc"
+  },
+  "bgShore": {
+    "message": "Ảnh bãi biển cát"
+  },
+  "bgCove": {
+    "message": "Ảnh vòm đá ven biển"
+  },
+  "bgCalmsea": {
+    "message": "Ảnh biển yên bình"
+  },
+  "bgDusksea": {
+    "message": "Ảnh biển lúc hoàng hôn"
+  },
+  "bgCloudsea": {
+    "message": "Ảnh biển mây"
+  },
+  "bgPinksky": {
+    "message": "Ảnh bầu trời hồng"
+  },
+  "bgStreaks": {
+    "message": "Ảnh hoàng hôn với mây sọc"
+  },
+  "bgFujiclouds": {
+    "message": "Ảnh mây hồng"
+  },
+  "bgOverclouds": {
+    "message": "Ảnh chạng vạng trên tầng mây"
+  },
+  "bgMistforest": {
+    "message": "Ảnh rừng xanh sương mù"
+  },
+  "bgSnowforest": {
+    "message": "Ảnh rừng tuyết"
+  },
+  "bgAutumnaerial": {
+    "message": "Ảnh rừng thu nhìn từ trên cao"
+  },
+  "bgPinkdunes": {
+    "message": "Ảnh đồi cát hồng"
+  },
+  "bgStarrydesert": {
+    "message": "Ảnh sa mạc đầy sao"
+  },
+  "bgHills": {
+    "message": "Ảnh đồi xanh"
+  },
+  "bgTeahills": {
+    "message": "Ảnh đồi chè"
+  },
+  "bgLavender": {
+    "message": "Ảnh hoa oải hương"
+  },
+  "bgTulips": {
+    "message": "Ảnh hoa tulip"
+  },
+  "bgSkyline": {
+    "message": "Ảnh đường chân trời thành phố"
+  },
+  "bgBluehour": {
+    "message": "Ảnh thành phố lúc về đêm"
+  },
+  "bgHazecity": {
+    "message": "Ảnh thành phố lúc hoàng hôn"
+  },
   "bgSunset": {
     "message": "Ảnh hoàng hôn trên núi"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Thêm công cụ tìm kiếm"
   },
+  "searchSuggestions": {
+    "message": "Gợi ý tìm kiếm"
+  },
+  "searchSuggestToggle": {
+    "message": "Gợi ý"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Xem gợi ý khi đang gõ? Chọn một công cụ tìm kiếm"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Những gì bạn gõ sẽ được gửi đến đó. Trình duyệt sẽ hỏi quyền một lần."
+  },
+  "searchSuggestAskNo": {
+    "message": "Không, cảm ơn"
+  },
+  "searchSuggestWith": {
+    "message": "Tìm “$2” bằng $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Gợi ý từ $1. Nhấp biểu tượng bên trái để đổi."
+  },
+  "searchSuggestOff": {
+    "message": "Tắt gợi ý"
+  },
+  "searchSuggestYourSite": {
+    "message": "Trang của bạn · Enter để mở"
+  },
   "searchEngineUrl": {
     "message": "URL tìm kiếm (dùng %s cho từ khóa)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Mở trong thẻ mới"
+  },
+  "addDialogTitle": {
+    "message": "Thêm"
+  },
+  "addTabSite": {
+    "message": "Trang web"
+  },
+  "addTabWidget": {
+    "message": "Tiện ích"
+  },
+  "widgetCalendar": {
+    "message": "Lịch"
+  },
+  "widgetCalendarDesc": {
+    "message": "Xem ngày, bấm để xem cả tháng"
+  },
+  "widgetCountdown": {
+    "message": "Đếm ngược"
+  },
+  "widgetCountdownDesc": {
+    "message": "Sinh nhật, kỳ thi, hạn chót"
+  },
+  "widgetClock": {
+    "message": "Đồng hồ thế giới"
+  },
+  "widgetClockDesc": {
+    "message": "Tối đa 3 thành phố"
+  },
+  "widgetTimer": {
+    "message": "Hẹn giờ"
+  },
+  "widgetTimerDesc": {
+    "message": "Tập trung 25 phút hoặc tự đặt"
+  },
+  "widgetAlreadyHave": {
+    "message": "Thời tiết và việc cần làm đã có sẵn:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Thời tiết"
+  },
+  "widgetTodoBtn": {
+    "message": "Việc cần làm"
+  },
+  "widgetLimit": {
+    "message": "Tối đa $1 tiện ích"
+  },
+  "widgetsHeading": {
+    "message": "Tiện ích trang chủ"
+  },
+  "widgetOpenMonth": {
+    "message": "Xem cả tháng"
+  },
+  "widgetPrevMonth": {
+    "message": "Tháng trước"
+  },
+  "widgetNextMonth": {
+    "message": "Tháng sau"
+  },
+  "widgetToday": {
+    "message": "Hôm nay"
+  },
+  "widgetYesterday": {
+    "message": "Hôm qua"
+  },
+  "widgetTomorrow": {
+    "message": "Ngày mai"
+  },
+  "widgetAhead": {
+    "message": "Nhanh hơn $1"
+  },
+  "widgetBehind": {
+    "message": "Chậm hơn $1"
+  },
+  "widgetSameTime": {
+    "message": "Cùng giờ"
+  },
+  "widgetHoursShort": {
+    "message": "$1 giờ"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 giờ $2 phút"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 phút"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Còn $1 ngày"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Còn $1 ngày"
+  },
+  "widgetDaysSince_one": {
+    "message": "Đã qua $1 ngày"
+  },
+  "widgetDaysSince_other": {
+    "message": "Đã qua $1 ngày"
+  },
+  "widgetInvalidDate": {
+    "message": "Ngày không hợp lệ"
+  },
+  "widgetUnknownZone": {
+    "message": "Múi giờ không xác định"
+  },
+  "widgetTimerStart": {
+    "message": "Bắt đầu"
+  },
+  "widgetTimerPause": {
+    "message": "Tạm dừng"
+  },
+  "widgetTimerResume": {
+    "message": "Tiếp tục"
+  },
+  "widgetTimerReset": {
+    "message": "Đặt lại"
+  },
+  "widgetTimerDone": {
+    "message": "Hết giờ"
+  },
+  "widgetTimerMinutes": {
+    "message": "Phút (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Tùy chọn tiện ích"
+  },
+  "widgetEdit": {
+    "message": "Sửa…"
+  },
+  "widgetRemove": {
+    "message": "Gỡ bỏ"
+  },
+  "widgetRemoved": {
+    "message": "Đã gỡ “$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "Tiêu đề"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "vd: Sinh nhật, Hạn chót"
+  },
+  "widgetDateLabel": {
+    "message": "Ngày"
+  },
+  "widgetCitySearch": {
+    "message": "Tìm thành phố, quốc gia hoặc múi giờ"
+  },
+  "widgetCityLabel": {
+    "message": "Tên hiển thị"
+  },
+  "widgetCityEmpty": {
+    "message": "Chưa thêm thành phố nào"
+  },
+  "widgetCityLimit": {
+    "message": "Tối đa $1 thành phố"
+  },
+  "widgetCityNoMatch": {
+    "message": "Không tìm thấy thành phố"
+  },
+  "enlargeDial": {
+    "message": "Phóng to"
+  },
+  "restoreSize": {
+    "message": "Kích thước thường"
+  },
+  "wideDialLimit": {
+    "message": "Tối đa $1 trang phóng to"
   },
   "openDialsInNewTab": {
     "message": "Mở trang web trong thẻ mới"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Dừng ở mọi nơi và xóa"
+  },
+  "phoneTitle": {
+    "message": "Xem trang web của tôi trên điện thoại"
+  },
+  "phoneHint": {
+    "message": "Quét bằng camera điện thoại. Không cần ứng dụng hay tài khoản."
+  },
+  "phoneStored": {
+    "message": "Khi bật, danh sách trang web của bạn được lưu trên nexuscortex.dev dưới dạng mã hóa nên chúng tôi không đọc được. Bất kỳ ai có mã đều xem được."
+  },
+  "phoneQrAlt": {
+    "message": "Mã QR để mở trang web của bạn trên điện thoại"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Trên điện thoại chỉ xem và mở — không thể chỉnh sửa"
+  },
+  "phoneRulePrivate": {
+    "message": "Không bao giờ bao gồm ghi chú, việc cần làm hay lịch sử"
+  },
+  "phoneRuleWarning": {
+    "message": "Ai có mã này đều xem được danh sách trang — đừng chia sẻ"
+  },
+  "phoneCopyLink": {
+    "message": "Sao chép liên kết"
+  },
+  "phoneLinkCopied": {
+    "message": "Đã sao chép liên kết. Hãy giữ kín."
+  },
+  "phoneRotate": {
+    "message": "Đổi mã mới (mã cũ hết hiệu lực)"
+  },
+  "phoneRotated": {
+    "message": "Mã mới đã sẵn sàng. Mã cũ đã bị hủy."
+  },
+  "phoneRotatedPending": {
+    "message": "Mã mới đã sẵn sàng, nhưng chưa xóa được mã cũ. Sẽ thử lại khi có mạng."
+  },
+  "phoneOffPending": {
+    "message": "Đã tắt, nhưng chưa xóa được liên kết cũ. Sẽ thử lại khi có mạng."
+  },
+  "phoneOff": {
+    "message": "Đã tắt và xóa."
+  },
+  "phoneUnavailable": {
+    "message": "Tính năng xem trên điện thoại chưa mở."
+  },
+  "phoneOffline": {
+    "message": "Không kết nối được máy chủ. Vui lòng thử lại."
+  },
+  "phoneTooLong": {
+    "message": "Danh sách trang quá lớn cho chế độ xem điện thoại."
+  },
+  "phoneRateLimited": {
+    "message": "Quá nhiều lần thử. Vui lòng đợi một phút."
+  },
+  "phoneFailed": {
+    "message": "Không cập nhật được. Vui lòng thử lại."
+  },
+  "phoneLastUpdated": {
+    "message": "Cập nhật lần cuối: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Lần cập nhật gần nhất thất bại — sẽ tự động thử lại."
   },
   "confirmSyncStopAll": {
     "message": "Dừng đồng bộ giữa các trình duyệt ở mọi nơi? Danh sách trên nexuscortex.dev sẽ bị xóa, và các trình duyệt khác sẽ dừng vào lần tới khi mở thẻ mới. Mỗi trình duyệt vẫn giữ trang web của nó."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "Đã thêm $1."
+  },
+  "addedSitesTo": {
+    "message": "Đã thêm $1 vào “$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Các trang bạn truy cập nhiều nhất đã có ở đây."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Việc cần làm"
   },
+  "googleApps": {
+    "message": "Ứng dụng Google"
+  },
+  "showGoogleApps": {
+    "message": "Hiện nút Ứng dụng Google"
+  },
+  "appsPickForHome": {
+    "message": "Thêm vài ứng dụng vào trang chủ"
+  },
+  "appsHideButton": {
+    "message": "Ẩn nút này"
+  },
+  "appsAdd": {
+    "message": "Thêm vào trang chủ"
+  },
+  "appsAddCount_one": {
+    "message": "Thêm ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Thêm ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Đã thêm"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Lịch"
+  },
+  "appDocs": {
+    "message": "Tài liệu"
+  },
+  "appSheets": {
+    "message": "Trang tính"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Ảnh"
+  },
+  "appTranslate": {
+    "message": "Dịch"
+  },
+  "firstDayTitle": {
+    "message": "Bạn muốn thêm gì nữa không?"
+  },
+  "firstDayWeather": {
+    "message": "Thời tiết"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Xem thời tiết thành phố nào?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Hiện"
+  },
+  "firstDayWeatherHint": {
+    "message": "Thành phố bạn nhập được gửi tới nexuscortex.dev để tra thời tiết. Vị trí của bạn không được đọc."
+  },
+  "firstDayClose": {
+    "message": "Đóng và không hỏi lại"
+  },
   "hideTodos": {
     "message": "Ẩn việc cần làm"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Hình nền động: tải về một lần, sau đó phát từ máy tính này. Tốn pin hơn một chút."
+  },
+  "galleryOpen": {
+    "message": "Tất cả hình nền"
+  },
+  "galleryTitle": {
+    "message": "Đổi hình nền"
+  },
+  "galleryCatAll": {
+    "message": "Tất cả"
+  },
+  "galleryCatMountains": {
+    "message": "Núi & hồ"
+  },
+  "galleryCatSea": {
+    "message": "Biển"
+  },
+  "galleryCatSky": {
+    "message": "Bầu trời"
+  },
+  "galleryCatNature": {
+    "message": "Rừng & sa mạc"
+  },
+  "galleryCatFields": {
+    "message": "Hoa & đồng cỏ"
+  },
+  "galleryCatCity": {
+    "message": "Thành phố"
+  },
+  "galleryCatLive": {
+    "message": "Chuyển động"
+  },
+  "galleryCatSolid": {
+    "message": "Màu sắc"
+  },
+  "galleryCatMine": {
+    "message": "Ảnh của tôi"
+  },
+  "galleryDailyTitle": {
+    "message": "Mới mỗi ngày"
+  },
+  "galleryDailyHint": {
+    "message": "Đổi hằng ngày thay vì cố định"
+  },
+  "galleryLiveBadge": {
+    "message": "Động · tốn pin hơn chút"
+  },
+  "galleryUploadImage": {
+    "message": "Dùng ảnh của tôi"
+  },
+  "galleryMyImage": {
+    "message": "Ảnh tôi đã tải lên"
+  },
+  "galleryMyVideo": {
+    "message": "Video tôi đã tải lên"
+  },
+  "galleryRestore": {
+    "message": "Khôi phục"
+  },
+  "galleryApplied": {
+    "message": "Đã áp dụng — xem trước phía sau"
+  },
+  "galleryRestored": {
+    "message": "Đã khôi phục hình nền trước đó"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Đang tải ảnh đầy đủ…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Ngoại tuyến — đang hiện bản xem trước; ảnh đầy đủ sẽ tải khi có mạng"
+  },
+  "galleryLoadingLive": {
+    "message": "Đang tải hình nền động…"
+  },
+  "galleryOfflineLive": {
+    "message": "Ngoại tuyến — hình nền động sẽ tải khi có mạng"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Nhóm này có hình nền riêng — thay đổi ở đây áp dụng cho các nhóm khác"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Không gian này có hình nền riêng — thay đổi ở đây áp dụng cho không gian khác"
+  },
+  "galleryFailedPhoto": {
+    "message": "Không tải được — đang hiện bản xem trước; nhấn lại để thử"
+  },
+  "galleryLoadingVideo": {
+    "message": "Đang đọc video…"
   },
   "bgLoading": {
     "message": "Đang tải hình nền động"
@@ -2590,10 +3085,10 @@
     "message": "Xem và bật/tắt tiện ích đã cài ngay trong ngăn kéo."
   },
   "permNotificationsTitle": {
-    "message": "Nhắc việc cần làm"
+    "message": "Nhắc việc và hẹn giờ"
   },
   "permNotificationsDesc": {
-    "message": "Hiển thị thông báo khi công việc đến hạn."
+    "message": "Hiển thị thông báo khi công việc đến hạn hoặc khi hẹn giờ kết thúc."
   },
   "permGroupWeb": {
     "message": "Đọc nội dung trang web (mặc định tắt)"

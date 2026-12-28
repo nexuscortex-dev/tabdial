@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Bilde av en stjernehimmel"
   },
+  "bgGlacier": {
+    "message": "Bilde av en bresjø"
+  },
+  "bgAutumnlake": {
+    "message": "Bilde av en høstinnsjø"
+  },
+  "bgSakura": {
+    "message": "Bilde av Fuji-fjellet og kirsebærblomster"
+  },
+  "bgDawnpeaks": {
+    "message": "Bilde av fjelltopper ved daggry"
+  },
+  "bgSnowrange": {
+    "message": "Bilde av snødekte fjell og vei"
+  },
+  "bgCanoe": {
+    "message": "Bilde av en rød kano ved et vann"
+  },
+  "bgRidge": {
+    "message": "Bilde av fjell og innsjøer"
+  },
+  "bgTurquoise": {
+    "message": "Bilde av en turkis bukt"
+  },
+  "bgShore": {
+    "message": "Bilde av en sandstrand"
+  },
+  "bgCove": {
+    "message": "Bilde av en klippebue ved kysten"
+  },
+  "bgCalmsea": {
+    "message": "Bilde av et rolig hav"
+  },
+  "bgDusksea": {
+    "message": "Bilde av havet i skumringen"
+  },
+  "bgCloudsea": {
+    "message": "Bilde av et hav av skyer"
+  },
+  "bgPinksky": {
+    "message": "Bilde av en rosa himmel"
+  },
+  "bgStreaks": {
+    "message": "Bilde av solnedgang med stripete skyer"
+  },
+  "bgFujiclouds": {
+    "message": "Bilde av rosa skyer"
+  },
+  "bgOverclouds": {
+    "message": "Bilde av skumring over skyene"
+  },
+  "bgMistforest": {
+    "message": "Bilde av en tåkete grønn skog"
+  },
+  "bgSnowforest": {
+    "message": "Bilde av en snødekt skog"
+  },
+  "bgAutumnaerial": {
+    "message": "Bilde av en høstskog ovenfra"
+  },
+  "bgPinkdunes": {
+    "message": "Bilde av rosa sanddyner"
+  },
+  "bgStarrydesert": {
+    "message": "Bilde av en stjerneklar ørken"
+  },
+  "bgHills": {
+    "message": "Bilde av grønne åser"
+  },
+  "bgTeahills": {
+    "message": "Bilde av teåser"
+  },
+  "bgLavender": {
+    "message": "Bilde av lavendel"
+  },
+  "bgTulips": {
+    "message": "Bilde av tulipaner"
+  },
+  "bgSkyline": {
+    "message": "Bilde av en bysilhuett"
+  },
+  "bgBluehour": {
+    "message": "Bilde av en by i skumringen"
+  },
+  "bgHazecity": {
+    "message": "Bilde av en by ved solnedgang"
+  },
   "bgSunset": {
     "message": "Bilde av solnedgang i fjellet"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Legg til søkemotor"
   },
+  "searchSuggestions": {
+    "message": "Søkeforslag"
+  },
+  "searchSuggestToggle": {
+    "message": "Forslag"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Vil du se søkeforslag mens du skriver? Velg en søkemotor"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Det du skriver sendes til den. Nettleseren ber én gang om tillatelse."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nei takk"
+  },
+  "searchSuggestWith": {
+    "message": "Søk etter «$2» med $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Forslag fra $1. Klikk ikonet til venstre for å bytte."
+  },
+  "searchSuggestOff": {
+    "message": "Slå av forslag"
+  },
+  "searchSuggestYourSite": {
+    "message": "Ditt nettsted, Enter åpner"
+  },
   "searchEngineUrl": {
     "message": "Søke-URL (bruk %s for søkeord)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Åpne i ny fane"
+  },
+  "addDialogTitle": {
+    "message": "Legg til"
+  },
+  "addTabSite": {
+    "message": "Nettsted"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Kalender"
+  },
+  "widgetCalendarDesc": {
+    "message": "Se datoen, klikk for hele måneden"
+  },
+  "widgetCountdown": {
+    "message": "Nedtelling"
+  },
+  "widgetCountdownDesc": {
+    "message": "Bursdager, eksamener, frister"
+  },
+  "widgetClock": {
+    "message": "Verdensklokke"
+  },
+  "widgetClockDesc": {
+    "message": "Opptil 3 byer"
+  },
+  "widgetTimer": {
+    "message": "Tidtaker"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min fokus eller egen tid"
+  },
+  "widgetAlreadyHave": {
+    "message": "Vær og gjøremål finnes allerede:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Vær"
+  },
+  "widgetTodoBtn": {
+    "message": "Gjøremål"
+  },
+  "widgetLimit": {
+    "message": "Opptil $1 widgets"
+  },
+  "widgetsHeading": {
+    "message": "Startside-widgets"
+  },
+  "widgetOpenMonth": {
+    "message": "Hele måneden"
+  },
+  "widgetPrevMonth": {
+    "message": "Forrige måned"
+  },
+  "widgetNextMonth": {
+    "message": "Neste måned"
+  },
+  "widgetToday": {
+    "message": "I dag"
+  },
+  "widgetYesterday": {
+    "message": "I går"
+  },
+  "widgetTomorrow": {
+    "message": "I morgen"
+  },
+  "widgetAhead": {
+    "message": "$1 foran"
+  },
+  "widgetBehind": {
+    "message": "$1 bak"
+  },
+  "widgetSameTime": {
+    "message": "Samme tid"
+  },
+  "widgetHoursShort": {
+    "message": "$1 t"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 t $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 dag igjen"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 dager igjen"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 dag siden"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 dager siden"
+  },
+  "widgetInvalidDate": {
+    "message": "Ugyldig dato"
+  },
+  "widgetUnknownZone": {
+    "message": "Ukjent tidssone"
+  },
+  "widgetTimerStart": {
+    "message": "Start"
+  },
+  "widgetTimerPause": {
+    "message": "Pause"
+  },
+  "widgetTimerResume": {
+    "message": "Fortsett"
+  },
+  "widgetTimerReset": {
+    "message": "Tilbakestill"
+  },
+  "widgetTimerDone": {
+    "message": "Tiden er ute"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minutter (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Widget-alternativer"
+  },
+  "widgetEdit": {
+    "message": "Rediger…"
+  },
+  "widgetRemove": {
+    "message": "Fjern"
+  },
+  "widgetRemoved": {
+    "message": "Fjernet «$1»"
+  },
+  "widgetTitleLabel": {
+    "message": "Tittel"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "f.eks. Bursdag, Frist"
+  },
+  "widgetDateLabel": {
+    "message": "Dato"
+  },
+  "widgetCitySearch": {
+    "message": "Søk etter by, land eller tidssone"
+  },
+  "widgetCityLabel": {
+    "message": "Visningsnavn"
+  },
+  "widgetCityEmpty": {
+    "message": "Ingen byer lagt til ennå"
+  },
+  "widgetCityLimit": {
+    "message": "Opptil $1 byer"
+  },
+  "widgetCityNoMatch": {
+    "message": "Ingen treff"
+  },
+  "enlargeDial": {
+    "message": "Forstørr"
+  },
+  "restoreSize": {
+    "message": "Normal størrelse"
+  },
+  "wideDialLimit": {
+    "message": "Opptil $1 forstørrede nettsteder"
   },
   "openDialsInNewTab": {
     "message": "Åpne nettsteder i en ny fane"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Stopp overalt og slett"
+  },
+  "phoneTitle": {
+    "message": "Se sidene mine på telefonen"
+  },
+  "phoneHint": {
+    "message": "Skann med mobilkameraet. Ingen app, ingen konto."
+  },
+  "phoneStored": {
+    "message": "Når du slår dette på, lagres sidelisten din kryptert på nexuscortex.dev, så vi kan ikke lese den. Alle med koden kan se den."
+  },
+  "phoneQrAlt": {
+    "message": "QR-kode for å åpne sidene dine på telefonen"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Bare se og åpne på telefonen — ingenting kan endres"
+  },
+  "phoneRulePrivate": {
+    "message": "Notater, gjøremål og nettleserlogg inkluderes aldri"
+  },
+  "phoneRuleWarning": {
+    "message": "Alle med denne koden kan se sidelisten din — hold den privat"
+  },
+  "phoneCopyLink": {
+    "message": "Kopier lenke"
+  },
+  "phoneLinkCopied": {
+    "message": "Lenken er kopiert. Hold den privat."
+  },
+  "phoneRotate": {
+    "message": "Lag ny kode (den gamle utløper)"
+  },
+  "phoneRotated": {
+    "message": "Ny kode klar. Den gamle er ugyldig."
+  },
+  "phoneRotatedPending": {
+    "message": "Ny kode klar, men den gamle kunne ikke slettes ennå. Prøver igjen på nett."
+  },
+  "phoneOffPending": {
+    "message": "Slått av, men den gamle lenken kunne ikke slettes ennå. Prøver igjen på nett."
+  },
+  "phoneOff": {
+    "message": "Slått av og slettet."
+  },
+  "phoneUnavailable": {
+    "message": "Telefonvisning er ikke åpen ennå."
+  },
+  "phoneOffline": {
+    "message": "Kunne ikke nå serveren. Prøv igjen."
+  },
+  "phoneTooLong": {
+    "message": "Sidelisten er for stor for telefonvisning."
+  },
+  "phoneRateLimited": {
+    "message": "For mange forsøk. Vent et minutt."
+  },
+  "phoneFailed": {
+    "message": "Kunne ikke oppdatere telefonvisningen. Prøv igjen."
+  },
+  "phoneLastUpdated": {
+    "message": "Sist oppdatert: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Siste oppdatering mislyktes — prøver igjen automatisk."
   },
   "confirmSyncStopAll": {
     "message": "Stoppe synkroniseringen mellom nettlesere overalt? Listen på nexuscortex.dev slettes, og de andre nettleserne dine stopper neste gang de åpner en ny fane. Hver nettleser beholder nettstedene sine."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "La til $1."
+  },
+  "addedSitesTo": {
+    "message": "La til $1 i «$2»."
   },
   "mostVisitedAlreadyHere": {
     "message": "De mest besøkte nettstedene dine er her allerede."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Gjøremål"
   },
+  "googleApps": {
+    "message": "Google-apper"
+  },
+  "showGoogleApps": {
+    "message": "Vis Google-apper-knappen"
+  },
+  "appsPickForHome": {
+    "message": "Legg noen til forsiden"
+  },
+  "appsHideButton": {
+    "message": "Skjul denne knappen"
+  },
+  "appsAdd": {
+    "message": "Legg til"
+  },
+  "appsAddCount_one": {
+    "message": "Legg til ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Legg til ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Lagt til"
+  },
+  "appDrive": {
+    "message": "Disk"
+  },
+  "appCalendar": {
+    "message": "Kalender"
+  },
+  "appDocs": {
+    "message": "Dokumenter"
+  },
+  "appSheets": {
+    "message": "Regneark"
+  },
+  "appMaps": {
+    "message": "Kart"
+  },
+  "appPhotos": {
+    "message": "Foto"
+  },
+  "appTranslate": {
+    "message": "Oversetter"
+  },
+  "firstDayTitle": {
+    "message": "Vil du ha noe mer her?"
+  },
+  "firstDayWeather": {
+    "message": "Vær"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Hvilken by vil du se vær for?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Vis"
+  },
+  "firstDayWeatherHint": {
+    "message": "Byen du skriver inn, sendes til nexuscortex.dev for å hente været. Posisjonen din leses ikke."
+  },
+  "firstDayClose": {
+    "message": "Lukk og ikke spør igjen"
+  },
   "hideTodos": {
     "message": "Skjul gjøremål"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Levende bakgrunner: lastes ned én gang og spilles så av fra denne datamaskinen. De bruker litt mer batteri."
+  },
+  "galleryOpen": {
+    "message": "Alle bakgrunner"
+  },
+  "galleryTitle": {
+    "message": "Bytt bakgrunn"
+  },
+  "galleryCatAll": {
+    "message": "Alle"
+  },
+  "galleryCatMountains": {
+    "message": "Fjell og innsjøer"
+  },
+  "galleryCatSea": {
+    "message": "Hav"
+  },
+  "galleryCatSky": {
+    "message": "Himmel"
+  },
+  "galleryCatNature": {
+    "message": "Skog og ørken"
+  },
+  "galleryCatFields": {
+    "message": "Blomster og enger"
+  },
+  "galleryCatCity": {
+    "message": "By"
+  },
+  "galleryCatLive": {
+    "message": "Levende"
+  },
+  "galleryCatSolid": {
+    "message": "Farger"
+  },
+  "galleryCatMine": {
+    "message": "Mine bilder"
+  },
+  "galleryDailyTitle": {
+    "message": "Ny hver dag"
+  },
+  "galleryDailyHint": {
+    "message": "Byttes daglig i stedet for fast bilde"
+  },
+  "galleryLiveBadge": {
+    "message": "Animert · bruker litt mer strøm"
+  },
+  "galleryUploadImage": {
+    "message": "Bruk mitt bilde"
+  },
+  "galleryMyImage": {
+    "message": "Mitt opplastede bilde"
+  },
+  "galleryMyVideo": {
+    "message": "Min opplastede video"
+  },
+  "galleryRestore": {
+    "message": "Gjenopprett"
+  },
+  "galleryApplied": {
+    "message": "Brukt — forhåndsvisning bak"
+  },
+  "galleryRestored": {
+    "message": "Gjenopprettet forrige bakgrunn"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Laster ned fullt bilde…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Frakoblet — viser forhåndsvisning; fullt bilde lastes på nett"
+  },
+  "galleryLoadingLive": {
+    "message": "Laster ned levende bakgrunn…"
+  },
+  "galleryOfflineLive": {
+    "message": "Frakoblet — levende bakgrunn lastes ned på nett"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Denne gruppen har sin egen bakgrunn — endringer gjelder andre grupper"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Dette rommet har sin egen bakgrunn — endringer gjelder andre rom"
+  },
+  "galleryFailedPhoto": {
+    "message": "Kunne ikke laste ned — viser forhåndsvisning, klikk igjen for å prøve"
+  },
+  "galleryLoadingVideo": {
+    "message": "Laster video…"
   },
   "bgLoading": {
     "message": "Laster inn levende bakgrunn"
@@ -2590,10 +3085,10 @@
     "message": "Vis og slå på/av installerte utvidelser fra skuffen."
   },
   "permNotificationsTitle": {
-    "message": "Oppgavepåminnelser"
+    "message": "Påminnelser og tidtaker"
   },
   "permNotificationsDesc": {
-    "message": "Vis skrivebordsvarsler når en oppgave forfaller."
+    "message": "Vis skrivebordsvarsler når en oppgave forfaller eller en tidtaker er ferdig."
   },
   "permGroupWeb": {
     "message": "Lesing av nettsideinnhold (av som standard)"

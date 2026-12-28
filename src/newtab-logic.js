@@ -91,13 +91,14 @@ export function originPatternOf(url) {
   }
 }
 
-// The origins other features keep access to: the WebDAV server and the endpoint of the user's own AI key.
-export function protectedOrigins({ webdav = null, byok = null } = {}) {
+// The origins other features keep access to: the WebDAV server, the endpoint of the user's own AI key, and the active search-suggestion origin.
+export function protectedOrigins({ webdav = null, byok = null, suggest = '' } = {}) {
   const origins = [];
   if (webdav?.originPattern) origins.push(webdav.originPattern);
   const resolved = resolveByokConfig(byok);
   const byokOrigin = resolved ? originPatternOf(resolved.baseUrl) : '';
   if (byokOrigin) origins.push(byokOrigin);
+  if (typeof suggest === 'string' && suggest) origins.push(suggest);
   return origins;
 }
 
@@ -114,4 +115,28 @@ export function whenDragEnds(end) {
   document.addEventListener('drop', () => setTimeout(end), true);
   document.addEventListener('pointermove', (e) => { if (!e.buttons) end(); });
   document.addEventListener('pointerdown', end, true);
+}
+
+// Waiting for a gesture to ask for something the browser allows only inside one. begin() ends the wait there was and
+// returns whether this decision is still the latest: one that is still looking when the next begins must not wait too.
+// on(target, ask): `ask(event)` returns true once it has dealt with the gesture, and the wait is over.
+export function gestureWait() {
+  let turn = 0;
+  let stop = () => {};
+  const disarm = () => { turn++; stop(); stop = () => {}; };
+  return {
+    disarm,
+    begin() { disarm(); const mine = turn; return () => mine === turn; },
+    on(target, ask) {
+      const handler = (e) => { if (ask(e)) disarm(); };
+      for (const type of ['pointerdown', 'keydown']) target.addEventListener(type, handler, { capture: true });
+      stop = () => { for (const type of ['pointerdown', 'keydown']) target.removeEventListener(type, handler, { capture: true }); };
+    },
+  };
+}
+
+// Whether a kept WebDAV refusal may be forgotten because the browser now holds the origin itself — not merely
+// through `<all_urls>` (a batch run) or the brief's kept all-sites access.
+export function webDavOriginRestored({ has = false, refused = '', originPattern = '', allUrlsHeld = false, briefKeepHeld = false } = {}) {
+  return Boolean(originPattern) && has === true && refused === originPattern && !allUrlsHeld && !briefKeepHeld;
 }

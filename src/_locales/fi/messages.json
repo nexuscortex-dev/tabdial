@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Kuva tähtitaivaasta"
   },
+  "bgGlacier": {
+    "message": "Kuva jäätikköjärvestä"
+  },
+  "bgAutumnlake": {
+    "message": "Kuva syksyisestä järvestä"
+  },
+  "bgSakura": {
+    "message": "Kuva Fuji-vuoresta ja kirsikankukista"
+  },
+  "bgDawnpeaks": {
+    "message": "Kuva huipuista aamunkoitteessa"
+  },
+  "bgSnowrange": {
+    "message": "Kuva lumisista vuorista ja tiestä"
+  },
+  "bgCanoe": {
+    "message": "Kuva punaisesta kanootista järven rannalla"
+  },
+  "bgRidge": {
+    "message": "Kuva vuorista ja järvistä"
+  },
+  "bgTurquoise": {
+    "message": "Kuva turkoosista lahdesta"
+  },
+  "bgShore": {
+    "message": "Kuva hiekkarannasta"
+  },
+  "bgCove": {
+    "message": "Kuva kalliokaaresta rannikolla"
+  },
+  "bgCalmsea": {
+    "message": "Kuva tyynestä merestä"
+  },
+  "bgDusksea": {
+    "message": "Kuva merestä hämärässä"
+  },
+  "bgCloudsea": {
+    "message": "Kuva pilvimerestä"
+  },
+  "bgPinksky": {
+    "message": "Kuva vaaleanpunaisesta taivaasta"
+  },
+  "bgStreaks": {
+    "message": "Kuva auringonlaskusta ja juovaisista pilvistä"
+  },
+  "bgFujiclouds": {
+    "message": "Kuva vaaleanpunaisista pilvistä"
+  },
+  "bgOverclouds": {
+    "message": "Kuva hämärästä pilvien yläpuolella"
+  },
+  "bgMistforest": {
+    "message": "Kuva sumuisesta vihreästä metsästä"
+  },
+  "bgSnowforest": {
+    "message": "Kuva lumisesta metsästä"
+  },
+  "bgAutumnaerial": {
+    "message": "Kuva syysmetsästä ylhäältä"
+  },
+  "bgPinkdunes": {
+    "message": "Kuva vaaleanpunaisista dyyneistä"
+  },
+  "bgStarrydesert": {
+    "message": "Kuva tähtikirkkaasta aavikosta"
+  },
+  "bgHills": {
+    "message": "Kuva vihreistä kukkuloista"
+  },
+  "bgTeahills": {
+    "message": "Kuva teekukkuloista"
+  },
+  "bgLavender": {
+    "message": "Kuva laventelista"
+  },
+  "bgTulips": {
+    "message": "Kuva tulppaaneista"
+  },
+  "bgSkyline": {
+    "message": "Kuva kaupungin siluetista"
+  },
+  "bgBluehour": {
+    "message": "Kuva kaupungista illan hämärässä"
+  },
+  "bgHazecity": {
+    "message": "Kuva kaupungista auringonlaskussa"
+  },
   "bgSunset": {
     "message": "Kuva auringonlaskusta vuorilla"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Lisää hakukone"
   },
+  "searchSuggestions": {
+    "message": "Hakuehdotukset"
+  },
+  "searchSuggestToggle": {
+    "message": "Ehdotukset"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Haluatko hakuehdotuksia kirjoittaessasi? Valitse hakukone"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Kirjoittamasi sanat lähetetään sille. Selaimesi pyytää kerran luvan."
+  },
+  "searchSuggestAskNo": {
+    "message": "Ei kiitos"
+  },
+  "searchSuggestWith": {
+    "message": "Hae “$2” palvelulla $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Ehdotukset: $1. Vaihda napsauttamalla vasemman reunan kuvaketta."
+  },
+  "searchSuggestOff": {
+    "message": "Poista ehdotukset käytöstä"
+  },
+  "searchSuggestYourSite": {
+    "message": "Sivustosi, Enter avaa"
+  },
   "searchEngineUrl": {
     "message": "Haku-URL (käytä %s hakusanalle)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Avaa uudessa välilehdessä"
+  },
+  "addDialogTitle": {
+    "message": "Lisää"
+  },
+  "addTabSite": {
+    "message": "Sivusto"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Kalenteri"
+  },
+  "widgetCalendarDesc": {
+    "message": "Näe päiväys, klikkaa koko kuukausi"
+  },
+  "widgetCountdown": {
+    "message": "Lähtölaskenta"
+  },
+  "widgetCountdownDesc": {
+    "message": "Syntymäpäivät, kokeet, määräajat"
+  },
+  "widgetClock": {
+    "message": "Maailmankello"
+  },
+  "widgetClockDesc": {
+    "message": "Enintään 3 kaupunkia"
+  },
+  "widgetTimer": {
+    "message": "Ajastin"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min keskittymistä tai oma aika"
+  },
+  "widgetAlreadyHave": {
+    "message": "Sää ja tehtävät ovat jo täällä:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Sää"
+  },
+  "widgetTodoBtn": {
+    "message": "Tehtävät"
+  },
+  "widgetLimit": {
+    "message": "Enintään $1 widgetiä"
+  },
+  "widgetsHeading": {
+    "message": "Aloitussivun widgetit"
+  },
+  "widgetOpenMonth": {
+    "message": "Koko kuukausi"
+  },
+  "widgetPrevMonth": {
+    "message": "Edellinen kuukausi"
+  },
+  "widgetNextMonth": {
+    "message": "Seuraava kuukausi"
+  },
+  "widgetToday": {
+    "message": "Tänään"
+  },
+  "widgetYesterday": {
+    "message": "Eilen"
+  },
+  "widgetTomorrow": {
+    "message": "Huomenna"
+  },
+  "widgetAhead": {
+    "message": "$1 edellä"
+  },
+  "widgetBehind": {
+    "message": "$1 jäljessä"
+  },
+  "widgetSameTime": {
+    "message": "Sama aika"
+  },
+  "widgetHoursShort": {
+    "message": "$1 t"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 t $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 päivä jäljellä"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 päivää jäljellä"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 päivä sitten"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 päivää sitten"
+  },
+  "widgetInvalidDate": {
+    "message": "Virheellinen päivämäärä"
+  },
+  "widgetUnknownZone": {
+    "message": "Tuntematon aikavyöhyke"
+  },
+  "widgetTimerStart": {
+    "message": "Aloita"
+  },
+  "widgetTimerPause": {
+    "message": "Tauko"
+  },
+  "widgetTimerResume": {
+    "message": "Jatka"
+  },
+  "widgetTimerReset": {
+    "message": "Nollaa"
+  },
+  "widgetTimerDone": {
+    "message": "Aika loppui"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minuutit (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Widgetin asetukset"
+  },
+  "widgetEdit": {
+    "message": "Muokkaa…"
+  },
+  "widgetRemove": {
+    "message": "Poista"
+  },
+  "widgetRemoved": {
+    "message": "Poistettiin ”$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "Otsikko"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "esim. Syntymäpäivä, Määräaika"
+  },
+  "widgetDateLabel": {
+    "message": "Päivämäärä"
+  },
+  "widgetCitySearch": {
+    "message": "Hae kaupunkia, maata tai aikavyöhykettä"
+  },
+  "widgetCityLabel": {
+    "message": "Näyttönimi"
+  },
+  "widgetCityEmpty": {
+    "message": "Kaupunkeja ei ole vielä lisätty"
+  },
+  "widgetCityLimit": {
+    "message": "Enintään $1 kaupunkia"
+  },
+  "widgetCityNoMatch": {
+    "message": "Ei vastaavia kaupunkeja"
+  },
+  "enlargeDial": {
+    "message": "Suurenna"
+  },
+  "restoreSize": {
+    "message": "Palauta koko"
+  },
+  "wideDialLimit": {
+    "message": "Enintään $1 suurennettua sivustoa"
   },
   "openDialsInNewTab": {
     "message": "Avaa sivustot uudessa välilehdessä"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Lopeta kaikkialla ja poista"
+  },
+  "phoneTitle": {
+    "message": "Näytä sivustoni puhelimessa"
+  },
+  "phoneHint": {
+    "message": "Skannaa puhelimen kameralla. Ei sovellusta, ei tiliä."
+  },
+  "phoneStored": {
+    "message": "Kun otat tämän käyttöön, sivustoluettelosi tallennetaan salattuna nexuscortex.dev-palveluun, joten emme voi lukea sitä. Kuka tahansa koodin saanut voi katsoa sitä."
+  },
+  "phoneQrAlt": {
+    "message": "QR-koodi sivustojen avaamiseen puhelimessa"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Puhelimessa vain katselu ja avaaminen — mitään ei voi muuttaa"
+  },
+  "phoneRulePrivate": {
+    "message": "Muistiinpanot, tehtävät ja selaushistoria eivät koskaan sisälly"
+  },
+  "phoneRuleWarning": {
+    "message": "Kuka tahansa koodin saava näkee sivustolistasi — pidä se yksityisenä"
+  },
+  "phoneCopyLink": {
+    "message": "Kopioi linkki"
+  },
+  "phoneLinkCopied": {
+    "message": "Linkki kopioitu. Pidä se yksityisenä."
+  },
+  "phoneRotate": {
+    "message": "Hae uusi koodi (vanha poistuu käytöstä)"
+  },
+  "phoneRotated": {
+    "message": "Uusi koodi valmis. Vanha on poistettu käytöstä."
+  },
+  "phoneRotatedPending": {
+    "message": "Uusi koodi valmis, mutta vanhaa ei voitu vielä poistaa. Yritetään uudelleen verkossa."
+  },
+  "phoneOffPending": {
+    "message": "Pois päältä, mutta vanhaa linkkiä ei voitu vielä poistaa. Yritetään uudelleen verkossa."
+  },
+  "phoneOff": {
+    "message": "Pois päältä ja poistettu."
+  },
+  "phoneUnavailable": {
+    "message": "Puhelinnäkymä ei ole vielä käytettävissä."
+  },
+  "phoneOffline": {
+    "message": "Palvelimeen ei saatu yhteyttä. Yritä uudelleen."
+  },
+  "phoneTooLong": {
+    "message": "Sivustolista on liian suuri puhelinnäkymään."
+  },
+  "phoneRateLimited": {
+    "message": "Liian monta yritystä. Odota hetki."
+  },
+  "phoneFailed": {
+    "message": "Puhelinnäkymän päivitys epäonnistui. Yritä uudelleen."
+  },
+  "phoneLastUpdated": {
+    "message": "Viimeksi päivitetty: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Edellinen päivitys epäonnistui — yritetään uudelleen automaattisesti."
   },
   "confirmSyncStopAll": {
     "message": "Lopetetaanko selainten välinen synkronointi kaikkialla? Luettelo poistetaan nexuscortex.dev-palvelusta, ja muut selaimesi lopettavat, kun niissä seuraavan kerran avataan uusi välilehti. Jokainen selain säilyttää sivustonsa."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "Lisättiin $1."
+  },
+  "addedSitesTo": {
+    "message": "Lisättiin $1 ryhmään ”$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Useimmin käyttämäsi sivustot ovat jo täällä."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Tehtävät"
   },
+  "googleApps": {
+    "message": "Google-sovellukset"
+  },
+  "showGoogleApps": {
+    "message": "Näytä Google-sovellukset-painike"
+  },
+  "appsPickForHome": {
+    "message": "Lisää muutama etusivulle"
+  },
+  "appsHideButton": {
+    "message": "Piilota tämä painike"
+  },
+  "appsAdd": {
+    "message": "Lisää etusivulle"
+  },
+  "appsAddCount_one": {
+    "message": "Lisää ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Lisää ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Lisätty"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Kalenteri"
+  },
+  "appDocs": {
+    "message": "Docs"
+  },
+  "appSheets": {
+    "message": "Sheets"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Kuvat"
+  },
+  "appTranslate": {
+    "message": "Kääntäjä"
+  },
+  "firstDayTitle": {
+    "message": "Haluatko tänne muuta?"
+  },
+  "firstDayWeather": {
+    "message": "Sää"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Minkä kaupungin sää?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Näytä"
+  },
+  "firstDayWeatherHint": {
+    "message": "Kirjoittamasi kaupunki lähetetään nexuscortex.dev-palveluun sään hakemista varten. Sijaintiasi ei lueta."
+  },
+  "firstDayClose": {
+    "message": "Sulje äläkä kysy uudelleen"
+  },
   "hideTodos": {
     "message": "Piilota tehtävät"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Liikkuvat taustat: ladataan kerran, sen jälkeen ne toistetaan tältä tietokoneelta. Ne kuluttavat hieman enemmän akkua."
+  },
+  "galleryOpen": {
+    "message": "Kaikki taustat"
+  },
+  "galleryTitle": {
+    "message": "Vaihda tausta"
+  },
+  "galleryCatAll": {
+    "message": "Kaikki"
+  },
+  "galleryCatMountains": {
+    "message": "Vuoret ja järvet"
+  },
+  "galleryCatSea": {
+    "message": "Meri"
+  },
+  "galleryCatSky": {
+    "message": "Taivas"
+  },
+  "galleryCatNature": {
+    "message": "Metsä ja aavikko"
+  },
+  "galleryCatFields": {
+    "message": "Kukat ja pellot"
+  },
+  "galleryCatCity": {
+    "message": "Kaupunki"
+  },
+  "galleryCatLive": {
+    "message": "Liikkuvat"
+  },
+  "galleryCatSolid": {
+    "message": "Värit"
+  },
+  "galleryCatMine": {
+    "message": "Omat kuvat"
+  },
+  "galleryDailyTitle": {
+    "message": "Uusi joka päivä"
+  },
+  "galleryDailyHint": {
+    "message": "Vaihtuu päivittäin kiinteän sijaan"
+  },
+  "galleryLiveBadge": {
+    "message": "Liikkuva · kuluttaa hieman enemmän akkua"
+  },
+  "galleryUploadImage": {
+    "message": "Käytä omaa kuvaa"
+  },
+  "galleryMyImage": {
+    "message": "Oma ladattu kuva"
+  },
+  "galleryMyVideo": {
+    "message": "Oma ladattu video"
+  },
+  "galleryRestore": {
+    "message": "Palauta"
+  },
+  "galleryApplied": {
+    "message": "Käytössä — esikatselu takana"
+  },
+  "galleryRestored": {
+    "message": "Palautettu aiempaan taustaan"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Ladataan täysikokoista kuvaa…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Ei yhteyttä — näytetään esikatselu; täysi kuva latautuu verkossa"
+  },
+  "galleryLoadingLive": {
+    "message": "Ladataan liikkuvaa taustaa…"
+  },
+  "galleryOfflineLive": {
+    "message": "Ei yhteyttä — liikkuva tausta latautuu verkossa"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Tällä ryhmällä on oma taustansa — muutos koskee muita ryhmiä"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Tällä tilalla on oma taustansa — muutos koskee muita tiloja"
+  },
+  "galleryFailedPhoto": {
+    "message": "Lataus epäonnistui — esikatselu näkyvissä; yritä uudelleen napsauttamalla"
+  },
+  "galleryLoadingVideo": {
+    "message": "Luetaan videota…"
   },
   "bgLoading": {
     "message": "Liikkuvaa taustaa ladataan"
@@ -2590,10 +3085,10 @@
     "message": "Tarkastele ja kytke asennettuja laajennuksia sivupaneelista."
   },
   "permNotificationsTitle": {
-    "message": "Tehtävämuistutukset"
+    "message": "Muistutukset ja ajastin"
   },
   "permNotificationsDesc": {
-    "message": "Näytä työpöytäilmoitus, kun tehtävän määräaika koittaa."
+    "message": "Näytä työpöytäilmoitus, kun tehtävän määräaika koittaa tai ajastin loppuu."
   },
   "permGroupWeb": {
     "message": "Verkkosivujen sisällön luku (pois päältä oletuksena)"

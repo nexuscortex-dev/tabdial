@@ -147,8 +147,18 @@ const updateWebDav = async (changes, fingerprint) => {
 // configuration a connect swapped in underneath is never touched.
 export async function webDavAccessBack() {
   const webdav = await getWebDav();
+  await chrome.storage.local.remove('webdavRefused').catch(() => {});
   if (webdav?.error !== t('webdavPermissionMissing')) return;
   await updateWebDav({ error: '' }, webdavFingerprint(webdav));
+}
+
+// The user refused the access when the page asked it back: kept, so that no page asks again by itself, and shown as the
+// missing-permission state, whose button in Settings asks. webDavAccessBack, a new connection and a disconnect end it.
+export async function webDavAccessMissing(originPattern) {
+  const webdav = await getWebDav();
+  if (!webdav || !originPattern || webdav.originPattern !== originPattern) return;
+  await chrome.storage.local.set({ webdavRefused: originPattern });
+  await updateWebDav({ error: t('webdavPermissionMissing') }, webdavFingerprint(webdav));
 }
 
 /** Returns the configured WebDAV mode: `'sync'` when chosen, otherwise the backward-compatible default `'backup'`. */
@@ -178,6 +188,7 @@ export async function connectWebDav({ url, username = '', password = '' }) {
   await chrome.storage.local.set({ webdav: {
     ...parsed, username, password, found: probe.exists ? probe.modified || new Date().toISOString() : '', lastAt: 0, error: '',
   } });
+  await chrome.storage.local.remove('webdavRefused').catch(() => {});
   if (probe.exists) {
     await scheduleWebDav();
     return;
@@ -672,7 +683,7 @@ export async function syncWebDav(state, { force = false, now = Date.now() } = {}
 // its origin don't.
 export async function disconnectWebDav() {
   const webdav = await getWebDav();
-  await chrome.storage.local.remove(['webdav', 'webdavSeen']);
+  await chrome.storage.local.remove(['webdav', 'webdavSeen', 'webdavRefused']);
   await chrome.alarms.clear('webdav');
   if (webdav) await chrome.permissions.remove({ origins: [webdav.originPattern] }).catch(() => {});
 }

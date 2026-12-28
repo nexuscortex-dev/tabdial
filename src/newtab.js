@@ -1,22 +1,29 @@
-import { load, reload, save, loadSaved, sendLook, syncNow, syncSite, fetchTeamMedia, setOnFetched, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
+import { load, reload, save, loadSaved, sendLook, hasUnsentLook, syncNow, syncSite, fetchTeamMedia, setOnFetched, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
 import { parseImport, exportState, mergeImport, shrinkImportedImages, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
 import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups, withTeamGroups } from './merge.js';
-import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, clearMediaRefs, syncCodeChanged, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
+import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, clearMediaRefs, clearSiteSeen, syncCodeChanged, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
 import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, togglePin, noteToMarkdown } from './notes.js';
 import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
 import { readOnly, refreshTeams, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
 import { isPaid, recheckPaid, hasAskedToPay, openPaymentPage, getEntitlementCached, unlockWithKey, refreshEntitlement, hasAnyPurchase } from './pay.js';
 import { suggestMoves, loose, sortableDials, allSortableDials, topFolders, folderOf as folderPathOf } from './sort.js';
 import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress, placeBefore, putInto } from './select.js';
-import { jumpList, jump, matching, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
-import { DEFAULT_ENGINE, MAX_CUSTOM_ENGINES, engineBadge, enginesFor, matchEnginePrefix, nextEngine, normalizeCustomEngine, resolveEngine } from './search.js';
+import { jumpList, jump, matching, bestDialMatch, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
+import { DEFAULT_ENGINE, MAX_CUSTOM_ENGINES, buildSearchUrl, engineBadge, enginesFor, matchEnginePrefix, nextEngine, normalizeCustomEngine, resolveEngine } from './search.js';
+import {
+  SUGGEST_DATA, SUGGEST_DEBOUNCE_MS, SUGGEST_ENGINES, MAX_SUGGEST_OFFER_SHOWN, isSuggestSupported, suggestOrigin, allSuggestOrigins, isSuggestOrigin,
+  normalizeSuggestState, isSuggestAllowed, withSuggestAllowed, withoutSuggestAllowed, withSuggestRefused,
+  shouldAskOnEnginePick, shouldMendSuggest, shouldHandleSuggestGesture, shouldHandleWebDavGesture, canShowAutoOffer,
+  offerEngines, shouldFetchSuggestions, createSuggestCache, fetchSuggestions, highlightMatchParts,
+} from './suggest.js';
 import { getDrive, connectDrive, backUpToDrive, readDriveBackup, disconnectDrive, signInNeeded, identity } from './drive.js';
-import { parseWebDavUrl, getWebDav, connectWebDav, backUpToWebDav, readWebDavBackup, disconnectWebDav, getWebDavMode, setWebDavMode, listWebDavBackups, syncWebDav, webDavAccessBack } from './webdav.js';
+import { parseWebDavUrl, getWebDav, connectWebDav, backUpToWebDav, readWebDavBackup, disconnectWebDav, getWebDavMode, setWebDavMode, listWebDavBackups, syncWebDav, webDavAccessBack, webDavAccessMissing } from './webdav.js';
 import { t, plural, uiLanguage, direction } from './i18n.js';
-import { findPlaces, WEATHER_DATA, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
+import { findPlaces, WEATHER_DATA, weatherAllowed, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
 import { keptPhoto, refreshPhoto } from './daily.js';
-import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, keepLivePoster, tidyVideos } from './live.js';
-import { isRemotePhoto, photoThumbOf, builtinPhoto } from './photos.js';
+import { LIVE, liveId, isMoving, posterOf, keptVideo, liveVideo, keepUpload, restoreVideo, keepLivePoster, tidyVideos } from './live.js';
+import { PHOTOS, SETTINGS_PHOTOS, photoId, isRemotePhoto, photoThumbOf, photoToneOf, photoMessageKey, builtinPhoto } from './photos.js';
+import { initGallery, gallerySelectionInfo } from './gallery.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint, classifyImage, peekImageShape, probeImage, ensureSvgSize, imageFit, withImageFit, IMAGE_FIT_RESERVE } from './siteicons.js';
@@ -33,13 +40,20 @@ import { catalog, starterSites } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
 import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
 import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
+import { initWidgets } from './widgets-ui.js';
+import { MAX_WIDGETS, MAX_STORED_WIDGETS, drawableWidgets } from './widgets.js';
+import { MAX_WIDE_DIALS, wideDialSet, toggleWideDial, isWideAllowed } from './widedials.js';
 import { loadStacks, saveStacks, upsertStacks, cachedStacks, queryNormalTabs } from './stacks.js';
 import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, hasFreshPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, feedbackPageUrl } from './rating.js';
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
 import { BRIEF_KEEP_PERMISSIONS, CORE_TAB_PERMISSIONS, hasCoreTabs, requestCoreTabs, summarizeGrantedPermissions } from './permissions-center.js';
-import { groupTabsByWindow, openTabSections, closedWindowRow, publicSessions, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin, whenDragEnds } from './newtab-logic.js';
+import { groupTabsByWindow, openTabSections, closedWindowRow, publicSessions, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin, whenDragEnds, gestureWait, webDavOriginRestored } from './newtab-logic.js';
 import { queryTabGroups, tabGroupRows } from './tab-group-list.js';
 import { browserOf, platformOf, keepButtonKey, keepTipPlacement, resolveKeepConfirm, FIRST_RUN_ORGANIZE_MIN, firstRunOrganizableTabs } from './onboarding.js';
+import { PHONE_DATA, phoneLink, getPhoneView, isPhoneOn, hasPendingDeletes, enablePhoneView, rotatePhoneView, disablePhoneView, syncPhoneView } from './phone.js';
+import { qrDataUrl } from './qr.js';
+import { initAppsPanel, showGoogleApps, pickTargetGroup } from './apps.js';
+import { initFirstDay } from './firstday.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -49,7 +63,8 @@ document.documentElement.lang = uiLanguage();
 document.documentElement.dir = direction();
 const rtl = () => document.documentElement.dir === 'rtl';
 const setters = { i18n: (el, s) => { el.textContent = s; }, i18nTitle: (el, s) => { el.title = s; },
-  i18nAria: (el, s) => el.setAttribute('aria-label', s), i18nPlaceholder: (el, s) => { el.placeholder = s; } };
+  i18nAria: (el, s) => el.setAttribute('aria-label', s), i18nPlaceholder: (el, s) => { el.placeholder = s; },
+  i18nAlt: (el, s) => { el.alt = s; } };
 for (const [name, set] of Object.entries(setters)) {
   const attr = `data-${name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
   for (const el of document.querySelectorAll(`[${attr}]`)) set(el, t(el.getAttribute(attr)));
@@ -77,11 +92,12 @@ for (const copy of document.querySelectorAll('.pro-feature-copy')) {
 
 const [loadedState, catalogOpen] = await Promise.all([
   load(),
-  chrome.storage.local.get('siteCatalogOpen'),
+  chrome.storage.local.get(['siteCatalogOpen', 'suggest']),
   preloadWorkspace().catch(() => {}),
 ]);
 let state = loadedState;
 let siteCatalogOpen = catalogOpen.siteCatalogOpen === true;
+let suggestState = normalizeSuggestState(catalogOpen.suggest);
 
 const activeWorkspaceObj = () => (Array.isArray(state.settings.workspaces) ? state.settings.workspaces : []).find((ws) => ws.id === state.settings.activeWorkspace) || null;
 // A personal group made inside the active Space joins it at once; team groups never do (Spaces list personal groups only).
@@ -128,18 +144,45 @@ const saveAndRender = (draw = render) => {
 // quiet for a moment. With a code, the site's answer may bring another browser's changes: the page is drawn again.
 // ponytail: a change made in the last two seconds before the tab closes goes with the next new tab.
 let lookTimer;
+let phoneTimer;
+let phoneRetryTimer;
 // What another browser changed has come in: the page is drawn again, and so is the live desk from the stored task cards.
 const drawPulled = () => {
   redraw();
   workspaceApi.refreshFromStorage().catch(() => {});
 };
 setOnFetched(drawPulled);
+const MAX_PHONE_RETRY_TIMER_MS = 5 * 60_000;
+function schedulePhoneRetry(retryIn) {
+  if (!(retryIn > 0 && retryIn <= MAX_PHONE_RETRY_TIMER_MS)) return;
+  clearTimeout(phoneRetryTimer);
+  phoneRetryTimer = setTimeout(() => {
+    phoneRetryTimer = 0;
+    runPhoneSync();
+  }, retryIn);
+}
+function runPhoneSync(opts) {
+  clearTimeout(phoneRetryTimer);
+  phoneRetryTimer = 0;
+  syncPhoneView(() => state, opts).then(
+    (res) => schedulePhoneRetry(res?.retryIn),
+    (err) => schedulePhoneRetry(err?.retryIn),
+  );
+}
+window.addEventListener('online', () => runPhoneSync({ online: true }));
+function schedulePhoneSync() {
+  clearTimeout(phoneTimer);
+  clearTimeout(phoneRetryTimer);
+  phoneRetryTimer = 0;
+  phoneTimer = setTimeout(() => runPhoneSync(), 2500);
+}
 function shareLook(pushWebDav = true) {
   clearTimeout(lookTimer);
   lookTimer = setTimeout(() => {
     sendLook(state).then((changed) => changed && drawPulled(), () => {});
     if (pushWebDav) syncWebDavQuietly(true); // personal data goes to a WebDAV server in sync mode at the same quiet point
   }, 2000);
+  schedulePhoneSync();
 }
 
 let errorTimer;
@@ -175,14 +218,15 @@ let photoAsked = false;
 let forecast = null; // the kept forecast of the place in Settings (weather.js)
 let weatherAsking = false;
 
+let galleryApi = null;
 // Whether the clock over a picked background needs light or dark text: a color or gradient by the average brightness
-// of its colors, a built-in photo as its swatch says, a moving background as its clip says (live.js),
+// of its colors, a built-in photo from photos.js, a moving background as its clip says (live.js),
 // an uploaded photo or video taken as dark (the light text gets a shadow).
 // '' = the default background, which follows the theme.
 function toneOf(bg) {
   if (!bg) return '';
   if (isMeshBackground(bg)) return meshBackground(bg).tone;
-  if (bg.startsWith('photos/')) return document.querySelector(`.swatch[data-bg="${CSS.escape(bg)}"]`)?.dataset.tone || 'dark';
+  if (bg.startsWith('photos/')) return photoToneOf(bg);
   if (liveId(bg)) return LIVE[liveId(bg)].tone; // a clip as its LIVE entry says
   if (bg.startsWith('data:') || bg === 'daily' || bg === 'video') return 'dark';
   const colors = (bg.match(/#[0-9a-f]{6}/gi) || []).map((hex) => parseInt(hex.slice(1), 16));
@@ -232,6 +276,7 @@ async function initKeepTip() {
   });
   const platform = platformOf(navigator.userAgentData?.platform, navigator.platform);
   try {
+    if (firstDay.isVisible()) return false;
     const { keepConfirmState } = await chrome.storage.local.get('keepConfirmState');
     const outcome = resolveKeepConfirm({ state: keepConfirmState, isInstallTab, browser, platform });
     if (outcome.nextState) await chrome.storage.local.set({ keepConfirmState: outcome.nextState });
@@ -246,7 +291,9 @@ async function initKeepTip() {
   }
 }
 $('#keep-tip').addEventListener('toggle', (e) => {
-  if (e.newState === 'closed') chrome.storage.local.set({ keepConfirmState: 'done' }).catch(() => {});
+  if (e.newState !== 'closed') return;
+  chrome.storage.local.set({ keepConfirmState: 'done' }).catch(() => {});
+  if (tipChainDone && !firstDay.isDone() && countDials(state) > 0) queueMicrotask(() => firstDay.tryShow());
 });
 
 // A tint for a dial's surface: a strong color, or none (a neutral surface) for greys, blacks and whites, which would
@@ -380,10 +427,10 @@ function thumbContent(url, image, shape, title, iconStyle, fit = '', reusedImg =
 // `asIs`: the dial dialog's preview, where the picture just uploaded or pasted is always shown, using card rules.
 // The optional manual display mode (`contain` | `cover`) is carried inside `image` itself (siteicons.js imageFit /
 // withImageFit); shapes, pending loads and actual <img> src values all use the clean URL with that marker stripped.
-function thumbEl(url, image, title = '', asIs = false) {
+function thumbEl(url, image, title = '', asIs = false, forceIconStyle = false) {
   const box = document.createElement('div');
   box.className = 'thumb';
-  const iconStyle = document.body.dataset.dialStyle === 'icon' && !asIs;
+  const iconStyle = (document.body.dataset.dialStyle === 'icon' || forceIconStyle) && !asIs;
   const override = imageFit(image);
   const src = override ? withImageFit(image, '') : image;
   const isSvg = Boolean(src && /^data:image\/svg\+xml/i.test(src));
@@ -548,9 +595,9 @@ const look = () => {
   return effectiveLook(cloned, { workspace, groupId });
 };
 
-// The background the page can show: a clip this version doesn't have (picked with a newer one) or a video uploaded on
-// another computer (named by its backup or export, or this computer's was cleared) shows the default instead.
-const shownBackground = (bg) => ((bg?.startsWith('live/') && !liveId(bg)) || (bg === 'video' && !videoPoster) ? '' : bg);
+// The background the page can show: a clip or built-in photo this version doesn't have (picked with a newer one) or a
+// video uploaded on another computer (named by its backup or export, or this computer's was cleared) shows the default instead.
+const shownBackground = (bg) => ((bg?.startsWith('live/') && !liveId(bg)) || (bg?.startsWith('photos/') && !photoId(bg)) || (bg === 'video' && !videoPoster) ? '' : bg);
 
 // The clock and date can be hidden in Settings. With neither them, the weather nor the Search box, the hero is
 // empty and goes altogether, leaving the room to the dials.
@@ -606,7 +653,7 @@ function render() {
   const remotePhoto = kind === 'photo' && isRemotePhoto(background); // its small copy shows until the photo is here
   const photo = !remotePhoto ? background : photoBg === background && photoUrl ? photoUrl : photoThumbOf(background);
   bgLayer.style.backgroundImage = { default: 'none', color: 'none', mesh: mesh?.image || 'none', gradient: background, image: `url("${background}")`, photo: `url("${photo}")`,
-    daily: dailyPhoto?.image ? `url("${dailyPhoto.image}")` : 'none', live: `url("${livePoster?.bg === background ? livePoster.image : posterOf(background)}")`, video: videoPoster ? `url("${videoPoster}")` : 'none' }[kind];
+    daily: dailyPhoto?.image ? `url("${dailyPhoto.image}")` : 'none', live: `url("${livePoster && livePoster.bg === background ? livePoster.image : posterOf(background)}")`, video: videoPoster ? `url("${videoPoster}")` : 'none' }[kind];
   document.body.style.backgroundColor = '';
   document.body.style.backgroundImage = '';
   const tone = kind === 'daily' && !dailyPhoto?.image ? '' : toneOf(background);
@@ -632,7 +679,18 @@ function render() {
   document.documentElement.style.setProperty('--radius', `${radius}px`);
   document.documentElement.style.setProperty('--ico', `${Math.round(48 * size / 100)}px`); // an icon on the board
   document.documentElement.style.setProperty('--icon-edge', `${iconEdge(size)}px`); // an icon-style dial's square plate
-  for (const sw of document.querySelectorAll('.swatch[data-bg]')) sw.setAttribute('aria-pressed', String(sw.dataset.bg === background));
+  let swatchMatched = false;
+  for (const sw of document.querySelectorAll('.swatch[data-bg]')) {
+    const matched = sw.dataset.bg === background;
+    sw.setAttribute('aria-pressed', String(matched));
+    if (matched) swatchMatched = true;
+  }
+  const currentBgName = $('#gallery-current-name');
+  if (currentBgName) {
+    const showName = !swatchMatched && !['color', 'image', 'video'].includes(kind);
+    currentBgName.hidden = !showName;
+    if (showName) currentBgName.textContent = t(gallerySelectionInfo(background).labelKey);
+  }
   const curPreset = activePreset(state.settings);
   for (const btn of document.querySelectorAll('#look-presets .preset')) btn.setAttribute('aria-pressed', String(btn.dataset.preset === curPreset));
   $('.swatch.custom').classList.toggle('on', kind === 'color');
@@ -718,25 +776,27 @@ function render() {
   if (team) $('#team-note').textContent = team.admin && team.frozen ? t('teamFrozen') : t(team.admin ? 'teamGroupAdmin' : 'teamGroupMember', team.name);
   // While the Search box has words in it, the grid shows the matching dials of every group instead: no dragging there.
   $('#search-box').hidden = state.settings.searchBox === false;
+  syncSearchDrop();
   updateHero();
   drawSearchEngine();
   const found = searchText.trim() ? matching(searchBoxList(state.groups, group.id), searchText).map((c) => c.dial) : null;
   const dials = found || group.dials;
   checkPicking();
   const still = fixed || Boolean(picking); // nothing dragged while ticking
-  const items = dials.map((d) => (d.dials ? folderTile(d, !still) : dialTile(d, !found && !still, found ? locked(groupOf(d.id)) : fixed)));
-  $('#select').hidden = fixed || Boolean(found) || !group.dials.length;
-  $('#select').setAttribute('aria-pressed', String(Boolean(picking && !picking.folder)));
-
   // The board shows the group as it is, filtered in place while the Search box has words in it; not while ticking,
   // and not an empty group's welcome.
   const board = layout === 'board' && !picking && group.dials.length > 0;
+  const wideIds = wideDialSet(state.settings.wideDials);
+  const items = dials.map((d) => (d.dials ? folderTile(d, !still) : dialTile(d, !found && !still, found ? locked(groupOf(d.id)) : fixed, !board && wideIds.has(d.id))));
+  $('#select').hidden = fixed || Boolean(found) || !group.dials.length;
+  $('#select').setAttribute('aria-pressed', String(Boolean(picking && !picking.folder)));
   // Without the add tile (Settings), a site is added from the group's menu, the toolbar button or a page's menu.
   const showAddTile = state.settings.addTile !== false;
   $('#grid').hidden = board;
   $('#board').hidden = !board;
   $('#board').replaceChildren(...(board ? (found ? boardSearchCards(group, searchText) : boardCards(group, fixed)) : []));
   gridCount = board ? 0 : dials.length ? dials.length + (found || fixed || !showAddTile ? 0 : 1) : 0;
+  gridWideCount = board ? 0 : dials.filter((d) => !d.dials && wideIds.has(d.id)).length;
   fitGrid();
   if (board) $('#grid').replaceChildren();
   else if (found) $('#grid').replaceChildren(...items, ...(found.length ? [] : [noMatch()]));
@@ -748,6 +808,7 @@ function render() {
   if (folderDialog.open) renderFolder();
   showSelectBar();
   renderWorkspace();
+  widgetsApi.renderRow();
   try {
     localStorage.setItem('paint', JSON.stringify({
       theme, font, bgDim, bgBlur, cardOpacity, bgKind: kind, dialStyle: document.body.dataset.dialStyle || '',
@@ -762,6 +823,9 @@ function render() {
   if (before) glide(before);
   drawn = true;
   placeInlineSettings();
+  appsPanel.syncVisibility();
+  firstDay.syncState();
+  if (tipChainDone && !firstDay.isDone() && countDials(state) > 0) queueMicrotask(() => firstDay.tryShow());
 }
 
 // Where each tile and the hero were drawn, keyed the way the tiles are (the add tile is '+'; the welcome and
@@ -829,6 +893,7 @@ const MIN_DIAL = 88;
 const MIN_EDGE = 36;
 const MIN_CARD = 248; // the board's (below)
 let gridCount = 0; // the tiles in the grid, the add tile included
+let gridWideCount = 0; // enlarged dials in the current grid (each adds 1 extra slot when cols >= 2)
 // An icon-style dial's square plate: 84px at 100% size, bigger with the window (layout.js screenFit). Card tiles
 // and the board never use the fit.
 const iconEdge = (size) => Math.round(84 * size / 100 * screenFit(innerWidth, innerHeight));
@@ -873,8 +938,10 @@ function fitGrid() {
       cols = rowFit(grid.clientWidth, columns, 216 * size / 100 - 18, MIN_DIAL, gap).cols;
     }
     showColumnsNote(cols, columns);
+    const slots = gridCount + (cols >= 2 ? gridWideCount : 0);
+    grid.classList.toggle('single-col', cols <= 1);
     grid.style.setProperty('--c', cols);
-    grid.style.setProperty('--n', gridCount ? Math.min(gridCount, cols) : cols);
+    grid.style.setProperty('--n', slots ? Math.min(slots, cols) : cols);
     // The Search box lines up with the plates: its width spans whole plates from the first one's start edge to the
     // k-th one's end edge (cell − edge is the 52px of title room), the one nearest the size it would be anyway. While
     // the box has words it keeps its width: the results must not move it.
@@ -947,6 +1014,8 @@ function syncHeaderMoreMenu() {
   }
   const inWorkspace = document.body.dataset.homeView === 'workspace';
   const actions = [];
+  const appsItem = appsPanel.createMoreMenuItem(() => headerMoreMenu.hidePopover());
+  if (appsItem) actions.push(appsItem);
   const sortBtn = $('#sort-group');
   if (!inWorkspace && sortBtn && !sortBtn.hidden) {
     const item = document.createElement('button');
@@ -1009,36 +1078,52 @@ new ResizeObserver(() => { fitGrid(); balance(); }).observe($('#grid'));
 new ResizeObserver(() => fitGrid()).observe($('#board'));
 
 // `copy`: a dial of a group the user can't change can be copied into their own groups instead.
-function dialTile(d, movable, copy) {
+function dialTile(d, movable, copy, isWide = false) {
   const li = document.createElement('li');
   li.draggable = movable;
   li.dataset.id = d.id;
+  if (isWide) li.classList.add('wide');
   const a = document.createElement('a');
-  a.className = 'tile';
+  a.className = isWide ? 'tile wide-tile' : 'tile';
   a.href = d.url;
   if (state.settings.openNewTab === true) {
     a.target = '_blank';
     a.rel = 'noopener';
   }
   a.draggable = false;
-  const meta = document.createElement('div');
-  meta.className = 'meta';
-  const fav = new Image();
-  fav.alt = '';
-  fav.onerror = () => fav.remove(); // a site without an icon in Firefox: the title stands alone
-  fav.src = faviconUrl(d.url, 32);
-  const label = document.createElement('span');
-  label.className = 'label';
-  label.textContent = tidyTitle(d.title) || hostOf(d.url);
-  // The site's icon beside the title only under a picture: over the site's own icon it would say the same twice.
-  meta.append(...(d.image ? [fav] : []), label);
-  if (state.settings.titles === false) a.title = label.textContent; // with the titles hidden, a tile still has its name
-  a.append(thumbEl(d.url, d.image, d.title), meta);
+  const titleText = tidyTitle(d.title) || hostOf(d.url);
+  if (isWide) {
+    const info = document.createElement('span');
+    info.className = 'wide-meta';
+    const heading = document.createElement('strong');
+    heading.className = 'wide-title';
+    heading.textContent = titleText;
+    const host = document.createElement('span');
+    host.className = 'wide-host';
+    host.textContent = hostOf(d.url);
+    info.append(heading, host);
+    // Keep user icons/logos via icon-style rules (SVG, square, transparent logo, contain override); screenshots fall back to site icon.
+    a.append(thumbEl(d.url, d.image, d.title, false, true), info);
+  } else {
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const fav = new Image();
+    fav.alt = '';
+    fav.onerror = () => fav.remove(); // a site without an icon in Firefox: the title stands alone
+    fav.src = faviconUrl(d.url, 32);
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = titleText;
+    // The site's icon beside the title only under a picture: over the site's own icon it would say the same twice.
+    meta.append(...(d.image ? [fav] : []), label);
+    if (state.settings.titles === false) a.title = label.textContent; // with the titles hidden, a tile still has its name
+    a.append(thumbEl(d.url, d.image, d.title), meta);
+  }
   const edit = document.createElement('button');
   edit.className = 'edit';
   edit.append(icon(copy ? 'i-copy' : 'i-edit'));
   edit.title = t(copy ? 'copyToMyGroup' : 'edit');
-  edit.setAttribute('aria-label', t(copy ? 'copyNamed' : 'editNamed', label.textContent));
+  edit.setAttribute('aria-label', t(copy ? 'copyNamed' : 'editNamed', titleText));
   edit.addEventListener('click', () => openDialDialog(d, copy));
   a.addEventListener('contextmenu', (e) => openDialMenu(e, d, copy));
   li.append(a, edit);
@@ -1441,6 +1526,14 @@ function openDialMenu(e, dial, copy) {
   const group = groupOf(dial.id);
   const fixed = locked(group);
   $('#dial-edit').textContent = t(copy || fixed ? 'copyToMyGroup' : 'edit');
+  const canWide = isWideAllowed({
+    inFolder: folderDialog.open && Boolean(e.currentTarget.closest('#folder-dialog')),
+    fixed,
+    onBoard: Boolean(e.currentTarget.closest('#board')),
+  });
+  const wideBtn = $('#dial-wide');
+  wideBtn.hidden = !canWide;
+  if (canWide) wideBtn.textContent = t(wideDialSet(state.settings.wideDials).has(dial.id) ? 'restoreSize' : 'enlargeDial');
   $('#dial-delete').hidden = fixed;
   const others = state.groups.filter((g) => g !== group && !locked(g));
   const moveList = $('#dial-move-list');
@@ -1479,6 +1572,20 @@ $('#dial-edit').addEventListener('click', () => {
   const dial = findDial(menuDialId);
   dialMenu.hidePopover();
   if (dial) openDialDialog(dial, locked(groupOf(dial.id)));
+});
+$('#dial-wide').addEventListener('click', () => {
+  const dial = findDial(menuDialId);
+  dialMenu.hidePopover();
+  if (!dial) return;
+  const existingIds = new Set(state.groups.flatMap(dialsOf).map((d) => d.id));
+  const res = toggleWideDial(state.settings.wideDials, dial.id, existingIds);
+  if (res.limitReached) {
+    showError(t('wideDialLimit', MAX_WIDE_DIALS), true);
+    return;
+  }
+  if (!res.changed) return;
+  state.settings.wideDials = res.next;
+  saveAndRender();
 });
 $('#dial-delete').addEventListener('click', () => {
   const dial = findDial(menuDialId);
@@ -1777,6 +1884,18 @@ $('#undo-bar button').addEventListener('click', () => {
   if (record?.todoRepeat) {
     const todo = todoById(record.todoRepeat);
     if (todo) { change(todo, { due: record.prevDue }); saveAndRender(); }
+  } else if (record?.kind === 'removeWidget' && record.widget) {
+    const cur = Array.isArray(state.settings.widgets) ? [...state.settings.widgets] : [];
+    if (!cur.some((w) => w.id === record.widget.id)) {
+      if (drawableWidgets(cur).length >= MAX_WIDGETS || cur.length >= MAX_STORED_WIDGETS) {
+        showError(t('widgetLimit', MAX_WIDGETS), true);
+      } else {
+        cur.splice(Math.max(0, Math.min(record.index ?? cur.length, cur.length)), 0, record.widget);
+        state.settings.widgets = cur;
+        saveAndRender();
+        if (record.timer) widgetsApi.restoreTimer(record.widget.id, record.timer);
+      }
+    }
   } else if (record?.kind === 'renameTitles') {
     if (undoTitleRenames(state, record)) saveAndRender();
   } else if (record?.importedIds) {
@@ -2122,7 +2241,17 @@ const engineMenu = $('#search-engine-menu');
 const engineDialog = $('#engine-dialog');
 const engineForm = $('#engine-form');
 const engineError = $('#engine-error');
-const searchHits = () => [...document.querySelectorAll('#grid a.tile, #board a.item'), ...document.querySelectorAll('#search-extra a')].filter((a) => a.getClientRects().length);
+const searchHits = () => {
+  const dropHits = [
+    ...document.querySelectorAll('#suggest-best-row a'),
+    ...document.querySelectorAll('#suggest-more-dials a'),
+    ...document.querySelectorAll('#search-extra a'),
+    ...document.querySelectorAll('#suggest-web-row a'),
+    ...document.querySelectorAll('#suggest-list a'),
+  ].filter((a) => a.getClientRects().length);
+  if (suggestUiActive()) return dropHits;
+  return [...document.querySelectorAll('#grid a.tile, #board a.item'), ...dropHits].filter((a) => a.getClientRects().length);
+};
 
 const customEngines = () => Array.isArray(state.settings.searchEngines) ? state.settings.searchEngines : [];
 const currentEngines = () => enginesFor(uiLanguage(), customEngines());
@@ -2216,6 +2345,20 @@ function drawEngineMenu() {
     return row;
   });
   const full = engineList().filter(isCustomEngine).length >= MAX_CUSTOM_ENGINES;
+  const showSuggestRow = active.id === DEFAULT_ENGINE || isSuggestSupported(active.id);
+  const suggestRule = document.createElement('hr');
+  suggestRule.hidden = !showSuggestRow;
+  const suggestRow = document.createElement('button');
+  suggestRow.type = 'button';
+  suggestRow.id = 'search-engine-suggest';
+  suggestRow.hidden = !showSuggestRow;
+  suggestRow.setAttribute('role', 'menuitemcheckbox');
+  suggestRow.setAttribute('aria-checked', String(active.id !== DEFAULT_ENGINE && suggestState.on && isSuggestAllowed(suggestState, active.id)));
+  const suggestLabel = document.createElement('span');
+  suggestLabel.className = 'engine-name';
+  suggestLabel.textContent = t('searchSuggestToggle');
+  suggestRow.append(icon('i-search'), suggestLabel);
+  suggestRow.addEventListener('click', () => toggleSuggestFromMenu(active));
   const rule = document.createElement('hr');
   rule.hidden = full;
   const add = document.createElement('button');
@@ -2230,7 +2373,7 @@ function drawEngineMenu() {
     engineMenu.hidePopover();
     openEngineDialog();
   });
-  engineMenu.replaceChildren(...rows, rule, add);
+  engineMenu.replaceChildren(...rows, suggestRule, suggestRow, rule, add);
 }
 
 function positionEngineMenu() {
@@ -2300,10 +2443,34 @@ engineMenu.addEventListener('keydown', (e) => {
 
 function chooseEngine(id) {
   const engine = resolveEngine(id, uiLanguage(), customEngines());
+  const askOrigin = shouldAskOnEnginePick(suggestState, engine.id);
+  const originPattern = askOrigin ? suggestOrigin(engine.id) : '';
+  const asked = originPattern ? chrome.permissions.request({ origins: [originPattern], ...(askFirefox && SUGGEST_DATA) }) : null; // first: within the click
   state.settings.searchEngine = engine.id;
   saveAndRender();
   engineMenu.hidePopover();
   searchInput.focus();
+  if (asked) {
+    Promise.resolve(asked).then((ok) => ok === true, () => false).then(async (ok) => {
+      const next = await updateSuggestStorage((latest) => (
+        ok ? withSuggestAllowed(latest, engine.id) : withSuggestRefused(latest, engine.id)
+      ));
+      if (!ok) {
+        if (!next.on) { hideSuggest(); await releaseUnusedSuggestOrigins(); }
+        else hideSuggestResults();
+        return;
+      }
+      if (!next.on) {
+        hideSuggest();
+        await releaseUnusedSuggestOrigins();
+        return;
+      }
+      scheduleSuggest(true);
+    });
+  } else {
+    scheduleSuggest(true);
+    mendSuggest().catch(() => {});
+  }
 }
 
 function removeCustomEngine(engine) {
@@ -2359,6 +2526,7 @@ function clearSearchHit() {
   searchInput.removeAttribute('aria-activedescendant');
   for (const a of document.querySelectorAll('.search-active')) a.classList.remove('search-active');
   for (const a of document.querySelectorAll('[id^="search-hit-"]')) a.removeAttribute('id');
+  syncDefaultSearchHighlight();
 }
 function moveSearchHit(step) {
   const hits = searchHits();
@@ -2371,16 +2539,170 @@ function moveSearchHit(step) {
   hit.classList.add('search-active');
   hit.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   searchInput.setAttribute('aria-activedescendant', hit.id);
+  syncDefaultSearchHighlight();
   return true;
+}
+function topSearchPlan(q = effectiveQuery()) {
+  const list = searchBoxList(state.groups, activeGroup().id);
+  const workspaceView = document.body.dataset.homeView === 'workspace';
+  const stackTarget = workspaceView ? workspaceApi.topSearchTarget(q) : null;
+  const dial = bestDialMatch(list, q);
+  const extra = extraFor === q.trim() ? extraResults[0] || null : null;
+  const plan = enterPlan({ workspaceView, stackTarget, dial, extra });
+  return { plan, stackTarget, dial, extra, list };
 }
 // Extra local matches under the box: open tabs, bookmarks and history the user has already allowed the page to read.
 // Dials stay in the grid; this list is only the other kinds unifiedSearch finds (jump.js). Reading the sources waits a
 // beat after the last key, so typing doesn't ask for the whole bookmark tree on every letter.
+const searchDrop = $('#search-drop');
+const suggestBestRow = $('#suggest-best-row');
+const suggestMoreDials = $('#suggest-more-dials');
 const extraBox = $('#search-extra');
+const suggestWebRow = $('#suggest-web-row');
+const suggestSep = $('#suggest-sep');
+const suggestList = $('#suggest-list');
+const suggestOffer = $('#suggest-offer');
+const suggestFoot = $('#suggest-foot');
+const suggestCache = createSuggestCache(40);
 let extraResults = [];
 let extraFor = ''; // the words extraResults were found for
 let extraTimer = null;
 let extraAsk = 0;
+let suggestTimer = null;
+let suggestAbort = null;
+let suggestAsk = 0;
+let suggestComposing = false;
+let suggestOfferForced = false;
+let offerCountedThisLoad = false;
+async function updateSuggestStorage(updater) {
+  const got = await chrome.storage.local.get('suggest').catch(() => ({}));
+  const latest = normalizeSuggestState(got?.suggest);
+  const next = normalizeSuggestState(updater(latest));
+  suggestState = next;
+  await chrome.storage.local.set({ suggest: next }).catch(() => {});
+  return next;
+}
+function suggestUiActive() {
+  return Boolean(state.settings.searchBox !== false)
+    && (!suggestOffer.hidden || !suggestWebRow.hidden || !suggestList.hidden || !suggestFoot.hidden);
+}
+function syncDefaultSearchHighlight() {
+  for (const el of document.querySelectorAll('.search-default-active')) el.classList.remove('search-default-active');
+  if (searchHit >= 0 || !suggestUiActive()) return;
+  const text = effectiveQuery().trim();
+  if (!text) return;
+  const { plan } = topSearchPlan(text);
+  const target = plan === 'dial' || plan === 'stack' ? suggestBestRow.querySelector('a')
+    : plan === 'extra' ? extraBox.querySelector('a[data-extra-index="0"]')
+      : suggestWebRow.querySelector('a');
+  target?.classList.add('search-default-active');
+}
+function appendHighlightedText(container, text, queryText) {
+  for (const part of highlightMatchParts(text, queryText)) {
+    if (part.match) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.text;
+      container.append(strong);
+    } else {
+      container.append(part.text);
+    }
+  }
+}
+function renderSuggestBestRow() {
+  const text = effectiveQuery().trim();
+  if (!text || !suggestUiActive()) {
+    suggestBestRow.hidden = true;
+    suggestBestRow.replaceChildren();
+    suggestMoreDials.hidden = true;
+    suggestMoreDials.replaceChildren();
+    syncDefaultSearchHighlight();
+    return;
+  }
+  const { plan, stackTarget, dial, list } = topSearchPlan(text);
+  // When plan is 'extra', extraResults[0] is already the first row of #search-extra right below; avoid duplicating it.
+  if (plan !== 'dial' && plan !== 'stack') {
+    suggestBestRow.hidden = true;
+    suggestBestRow.replaceChildren();
+    suggestMoreDials.hidden = true;
+    suggestMoreDials.replaceChildren();
+    syncDefaultSearchHighlight();
+    return;
+  }
+  const prevBestActive = suggestBestRow.querySelector('a.search-active')?.href || '';
+  const prevMoreActive = suggestMoreDials.querySelector('a.search-active')?.href || '';
+  const makeDialRow = (entry, isBest) => {
+    const d = entry.dial || entry;
+    const title = tidyTitle(d.title) || hostOf(d.url) || d.url;
+    const a = document.createElement('a');
+    a.href = d.url;
+    if (isBest) a.dataset.suggestBest = 'dial';
+    else a.dataset.suggestDial = '1';
+    const label = document.createElement('span');
+    label.className = 'suggest-row-text';
+    appendHighlightedText(label, title, text);
+    a.append(tabIcon(d.url, d.title), label);
+    if (isBest) {
+      const hint = document.createElement('span');
+      hint.className = 'suggest-best-hint';
+      hint.textContent = t('searchSuggestYourSite');
+      a.append(hint);
+    }
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      openUrl(d.url, e.ctrlKey || e.metaKey ? 'newForegroundTab' : searchDisposition());
+    });
+    return a;
+  };
+  let bestUrl = '';
+  if (plan === 'dial') {
+    bestUrl = (dial.dial || dial).url;
+    suggestBestRow.replaceChildren(makeDialRow(dial, true));
+  } else {
+    const a = document.createElement('a');
+    const label = document.createElement('span');
+    label.className = 'suggest-row-text';
+    const hint = document.createElement('span');
+    hint.className = 'suggest-best-hint';
+    const title = stackTarget.title || hostOf(stackTarget.url) || stackTarget.url;
+    a.href = stackTarget.url;
+    a.dataset.suggestBest = 'stack';
+    appendHighlightedText(label, title, text);
+    hint.textContent = t('searchSourceStack');
+    a.append(tabIcon(stackTarget.url, stackTarget.title), label, hint);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      workspaceApi.topSearchTarget(text, { open: true });
+    });
+    suggestBestRow.replaceChildren(a);
+  }
+  suggestBestRow.hidden = false;
+  // Show up to 3 other matching dials right below the best match so arrow keys can still reach them.
+  const more = matching(list, text).filter((entry) => (entry.dial || entry).url !== bestUrl).slice(0, 3);
+  if (more.length) {
+    suggestMoreDials.replaceChildren(...more.map((entry) => {
+      const li = document.createElement('li');
+      li.append(makeDialRow(entry, false));
+      return li;
+    }));
+    suggestMoreDials.hidden = false;
+  } else {
+    suggestMoreDials.hidden = true;
+    suggestMoreDials.replaceChildren();
+  }
+  if (searchHit >= 0) {
+    if (prevBestActive && suggestBestRow.querySelector('a')?.href === prevBestActive) suggestBestRow.querySelector('a').classList.add('search-active');
+    else if (prevMoreActive) {
+      const match = [...suggestMoreDials.querySelectorAll('a')].find((el) => el.href === prevMoreActive);
+      match?.classList.add('search-active');
+    }
+  }
+  syncDefaultSearchHighlight();
+}
+function syncSearchDrop() {
+  const boxHidden = state.settings.searchBox === false;
+  const anyVisible = !boxHidden && [suggestBestRow, suggestMoreDials, extraBox, suggestWebRow, suggestList, suggestOffer, suggestFoot].some((el) => !el.hidden);
+  searchDrop.hidden = !anyVisible;
+}
 function hideSearchExtra() {
   clearTimeout(extraTimer);
   extraTimer = null;
@@ -2389,6 +2711,314 @@ function hideSearchExtra() {
   extraFor = '';
   extraBox.hidden = true;
   extraBox.replaceChildren();
+  renderSuggestBestRow();
+  syncSearchDrop();
+}
+function cancelSuggestFetch() {
+  clearTimeout(suggestTimer);
+  suggestTimer = null;
+  suggestAsk += 1;
+  if (suggestAbort) {
+    suggestAbort.abort();
+    suggestAbort = null;
+  }
+}
+function hideSuggestOffer() {
+  suggestOffer.hidden = true;
+  suggestOffer.replaceChildren();
+  renderSuggestBestRow();
+  syncSearchDrop();
+}
+function hideSuggestResults() {
+  cancelSuggestFetch();
+  suggestWebRow.hidden = true;
+  suggestWebRow.replaceChildren();
+  suggestSep.hidden = true;
+  suggestList.hidden = true;
+  suggestList.replaceChildren();
+  suggestFoot.hidden = true;
+  suggestFoot.replaceChildren();
+  renderSuggestBestRow();
+  syncSearchDrop();
+}
+function hideSuggest() {
+  suggestOfferForced = false;
+  hideSuggestOffer();
+  hideSuggestResults();
+}
+function activeSuggestOrigin() {
+  const id = activeSearchEngine().id;
+  return suggestState.on && isSuggestAllowed(suggestState, id) ? suggestOrigin(id) : '';
+}
+// Give back the access of the engines no longer asked for suggestions: all of them once suggestions are off, and in
+// Firefox the consent to send search terms, which nothing else uses.
+async function releaseUnusedSuggestOrigins() {
+  const [webdav, got, allUrlsHeld] = await Promise.all([
+    getWebDav().catch(() => null),
+    chrome.storage.local.get(['tabdialBriefByok', 'suggest']).catch(() => ({})),
+    chrome.permissions.contains({ origins: HOSTS }).catch(() => false),
+  ]);
+  const suggest = normalizeSuggestState(got.suggest);
+  const protectedList = [...protectedOrigins({ webdav, byok: got.tabdialBriefByok }), ...(suggest.on ? suggest.allowed.map(suggestOrigin) : [])];
+  for (const originPattern of allSuggestOrigins()) {
+    if (!mayReleaseOrigin({ pattern: originPattern, hadBefore: false, granted: true, protectedList, allUrlsHeld })) continue;
+    await chrome.permissions.remove({ origins: [originPattern] }).catch(() => false);
+  }
+  if (askFirefox && !(suggest.on && suggest.allowed.length)) await chrome.permissions.remove(SUGGEST_DATA).catch(() => false);
+}
+async function turnOffSuggestions() {
+  suggestMend.disarm();
+  suggestCache.clear();
+  hideSuggest();
+  await updateSuggestStorage((latest) => ({ on: false, asked: true, allowed: [], refused: latest.refused, offerShown: latest.offerShown }));
+  await releaseUnusedSuggestOrigins();
+  if (settingsDialog.open) renderPermissionsCenter();
+  searchInput.focus();
+}
+function toggleSuggestFromMenu(active) {
+  if (active.id === DEFAULT_ENGINE) {
+    engineMenu.hidePopover();
+    suggestOfferForced = true;
+    renderSuggestOffer(true);
+    syncSearchDrop();
+    searchInput.focus();
+    return;
+  }
+  if (suggestState.on && isSuggestAllowed(suggestState, active.id)) {
+    engineMenu.hidePopover();
+    void turnOffSuggestions();
+    return;
+  }
+  const originPattern = suggestOrigin(active.id);
+  const asked = chrome.permissions.request({ origins: [originPattern], ...(askFirefox && SUGGEST_DATA) }); // first: within the click
+  engineMenu.hidePopover();
+  searchInput.focus();
+  Promise.resolve(asked).then((ok) => ok === true, () => false).then(async (ok) => {
+    suggestOfferForced = false;
+    const next = await updateSuggestStorage((latest) => (
+      ok ? { ...withSuggestAllowed(latest, active.id), on: true, asked: true }
+        : { ...withSuggestRefused(latest, active.id), asked: true }
+    ));
+    if (ok) {
+      hideSuggestOffer();
+      scheduleSuggest(true);
+    } else if (!next.on) {
+      hideSuggest();
+      await releaseUnusedSuggestOrigins();
+    }
+    if (settingsDialog.open) renderPermissionsCenter();
+  });
+}
+function renderSuggestOffer(forced = suggestOfferForced) {
+  if (!forced && !offerCountedThisLoad && canShowAutoOffer(suggestState)) {
+    offerCountedThisLoad = true;
+    void updateSuggestStorage((latest) => ({
+      ...latest,
+      offerShown: Math.min(MAX_SUGGEST_OFFER_SHOWN, latest.offerShown + 1),
+    }));
+  }
+  const choices = offerEngines(uiLanguage(), activeSearchEngine().id);
+  const title = document.createElement('p');
+  title.className = 'suggest-offer-title';
+  title.textContent = t('searchSuggestAskTitle');
+  const desc = document.createElement('p');
+  desc.className = 'suggest-offer-desc';
+  desc.textContent = t('searchSuggestAskDesc');
+  const actions = document.createElement('div');
+  actions.className = 'suggest-offer-actions';
+  for (const engine of choices) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suggest-engine-btn';
+    btn.dataset.suggestOffer = engine.id;
+    const label = document.createElement('span');
+    label.textContent = engineDisplayName(engine);
+    btn.append(badgeSvg(engine), label);
+    btn.addEventListener('click', () => {
+      const originPattern = suggestOrigin(engine.id);
+      const asked = chrome.permissions.request({ origins: [originPattern], ...(askFirefox && SUGGEST_DATA) }); // first: within the click
+      Promise.resolve(asked).then((ok) => ok === true, () => false).then(async (ok) => {
+        suggestOfferForced = false;
+        const next = await updateSuggestStorage((latest) => (
+          ok ? { ...withSuggestAllowed(latest, engine.id), on: true, asked: true }
+            : { ...withSuggestRefused(latest, engine.id), asked: true }
+        ));
+        if (ok) {
+          state.settings.searchEngine = engine.id;
+          saveAndRender();
+          if (settingsDialog.open) renderPermissionsCenter();
+        } else if (!next.on) {
+          await releaseUnusedSuggestOrigins();
+        }
+        hideSuggestOffer();
+        searchInput.focus();
+        if (ok) scheduleSuggest(true);
+      });
+    });
+    actions.append(btn);
+  }
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.className = 'suggest-dismiss';
+  dismiss.textContent = t('searchSuggestAskNo');
+  dismiss.addEventListener('click', async () => {
+    suggestOfferForced = false;
+    hideSuggestOffer();
+    await updateSuggestStorage((latest) => ({ ...latest, on: false, asked: true, allowed: [] }));
+    await releaseUnusedSuggestOrigins();
+    searchInput.focus();
+  });
+  actions.append(dismiss);
+  suggestOffer.replaceChildren(title, desc, actions);
+  suggestOffer.hidden = false;
+  renderSuggestBestRow();
+  syncSearchDrop();
+}
+function renderSuggestWebRow(engine, text) {
+  const a = document.createElement('a');
+  a.href = buildSearchUrl(engine, text) || '#';
+  a.dataset.suggestWeb = '1';
+  a.dataset.suggestEngine = engine.id;
+  const iconWrap = document.createElement('span');
+  iconWrap.className = 'suggest-row-icon';
+  iconWrap.append(icon('i-search'));
+  const span = document.createElement('span');
+  span.className = 'suggest-row-text';
+  const [before = '', after = ''] = t('searchSuggestWith', engineDisplayName(engine), '\0').split('\0');
+  const strong = document.createElement('strong');
+  strong.textContent = text;
+  span.append(before, strong, after);
+  a.append(iconWrap, span);
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    searchWeb(text, engine, e.ctrlKey || e.metaKey ? 'newForegroundTab' : searchDisposition());
+  });
+  suggestWebRow.replaceChildren(a);
+  suggestWebRow.hidden = false;
+  renderSuggestBestRow();
+  syncSearchDrop();
+}
+function renderSuggestFoot(engine) {
+  const text = document.createElement('span');
+  text.className = 'suggest-foot-text';
+  text.textContent = t('searchSuggestFrom', engineDisplayName(engine));
+  const off = document.createElement('button');
+  off.type = 'button';
+  off.className = 'suggest-off-btn';
+  off.textContent = t('searchSuggestOff');
+  off.addEventListener('click', () => { void turnOffSuggestions(); });
+  suggestFoot.replaceChildren(text, off);
+  suggestFoot.hidden = false;
+  syncSearchDrop();
+}
+function renderSuggestItems(items, text, engine) {
+  if (!items.length) {
+    suggestSep.hidden = true;
+    suggestList.hidden = true;
+    suggestList.replaceChildren();
+    syncSearchDrop();
+    return;
+  }
+  const lower = text.toLowerCase();
+  const rows = items.map((suggestion) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = buildSearchUrl(engine, suggestion) || '#';
+    a.dataset.suggestQuery = suggestion;
+    a.dataset.suggestEngine = engine.id;
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'suggest-row-icon';
+    iconWrap.append(icon('i-search'));
+    const span = document.createElement('span');
+    span.className = 'suggest-row-text';
+    if (suggestion.toLowerCase().startsWith(lower)) {
+      const rest = document.createElement('strong');
+      rest.textContent = suggestion.slice(text.length);
+      span.append(suggestion.slice(0, text.length), rest);
+    } else {
+      span.textContent = suggestion;
+    }
+    a.append(iconWrap, span);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      searchWeb(suggestion, engine, e.ctrlKey || e.metaKey ? 'newForegroundTab' : searchDisposition());
+    });
+    li.append(a);
+    return li;
+  });
+  suggestSep.hidden = false;
+  suggestList.replaceChildren(...rows);
+  suggestList.hidden = false;
+  syncSearchDrop();
+}
+async function hasSuggestAccess(engineId) {
+  if (!isSuggestAllowed(suggestState, engineId)) return false;
+  const originPattern = suggestOrigin(engineId);
+  if (!originPattern) return false;
+  try {
+    return await chrome.permissions.contains({ origins: [originPattern], ...(askFirefox && SUGGEST_DATA) }) === true;
+  } catch {
+    return false;
+  }
+}
+async function fillSuggest(engine, text, ask) {
+  if (!(await hasSuggestAccess(engine.id))) {
+    if (ask === suggestAsk) hideSuggestResults();
+    return;
+  }
+  if (ask !== suggestAsk || suggestComposing || !suggestState.on) return;
+  if (effectiveQuery().trim() !== text || effectiveEngine().id !== engine.id) return;
+  if (!shouldFetchSuggestions(text)) {
+    renderSuggestItems([], text, engine);
+    return;
+  }
+  const cached = suggestCache.get(engine.id, text);
+  if (cached !== undefined) {
+    renderSuggestItems(cached, text, engine);
+    return;
+  }
+  const controller = new AbortController();
+  suggestAbort = controller;
+  const items = await fetchSuggestions(engine.id, text, { signal: controller.signal });
+  if (suggestAbort === controller) suggestAbort = null;
+  if (ask !== suggestAsk || suggestComposing || !suggestState.on) return;
+  if (effectiveQuery().trim() !== text || effectiveEngine().id !== engine.id) return;
+  if (items === null) return;
+  suggestCache.set(engine.id, text, items);
+  renderSuggestItems(items, text, engine);
+}
+function scheduleSuggest(immediate = false) {
+  cancelSuggestFetch();
+  const text = effectiveQuery().trim();
+  const engine = effectiveEngine();
+  if (suggestOfferForced) {
+    hideSuggestResults();
+    renderSuggestOffer(true);
+    return;
+  }
+  if (!suggestState.on) {
+    hideSuggestResults();
+    const firstRun = countDials(state) === 0 && cachedStacks().length === 0;
+    if (canShowAutoOffer(suggestState) && !suggestComposing && !firstRun && text.length >= 2) renderSuggestOffer(false);
+    else hideSuggestOffer();
+    return;
+  }
+  hideSuggestOffer();
+  if (!text || suggestComposing || !isSuggestSupported(engine.id) || !isSuggestAllowed(suggestState, engine.id)) {
+    hideSuggestResults();
+    return;
+  }
+  const ask = ++suggestAsk;
+  // Update the "用X搜索" row, footer, and best match immediately (no debounce) while clearing stale suggestion rows.
+  renderSuggestWebRow(engine, text);
+  renderSuggestFoot(engine);
+  renderSuggestItems([], text, engine);
+  renderSuggestBestRow();
+  if (immediate || suggestCache.get(engine.id, text) !== undefined) {
+    void fillSuggest(engine, text, ask);
+  } else {
+    suggestTimer = setTimeout(() => { suggestTimer = null; void fillSuggest(engine, text, ask); }, SUGGEST_DEBOUNCE_MS);
+  }
 }
 function bookmarkRows(nodes, path = []) {
   return (nodes || []).flatMap((node) => {
@@ -2461,6 +3091,8 @@ async function fillSearchExtra(text, ask) {
     extraBox.replaceChildren(...results.map(extraItem));
     extraBox.hidden = !results.length;
     if (!results.length) extraResults = [];
+    renderSuggestBestRow();
+    syncSearchDrop();
   } catch {
     if (ask === extraAsk) hideSearchExtra();
   }
@@ -2472,11 +3104,26 @@ function scheduleSearchExtra() {
   extraTimer = setTimeout(() => fillSearchExtra(text, ++extraAsk), 180);
 }
 
+searchInput.addEventListener('compositionstart', () => {
+  suggestComposing = true;
+  cancelSuggestFetch();
+  suggestSep.hidden = true;
+  suggestList.hidden = true;
+  suggestList.replaceChildren();
+  syncSearchDrop();
+});
+searchInput.addEventListener('compositionend', (e) => {
+  suggestComposing = false;
+  query = e.target.value;
+  scheduleSuggest();
+});
 searchInput.addEventListener('input', (e) => {
   query = e.target.value;
   clearSearchHit();
   render();
   scheduleSearchExtra();
+  if (e.isComposing || suggestComposing) return;
+  scheduleSuggest();
 });
 searchInput.addEventListener('keydown', (e) => {
   if (e.key === 'Tab' && e.target.value !== '' && !engineMenu.matches(':popover-open')) {
@@ -2485,6 +3132,7 @@ searchInput.addEventListener('keydown', (e) => {
     e.preventDefault();
     state.settings.searchEngine = next.id;
     saveAndRender();
+    scheduleSuggest(true);
   } else if (e.altKey && e.key === 'ArrowDown') {
     e.preventDefault();
     openEngineMenu(true);
@@ -2498,6 +3146,7 @@ searchInput.addEventListener('keydown', (e) => {
     e.target.value = query = '';
     clearSearchHit();
     hideSearchExtra();
+    hideSuggest();
     render();
     e.target.blur();
   }
@@ -2509,6 +3158,7 @@ function setZen(on) {
   $('#toggle-zen').setAttribute('aria-pressed', String(on));
   $('#zen-exit').hidden = !on;
   updateHero();
+  widgetsApi.renderRow();
   balance(); // the grid is gone or back: the clock settles lower, or returns
   placeInlineSettings();
   if (returnFocus) $('#toggle-zen').focus();
@@ -2579,20 +3229,19 @@ $('#search-box').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const hit = document.querySelector('.search-active');
-    if (hit?.dataset.extraIndex !== undefined) await openSearchExtra(extraResults[Number(hit.dataset.extraIndex)]);
+    if (hit?.dataset.suggestBest === 'stack') workspaceApi.topSearchTarget(effectiveQuery(), { open: true });
+    else if (hit?.dataset.suggestBest === 'dial' || hit?.dataset.suggestDial) await openUrl(hit.href, searchDisposition());
+    else if (hit?.dataset.suggestWeb) await searchWeb(effectiveQuery(), resolveEngine(hit.dataset.suggestEngine, uiLanguage(), customEngines()), searchDisposition());
+    else if (hit?.dataset.suggestQuery) await searchWeb(hit.dataset.suggestQuery, resolveEngine(hit.dataset.suggestEngine, uiLanguage(), customEngines()), searchDisposition());
+    else if (hit?.dataset.extraIndex !== undefined) await openSearchExtra(extraResults[Number(hit.dataset.extraIndex)]);
     else if (hit) await openUrl(hit.href, searchDisposition());
     else {
       // Nothing picked with the arrow keys: a page of a task card (on the live desk), a dial, another local match, else the web.
       const q = effectiveQuery();
-      const list = searchBoxList(state.groups, activeGroup().id);
-      const workspaceView = document.body.dataset.homeView === 'workspace';
-      const plan = enterPlan({
-        workspaceView, stackTarget: workspaceView ? workspaceApi.topSearchTarget(q) : null,
-        dial: matching(list, q)[0], extra: extraFor === q.trim() ? extraResults[0] : null,
-      });
+      const { plan } = topSearchPlan(q);
       if (plan === 'stack') workspaceApi.topSearchTarget(q, { open: true });
       else if (plan === 'extra') await openSearchExtra(extraResults[0]);
-      else await jump(list, q, searchDisposition(), effectiveEngine());
+      else await jump(searchBoxList(state.groups, activeGroup().id), q, searchDisposition(), effectiveEngine());
     }
   } catch (err) {
     showError(err.message);
@@ -2617,7 +3266,7 @@ addEventListener('wheel', (e) => {
   if (query.trim() || document.body.classList.contains('zen')) return;
   if (document.querySelector('dialog[open], .menu:popover-open')) return;
   if (e.target instanceof Element) {
-    if (e.target.closest('input, textarea, select, [contenteditable], .menu, dialog, #search-extra, #todo, #sticky')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable], .menu, dialog, #search-drop, #todo, #sticky')) return;
     for (let el = e.target; el && el !== document.body; el = el.parentElement) if (scrollableBox(el)) return;
   }
   const root = document.scrollingElement;
@@ -2735,6 +3384,7 @@ function showProgress(bg, p) {
     sw.classList.toggle('working', on && p === -1);
     sw.style.setProperty('--p', on && p > 0 ? p : 0);
   }
+  galleryApi?.refreshStatus();
 }
 
 // The moving background: the video behind the page, from IndexedDB, playing only while the page is seen. A clip not
@@ -2791,6 +3441,7 @@ async function drawMoving(bg) {
     if (ask !== movingAsk) return;
     showProgress('', null);
     movingFailed = true;
+    galleryApi?.refreshStatus();
     showError(t('liveFailed'));
   }
 }
@@ -2801,6 +3452,7 @@ addEventListener('online', () => {
     photoFailed = false;
     drawBuiltinPhoto(shownBackground(look().background));
   }
+  galleryApi?.refreshStatus();
 });
 document.addEventListener('visibilitychange', playOrPause);
 
@@ -2808,22 +3460,27 @@ document.addEventListener('visibilitychange', playOrPause);
 // copy without drawing the page again. Offline the small copy stays.
 async function drawBuiltinPhoto(bg) {
   const remote = isRemotePhoto(bg);
-  if (remote && bg === photoBg) return;
+  if (remote && bg === photoBg) { galleryApi?.refreshStatus(); return; }
   const ask = ++photoAsk;
   photoStop?.abort();
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoBg = remote ? bg : '';
   photoUrl = '';
   photoFailed = false;
-  if (!remote) return;
+  if (!remote) { galleryApi?.refreshStatus(); return; }
+  galleryApi?.refreshStatus();
   photoStop = new AbortController();
   try {
     const blob = await builtinPhoto(bg, { signal: photoStop.signal });
     if (ask !== photoAsk) return; // changed meanwhile
     photoUrl = URL.createObjectURL(blob);
     $('#bg-layer').style.backgroundImage = `url("${photoUrl}")`;
+    galleryApi?.refreshStatus();
   } catch {
-    if (ask === photoAsk) photoFailed = true;
+    if (ask === photoAsk) {
+      photoFailed = true;
+      galleryApi?.refreshStatus();
+    }
   }
 }
 
@@ -2898,7 +3555,8 @@ const dropsInto = (li, e) => {
   const r = li.getBoundingClientRect();
   if ('flat' in li.dataset && !findFolder(li.dataset.id)) return false; // a dial on the board only ever goes before it
   const fromStart = rtl() ? r.right - e.clientX : e.clientX - r.left; // the first 30% of a tile, from where its line starts, is 'before'
-  return Boolean(dragNew || findDial(dragId) || findFolder(li.dataset.id)) && fromStart > r.width * .3;
+  const edge = li.classList.contains('wide') ? Math.min(r.width * .3, 64) : r.width * .3;
+  return Boolean(dragNew || findDial(dragId) || findFolder(li.dataset.id)) && fromStart > edge;
 };
 // Whether `id` is the folder being dragged or inside it: what it can't be dropped on.
 const inDragged = (id) => { const f = findFolder(dragId); return Boolean(f) && (id === f.id || itemsIn(f).some((d) => d.id === id)); };
@@ -3084,7 +3742,19 @@ function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   dialOpenings++;
   titleHint = { url: '', title: '' };
   $('#dial-fetch-status').hidden = true;
-  $('#dial-heading').textContent = t(copy ? 'copyToMyGroup' : dial ? 'editDial' : 'addDial');
+  const isNew = !dial && !copy;
+  const modeSwitch = $('#add-mode-switch');
+  const pickerPanel = $('#widget-picker-panel');
+  dialDialog.classList.toggle('has-mode-switch', isNew);
+  modeSwitch.hidden = !isNew;
+  setAddMode(isNew && options.addTab === 'widget' ? 'widget' : 'site', isNew);
+  if (!isNew) {
+    pickerPanel.hidden = true;
+    dialForm.hidden = false;
+    $('#dial-heading').textContent = t(copy ? 'copyToMyGroup' : 'editDial');
+  } else {
+    $('#dial-heading').textContent = t('addDialogTitle');
+  }
   $('#delete-dial').hidden = !editingId;
   $('#dial-from-drawer').hidden = Boolean(dial || copy);
   const catalogBox = $('#site-catalog');
@@ -3109,6 +3779,7 @@ function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   refreshPreview();
   dialDialog.returnValue = '';
   dialDialog.showModal();
+  if (!isNew || options.addTab !== 'widget') dialForm.url.focus();
 }
 
 // The folder field: none, one of the chosen group's folders (one in another named after it: "Work / Docs"), or a new
@@ -3360,7 +4031,7 @@ $('#dial-fetch-meta').addEventListener('click', async (e) => {
     button.textContent = t('fetchSiteMeta');
     const [had, webdav, got, allUrlsHeld] = await Promise.all([hadBefore, getWebDav().catch(() => null), chrome.storage.local.get('tabdialBriefByok').catch(() => ({})),
       chrome.permissions.contains({ origins: HOSTS }).catch(() => false)]);
-    if (mayReleaseOrigin({ pattern: originPattern, hadBefore: had, granted: ok, protectedList: protectedOrigins({ webdav, byok: got.tabdialBriefByok }), allUrlsHeld })) {
+    if (mayReleaseOrigin({ pattern: originPattern, hadBefore: had, granted: ok, protectedList: protectedOrigins({ webdav, byok: got.tabdialBriefByok, suggest: activeSuggestOrigin() }), allUrlsHeld })) {
       await chrome.permissions.remove({ origins: [originPattern] }).catch(() => {});
     }
   }
@@ -3369,7 +4040,7 @@ $('#dial-fetch-meta').addEventListener('click', async (e) => {
 dialDialog.addEventListener('close', () => {
   if (dialDialog.returnValue !== 'save') {
     if (pendingSharp) { // the save never landed: give back whatever the request got
-      pendingSharp.then(() => chrome.permissions.remove({ origins: HOSTS })).then(() => mendWebDav()).catch(() => {});
+      pendingSharp.then(() => chrome.permissions.remove({ origins: HOSTS })).then(() => mendAccess()).catch(() => {});
       pendingSharp = null;
     }
     return;
@@ -4266,7 +4937,7 @@ $('#note-delete').addEventListener('click', () => {
   saveAndRender();
   pickNote(notesInOrder()[0]?.id);
 });
-notesDialog.addEventListener('close', () => { keepNote(); dropEmpty(); });
+notesDialog.addEventListener('close', () => { keepNote(); dropEmpty(); firstDay.syncState(); });
 addEventListener('pagehide', () => { keepNote(); flushTodoEdit(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
@@ -5305,6 +5976,7 @@ $('#open-settings').addEventListener('click', () => {
   $('#search-on').checked = state.settings.searchBox !== false;
   $('#wheel-groups-on').checked = state.settings.wheelGroups === true;
   $('#newtab-on').checked = state.settings.openNewTab === true;
+  $('#google-apps-on').checked = showGoogleApps(state.settings.googleApps, uiLanguage());
   $('#clock-on').checked = state.settings.clock !== false;
   $('#clock-format').value = state.settings.clock24 || '';
   $('#clock-format-field').hidden = state.settings.clock === false;
@@ -5321,6 +5993,7 @@ $('#open-settings').addEventListener('click', () => {
   showSpaces();
   showSyncStatus();
   showCode();
+  showPhoneView();
   showBackups();
   showPlus();
   refreshPaid();
@@ -5366,6 +6039,7 @@ async function renderPermissionsCenter() {
   const summary = summarizeGrantedPermissions(all, {
     webdavOrigin: webdav?.originPattern || '',
     byokOrigin: protectedOrigins({ byok: got.tabdialBriefByok })[0] || '',
+    suggestOrigins: allSuggestOrigins(),
   });
   $('#perm-optional-list').replaceChildren(...summary.optional.map((item) => {
     const row = permEl('div', 'perm-row');
@@ -5396,11 +6070,22 @@ async function renderPermissionsCenter() {
   list.replaceChildren(...summary.sites.map((site) => {
     const li = document.createElement('li');
     const host = permEl('span', 'perm-site-host', site.label);
-    if (site.role !== 'site') host.append(permEl('span', 'perm-role-tag', t(site.role === 'webdav' ? 'webdavBackup' : 'byokTitle')));
+    if (site.role !== 'site') host.append(permEl('span', 'perm-role-tag', t(site.role === 'webdav' ? 'webdavBackup' : site.role === 'byok' ? 'byokTitle' : 'searchSuggestions')));
     const revoke = Object.assign(permEl('button', 'btn secondary perm-revoke', t('permRevoke')), { type: 'button' });
     revoke.addEventListener('click', () => {
       const originPattern = site.origin;
-      chrome.permissions.remove({ origins: [originPattern] }).catch(() => false).then(() => {
+      if (site.role === 'suggest' && isSuggestOrigin(originPattern)) {
+        if (suggestState.on && originPattern === suggestOrigin(activeSearchEngine().id)) {
+          void turnOffSuggestions();
+          return;
+        }
+        const revokedEngine = Object.keys(SUGGEST_ENGINES).find((id) => suggestOrigin(id) === originPattern);
+        if (revokedEngine) {
+          void updateSuggestStorage((latest) => withoutSuggestAllowed(latest, revokedEngine));
+        }
+      }
+      chrome.permissions.remove({ origins: [originPattern] }).catch(() => false).then(async (removed) => {
+        if (site.role === 'webdav' && removed) await webDavAccessMissing(originPattern);
         renderPermissionsCenter();
         if (settingsDialog.open) showPlus();
       });
@@ -5411,14 +6096,15 @@ async function renderPermissionsCenter() {
 }
 $('#perm-brief-keep').addEventListener('click', (e) => {
   const on = e.currentTarget.getAttribute('aria-checked') === 'true';
-  if (on) chrome.permissions.remove(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => { mendWebDav(); renderPermissionsCenter(); });
+  if (on) chrome.permissions.remove(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => { mendAccess(); renderPermissionsCenter(); });
   else chrome.permissions.request(BRIEF_KEEP_PERMISSIONS).catch(() => false).then(() => renderPermissionsCenter());
 });
 // A grant given or taken back anywhere (this page, another new tab, the popup, the browser's own page): this page follows
 // without a reload. The desk, its capsule and the starter button follow through workspace.js's own listener.
 for (const event of ['onAdded', 'onRemoved']) {
   chrome.permissions?.[event]?.addListener(() => {
-    if (settingsDialog.open) renderPermissionsCenter();
+    if (event === 'onAdded') { mendAccess(); drawWeather(); } // what was waited for may be back
+    if (settingsDialog.open) { renderPermissionsCenter(); showWeatherAsk(); }
     if (drawer.open) showDrawer();
   });
 }
@@ -5445,6 +6131,7 @@ $('#sync-on').addEventListener('change', async (e) => {
 });
 // Keep this computer's dials and add what the other computers or browsers have; the save that follows sends the result.
 async function rejoin() {
+  await clearSiteSeen();
   await chrome.storage.local.remove(['syncSeen', 'syncShort']);
   await syncNow(state);
   await syncSite(state, true).catch(() => {});
@@ -5537,6 +6224,74 @@ for (const [id, everywhere] of [['#code-stop', false], ['#code-stop-all', true]]
     return t('syncStopped');
   }));
 }
+
+// View-only phone link (phone.js, qr.js): independent of browser/code sync.
+let phoneQrSecret = '';
+let phoneBusy = false;
+async function showPhoneView(keepStatus = false) {
+  const view = await getPhoneView();
+  const on = isPhoneOn(view);
+  $('#phone-on').setAttribute('aria-checked', String(on));
+  $('#phone-body').hidden = !on;
+  const meta = $('#phone-meta');
+  if (meta) {
+    if (on && view.error) {
+      meta.textContent = view.at ? `${t('phoneLastSyncFailed')} ${t('phoneLastUpdated', when(view.at))}` : t('phoneLastSyncFailed');
+      meta.hidden = false;
+    } else if (on && view.at) {
+      meta.textContent = t('phoneLastUpdated', when(view.at));
+      meta.hidden = false;
+    } else {
+      meta.textContent = '';
+      meta.hidden = true;
+    }
+  }
+  if (on && view.secret !== phoneQrSecret) {
+    phoneQrSecret = view.secret;
+    $('#phone-qr').src = qrDataUrl(phoneLink(view.secret));
+  } else if (!on && phoneQrSecret) {
+    phoneQrSecret = '';
+    $('#phone-qr').removeAttribute('src');
+  }
+  if (!keepStatus && !phoneBusy) $('#phone-status').textContent = !on && hasPendingDeletes(view) ? t('phoneOffPending') : '';
+}
+async function phoneRun(button, work, firefoxAsks = false) {
+  const allowed = firefoxAsks && askFirefox ? chrome.permissions.request(PHONE_DATA) : true; // first: within the click
+  phoneBusy = true;
+  button.disabled = true;
+  $('#phone-status').textContent = '';
+  try {
+    if (await allowed) $('#phone-status').textContent = await work() || '';
+  } catch (err) {
+    $('#phone-status').textContent = err.message || t('phoneFailed');
+  } finally {
+    phoneBusy = false;
+    button.disabled = false;
+    await showPhoneView(true);
+  }
+}
+$('#phone-on').addEventListener('click', (e) => {
+  const turningOn = e.currentTarget.getAttribute('aria-checked') !== 'true';
+  phoneRun(e.currentTarget, async () => {
+    if (turningOn) {
+      await enablePhoneView(state);
+      requestAnimationFrame(() => $('#phone-section')?.scrollIntoView({ block: 'end' }));
+      return '';
+    }
+    const { deleted } = await disablePhoneView();
+    return deleted ? t('phoneOff') : t('phoneOffPending');
+  }, turningOn);
+});
+$('#phone-copy').addEventListener('click', (e) => phoneRun(e.currentTarget, async () => {
+  const view = await getPhoneView();
+  if (!isPhoneOn(view)) return '';
+  await navigator.clipboard.writeText(phoneLink(view.secret));
+  return t('phoneLinkCopied');
+}));
+$('#phone-rotate').addEventListener('click', (e) => phoneRun(e.currentTarget, async () => {
+  const { oldDeleted } = await rotatePhoneView(state);
+  return oldDeleted ? t('phoneRotated') : t('phoneRotatedPending');
+}, true));
 // The join page on nexuscortex.dev handed over a link with a sync code (background.js). Anyone can send such a link,
 // and using their code would give them this browser's dials and let them change them: so the link only fills the code
 // in, in Settings, next to what it means, and nothing is sent until the user presses "Use this code" there. A browser
@@ -5898,6 +6653,7 @@ $('#webdav-now').addEventListener('click', (e) => {
   const granted = originPattern ? chrome.permissions.request({ origins: [originPattern] }) : true;
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
+    if (originPattern) await webDavAccessBack();
     await backUpToWebDav();
     backupStatus(t('webdavBackedUp'));
     if ($('#webdav-history').open) showWebDavCopies();
@@ -5981,31 +6737,72 @@ function syncWebDavQuietly(force = false) {
   return webdavSyncChain;
 }
 
-// Giving the host access back (HOSTS, after a batch capture or an icon fetch) also takes away the origin the user
-// allowed for their WebDAV server: removing <all_urls> removes every origin it covers (measured in Brave 158,
-// 2026-12-03). The browser gives an origin it once granted back without asking, but only inside a click or key
-// press — so when WebDAV is connected and its origin is gone, the next one on this page asks for it again.
-let mending = false;
+// Giving the host access back (HOSTS, after a batch capture or an icon fetch) also takes away single-site origins the
+// user allowed (their WebDAV server, or a search engine's suggestions): removing <all_urls> removes every origin it
+// covers (measured in Brave 158, 2026-12-03). Each is asked back at a gesture where it can't be in the way of another
+// prompt (suggest.js): WebDAV's on the page itself or a tile, a suggestion's in the search box. What is asked is decided
+// at that gesture, from what holds then: another tab may have turned it off or had the answer. A refusal is kept
+// (`webdavRefused`, `suggest.refused`), so no page asks again by itself.
+const suggestMend = gestureWait();
+const webdavMend = gestureWait();
+async function mendSuggest() {
+  const current = suggestMend.begin();
+  const id = activeSearchEngine().id;
+  const wanted = () => shouldMendSuggest({ state: suggestState, activeId: activeSearchEngine().id, pendingId: id });
+  if (!wanted()) return;
+  const originPattern = suggestOrigin(id);
+  const access = { origins: [originPattern], ...(askFirefox && SUGGEST_DATA) };
+  if (await chrome.permissions.contains(access).catch(() => true) || !current()) return;
+  suggestMend.on($('#search-box'), (e) => {
+    if (!wanted()) { queueMicrotask(() => mendSuggest().catch(() => {})); return true; } // another engine by now: decide anew
+    if (!shouldHandleSuggestGesture(e)) return false;
+    chrome.permissions.request(access).then(async (ok) => { // first: inside the gesture
+      if (ok) {
+        const latest = normalizeSuggestState((await chrome.storage.local.get('suggest')).suggest);
+        if (!latest.on || !isSuggestAllowed(latest, id)) await releaseUnusedSuggestOrigins(); // turned off while the browser asked
+        else if (effectiveQuery().trim()) scheduleSuggest(true);
+      } else {
+        await updateSuggestStorage((latest) => withSuggestRefused(latest, id));
+        hideSuggestResults();
+      }
+      if (settingsDialog.open) renderPermissionsCenter();
+    }).catch(() => {});
+    return true;
+  });
+}
 async function mendWebDav() {
-  if (mending) return;
-  const webdav = await getWebDav();
-  if (!webdav?.originPattern || await chrome.permissions.contains({ origins: [webdav.originPattern] }).catch(() => true)) return;
-  mending = true;
-  const ask = () => {
-    removeEventListener('pointerdown', ask, true);
-    removeEventListener('keydown', ask, true);
-    mending = false;
-    chrome.permissions.request({ origins: [webdav.originPattern] }) // first: inside the gesture
-      .then(async (ok) => { if (ok) { await webDavAccessBack(); syncWebDavQuietly(true); if (settingsDialog.open) showPlus(); } }, () => {});
-  };
-  addEventListener('pointerdown', ask, true);
-  addEventListener('keydown', ask, true);
+  const current = webdavMend.begin();
+  const [webdav, { webdavRefused }] = await Promise.all([getWebDav(), chrome.storage.local.get('webdavRefused')]);
+  const originPattern = webdav?.originPattern;
+  if (!originPattern) return;
+  const [has, allUrlsHeld, briefKeepHeld] = await Promise.all([
+    chrome.permissions.contains({ origins: [originPattern] }).catch(() => true),
+    chrome.permissions.contains({ origins: HOSTS }).catch(() => false),
+    chrome.permissions.contains(BRIEF_KEEP_PERMISSIONS).catch(() => false),
+  ]);
+  if (!current()) return;
+  if (webDavOriginRestored({ has, refused: webdavRefused, originPattern, allUrlsHeld, briefKeepHeld })) await webDavAccessBack(); // allowed again on the browser's own page
+  if (has || webdavRefused === originPattern) return;
+  webdavMend.on(window, (e) => { // a change of `webdav` or `webdavRefused` anywhere ends this wait (storage.onChanged)
+    if (!shouldHandleWebDavGesture(e)) return false;
+    chrome.permissions.request({ origins: [originPattern] }).then(async (ok) => { // first: inside the gesture
+      if (ok) { await webDavAccessBack(); syncWebDavQuietly(true); }
+      else await webDavAccessMissing(originPattern);
+      if (settingsDialog.open) { showPlus(); renderPermissionsCenter(); }
+    }).catch(() => {});
+    return true;
+  });
+}
+function mendAccess() {
+  mendSuggest().catch(() => {});
+  mendWebDav().catch(() => {});
 }
 $('#webdav-sync-now').addEventListener('click', (e) => {
   const originPattern = webdavState?.error === t('webdavPermissionMissing') ? webdavState.originPattern : '';
   const granted = originPattern ? chrome.permissions.request({ origins: [originPattern] }) : true; // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
+    if (originPattern) await webDavAccessBack();
     backupStatus('');
     const result = await syncWebDavQuietly(true);
     if (result?.skipped) { await showPlus(); return; } // the status above now names the missing permission or mode
@@ -6319,10 +7116,12 @@ $('#search-on').addEventListener('change', (e) => {
   state.settings.searchBox = e.target.checked;
   $('#search').value = query = '';
   hideSearchExtra();
+  hideSuggest();
   saveAndRender();
 });
 $('#wheel-groups-on').addEventListener('change', (e) => { state.settings.wheelGroups = e.target.checked; saveAndRender(); });
 $('#newtab-on').addEventListener('change', (e) => { state.settings.openNewTab = e.target.checked; saveAndRender(); });
+$('#google-apps-on').addEventListener('change', (e) => { state.settings.googleApps = e.target.checked; saveAndRender(); });
 $('#clock-on').addEventListener('change', (e) => {
   state.settings.clock = e.target.checked;
   $('#clock-format-field').hidden = !e.target.checked;
@@ -6340,17 +7139,38 @@ function showWeatherSettings() {
   $('#weather-set').hidden = !state.settings.weatherOn;
   $('#place-now').textContent = at ? t('placeNow', [at.name, at.where].filter(Boolean).join(', ')) : t('placeNone');
   $('#temp-unit').value = state.settings.tempUnit || '';
+  showWeatherAsk();
+}
+// Turned on on another computer, it is on here too, but this Firefox may not have been asked, or it was turned off here
+// before: without its consent no forecast comes, so the question is put here.
+async function showWeatherAsk() {
+  const allowed = await weatherAllowed();
+  $('#weather-ask').hidden = allowed;
+  $('#weather-hint').hidden = !allowed;
+}
+$('#weather-allow').addEventListener('click', async () => {
+  if (!(await chrome.permissions.request(WEATHER_DATA).catch(() => false))) return; // first: within the click
+  await showWeatherAsk();
+  drawWeather(); // asks for the forecast, unless onAdded above has
+  if (!state.settings.weatherAt) $('#place').focus();
+});
+function turnOffWeather() {
+  state.settings.weatherOn = false;
+  showWeatherSettings();
+  saveAndRender(redraw);
+  if (askFirefox) chrome.permissions.remove(WEATHER_DATA).catch(() => {}); // nothing else sends the place
 }
 $('#weather-on').addEventListener('change', async (e) => {
-  const allowed = e.target.checked && askFirefox ? chrome.permissions.request(WEATHER_DATA) : true; // first: within the click
+  if (!e.target.checked) return turnOffWeather();
+  const allowed = askFirefox ? chrome.permissions.request(WEATHER_DATA) : true; // first: within the click
   if (!(await allowed)) {
     e.target.checked = false;
     return;
   }
-  state.settings.weatherOn = e.target.checked;
+  state.settings.weatherOn = true;
   showWeatherSettings();
   saveAndRender(redraw); // render asks for the forecast (drawWeather)
-  if (e.target.checked && !state.settings.weatherAt) $('#place').focus();
+  if (!state.settings.weatherAt) $('#place').focus();
 });
 $('#temp-unit').addEventListener('change', (e) => {
   if (e.target.value) state.settings.tempUnit = e.target.value; else delete state.settings.tempUnit;
@@ -6392,6 +7212,29 @@ $('#place').addEventListener('keydown', (e) => {
   e.preventDefault(); // not the settings form's own Enter
   lookUpPlace();
 });
+function applyBackground(bg) {
+  if (isRemotePhoto(bg) && bg === photoBg && photoFailed) {
+    photoBg = '';
+    photoFailed = false;
+  }
+  state.settings.background = bg;
+  saveAndRender();
+  if (bg === 'daily') freshPhoto();
+}
+const photoSwatches = $('#bg-photo-swatches');
+if (photoSwatches) {
+  photoSwatches.replaceChildren(...SETTINGS_PHOTOS.map((photo) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch';
+    btn.dataset.bg = `photos/${photo.id}.webp`;
+    btn.dataset.tone = photo.tone;
+    const label = t(photoMessageKey(photo.id));
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    return btn;
+  }));
+}
 for (const sw of document.querySelectorAll('.swatch[data-bg]')) {
   const bg = sw.dataset.bg;
   const kind = backgroundKind(bg);
@@ -6401,16 +7244,16 @@ for (const sw of document.querySelectorAll('.swatch[data-bg]')) {
     sw.style.backgroundColor = mesh.color;
     sw.style.backgroundImage = mesh.image;
   } else if (bg !== 'daily') sw.style.backgroundImage = kind === 'photo' ? `url("${photoThumbOf(bg)}")` : bg; // a photo's small copy
-  sw.addEventListener('click', () => {
-    state.settings.background = sw.dataset.bg;
-    saveAndRender();
-    if (bg === 'daily') freshPhoto();
-  });
+  sw.addEventListener('click', () => applyBackground(sw.dataset.bg));
 }
-$('#bg-video-file').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
+async function uploadBackgroundImage(file) {
+  // No larger than the screen can show, and kept as the file it is when it fits: compressing it again only costs sharpness.
+  const url = await readAsDataUrl(file, Math.max(2560, Math.max(screen.width, screen.height) * devicePixelRatio), 3e6);
+  state.settings.background = url;
+  saveAndRender(redraw);
+  return url;
+}
+async function uploadBackgroundVideo(file) {
   showProgress('video', -1); // until it shows (drawMoving)
   try {
     videoPoster = await keepUpload(file);
@@ -6419,6 +7262,16 @@ $('#bg-video-file').addEventListener('change', async (e) => {
     saveAndRender(redraw);
   } catch (err) {
     showProgress('', null);
+    throw err;
+  }
+}
+$('#bg-video-file').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    await uploadBackgroundVideo(file);
+  } catch (err) {
     showError(t(err.message === 'size' ? 'videoTooBig' : 'videoUnreadable'));
   }
 });
@@ -6427,13 +7280,44 @@ $('#bg-file').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    // No larger than the screen can show, and kept as the file it is when it fits: compressing it again only costs sharpness.
-    state.settings.background = await readAsDataUrl(file, Math.max(2560, Math.max(screen.width, screen.height) * devicePixelRatio), 3e6);
-    saveAndRender(redraw);
+    await uploadBackgroundImage(file);
   } catch {
     showError(t('imageUnreadable'));
   }
 });
+galleryApi = initGallery($('#gallery-dialog'), {
+  t,
+  getCurrent: () => state.settings.background || '',
+  getShown: () => {
+    const g = activeGroup();
+    const groupBg = g ? state.settings.groupLooks?.[g.id]?.background : '';
+    const activeGroupBg = previewGroupLook && g?.id === previewGroupLook.groupId ? previewGroupLook.background : groupBg;
+    const wsBg = activeWorkspaceObj()?.background;
+    const source = activeGroupBg ? 'group' : wsBg ? 'space' : '';
+    return { background: shownBackground(look().background), source };
+  },
+  getVideoPoster: () => videoPoster,
+  getPhotoState: () => ({ bg: photoBg, loaded: Boolean(photoUrl), failed: photoFailed, loading: Boolean(photoBg && !photoUrl && !photoFailed) }),
+  getMovingState: () => ({ bg: movingBg, failed: movingFailed, loading: Boolean(progressBg) }),
+  apply: applyBackground,
+  uploadImage: uploadBackgroundImage,
+  uploadVideo: uploadBackgroundVideo,
+  getVideoBlob: () => keptVideo('video'),
+  restoreVideo: async (blob, poster) => {
+    await restoreVideo(blob, poster);
+    videoPoster = poster;
+    movingBg = '';
+  },
+  onOpen: () => settingsDialog.classList.add('gallery-aside'),
+  onClose: (triggerEl) => {
+    settingsDialog.classList.remove('gallery-aside');
+    triggerEl?.focus?.();
+  },
+  onError: (err, kind) => {
+    showError(t(kind === 'upload-video' ? (err.message === 'size' ? 'videoTooBig' : 'videoUnreadable') : 'imageUnreadable'));
+  },
+});
+$('#gallery-open').addEventListener('click', (e) => { galleryApi.open(e.currentTarget); });
 
 
 // ---------- browser bookmark import ----------
@@ -6671,7 +7555,21 @@ function applyScheduledSpace() {
   saveAndRender(redraw);
 }
 const backgroundChoices = (select) => {
-  const choices = [...document.querySelectorAll('.swatch[data-bg]')].map((sw) => [sw.dataset.bg, sw.getAttribute('data-i18n-title')]).filter(([v, k]) => v && k);
+  const choices = [];
+  const nonPhotos = [...document.querySelectorAll('.swatch[data-bg]')]
+    .map((sw) => [sw.dataset.bg, sw.getAttribute('data-i18n-title')])
+    .filter(([v, k]) => v && k && !v.startsWith('photos/'));
+  let photosAdded = false;
+  const addPhotos = () => {
+    if (photosAdded) return;
+    photosAdded = true;
+    for (const p of PHOTOS) choices.push([`photos/${p.id}.webp`, photoMessageKey(p.id)]);
+  };
+  for (const [v, k] of nonPhotos) {
+    if (v.startsWith('live/')) addPhotos();
+    choices.push([v, k]);
+  }
+  addPhotos();
   select.replaceChildren(new Option(t('groupLookInherit'), ''), ...choices.map(([v, k]) => new Option(t(k), v)));
 };
 async function proUnlocked(message) {
@@ -6987,7 +7885,7 @@ async function startCleanupLinks(granted) {
     stop.hidden = true;
     await chrome.permissions.remove({ origins: HOSTS }).catch(() => {});
     await releaseHosts();
-    mendWebDav();
+    mendAccess();
   }
 }
 $('#cleanup-links-go').addEventListener('click', () => {
@@ -7183,7 +8081,7 @@ async function startThumbs(group, granted) {
   const dials = group ? dialsOf(group) : ownGroups(state.groups).flatMap(dialsOf);
   if (!missingThumbs(dials).length) {
     await chrome.permissions.remove({ origins: HOSTS }).catch(() => {}); // nothing captured, so nothing may stay granted
-    mendWebDav();
+    mendAccess();
     thumbsStatus(t('thumbsNone'));
     return;
   }
@@ -7228,7 +8126,7 @@ async function startThumbs(group, granted) {
     thumbsStatus(t('thumbsFailed', err.message));
   } finally {
     await releaseHosts();
-    mendWebDav(); // captureBatch gave HOSTS back inside itself; that may have taken WebDAV's origin
+    mendAccess(); // captureBatch gave HOSTS back inside itself; that may have taken WebDAV's origin
     thumbsAbort = null;
     button.disabled = false;
     $('#thumbs-cancel').hidden = true;
@@ -7318,7 +8216,7 @@ async function startSharp(dials, granted, say) {
   const targets = await sharpTargets(dials);
   if (!targets.length) {
     await chrome.permissions.remove({ origins: HOSTS }).catch(() => {}); // nothing to fetch, so nothing may stay granted
-    mendWebDav();
+    mendAccess();
     say(t('sharpIconsNone'));
     return;
   }
@@ -7375,7 +8273,7 @@ async function startSharp(dials, granted, say) {
     bar.hidden = true;
     await releaseHosts();
     await chrome.permissions.remove({ origins: HOSTS }).catch(() => {});
-    mendWebDav();
+    mendAccess();
   }
 }
 // Every dial the user can change is a candidate; the access is asked for first, inside the click.
@@ -7392,7 +8290,7 @@ async function showSharpTip({ minWorth = 4, dials = null, browserOnly = false } 
   if (sharpTipDone || sharpIcons) return false;
   if (browserOnly && !browserIcons) return false;
   if (document.body.dataset.dialStyle !== 'icon' || document.body.classList.contains('zen')) return false;
-  if ($('#keep-tip')?.matches(':popover-open') || document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
+  if ($('#keep-tip')?.matches(':popover-open') || firstDay.isVisible() || document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
   if (sharpAbort || thumbsAbort || thumbsBusy) return false;
   const group = activeGroup();
   if (!group || locked(group)) return false;
@@ -7615,6 +8513,7 @@ async function takeStored() {
   if (next.rev === state.rev) return false;
   if (dragging()) next.activeGroup = state.activeGroup; // the drop goes by the group on the screen
   state = next;
+  hasUnsentLook(state).then((need) => need && shareLook(false), () => {});
   return true;
 }
 // Keep open tabs in sync when another tab (or the toolbar button) changes the data.
@@ -7649,6 +8548,24 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'local' && changes.keepConfirmState?.newValue === 'done' && $('#keep-tip')?.matches(':popover-open')) {
     $('#keep-tip').hidePopover();
   }
+  if (area === 'local' && 'phoneView' in changes && settingsDialog.open) showPhoneView(true);
+  if (area === 'local' && 'suggest' in changes) {
+    const prev = normalizeSuggestState(changes.suggest.oldValue);
+    const next = normalizeSuggestState(changes.suggest.newValue);
+    const unchangedOrCountOnly = prev.on === next.on && prev.asked === next.asked
+      && prev.allowed.join('\0') === next.allowed.join('\0')
+      && prev.refused.join('\0') === next.refused.join('\0');
+    suggestState = next;
+    if (!unchangedOrCountOnly) {
+      mendSuggest().catch(() => {});
+      suggestCache.clear();
+      if (!suggestState.on) hideSuggest();
+      else if (effectiveQuery().trim()) scheduleSuggest(true);
+      if (settingsDialog.open) renderPermissionsCenter();
+      if (engineMenu.matches(':popover-open')) drawEngineMenu();
+    }
+  }
+  if (area === 'local' && ('webdav' in changes || 'webdavRefused' in changes)) mendWebDav().catch(() => {});
   if (area === 'local' && 'hostsHeld' in changes) heldAt = changes.hostsHeld.newValue || 0;
   if (area === 'local' && (changes.paid || changes.entitlement || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup or entitlement refresh ran
   if (area !== 'local' || !changes.tabdial) return;
@@ -7675,6 +8592,9 @@ function queueMomentRating() {
 }
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('close', () => {
+    if (tipChainDone && !firstDay.isDone() && countDials(state) > 0 && !document.querySelector('dialog[open]')) {
+      queueMicrotask(() => firstDay.tryShow());
+    }
     if (!ratePending || document.querySelector('dialog[open]')) return;
     ratePending = false;
     askForRating();
@@ -7695,7 +8615,7 @@ const activeDayReady = (async () => {
   if (recorded.changed) await chrome.storage.local.set({ activeDays: recorded.activeDays });
 })();
 function ratingBlocked(mode) {
-  if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') || $('#rate').matches(':popover-open')) return true;
+  if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') || $('#rate').matches(':popover-open') || firstDay.isVisible()) return true;
   if ($('#keep-tip').matches(':popover-open') || $('#jump-tip').matches(':popover-open') || $('#sharp-tip').matches(':popover-open') || $('#whats-new-tip').matches(':popover-open')) return true;
   if (mode !== 'passive') return false;
   return Boolean(document.querySelector('.menu:popover-open') || document.activeElement?.matches?.('input, textarea, [contenteditable]'));
@@ -7959,7 +8879,7 @@ $('#whats-new-organize').addEventListener('click', () => {
 // (never closed, it would keep the rating prompt away for good).
 async function showJumpTip() {
   const { jumpHintDone, jumpHintShownCount } = await chrome.storage.local.get(['jumpHintDone', 'jumpHintShownCount']);
-  if (jumpHintDone || !countDials(state) || $('#keep-tip')?.matches(':popover-open')) return false;
+  if (jumpHintDone || !countDials(state) || $('#keep-tip')?.matches(':popover-open') || firstDay.isVisible()) return false;
   if (shouldRetireJumpTip(jumpHintShownCount)) {
     await chrome.storage.local.set({ jumpHintDone: true });
     return false;
@@ -7994,6 +8914,78 @@ function openByokSettings() {
   $('#byok-card')?.scrollIntoView({ block: 'center' });
   requestAnimationFrame(() => $('#byok-key')?.focus());
 }
+let tipChainDone = false;
+const appsPanel = initAppsPanel({
+  button: $('#open-apps'),
+  panel: $('#apps-panel'),
+  moreBtn: headerMoreBtn,
+  getState: () => state,
+  getTargetGroup: () => pickTargetGroup(state, activeGroup()?.id, locked),
+  getExistingUrls: (group) => dialsOf(group).map((d) => d.url),
+  openNewTab: () => state.settings.openNewTab === true,
+  onAddApps: (target, apps) => {
+    let createdGroup = null;
+    if (!target) {
+      createdGroup = { id: uid(), name: t('defaultGroup'), dials: [] };
+      state.groups.push(createdGroup);
+      target = createdGroup;
+    }
+    const viewingOther = target.id !== activeGroup()?.id;
+    const added = apps.map((app) => addDial(state, target.id, { url: app.url, title: app.title, image: '' }));
+    saveAndRender();
+    const countText = plural(added.length, 'nSites');
+    const msg = viewingOther ? t('addedSitesTo', countText, target.name) : t('addedSites', countText);
+    offerUndo(msg, { importedIds: added.map((d) => d.id), ...(createdGroup && { createdGroups: [createdGroup.id] }) });
+  },
+  onHideButton: () => {
+    state.settings.googleApps = false;
+    saveAndRender();
+  },
+  onAfterHideFocus: () => (innerWidth <= NARROW_BAR ? headerMoreBtn : $('#open-todo'))?.focus(),
+  t,
+  plural,
+  uiLanguage,
+  rtl,
+  isNarrow: () => innerWidth <= NARROW_BAR,
+  icon,
+});
+const firstDay = initFirstDay({
+  bar: $('#first-day'),
+  placeBox: $('#first-day-place'),
+  getState: () => state,
+  getDialsCount: () => countDials(state),
+  isBlocked: () => Boolean(!tipChainDone || document.body.dataset.homeView === 'workspace' || document.querySelector('dialog[open], .tip:popover-open, #live-tabs-bar:not([hidden])')),
+  isGoogleAppsShown: () => showGoogleApps(state.settings.googleApps, uiLanguage()),
+  isGoogleAppsVisibleNow: () => showGoogleApps(state.settings.googleApps, uiLanguage()),
+  onToggleWeatherOff: turnOffWeather,
+  onChoosePlace: (place) => {
+    state.settings.weatherAt = place;
+    state.settings.weatherOn = true;
+    saveAndRender(redraw);
+  },
+  findPlaces,
+  askWeatherPermission: () => (askFirefox ? chrome.permissions.request(WEATHER_DATA) : true),
+  onOpenBookmarksHistory: async () => {
+    const asked = chrome.permissions.request({ permissions: ['bookmarks', 'history'] }).catch(() => false); // first: within the click
+    if (!(await asked)) return false;
+    renderPermissionsCenter();
+    drawer.showModal();
+    showDrawer();
+    return true;
+  },
+  hasBookmarksAndHistory: () => chrome.permissions.contains({ permissions: ['bookmarks', 'history'] }).catch(() => false),
+  onToggleTodo: () => $('#open-todo').click(),
+  onOpenNotes: () => $('#open-notes').click(),
+  isNotesOpen: () => Boolean(notesDialog.open),
+  onToggleGoogleApps: () => {
+    state.settings.googleApps = !showGoogleApps(state.settings.googleApps, uiLanguage());
+    saveAndRender();
+  },
+  onVisibilityChange: () => {},
+  t,
+  uiLanguage,
+  icon,
+});
 const workspaceApi = initWorkspace({
   getState: () => state,
   saveAndRender,
@@ -8010,6 +9002,59 @@ const workspaceApi = initWorkspace({
   onRatingMoment: () => queueMomentRating(),
   onStacksChanged: () => shareLook(),
 });
+function setAddMode(mode, isNew = true) {
+  const widgetMode = isNew && mode === 'widget';
+  dialDialog.classList.toggle('add-widget-mode', widgetMode);
+  dialForm.hidden = widgetMode;
+  $('#widget-picker-panel').hidden = !widgetMode;
+  for (const btn of $('#add-mode-switch').querySelectorAll('button[data-add-mode]')) {
+    btn.setAttribute('aria-selected', String(btn.dataset.addMode === (widgetMode ? 'widget' : 'site')));
+  }
+  if (widgetMode) widgetsApi.renderPicker();
+}
+for (const btn of $('#add-mode-switch').querySelectorAll('button[data-add-mode]')) {
+  btn.addEventListener('click', () => setAddMode(btn.dataset.addMode, true));
+}
+$('#add-mode-switch').addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const btns = [...$('#add-mode-switch').querySelectorAll('button[data-add-mode]')];
+  const idx = btns.indexOf(document.activeElement);
+  if (idx < 0) return;
+  e.preventDefault();
+  const next = btns[(idx + (e.key === 'ArrowRight' ? 1 : -1) * (rtl() ? -1 : 1) + btns.length) % btns.length];
+  next.focus();
+  setAddMode(next.dataset.addMode, true);
+});
+const widgetsApi = initWidgets({
+  getState: () => state,
+  saveAndRender,
+  offerUndo,
+  showError,
+  uid,
+  effectiveQuery,
+  rtl,
+  closeDialDialog: () => dialDialog.close(),
+  openWeatherFromWidget: async () => {
+    const allowed = askFirefox ? chrome.permissions.request(WEATHER_DATA) : true; // first: within the click
+    if (!(await allowed)) return;
+    state.settings.weatherOn = true;
+    showWeatherSettings();
+    dialDialog.close();
+    saveAndRender(redraw);
+    if (!state.settings.weatherAt) {
+      if (!settingsDialog.open) $('#open-settings').click();
+      showTab('look');
+      requestAnimationFrame(() => $('#place')?.focus());
+    }
+  },
+  openTodosFromWidget: () => {
+    state.settings.todoOn = true;
+    dialDialog.close();
+    saveAndRender();
+    requestAnimationFrame(() => $('#todo-new')?.focus());
+  },
+});
+await widgetsApi.preload().catch(() => {});
 render();
 tick();
 if (!photoAsked) freshPhoto(); // the kept photo of the day for its swatch (render asks when it is the background)
@@ -8020,17 +9065,25 @@ chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
   heldAt = got.hostsHeld || 0;
   sharpOn = got.sharpIcons === true;
   if (heldAt && !hostsFresh()) {
-    chrome.permissions.remove({ origins: HOSTS }).catch(() => {}).then(() => mendWebDav()); // the give-back may have taken WebDAV's origin
+    chrome.permissions.remove({ origins: HOSTS }).catch(() => {}).then(() => mendAccess()); // the give-back may have taken WebDAV's origin
     chrome.storage.local.remove('hostsHeld');
   } else {
-    mendWebDav(); // once at startup anyway: a tab closed in the middle, or a click that never came
+    mendAccess(); // once at startup anyway: a tab closed in the middle, or a click that never came
   }
 });
-initKeepTip().then((shown) => shown || showWhatsNewTip()).then((shown) => shown || showJumpTip()).then((shown) => shown || showSharpTip()).then((shown) => shown || startRatingTracks());
+initKeepTip()
+  .then((shown) => shown || showWhatsNewTip())
+  .then((shown) => { tipChainDone = true; return shown || firstDay.tryShow(); })
+  .then((shown) => shown || showJumpTip())
+  .then((shown) => shown || showSharpTip())
+  .then((shown) => shown || startRatingTracks())
+  .finally(() => { tipChainDone = true; });
 recheckPaid();
 const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(redraw), () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.
 syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(() => teamsReady).then(keepIcons);
+if (typeof requestIdleCallback === 'function') requestIdleCallback(() => runPhoneSync(), { timeout: 4000 });
+else setTimeout(() => runPhoneSync(), 1500);
 syncWebDavQuietly(); // throttled inside syncWebDav; never awaited here, so the first paint never waits for WebDAV
 shareLook(false); // the startup look share is only the ponytail for an earlier change, not a forced WebDAV sync
 // The join page on nexuscortex.dev hands an invite link, or a link with a sync code, over through the service worker

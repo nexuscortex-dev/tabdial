@@ -228,6 +228,93 @@
   "bgStars": {
     "message": "Фото звёздного неба"
   },
+  "bgGlacier": {
+    "message": "Фото ледникового озера"
+  },
+  "bgAutumnlake": {
+    "message": "Фото осеннего озера"
+  },
+  "bgSakura": {
+    "message": "Фото горы Фудзи и сакуры"
+  },
+  "bgDawnpeaks": {
+    "message": "Фото вершин на рассвете"
+  },
+  "bgSnowrange": {
+    "message": "Фото снежных гор и дороги"
+  },
+  "bgCanoe": {
+    "message": "Фото красного каноэ у озера"
+  },
+  "bgRidge": {
+    "message": "Фото гор и озёр"
+  },
+  "bgTurquoise": {
+    "message": "Фото бирюзовой бухты"
+  },
+  "bgShore": {
+    "message": "Фото песчаного пляжа"
+  },
+  "bgCove": {
+    "message": "Фото скальной арки на побережье"
+  },
+  "bgCalmsea": {
+    "message": "Фото спокойного моря"
+  },
+  "bgDusksea": {
+    "message": "Фото моря в сумерках"
+  },
+  "bgCloudsea": {
+    "message": "Фото моря облаков"
+  },
+  "bgPinksky": {
+    "message": "Фото розового неба"
+  },
+  "bgStreaks": {
+    "message": "Фото заката с полосатыми облаками"
+  },
+  "bgFujiclouds": {
+    "message": "Фото розовых облаков"
+  },
+  "bgOverclouds": {
+    "message": "Фото сумерек над облаками"
+  },
+  "bgMistforest": {
+    "message": "Фото зелёного леса в тумане"
+  },
+  "bgSnowforest": {
+    "message": "Фото заснеженного леса"
+  },
+  "bgAutumnaerial": {
+    "message": "Фото осеннего леса сверху"
+  },
+  "bgPinkdunes": {
+    "message": "Фото розовых дюн"
+  },
+  "bgStarrydesert": {
+    "message": "Фото звёздной пустыни"
+  },
+  "bgHills": {
+    "message": "Фото зелёных холмов"
+  },
+  "bgTeahills": {
+    "message": "Фото чайных холмов"
+  },
+  "bgLavender": {
+    "message": "Фото лаванды"
+  },
+  "bgTulips": {
+    "message": "Фото тюльпанов"
+  },
+  "bgSkyline": {
+    "message": "Фото городского силуэта"
+  },
+  "bgBluehour": {
+    "message": "Фото города в сумерках"
+  },
+  "bgHazecity": {
+    "message": "Фото города на закате"
+  },
   "bgSunset": {
     "message": "Фото заката в горах"
   },
@@ -267,6 +354,33 @@
   "searchEngineAdd": {
     "message": "Добавить поисковую систему"
   },
+  "searchSuggestions": {
+    "message": "Поисковые подсказки"
+  },
+  "searchSuggestToggle": {
+    "message": "Подсказки"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Показывать подсказки при вводе? Выберите поисковик"
+  },
+  "searchSuggestAskDesc": {
+    "message": "То, что вы вводите, отправляется ему. Браузер один раз попросит разрешение."
+  },
+  "searchSuggestAskNo": {
+    "message": "Не нужно"
+  },
+  "searchSuggestWith": {
+    "message": "Искать «$2» в $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Подсказки от $1 · значок слева позволяет сменить"
+  },
+  "searchSuggestOff": {
+    "message": "Отключить подсказки"
+  },
+  "searchSuggestYourSite": {
+    "message": "Ваш сайт · Enter откроет"
+  },
   "searchEngineUrl": {
     "message": "URL поиска (используйте %s для запроса)"
   },
@@ -284,6 +398,177 @@
   },
   "openInNewTab": {
     "message": "Открыть в новой вкладке"
+  },
+  "addDialogTitle": {
+    "message": "Добавить"
+  },
+  "addTabSite": {
+    "message": "Сайт"
+  },
+  "addTabWidget": {
+    "message": "Виджет"
+  },
+  "widgetCalendar": {
+    "message": "Календарь"
+  },
+  "widgetCalendarDesc": {
+    "message": "Дата и месяц по клику"
+  },
+  "widgetCountdown": {
+    "message": "Отсчёт дней"
+  },
+  "widgetCountdownDesc": {
+    "message": "Дни рождения, экзамены, сроки"
+  },
+  "widgetClock": {
+    "message": "Мировое время"
+  },
+  "widgetClockDesc": {
+    "message": "До 3 городов"
+  },
+  "widgetTimer": {
+    "message": "Таймер"
+  },
+  "widgetTimerDesc": {
+    "message": "25 мин фокуса или своё время"
+  },
+  "widgetAlreadyHave": {
+    "message": "Погода и задачи уже есть:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Погода"
+  },
+  "widgetTodoBtn": {
+    "message": "Задачи"
+  },
+  "widgetLimit": {
+    "message": "Не более $1 виджетов"
+  },
+  "widgetsHeading": {
+    "message": "Виджеты главной"
+  },
+  "widgetOpenMonth": {
+    "message": "Весь месяц"
+  },
+  "widgetPrevMonth": {
+    "message": "Предыдущий месяц"
+  },
+  "widgetNextMonth": {
+    "message": "Следующий месяц"
+  },
+  "widgetToday": {
+    "message": "Сегодня"
+  },
+  "widgetYesterday": {
+    "message": "Вчера"
+  },
+  "widgetTomorrow": {
+    "message": "Завтра"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "То же время"
+  },
+  "widgetHoursShort": {
+    "message": "$1 ч"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 ч $2 мин"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 мин"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Остался $1 день"
+  },
+  "widgetDaysLeft_few": {
+    "message": "Осталось $1 дня"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Осталось $1 дней"
+  },
+  "widgetDaysSince_one": {
+    "message": "Прошёл $1 день"
+  },
+  "widgetDaysSince_few": {
+    "message": "Прошло $1 дня"
+  },
+  "widgetDaysSince_other": {
+    "message": "Прошло $1 дней"
+  },
+  "widgetInvalidDate": {
+    "message": "Неверная дата"
+  },
+  "widgetUnknownZone": {
+    "message": "Неизвестный часовой пояс"
+  },
+  "widgetTimerStart": {
+    "message": "Старт"
+  },
+  "widgetTimerPause": {
+    "message": "Пауза"
+  },
+  "widgetTimerResume": {
+    "message": "Продолжить"
+  },
+  "widgetTimerReset": {
+    "message": "Сброс"
+  },
+  "widgetTimerDone": {
+    "message": "Время вышло"
+  },
+  "widgetTimerMinutes": {
+    "message": "Минуты (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Настройки виджета"
+  },
+  "widgetEdit": {
+    "message": "Изменить…"
+  },
+  "widgetRemove": {
+    "message": "Убрать"
+  },
+  "widgetRemoved": {
+    "message": "Убран «$1»"
+  },
+  "widgetTitleLabel": {
+    "message": "Название"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "напр. Новый год, Дедлайн"
+  },
+  "widgetDateLabel": {
+    "message": "Дата"
+  },
+  "widgetCitySearch": {
+    "message": "Поиск города, страны или пояса"
+  },
+  "widgetCityLabel": {
+    "message": "Отображаемое имя"
+  },
+  "widgetCityEmpty": {
+    "message": "Города ещё не добавлены"
+  },
+  "widgetCityLimit": {
+    "message": "Не более $1 городов"
+  },
+  "widgetCityNoMatch": {
+    "message": "Города не найдены"
+  },
+  "enlargeDial": {
+    "message": "Увеличить"
+  },
+  "restoreSize": {
+    "message": "Обычный размер"
+  },
+  "wideDialLimit": {
+    "message": "Не более $1 увеличенных сайтов"
   },
   "openDialsInNewTab": {
     "message": "Открывать сайты в новой вкладке"
@@ -434,6 +719,69 @@
   },
   "syncStopAll": {
     "message": "Остановить везде и удалить"
+  },
+  "phoneTitle": {
+    "message": "Открыть мои сайты на телефоне"
+  },
+  "phoneHint": {
+    "message": "Наведите камеру телефона. Без приложения и аккаунта."
+  },
+  "phoneStored": {
+    "message": "При включении список ваших сайтов хранится на nexuscortex.dev в зашифрованном виде, поэтому мы не можем его прочитать. Его увидит любой, у кого есть код."
+  },
+  "phoneQrAlt": {
+    "message": "QR-код для открытия сайтов на телефоне"
+  },
+  "phoneRuleReadOnly": {
+    "message": "На телефоне только просмотр и открытие — ничего нельзя изменить"
+  },
+  "phoneRulePrivate": {
+    "message": "Заметки, дела и история браузера никогда не передаются"
+  },
+  "phoneRuleWarning": {
+    "message": "Любой с этим кодом увидит список сайтов — не передавайте его"
+  },
+  "phoneCopyLink": {
+    "message": "Копировать ссылку"
+  },
+  "phoneLinkCopied": {
+    "message": "Ссылка скопирована. Храните её в тайне."
+  },
+  "phoneRotate": {
+    "message": "Новый код (старый станет недействительным)"
+  },
+  "phoneRotated": {
+    "message": "Новый код готов. Старый больше не действует."
+  },
+  "phoneRotatedPending": {
+    "message": "Новый код готов, но старый пока не удалось удалить. Повторим попытку онлайн."
+  },
+  "phoneOffPending": {
+    "message": "Отключено, но старую ссылку пока не удалось удалить. Повторим попытку онлайн."
+  },
+  "phoneOff": {
+    "message": "Отключено и удалено."
+  },
+  "phoneUnavailable": {
+    "message": "Просмотр на телефоне пока недоступен."
+  },
+  "phoneOffline": {
+    "message": "Не удалось связаться с сервером. Повторите попытку."
+  },
+  "phoneTooLong": {
+    "message": "Список сайтов слишком велик для телефона."
+  },
+  "phoneRateLimited": {
+    "message": "Слишком много попыток. Подождите минуту."
+  },
+  "phoneFailed": {
+    "message": "Не удалось обновить. Повторите попытку."
+  },
+  "phoneLastUpdated": {
+    "message": "Последнее обновление: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Последнее обновление не удалось — повторим автоматически."
   },
   "confirmSyncStopAll": {
     "message": "Остановить синхронизацию между браузерами везде? Список на nexuscortex.dev будет удалён, а другие браузеры остановят синхронизацию, когда в них откроется новая вкладка. Каждый браузер сохранит свои сайты."
@@ -740,6 +1088,9 @@
   },
   "addedSites": {
     "message": "Добавлено: $1."
+  },
+  "addedSitesTo": {
+    "message": "Добавлено $1 в «$2»."
   },
   "mostVisitedAlreadyHere": {
     "message": "Ваши часто посещаемые сайты уже здесь."
@@ -1098,6 +1449,72 @@
   "todos": {
     "message": "Задачи"
   },
+  "googleApps": {
+    "message": "Приложения Google"
+  },
+  "showGoogleApps": {
+    "message": "Показывать кнопку приложений Google"
+  },
+  "appsPickForHome": {
+    "message": "Добавить на главную"
+  },
+  "appsHideButton": {
+    "message": "Скрыть эту кнопку"
+  },
+  "appsAdd": {
+    "message": "Добавить"
+  },
+  "appsAddCount_one": {
+    "message": "Добавить ($1)"
+  },
+  "appsAddCount_few": {
+    "message": "Добавить ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Добавить ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Добавлено"
+  },
+  "appDrive": {
+    "message": "Диск"
+  },
+  "appCalendar": {
+    "message": "Календарь"
+  },
+  "appDocs": {
+    "message": "Документы"
+  },
+  "appSheets": {
+    "message": "Таблицы"
+  },
+  "appMaps": {
+    "message": "Карты"
+  },
+  "appPhotos": {
+    "message": "Фото"
+  },
+  "appTranslate": {
+    "message": "Переводчик"
+  },
+  "firstDayTitle": {
+    "message": "Добавить ещё что-нибудь?"
+  },
+  "firstDayWeather": {
+    "message": "Погода"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Погода для какого города?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Показать"
+  },
+  "firstDayWeatherHint": {
+    "message": "Введённый город отправляется на nexuscortex.dev, чтобы узнать погоду. Ваше местоположение не читается."
+  },
+  "firstDayClose": {
+    "message": "Закрыть и больше не спрашивать"
+  },
   "hideTodos": {
     "message": "Скрыть задачи"
   },
@@ -1354,6 +1771,93 @@
   },
   "liveHint": {
     "message": "Живые фоны: загружаются один раз и потом воспроизводятся с этого компьютера. Расходуют чуть больше заряда."
+  },
+  "galleryOpen": {
+    "message": "Все фоны"
+  },
+  "galleryTitle": {
+    "message": "Сменить фон"
+  },
+  "galleryCatAll": {
+    "message": "Все"
+  },
+  "galleryCatMountains": {
+    "message": "Горы и озёра"
+  },
+  "galleryCatSea": {
+    "message": "Море"
+  },
+  "galleryCatSky": {
+    "message": "Небо"
+  },
+  "galleryCatNature": {
+    "message": "Лес и пустыня"
+  },
+  "galleryCatFields": {
+    "message": "Цветы и поля"
+  },
+  "galleryCatCity": {
+    "message": "Город"
+  },
+  "galleryCatLive": {
+    "message": "Живые"
+  },
+  "galleryCatSolid": {
+    "message": "Цвета"
+  },
+  "galleryCatMine": {
+    "message": "Мои фото"
+  },
+  "galleryDailyTitle": {
+    "message": "Новое каждый день"
+  },
+  "galleryDailyHint": {
+    "message": "Каждый день новый фон вместо одного и того же"
+  },
+  "galleryLiveBadge": {
+    "message": "Живой · чуть выше расход заряда"
+  },
+  "galleryUploadImage": {
+    "message": "Выбрать своё фото"
+  },
+  "galleryMyImage": {
+    "message": "Загруженное фото"
+  },
+  "galleryMyVideo": {
+    "message": "Загруженное видео"
+  },
+  "galleryRestore": {
+    "message": "Вернуть"
+  },
+  "galleryApplied": {
+    "message": "Применено — результат виден за окном"
+  },
+  "galleryRestored": {
+    "message": "Возвращён прежний фон"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Загрузка полного фото…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Офлайн — показано превью; полное фото загрузится в сети"
+  },
+  "galleryLoadingLive": {
+    "message": "Загрузка живого фона…"
+  },
+  "galleryOfflineLive": {
+    "message": "Офлайн — живой фон загрузится в сети"
+  },
+  "galleryOverriddenGroup": {
+    "message": "У этой группы свой фон — здесь меняется фон остальных групп"
+  },
+  "galleryOverriddenSpace": {
+    "message": "У этого пространства свой фон — здесь меняется фон остальных"
+  },
+  "galleryFailedPhoto": {
+    "message": "Не удалось загрузить — показано превью; нажмите ещё раз для повтора"
+  },
+  "galleryLoadingVideo": {
+    "message": "Загрузка видео…"
   },
   "bgLoading": {
     "message": "Загружается живой фон"
@@ -2617,10 +3121,10 @@
     "message": "Просмотр и переключение установленных расширений в панели."
   },
   "permNotificationsTitle": {
-    "message": "Напоминания о задачах"
+    "message": "Напоминания и таймер"
   },
   "permNotificationsDesc": {
-    "message": "Показывать уведомления, когда наступает срок задачи."
+    "message": "Показывать уведомления, когда наступает срок задачи или заканчивается таймер."
   },
   "permGroupWeb": {
     "message": "Чтение страниц сайтов (выключено по умолчанию)"

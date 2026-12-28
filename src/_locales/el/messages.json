@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Φωτογραφία έναστρου ουρανού"
   },
+  "bgGlacier": {
+    "message": "Φωτογραφία παγετωνικής λίμνης"
+  },
+  "bgAutumnlake": {
+    "message": "Φωτογραφία φθινοπωρινής λίμνης"
+  },
+  "bgSakura": {
+    "message": "Φωτογραφία του όρους Φούτζι και ανθισμένων κερασιών"
+  },
+  "bgDawnpeaks": {
+    "message": "Φωτογραφία κορυφών την αυγή"
+  },
+  "bgSnowrange": {
+    "message": "Φωτογραφία χιονισμένων βουνών και δρόμου"
+  },
+  "bgCanoe": {
+    "message": "Φωτογραφία κόκκινου κανό σε λίμνη"
+  },
+  "bgRidge": {
+    "message": "Φωτογραφία βουνών και λιμνών"
+  },
+  "bgTurquoise": {
+    "message": "Φωτογραφία τιρκουάζ κόλπου"
+  },
+  "bgShore": {
+    "message": "Φωτογραφία αμμώδους παραλίας"
+  },
+  "bgCove": {
+    "message": "Φωτογραφία βραχώδους αψίδας στην ακτή"
+  },
+  "bgCalmsea": {
+    "message": "Φωτογραφία ήρεμης θάλασσας"
+  },
+  "bgDusksea": {
+    "message": "Φωτογραφία θάλασσας το σούρουπο"
+  },
+  "bgCloudsea": {
+    "message": "Φωτογραφία θάλασσας από σύννεφα"
+  },
+  "bgPinksky": {
+    "message": "Φωτογραφία ροζ ουρανού"
+  },
+  "bgStreaks": {
+    "message": "Φωτογραφία ηλιοβασιλέματος με ραβδωτά σύννεφα"
+  },
+  "bgFujiclouds": {
+    "message": "Φωτογραφία ροζ σύννεφων"
+  },
+  "bgOverclouds": {
+    "message": "Φωτογραφία σούρουπου πάνω από τα σύννεφα"
+  },
+  "bgMistforest": {
+    "message": "Φωτογραφία ομιχλώδους πράσινου δάσους"
+  },
+  "bgSnowforest": {
+    "message": "Φωτογραφία χιονισμένου δάσους"
+  },
+  "bgAutumnaerial": {
+    "message": "Φωτογραφία φθινοπωρινού δάσους από ψηλά"
+  },
+  "bgPinkdunes": {
+    "message": "Φωτογραφία ροζ αμμόλοφων"
+  },
+  "bgStarrydesert": {
+    "message": "Φωτογραφία έναστρης ερήμου"
+  },
+  "bgHills": {
+    "message": "Φωτογραφία πράσινων λόφων"
+  },
+  "bgTeahills": {
+    "message": "Φωτογραφία λόφων τσαγιού"
+  },
+  "bgLavender": {
+    "message": "Φωτογραφία λεβάντας"
+  },
+  "bgTulips": {
+    "message": "Φωτογραφία τουλιπών"
+  },
+  "bgSkyline": {
+    "message": "Φωτογραφία ορίζοντα πόλης"
+  },
+  "bgBluehour": {
+    "message": "Φωτογραφία πόλης το βράδυ"
+  },
+  "bgHazecity": {
+    "message": "Φωτογραφία πόλης στο ηλιοβασίλεμα"
+  },
   "bgSunset": {
     "message": "Φωτογραφία ηλιοβασιλέματος στα βουνά"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Προσθήκη μηχανής αναζήτησης"
   },
+  "searchSuggestions": {
+    "message": "Προτάσεις αναζήτησης"
+  },
+  "searchSuggestToggle": {
+    "message": "Προτάσεις"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Θέλετε προτάσεις καθώς πληκτρολογείτε; Επιλέξτε μηχανή αναζήτησης"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Όσα πληκτρολογείτε αποστέλλονται σε αυτήν. Το πρόγραμμα περιήγησης θα ζητήσει μία φορά άδεια."
+  },
+  "searchSuggestAskNo": {
+    "message": "Όχι, ευχαριστώ"
+  },
+  "searchSuggestWith": {
+    "message": "Αναζήτηση «$2» με $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Προτάσεις από $1. Κάντε κλικ στο εικονίδιο αριστερά για αλλαγή."
+  },
+  "searchSuggestOff": {
+    "message": "Απενεργοποίηση προτάσεων"
+  },
+  "searchSuggestYourSite": {
+    "message": "Ο ιστότοπός σας, Enter για άνοιγμα"
+  },
   "searchEngineUrl": {
     "message": "URL αναζήτησης (χρησιμοποιήστε %s για το ερώτημα)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Άνοιγμα σε νέα καρτέλα"
+  },
+  "addDialogTitle": {
+    "message": "Προσθήκη"
+  },
+  "addTabSite": {
+    "message": "Ιστότοπος"
+  },
+  "addTabWidget": {
+    "message": "Γραφικό στοιχείο"
+  },
+  "widgetCalendar": {
+    "message": "Ημερολόγιο"
+  },
+  "widgetCalendarDesc": {
+    "message": "Δείτε την ημερομηνία, κλικ για μήνα"
+  },
+  "widgetCountdown": {
+    "message": "Αντίστροφη μέτρηση"
+  },
+  "widgetCountdownDesc": {
+    "message": "Γενέθλια, εξετάσεις, προθεσμίες"
+  },
+  "widgetClock": {
+    "message": "Παγκόσμιο ρολόι"
+  },
+  "widgetClockDesc": {
+    "message": "Έως 3 πόλεις"
+  },
+  "widgetTimer": {
+    "message": "Χρονοδιακόπτης"
+  },
+  "widgetTimerDesc": {
+    "message": "25 λεπτά εστίαση ή δικό σας"
+  },
+  "widgetAlreadyHave": {
+    "message": "Ο καιρός και οι εργασίες υπάρχουν ήδη:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Καιρός"
+  },
+  "widgetTodoBtn": {
+    "message": "Εργασίες"
+  },
+  "widgetLimit": {
+    "message": "Έως $1 γραφικά στοιχεία"
+  },
+  "widgetsHeading": {
+    "message": "Γραφικά στοιχεία αρχικής"
+  },
+  "widgetOpenMonth": {
+    "message": "Όλος ο μήνας"
+  },
+  "widgetPrevMonth": {
+    "message": "Προηγούμενος μήνας"
+  },
+  "widgetNextMonth": {
+    "message": "Επόμενος μήνας"
+  },
+  "widgetToday": {
+    "message": "Σήμερα"
+  },
+  "widgetYesterday": {
+    "message": "Χθες"
+  },
+  "widgetTomorrow": {
+    "message": "Αύριο"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Ίδια ώρα"
+  },
+  "widgetHoursShort": {
+    "message": "$1 ώ"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 ώ $2 λ"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 λ"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Απομένει $1 ημέρα"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Απομένουν $1 ημέρες"
+  },
+  "widgetDaysSince_one": {
+    "message": "Πριν από $1 ημέρα"
+  },
+  "widgetDaysSince_other": {
+    "message": "Πριν από $1 ημέρες"
+  },
+  "widgetInvalidDate": {
+    "message": "Μη έγκυρη ημερομηνία"
+  },
+  "widgetUnknownZone": {
+    "message": "Άγνωστη ζώνη ώρας"
+  },
+  "widgetTimerStart": {
+    "message": "Έναρξη"
+  },
+  "widgetTimerPause": {
+    "message": "Παύση"
+  },
+  "widgetTimerResume": {
+    "message": "Συνέχεια"
+  },
+  "widgetTimerReset": {
+    "message": "Επαναφορά"
+  },
+  "widgetTimerDone": {
+    "message": "Τέλος χρόνου"
+  },
+  "widgetTimerMinutes": {
+    "message": "Λεπτά (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Επιλογές στοιχείου"
+  },
+  "widgetEdit": {
+    "message": "Επεξεργασία…"
+  },
+  "widgetRemove": {
+    "message": "Αφαίρεση"
+  },
+  "widgetRemoved": {
+    "message": "Αφαιρέθηκε «$1»"
+  },
+  "widgetTitleLabel": {
+    "message": "Τίτλος"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "π.χ. Γενέθλια, Προθεσμία"
+  },
+  "widgetDateLabel": {
+    "message": "Ημερομηνία"
+  },
+  "widgetCitySearch": {
+    "message": "Αναζήτηση πόλης, χώρας ή ζώνης"
+  },
+  "widgetCityLabel": {
+    "message": "Εμφανιζόμενο όνομα"
+  },
+  "widgetCityEmpty": {
+    "message": "Δεν έχουν προστεθεί πόλεις"
+  },
+  "widgetCityLimit": {
+    "message": "Έως $1 πόλεις"
+  },
+  "widgetCityNoMatch": {
+    "message": "Δεν βρέθηκαν πόλεις"
+  },
+  "enlargeDial": {
+    "message": "Μεγέθυνση"
+  },
+  "restoreSize": {
+    "message": "Κανονικό μέγεθος"
+  },
+  "wideDialLimit": {
+    "message": "Έως $1 μεγεθυμένοι ιστότοποι"
   },
   "openDialsInNewTab": {
     "message": "Άνοιγμα ιστότοπων σε νέα καρτέλα"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Διακοπή παντού και διαγραφή"
+  },
+  "phoneTitle": {
+    "message": "Δείτε τους ιστότοπούς μου στο κινητό"
+  },
+  "phoneHint": {
+    "message": "Σαρώστε με την κάμερα του κινητού. Χωρίς εφαρμογή, χωρίς λογαριασμό."
+  },
+  "phoneStored": {
+    "message": "Όταν το ενεργοποιήσετε, η λίστα των ιστότοπών σας αποθηκεύεται κρυπτογραφημένη στο nexuscortex.dev, οπότε δεν μπορούμε να τη διαβάσουμε. Όποιος έχει τον κωδικό μπορεί να τη δει."
+  },
+  "phoneQrAlt": {
+    "message": "Κωδικός QR για άνοιγμα των ιστοτόπων στο κινητό"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Μόνο προβολή και άνοιγμα στο κινητό — δεν αλλάζει τίποτα"
+  },
+  "phoneRulePrivate": {
+    "message": "Σημειώσεις, εργασίες και ιστορικό δεν περιλαμβάνονται ποτέ"
+  },
+  "phoneRuleWarning": {
+    "message": "Όποιος έχει αυτόν τον κωδικό βλέπει τη λίστα σας — κρατήστε τον ιδιωτικό"
+  },
+  "phoneCopyLink": {
+    "message": "Αντιγραφή συνδέσμου"
+  },
+  "phoneLinkCopied": {
+    "message": "Ο σύνδεσμος αντιγράφηκε. Κρατήστε τον ιδιωτικό."
+  },
+  "phoneRotate": {
+    "message": "Νέος κωδικός (ακυρώνει τον παλιό)"
+  },
+  "phoneRotated": {
+    "message": "Νέος κωδικός έτοιμος. Ο παλιός ακυρώθηκε."
+  },
+  "phoneRotatedPending": {
+    "message": "Νέος κωδικός έτοιμος, αλλά ο παλιός δεν διαγράφηκε ακόμα. Θα ξαναπροσπαθήσει online."
+  },
+  "phoneOffPending": {
+    "message": "Απενεργοποιήθηκε, αλλά ο παλιός σύνδεσμος δεν διαγράφηκε ακόμα. Θα ξαναπροσπαθήσει online."
+  },
+  "phoneOff": {
+    "message": "Απενεργοποιήθηκε και διαγράφηκε."
+  },
+  "phoneUnavailable": {
+    "message": "Η προβολή σε κινητό δεν είναι ακόμα διαθέσιμη."
+  },
+  "phoneOffline": {
+    "message": "Αδυναμία σύνδεσης με τον διακομιστή. Δοκιμάστε ξανά."
+  },
+  "phoneTooLong": {
+    "message": "Η λίστα ιστοτόπων είναι πολύ μεγάλη για το κινητό."
+  },
+  "phoneRateLimited": {
+    "message": "Πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό."
+  },
+  "phoneFailed": {
+    "message": "Η ενημέρωση απέτυχε. Δοκιμάστε ξανά."
+  },
+  "phoneLastUpdated": {
+    "message": "Τελευταία ενημέρωση: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Η τελευταία ενημέρωση απέτυχε — θα ξαναπροσπαθήσει αυτόματα."
   },
   "confirmSyncStopAll": {
     "message": "Διακοπή του συγχρονισμού μεταξύ προγραμμάτων περιήγησης παντού; Η λίστα στο nexuscortex.dev διαγράφεται και τα άλλα προγράμματα σταματούν την επόμενη φορά που θα ανοίξουν νέα καρτέλα. Κάθε πρόγραμμα κρατά τους ιστότοπούς του."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "Προστέθηκαν $1."
+  },
+  "addedSitesTo": {
+    "message": "Προστέθηκαν $1 στο «$2»."
   },
   "mostVisitedAlreadyHere": {
     "message": "Οι πιο συχνοί ιστότοποί σας υπάρχουν ήδη εδώ."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Εργασίες"
   },
+  "googleApps": {
+    "message": "Εφαρμογές Google"
+  },
+  "showGoogleApps": {
+    "message": "Εμφάνιση κουμπιού εφαρμογών Google"
+  },
+  "appsPickForHome": {
+    "message": "Προσθήκη στην αρχική"
+  },
+  "appsHideButton": {
+    "message": "Απόκρυψη κουμπιού"
+  },
+  "appsAdd": {
+    "message": "Προσθήκη"
+  },
+  "appsAddCount_one": {
+    "message": "Προσθήκη ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Προσθήκη ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Προστέθηκε"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Ημερολόγιο"
+  },
+  "appDocs": {
+    "message": "Έγγραφα"
+  },
+  "appSheets": {
+    "message": "Φύλλα"
+  },
+  "appMaps": {
+    "message": "Χάρτες"
+  },
+  "appPhotos": {
+    "message": "Φωτογραφίες"
+  },
+  "appTranslate": {
+    "message": "Μετάφραση"
+  },
+  "firstDayTitle": {
+    "message": "Θέλετε κάτι ακόμη εδώ;"
+  },
+  "firstDayWeather": {
+    "message": "Καιρός"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Καιρός για ποια πόλη;"
+  },
+  "firstDayWeatherShow": {
+    "message": "Εμφάνιση"
+  },
+  "firstDayWeatherHint": {
+    "message": "Η πόλη που γράφετε στέλνεται στο nexuscortex.dev για να βρεθεί ο καιρός. Η τοποθεσία σας δεν διαβάζεται."
+  },
+  "firstDayClose": {
+    "message": "Κλείσιμο και να μην ξαναρωτήσει"
+  },
   "hideTodos": {
     "message": "Απόκρυψη εργασιών"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Κινούμενα φόντα: κατεβαίνουν μία φορά και μετά παίζουν από αυτόν τον υπολογιστή. Καταναλώνουν λίγη περισσότερη μπαταρία."
+  },
+  "galleryOpen": {
+    "message": "Όλα τα φόντα"
+  },
+  "galleryTitle": {
+    "message": "Αλλαγή φόντου"
+  },
+  "galleryCatAll": {
+    "message": "Όλα"
+  },
+  "galleryCatMountains": {
+    "message": "Βουνά & λίμνες"
+  },
+  "galleryCatSea": {
+    "message": "Θάλασσα"
+  },
+  "galleryCatSky": {
+    "message": "Ουρανός"
+  },
+  "galleryCatNature": {
+    "message": "Δάσος & έρημος"
+  },
+  "galleryCatFields": {
+    "message": "Λουλούδια & χωράφια"
+  },
+  "galleryCatCity": {
+    "message": "Πόλη"
+  },
+  "galleryCatLive": {
+    "message": "Κινούμενα"
+  },
+  "galleryCatSolid": {
+    "message": "Χρώματα"
+  },
+  "galleryCatMine": {
+    "message": "Οι εικόνες μου"
+  },
+  "galleryDailyTitle": {
+    "message": "Νέα κάθε μέρα"
+  },
+  "galleryDailyHint": {
+    "message": "Αλλάζει καθημερινά αντί για σταθερή εικόνα"
+  },
+  "galleryLiveBadge": {
+    "message": "Κινούμενο · λίγη παραπάνω μπαταρία"
+  },
+  "galleryUploadImage": {
+    "message": "Χρήση δικής μου εικόνας"
+  },
+  "galleryMyImage": {
+    "message": "Η εικόνα μου"
+  },
+  "galleryMyVideo": {
+    "message": "Το βίντεό μου"
+  },
+  "galleryRestore": {
+    "message": "Επαναφορά"
+  },
+  "galleryApplied": {
+    "message": "Εφαρμόστηκε — προεπισκόπηση πίσω"
+  },
+  "galleryRestored": {
+    "message": "Επαναφέρθηκε το προηγούμενο φόντο"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Λήψη πλήρους φωτογραφίας…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Εκτός σύνδεσης — προεπισκόπηση τώρα, πλήρης όταν συνδεθείτε"
+  },
+  "galleryLoadingLive": {
+    "message": "Λήψη κινούμενου φόντου…"
+  },
+  "galleryOfflineLive": {
+    "message": "Εκτός σύνδεσης — θα ληφθεί όταν συνδεθείτε"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Αυτή η ομάδα έχει δικό της φόντο — η αλλαγή ισχύει για άλλες ομάδες"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Αυτός ο χώρος έχει δικό του φόντο — η αλλαγή ισχύει για άλλους χώρους"
+  },
+  "galleryFailedPhoto": {
+    "message": "Αποτυχία λήψης — προεπισκόπηση· κάντε κλικ ξανά για δοκιμή"
+  },
+  "galleryLoadingVideo": {
+    "message": "Φόρτωση βίντεο…"
   },
   "bgLoading": {
     "message": "Φόρτωση κινούμενου φόντου"
@@ -2590,10 +3085,10 @@
     "message": "Προβολή και εναλλαγή εγκατεστημένων επεκτάσεων από το συρτάρι."
   },
   "permNotificationsTitle": {
-    "message": "Υπενθυμίσεις εργασιών"
+    "message": "Υπενθυμίσεις και χρονοδιακόπτης"
   },
   "permNotificationsDesc": {
-    "message": "Εμφάνιση ειδοποιήσεων επιφάνειας εργασίας όταν λήγει μια εργασία."
+    "message": "Εμφάνιση ειδοποιήσεων επιφάνειας εργασίας όταν λήγει μια εργασία ή τελειώνει ο χρονοδιακόπτης."
   },
   "permGroupWeb": {
     "message": "Ανάγνωση περιεχομένου σελίδων (ανενεργή από προεπιλογή)"

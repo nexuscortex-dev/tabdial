@@ -1,0 +1,97 @@
+/* View-only phone link section inside Settings › Sync (PhoneLink.dc.html) */
+.phone-section {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phone-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.phone-head-copy h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.phone-head-copy .hint {
+  margin: 0;
+}
+
+.phone-head-copy .hint + .hint {
+  margin-block-start: 4px;
+}
+
+.phone-body {
+  display: grid;
+  gap: 12px;
+}
+
+.phone-body[hidden] {
+  display: none;
+}
+
+.phone-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+}
+
+.phone-qr {
+  display: block;
+  width: 200px;
+  height: 200px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #ffffff;
+  image-rendering: pixelated;
+  box-shadow: 0 1px 3px rgb(17 24 39 / .12);
+}
+
+.phone-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--ink);
+  width: 100%;
+  max-width: 320px;
+}
+
+.phone-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.phone-notes .i {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-block-start: 2px;
+  stroke-width: 2.5;
+  color: var(--accent);
+}
+
+.phone-notes .phone-warn .i {
+  color: light-dark(#b45309, #fbbf24);
+}

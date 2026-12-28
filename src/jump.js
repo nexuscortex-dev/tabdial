@@ -127,6 +127,8 @@ const stackMemo = (stack) => [stack.note, ...(stack.todos || []).map((x) => x?.t
  * results `folder`; history results their frecency `score`. Addresses are deduplicated with `urlKey`, preferring a dial
  * over a tab, a tab over a task card page, a task card page over a bookmark and a bookmark over history. When a dial is
  * already open, its single dial result carries that tab's `tabId` and `windowId` instead of producing a second result.
+ * A history page that differs from a better match only after the `#`, with the same title, is left out too, unless that
+ * part is what the words matched or is a page's address in a single-page app (`#/orders`).
  *
  * Matching is the same multi-word matching as {@link matching}: every whitespace-separated word must appear in the
  * address or title, case-insensitively; results where every word starts a word come before substring matches. Within
@@ -220,7 +222,25 @@ export function unifiedSearch({
   }
 
   const cap = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 20;
-  return matching(entries, text).slice(0, cap).map(({ words, ...entry }) => entry);
+  return withoutRepeats(matching(entries, text), text).slice(0, cap).map(({ words, ...entry }) => entry);
+}
+
+// A site that adds its state after the # (a map its place) is in the history once per state, each looking the same in
+// the results: the first is enough.
+function withoutRepeats(found, text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const keyOf = (entry) => `${urlKey(entry.url).split('#')[0]}\n${entry.title}`;
+  const shown = new Set(found.filter((entry) => entry.kind !== 'history').map(keyOf)); // wherever they rank
+  return found.filter((entry) => {
+    if (entry.kind !== 'history') return true;
+    const [page, ...rest] = urlKey(entry.url).split('#');
+    const state = rest.join('#');
+    const key = keyOf(entry);
+    const plain = searchWords(page, entry.title);
+    const repeat = shown.has(key) && !/^!?\//.test(state) && words.every((w) => plain.includes(w));
+    shown.add(key);
+    return !repeat;
+  });
 }
 
 // Search the web with the browser's default engine, or with the one the Search box has picked.
@@ -232,12 +252,15 @@ export function searchWeb(text, engine = null, disposition = 'currentTab') {
   if (url) return open(url, disposition);
 }
 
+// The best match for `text`: an exact address match first (as when picking an address-bar suggestion), else the top matching() entry.
+export const bestDialMatch = (list, text) => list.find((c) => c.url === text) || matching(list, text)[0] || null;
+
 // Open the best match for what was typed (or the suggestion picked, by its address) where the address bar says to:
 // onInputEntered's disposition. With no match, search the web for it.
 // A match already open in a tab is switched to, its window brought forward, not opened a second time (when that tab is
 // gone, it is opened as usual).
 export async function jump(list, text, disposition = 'currentTab', engine = null) {
-  const best = list.find((c) => c.url === text) || matching(list, text)[0];
+  const best = bestDialMatch(list, text);
   if (!best) return searchWeb(text, engine, disposition);
   if (best.tabId !== undefined && disposition === 'currentTab') {
     const switched = await Promise.resolve().then(() => chrome.tabs.update(best.tabId, { active: true })).then(() => true, () => false);

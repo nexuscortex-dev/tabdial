@@ -23,7 +23,7 @@ try {
   const layer = paint?.bgLayer || (paint && 'image' in paint ? { color: paint.color, image: paint.image, tone: paint.tone } : null);
   if (layer) {
     root.style.setProperty('--paint-color', layer.color || 'transparent');
-    const img = (layer.image || 'none').replace(/photos\/(sea|fog|sunset|forest|dunes|aurora|stars)\.webp/g, 'photos/$1-s.webp');
+    const img = (layer.image || 'none').replace(/photos\/(?!lake\.webp)([a-z0-9]+)(?:-[sm])?\.webp/g, 'photos/$1-m.webp');
     root.style.setProperty('--paint-image', img);
     document.body.dataset.tone = layer.tone || '';
   }

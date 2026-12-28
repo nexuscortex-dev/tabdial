@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Foto van een sterrenhemel"
   },
+  "bgGlacier": {
+    "message": "Foto van een gletsjermeer"
+  },
+  "bgAutumnlake": {
+    "message": "Foto van een herfstmeer"
+  },
+  "bgSakura": {
+    "message": "Foto van de berg Fuji en kersenbloesem"
+  },
+  "bgDawnpeaks": {
+    "message": "Foto van bergtoppen bij zonsopgang"
+  },
+  "bgSnowrange": {
+    "message": "Foto van besneeuwde bergen en weg"
+  },
+  "bgCanoe": {
+    "message": "Foto van een rode kano aan een meer"
+  },
+  "bgRidge": {
+    "message": "Foto van bergen en meren"
+  },
+  "bgTurquoise": {
+    "message": "Foto van een turquoise baai"
+  },
+  "bgShore": {
+    "message": "Foto van een zandstrand"
+  },
+  "bgCove": {
+    "message": "Foto van een rotsboog aan de kust"
+  },
+  "bgCalmsea": {
+    "message": "Foto van een kalme zee"
+  },
+  "bgDusksea": {
+    "message": "Foto van de zee bij schemering"
+  },
+  "bgCloudsea": {
+    "message": "Foto van een zee van wolken"
+  },
+  "bgPinksky": {
+    "message": "Foto van een roze lucht"
+  },
+  "bgStreaks": {
+    "message": "Foto van een zonsondergang met gestreepte wolken"
+  },
+  "bgFujiclouds": {
+    "message": "Foto van roze wolken"
+  },
+  "bgOverclouds": {
+    "message": "Foto van schemering boven de wolken"
+  },
+  "bgMistforest": {
+    "message": "Foto van een mistig groen bos"
+  },
+  "bgSnowforest": {
+    "message": "Foto van een besneeuwd bos"
+  },
+  "bgAutumnaerial": {
+    "message": "Foto van een herfstbos van bovenaf"
+  },
+  "bgPinkdunes": {
+    "message": "Foto van roze duinen"
+  },
+  "bgStarrydesert": {
+    "message": "Foto van een sterrenrijke woestijn"
+  },
+  "bgHills": {
+    "message": "Foto van groene heuvels"
+  },
+  "bgTeahills": {
+    "message": "Foto van theeheuvels"
+  },
+  "bgLavender": {
+    "message": "Foto van lavendel"
+  },
+  "bgTulips": {
+    "message": "Foto van tulpen"
+  },
+  "bgSkyline": {
+    "message": "Foto van een skyline"
+  },
+  "bgBluehour": {
+    "message": "Foto van een stad bij het vallen van de avond"
+  },
+  "bgHazecity": {
+    "message": "Foto van een stad bij zonsondergang"
+  },
   "bgSunset": {
     "message": "Foto van een zonsondergang in de bergen"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Zoekmachine toevoegen"
   },
+  "searchSuggestions": {
+    "message": "Zoeksuggesties"
+  },
+  "searchSuggestToggle": {
+    "message": "Suggesties"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Zoeksuggesties zien tijdens het typen? Kies een zoekmachine"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Wat je typt wordt ernaar verzonden. Je browser vraagt één keer om toestemming."
+  },
+  "searchSuggestAskNo": {
+    "message": "Nee, bedankt"
+  },
+  "searchSuggestWith": {
+    "message": "Zoek naar “$2” met $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Suggesties van $1. Klik links op het pictogram om te wisselen."
+  },
+  "searchSuggestOff": {
+    "message": "Suggesties uitschakelen"
+  },
+  "searchSuggestYourSite": {
+    "message": "Jouw site · Enter om te openen"
+  },
   "searchEngineUrl": {
     "message": "Zoek-URL (gebruik %s voor de zoekterm)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Openen in nieuw tabblad"
+  },
+  "addDialogTitle": {
+    "message": "Toevoegen"
+  },
+  "addTabSite": {
+    "message": "Website"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Agenda"
+  },
+  "widgetCalendarDesc": {
+    "message": "Zie de datum, klik voor de maand"
+  },
+  "widgetCountdown": {
+    "message": "Aftellen"
+  },
+  "widgetCountdownDesc": {
+    "message": "Verjaardagen, examens, deadlines"
+  },
+  "widgetClock": {
+    "message": "Wereldklok"
+  },
+  "widgetClockDesc": {
+    "message": "Maximaal 3 steden"
+  },
+  "widgetTimer": {
+    "message": "Timer"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min focus of eigen tijd"
+  },
+  "widgetAlreadyHave": {
+    "message": "Weer en taken zijn er al:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Weer"
+  },
+  "widgetTodoBtn": {
+    "message": "Taken"
+  },
+  "widgetLimit": {
+    "message": "Maximaal $1 widgets"
+  },
+  "widgetsHeading": {
+    "message": "Startpagina-widgets"
+  },
+  "widgetOpenMonth": {
+    "message": "Hele maand"
+  },
+  "widgetPrevMonth": {
+    "message": "Vorige maand"
+  },
+  "widgetNextMonth": {
+    "message": "Volgende maand"
+  },
+  "widgetToday": {
+    "message": "Vandaag"
+  },
+  "widgetYesterday": {
+    "message": "Gisteren"
+  },
+  "widgetTomorrow": {
+    "message": "Morgen"
+  },
+  "widgetAhead": {
+    "message": "$1 voor"
+  },
+  "widgetBehind": {
+    "message": "$1 achter"
+  },
+  "widgetSameTime": {
+    "message": "Zelfde tijd"
+  },
+  "widgetHoursShort": {
+    "message": "$1 u"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 u $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Nog $1 dag"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Nog $1 dagen"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 dag geleden"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 dagen geleden"
+  },
+  "widgetInvalidDate": {
+    "message": "Ongeldige datum"
+  },
+  "widgetUnknownZone": {
+    "message": "Onbekende tijdzone"
+  },
+  "widgetTimerStart": {
+    "message": "Start"
+  },
+  "widgetTimerPause": {
+    "message": "Pauze"
+  },
+  "widgetTimerResume": {
+    "message": "Hervatten"
+  },
+  "widgetTimerReset": {
+    "message": "Reset"
+  },
+  "widgetTimerDone": {
+    "message": "Tijd is om"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minuten (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Widget-opties"
+  },
+  "widgetEdit": {
+    "message": "Bewerken…"
+  },
+  "widgetRemove": {
+    "message": "Verwijderen"
+  },
+  "widgetRemoved": {
+    "message": "“$1” verwijderd"
+  },
+  "widgetTitleLabel": {
+    "message": "Titel"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "bijv. Deadline, Verjaardag"
+  },
+  "widgetDateLabel": {
+    "message": "Datum"
+  },
+  "widgetCitySearch": {
+    "message": "Zoek stad, land of tijdzone"
+  },
+  "widgetCityLabel": {
+    "message": "Weergavenaam"
+  },
+  "widgetCityEmpty": {
+    "message": "Nog geen steden toegevoegd"
+  },
+  "widgetCityLimit": {
+    "message": "Maximaal $1 steden"
+  },
+  "widgetCityNoMatch": {
+    "message": "Geen overeenkomende steden"
+  },
+  "enlargeDial": {
+    "message": "Vergroten"
+  },
+  "restoreSize": {
+    "message": "Normale grootte"
+  },
+  "wideDialLimit": {
+    "message": "Maximaal $1 vergrote sites"
   },
   "openDialsInNewTab": {
     "message": "Sites openen in een nieuw tabblad"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Overal stoppen en verwijderen"
+  },
+  "phoneTitle": {
+    "message": "Mijn sites op een telefoon bekijken"
+  },
+  "phoneHint": {
+    "message": "Scan met de camera van je telefoon. Geen app, geen account."
+  },
+  "phoneStored": {
+    "message": "Als je dit aanzet, wordt je lijst met sites versleuteld op nexuscortex.dev bewaard, dus wij kunnen hem niet lezen. Iedereen met de code kan hem bekijken."
+  },
+  "phoneQrAlt": {
+    "message": "QR-code om je sites op een telefoon te openen"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Op je telefoon alleen bekijken en openen — niets wijzigen"
+  },
+  "phoneRulePrivate": {
+    "message": "Notities, taken en browsegeschiedenis worden nooit meegestuurd"
+  },
+  "phoneRuleWarning": {
+    "message": "Iedereen met deze code kan je lijst zien — houd hem privé"
+  },
+  "phoneCopyLink": {
+    "message": "Link kopiëren"
+  },
+  "phoneLinkCopied": {
+    "message": "Link gekopieerd. Houd deze privé."
+  },
+  "phoneRotate": {
+    "message": "Nieuwe code (oude vervalt)"
+  },
+  "phoneRotated": {
+    "message": "Nieuwe code klaar. De oude code is ingetrokken."
+  },
+  "phoneRotatedPending": {
+    "message": "Nieuwe code klaar, maar de oude kon nog niet worden verwijderd. Probeert opnieuw online."
+  },
+  "phoneOffPending": {
+    "message": "Uitgeschakeld, maar de oude link kon nog niet worden verwijderd. Probeert opnieuw online."
+  },
+  "phoneOff": {
+    "message": "Uitgeschakeld en verwijderd."
+  },
+  "phoneUnavailable": {
+    "message": "Telefoonweergave is nog niet beschikbaar."
+  },
+  "phoneOffline": {
+    "message": "Kan de server niet bereiken. Probeer het opnieuw."
+  },
+  "phoneTooLong": {
+    "message": "Je sitelijst is te groot voor telefoonweergave."
+  },
+  "phoneRateLimited": {
+    "message": "Te veel pogingen. Wacht een minuut."
+  },
+  "phoneFailed": {
+    "message": "Kan telefoonweergave niet bijwerken. Probeer het opnieuw."
+  },
+  "phoneLastUpdated": {
+    "message": "Laatst bijgewerkt: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Laatste update mislukt — wordt automatisch opnieuw geprobeerd."
   },
   "confirmSyncStopAll": {
     "message": "Overal stoppen met synchroniseren tussen browsers? De lijst op nexuscortex.dev wordt verwijderd en je andere browsers stoppen wanneer ze de volgende keer een nieuw tabblad openen. Elke browser houdt zijn sites."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "$1 toegevoegd."
+  },
+  "addedSitesTo": {
+    "message": "$1 toegevoegd aan “$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Je meest bezochte sites staan er al."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Taken"
   },
+  "googleApps": {
+    "message": "Google-apps"
+  },
+  "showGoogleApps": {
+    "message": "Knop Google-apps tonen"
+  },
+  "appsPickForHome": {
+    "message": "Toevoegen aan start"
+  },
+  "appsHideButton": {
+    "message": "Deze knop verbergen"
+  },
+  "appsAdd": {
+    "message": "Toevoegen"
+  },
+  "appsAddCount_one": {
+    "message": "Toevoegen ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Toevoegen ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Toegevoegd"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Agenda"
+  },
+  "appDocs": {
+    "message": "Documenten"
+  },
+  "appSheets": {
+    "message": "Spreadsheets"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Foto's"
+  },
+  "appTranslate": {
+    "message": "Translate"
+  },
+  "firstDayTitle": {
+    "message": "Nog iets toevoegen?"
+  },
+  "firstDayWeather": {
+    "message": "Weer"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Weer voor welke stad?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Tonen"
+  },
+  "firstDayWeatherHint": {
+    "message": "De plaats die je invult, gaat naar nexuscortex.dev om het weer op te zoeken. Je locatie wordt niet gelezen."
+  },
+  "firstDayClose": {
+    "message": "Sluiten en niet meer vragen"
+  },
   "hideTodos": {
     "message": "Taken verbergen"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Bewegende achtergronden: één keer gedownload, daarna spelen ze af vanaf deze computer. Ze kosten wat meer batterij."
+  },
+  "galleryOpen": {
+    "message": "Alle achtergronden"
+  },
+  "galleryTitle": {
+    "message": "Achtergrond wijzigen"
+  },
+  "galleryCatAll": {
+    "message": "Alle"
+  },
+  "galleryCatMountains": {
+    "message": "Bergen & meren"
+  },
+  "galleryCatSea": {
+    "message": "Zee"
+  },
+  "galleryCatSky": {
+    "message": "Lucht"
+  },
+  "galleryCatNature": {
+    "message": "Bos & woestijn"
+  },
+  "galleryCatFields": {
+    "message": "Bloemen & velden"
+  },
+  "galleryCatCity": {
+    "message": "Stad"
+  },
+  "galleryCatLive": {
+    "message": "Bewegend"
+  },
+  "galleryCatSolid": {
+    "message": "Kleuren"
+  },
+  "galleryCatMine": {
+    "message": "Mijn afbeeldingen"
+  },
+  "galleryDailyTitle": {
+    "message": "Elke dag nieuw"
+  },
+  "galleryDailyHint": {
+    "message": "Wisselt dagelijks in plaats van vast"
+  },
+  "galleryLiveBadge": {
+    "message": "Bewegend · iets meer batterij"
+  },
+  "galleryUploadImage": {
+    "message": "Mijn afbeelding gebruiken"
+  },
+  "galleryMyImage": {
+    "message": "Mijn geüploade afbeelding"
+  },
+  "galleryMyVideo": {
+    "message": "Mijn geüploade video"
+  },
+  "galleryRestore": {
+    "message": "Herstellen"
+  },
+  "galleryApplied": {
+    "message": "Toegepast — voorbeeld op de achtergrond"
+  },
+  "galleryRestored": {
+    "message": "Vorige achtergrond hersteld"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Volledige foto downloaden…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — voorbeeld zichtbaar; volledige foto laadt online"
+  },
+  "galleryLoadingLive": {
+    "message": "Bewegende achtergrond downloaden…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — bewegende achtergrond downloadt online"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Deze groep heeft een eigen achtergrond — wijzigingen gelden voor andere groepen"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Deze ruimte heeft een eigen achtergrond — wijzigingen gelden voor andere ruimten"
+  },
+  "galleryFailedPhoto": {
+    "message": "Downloaden mislukt — voorbeeld zichtbaar; klik opnieuw om te proberen"
+  },
+  "galleryLoadingVideo": {
+    "message": "Video laden…"
   },
   "bgLoading": {
     "message": "Bewegende achtergrond laden"
@@ -2590,10 +3085,10 @@
     "message": "Geïnstalleerde extensies bekijken en schakelen vanuit het zijpaneel."
   },
   "permNotificationsTitle": {
-    "message": "Takenherinneringen"
+    "message": "Herinneringen en timer"
   },
   "permNotificationsDesc": {
-    "message": "Bureaubladmeldingen tonen wanneer een taak vervalt."
+    "message": "Bureaubladmeldingen tonen wanneer een taak vervalt of een timer afloopt."
   },
   "permGroupWeb": {
     "message": "Toegang tot webpagina-inhoud (standaard uit)"

@@ -253,6 +253,93 @@
   "bgStars": {
     "message": "星空照片"
   },
+  "bgGlacier": {
+    "message": "冰川湖照片"
+  },
+  "bgAutumnlake": {
+    "message": "秋天的湖照片"
+  },
+  "bgSakura": {
+    "message": "樱花和富士山照片"
+  },
+  "bgDawnpeaks": {
+    "message": "清晨的群山照片"
+  },
+  "bgSnowrange": {
+    "message": "雪山公路照片"
+  },
+  "bgCanoe": {
+    "message": "湖边红船照片"
+  },
+  "bgRidge": {
+    "message": "群山和湖照片"
+  },
+  "bgTurquoise": {
+    "message": "碧蓝海湾照片"
+  },
+  "bgShore": {
+    "message": "沙滩照片"
+  },
+  "bgCove": {
+    "message": "海岸拱门照片"
+  },
+  "bgCalmsea": {
+    "message": "平静的海照片"
+  },
+  "bgDusksea": {
+    "message": "傍晚的海照片"
+  },
+  "bgCloudsea": {
+    "message": "云海照片"
+  },
+  "bgPinksky": {
+    "message": "粉色天空照片"
+  },
+  "bgStreaks": {
+    "message": "落日流云照片"
+  },
+  "bgFujiclouds": {
+    "message": "粉色云海照片"
+  },
+  "bgOverclouds": {
+    "message": "云上的黄昏照片"
+  },
+  "bgMistforest": {
+    "message": "雾中森林照片"
+  },
+  "bgSnowforest": {
+    "message": "雪中森林照片"
+  },
+  "bgAutumnaerial": {
+    "message": "俯瞰秋林照片"
+  },
+  "bgPinkdunes": {
+    "message": "粉色沙丘照片"
+  },
+  "bgStarrydesert": {
+    "message": "星空沙漠照片"
+  },
+  "bgHills": {
+    "message": "绿色山丘照片"
+  },
+  "bgTeahills": {
+    "message": "茶园照片"
+  },
+  "bgLavender": {
+    "message": "薰衣草照片"
+  },
+  "bgTulips": {
+    "message": "郁金香照片"
+  },
+  "bgSkyline": {
+    "message": "城市天际线照片"
+  },
+  "bgBluehour": {
+    "message": "城市夜色照片"
+  },
+  "bgHazecity": {
+    "message": "晚霞中的城市照片"
+  },
   "bgSunset": {
     "message": "群山晚霞照片"
   },
@@ -292,6 +379,33 @@
   "searchEngineAdd": {
     "message": "添加搜索引擎"
   },
+  "searchSuggestions": {
+    "message": "搜索联想词"
+  },
+  "searchSuggestToggle": {
+    "message": "联想词"
+  },
+  "searchSuggestAskTitle": {
+    "message": "想边打字边看联想词吗？选一个搜索引擎"
+  },
+  "searchSuggestAskDesc": {
+    "message": "你打的字会发给它。浏览器会再问一次是否允许，点「允许」就好。"
+  },
+  "searchSuggestAskNo": {
+    "message": "不用了"
+  },
+  "searchSuggestWith": {
+    "message": "用$1搜索「$2」"
+  },
+  "searchSuggestFrom": {
+    "message": "联想词来自$1，点搜索框左边的图标可以换"
+  },
+  "searchSuggestOff": {
+    "message": "关掉联想词"
+  },
+  "searchSuggestYourSite": {
+    "message": "你的网站，回车打开"
+  },
   "searchEngineUrl": {
     "message": "搜索网址（用 %s 表示搜索词）"
   },
@@ -309,6 +423,171 @@
   },
   "openInNewTab": {
     "message": "在新标签页打开"
+  },
+  "addDialogTitle": {
+    "message": "添加"
+  },
+  "addTabSite": {
+    "message": "网站"
+  },
+  "addTabWidget": {
+    "message": "组件"
+  },
+  "widgetCalendar": {
+    "message": "日历"
+  },
+  "widgetCalendarDesc": {
+    "message": "看日期，点开看整月"
+  },
+  "widgetCountdown": {
+    "message": "倒计时"
+  },
+  "widgetCountdownDesc": {
+    "message": "生日、考试、交稿"
+  },
+  "widgetClock": {
+    "message": "世界时钟"
+  },
+  "widgetClockDesc": {
+    "message": "最多 3 个城市"
+  },
+  "widgetTimer": {
+    "message": "计时器"
+  },
+  "widgetTimerDesc": {
+    "message": "专注 25 分钟，或自己定"
+  },
+  "widgetAlreadyHave": {
+    "message": "天气和待办已经有了，直接打开："
+  },
+  "widgetWeatherBtn": {
+    "message": "天气"
+  },
+  "widgetTodoBtn": {
+    "message": "待办"
+  },
+  "widgetLimit": {
+    "message": "最多放 $1 个组件"
+  },
+  "widgetsHeading": {
+    "message": "首页组件"
+  },
+  "widgetOpenMonth": {
+    "message": "点开看整月"
+  },
+  "widgetPrevMonth": {
+    "message": "上个月"
+  },
+  "widgetNextMonth": {
+    "message": "下个月"
+  },
+  "widgetToday": {
+    "message": "今天"
+  },
+  "widgetYesterday": {
+    "message": "昨天"
+  },
+  "widgetTomorrow": {
+    "message": "明天"
+  },
+  "widgetAhead": {
+    "message": "快 $1"
+  },
+  "widgetBehind": {
+    "message": "慢 $1"
+  },
+  "widgetSameTime": {
+    "message": "同一时间"
+  },
+  "widgetHoursShort": {
+    "message": "$1 小时"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 小时 $2 分"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 分钟"
+  },
+  "widgetDaysLeft_one": {
+    "message": "还有 $1 天"
+  },
+  "widgetDaysLeft_other": {
+    "message": "还有 $1 天"
+  },
+  "widgetDaysSince_one": {
+    "message": "已过 $1 天"
+  },
+  "widgetDaysSince_other": {
+    "message": "已过 $1 天"
+  },
+  "widgetInvalidDate": {
+    "message": "日期无效"
+  },
+  "widgetUnknownZone": {
+    "message": "未知时区"
+  },
+  "widgetTimerStart": {
+    "message": "开始"
+  },
+  "widgetTimerPause": {
+    "message": "暂停"
+  },
+  "widgetTimerResume": {
+    "message": "继续"
+  },
+  "widgetTimerReset": {
+    "message": "重置"
+  },
+  "widgetTimerDone": {
+    "message": "时间到"
+  },
+  "widgetTimerMinutes": {
+    "message": "分钟（1–180）"
+  },
+  "widgetMenu": {
+    "message": "组件选项"
+  },
+  "widgetEdit": {
+    "message": "编辑…"
+  },
+  "widgetRemove": {
+    "message": "移除"
+  },
+  "widgetRemoved": {
+    "message": "已移除“$1”"
+  },
+  "widgetTitleLabel": {
+    "message": "标题"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "例如：元旦、交稿"
+  },
+  "widgetDateLabel": {
+    "message": "日期"
+  },
+  "widgetCitySearch": {
+    "message": "搜索城市、国家或时区"
+  },
+  "widgetCityLabel": {
+    "message": "显示名称"
+  },
+  "widgetCityEmpty": {
+    "message": "还没有添加城市"
+  },
+  "widgetCityLimit": {
+    "message": "最多选 $1 个城市"
+  },
+  "widgetCityNoMatch": {
+    "message": "找不到匹配的城市"
+  },
+  "enlargeDial": {
+    "message": "放大"
+  },
+  "restoreSize": {
+    "message": "恢复大小"
+  },
+  "wideDialLimit": {
+    "message": "最多放大 $1 个网站"
   },
   "openDialsInNewTab": {
     "message": "在新标签页打开网站"
@@ -460,6 +739,69 @@
   },
   "syncStopAll": {
     "message": "全部停止并删除"
+  },
+  "phoneTitle": {
+    "message": "在手机上看我的网站"
+  },
+  "phoneHint": {
+    "message": "用手机相机扫一下。不用装 App，不用注册。"
+  },
+  "phoneStored": {
+    "message": "打开后，你的网站列表会加密存到 nexuscortex.dev，我们读不到；拿到二维码或链接的人都能看。"
+  },
+  "phoneQrAlt": {
+    "message": "在手机上打开的二维码"
+  },
+  "phoneRuleReadOnly": {
+    "message": "手机上只能看和打开，不能改"
+  },
+  "phoneRulePrivate": {
+    "message": "看不到你的笔记、待办和浏览记录"
+  },
+  "phoneRuleWarning": {
+    "message": "别人扫了也能看到网站列表，别外传"
+  },
+  "phoneCopyLink": {
+    "message": "复制链接"
+  },
+  "phoneLinkCopied": {
+    "message": "已复制链接，请不要外传。"
+  },
+  "phoneRotate": {
+    "message": "换一个码，旧的作废"
+  },
+  "phoneRotated": {
+    "message": "已换成新码，旧码已作废。"
+  },
+  "phoneRotatedPending": {
+    "message": "已换成新码，但旧码暂时无法删除，联网后会自动重试。"
+  },
+  "phoneOffPending": {
+    "message": "已关闭，但旧链接暂时无法从服务器删除，联网后会自动重试。"
+  },
+  "phoneOff": {
+    "message": "已关闭，手机链接已删除。"
+  },
+  "phoneUnavailable": {
+    "message": "手机查看功能暂未开放。"
+  },
+  "phoneOffline": {
+    "message": "暂时连不上服务器，请稍后再试。"
+  },
+  "phoneTooLong": {
+    "message": "网站列表太大，无法同步到手机。"
+  },
+  "phoneRateLimited": {
+    "message": "操作太频繁，请等一分钟再试。"
+  },
+  "phoneFailed": {
+    "message": "操作失败，请重试。"
+  },
+  "phoneLastUpdated": {
+    "message": "上次更新：$1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "上次更新失败，稍后会自动重试。"
   },
   "confirmSyncStopAll": {
     "message": "在所有浏览器上停止浏览器之间的同步？nexuscortex.dev 上的列表会被删除，其他浏览器下次打开新标签页时也会停止。每个浏览器都保留自己的网站。"
@@ -793,6 +1135,9 @@
   "addedSites": {
     "message": "已添加 $1。",
     "description": "$1 = nSites."
+  },
+  "addedSitesTo": {
+    "message": "已将 $1 添加到“$2”。"
   },
   "mostVisitedAlreadyHere": {
     "message": "你最常访问的网站已经都在这里了。"
@@ -1151,6 +1496,69 @@
   "todos": {
     "message": "待办"
   },
+  "googleApps": {
+    "message": "Google 应用"
+  },
+  "showGoogleApps": {
+    "message": "显示 Google 应用按钮"
+  },
+  "appsPickForHome": {
+    "message": "挑几个放到首页"
+  },
+  "appsHideButton": {
+    "message": "不显示这个按钮"
+  },
+  "appsAdd": {
+    "message": "放到首页"
+  },
+  "appsAddCount_one": {
+    "message": "放到首页（$1）"
+  },
+  "appsAddCount_other": {
+    "message": "放到首页（$1）"
+  },
+  "appsAlreadyOnHome": {
+    "message": "已添加"
+  },
+  "appDrive": {
+    "message": "云端硬盘"
+  },
+  "appCalendar": {
+    "message": "日历"
+  },
+  "appDocs": {
+    "message": "文档"
+  },
+  "appSheets": {
+    "message": "表格"
+  },
+  "appMaps": {
+    "message": "地图"
+  },
+  "appPhotos": {
+    "message": "相册"
+  },
+  "appTranslate": {
+    "message": "翻译"
+  },
+  "firstDayTitle": {
+    "message": "还想放点什么？"
+  },
+  "firstDayWeather": {
+    "message": "天气"
+  },
+  "firstDayWeatherAsk": {
+    "message": "看哪个城市的天气？"
+  },
+  "firstDayWeatherShow": {
+    "message": "显示"
+  },
+  "firstDayWeatherHint": {
+    "message": "你输入的城市会发到 nexuscortex.dev 查天气，不读取你的位置。"
+  },
+  "firstDayClose": {
+    "message": "关闭，以后不再问"
+  },
   "hideTodos": {
     "message": "隐藏待办"
   },
@@ -1395,6 +1803,93 @@
   },
   "liveHint": {
     "message": "动态背景：只下载一次，之后从这台电脑播放。会稍微多耗一点电。"
+  },
+  "galleryOpen": {
+    "message": "全部背景"
+  },
+  "galleryTitle": {
+    "message": "换背景"
+  },
+  "galleryCatAll": {
+    "message": "全部"
+  },
+  "galleryCatMountains": {
+    "message": "山和湖"
+  },
+  "galleryCatSea": {
+    "message": "海"
+  },
+  "galleryCatSky": {
+    "message": "天空"
+  },
+  "galleryCatNature": {
+    "message": "森林和沙漠"
+  },
+  "galleryCatFields": {
+    "message": "花和田野"
+  },
+  "galleryCatCity": {
+    "message": "城市"
+  },
+  "galleryCatLive": {
+    "message": "会动的"
+  },
+  "galleryCatSolid": {
+    "message": "颜色"
+  },
+  "galleryCatMine": {
+    "message": "我的图片"
+  },
+  "galleryDailyTitle": {
+    "message": "每天换一张"
+  },
+  "galleryDailyHint": {
+    "message": "选它就不固定某一张"
+  },
+  "galleryLiveBadge": {
+    "message": "会动，稍微费电"
+  },
+  "galleryUploadImage": {
+    "message": "用我的图片"
+  },
+  "galleryMyImage": {
+    "message": "我上传的图片"
+  },
+  "galleryMyVideo": {
+    "message": "我上传的视频"
+  },
+  "galleryRestore": {
+    "message": "还原"
+  },
+  "galleryApplied": {
+    "message": "已经换上了，后面就是效果"
+  },
+  "galleryRestored": {
+    "message": "已还原到打开前的背景"
+  },
+  "galleryLoadingPhoto": {
+    "message": "正在下载高清图…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "当前离线，先显示小图，联网后再换高清图"
+  },
+  "galleryLoadingLive": {
+    "message": "正在下载动态背景…"
+  },
+  "galleryOfflineLive": {
+    "message": "当前离线，联网后再下载动态背景"
+  },
+  "galleryOverriddenGroup": {
+    "message": "当前分组有自己的背景，这里换的是其他分组的"
+  },
+  "galleryOverriddenSpace": {
+    "message": "当前空间有自己的背景，这里换的是其他空间的"
+  },
+  "galleryFailedPhoto": {
+    "message": "没下载成，先显示小图，再点一次重试"
+  },
+  "galleryLoadingVideo": {
+    "message": "正在读取视频…"
   },
   "bgLoading": {
     "message": "正在加载动态背景"
@@ -2658,10 +3153,10 @@
     "message": "在侧栏查看并快捷开关已安装的浏览器扩展。"
   },
   "permNotificationsTitle": {
-    "message": "待办定时提醒"
+    "message": "待办提醒和计时器"
   },
   "permNotificationsDesc": {
-    "message": "待办到达截止时间时发送系统通知。"
+    "message": "待办到时间或计时器结束时，发送系统通知。"
   },
   "permGroupWeb": {
     "message": "网页内容读取（默认关闭）"

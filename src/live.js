@@ -97,6 +97,12 @@ export async function keepUpload(file) {
   return poster;
 }
 
+export async function restoreVideo(blob, poster) {
+  await keep('video', blob);
+  if (poster) await chrome.storage.local.set({ videoPoster: poster });
+  else await chrome.storage.local.remove('videoPoster');
+}
+
 // A JPEG of the video at `at` seconds (the first second of an uploaded video, as it may open on black; a clip's very
 // start, where it starts playing), at most 1920 pixels wide, to look sharp on a full screen; fails for a file the
 // browser can't play or that has no picture (sound only).

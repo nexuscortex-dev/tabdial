@@ -228,6 +228,93 @@
   "bgStars": {
     "message": "Fotka hvězdné oblohy"
   },
+  "bgGlacier": {
+    "message": "Fotka ledovcového jezera"
+  },
+  "bgAutumnlake": {
+    "message": "Fotka podzimního jezera"
+  },
+  "bgSakura": {
+    "message": "Fotka hory Fudži a třešňových květů"
+  },
+  "bgDawnpeaks": {
+    "message": "Fotka vrcholků za svítání"
+  },
+  "bgSnowrange": {
+    "message": "Fotka zasněžených hor a silnice"
+  },
+  "bgCanoe": {
+    "message": "Fotka červené kánoe u jezera"
+  },
+  "bgRidge": {
+    "message": "Fotka hor a jezer"
+  },
+  "bgTurquoise": {
+    "message": "Fotka tyrkysové zátoky"
+  },
+  "bgShore": {
+    "message": "Fotka písčité pláže"
+  },
+  "bgCove": {
+    "message": "Fotka skalního oblouku na pobřeží"
+  },
+  "bgCalmsea": {
+    "message": "Fotka klidného moře"
+  },
+  "bgDusksea": {
+    "message": "Fotka moře za soumraku"
+  },
+  "bgCloudsea": {
+    "message": "Fotka moře mraků"
+  },
+  "bgPinksky": {
+    "message": "Fotka růžové oblohy"
+  },
+  "bgStreaks": {
+    "message": "Fotka západu slunce s pruhovanými mraky"
+  },
+  "bgFujiclouds": {
+    "message": "Fotka růžových mraků"
+  },
+  "bgOverclouds": {
+    "message": "Fotka soumraku nad mraky"
+  },
+  "bgMistforest": {
+    "message": "Fotka mlhavého zeleného lesa"
+  },
+  "bgSnowforest": {
+    "message": "Fotka zasněženého lesa"
+  },
+  "bgAutumnaerial": {
+    "message": "Fotka podzimního lesa shora"
+  },
+  "bgPinkdunes": {
+    "message": "Fotka růžových dun"
+  },
+  "bgStarrydesert": {
+    "message": "Fotka hvězdné pouště"
+  },
+  "bgHills": {
+    "message": "Fotka zelených kopců"
+  },
+  "bgTeahills": {
+    "message": "Fotka čajových kopců"
+  },
+  "bgLavender": {
+    "message": "Fotka levandule"
+  },
+  "bgTulips": {
+    "message": "Fotka tulipánů"
+  },
+  "bgSkyline": {
+    "message": "Fotka panoramatu města"
+  },
+  "bgBluehour": {
+    "message": "Fotka města za soumraku"
+  },
+  "bgHazecity": {
+    "message": "Fotka města při západu slunce"
+  },
   "bgSunset": {
     "message": "Fotka západu slunce na horách"
   },
@@ -267,6 +354,33 @@
   "searchEngineAdd": {
     "message": "Přidat vyhledávač"
   },
+  "searchSuggestions": {
+    "message": "Návrhy vyhledávání"
+  },
+  "searchSuggestToggle": {
+    "message": "Návrhy"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Chcete vidět návrhy při psaní? Vyberte vyhledávač"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Zadaná slova se mu odešlou. Prohlížeč vás jednou požádá o povolení."
+  },
+  "searchSuggestAskNo": {
+    "message": "Ne, díky"
+  },
+  "searchSuggestWith": {
+    "message": "Vyhledat „$2“ přes $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Návrhy z $1. Klepnutím na ikonu vlevo ho změníte."
+  },
+  "searchSuggestOff": {
+    "message": "Vypnout návrhy"
+  },
+  "searchSuggestYourSite": {
+    "message": "Váš web, Enter otevře"
+  },
   "searchEngineUrl": {
     "message": "URL vyhledávání (použijte %s pro dotaz)"
   },
@@ -284,6 +398,177 @@
   },
   "openInNewTab": {
     "message": "Otevřít na nové kartě"
+  },
+  "addDialogTitle": {
+    "message": "Přidat"
+  },
+  "addTabSite": {
+    "message": "Web"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Kalendář"
+  },
+  "widgetCalendarDesc": {
+    "message": "Datum a celý měsíc po kliknutí"
+  },
+  "widgetCountdown": {
+    "message": "Odpočet"
+  },
+  "widgetCountdownDesc": {
+    "message": "Narozeniny, zkoušky, termíny"
+  },
+  "widgetClock": {
+    "message": "Světový čas"
+  },
+  "widgetClockDesc": {
+    "message": "Až 3 města"
+  },
+  "widgetTimer": {
+    "message": "Časovač"
+  },
+  "widgetTimerDesc": {
+    "message": "25 min soustředění nebo vlastní"
+  },
+  "widgetAlreadyHave": {
+    "message": "Počasí a úkoly už tu jsou:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Počasí"
+  },
+  "widgetTodoBtn": {
+    "message": "Úkoly"
+  },
+  "widgetLimit": {
+    "message": "Až $1 widgety"
+  },
+  "widgetsHeading": {
+    "message": "Widgety domovské stránky"
+  },
+  "widgetOpenMonth": {
+    "message": "Celý měsíc"
+  },
+  "widgetPrevMonth": {
+    "message": "Předchozí měsíc"
+  },
+  "widgetNextMonth": {
+    "message": "Další měsíc"
+  },
+  "widgetToday": {
+    "message": "Dnes"
+  },
+  "widgetYesterday": {
+    "message": "Včera"
+  },
+  "widgetTomorrow": {
+    "message": "Zítra"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Stejný čas"
+  },
+  "widgetHoursShort": {
+    "message": "$1 h"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 h $2 min"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 min"
+  },
+  "widgetDaysLeft_one": {
+    "message": "Zbývá $1 den"
+  },
+  "widgetDaysLeft_few": {
+    "message": "Zbývají $1 dny"
+  },
+  "widgetDaysLeft_other": {
+    "message": "Zbývá $1 dní"
+  },
+  "widgetDaysSince_one": {
+    "message": "Před $1 dnem"
+  },
+  "widgetDaysSince_few": {
+    "message": "Před $1 dny"
+  },
+  "widgetDaysSince_other": {
+    "message": "Před $1 dny"
+  },
+  "widgetInvalidDate": {
+    "message": "Neplatné datum"
+  },
+  "widgetUnknownZone": {
+    "message": "Neznámé časové pásmo"
+  },
+  "widgetTimerStart": {
+    "message": "Start"
+  },
+  "widgetTimerPause": {
+    "message": "Pauza"
+  },
+  "widgetTimerResume": {
+    "message": "Pokračovat"
+  },
+  "widgetTimerReset": {
+    "message": "Reset"
+  },
+  "widgetTimerDone": {
+    "message": "Čas vypršel"
+  },
+  "widgetTimerMinutes": {
+    "message": "Minuty (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Možnosti widgetu"
+  },
+  "widgetEdit": {
+    "message": "Upravit…"
+  },
+  "widgetRemove": {
+    "message": "Odebrat"
+  },
+  "widgetRemoved": {
+    "message": "Odebráno „$1“"
+  },
+  "widgetTitleLabel": {
+    "message": "Název"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "např. Narozeniny, Termín"
+  },
+  "widgetDateLabel": {
+    "message": "Datum"
+  },
+  "widgetCitySearch": {
+    "message": "Hledat město, zemi nebo pásmo"
+  },
+  "widgetCityLabel": {
+    "message": "Zobrazovaný název"
+  },
+  "widgetCityEmpty": {
+    "message": "Zatím žádná města"
+  },
+  "widgetCityLimit": {
+    "message": "Až $1 města"
+  },
+  "widgetCityNoMatch": {
+    "message": "Žádná odpovídající města"
+  },
+  "enlargeDial": {
+    "message": "Zvětšit"
+  },
+  "restoreSize": {
+    "message": "Původní velikost"
+  },
+  "wideDialLimit": {
+    "message": "Až $1 zvětšených webů"
   },
   "openDialsInNewTab": {
     "message": "Otevírat weby na nové kartě"
@@ -434,6 +719,69 @@
   },
   "syncStopAll": {
     "message": "Zastavit všude a smazat"
+  },
+  "phoneTitle": {
+    "message": "Zobrazit moje weby na telefonu"
+  },
+  "phoneHint": {
+    "message": "Naskenujte fotoaparátem telefonu. Bez aplikace a bez účtu."
+  },
+  "phoneStored": {
+    "message": "Po zapnutí se seznam vašich webů uloží na nexuscortex.dev zašifrovaný, takže ho nemůžeme přečíst. Kdokoli s kódem si ho může prohlédnout."
+  },
+  "phoneQrAlt": {
+    "message": "QR kód pro otevření webů na telefonu"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Na telefonu lze jen zobrazit a otevřít — nic nelze měnit"
+  },
+  "phoneRulePrivate": {
+    "message": "Poznámky, úkoly ani historie prohlížení se nikdy neposílají"
+  },
+  "phoneRuleWarning": {
+    "message": "Kdokoliv s tímto kódem uvidí váš seznam webů — nesdílejte ho"
+  },
+  "phoneCopyLink": {
+    "message": "Kopírovat odkaz"
+  },
+  "phoneLinkCopied": {
+    "message": "Odkaz zkopírován. Nechte si ho pro sebe."
+  },
+  "phoneRotate": {
+    "message": "Vyměnit kód (starý přestane platit)"
+  },
+  "phoneRotated": {
+    "message": "Nový kód je připraven. Starý kód již neplatí."
+  },
+  "phoneRotatedPending": {
+    "message": "Nový kód je připraven, ale starý se nepodařilo smazat. Tabdial to zkusí znovu online."
+  },
+  "phoneOffPending": {
+    "message": "Vypnuto, ale starý odkaz se nepodařilo smazat. Tabdial to zkusí znovu online."
+  },
+  "phoneOff": {
+    "message": "Vypnuto a smazáno."
+  },
+  "phoneUnavailable": {
+    "message": "Zobrazení na telefonu ještě není spuštěno."
+  },
+  "phoneOffline": {
+    "message": "Nepodařilo se spojit se serverem. Zkuste to znovu."
+  },
+  "phoneTooLong": {
+    "message": "Seznam webů je pro zobrazení na telefonu příliš velký."
+  },
+  "phoneRateLimited": {
+    "message": "Příliš mnoho pokusů. Počkejte prosím minutu."
+  },
+  "phoneFailed": {
+    "message": "Aktualizace se nezdařila. Zkuste to znovu."
+  },
+  "phoneLastUpdated": {
+    "message": "Naposledy aktualizováno: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Poslední aktualizace selhala — zkusí se znovu automaticky."
   },
   "confirmSyncStopAll": {
     "message": "Zastavit synchronizaci mezi prohlížeči všude? Seznam na nexuscortex.dev se smaže a ostatní prohlížeče se zastaví, až příště otevřou novou kartu. Každý prohlížeč si ponechá své weby."
@@ -740,6 +1088,9 @@
   },
   "addedSites": {
     "message": "Přidáno: $1."
+  },
+  "addedSitesTo": {
+    "message": "Přidáno $1 do „$2“."
   },
   "mostVisitedAlreadyHere": {
     "message": "Vaše nejnavštěvovanější weby už tu jsou."
@@ -1098,6 +1449,72 @@
   "todos": {
     "message": "Úkoly"
   },
+  "googleApps": {
+    "message": "Aplikace Google"
+  },
+  "showGoogleApps": {
+    "message": "Zobrazit tlačítko Aplikace Google"
+  },
+  "appsPickForHome": {
+    "message": "Přidat vybrané na domovskou stránku"
+  },
+  "appsHideButton": {
+    "message": "Skrýt toto tlačítko"
+  },
+  "appsAdd": {
+    "message": "Přidat na domovskou stránku"
+  },
+  "appsAddCount_one": {
+    "message": "Přidat ($1)"
+  },
+  "appsAddCount_few": {
+    "message": "Přidat ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Přidat ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Přidáno"
+  },
+  "appDrive": {
+    "message": "Disk"
+  },
+  "appCalendar": {
+    "message": "Kalendář"
+  },
+  "appDocs": {
+    "message": "Dokumenty"
+  },
+  "appSheets": {
+    "message": "Tabulky"
+  },
+  "appMaps": {
+    "message": "Mapy"
+  },
+  "appPhotos": {
+    "message": "Fotky"
+  },
+  "appTranslate": {
+    "message": "Překladač"
+  },
+  "firstDayTitle": {
+    "message": "Chcete sem přidat ještě něco?"
+  },
+  "firstDayWeather": {
+    "message": "Počasí"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Počasí pro které město?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Zobrazit"
+  },
+  "firstDayWeatherHint": {
+    "message": "Zadané město se odešle na nexuscortex.dev, kde se zjistí počasí. Vaše poloha se nečte."
+  },
+  "firstDayClose": {
+    "message": "Zavřít a znovu se neptat"
+  },
   "hideTodos": {
     "message": "Skrýt úkoly"
   },
@@ -1354,6 +1771,93 @@
   },
   "liveHint": {
     "message": "Pohyblivá pozadí: stáhnou se jednou a pak se přehrávají z tohoto počítače. Spotřebují trochu víc baterie."
+  },
+  "galleryOpen": {
+    "message": "Všechna pozadí"
+  },
+  "galleryTitle": {
+    "message": "Změnit pozadí"
+  },
+  "galleryCatAll": {
+    "message": "Vše"
+  },
+  "galleryCatMountains": {
+    "message": "Hory a jezera"
+  },
+  "galleryCatSea": {
+    "message": "Moře"
+  },
+  "galleryCatSky": {
+    "message": "Obloha"
+  },
+  "galleryCatNature": {
+    "message": "Lesy a poušť"
+  },
+  "galleryCatFields": {
+    "message": "Květiny a pole"
+  },
+  "galleryCatCity": {
+    "message": "Město"
+  },
+  "galleryCatLive": {
+    "message": "Pohyblivá"
+  },
+  "galleryCatSolid": {
+    "message": "Barvy"
+  },
+  "galleryCatMine": {
+    "message": "Moje obrázky"
+  },
+  "galleryDailyTitle": {
+    "message": "Nový každý den"
+  },
+  "galleryDailyHint": {
+    "message": "Mění se každý den místo pevného pozadí"
+  },
+  "galleryLiveBadge": {
+    "message": "Pohyblivé · víc baterie"
+  },
+  "galleryUploadImage": {
+    "message": "Použít vlastní obrázek"
+  },
+  "galleryMyImage": {
+    "message": "Můj nahraný obrázek"
+  },
+  "galleryMyVideo": {
+    "message": "Moje nahrané video"
+  },
+  "galleryRestore": {
+    "message": "Obnovit"
+  },
+  "galleryApplied": {
+    "message": "Použito — náhled je za oknem"
+  },
+  "galleryRestored": {
+    "message": "Obnoveno předchozí pozadí"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Stahuje se plná fotka…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Offline — zobrazuje se náhled; plná fotka se stáhne po připojení"
+  },
+  "galleryLoadingLive": {
+    "message": "Stahuje se pohyblivé pozadí…"
+  },
+  "galleryOfflineLive": {
+    "message": "Offline — pohyblivé pozadí se stáhne po připojení"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Tato skupina má vlastní pozadí — měníte pozadí pro ostatní skupiny"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Tento prostor má vlastní pozadí — měníte pozadí pro ostatní prostory"
+  },
+  "galleryFailedPhoto": {
+    "message": "Stažení se nezdařilo — zobrazuje se náhled, klikněte znovu pro opakování"
+  },
+  "galleryLoadingVideo": {
+    "message": "Načítá se video…"
   },
   "bgLoading": {
     "message": "Načítá se pohyblivé pozadí"
@@ -2617,10 +3121,10 @@
     "message": "Zobrazte a přepínejte nainstalovaná rozšíření z panelu."
   },
   "permNotificationsTitle": {
-    "message": "Připomínky úkolů"
+    "message": "Připomínky a časovač"
   },
   "permNotificationsDesc": {
-    "message": "Zobrazovat oznámení při splatnosti úkolu."
+    "message": "Zobrazovat oznámení při splatnosti úkolu nebo po doběhnutí časovače."
   },
   "permGroupWeb": {
     "message": "Čtení obsahu webů (ve výchozím stavu vypnuto)"

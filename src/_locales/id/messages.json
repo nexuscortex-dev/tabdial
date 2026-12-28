@@ -216,6 +216,93 @@
   "bgStars": {
     "message": "Foto langit berbintang"
   },
+  "bgGlacier": {
+    "message": "Foto danau glasial"
+  },
+  "bgAutumnlake": {
+    "message": "Foto danau musim gugur"
+  },
+  "bgSakura": {
+    "message": "Foto Gunung Fuji dan bunga sakura"
+  },
+  "bgDawnpeaks": {
+    "message": "Foto puncak saat fajar"
+  },
+  "bgSnowrange": {
+    "message": "Foto pegunungan salju dan jalan"
+  },
+  "bgCanoe": {
+    "message": "Foto kano merah di tepi danau"
+  },
+  "bgRidge": {
+    "message": "Foto pegunungan dan danau"
+  },
+  "bgTurquoise": {
+    "message": "Foto teluk biru kehijauan"
+  },
+  "bgShore": {
+    "message": "Foto pantai berpasir"
+  },
+  "bgCove": {
+    "message": "Foto lengkungan batu di pesisir"
+  },
+  "bgCalmsea": {
+    "message": "Foto laut tenang"
+  },
+  "bgDusksea": {
+    "message": "Foto laut saat senja"
+  },
+  "bgCloudsea": {
+    "message": "Foto lautan awan"
+  },
+  "bgPinksky": {
+    "message": "Foto langit merah muda"
+  },
+  "bgStreaks": {
+    "message": "Foto matahari terbenam dengan awan bergaris"
+  },
+  "bgFujiclouds": {
+    "message": "Foto awan merah muda"
+  },
+  "bgOverclouds": {
+    "message": "Foto senja di atas awan"
+  },
+  "bgMistforest": {
+    "message": "Foto hutan hijau berkabut"
+  },
+  "bgSnowforest": {
+    "message": "Foto hutan bersalju"
+  },
+  "bgAutumnaerial": {
+    "message": "Foto hutan musim gugur dari atas"
+  },
+  "bgPinkdunes": {
+    "message": "Foto bukit pasir merah muda"
+  },
+  "bgStarrydesert": {
+    "message": "Foto gurun berbintang"
+  },
+  "bgHills": {
+    "message": "Foto bukit hijau"
+  },
+  "bgTeahills": {
+    "message": "Foto kebun teh"
+  },
+  "bgLavender": {
+    "message": "Foto bunga lavender"
+  },
+  "bgTulips": {
+    "message": "Foto bunga tulip"
+  },
+  "bgSkyline": {
+    "message": "Foto cakrawala kota"
+  },
+  "bgBluehour": {
+    "message": "Foto kota saat malam tiba"
+  },
+  "bgHazecity": {
+    "message": "Foto kota saat matahari terbenam"
+  },
   "bgSunset": {
     "message": "Foto matahari terbenam di pegunungan"
   },
@@ -255,6 +342,33 @@
   "searchEngineAdd": {
     "message": "Tambah mesin pencari"
   },
+  "searchSuggestions": {
+    "message": "Saran pencarian"
+  },
+  "searchSuggestToggle": {
+    "message": "Saran"
+  },
+  "searchSuggestAskTitle": {
+    "message": "Lihat saran saat mengetik? Pilih mesin pencari"
+  },
+  "searchSuggestAskDesc": {
+    "message": "Kata yang Anda ketik dikirim ke sana. Browser akan meminta izin sekali."
+  },
+  "searchSuggestAskNo": {
+    "message": "Tidak, terima kasih"
+  },
+  "searchSuggestWith": {
+    "message": "Cari “$2” dengan $1"
+  },
+  "searchSuggestFrom": {
+    "message": "Saran dari $1. Klik ikon di kiri untuk mengganti."
+  },
+  "searchSuggestOff": {
+    "message": "Matikan saran"
+  },
+  "searchSuggestYourSite": {
+    "message": "Situs Anda, Enter untuk membuka"
+  },
   "searchEngineUrl": {
     "message": "URL pencarian (gunakan %s untuk kata kunci)"
   },
@@ -272,6 +386,171 @@
   },
   "openInNewTab": {
     "message": "Buka di tab baru"
+  },
+  "addDialogTitle": {
+    "message": "Tambah"
+  },
+  "addTabSite": {
+    "message": "Situs web"
+  },
+  "addTabWidget": {
+    "message": "Widget"
+  },
+  "widgetCalendar": {
+    "message": "Kalender"
+  },
+  "widgetCalendarDesc": {
+    "message": "Lihat tanggal, klik untuk sebulan"
+  },
+  "widgetCountdown": {
+    "message": "Hitung mundur"
+  },
+  "widgetCountdownDesc": {
+    "message": "Ulang tahun, ujian, tenggat"
+  },
+  "widgetClock": {
+    "message": "Jam dunia"
+  },
+  "widgetClockDesc": {
+    "message": "Maksimal 3 kota"
+  },
+  "widgetTimer": {
+    "message": "Timer"
+  },
+  "widgetTimerDesc": {
+    "message": "Fokus 25 mnt atau atur sendiri"
+  },
+  "widgetAlreadyHave": {
+    "message": "Cuaca dan tugas sudah tersedia:"
+  },
+  "widgetWeatherBtn": {
+    "message": "Cuaca"
+  },
+  "widgetTodoBtn": {
+    "message": "Tugas"
+  },
+  "widgetLimit": {
+    "message": "Maksimal $1 widget"
+  },
+  "widgetsHeading": {
+    "message": "Widget beranda"
+  },
+  "widgetOpenMonth": {
+    "message": "Sebulan penuh"
+  },
+  "widgetPrevMonth": {
+    "message": "Bulan sebelumnya"
+  },
+  "widgetNextMonth": {
+    "message": "Bulan berikutnya"
+  },
+  "widgetToday": {
+    "message": "Hari ini"
+  },
+  "widgetYesterday": {
+    "message": "Kemarin"
+  },
+  "widgetTomorrow": {
+    "message": "Besok"
+  },
+  "widgetAhead": {
+    "message": "+$1"
+  },
+  "widgetBehind": {
+    "message": "−$1"
+  },
+  "widgetSameTime": {
+    "message": "Waktu sama"
+  },
+  "widgetHoursShort": {
+    "message": "$1 jam"
+  },
+  "widgetHoursMinShort": {
+    "message": "$1 j $2 m"
+  },
+  "widgetMinutesShort": {
+    "message": "$1 mnt"
+  },
+  "widgetDaysLeft_one": {
+    "message": "$1 hari lagi"
+  },
+  "widgetDaysLeft_other": {
+    "message": "$1 hari lagi"
+  },
+  "widgetDaysSince_one": {
+    "message": "$1 hari lalu"
+  },
+  "widgetDaysSince_other": {
+    "message": "$1 hari lalu"
+  },
+  "widgetInvalidDate": {
+    "message": "Tanggal tidak valid"
+  },
+  "widgetUnknownZone": {
+    "message": "Zona waktu tidak dikenal"
+  },
+  "widgetTimerStart": {
+    "message": "Mulai"
+  },
+  "widgetTimerPause": {
+    "message": "Jeda"
+  },
+  "widgetTimerResume": {
+    "message": "Lanjutkan"
+  },
+  "widgetTimerReset": {
+    "message": "Reset"
+  },
+  "widgetTimerDone": {
+    "message": "Waktu habis"
+  },
+  "widgetTimerMinutes": {
+    "message": "Menit (1–180)"
+  },
+  "widgetMenu": {
+    "message": "Opsi widget"
+  },
+  "widgetEdit": {
+    "message": "Ubah…"
+  },
+  "widgetRemove": {
+    "message": "Hapus"
+  },
+  "widgetRemoved": {
+    "message": "“$1” dihapus"
+  },
+  "widgetTitleLabel": {
+    "message": "Judul"
+  },
+  "widgetTitlePlaceholder": {
+    "message": "mis. Ulang tahun, Tenggat"
+  },
+  "widgetDateLabel": {
+    "message": "Tanggal"
+  },
+  "widgetCitySearch": {
+    "message": "Cari kota, negara, atau zona waktu"
+  },
+  "widgetCityLabel": {
+    "message": "Nama tampilan"
+  },
+  "widgetCityEmpty": {
+    "message": "Belum ada kota ditambahkan"
+  },
+  "widgetCityLimit": {
+    "message": "Maksimal $1 kota"
+  },
+  "widgetCityNoMatch": {
+    "message": "Kota tidak ditemukan"
+  },
+  "enlargeDial": {
+    "message": "Perbesar"
+  },
+  "restoreSize": {
+    "message": "Ukuran normal"
+  },
+  "wideDialLimit": {
+    "message": "Maksimal $1 situs diperbesar"
   },
   "openDialsInNewTab": {
     "message": "Buka situs di tab baru"
@@ -422,6 +701,69 @@
   },
   "syncStopAll": {
     "message": "Hentikan di semua tempat dan hapus"
+  },
+  "phoneTitle": {
+    "message": "Lihat situs saya di ponsel"
+  },
+  "phoneHint": {
+    "message": "Pindai dengan kamera ponsel. Tanpa aplikasi, tanpa akun."
+  },
+  "phoneStored": {
+    "message": "Jika diaktifkan, daftar situs Anda disimpan terenkripsi di nexuscortex.dev, jadi kami tidak dapat membacanya. Siapa pun yang punya kodenya dapat melihatnya."
+  },
+  "phoneQrAlt": {
+    "message": "Kode QR untuk membuka situs Anda di ponsel"
+  },
+  "phoneRuleReadOnly": {
+    "message": "Di ponsel hanya bisa lihat dan buka — tidak bisa diubah"
+  },
+  "phoneRulePrivate": {
+    "message": "Catatan, tugas, dan riwayat penjelajahan tidak pernah disertakan"
+  },
+  "phoneRuleWarning": {
+    "message": "Siapa pun dengan kode ini dapat melihat daftar situs Anda — jangan bagikan"
+  },
+  "phoneCopyLink": {
+    "message": "Salin tautan"
+  },
+  "phoneLinkCopied": {
+    "message": "Tautan disalin. Jaga kerahasiaannya."
+  },
+  "phoneRotate": {
+    "message": "Buat kode baru (yang lama tidak berlaku)"
+  },
+  "phoneRotated": {
+    "message": "Kode baru siap. Kode lama sudah dinonaktifkan."
+  },
+  "phoneRotatedPending": {
+    "message": "Kode baru siap, tetapi kode lama belum dapat dihapus. Akan dicoba lagi saat online."
+  },
+  "phoneOffPending": {
+    "message": "Dimatikan, tetapi tautan lama belum dapat dihapus. Akan dicoba lagi saat online."
+  },
+  "phoneOff": {
+    "message": "Dimatikan dan dihapus."
+  },
+  "phoneUnavailable": {
+    "message": "Tampilan ponsel belum dibuka."
+  },
+  "phoneOffline": {
+    "message": "Tidak dapat menghubungi server. Silakan coba lagi."
+  },
+  "phoneTooLong": {
+    "message": "Daftar situs Anda terlalu besar untuk tampilan ponsel."
+  },
+  "phoneRateLimited": {
+    "message": "Terlalu banyak percobaan. Tunggu sebentar."
+  },
+  "phoneFailed": {
+    "message": "Gagal memperbarui tampilan ponsel. Silakan coba lagi."
+  },
+  "phoneLastUpdated": {
+    "message": "Terakhir diperbarui: $1"
+  },
+  "phoneLastSyncFailed": {
+    "message": "Pembaruan terakhir gagal — akan dicoba lagi secara otomatis."
   },
   "confirmSyncStopAll": {
     "message": "Hentikan sinkronisasi antar-browser di semua tempat? Daftar di nexuscortex.dev akan dihapus, dan browser Anda yang lain berhenti saat berikutnya membuka tab baru. Setiap browser tetap menyimpan situsnya."
@@ -728,6 +1070,9 @@
   },
   "addedSites": {
     "message": "$1 ditambahkan."
+  },
+  "addedSitesTo": {
+    "message": "Menambahkan $1 ke “$2”."
   },
   "mostVisitedAlreadyHere": {
     "message": "Situs yang paling sering Anda kunjungi sudah ada di sini."
@@ -1083,6 +1428,69 @@
   "todos": {
     "message": "Tugas"
   },
+  "googleApps": {
+    "message": "Aplikasi Google"
+  },
+  "showGoogleApps": {
+    "message": "Tampilkan tombol aplikasi Google"
+  },
+  "appsPickForHome": {
+    "message": "Tambahkan ke beranda"
+  },
+  "appsHideButton": {
+    "message": "Sembunyikan tombol ini"
+  },
+  "appsAdd": {
+    "message": "Tambah ke beranda"
+  },
+  "appsAddCount_one": {
+    "message": "Tambah ($1)"
+  },
+  "appsAddCount_other": {
+    "message": "Tambah ($1)"
+  },
+  "appsAlreadyOnHome": {
+    "message": "Ditambahkan"
+  },
+  "appDrive": {
+    "message": "Drive"
+  },
+  "appCalendar": {
+    "message": "Kalender"
+  },
+  "appDocs": {
+    "message": "Dokumen"
+  },
+  "appSheets": {
+    "message": "Spreadsheet"
+  },
+  "appMaps": {
+    "message": "Maps"
+  },
+  "appPhotos": {
+    "message": "Foto"
+  },
+  "appTranslate": {
+    "message": "Terjemahan"
+  },
+  "firstDayTitle": {
+    "message": "Mau tambahkan yang lain?"
+  },
+  "firstDayWeather": {
+    "message": "Cuaca"
+  },
+  "firstDayWeatherAsk": {
+    "message": "Cuaca untuk kota mana?"
+  },
+  "firstDayWeatherShow": {
+    "message": "Tampilkan"
+  },
+  "firstDayWeatherHint": {
+    "message": "Kota yang Anda ketik dikirim ke nexuscortex.dev untuk mencari cuacanya. Lokasi Anda tidak dibaca."
+  },
+  "firstDayClose": {
+    "message": "Tutup dan jangan tanya lagi"
+  },
   "hideTodos": {
     "message": "Sembunyikan tugas"
   },
@@ -1327,6 +1735,93 @@
   },
   "liveHint": {
     "message": "Latar bergerak: diunduh sekali, lalu diputar dari komputer ini. Sedikit lebih boros baterai."
+  },
+  "galleryOpen": {
+    "message": "Semua latar"
+  },
+  "galleryTitle": {
+    "message": "Ganti latar"
+  },
+  "galleryCatAll": {
+    "message": "Semua"
+  },
+  "galleryCatMountains": {
+    "message": "Gunung & danau"
+  },
+  "galleryCatSea": {
+    "message": "Laut"
+  },
+  "galleryCatSky": {
+    "message": "Langit"
+  },
+  "galleryCatNature": {
+    "message": "Hutan & gurun"
+  },
+  "galleryCatFields": {
+    "message": "Bunga & padang"
+  },
+  "galleryCatCity": {
+    "message": "Kota"
+  },
+  "galleryCatLive": {
+    "message": "Bergerak"
+  },
+  "galleryCatSolid": {
+    "message": "Warna"
+  },
+  "galleryCatMine": {
+    "message": "Gambar saya"
+  },
+  "galleryDailyTitle": {
+    "message": "Baru setiap hari"
+  },
+  "galleryDailyHint": {
+    "message": "Berganti tiap hari, tidak tetap"
+  },
+  "galleryLiveBadge": {
+    "message": "Bergerak · sedikit lebih boros daya"
+  },
+  "galleryUploadImage": {
+    "message": "Pakai gambar saya"
+  },
+  "galleryMyImage": {
+    "message": "Gambar unggahan saya"
+  },
+  "galleryMyVideo": {
+    "message": "Video unggahan saya"
+  },
+  "galleryRestore": {
+    "message": "Pulihkan"
+  },
+  "galleryApplied": {
+    "message": "Diterapkan — pratinjau di belakang"
+  },
+  "galleryRestored": {
+    "message": "Dikembalikan ke latar sebelumnya"
+  },
+  "galleryLoadingPhoto": {
+    "message": "Mengunduh foto penuh…"
+  },
+  "galleryOfflinePhoto": {
+    "message": "Luring — pratinjau tampil; foto penuh dimuat saat daring"
+  },
+  "galleryLoadingLive": {
+    "message": "Mengunduh latar bergerak…"
+  },
+  "galleryOfflineLive": {
+    "message": "Luring — latar bergerak diunduh saat daring"
+  },
+  "galleryOverriddenGroup": {
+    "message": "Grup ini punya latar sendiri — perubahan berlaku untuk grup lain"
+  },
+  "galleryOverriddenSpace": {
+    "message": "Ruang ini punya latar sendiri — perubahan berlaku untuk ruang lain"
+  },
+  "galleryFailedPhoto": {
+    "message": "Gagal mengunduh — pratinjau tampil; klik lagi untuk mencoba ulang"
+  },
+  "galleryLoadingVideo": {
+    "message": "Memuat video…"
   },
   "bgLoading": {
     "message": "Memuat latar bergerak"
@@ -2590,10 +3085,10 @@
     "message": "Lihat dan aktif/nonaktifkan ekstensi terpasang dari laci."
   },
   "permNotificationsTitle": {
-    "message": "Pengingat tugas"
+    "message": "Pengingat dan timer"
   },
   "permNotificationsDesc": {
-    "message": "Tampilkan notifikasi desktop saat tugas jatuh tempo."
+    "message": "Tampilkan notifikasi desktop saat tugas jatuh tempo atau timer selesai."
   },
   "permGroupWeb": {
     "message": "Akses konten situs web (mati secara default)"
