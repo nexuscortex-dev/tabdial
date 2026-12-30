@@ -847,7 +847,7 @@
     "message": "該副本已不存在。"
   },
   "unlockPitch": {
-    "message": "解鎖 Tabdial Pro：含 2,000 永不過期雲端 AI 點數（約 200 次簡報或 2,000 次 AI 分組），以及 AI 整理、全庫體檢、場景空間、已儲存工作階段、分組外觀與團隊全部進階功能。"
+    "message": "解鎖 Tabdial Pro：AI 整理、全庫體檢、場景空間、分組外觀、已儲存工作階段、2,000 永不過期雲端 AI 點數（約 200 次簡報或 2,000 次 AI 分組）與團隊全部進階功能。"
   },
   "unlockTerms": {
     "message": "一次性付費 $$9，無需訂閱。不滿意？30 天內發郵件給我們即可全額退款。"
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "讓團隊使用相同的網站。團隊分組會顯示在每個人的新分頁上，位於他們自己的分組旁邊，只有團隊管理員可以修改。加入免費，無需帳號。團隊分組加密儲存在 nexuscortex.dev 上，金鑰只包含在團隊的邀請連結中，所以我們無法讀取。團隊網站的縮圖也會共享：管理員設定的圖片（包括頁面截圖），所有成員都能看到。"
   },
+  "teamsSyncNote": {
+    "message": "團隊與上面的同步碼無關。",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "邀請連結"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "顯示 Google 應用程式按鈕"
+  },
+  "showTaskCardsSwitch": {
+    "message": "頂欄顯示任務卡切換",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "有任務卡時一律顯示。",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "挑幾個放到首頁"
@@ -2613,7 +2625,11 @@
     "message": "雲端 AI 與自備 API Key"
   },
   "byokHint": {
-    "message": "自備 API Key（選用，免費）。你的金鑰只保存在此瀏覽器中，絕不同步，也不會包含在備份裡。"
+    "message": "你的金鑰只保存在此瀏覽器中，絕不同步，也不會包含在備份裡。"
+  },
+  "byokDetails": {
+    "message": "使用自己的 API Key（選用，免費）",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "服務商"

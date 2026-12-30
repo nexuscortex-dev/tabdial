@@ -847,7 +847,7 @@
     "message": "Bu kopya artık yok."
   },
   "unlockPitch": {
-    "message": "Tabdial Pro kilidini açın: süresiz 2.000 bulut YZ kredisi (200 özet veya 2.000 YZ gruplaması), YZ Sıralama, kütüphane temizliği, Alanlar, kayıtlı oturumlar, grup görünümleri ve Ekipler."
+    "message": "Tabdial Pro kilidini açın: YZ Sıralama, kütüphane temizliği, Alanlar, grup görünümleri, kayıtlı oturumlar, süresiz 2.000 bulut YZ kredisi (200 özet veya 2.000 YZ gruplaması) ve Ekipler."
   },
   "unlockTerms": {
     "message": "Tek seferlik $$9, abonelik yok. Memnun kalmadınız mı? 30 gün içinde bize e-posta gönderin, paranızın tamamını iade edelim."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Ekibinize aynı siteleri verin. Ekip grupları herkesin yeni sekmesinde kendi gruplarının yanında görünür ve onları yalnızca ekibin yöneticileri değiştirebilir. Katılmak ücretsizdir ve hesap gerektirmez. Ekip grupları nexuscortex.dev'de yalnızca ekibinizin davet bağlantısında bulunan bir anahtarla şifrelenmiş olarak saklanır, bu yüzden biz okuyamayız. Bir ekip sitesinin küçük resmi de paylaşılır: her üye, bir yöneticinin belirlediği resmi görür, sayfa ekran görüntüsü dahil."
   },
+  "teamsSyncNote": {
+    "message": "Ekipler yukarıdaki eşitleme kodundan bağımsızdır.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Davet bağlantısı"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Google uygulamaları düğmesini göster"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Üst çubukta görev kartları geçişini göster",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Görev kartlarınız olduğu sürece her zaman görünür.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Bazılarını ana sayfaya ekle"
@@ -2613,7 +2625,11 @@
     "message": "Bulut YZ ve kendi API anahtarınız"
   },
   "byokHint": {
-    "message": "Kendi API anahtarınız (isteğe bağlı, ücretsiz). Anahtarınız yalnızca bu tarayıcıda kalır; asla senkronize edilmez veya yedeklere eklenmez."
+    "message": "Anahtarınız yalnızca bu tarayıcıda kalır; asla senkronize edilmez veya yedeklere eklenmez."
+  },
+  "byokDetails": {
+    "message": "Kendi API anahtarımı kullan (isteğe bağlı, ücretsiz)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Sağlayıcı"

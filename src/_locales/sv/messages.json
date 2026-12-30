@@ -847,7 +847,7 @@
     "message": "Den kopian finns inte längre."
   },
   "unlockPitch": {
-    "message": "Lås upp Tabdial Pro: 2 000 utgångsfria moln-AI-poäng (200 sammanfattningar eller 2 000 AI-grupperingar), AI-sortering, städning, Utrymmen, sparade sessioner, gruppstilar och Team."
+    "message": "Lås upp Tabdial Pro: AI-sortering, städning, Utrymmen, gruppstilar, sparade sessioner, 2 000 utgångsfria moln-AI-poäng (200 sammanfattningar eller 2 000 AI-grupperingar) och Team."
   },
   "unlockTerms": {
     "message": "Engångsbelopp $$9, inget abonnemang. Inte nöjd? Mejla oss inom 30 dagar så får du alla pengar tillbaka."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Ge ditt team samma webbplatser. Teamgrupper visas på allas nya flik bredvid deras egna grupper, och bara teamets administratörer kan ändra dem. Att gå med är gratis och kräver inget konto. Teamgrupper lagras på nexuscortex.dev, krypterade med en nyckel som bara finns i teamets inbjudningslänk, så vi kan inte läsa dem. En teamwebbplats miniatyr delas också: alla medlemmar ser bilden en administratör väljer, även en skärmbild av en sida."
   },
+  "teamsSyncNote": {
+    "message": "Team är fristående från synkkoden ovan.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Inbjudningslänk"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Visa knappen Google-appar"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Visa växlaren för uppgiftskort i det övre fältet",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Visas alltid så länge du har uppgiftskort.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Lägg några på startsidan"
@@ -2613,7 +2625,11 @@
     "message": "Moln-AI och egen API-nyckel"
   },
   "byokHint": {
-    "message": "Egen API-nyckel (valfritt, gratis). Din nyckel stannar bara i den här webbläsaren och synkas eller säkerhetskopieras aldrig."
+    "message": "Din nyckel stannar bara i den här webbläsaren och synkas eller säkerhetskopieras aldrig."
+  },
+  "byokDetails": {
+    "message": "Använd min egen API-nyckel (valfritt, gratis)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Leverantör"

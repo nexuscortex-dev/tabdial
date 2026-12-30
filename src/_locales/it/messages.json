@@ -892,7 +892,7 @@
     "message": "Questa copia non è più disponibile."
   },
   "unlockPitch": {
-    "message": "Sblocca Tabdial Pro: 2.000 crediti IA cloud senza scadenza (200 sintesi o 2.000 raggruppamenti IA), ordinamento IA, pulizia libreria, Spazi, sessioni salvate, stili per gruppo e Team."
+    "message": "Sblocca Tabdial Pro: ordinamento IA, pulizia libreria, Spazi, stili per gruppo, sessioni salvate, 2.000 crediti IA cloud senza scadenza (200 sintesi o 2.000 raggruppamenti IA) e Team."
   },
   "unlockTerms": {
     "message": "$$9 una tantum, nessun abbonamento. Non ti convince? Scrivici via email entro 30 giorni per un rimborso completo.",
@@ -1219,6 +1219,10 @@
   "teamsHint": {
     "message": "Dai al tuo team le stesse scorciatoie. I gruppi del team compaiono nella nuova scheda di tutti, accanto ai loro gruppi, e solo gli amministratori del team possono modificarli. Unirsi è gratis e non serve un account. I gruppi del team sono salvati su nexuscortex.dev, crittografati con una chiave che solo il link di invito del tuo team contiene, quindi non possiamo leggerli. Anche la miniatura di una scorciatoia del team è condivisa: tutti i membri vedono l'immagine scelta da un amministratore, compresa la schermata di una pagina."
   },
+  "teamsSyncNote": {
+    "message": "I team sono indipendenti dal codice di sincronizzazione qui sopra.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Link di invito"
   },
@@ -1501,6 +1505,14 @@
   },
   "showGoogleApps": {
     "message": "Mostra pulsante App Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Mostra il selettore delle schede attività nella barra in alto",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Sempre visibile finché hai schede attività.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Aggiungi alla home"
@@ -2681,7 +2693,11 @@
     "message": "IA cloud e chiave API personale"
   },
   "byokHint": {
-    "message": "La tua chiave API (facoltativa, gratuita). La chiave resta solo in questo browser e non viene mai sincronizzata né inclusa nei backup."
+    "message": "La chiave resta solo in questo browser e non viene mai sincronizzata né inclusa nei backup."
+  },
+  "byokDetails": {
+    "message": "Usa la mia chiave API (facoltativa, gratuita)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Fornitore"

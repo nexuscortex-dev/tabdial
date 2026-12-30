@@ -847,7 +847,7 @@
     "message": "Bản sao đó không còn nữa."
   },
   "unlockPitch": {
-    "message": "Mở khóa Tabdial Pro: 2.000 tín dụng AI đám mây không hết hạn (200 bản tóm tắt hoặc 2.000 lần nhóm AI), AI Sắp xếp, dọn thư viện, Không gian, phiên đã lưu, giao diện nhóm và Nhóm làm việc."
+    "message": "Mở khóa Tabdial Pro: AI Sắp xếp, dọn thư viện, Không gian, giao diện nhóm, phiên đã lưu, 2.000 tín dụng AI đám mây không hết hạn (200 bản tóm tắt hoặc 2.000 lần nhóm AI) và Nhóm làm việc."
   },
   "unlockTerms": {
     "message": "Trả một lần $$9, không thuê bao. Không hài lòng? Gửi email cho chúng tôi trong vòng 30 ngày để được hoàn tiền đầy đủ."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Cho cả nhóm làm việc dùng cùng các trang web. Nhóm chung hiện trên thẻ mới của mọi người, cạnh nhóm riêng của họ, và chỉ quản trị viên mới sửa được. Tham gia miễn phí, không cần tài khoản. Nhóm chung được lưu trên nexuscortex.dev, mã hóa bằng một khóa chỉ có trong liên kết mời của nhóm làm việc, nên chúng tôi không đọc được. Hình thu nhỏ của trang web chung cũng được chia sẻ: mọi thành viên thấy ảnh do quản trị viên đặt, kể cả ảnh chụp trang."
   },
+  "teamsSyncNote": {
+    "message": "Nhóm làm việc không liên quan đến mã đồng bộ ở trên.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Liên kết mời"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Hiện nút Ứng dụng Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Hiện nút chuyển thẻ công việc trên thanh trên cùng",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Luôn hiện khi bạn còn thẻ công việc.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Thêm vài ứng dụng vào trang chủ"
@@ -2613,7 +2625,11 @@
     "message": "AI đám mây & khóa API riêng"
   },
   "byokHint": {
-    "message": "API Key của riêng bạn (tùy chọn, miễn phí). Khóa chỉ lưu trong trình duyệt này, không bao giờ đồng bộ hay sao lưu."
+    "message": "Khóa chỉ lưu trong trình duyệt này, không bao giờ đồng bộ hay sao lưu."
+  },
+  "byokDetails": {
+    "message": "Dùng khóa API của riêng tôi (tùy chọn, miễn phí)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Nhà cung cấp"

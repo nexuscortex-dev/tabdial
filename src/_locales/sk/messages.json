@@ -865,7 +865,7 @@
     "message": "Táto kópia už nie je k dispozícii."
   },
   "unlockPitch": {
-    "message": "Odomknite Tabdial Pro: 2 000 nevypršujúcich cloudových AI kreditov (200 prehľadov alebo 2 000 AI zoskupení), AI triedenie, čistenie knižnice, Priestory, uložené relácie, vzhľady skupín a Tímy."
+    "message": "Odomknite Tabdial Pro: AI triedenie, čistenie knižnice, Priestory, vzhľady skupín, uložené relácie, 2 000 nevypršujúcich cloudových AI kreditov (200 prehľadov alebo 2 000 AI zoskupení) a Tímy."
   },
   "unlockTerms": {
     "message": "Jednorazovo $$9, bez predplatného. Nie ste spokojní? Napíšte nám do 30 dní a vrátime vám celú sumu."
@@ -1170,6 +1170,10 @@
   "teamsHint": {
     "message": "Dajte tímu rovnaké weby. Tímové skupiny sa každému zobrazia na novej karte vedľa jeho vlastných skupín a meniť ich môžu len správcovia tímu. Pripojenie je zadarmo a bez účtu. Tímové skupiny sú uložené na nexuscortex.dev, zašifrované kľúčom, ktorý má len pozvánka vášho tímu, takže ich nemôžeme prečítať. Náhľad tímového webu sa tiež zdieľa: každý člen vidí obrázok, ktorý nastaví správca, vrátane snímky stránky."
   },
+  "teamsSyncNote": {
+    "message": "Tímy nesúvisia so synchronizačným kódom vyššie.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Pozvánka"
   },
@@ -1454,6 +1458,14 @@
   },
   "showGoogleApps": {
     "message": "Zobraziť tlačidlo Aplikácie Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Zobraziť prepínač kariet úloh na hornej lište",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Kým máte karty úloh, zobrazuje sa vždy.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Pridať vybrané na domovskú stránku"
@@ -2649,7 +2661,11 @@
     "message": "Cloudové AI a vlastný API kľúč"
   },
   "byokHint": {
-    "message": "Vlastný API kľúč (voliteľné, zadarmo). Kľúč zostáva len v tomto prehliadači a nikdy sa nesynchronizuje ani nezálohuje."
+    "message": "Kľúč zostáva len v tomto prehliadači a nikdy sa nesynchronizuje ani nezálohuje."
+  },
+  "byokDetails": {
+    "message": "Použiť vlastný API kľúč (voliteľné, zadarmo)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Poskytovateľ"

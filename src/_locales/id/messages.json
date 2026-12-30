@@ -847,7 +847,7 @@
     "message": "Salinan itu sudah tidak tersedia."
   },
   "unlockPitch": {
-    "message": "Buka Tabdial Pro: 2.000 kredit AI cloud tanpa kedaluwarsa (200 ringkasan atau 2.000 pengelompokan AI), AI Sort, pembersihan pustaka, Ruang, sesi tersimpan, tampilan grup, dan Tim."
+    "message": "Buka Tabdial Pro: AI Sort, pembersihan pustaka, Ruang, tampilan grup, sesi tersimpan, 2.000 kredit AI cloud tanpa kedaluwarsa (200 ringkasan atau 2.000 pengelompokan AI), dan Tim."
   },
   "unlockTerms": {
     "message": "Sekali bayar $$9, tanpa langganan. Tidak puas? Kirim email kepada kami dalam 30 hari untuk pengembalian dana penuh."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Berikan situs yang sama untuk tim Anda. Grup tim muncul di tab baru setiap orang di samping grup mereka sendiri, dan hanya admin tim yang dapat mengubahnya. Bergabung gratis dan tanpa akun. Grup tim disimpan di nexuscortex.dev, dienkripsi dengan kunci yang hanya ada di link undangan tim Anda, jadi kami tidak dapat membacanya. Gambar mini situs tim juga dibagikan: setiap anggota melihat gambar yang diatur admin, termasuk tangkapan layar halaman."
   },
+  "teamsSyncNote": {
+    "message": "Tim terpisah dari kode sinkronisasi di atas.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Link undangan"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Tampilkan tombol aplikasi Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Tampilkan pengalih kartu tugas di bilah atas",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Selalu tampil selama Anda punya kartu tugas.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Tambahkan ke beranda"
@@ -2613,7 +2625,11 @@
     "message": "AI Cloud & kunci API sendiri"
   },
   "byokHint": {
-    "message": "API Key sendiri (opsional, gratis). Kunci Anda hanya disimpan di browser ini dan tidak pernah disinkronkan atau disertakan dalam cadangan."
+    "message": "Kunci Anda hanya disimpan di browser ini dan tidak pernah disinkronkan atau disertakan dalam cadangan."
+  },
+  "byokDetails": {
+    "message": "Pakai kunci API sendiri (opsional, gratis)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Penyedia"

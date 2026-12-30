@@ -74,7 +74,7 @@
     <button id="sort-group" class="icon-btn" data-i18n-aria="sortGroup" hidden><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
     <button id="select" class="icon-btn select-btn" aria-pressed="false" data-i18n-aria="select" data-i18n-title="selectHint" hidden><svg class="i" aria-hidden="true"><use href="#i-select"/></svg></button>
   </div>
-  <div id="view-switch" class="view-switch" role="group" data-i18n-aria="viewSwitch">
+  <div id="view-switch" class="view-switch" role="group" data-i18n-aria="viewSwitch" hidden>
     <button type="button" data-view="classic" data-i18n="viewClassic"></button>
     <button type="button" data-view="workspace" data-i18n="viewWorkspace"></button>
   </div>
@@ -725,7 +725,6 @@
       <label><input type="radio" name="tab" value="sync" class="vh"><span data-i18n="sync"></span></label>
       <label><input type="radio" name="tab" value="jump" class="vh"><span data-i18n="jump"></span></label>
       <label><input type="radio" name="tab" value="backups" class="vh"><span data-i18n="backups"></span></label>
-      <label><input type="radio" name="tab" value="teams" class="vh"><span data-i18n="teams"></span></label>
       <label><input type="radio" name="tab" value="data" class="vh"><span data-i18n="yourData"></span></label>
       <label><input type="radio" name="tab" value="permissions" class="vh"><span data-i18n="permissionsTab"></span></label>
       <label><input type="radio" name="tab" value="unlock" class="vh"><span data-i18n="proTab"></span></label>
@@ -858,6 +857,8 @@
       <label class="check"><input id="wheel-groups-on" type="checkbox"><span data-i18n="wheelGroups"></span></label>
       <label class="check"><input id="newtab-on" type="checkbox"><span data-i18n="openDialsInNewTab"></span></label>
       <label class="check"><input id="google-apps-on" type="checkbox"><span data-i18n="showGoogleApps"></span></label>
+      <label class="check"><input id="cards-switch-on" type="checkbox" aria-describedby="cards-switch-note"><span data-i18n="showTaskCardsSwitch"></span></label>
+      <p id="cards-switch-note" class="hint" data-i18n="showTaskCardsSwitchNote" hidden></p>
       <label class="check"><input id="clock-on" type="checkbox"><span data-i18n="showClock"></span></label>
       <label id="clock-format-field" class="field" hidden><span data-i18n="clockFormat"></span>
         <select id="clock-format">
@@ -958,6 +959,30 @@
         </div>
         <p id="phone-status" class="status" role="status"></p>
       </div>
+      <div class="teams-box">
+        <p class="hint" data-i18n="teamsSyncNote"></p>
+        <details id="teams-section" class="look-fine">
+          <summary data-i18n="teams"></summary>
+          <div class="look-fine-body">
+            <p class="hint" data-i18n="teamsHint"></p>
+            <ul id="team-list" class="teams"></ul>
+            <div class="row">
+              <input id="invite-link" type="text" placeholder="https://nexuscortex.dev/tabdial/join/#…" data-i18n-aria="inviteLink" autocomplete="off" spellcheck="false">
+              <button type="button" id="invite-join" class="btn secondary" data-i18n="joinTeam"></button>
+            </div>
+            <details id="team-new">
+              <summary data-i18n="createTeam"></summary>
+              <p id="team-new-hint" class="hint"></p>
+              <div class="row">
+                <input id="team-name" type="text" data-i18n-placeholder="teamName" data-i18n-aria="teamName" autocomplete="off">
+                <input id="team-me" type="text" data-i18n-placeholder="yourName" data-i18n-aria="yourName" autocomplete="name">
+                <button type="button" id="team-create" class="btn" data-i18n="create"></button>
+              </div>
+            </details>
+            <p id="team-status" class="status" role="status"></p>
+          </div>
+        </details>
+      </div>
     </section>
     <section class="section" data-tab="jump">
       <p class="hint" data-i18n="jumpHint"></p>
@@ -1017,24 +1042,6 @@
         </div>
       </div>
       <p id="backup-status" class="status" role="status"></p>
-    </section>
-    <section class="section" data-tab="teams">
-      <p class="hint" data-i18n="teamsHint"></p>
-      <ul id="team-list" class="teams"></ul>
-      <div class="row">
-        <input id="invite-link" type="text" placeholder="https://nexuscortex.dev/tabdial/join/#…" data-i18n-aria="inviteLink" autocomplete="off" spellcheck="false">
-        <button type="button" id="invite-join" class="btn secondary" data-i18n="joinTeam"></button>
-      </div>
-      <details id="team-new">
-        <summary data-i18n="createTeam"></summary>
-        <p id="team-new-hint" class="hint"></p>
-        <div class="row">
-          <input id="team-name" type="text" data-i18n-placeholder="teamName" data-i18n-aria="teamName" autocomplete="off">
-          <input id="team-me" type="text" data-i18n-placeholder="yourName" data-i18n-aria="yourName" autocomplete="name">
-          <button type="button" id="team-create" class="btn" data-i18n="create"></button>
-        </div>
-      </details>
-      <p id="team-status" class="status" role="status"></p>
     </section>
     <section class="section" data-tab="data">
       <p class="hint" data-i18n="yourDataHint"></p>
@@ -1127,12 +1134,12 @@
         <p class="hint" data-i18n="proUnlockedNote"></p>
       </div>
       <ul id="pro-features" class="pro-feature-list">
-        <li><span class="pro-feature-copy" data-i18n="proFeatureWorkspace"></span><button type="button" class="btn secondary" data-pro-action="whatsnew" data-i18n="whatsNewOpen"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureSort"></span><button type="button" class="btn secondary" data-pro-action="sort" data-i18n="proActionTry"></button></li>
         <li><span class="pro-feature-copy"><span data-i18n="proFeatureCleanup"></span><span id="pro-cleanup-badge" class="cleanup-badge" hidden></span></span><button type="button" class="btn secondary" data-pro-action="cleanup" data-i18n="proActionScan"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureSpaces"></span><button type="button" class="btn secondary" data-pro-action="spaces" data-i18n="proActionTry"></button></li>
-        <li><span class="pro-feature-copy" data-i18n="proFeatureSessions"></span><button type="button" class="btn secondary" data-pro-action="sessions" data-i18n="proActionOpen"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureLook"></span><button type="button" class="btn secondary" data-pro-action="look" data-i18n="proActionPreview"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureSessions"></span><button type="button" class="btn secondary" data-pro-action="sessions" data-i18n="proActionOpen"></button></li>
+        <li><span class="pro-feature-copy" data-i18n="proFeatureWorkspace"></span><button type="button" class="btn secondary" data-pro-action="whatsnew" data-i18n="whatsNewOpen"></button></li>
         <li><span class="pro-feature-copy" data-i18n="proFeatureTeams"></span><button type="button" class="btn secondary" data-pro-action="teams" data-i18n="proActionOpen"></button></li>
       </ul>
       <section id="byok-card" class="plus byok-card" aria-labelledby="byok-heading">
@@ -1145,15 +1152,20 @@
           </div>
         </div>
         <p class="hint" data-i18n="byokHint"></p>
-        <label class="field"><span data-i18n="byokProvider"></span><select id="byok-provider"></select></label>
-        <label class="field"><span data-i18n="byokProtocol"></span><select id="byok-protocol"></select></label>
-        <label class="field"><span data-i18n="byokBaseUrl"></span><input id="byok-base" type="url" autocomplete="off" spellcheck="false"></label>
-        <label class="field"><span data-i18n="byokModel"></span><input id="byok-model" type="text" autocomplete="off" spellcheck="false"></label>
-        <label class="field"><span data-i18n="byokApiKey"></span><input id="byok-key" type="password" autocomplete="off" spellcheck="false"></label>
-        <div class="row">
-          <button type="button" id="byok-save" class="btn secondary" data-i18n="save"></button>
-          <button type="button" id="byok-clear" class="btn secondary" data-i18n="byokClear"></button>
-        </div>
+        <details id="byok-details" class="look-fine">
+          <summary data-i18n="byokDetails"></summary>
+          <div class="look-fine-body">
+            <label class="field"><span data-i18n="byokProvider"></span><select id="byok-provider"></select></label>
+            <label class="field"><span data-i18n="byokProtocol"></span><select id="byok-protocol"></select></label>
+            <label class="field"><span data-i18n="byokBaseUrl"></span><input id="byok-base" type="url" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span data-i18n="byokModel"></span><input id="byok-model" type="text" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span data-i18n="byokApiKey"></span><input id="byok-key" type="password" autocomplete="off" spellcheck="false"></label>
+            <div class="row">
+              <button type="button" id="byok-save" class="btn secondary" data-i18n="save"></button>
+              <button type="button" id="byok-clear" class="btn secondary" data-i18n="byokClear"></button>
+            </div>
+          </div>
+        </details>
         <p id="byok-status" class="status" role="status"></p>
         <button type="button" id="open-brief-permissions" class="link-btn" data-i18n="permManageBriefAccess"></button>
       </section>

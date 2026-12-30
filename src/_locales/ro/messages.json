@@ -865,7 +865,7 @@
     "message": "Copia nu mai este disponibilă."
   },
   "unlockPitch": {
-    "message": "Deblochează Tabdial Pro: 2.000 credite AI cloud fără expirare (200 sinteze sau 2.000 grupări AI), sortare AI, curățare, Spații, sesiuni salvate, stiluri de grup și Echipe."
+    "message": "Deblochează Tabdial Pro: sortare AI, curățare, Spații, stiluri de grup, sesiuni salvate, 2.000 credite AI cloud fără expirare (200 sinteze sau 2.000 grupări AI) și Echipe."
   },
   "unlockTerms": {
     "message": "O singură plată de $$9, fără abonament. Nu ești mulțumit? Scrie-ne în 30 de zile și îți returnăm toți banii."
@@ -1170,6 +1170,10 @@
   "teamsHint": {
     "message": "Dă-i echipei aceleași site-uri. Grupurile de echipă apar în fila nouă a fiecăruia lângă propriile grupuri, și doar administratorii echipei le pot modifica. Alăturarea este gratuită și fără cont. Grupurile de echipă sunt stocate pe nexuscortex.dev, criptate cu o cheie pe care o are doar linkul de invitație al echipei, deci nu le putem citi. Miniatura unui site de echipă este și ea comună: fiecare membru vede imaginea setată de un administrator, inclusiv o captură a paginii."
   },
+  "teamsSyncNote": {
+    "message": "Echipele sunt separate de codul de sincronizare de mai sus.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Link de invitație"
   },
@@ -1454,6 +1458,14 @@
   },
   "showGoogleApps": {
     "message": "Afișează butonul Aplicații Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Afișează comutatorul pentru carduri de sarcini în bara de sus",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Apare mereu cât timp ai carduri de sarcini.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Adaugă câteva pe pagina principală"
@@ -2649,7 +2661,11 @@
     "message": "AI în cloud și cheie API proprie"
   },
   "byokHint": {
-    "message": "Propria cheie API (opțional, gratuit). Cheia rămâne doar în acest browser și nu este niciodată sincronizată sau inclusă în copii de rezervă."
+    "message": "Cheia rămâne doar în acest browser și nu este niciodată sincronizată sau inclusă în copii de rezervă."
+  },
+  "byokDetails": {
+    "message": "Folosește cheia mea API (opțional, gratuit)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Furnizor"

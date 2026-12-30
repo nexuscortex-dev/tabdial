@@ -38,15 +38,16 @@ import { bookmarkFolderToGroup, listImportableBookmarkFolders, validBookmarkUrl 
 import { pickSites } from './picksites.js';
 import { catalog, starterSites } from './sitepack.js';
 import { packLanguage, packEntry, iconSourceFor } from './dialicon.js';
-import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
+import { WHATS_NEW_ID, WHATS_NEW_BEATS, shouldShowWhatsNew, whatsNewShownCount, shouldRetireWhatsNew, whatsNewVideoFor, whatsNewStepAt } from './whatsnew.js';
 import { initWorkspace, preloadWorkspace, renderWorkspace, TAB_DRAG_MIME } from './workspace.js';
 import { initWidgets } from './widgets-ui.js';
 import { MAX_WIDGETS, MAX_STORED_WIDGETS, drawableWidgets } from './widgets.js';
 import { MAX_WIDE_DIALS, wideDialSet, toggleWideDial, isWideAllowed } from './widedials.js';
 import { loadStacks, saveStacks, upsertStacks, cachedStacks, queryNormalTabs } from './stacks.js';
-import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, hasFreshPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, feedbackPageUrl } from './rating.js';
+import { PASSIVE_DELAY_MS, LATER_SNOOZE_DAYS, CLOSE_SNOOZE_DAYS, overrideMs, recordActiveDay, classifyPendingMoment, canPromptRating, nextSnoozeState, shouldRetireJumpTip, shouldRetireSharpTip, storeReviewUrl, feedbackPageUrl } from './rating.js';
 import { loadSnapshots, restoreSnapshot } from './snapshots.js';
 import { BRIEF_KEEP_PERMISSIONS, CORE_TAB_PERMISSIONS, hasCoreTabs, requestCoreTabs, summarizeGrantedPermissions } from './permissions-center.js';
+import { TASK_CARDS_SWITCH_KEY } from './popup-workspace.js';
 import { groupTabsByWindow, openTabSections, closedWindowRow, publicSessions, enterPlan, localTitleFor, originPatternOf, protectedOrigins, mayReleaseOrigin, whenDragEnds, gestureWait, webDavOriginRestored } from './newtab-logic.js';
 import { queryTabGroups, tabGroupRows } from './tab-group-list.js';
 import { browserOf, platformOf, keepButtonKey, keepTipPlacement, resolveKeepConfirm, FIRST_RUN_ORGANIZE_MIN, firstRunOrganizableTabs } from './onboarding.js';
@@ -824,6 +825,7 @@ function render() {
   drawn = true;
   placeInlineSettings();
   appsPanel.syncVisibility();
+  syncMoreBtn();
   firstDay.syncState();
   if (tipChainDone && !firstDay.isDone() && countDials(state) > 0) queueMicrotask(() => firstDay.tryShow());
 }
@@ -992,14 +994,14 @@ function revealGroup(always = false) {
 $('#groups')?.addEventListener('scroll', updateGroupsFade, { passive: true });
 new ResizeObserver(() => revealGroup(true)).observe($('#groups'));
 
-// Narrow header More popover: mirrors #view-switch, #sort-group and #select straight from the live controls.
+// Narrow header More popover: mirrors #view-switch (when it is there), #sort-group and #select straight from the live
+// controls. With nothing to put in it, the button goes too (syncMoreBtn).
 const NARROW_BAR = 900; // px, as in newtab.css
 const headerMoreMenu = $('#header-more-menu');
 const headerMoreBtn = $('#more-btn');
-function syncHeaderMoreMenu() {
-  if (!headerMoreMenu) return;
+function headerMoreItems() {
   const items = [];
-  for (const orig of document.querySelectorAll('#view-switch button')) {
+  for (const orig of document.querySelectorAll('#view-switch:not([hidden]) button')) {
     const item = document.createElement('button');
     item.type = 'button';
     item.setAttribute('role', 'menuitemradio');
@@ -1041,8 +1043,13 @@ function syncHeaderMoreMenu() {
     });
     actions.push(item);
   }
-  if (actions.length) items.push(document.createElement('hr'), ...actions);
-  headerMoreMenu.replaceChildren(...items);
+  if (items.length && actions.length) items.push(document.createElement('hr'));
+  return [...items, ...actions];
+}
+function syncMoreBtn() {
+  if (!headerMoreBtn) return;
+  headerMoreBtn.hidden = headerMoreItems().length === 0;
+  if (headerMoreBtn.hidden && headerMoreMenu?.matches(':popover-open')) headerMoreMenu.hidePopover();
 }
 function positionHeaderMoreMenu() {
   if (!headerMoreMenu || !headerMoreBtn) return;
@@ -1054,7 +1061,7 @@ function positionHeaderMoreMenu() {
   headerMoreMenu.style.top = `${below + h > innerHeight - 8 ? Math.max(8, r.top - h - 8) : below}px`;
 }
 headerMoreMenu?.addEventListener('beforetoggle', (e) => {
-  if (e.newState === 'open') syncHeaderMoreMenu();
+  if (e.newState === 'open') headerMoreMenu.replaceChildren(...headerMoreItems());
   headerMoreBtn?.setAttribute('aria-expanded', String(e.newState === 'open'));
 });
 headerMoreMenu?.addEventListener('toggle', (e) => {
@@ -5953,6 +5960,11 @@ const sliders = {
   columns: ['columns', columnsShown], size: ['size', (v) => `${v}%`], gap: ['gap', String], radius: ['radius', String], text: ['text', String],
   bgDim: ['bg-dim', (v) => `${v}%`], bgBlur: ['bg-blur', (v) => `${v} px`], cardOpacity: ['card-opacity', (v) => `${v}%`],
 };
+// Kept in this browser, not with the look. With task cards here the switcher is there anyway, which the note says.
+function syncCardsSwitch() {
+  $('#cards-switch-on').checked = workspaceApi.cardsSwitchWanted();
+  $('#cards-switch-note').hidden = cachedStacks().length === 0;
+}
 function syncLookControls() {
   for (const [name, [id, shown]] of Object.entries(sliders)) {
     $(`#${id}`).value = baseLook()[name];
@@ -5977,6 +5989,7 @@ $('#open-settings').addEventListener('click', () => {
   $('#wheel-groups-on').checked = state.settings.wheelGroups === true;
   $('#newtab-on').checked = state.settings.openNewTab === true;
   $('#google-apps-on').checked = showGoogleApps(state.settings.googleApps, uiLanguage());
+  syncCardsSwitch();
   $('#clock-on').checked = state.settings.clock !== false;
   $('#clock-format').value = state.settings.clock24 || '';
   $('#clock-format-field').hidden = state.settings.clock === false;
@@ -5999,7 +6012,9 @@ $('#open-settings').addEventListener('click', () => {
   refreshPaid();
   $('#team-status').textContent = '';
   $('#team-list').replaceChildren();
+  $('#teams-section').open = Object.keys(state.teams).length > 0; // only here: a redraw (showTeams) leaves it as the user has it
   showTeams();
+  $('#byok-details').open = workspaceApi.hasByok();
   chrome.permissions.contains({ permissions: ['history'] }).then((on) => { $('#jump-history').checked = on; });
   refreshProDiscovery();
   renderPermissionsCenter();
@@ -6008,10 +6023,17 @@ $('#open-settings').addEventListener('click', () => {
 });
 
 function showTab(name) {
+  const teams = name === 'teams'; // no tab of its own: a section at the end of Sync
+  if (teams) name = 'sync';
   if (name !== 'look') clearCustomCssPreview();
   $(`#settings-tabs [value="${name}"]`).checked = true;
   for (const section of settingsDialog.querySelectorAll('.section')) section.hidden = section.dataset.tab !== name;
   if (name === 'permissions') renderPermissionsCenter();
+  if (teams) {
+    $('#teams-section').open = true;
+    $('#teams-section').scrollIntoView({ block: 'start' });
+    $('#teams-section > summary').focus({ preventScroll: true });
+  }
 }
 $('#settings-tabs').addEventListener('change', (e) => showTab(e.target.value));
 $('#open-brief-permissions').addEventListener('click', () => showTab('permissions'));
@@ -7121,6 +7143,7 @@ $('#search-on').addEventListener('change', (e) => {
 });
 $('#wheel-groups-on').addEventListener('change', (e) => { state.settings.wheelGroups = e.target.checked; saveAndRender(); });
 $('#newtab-on').addEventListener('change', (e) => { state.settings.openNewTab = e.target.checked; saveAndRender(); });
+$('#cards-switch-on').addEventListener('change', (e) => { chrome.storage.local.set({ [TASK_CARDS_SWITCH_KEY]: e.target.checked }).catch(() => {}); });
 $('#google-apps-on').addEventListener('change', (e) => { state.settings.googleApps = e.target.checked; saveAndRender(); });
 $('#clock-on').addEventListener('change', (e) => {
   state.settings.clock = e.target.checked;
@@ -8284,9 +8307,10 @@ $('#sharp-icons').addEventListener('click', () => {
 $('#sharp-cancel').addEventListener('click', () => sharpAbort?.abort());
 
 // Once, on a page in icon style whose shown group still has small icons to gain, a tip offers the same run.
-// Closing it any way, or running it once (local storage `sharpIcons`), ends it for good.
+// Closing it any way, or running it once (local storage `sharpIcons`), ends it for good, and so does its third showing
+// (never answered, it would keep the rating prompt away for good). A page nobody sees neither shows nor counts it.
 async function showSharpTip({ minWorth = 4, dials = null, browserOnly = false } = {}) {
-  const { sharpTipDone, sharpIcons } = await chrome.storage.local.get(['sharpTipDone', 'sharpIcons']);
+  const { sharpTipDone, sharpIcons, sharpTipShownCount } = await chrome.storage.local.get(['sharpTipDone', 'sharpIcons', 'sharpTipShownCount']);
   if (sharpTipDone || sharpIcons) return false;
   if (browserOnly && !browserIcons) return false;
   if (document.body.dataset.dialStyle !== 'icon' || document.body.classList.contains('zen')) return false;
@@ -8297,8 +8321,13 @@ async function showSharpTip({ minWorth = 4, dials = null, browserOnly = false } 
   const tried = sharpTriedRead();
   const pool = dials || dialsOf(group);
   const worth = pool.filter((d) => /^https?:/i.test(d.url || '') && !packEntry(d.url) && siteIcons.iconRes[d.url] !== 128 && !tried[d.url]);
-  if (worth.length < minWorth) return false;
+  if (worth.length < minWorth || document.visibilityState !== 'visible') return false;
+  if (shouldRetireSharpTip(sharpTipShownCount)) {
+    await chrome.storage.local.set({ sharpTipDone: true });
+    return false;
+  }
   $('#sharp-tip').showPopover();
+  await chrome.storage.local.set({ sharpTipShownCount: (sharpTipShownCount || 0) + 1 });
   return true;
 }
 
@@ -8600,14 +8629,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
     askForRating();
   });
 }
-// Rate on the store Tabdial came from (Edge can also install from the Chrome Web Store); the store sets update_url.
-function storeReviewUrl() {
-  const fromEdgeStore = /edge\.microsoft\.com/.test(chrome.runtime.getManifest().update_url || '');
-  // Firefox: the listing's slug is set to "tabdial" on addons.mozilla.org.
-  return location.protocol === 'moz-extension:' ? 'https://addons.mozilla.org/firefox/addon/tabdial/reviews/'
-    : fromEdgeStore ? `https://microsoftedge.microsoft.com/addons/detail/${chrome.runtime.id}`
-    : `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
-}
+const reviewUrl = storeReviewUrl({ protocol: location.protocol, updateUrl: chrome.runtime.getManifest().update_url, id: chrome.runtime.id });
 // Today counts as an active day once this page is open; the rating asks wait for it so a first new tab of the day is counted.
 const activeDayReady = (async () => {
   const { activeDays } = await chrome.storage.local.get('activeDays');
@@ -8632,14 +8654,14 @@ async function askForRating({ mode = 'moment', consumePending = false } = {}) {
   $('#rate-step-ask').hidden = false;
   $('#rate-step-review').hidden = true;
   $('#rate-step-feedback').hidden = true;
-  $('#rate-link').href = storeReviewUrl();
+  $('#rate-link').href = reviewUrl;
   $('#rate-feedback-link').href = feedbackPageUrl(chrome.runtime.getManifest().version);
   $('#rate').showPopover();
   await chrome.storage.local.set({ ratingLastShownAt: now });
   if (consumePending || got.ratingMomentPendingAt) await chrome.storage.local.remove('ratingMomentPendingAt');
   return true;
 }
-$('#settings-rate-link').href = storeReviewUrl();
+$('#settings-rate-link').href = reviewUrl;
 $('#settings-feedback-link').href = feedbackPageUrl(chrome.runtime.getManifest().version, 'settings');
 // In a narrow window the link can lie where the settings button was: the second click of a double-click on that button
 // must not open it.
@@ -8679,11 +8701,18 @@ $('#rate').addEventListener('toggle', async (e) => {
 });
 
 // A quiet update note appears once after an update that brought the Pro suite, ahead of the older one-time tips.
+// Answering or closing it ends it, and so does its third showing on a page the user can see.
 async function showWhatsNewTip() {
-  const got = await chrome.storage.local.get(['whatsNewPending', 'whatsNewSeen']);
+  const got = await chrome.storage.local.get(['whatsNewPending', 'whatsNewSeen', 'whatsNewShown']);
   if (!shouldShowWhatsNew(got)) return false;
-  if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]')) return false;
   const { count = 0 } = await workspaceApi?.countWindowTabs?.() || {};
+  if (document.querySelector('.tip:popover-open') || document.querySelector('dialog[open]') || document.visibilityState !== 'visible') return false;
+  const shownCount = whatsNewShownCount(got.whatsNewShown);
+  if (shouldRetireWhatsNew(shownCount)) {
+    await markWhatsNewSeen();
+    workspaceApi?.refreshLiveBar?.();
+    return false;
+  }
   const live = count >= 2;
   $('#whats-new-tip-text').textContent = live ? t('whatsNewTipLive', String(count)) : t('whatsNewTip');
   const organize = $('#whats-new-organize');
@@ -8691,6 +8720,7 @@ async function showWhatsNewTip() {
   if (live) organize.textContent = t('whatsNewOrganizeNow', String(count));
   $('#whats-new-tip').showPopover();
   workspaceApi?.refreshLiveBar?.();
+  await chrome.storage.local.set({ whatsNewShown: { id: WHATS_NEW_ID, count: shownCount + 1 } });
   return true;
 }
 async function markWhatsNewSeen() {
@@ -8889,16 +8919,18 @@ async function showJumpTip() {
   return true;
 }
 
+const pageOpenedAt = Date.now();
 // When no tip took the new tab: a mark left by an add from the popup or context menu is asked as a moment; otherwise the quiet
 // fallback waits a moment and asks only if the page is still free (askForRating checks).
 async function startRatingTracks() {
   await preloadWorkspace().catch(() => {}); // a desk of task cards alone counts as sites, once its cards are read
   const { ratingMomentPendingAt } = await chrome.storage.local.get('ratingMomentPendingAt');
-  if (hasFreshPendingMoment(ratingMomentPendingAt)) {
+  const pendingKind = classifyPendingMoment(ratingMomentPendingAt, pageOpenedAt);
+  if (pendingKind === 'ask') {
     await askForRating({ mode: 'moment', consumePending: true });
     return;
   }
-  if (ratingMomentPendingAt !== undefined) chrome.storage.local.remove('ratingMomentPendingAt');
+  if (pendingKind === 'drop') chrome.storage.local.remove('ratingMomentPendingAt');
   setTimeout(() => askForRating({ mode: 'passive' }), overrideMs(window.__tabdialPassiveRatingDelayMs, PASSIVE_DELAY_MS));
 }
 $('#jump-tip').addEventListener('toggle', (e) => { if (e.newState === 'closed') chrome.storage.local.set({ jumpHintDone: true }); });
@@ -8911,7 +8943,8 @@ chrome.storage.local.get(['videoPoster', 'livePoster']).then(({ videoPoster: p, 
 function openByokSettings() {
   if (!settingsDialog.open) $('#open-settings').click();
   showTab('unlock');
-  $('#byok-card')?.scrollIntoView({ block: 'center' });
+  $('#byok-details').open = true; // first: a folded field can't take the focus
+  $('#byok-details').scrollIntoView({ block: 'center' });
   requestAnimationFrame(() => $('#byok-key')?.focus());
 }
 let tipChainDone = false;
@@ -8941,7 +8974,7 @@ const appsPanel = initAppsPanel({
     state.settings.googleApps = false;
     saveAndRender();
   },
-  onAfterHideFocus: () => (innerWidth <= NARROW_BAR ? headerMoreBtn : $('#open-todo'))?.focus(),
+  onAfterHideFocus: () => (innerWidth <= NARROW_BAR && !headerMoreBtn.hidden ? headerMoreBtn : $('#open-todo'))?.focus(),
   t,
   plural,
   uiLanguage,
@@ -9001,6 +9034,10 @@ const workspaceApi = initWorkspace({
   openShowcase: () => openWhatsNewShowcase(),
   onRatingMoment: () => queueMomentRating(),
   onStacksChanged: () => shareLook(),
+  onViewApplied: () => {
+    syncMoreBtn();
+    if (settingsDialog.open) syncCardsSwitch();
+  },
 });
 function setAddMode(mode, isNew = true) {
   const widgetMode = isNew && mode === 'widget';

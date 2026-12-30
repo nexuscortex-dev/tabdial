@@ -892,7 +892,7 @@
     "message": "Cette copie n'est plus disponible."
   },
   "unlockPitch": {
-    "message": "Débloquez Tabdial Pro : 2 000 crédits IA cloud sans expiration (200 synthèses ou 2 000 classements IA), tri IA, nettoyage, Espaces, sessions enregistrées, styles par groupe et Équipes."
+    "message": "Débloquez Tabdial Pro : tri IA, nettoyage, Espaces, styles par groupe, sessions enregistrées, 2 000 crédits IA cloud sans expiration (200 synthèses ou 2 000 classements IA) et Équipes."
   },
   "unlockTerms": {
     "message": "Paiement unique de 9 $$, sans abonnement. Pas satisfait ? Écrivez-nous dans les 30 jours pour être intégralement remboursé.",
@@ -1219,6 +1219,10 @@
   "teamsHint": {
     "message": "Donnez les mêmes raccourcis à votre équipe. Les groupes d'équipe s'affichent dans le nouvel onglet de chacun, à côté de ses propres groupes, et seuls les administrateurs de l'équipe peuvent les modifier. Rejoindre une équipe est gratuit et ne demande aucun compte. Les groupes d'équipe sont stockés sur nexuscortex.dev, chiffrés avec une clé que seul le lien d'invitation de votre équipe contient : nous ne pouvons donc pas les lire. La miniature d'un raccourci d'équipe est partagée elle aussi : tous les membres voient l'image choisie par un administrateur, y compris la capture d'une page."
   },
+  "teamsSyncNote": {
+    "message": "Les équipes sont indépendantes du code de synchronisation ci-dessus.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Lien d'invitation"
   },
@@ -1501,6 +1505,14 @@
   },
   "showGoogleApps": {
     "message": "Afficher le bouton Applis Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Afficher le sélecteur de cartes de tâches dans la barre supérieure",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Toujours affiché tant que vous avez des cartes de tâches.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "En ajouter à l'accueil"
@@ -2681,7 +2693,11 @@
     "message": "IA cloud et clé API personnelle"
   },
   "byokHint": {
-    "message": "Votre propre clé API (facultatif, gratuit). Votre clé reste uniquement dans ce navigateur et n'est ni synchronisée ni sauvegardée."
+    "message": "Votre clé reste uniquement dans ce navigateur et n'est ni synchronisée ni sauvegardée."
+  },
+  "byokDetails": {
+    "message": "Utiliser ma propre clé API (facultatif, gratuit)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Fournisseur"

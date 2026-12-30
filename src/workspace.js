@@ -21,7 +21,7 @@ import { purchaseId, noteBriefQuota, aiLimitText } from './pay.js';
 import { AUTO_CLUSTER_KEY, CLUSTER_CONSENT_KEY, CLUSTER_CONSENT_VERSION, applyClusterResult, coversTabGroups, requestSmartCluster } from './cluster.js';
 import { shouldShowWhatsNew } from './whatsnew.js';
 import { overrideMs } from './rating.js';
-import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, summarizeWindowScopes } from './popup-workspace.js';
+import { POPUP_INTENT_KEY, POPUP_INTENT_TTL_MS, TASK_CARDS_SWITCH_KEY, showsTaskCardsSwitch, summarizeWindowScopes } from './popup-workspace.js';
 import { groupTabsByWindow, openTabSections, whenDragEnds } from './newtab-logic.js';
 import { queryTabGroups, tabGroupRows } from './tab-group-list.js';
 import { BRIEF_KEEP_PERMISSIONS, hasBriefKeepAccess, hasCoreTabs, hasTabGroups, requestCoreTabs, requestCoreTabsWithOrigin } from './permissions-center.js';
@@ -120,6 +120,8 @@ let clusterConsentCached = false;
 let tabGroupConsentCached = false;
 let autoClusterCached = false;
 let autoTabGroupsCached = false;
+let cardsSwitchCached = false;
+let lastView = '';
 let clusterRunning = false;
 let pendingClusterConsent = null;
 let queuedUndoAfterCluster = null;
@@ -334,12 +336,21 @@ function wireViewSwitch() {
 
 function applyView() {
   const current = mode();
+  // However the task cards were reached (the popup, Settings, organizing), the way back and forth stays from then on.
+  if (current === 'workspace' && lastView !== 'workspace' && !cardsSwitchCached) {
+    cardsSwitchCached = true;
+    chrome.storage.local.set({ [TASK_CARDS_SWITCH_KEY]: true }).catch(() => {});
+  }
+  lastView = current;
   document.body.dataset.homeView = current;
+  const viewSwitch = $('#view-switch');
+  if (viewSwitch) viewSwitch.hidden = !showsTaskCardsSwitch({ cards: stacks().length, homeView: state().settings.homeView, wanted: cardsSwitchCached });
   for (const btn of document.querySelectorAll('#view-switch button')) btn.setAttribute('aria-pressed', String(btn.dataset.view === current));
   const workspace = $('#workspace');
   if (workspace) workspace.hidden = current !== 'workspace';
   const dock = $('#workspace-dock');
   if (dock) dock.hidden = current !== 'workspace';
+  hooks.onViewApplied?.();
 }
 
 
@@ -3762,13 +3773,14 @@ function wireByok() {
 }
 
 async function primeBriefCache() {
-  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, AUTO_TAB_GROUPS_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'whatsNewPending', 'whatsNewSeen', RAIL_OPEN_KEY]).catch(() => ({}));
+  const got = await chrome.storage.local.get(['tabdialBriefByok', 'tabdialBriefConsent', CLUSTER_CONSENT_KEY, AUTO_CLUSTER_KEY, AUTO_TAB_GROUPS_KEY, TASK_CARDS_SWITCH_KEY, 'paid', 'entitlement', 'classicLiveBarDismissed', 'whatsNewPending', 'whatsNewSeen', RAIL_OPEN_KEY]).catch(() => ({}));
   byokCached = validByokConfig(got.tabdialBriefByok) ? got.tabdialBriefByok : null;
   briefConsentCached = Boolean(got.tabdialBriefConsent);
   clusterConsentCached = Boolean(got[CLUSTER_CONSENT_KEY]);
   tabGroupConsentCached = coversTabGroups(got[CLUSTER_CONSENT_KEY]);
   autoClusterCached = got[AUTO_CLUSTER_KEY] === true;
   autoTabGroupsCached = got[AUTO_TAB_GROUPS_KEY] === true;
+  cardsSwitchCached = got[TASK_CARDS_SWITCH_KEY] === true;
   openRailOpen = got[RAIL_OPEN_KEY] === true;
   paidCached = Boolean(got.paid);
   packAvailableCached = got.entitlement?.packAvailable === true;
@@ -3834,6 +3846,10 @@ function handleStorageChanges(changes, area) {
   if (changes[AUTO_TAB_GROUPS_KEY]) {
     autoTabGroupsCached = changes[AUTO_TAB_GROUPS_KEY].newValue === true;
     renderWorkspaceTools();
+  }
+  if (changes[TASK_CARDS_SWITCH_KEY]) {
+    cardsSwitchCached = changes[TASK_CARDS_SWITCH_KEY].newValue === true;
+    applyView();
   }
   if (changes[RAIL_OPEN_KEY]) {
     openRailOpen = changes[RAIL_OPEN_KEY].newValue === true;
@@ -3981,6 +3997,8 @@ export function initWorkspace(options) {
     groupWindow: (windowId) => groupOpenTabsInPlace({ windowId }),
     organizeWindow: (windowId) => organizeOpenTabs({ reclaim: true, windowId }),
     openWorkspace: () => setView('workspace'),
+    cardsSwitchWanted: () => cardsSwitchCached,
+    hasByok: () => Boolean(byokCached),
     countWindowTabs: async () => {
       const count = await countCurrentWindowReclaimable();
       return { count, mb: estimateSavedMb(count) };

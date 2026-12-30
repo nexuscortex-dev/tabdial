@@ -892,7 +892,7 @@
     "message": "そのコピーはもう利用できません。"
   },
   "unlockPitch": {
-    "message": "Tabdial Pro をアンロック：無期限のクラウド AI 2,000 クレジット（要約 200回 または AI分類 2,000回）、AI 整理、ライブラリ診断、スペース、保存済みセッション、グループ外観、チーム機能。"
+    "message": "Tabdial Pro をアンロック：AI 整理、ライブラリ診断、スペース、グループ外観、保存済みセッション、無期限のクラウド AI 2,000 クレジット（要約 200回 または AI分類 2,000回）、チーム機能。"
   },
   "unlockTerms": {
     "message": "$$9 の買い切りで、サブスクリプションではありません。ご満足いただけない場合は、30日以内にメールでご連絡いただければ全額返金します。",
@@ -1219,6 +1219,10 @@
   "teamsHint": {
     "message": "同じサイト一覧をチームで共有できます。チームグループはメンバー全員の新しいタブに各自のグループと並んで表示され、編集できるのは管理者だけです。参加は無料で、アカウントも不要です。データは招待リンクにのみ含まれる鍵で暗号化して nexuscortex.dev に保存されるため、運営側でも中身を読み取れません。サイトのサムネイルも共有され、管理者が設定した画像（ページのスクリーンショットを含む）が全員に表示されます。"
   },
+  "teamsSyncNote": {
+    "message": "チームは上の同期コードとは関係ありません。",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "招待リンク"
   },
@@ -1501,6 +1505,14 @@
   },
   "showGoogleApps": {
     "message": "Google アプリボタンを表示"
+  },
+  "showTaskCardsSwitch": {
+    "message": "上部バーにタスクカードの切り替えを表示",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "タスクカードがある間は常に表示されます。",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "選んでホームに追加"
@@ -2681,7 +2693,11 @@
     "message": "クラウド AI と自分の API キー"
   },
   "byokHint": {
-    "message": "自分の API キー（任意・無料）。キーはこのブラウザ内のみに保存され、同期やバックアップには含まれません。"
+    "message": "キーはこのブラウザ内のみに保存され、同期やバックアップには含まれません。"
+  },
+  "byokDetails": {
+    "message": "自分の API キーを使う（任意・無料）",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "プロバイダー"

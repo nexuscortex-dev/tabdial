@@ -12,6 +12,7 @@
 import { uid, normalizeUrl } from './store.js';
 import { dialsOf, LOCAL_CHANGED, mergeGroupLists, ownGroups, pick } from './merge.js';
 import { fetchInto, invertPictures, isPicture, keepOversized, localMediaRef, picturesOf, refs, sendBatches, syncCode, withPictures } from './sync.js';
+import { forgetMisses, pictureMisses, teamMisses } from './picmiss.js';
 import { storedPurchaseId } from './pay.js';
 import { t } from './i18n.js';
 
@@ -217,6 +218,7 @@ export async function dropTeam(state, id) {
   if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
   await setMembership(id, null);
   await want(id, []);
+  await forgetMisses(teamMisses(id));
 }
 
 const differs = async (state, id, key) => JSON.stringify(await teamGroups(state, id, key)) !== state.teams[id].list;
@@ -435,7 +437,8 @@ export function sendTeamPictures(state) {
 }
 
 // Fetch the pictures the team dials name that this computer lacks. Returns whether any came; the caller saves. One
-// the site doesn't have yet (the admin's browser is still sending it) is asked for again with the next new tab.
+// the site doesn't have yet (the admin's browser is still sending it) is asked for again with the next new tab,
+// and from its second miss on less and less often (picmiss.js), each team on its own.
 // When `fetchedMaps` (Map of teamId → Map) is given, verified entries are recorded per team for safe patching.
 export async function fetchTeamPictures(state, fetchedMaps = null) {
   let got = false;
@@ -443,7 +446,11 @@ export async function fetchTeamPictures(state, fetchedMaps = null) {
     const waiting = groupsOf(state, id).flatMap(dialsOf).filter((d) => d.pic || d.ico);
     const { credential, key } = waiting.length && (await memberships())[id] || {};
     const fetched = fetchedMaps ? new Map() : null;
-    if (key && await fetchInto(waiting, key, (ids) => ask('get', { team: id, credential, ids }), [], undefined, fetched).catch(() => false)) {
+    if (!key) continue;
+    const misses = await pictureMisses(teamMisses(id), { version: state.teams[id]?.version, current: async () => Boolean((await memberships())[id]) });
+    const came = await fetchInto(waiting, key, (ids) => ask('get', { team: id, credential, ids }), [], undefined, fetched, misses).catch(() => false);
+    await misses.keep().catch(() => {});
+    if (came) {
       got = true;
       if (fetched?.size) fetchedMaps.set(id, fetched);
     }

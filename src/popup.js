@@ -11,9 +11,15 @@ import { AI_GROUP_SENT_KEY, AUTO_TAB_GROUPS_KEY, MAX_AI_GROUP_WINDOWS, TAB_GROUP
 
 // Toolbar button: a small form for the page's title, group, folder and thumbnail. The service worker does the adding
 // (background.js), then this popup says so for a moment before closing. On a page a dial can't point to, it says so
-// instead of closing silently.
-const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-const state = await load();
+// instead of closing silently. Everything the form needs is read first, so it is drawn at once and in place; the Living
+// Workspace card, which has more to ask the browser, comes in under it (initWorkspaceCard).
+const [[tab], state, { popupCapture }] = await Promise.all([
+  chrome.tabs.query({ active: true, currentWindow: true }),
+  load(),
+  chrome.storage.local.get('popupCapture').catch(() => ({})),
+]);
+const canAdd = /^https?:/.test(tab?.url);
+const incognito = tab?.incognito === true;
 document.documentElement.lang = uiLanguage();
 document.documentElement.dir = direction();
 document.documentElement.dataset.theme = state.settings.theme || ''; // light or dark as picked in Settings
@@ -107,20 +113,26 @@ async function saveTab() {
     window.close();
     return;
   }
+  done = true;
   $('#title').hidden = true;
   wsCard.hidden = true;
   wsDivider.hidden = true;
+  wsOpen.hidden = true;
   form.hidden = true;
   $('#added').textContent = t(known ? 'popupUpdated' : 'popupAdded', groupName(group));
   $('#added').hidden = false;
   setTimeout(() => window.close(), 1200);
 }
 
-// The Living Workspace shortcut on top. It never blocks the form below (which needs only activeTab): any failure leaves the
-// card out. Without the tabs grant it counts nothing and shows only its setup button, which asks for reading tabs (one
-// prompt for tabs, sessions and tabGroups, started inside the click) and then organizes this window.
+// The Living Workspace shortcut at the bottom. It never blocks the form above (which needs only activeTab): any failure
+// leaves the card out. Without the tabs grant it counts nothing and shows only its setup button, which asks for reading
+// tabs (one prompt for tabs, sessions and tabGroups, started inside the click) and then organizes this window. The link to
+// the task cards is there whatever the card shows, so they can be reached while the header has no switcher (workspace.js).
 const wsCard = $('#ws-card');
 const wsDivider = $('#ws-divider');
+const wsOpen = $('#ws-open');
+const wsButtons = () => [...wsCard.querySelectorAll('button'), wsOpen];
+let done = false; // the page was added: the popup only says so now, and nothing late may draw over it
 const show = (sel, on = true) => { $(sel).hidden = !on; };
 
 async function initWorkspaceCard() {
@@ -142,7 +154,6 @@ async function initWorkspaceCard() {
   const summary = summarizePopupWorkspace({ hasTabs, windowTabs, allTabs, stacks, allowFile: fileAccess.allowed === true });
   const { count, mb, allCount, allMb, windowCount, hasOtherWindows } = summary;
   // Inside a private window nothing is saved or sent, so only grouping by hand is offered (its tabs aren't counted).
-  const incognito = tab?.incognito === true;
   const mode = incognito && hasTabs ? 'ready' : summary.mode;
   const showScope = mode === 'ready' && hasOtherWindows && !incognito;
   let activeScope = incognito ? 'window' : summary.defaultScope;
@@ -246,7 +257,6 @@ async function initWorkspaceCard() {
   } else {
     $('#ws-sub').textContent = t('popupWorkspaceHint');
     $('#ws-setup').textContent = t('workspaceGuideAction');
-    $('#ws-open').textContent = t('popupOpenTaskCards');
   }
   const windowId = Number.isInteger(tab?.windowId) ? tab.windowId : null;
   if (hasTabs) {
@@ -297,7 +307,7 @@ async function initWorkspaceCard() {
     }).catch(() => {});
   }
   show('#ws-badge', mode === 'ready' && !incognito);
-  show('#ws-sub', mode !== 'ready');
+  show('#ws-sub', mode === 'empty');
   show('#ws-undo-banner', false);
   show('#ws-group-row', mode === 'ready');
   show('#ws-group-ai', !incognito);
@@ -306,9 +316,9 @@ async function initWorkspaceCard() {
   show('#ws-auto-row', hasTabs);
   show('#ws-scope', showScope);
   show('#ws-setup', mode === 'setup');
-  show('#ws-open', mode === 'empty');
+  wsCard.setAttribute('data-mode', mode);
   const setActionButtonsDisabled = (disabled) => {
-    for (const button of wsCard.querySelectorAll('button')) {
+    for (const button of wsButtons()) {
       if (button.id === 'ws-auto-switch' || button.id === 'ws-undo-btn') continue;
       button.disabled = disabled;
     }
@@ -401,11 +411,11 @@ async function initWorkspaceCard() {
     renderUndoBanner(null);
     if (!res?.restored) showNoticeBanner(t('tabGroupsUndoFailed'), 6000);
   });
-  const wire = (sel, action, scoped = true) => $(sel).addEventListener('click', async () => {
-    const buttons = wsCard.querySelectorAll('button');
+  const wire = (sel, action) => $(sel).addEventListener('click', async () => {
+    const buttons = wsButtons();
     for (const button of buttons) button.disabled = true; // one click, one launch
     try {
-      await launchWorkspaceIntent(action, { windowId, allWindows: scoped && activeScope === 'all' });
+      await launchWorkspaceIntent(action, { windowId, allWindows: activeScope === 'all' });
     } catch {
       for (const button of buttons) button.disabled = false;
       if (mode === 'ready') renderScope();
@@ -418,7 +428,7 @@ async function initWorkspaceCard() {
   $('#ws-setup').addEventListener('click', () => {
     const asked = requestCoreTabs(); // first: within the click, before any await
     markOrganizeAfterGrant(windowId); // the prompt usually closes this popup: the background then organizes on the grant
-    const buttons = wsCard.querySelectorAll('button');
+    const buttons = wsButtons();
     for (const button of buttons) button.disabled = true;
     // The background alone organizes (on permissions.onAdded), so a popup that survives the prompt never does it twice.
     asked.then((granted) => {
@@ -427,18 +437,26 @@ async function initWorkspaceCard() {
       for (const button of buttons) button.disabled = false; // stay, ask nothing more on its own
     }).catch(() => {});
   });
-  wire('#ws-open', 'open', false);
-  wsCard.hidden = false;
-  wsDivider.hidden = false;
+  wsCard.hidden = done;
 }
 
-await initWorkspaceCard().catch(() => { wsCard.hidden = true; wsDivider.hidden = true; });
+async function openTaskCards() {
+  const buttons = wsButtons();
+  for (const button of buttons) button.disabled = true; // one click, one launch
+  try {
+    await launchWorkspaceIntent('open', { windowId: Number.isInteger(tab?.windowId) ? tab.windowId : null });
+  } catch {
+    for (const button of buttons) button.disabled = false;
+    return;
+  }
+  window.close();
+}
 
-if (!/^https?:/.test(tab?.url)) {
+document.documentElement.dataset.primary = canAdd ? 'add' : 'workspace';
+if (!canAdd) {
   $('#cant-add').textContent = t('popupCantAdd');
   $('#cant-add').hidden = false;
   $('#open-tabdial').textContent = t('popupOpenTabdial');
-  $('#open-tabdial').hidden = false;
   $('#open-tabdial').addEventListener('click', async () => {
     await chrome.tabs.create({});
     window.close();
@@ -455,7 +473,6 @@ if (!/^https?:/.test(tab?.url)) {
   groupSelect.replaceChildren(...groups.map((group) => new Option(groupName(group), group.id)));
   const preferred = targetGroup(state, state.activeGroup);
   groupSelect.value = groups.some((g) => g.id === preferred?.id) ? preferred.id : groups[0]?.id;
-  const { popupCapture } = await chrome.storage.local.get('popupCapture');
   capture.checked = popupCapture !== false;
   capture.addEventListener('change', () => chrome.storage.local.set({ popupCapture: capture.checked }).catch(() => {}));
   groupSelect.addEventListener('change', listFolders);
@@ -477,3 +494,11 @@ if (!/^https?:/.test(tab?.url)) {
   titleInput.focus();
   titleInput.select();
 }
+
+wsOpen.textContent = t('popupOpenTaskCards');
+wsOpen.addEventListener('click', openTaskCards);
+initWorkspaceCard().catch(() => { wsCard.hidden = true; }).finally(() => {
+  wsOpen.hidden = done || incognito;
+  $('#open-tabdial').hidden = canAdd; // the two links come in together, so neither moves the other
+  wsDivider.hidden = done || !canAdd || (wsCard.hidden && wsOpen.hidden); // no orphan line when nothing sits below the form
+});

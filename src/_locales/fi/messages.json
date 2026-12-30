@@ -847,7 +847,7 @@
     "message": "Tämä kopio ei ole enää saatavilla."
   },
   "unlockPitch": {
-    "message": "Avaa Tabdial Pro: 2 000 vanhenematonta pilvi-AI-krediittiä (200 tiivistelmää tai 2 000 AI-ryhmittelyä), AI-lajittelu, kirjaston siivous, Tilat, tallennetut istunnot, ryhmäteemat ja Tiimit."
+    "message": "Avaa Tabdial Pro: AI-lajittelu, kirjaston siivous, Tilat, ryhmäteemat, tallennetut istunnot, 2 000 vanhenematonta pilvi-AI-krediittiä (200 tiivistelmää tai 2 000 AI-ryhmittelyä) ja Tiimit."
   },
   "unlockTerms": {
     "message": "Kertamaksu $$9, ei tilausta. Etkö ole tyytyväinen? Lähetä meille sähköpostia 30 päivän kuluessa, niin palautamme koko summan."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Anna tiimillesi samat sivustot. Tiimiryhmät näkyvät jokaisen uudella välilehdellä omien ryhmien vieressä, ja vain tiimin ylläpitäjät voivat muuttaa niitä. Liittyminen on ilmaista eikä vaadi tiliä. Tiimiryhmät tallennetaan nexuscortex.dev-palveluun avaimella salattuina, joka on vain tiimisi kutsulinkissä, joten emme voi lukea niitä. Myös tiimisivuston pikkukuva jaetaan: jokainen jäsen näkee ylläpitäjän asettaman kuvan, myös sivun kuvakaappauksen."
   },
+  "teamsSyncNote": {
+    "message": "Tiimit eivät liity yllä olevaan synkronointikoodiin.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Kutsulinkki"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Näytä Google-sovellukset-painike"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Näytä tehtäväkorttien vaihtokytkin yläpalkissa",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Näkyy aina, kun sinulla on tehtäväkortteja.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Lisää muutama etusivulle"
@@ -2613,7 +2625,11 @@
     "message": "Pilvitekoäly ja oma API-avain"
   },
   "byokHint": {
-    "message": "Oma API-avain (valinnainen, maksuton). Avain pysyy vain tässä selaimessa eikä sitä synkronoida tai varmuuskopioida."
+    "message": "Avain pysyy vain tässä selaimessa eikä sitä synkronoida tai varmuuskopioida."
+  },
+  "byokDetails": {
+    "message": "Käytä omaa API-avainta (valinnainen, maksuton)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Palveluntarjoaja"

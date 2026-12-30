@@ -1,5 +1,6 @@
 /* View-only phone link section inside Settings › Sync (PhoneLink.dc.html) */
-.phone-section {
+/* Teams (.teams-box) sits under it the same way */
+.phone-section, .teams-box {
   display: grid;
   gap: 12px;
   margin-block-start: 16px;

@@ -847,7 +847,7 @@
     "message": "Den kopi findes ikke længere."
   },
   "unlockPitch": {
-    "message": "Lås op for Tabdial Pro: 2.000 cloud AI-point uden udløb (200 resuméer eller 2.000 AI-grupperinger), AI-sortering, oprydning, Rum, gemte sessioner, gruppe-temaer og Teams."
+    "message": "Lås op for Tabdial Pro: AI-sortering, oprydning, Rum, gruppe-temaer, gemte sessioner, 2.000 cloud AI-point uden udløb (200 resuméer eller 2.000 AI-grupperinger) og Teams."
   },
   "unlockTerms": {
     "message": "Engangsbeløb på $$9, intet abonnement. Ikke tilfreds? Skriv til os inden for 30 dage, så får du alle pengene tilbage."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Giv dit team de samme websteder. Teamgrupper vises på alles nye fane ved siden af deres egne grupper, og kun teamets administratorer kan ændre dem. Det er gratis at deltage og kræver ingen konto. Teamgrupper gemmes på nexuscortex.dev, krypteret med en nøgle, som kun teamets invitationslink indeholder, så vi kan ikke læse dem. Et teamwebsteds miniature deles også: alle medlemmer ser det billede, en administrator vælger, også et skærmbillede af en side."
   },
+  "teamsSyncNote": {
+    "message": "Teams er uafhængige af synkroniseringskoden ovenfor.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Invitationslink"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Vis knappen Google-apps"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Vis skift til opgavekort i topbjælken",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Vises altid, når du har opgavekort.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Føj nogle til start"
@@ -2613,7 +2625,11 @@
     "message": "Cloud-AI og egen API-nøgle"
   },
   "byokHint": {
-    "message": "Egen API-nøgle (valgfrit, gratis). Din nøgle bliver kun i denne browser og synkroniseres eller sikkerhedskopieres aldrig."
+    "message": "Din nøgle bliver kun i denne browser og synkroniseres eller sikkerhedskopieres aldrig."
+  },
+  "byokDetails": {
+    "message": "Brug min egen API-nøgle (valgfrit, gratis)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Udbyder"

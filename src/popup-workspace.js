@@ -8,6 +8,13 @@ export const POPUP_INTENT_KEY = 'tabdialPopupIntent';
 export const POPUP_INTENT_TTL_MS = 20_000;
 export const ORGANIZE_AFTER_GRANT_KEY = 'tabdialOrganizeAfterGrant';
 export const ORGANIZE_AFTER_GRANT_TTL_MS = 30_000; // the prompt's lifetime, not more: a later grant elsewhere must not organize
+
+// The header's Speed dial | Task cards switcher. A new install starts without it (background.js writes false) and one
+// updated from before 1.4.1 keeps it (true); going into the task cards once, or Settings, turns it on. Kept in this browser
+// only, never with the look that syncs. Task cards here, or the task cards being the home view, show it whatever the key says.
+export const TASK_CARDS_SWITCH_KEY = 'showTaskCardsSwitch';
+export const showsTaskCardsSwitch = ({ cards = 0, homeView = '', wanted = false } = {}) => cards > 0 || homeView === 'workspace' || wanted === true;
+
 const shortArea = (storage) => storage?.session ?? storage?.local;
 
 const GRANT_CONTINUATION_ACTIONS = new Set(['organize', 'organize_reclaim', 'group_tabs', 'ai_group_tabs', 'enable_auto_tab_groups']);

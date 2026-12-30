@@ -865,7 +865,7 @@
     "message": "Ta kopia nie jest już dostępna."
   },
   "unlockPitch": {
-    "message": "Odblokuj Tabdial Pro: 2 000 bezterminowych kredytów AI w chmurze (200 podsumowań lub 2 000 grupowań AI), sortowanie AI, czyszczenie biblioteki, Przestrzenie, zapisane sesje, wyglądy grup i Zespoły."
+    "message": "Odblokuj Tabdial Pro: sortowanie AI, czyszczenie biblioteki, Przestrzenie, wyglądy grup, zapisane sesje, 2 000 bezterminowych kredytów AI w chmurze (200 podsumowań lub 2 000 grupowań AI) i Zespoły."
   },
   "unlockTerms": {
     "message": "Jednorazowo $$9, bez abonamentu. Nie jesteś zadowolony? Napisz do nas w ciągu 30 dni, a zwrócimy całą kwotę."
@@ -1170,6 +1170,10 @@
   "teamsHint": {
     "message": "Daj zespołowi te same strony. Grupy zespołu widać na nowej karcie każdego obok jego własnych grup, a zmieniać je mogą tylko administratorzy zespołu. Dołączenie jest bezpłatne i nie wymaga konta. Grupy zespołu są przechowywane na nexuscortex.dev, zaszyfrowane kluczem, który ma tylko link z zaproszeniem do Twojego zespołu, więc nie możemy ich odczytać. Miniatura strony zespołu też jest wspólna: każdy członek widzi obraz ustawiony przez administratora, w tym zrzut strony."
   },
+  "teamsSyncNote": {
+    "message": "Zespoły są niezależne od powyższego kodu synchronizacji.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Link z zaproszeniem"
   },
@@ -1454,6 +1458,14 @@
   },
   "showGoogleApps": {
     "message": "Pokaż przycisk aplikacji Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Pokaż przełącznik kart zadań na górnym pasku",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Zawsze widoczny, dopóki masz karty zadań.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Dodaj wybrane na start"
@@ -2649,7 +2661,11 @@
     "message": "Chmurowe AI i własny klucz API"
   },
   "byokHint": {
-    "message": "Własny klucz API (opcjonalnie, bezpłatnie). Klucz zostaje wyłącznie w tej przeglądarce i nigdy nie jest synchronizowany ani zapisywany w kopiach zapasowych."
+    "message": "Klucz zostaje wyłącznie w tej przeglądarce i nigdy nie jest synchronizowany ani zapisywany w kopiach zapasowych."
+  },
+  "byokDetails": {
+    "message": "Użyj własnego klucza API (opcjonalnie, bezpłatnie)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Dostawca"

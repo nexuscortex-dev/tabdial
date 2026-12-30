@@ -892,7 +892,7 @@
     "message": "Diese Kopie ist nicht mehr verfügbar."
   },
   "unlockPitch": {
-    "message": "Tabdial Pro freischalten: 2.000 unbefristete Cloud-KI-Punkte (200 Berichte oder 2.000 KI-Gruppierungen), KI-Sortierung, Bibliotheks-Check, Arbeitsbereiche, gespeicherte Sitzungen, Gruppen-Designs und Teams."
+    "message": "Tabdial Pro freischalten: KI-Sortierung, Bibliotheks-Check, Arbeitsbereiche, Gruppen-Designs, gespeicherte Sitzungen, 2.000 unbefristete Cloud-KI-Punkte (200 Berichte oder 2.000 KI-Gruppierungen) und Teams."
   },
   "unlockTerms": {
     "message": "Einmalig $$9, kein Abo. Nicht zufrieden? Schreiben Sie uns innerhalb von 30 Tagen eine E-Mail und Sie erhalten den vollen Betrag zurück.",
@@ -1219,6 +1219,10 @@
   "teamsHint": {
     "message": "Geben Sie Ihrem Team dieselben Kacheln. Teamgruppen erscheinen bei allen im neuen Tab neben den eigenen Gruppen, und nur die Admins des Teams können sie ändern. Beitreten ist kostenlos und braucht kein Konto. Teamgruppen werden auf nexuscortex.dev gespeichert, verschlüsselt mit einem Schlüssel, den nur der Einladungslink Ihres Teams enthält – wir können sie also nicht lesen. Auch das Vorschaubild einer Teamkachel wird geteilt: Alle Mitglieder sehen das Bild, das ein Admin festlegt, auch den Screenshot einer Seite."
   },
+  "teamsSyncNote": {
+    "message": "Teams sind unabhängig vom Synchronisierungscode oben.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Einladungslink"
   },
@@ -1501,6 +1505,14 @@
   },
   "showGoogleApps": {
     "message": "Schaltfläche Google-Apps anzeigen"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Umschalter für Aufgabenkarten in der oberen Leiste anzeigen",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Immer sichtbar, solange Sie Aufgabenkarten haben.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Einige zur Startseite"
@@ -2681,7 +2693,11 @@
     "message": "Cloud-KI & eigener API-Schlüssel"
   },
   "byokHint": {
-    "message": "Eigener API-Schlüssel (optional, kostenlos). Ihr Schlüssel bleibt nur in diesem Browser und wird weder synchronisiert noch gesichert."
+    "message": "Ihr Schlüssel bleibt nur in diesem Browser und wird weder synchronisiert noch gesichert."
+  },
+  "byokDetails": {
+    "message": "Eigenen API-Schlüssel verwenden (optional, kostenlos)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Anbieter"

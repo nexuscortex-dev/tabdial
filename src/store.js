@@ -272,7 +272,7 @@ export async function syncSite(state, now) {
   }
   // The pictures the list names and this browser lacks: the dials are shown and stored without waiting for them.
   const fetched = new Map();
-  if (await fetchPictures(state, fetched).catch(() => false)) {
+  if (await fetchPictures(state, fetched, Boolean(now)).catch(() => false)) {
     if (fetched.size) await saveFetched(state, { own: fetched });
     changed = true;
   }

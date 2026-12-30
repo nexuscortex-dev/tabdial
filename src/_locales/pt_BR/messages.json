@@ -892,7 +892,7 @@
     "message": "Essa cópia não está mais disponível."
   },
   "unlockPitch": {
-    "message": "Desbloqueie o Tabdial Pro: 2.000 créditos de IA na nuvem sem validade (200 resumos ou 2.000 agrupamentos IA), organização IA, limpeza, Espaços, sessões salvas, visuais por grupo e Equipes."
+    "message": "Desbloqueie o Tabdial Pro: organização IA, limpeza, Espaços, visuais por grupo, sessões salvas, 2.000 créditos de IA na nuvem sem validade (200 resumos ou 2.000 agrupamentos IA) e Equipes."
   },
   "unlockTerms": {
     "message": "Pagamento único de US$$ 9, sem assinatura. Não gostou? Envie um e-mail para nós em até 30 dias e receba o reembolso integral.",
@@ -1219,6 +1219,10 @@
   "teamsHint": {
     "message": "Dê à sua equipe os mesmos atalhos. Os grupos da equipe aparecem na nova guia de todos, ao lado dos grupos de cada um, e só os administradores da equipe podem alterá-los. Entrar é grátis e não precisa de conta. Os grupos da equipe ficam guardados em nexuscortex.dev, criptografados com uma chave que só o link de convite da sua equipe contém, por isso não podemos lê-los. A miniatura de um atalho da equipe também é compartilhada: todos os membros veem a imagem que um administrador define, inclusive a captura de uma página."
   },
+  "teamsSyncNote": {
+    "message": "As equipes são independentes do código de sincronização acima.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Link de convite"
   },
@@ -1501,6 +1505,14 @@
   },
   "showGoogleApps": {
     "message": "Mostrar botão Apps do Google"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Mostrar o seletor de cartões de tarefa na barra superior",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Sempre visível enquanto você tiver cartões de tarefa.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Adicionar ao início"
@@ -2681,7 +2693,11 @@
     "message": "IA na nuvem e chave de API própria"
   },
   "byokHint": {
-    "message": "Sua própria chave de API (opcional, grátis). Sua chave fica apenas neste navegador e nunca é sincronizada nem incluída em backups."
+    "message": "Sua chave fica apenas neste navegador e nunca é sincronizada nem incluída em backups."
+  },
+  "byokDetails": {
+    "message": "Usar minha própria chave API (opcional, grátis)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Provedor"

@@ -15,7 +15,7 @@ import { WHATS_NEW_ID } from './whatsnew.js';
 import { fetchPageText } from './extract.js';
 import { captureCurrentSnapshot, clearSnapshots } from './snapshots.js';
 import { recordActiveDay, feedbackPageUrl } from './rating.js';
-import { launchWorkspaceIntent, takeOrganizeAfterGrant } from './popup-workspace.js';
+import { TASK_CARDS_SWITCH_KEY, launchWorkspaceIntent, takeOrganizeAfterGrant } from './popup-workspace.js';
 import { detectFileSchemeAccess, normalTabs } from './stacks.js';
 import { hasTabGroups } from './permissions-center.js';
 import {
@@ -222,7 +222,7 @@ chrome.runtime.onConnect.addListener(holdLockFor); // a private window's page bo
 // A new install opens the real new tab once; the keep-page tip waits for the first new tab the user opens.
 chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion } = {}) => {
   try {
-    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID, keepConfirmState: 'pending', firstDayBar: 'pending' }); // before opening tabs so the first real new tab never races install setup
+    if (reason === 'install') await chrome.storage.local.set({ whatsNewSeen: WHATS_NEW_ID, keepConfirmState: 'pending', firstDayBar: 'pending', [TASK_CARDS_SWITCH_KEY]: false }); // before opening tabs so the first real new tab never races install setup
     if (reason === 'update') {
       // Snapshots saved before 1.3.0 may hold private tabs and can't be told apart: where those were visible, start over.
       const [major, minor] = String(previousVersion).split('.').map(Number);
@@ -231,7 +231,9 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion } = {}) 
       } catch (err) {
         console.error('Dropping the old snapshots failed', err); // the rest of the setup still runs
       }
-      const { whatsNewSeen, whatsNewPending } = await chrome.storage.local.get(['whatsNewSeen', 'whatsNewPending']);
+      const { whatsNewSeen, whatsNewPending, [TASK_CARDS_SWITCH_KEY]: cardsSwitch } = await chrome.storage.local.get(['whatsNewSeen', 'whatsNewPending', TASK_CARDS_SWITCH_KEY]);
+      // Installed before 1.4.1, when the header always had the switcher: it stays. A later install wrote false above.
+      if (cardsSwitch === undefined) await chrome.storage.local.set({ [TASK_CARDS_SWITCH_KEY]: true });
       if (whatsNewSeen !== WHATS_NEW_ID && whatsNewPending !== WHATS_NEW_ID) await chrome.storage.local.set({ whatsNewPending: WHATS_NEW_ID });
     }
     const { installedAt } = await chrome.storage.local.get('installedAt');

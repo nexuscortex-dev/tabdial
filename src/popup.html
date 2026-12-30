@@ -17,18 +17,18 @@
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
   body {
-    margin: 0; padding-inline: 10px; padding-block: 10px; width: 304px; max-width: 340px; box-sizing: border-box;
+    margin: 0; padding-inline: 10px; padding-block: 8px; width: 304px; max-width: 340px; box-sizing: border-box;
     background: light-dark(#ffffff, #171b22); color: var(--ink);
-    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  h1 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
-  p { margin: 4px 0 8px; font-size: 12px; color: var(--ink-2); }
+  h1 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  p { margin: 4px 0 6px; font-size: 12px; color: var(--ink-2); }
   p:empty { display: none; }
-  form { display: grid; gap: 8px; }
-  .field { display: grid; gap: 3px; }
+  form { display: grid; gap: 6px; }
+  .field { display: grid; gap: 2px; }
   label, .check { font-size: 12px; color: var(--ink-2); }
   input[type="text"], select {
-    width: 100%; box-sizing: border-box; padding: 6px 7px; border: 1px solid var(--line); border-radius: 7px;
+    width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px;
     background: var(--field); color: var(--ink); font: inherit; font-size: 13px;
   }
   input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
@@ -36,17 +36,22 @@
   .check { display: flex; align-items: center; gap: 6px; color: var(--ink); }
   .hint { margin: 0; font-size: 12px; color: var(--ink-2); }
   button {
-    display: block; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit;
+    display: block; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit;
     text-align: center; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   button:hover { background: var(--hover); }
   #save { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
   #save:hover { filter: brightness(1.06); }
   #save:disabled { cursor: default; opacity: .72; }
-  #open-tabdial { color: var(--accent); font-weight: 600; text-align: start; }
+  .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+  .links:not(:has(button:not([hidden]))) { display: none; }
+  .links button { width: auto; max-width: 100%; margin-top: 4px; padding: 4px 6px; font-size: 13px; font-weight: 600; color: var(--accent); white-space: normal; text-align: start; }
+  .links button:disabled { cursor: default; opacity: .72; }
+  #ws-open::after { content: "\203a"; content: "\203a" / ""; margin-inline-start: 5px; }
+  #ws-open:dir(rtl)::after { content: "\2039"; content: "\2039" / ""; }
   #added { color: var(--ok); font-weight: 600; }
   .ws-card {
-    display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px;
+    display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
     background: light-dark(#f4f7ff, #1b2231); text-align: start;
   }
   .ws-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
@@ -57,11 +62,11 @@
     background: light-dark(#dbe6ff, #27324a); color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .ws-sub { margin: 0; font-size: 12px; color: var(--ink-2); }
-  .ws-actions { display: grid; gap: 6px; }
+  .ws-actions { display: grid; gap: 5px; }
   .ws-group-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
   .ws-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .ws-card button { padding: 7px 8px; border: 1px solid var(--line); background: var(--field); font-size: 13px; }
-  .ws-card button:not(.ws-primary):not(.ws-ai-btn):hover { background: var(--hover); }
+  .ws-card button { padding: 6px 8px; border: 1px solid var(--line); background: var(--field); font-size: 13px; }
+  .ws-card button:not(.ws-ai-btn):hover { background: var(--hover); }
   .ws-card .ws-ai-btn {
     border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
     background: light-dark(#eef3ff, #222c44);
@@ -134,19 +139,55 @@
   .ws-card .ws-scope button:disabled { opacity: .45; cursor: default; }
   .ws-card .ws-scope button:disabled:not([aria-pressed="true"]):hover { background: transparent; }
   .ws-card button:disabled { cursor: default; opacity: .72; }
-  .ws-card .ws-primary {
+  /* One primary button per popup: Add while the page can be added, the tabs button where it can't. */
+  :root[data-primary="workspace"] .ws-card .ws-primary {
     border-color: transparent; font-weight: 600; color: var(--accent-ink);
     background: linear-gradient(135deg, var(--accent), light-dark(#7c3aed, #b49af7));
   }
-  .ws-card .ws-primary:hover {
+  :root[data-primary="workspace"] .ws-card .ws-primary:hover {
     background: linear-gradient(135deg, var(--accent), light-dark(#7c3aed, #b49af7));
     filter: brightness(1.06);
   }
-  .ws-divider { margin: 10px 0; border: 0; border-top: 1px solid var(--line); opacity: .6; }
+  .ws-card .ws-primary { font-weight: 600; }
+  /* Before tabs may be read: a small card, only its name and the button. Alone on a page that can't be added, only the button. */
+  .ws-card[data-mode="setup"] { gap: 6px; padding: 8px 10px 10px; }
+  :root[data-primary="workspace"] .ws-card[data-mode="setup"] { padding: 0; border: 0; background: none; }
+  :root[data-primary="workspace"] .ws-card[data-mode="setup"] .ws-head { display: none; }
+  :root[data-primary="workspace"] .ws-card[data-mode="setup"] #ws-setup { padding-block: 9px; }
+  :root[data-primary="workspace"] .ws-card[data-mode="setup"] #ws-setup::before { content: "\2726"; content: "\2726" / ""; margin-inline-end: 6px; }
+  .ws-divider { margin: 8px 0; border: 0; border-top: 1px solid var(--line); opacity: .6; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<h1 id="title" hidden></h1>
+<form id="add-form" method="post" action="#" hidden>
+  <div class="field">
+    <label for="title-input" id="title-label"></label>
+    <input id="title-input" name="title" type="text" autocomplete="off" enterkeyhint="done">
+  </div>
+  <div class="field">
+    <label for="group-select" id="group-label"></label>
+    <select id="group-select" name="group"></select>
+  </div>
+  <div class="field">
+    <label for="folder-select" id="folder-label"></label>
+    <select id="folder-select" name="folder"></select>
+  </div>
+  <div class="field" id="new-folder-row" hidden>
+    <label for="new-folder-name" id="new-folder-label"></label>
+    <input id="new-folder-name" name="newFolderName" type="text" autocomplete="off" enterkeyhint="done">
+  </div>
+  <div class="check">
+    <input id="capture" name="capture" type="checkbox">
+    <label for="capture" id="capture-label"></label>
+  </div>
+  <p id="already" class="hint" role="status" hidden></p>
+  <button id="save" type="submit"></button>
+</form>
+<p id="cant-add" hidden></p>
+<p id="added" role="status" hidden></p>
+<hr id="ws-divider" class="ws-divider" hidden>
 <section id="ws-card" class="ws-card" hidden>
   <div class="ws-head">
     <h2 id="ws-title"></h2>
@@ -179,38 +220,12 @@
       <button id="ws-auto-switch" class="ws-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ws-auto-label"></button>
     </div>
     <button id="ws-setup" class="ws-primary" type="button" hidden></button>
-    <button id="ws-open" type="button" hidden></button>
   </div>
 </section>
-<hr id="ws-divider" class="ws-divider" hidden>
-<h1 id="title" hidden></h1>
-<form id="add-form" method="post" action="#" hidden>
-  <div class="field">
-    <label for="title-input" id="title-label"></label>
-    <input id="title-input" name="title" type="text" autocomplete="off" enterkeyhint="done">
-  </div>
-  <div class="field">
-    <label for="group-select" id="group-label"></label>
-    <select id="group-select" name="group"></select>
-  </div>
-  <div class="field">
-    <label for="folder-select" id="folder-label"></label>
-    <select id="folder-select" name="folder"></select>
-  </div>
-  <div class="field" id="new-folder-row" hidden>
-    <label for="new-folder-name" id="new-folder-label"></label>
-    <input id="new-folder-name" name="newFolderName" type="text" autocomplete="off" enterkeyhint="done">
-  </div>
-  <div class="check">
-    <input id="capture" name="capture" type="checkbox">
-    <label for="capture" id="capture-label"></label>
-  </div>
-  <p id="already" class="hint" role="status" hidden></p>
-  <button id="save" type="submit"></button>
-</form>
-<p id="cant-add" hidden></p>
-<button id="open-tabdial" type="button" hidden></button>
-<p id="added" role="status" hidden></p>
+<div id="links" class="links">
+  <button id="ws-open" type="button" hidden></button>
+  <button id="open-tabdial" type="button" hidden></button>
+</div>
 <script type="module" src="popup.js"></script>
 </body>
 </html>

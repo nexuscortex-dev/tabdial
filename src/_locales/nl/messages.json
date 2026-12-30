@@ -847,7 +847,7 @@
     "message": "Die kopie is niet meer beschikbaar."
   },
   "unlockPitch": {
-    "message": "Ontgrendel Tabdial Pro: 2.000 cloud AI-credits zonder vervaldatum (200 samenvattingen of 2.000 AI-groeperingen), AI-sortering, opruiming, Werkruimtes, opgeslagen sessies, groepsstijlen en Teams."
+    "message": "Ontgrendel Tabdial Pro: AI-sortering, opruiming, Werkruimtes, groepsstijlen, opgeslagen sessies, 2.000 cloud AI-credits zonder vervaldatum (200 samenvattingen of 2.000 AI-groeperingen) en Teams."
   },
   "unlockTerms": {
     "message": "Eenmalig $$9, geen abonnement. Niet tevreden? Mail ons binnen 30 dagen en je krijgt alles terug."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Geef je team dezelfde sites. Teamgroepen staan op ieders nieuwe tabblad naast hun eigen groepen, en alleen de beheerders van het team kunnen ze wijzigen. Lid worden is gratis en zonder account. Teamgroepen worden op nexuscortex.dev bewaard, versleuteld met een sleutel die alleen in de uitnodigingslink van je team zit, dus wij kunnen ze niet lezen. De miniatuur van een teamsite wordt ook gedeeld: elk lid ziet de afbeelding die een beheerder instelt, ook een schermafbeelding van een pagina."
   },
+  "teamsSyncNote": {
+    "message": "Teams staan los van de synchronisatiecode hierboven.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Uitnodigingslink"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Knop Google-apps tonen"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Schakelaar voor taakkaarten in de bovenbalk tonen",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Altijd zichtbaar zolang je taakkaarten hebt.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Toevoegen aan start"
@@ -2613,7 +2625,11 @@
     "message": "Cloud-AI en eigen API-sleutel"
   },
   "byokHint": {
-    "message": "Eigen API-sleutel (optioneel, gratis). Je sleutel blijft alleen in deze browser en wordt nooit gesynchroniseerd of opgenomen in back-ups."
+    "message": "Je sleutel blijft alleen in deze browser en wordt nooit gesynchroniseerd of opgenomen in back-ups."
+  },
+  "byokDetails": {
+    "message": "Mijn eigen API-sleutel gebruiken (optioneel, gratis)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Provider"

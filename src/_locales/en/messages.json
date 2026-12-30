@@ -1017,7 +1017,7 @@
     "message": "That copy is no longer available."
   },
   "unlockPitch": {
-    "message": "Unlock Tabdial Pro for 2,000 never-expiring cloud AI credits (200 briefs or 2,000 AI groupings), AI Sort, library cleanup, Spaces, saved sessions, custom looks, and Teams."
+    "message": "Unlock Tabdial Pro for AI Sort, library cleanup, Spaces, custom looks, saved sessions, 2,000 never-expiring cloud AI credits (200 briefs or 2,000 AI groupings), and Teams."
   },
   "unlockTerms": {
     "message": "One-time $$9, no subscription. Not happy? Email us within 30 days for a full refund.",
@@ -1355,6 +1355,10 @@
   "teamsHint": {
     "message": "Give your team the same dials. Team groups show on everyone's new tab page next to their own groups, and only the team's admins can change them. Joining is free and needs no account. Team groups are stored on nexuscortex.dev encrypted with a key that only your team's invite link carries, so we can't read them. A team dial's thumbnail is shared too: every member sees the picture an admin sets, a screenshot of a page included."
   },
+  "teamsSyncNote": {
+    "message": "Teams are separate from the sync code above.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Invite link",
     "description": "The link an admin shares to let people join a team."
@@ -1691,6 +1695,14 @@
   "showGoogleApps": {
     "message": "Show Google apps button",
     "description": "Appearance checkbox that shows or hides the Google apps header button."
+  },
+  "showTaskCardsSwitch": {
+    "message": "Show task cards switch in the top bar",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Always shown while you have task cards.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Add some to home",
@@ -3060,7 +3072,11 @@
     "message": "Cloud AI & own API key"
   },
   "byokHint": {
-    "message": "Own API key (optional, free). Your key stays in this browser only and is never synced or included in backups."
+    "message": "Your key stays in this browser only and is never synced or included in backups."
+  },
+  "byokDetails": {
+    "message": "Use my own API key (optional, free)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Provider"

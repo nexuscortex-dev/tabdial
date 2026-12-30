@@ -847,7 +847,7 @@
     "message": "Ez a másolat már nem érhető el."
   },
   "unlockPitch": {
-    "message": "Oldja fel a Tabdial Prót: 2 000 lejárat nélküli felhő AI-kredit (200 összefoglaló vagy 2 000 AI-csoportosítás), AI rendezés, könyvtár-ellenőrzés, Munkaterek, mentett munkamenetek, csoport-kinézetek és Csapatok."
+    "message": "Oldja fel a Tabdial Prót: AI rendezés, könyvtár-ellenőrzés, Munkaterek, csoport-kinézetek, mentett munkamenetek, 2 000 lejárat nélküli felhő AI-kredit (200 összefoglaló vagy 2 000 AI-csoportosítás) és Csapatok."
   },
   "unlockTerms": {
     "message": "Egyszeri $$9, nincs előfizetés. Nem elégedett? Írjon nekünk 30 napon belül, és a teljes összeget visszatérítjük."
@@ -1152,6 +1152,10 @@
   "teamsHint": {
     "message": "Adja csapatának ugyanazokat az oldalakat. A csapatcsoportok mindenkinek az új lapján megjelennek a saját csoportjai mellett, és csak a csapat adminisztrátorai módosíthatják őket. A csatlakozás ingyenes, fiók nélkül. A csapatcsoportok a nexuscortex.dev-en vannak tárolva, egy olyan kulccsal titkosítva, amely csak a csapat meghívójában van meg, így mi nem tudjuk elolvasni őket. A csapatoldalak bélyegképe is közös: minden tag azt a képet látja, amelyet egy adminisztrátor beállít, az oldal képernyőképét is beleértve."
   },
+  "teamsSyncNote": {
+    "message": "A csapatok függetlenek a fenti szinkronizálókódtól.",
+    "description": "In Settings › Sync, where the teams section sits under the sync code."
+  },
   "inviteLink": {
     "message": "Meghívó"
   },
@@ -1433,6 +1437,14 @@
   },
   "showGoogleApps": {
     "message": "Google-alkalmazások gomb megjelenítése"
+  },
+  "showTaskCardsSwitch": {
+    "message": "Feladatkártya-váltó megjelenítése a felső sávban",
+    "description": "Appearance checkbox: the header's \"Speed dial | Task cards\" switcher is shown."
+  },
+  "showTaskCardsSwitchNote": {
+    "message": "Mindig látható, amíg vannak feladatkártyái.",
+    "description": "Under that checkbox, only while there are task cards."
   },
   "appsPickForHome": {
     "message": "Hozzáadás a kezdőlapra"
@@ -2613,7 +2625,11 @@
     "message": "Felhő AI és saját API-kulcs"
   },
   "byokHint": {
-    "message": "Saját API-kulcs (opcionális, ingyenes). A kulcs csak ebben a böngészőben marad, soha nem szinkronizálódik és nem kerül biztonsági mentésbe."
+    "message": "A kulcs csak ebben a böngészőben marad, soha nem szinkronizálódik és nem kerül biztonsági mentésbe."
+  },
+  "byokDetails": {
+    "message": "Saját API-kulcs használata (opcionális, ingyenes)",
+    "description": "Opens the fields for the user's own API key."
   },
   "byokProvider": {
     "message": "Szolgáltató"

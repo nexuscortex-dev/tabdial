@@ -12,6 +12,11 @@ export function shouldShowWhatsNew(stored) {
   return Boolean(stored && stored.whatsNewPending === WHATS_NEW_ID && stored.whatsNewSeen !== WHATS_NEW_ID);
 }
 
+// How often this notice has been shown, from what is stored (`whatsNewShown`: { id, count }): another notice's count isn't its own.
+export const WHATS_NEW_MAX_SHOWN = 3;
+export const whatsNewShownCount = (shown) => (shown?.id === WHATS_NEW_ID && Number.isInteger(shown.count) ? shown.count : 0);
+export const shouldRetireWhatsNew = (shownCount = 0) => (shownCount || 0) >= WHATS_NEW_MAX_SHOWN;
+
 // Every language's video comes from the site; only the English still is packaged, for when nothing loads.
 export function whatsNewVideoFor(lang) {
   const language = String(lang || '').toLowerCase();

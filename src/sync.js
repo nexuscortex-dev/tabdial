@@ -31,6 +31,7 @@ import { validWidgets } from './widgets.js';
 import { validWideDials } from './widedials.js';
 import { addMissing, dialsOf, fillImages, LOCAL_CHANGED, locked, mergeGroupLists, normalizeUrl, ownGroups, pick, urlKey, withTeamGroups } from './merge.js';
 import { ask, opened, seal, unseal } from './team.js';
+import { forgetMisses, OWN_MISSES, pictureMisses } from './picmiss.js';
 import { fill, forSite, local, mergeNotes, namedBy, namedIn, picturesIn, readSynced, revsOf, synced } from './notes.js';
 import * as todos from './todos.js';
 import { loadStacks, saveStacks } from './stacks.js';
@@ -999,7 +1000,14 @@ export const syncSpaceOf = async (code) => {
 const leaveBrowserSync = async () => chrome.storage.sync.remove(Object.keys(await chrome.storage.sync.get(null))
   .filter((k) => ['meta', 'notes', 'todos', 'todoRepeats'].includes(k) || /^[cnt]:/.test(k)));
 
+// What is remembered of this code's pictures (at the end): those the site didn't have, and that it had no room.
+const forgetPictureWaits = async () => {
+  await forgetMisses(OWN_MISSES);
+  await chrome.storage.local.remove('syncFullWait');
+};
+
 export const clearSiteSeen = async () => {
+  await forgetPictureWaits();
   const { syncSeen } = await chrome.storage.local.get('syncSeen');
   if (syncSeen?.space) {
     await carrySiteLook();
@@ -1014,6 +1022,7 @@ export const clearSiteSeen = async () => {
 export async function syncCodeChanged(state, { oldValue, newValue }) {
   if (!oldValue || newValue || oldValue === newValue) return false;
   if (await syncCode()) return false;
+  await forgetPictureWaits();
   await carrySiteLook();
   const own = ownGroups(state.groups);
   if (!own.flatMap(dialsOf).some((d) => 'pic' in d || 'ico' in d)) return false;
@@ -1061,6 +1070,7 @@ export async function startSync(state) {
 export async function useCode(text) {
   const code = parseCode(text);
   if (!code) throw new Error(t('syncCodeInvalid'));
+  await forgetPictureWaits();
   await chrome.storage.local.set({ syncCheckedAt: Date.now() }); // as in startSync
   await chrome.storage.sync.set({ syncCode: code });
 }
@@ -1400,19 +1410,35 @@ const want = async (missing) => chrome.storage.local.set({ syncWanted: [...new S
 // many pictures take a while. What couldn't go stays wanted, for the next save or new tab. `full`: the list's pictures
 // have reached what the site keeps for it, and the rest stay in this browser: `syncFull` says so, for Settings and the
 // notes drawer, until a put fits again.
+// Every write is told again what the site lacks, so once it is full the pictures wait (`syncFullWait`: { space, until,
+// held, texts }) instead of going up with each save to be refused: for FULL_WAIT, or until this browser has fewer
+// characters of pictures (`held`) than when last looked at, as one deleted, sent or not, may have made room. The bodies
+// of notes and task cards, small enough to fit where a picture doesn't, go meanwhile, until one is refused too (`texts`).
+const FULL_WAIT = 6 * 3600_000;
+const isText = (data) => !data.startsWith('data:');
 let sendingPictures = null;
 export function sendPictures(state) {
   return sendingPictures ??= (async () => {
-    const { syncWanted = [] } = await chrome.storage.local.get('syncWanted');
+    const { syncWanted = [], syncFullWait } = await chrome.storage.local.get(['syncWanted', 'syncFullWait']);
     const code = syncWanted.length && syncOn(state) && await syncCode();
     if (!code || !(await siteAllowed())) return;
     const { credential, key } = await keysOf(code);
-    await sendBatches(key, await picturesOf(ownGroups(state.groups), key, state.notes, (await loadStacks()).stacks), syncWanted,
+    const have = await picturesOf(ownGroups(state.groups), key, state.notes, (await loadStacks()).stacks);
+    const held = [...have.values()].reduce((sum, data) => (isText(data) || data.length > MAX_DATA ? sum : sum + data.length), 0);
+    const left = syncFullWait?.space === credential ? syncFullWait.until - Date.now() : 0;
+    const wait = left > 0 && left <= FULL_WAIT && held >= syncFullWait.held ? { ...syncFullWait, held } : null;
+    if (wait && held > syncFullWait.held) await chrome.storage.local.set({ syncFullWait: wait });
+    const waiting = wait ? syncWanted.filter((id) => have.has(id) && (wait.texts || !isText(have.get(id)))) : [];
+    await sendBatches(key, have, syncWanted.filter((id) => !waiting.includes(id)),
       async (pictures) => {
         const answer = await ask('put', { credential, pictures }, SITE);
-        await chrome.storage.local.set({ syncFull: Boolean(answer.full) });
+        if (answer.full) await chrome.storage.local.set({ syncFull: true, syncFullWait: wait ? { ...wait, texts: true } : { space: credential, until: Date.now() + FULL_WAIT, held, texts: false } });
+        else if (!wait) {
+          await chrome.storage.local.set({ syncFull: false });
+          await chrome.storage.local.remove('syncFullWait');
+        }
         return answer;
-      }, (left) => chrome.storage.local.set({ syncWanted: left }));
+      }, (rest) => chrome.storage.local.set({ syncWanted: [...waiting, ...rest] }));
   })().finally(() => { sendingPictures = null; });
 }
 
@@ -1440,35 +1466,47 @@ export async function sendBatches(key, have, wanted, put, left) {
 
 // Fetch the pictures the list names that this browser doesn't have (withPictures left them named). Returns whether
 // any came: the caller stores the state. One the site doesn't have yet (the browser that named it is still sending
-// it) is asked for again with the next new tab.
+// it) is asked for again with the next new tab, and from its second miss on less and less often (picmiss.js), unless the
+// user asked (`always`).
 // A note's body and pictures come the same way: the body first, then the pictures it names. So do the bodies of the task
 // cards the list named and this browser lacked (`syncStacksPending`), which are merged into its own; that counts as
 // something coming only if a card changed.
-export async function fetchPictures(state, fetched = null) {
+export async function fetchPictures(state, fetched = null, always = false) {
   const waiting = () => ownGroups(state.groups).flatMap(dialsOf).filter((d) => d.pic || d.ico);
   const pending = await stacksPending();
   const code = (waiting().length || namedIn(state.notes).length || pending.length) && syncOn(state) && await syncCode();
   if (!code || !(await siteAllowed())) return false;
   const { credential, key } = await keysOf(code);
   const stacks = { wanted: pending.map((p) => p.body), have: new Map() };
+  const { syncSeen } = await chrome.storage.local.get('syncSeen');
+  const misses = await pictureMisses(OWN_MISSES, { space: credential, version: viaSite(syncSeen, credential)?.version, always, current: async () => await syncCode() === code });
   let got = false;
-  while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes, stacks, fetched)) got = true;
+  try {
+    while (await fetchInto(waiting(), key, (asked) => ask('get', { credential, ids: asked }, SITE), state.notes, stacks, fetched, misses)) got = true;
+  } finally {
+    await misses.keep().catch(() => {});
+  }
   return (stacks.have.size && await takeFetchedStacks(credential, pending, stacks.have)) || got;
 }
 
 // `get` asks the site for some of the pictures these dials (and notes) name; one that isn't what its id says is left out.
 // `stacks` ({ wanted: ids of task card bodies, have: Map filled with those that came }) asks for those bodies too.
 // When `fetched` (Map) is given, every verified entry is recorded in it so store.js can patch the freshest stored state.
-export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted: [], have: new Map() }, fetched = null) {
+// With `misses` (picmiss.js pictureMisses), the ids it says to skip aren't asked for, and it is told which came and which
+// the site has none of: only an answer with nothing in it says so. One that can't be read is no miss, as it may stand
+// for others that didn't fit the answer.
+export async function fetchInto(waiting, key, get, notes = [], stacks = { wanted: [], have: new Map() }, fetched = null, misses = null) {
   let got = false;
   const bodies = new Set(stacks.wanted.filter((id) => !stacks.have.has(id)));
-  for (let asking = [...new Set(waiting.flatMap((d) => [d.pic, d.ico]).concat(namedIn(notes), [...bodies]).filter(isPicture))]; asking.length;) {
+  for (let asking = [...new Set(waiting.flatMap((d) => [d.pic, d.ico]).concat(namedIn(notes), [...bodies]).filter((id) => isPicture(id) && !misses?.skip(id)))]; asking.length;) {
     const { pictures } = await get(asking.slice(0, BATCH));
+    if (!Object.keys(pictures).length) misses?.missed(asking.slice(0, BATCH));
     const have = new Map();
     for (const [id, sealed] of Object.entries(pictures)) {
       const data = await unseal(key, sealed).catch(() => null);
       if (typeof data === 'string' && await pictureId(key, data) === id) have.set(id, data);
     }
+    misses?.came([...have.keys()]);
     if (!have.size) asking = asking.slice(BATCH); // the site has none of these yet
     else {
       if (fetched) for (const [id, data] of have) if (!bodies.has(id)) fetched.set(id, data);
