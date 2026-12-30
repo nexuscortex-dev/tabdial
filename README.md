@@ -1,13 +1,18 @@
-# Tabdial
-
-A local-first, open-source visual speed dial for Chrome, Edge and Firefox: organize your favorite sites in groups, nested folders or Board view—with no account, no ads, no tracking, and zero required host permissions. Includes encrypted phone view via QR code, free E2EE cross-browser sync, WebDAV/Google Drive backups, widgets, notes, and optional local tab tools (native tab groups, offline task cards, and opt-in BYOK/cloud AI briefs).
-
-[Chrome](https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce?utm_source=github&utm_campaign=readme) ·
-[Edge](https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde) ·
-[Firefox](https://addons.mozilla.org/firefox/addon/tabdial/?utm_source=github&utm_campaign=readme) ·
-[Site & 15s demo video](https://nexuscortex.dev/tabdial/) ·
-[Privacy policy](https://nexuscortex.dev/tabdial/privacy/) ·
-[中文](#中文)
+<div align="center">
+  <img src="src/icons/128.png" alt="Tabdial" width="72" height="72" />
+  <h1>Tabdial</h1>
+  <p>
+    A local-first, open-source visual speed dial for Chrome, Edge and Firefox: organize your favorite sites in groups, nested folders or Board view—with no account, no ads, no tracking, and zero required host permissions. Includes encrypted phone view via QR code, free E2EE cross-browser sync, WebDAV/Google Drive backups, widgets, notes, and optional local tab tools (native tab groups, offline task cards, and opt-in BYOK/cloud AI briefs).
+  </p>
+  <p>
+    <a href="https://chromewebstore.google.com/detail/kdhebfdpijficfppoogjafaopboflpce?utm_source=github&utm_campaign=readme">Chrome</a> ·
+    <a href="https://microsoftedge.microsoft.com/addons/detail/igaobiimdandbanlllpdehklfkljahde">Edge</a> ·
+    <a href="https://addons.mozilla.org/firefox/addon/tabdial/?utm_source=github&utm_campaign=readme">Firefox</a> ·
+    <a href="https://nexuscortex.dev/tabdial/">Site &amp; 15s demo video</a> ·
+    <a href="https://nexuscortex.dev/tabdial/privacy/">Privacy policy</a> ·
+    <a href="#中文">中文</a>
+  </p>
+</div>
 
 | Visual Speed Dial (groups, nested folders & widgets) | Optional Living Workspace (local task cards & AI briefs) |
 |---|---|
