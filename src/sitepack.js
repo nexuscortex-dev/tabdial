@@ -34,11 +34,11 @@ const STARTER_SITES = {
   global: ['google', 'youtube', 'github', 'reddit', 'wikipedia', 'gmail', 'amazon', 'chatgpt'],
   zh_CN: ['baidu', 'bilibili', 'zhihu', 'deepseek', 'github', 'taobao', 'douban', 'wechat'],
   zh_TW: ['google', 'youtube', 'dcard', 'shopee', 'github', 'wikipedia', 'gmail', 'chatgpt'],
-  ja: ['yahoojp', 'youtube', 'x', 'amazon', 'qiita', 'nhk', 'line', 'chatgpt'],
+  ja: ['yahoojp', 'youtube', 'x', 'amazon', 'rakuten', 'nhk', 'line', 'chatgpt'],
   ko: ['naver', 'youtube', 'kakao', 'coupang', 'github', 'google', 'wikipedia', 'chatgpt'],
   de: ['google', 'youtube', 'spiegel', 'amazon', 'github', 'wikipedia', 'gmail', 'chatgpt'],
   fr: ['google', 'youtube', 'lemonde', 'amazon', 'github', 'wikipedia', 'gmail', 'chatgpt'],
-  ru: ['yandex', 'youtube', 'vk', 'habr', 'telegram', 'github', 'wikipedia', 'chatgpt'],
+  ru: ['yandex', 'vk', 'wildberries', 'kinopoisk', 'mailru', 'telegram', 'avito', 'wikipedia'],
   pt_BR: ['google', 'youtube', 'globo', 'mercadolivre', 'github', 'wikipedia', 'gmail', 'chatgpt'],
 };
 
