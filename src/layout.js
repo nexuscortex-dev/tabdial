@@ -25,3 +25,51 @@ export function scrollFadeState(scrollLeft, clientWidth, scrollWidth) {
   const max = scrollWidth - clientWidth;
   return { start: pos > 1, end: pos < max - 1 };
 }
+// Turn a dominant vertical mouse-wheel event into a logical horizontal scroll delta (LTR: + moves toward end;
+// RTL: - moves toward end, matching negative scrollLeft). Returns 0 for modifier combos or native horizontal pans.
+export function wheelHorizontalDelta(e, { rtl = false, pageWidth = 160 } = {}) {
+  if (!e || e.ctrlKey || e.metaKey || e.altKey) return 0;
+  const dy = e.deltaY || 0;
+  const dx = e.deltaX || 0;
+  if (!dy || Math.abs(dy) <= Math.abs(dx)) return 0;
+  const px = e.deltaMode === 1 ? dy * 16 : e.deltaMode === 2 ? dy * pageWidth : dy;
+  return rtl ? -px : px;
+}
+// Proportional horizontal auto-scroll step while dragging near the left/right edges of a strip.
+export function dragEdgeScrollStep(pointerX, boxLeft, boxRight, edge = 40, maxStep = 14) {
+  const width = boxRight - boxLeft;
+  if (width <= 0 || edge <= 0 || maxStep <= 0) return 0;
+  const zone = Math.min(edge, width / 2);
+  if (pointerX >= boxLeft && pointerX < boxLeft + zone) {
+    return -Math.max(1, Math.min(maxStep, Math.round((1 - (pointerX - boxLeft) / zone) * maxStep)));
+  }
+  if (pointerX > boxRight - zone && pointerX <= boxRight) {
+    return Math.max(1, Math.min(maxStep, Math.round((1 - (boxRight - pointerX) / zone) * maxStep)));
+  }
+  return 0;
+}
+// Physical-key shortcut matchers so non-Latin keyboard layouts still trigger page shortcuts via e.code.
+export const isShortcutsHelpKey = (e) => e.key === '?' || e.key === '؟' || Boolean(e.shiftKey && e.code === 'Slash');
+export function groupShortcutIndex(e) {
+  if (/^[1-9]$/.test(e.key || '')) return Number(e.key) - 1;
+  if (!e.shiftKey && /^Digit[1-9]$/.test(e.code || '')) return Number(e.code[5]) - 1;
+  return -1;
+}
+export const isSearchFocusKey = (e) => !isShortcutsHelpKey(e) && groupShortcutIndex(e) < 0 && (e.key === '/' || (!e.shiftKey && e.code === 'Slash'));
+export function groupShortcutStep(e) {
+  if (e.key === '[') return -1;
+  if (e.key === ']') return 1;
+  if (!e.shiftKey && e.code === 'BracketLeft') return -1;
+  if (!e.shiftKey && e.code === 'BracketRight') return 1;
+  return 0;
+}
+const FORMAT_BY_KEY = { b: 'bold', i: 'italic', u: 'underline' };
+const FORMAT_BY_CODE = { KeyB: 'bold', KeyI: 'italic', KeyU: 'underline' };
+export function editorFormatCommand(e) {
+  if (e.isComposing || e.key === 'Process' || e.keyCode === 229) return '';
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return '';
+  const key = e.key?.toLowerCase() || '';
+  if (FORMAT_BY_KEY[key]) return FORMAT_BY_KEY[key];
+  if (/^[a-z]$/.test(key)) return ''; // keep alternative Latin layouts (Dvorak/Workman/Colemak) intact
+  return FORMAT_BY_CODE[e.code] || '';
+}

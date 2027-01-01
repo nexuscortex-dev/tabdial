@@ -69,7 +69,11 @@
   <button id="open-drawer" class="icon-btn" data-i18n-aria="bookmarksAndHistory"><svg class="i" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   <div class="group-bar">
     <select id="space-select" class="space-select" data-i18n-aria="spacesTitle" hidden></select>
-    <nav id="groups" class="groups" data-i18n-aria="groups"></nav>
+    <div class="strip-wrap groups-wrap">
+      <button id="groups-prev" class="strip-scroll strip-prev" type="button" tabindex="-1" aria-hidden="true" hidden><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <nav id="groups" class="groups" data-i18n-aria="groups"></nav>
+      <button id="groups-next" class="strip-scroll strip-next" type="button" tabindex="-1" aria-hidden="true" hidden><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    </div>
     <button id="add-group" class="icon-btn" data-i18n-aria="newGroup"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
     <button id="sort-group" class="icon-btn" data-i18n-aria="sortGroup" hidden><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
     <button id="select" class="icon-btn select-btn" aria-pressed="false" data-i18n-aria="select" data-i18n-title="selectHint" hidden><svg class="i" aria-hidden="true"><use href="#i-select"/></svg></button>
@@ -449,7 +453,11 @@
     <details id="site-catalog" class="site-catalog" hidden>
       <summary data-i18n="popularSites"></summary>
       <div class="site-catalog-body">
-        <div id="site-catalog-tabs" class="site-catalog-tabs" role="tablist" data-i18n-aria="popularSites"></div>
+        <div class="strip-wrap site-catalog-tabs-wrap">
+          <button id="catalog-tabs-prev" class="strip-scroll strip-prev" type="button" tabindex="-1" aria-hidden="true" hidden><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div id="site-catalog-tabs" class="site-catalog-tabs" role="tablist" data-i18n-aria="popularSites"></div>
+          <button id="catalog-tabs-next" class="strip-scroll strip-next" type="button" tabindex="-1" aria-hidden="true" hidden><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        </div>
         <div id="site-catalog-panel" role="tabpanel"><div id="site-catalog-grid" class="site-catalog-grid"></div></div>
       </div>
     </details>

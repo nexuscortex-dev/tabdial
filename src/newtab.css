@@ -52,18 +52,38 @@ svg[hidden] { display: none; } /* the icon sprite; [hidden] alone doesn't hide S
 @media (max-width: 640px) { .wrap { padding-inline: 16px; } }
 
 .bar { position: relative; z-index: 6; display: flex; align-items: center; gap: 12px; padding-top: 24px; } /* over the to-do card, for its buttons' names */
+.bar.wrap { max-width: max(calc(var(--cols, 6) * var(--tile) + 64px), min(100%, 1024px)); } /* keep the top bar usable at 3 small columns */
 .group-bar {
   display: flex; align-items: center; gap: 2px; min-width: 0; margin-inline-end: auto; padding: 4px; border-radius: 999px;
   background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow);
 }
-.groups { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.groups.fade-end { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-:root[dir="rtl"] .groups.fade-end { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
-.groups.fade-start { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
-:root[dir="rtl"] .groups.fade-start { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-:root .groups.fade-start.fade-end { mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.strip-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
+.groups-wrap { flex: 1 1 auto; }
+.groups { display: flex; flex: 1 1 auto; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 34px; }
+:is(.groups, .site-catalog-tabs).fade-end { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+:root[dir="rtl"] :is(.groups, .site-catalog-tabs).fade-end { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+:is(.groups, .site-catalog-tabs).fade-start { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+:root[dir="rtl"] :is(.groups, .site-catalog-tabs).fade-start { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+:root :is(.groups, .site-catalog-tabs).fade-start.fade-end { mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.strip-scroll {
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .22), 0 0 0 1px var(--rule);
+  transition: background-color .15s, scale .12s ease-out;
+}
+.strip-scroll:hover { background: var(--surface-2); }
+.strip-scroll:active { scale: .94; }
+.strip-scroll[hidden] { display: none; }
+.strip-wrap.is-dragging .strip-scroll { pointer-events: none; }
+.strip-prev { inset-inline-start: 2px; }
+.strip-next { inset-inline-end: 2px; }
+.strip-scroll .i { width: 14px; height: 14px; }
+.strip-prev .i { rotate: 90deg; }
+.strip-next .i { rotate: -90deg; }
+:root[dir="rtl"] .strip-prev .i { rotate: -90deg; }
+:root[dir="rtl"] .strip-next .i { rotate: 90deg; }
 .groups button {
-  position: relative; border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
+  position: relative; flex: none; border: 0; border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
   background: transparent; color: var(--ink-2); transition: background-color .15s, color .15s;
 }
 .groups button:hover { color: var(--ink); background: rgb(127 127 127 / .12); }
@@ -116,7 +136,7 @@ body[data-tone="light"] .bar > .icon-btn:not(:hover, :focus-visible, [aria-press
   .bar { gap: 8px; }
   .bar > .icon-btn { width: 36px; height: 36px; }
   .bar > .icon-btn + .icon-btn { margin-inline-start: -4px; }
-  .groups { min-width: 48px; }
+  .groups-wrap, .groups { min-width: 48px; }
   .groups button { padding: 7px 12px; }
   #view-switch, #sort-group, #select { display: none !important; }
   .more-btn { display: grid; }
@@ -696,8 +716,10 @@ body:has(#grid .empty-first) .hero .search { margin-top: 14px; }
 
 /* the add dialog's bundled-site catalogue: category tabs over a grid of logos; added sites keep a check */
 .site-catalog[hidden] { display: none; }
-.site-catalog-body { display: grid; gap: 10px; }
-.site-catalog-tabs { display: flex; gap: 2px; max-width: 100%; overflow-x: auto; padding: 2px; border-radius: 999px; background: var(--surface-2); scrollbar-width: none; }
+.site-catalog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.site-catalog-tabs-wrap { max-width: 100%; border-radius: 999px; background: var(--surface-2); padding: 2px; }
+.site-catalog-tabs-wrap .strip-scroll { width: 22px; height: 22px; }
+.site-catalog-tabs { flex: 1 1 auto; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 30px; }
 .site-catalog-tabs button { flex: none; border: 0; border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .site-catalog-tabs button:hover { color: var(--ink); }
 .site-catalog-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(17 24 39 / .14); }

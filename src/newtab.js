@@ -27,7 +27,19 @@ import { initGallery, gallerySelectionInfo } from './gallery.js';
 import { missingThumbs, captureBatch, HOSTS } from './thumbs.js';
 import { sharpen, rasterIcon } from './hires.js';
 import { iconStore, hostHue, hostTint, classifyImage, peekImageShape, probeImage, ensureSvgSize, imageFit, withImageFit, IMAGE_FIT_RESERVE } from './siteicons.js';
-import { rowFit, screenFit, clampTodoShare, scrollFadeState } from './layout.js';
+import {
+  rowFit,
+  screenFit,
+  clampTodoShare,
+  scrollFadeState,
+  wheelHorizontalDelta,
+  dragEdgeScrollStep,
+  isSearchFocusKey,
+  isShortcutsHelpKey,
+  groupShortcutIndex,
+  groupShortcutStep,
+  editorFormatCommand,
+} from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
 import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
 import { findDuplicates, findMessyTitles, applyTitleRenames, undoTitleRenames, checkLinks } from './cleanup.js';
@@ -968,31 +980,99 @@ function fitGrid() {
   board.style.setProperty('--card-w', `${(board.clientWidth - (cardFit - 1) * gap) / cardFit}px`);
   board.classList.toggle('few', board.children.length <= cardFit);
 }
-// Fade the leading/trailing edge of the group strip only while it actually overflows (scrollFadeState handles RTL).
-function updateGroupsFade() {
-  const nav = $('#groups');
-  if (!nav) return;
-  const { start, end } = scrollFadeState(nav.scrollLeft, nav.clientWidth, nav.scrollWidth);
-  nav.classList.toggle('fade-start', start);
-  nav.classList.toggle('fade-end', end);
+// Shared horizontal strip UX: logical edge fades, arrow buttons, vertical-wheel-to-horizontal scrolling, and
+// optional drag-near-edge auto-scrolling.
+const MIN_STRIP_ARROW_WIDTH = 160;
+function wireHorizontalStrip(scroller, { prevBtn, nextBtn, edgeDrag = false, isDragging, onResize } = {}) {
+  const wrap = scroller?.parentElement;
+  const sync = () => {
+    if (!scroller) return;
+    const { start, end } = scrollFadeState(scroller.scrollLeft, scroller.clientWidth, scroller.scrollWidth);
+    scroller.classList.toggle('fade-start', start);
+    scroller.classList.toggle('fade-end', end);
+    const showArrows = scroller.clientWidth >= MIN_STRIP_ARROW_WIDTH;
+    if (prevBtn) prevBtn.hidden = !showArrows || !start;
+    if (nextBtn) nextBtn.hidden = !showArrows || !end;
+  };
+  if (!scroller) return { sync };
+  const scrollByDir = (dir) => {
+    const step = Math.max(120, Math.round(scroller.clientWidth * 0.65));
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    scroller.scrollBy({ left: dir * (rtl() ? -step : step), behavior });
+  };
+  prevBtn?.addEventListener('click', () => scrollByDir(-1));
+  nextBtn?.addEventListener('click', () => scrollByDir(1));
+  scroller.addEventListener('scroll', sync, { passive: true });
+  (wrap || scroller).addEventListener('wheel', (e) => {
+    if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+    const delta = wheelHorizontalDelta(e, { rtl: rtl(), pageWidth: scroller.clientWidth });
+    if (!delta) return;
+    const before = scroller.scrollLeft;
+    scroller.scrollLeft += delta;
+    if (scroller.scrollLeft !== before) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    sync();
+  }, { passive: false });
+  new ResizeObserver(() => (onResize ? onResize() : sync())).observe(scroller);
+
+  if (edgeDrag && wrap) {
+    let dragRaf = 0;
+    let dragStep = 0;
+    const stopDragScroll = () => {
+      dragStep = 0;
+      if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
+    };
+    const clearDragState = () => {
+      stopDragScroll();
+      wrap.classList.remove('is-dragging');
+    };
+    const tickDragScroll = () => {
+      if (!dragStep || !isDragging?.()) { stopDragScroll(); return; }
+      const before = scroller.scrollLeft;
+      scroller.scrollLeft += dragStep;
+      if (scroller.scrollLeft !== before) sync();
+      dragRaf = requestAnimationFrame(tickDragScroll);
+    };
+    document.addEventListener('dragstart', () => wrap.classList.toggle('is-dragging', Boolean(isDragging?.())));
+    wrap.addEventListener('dragover', (e) => {
+      if (!isDragging?.() || scroller.scrollWidth <= scroller.clientWidth + 1) { stopDragScroll(); return; }
+      const rect = scroller.getBoundingClientRect();
+      dragStep = dragEdgeScrollStep(e.clientX, rect.left, rect.right);
+      if (dragStep && !dragRaf) dragRaf = requestAnimationFrame(tickDragScroll);
+      else if (!dragStep) stopDragScroll();
+    });
+    wrap.addEventListener('dragleave', (e) => { if (!wrap.contains(e.relatedTarget)) stopDragScroll(); });
+    wrap.addEventListener('drop', clearDragState);
+    document.addEventListener('dragend', clearDragState);
+    document.addEventListener('drop', clearDragState);
+  }
+  return { sync };
 }
 // The active group in sight in a strip too narrow for all, when it changes or the strip's room does: not at every
 // render, which would undo the user's own scrolling. Only the strip moves, never the page.
 let revealed = '';
+const groupsStrip = wireHorizontalStrip($('#groups'), {
+  prevBtn: $('#groups-prev'),
+  nextBtn: $('#groups-next'),
+  edgeDrag: true,
+  isDragging: () => Boolean(dragGroupId || dragId || dragNew),
+  onResize: () => revealGroup(true),
+});
 function revealGroup(always = false) {
   const nav = $('#groups');
   const tab = nav.querySelector('[aria-current="true"]');
   if (tab && nav.clientWidth && (always || revealed !== tab.dataset.group)) {
     revealed = tab.dataset.group;
     const [box, at] = [nav.getBoundingClientRect(), tab.getBoundingClientRect()];
-    const pad = Math.max(0, Math.min(28, (box.width - at.width) / 2)); // clear of the fade
+    const edgePad = nav.clientWidth >= MIN_STRIP_ARROW_WIDTH ? 34 : 28;
+    const pad = Math.max(0, Math.min(edgePad, (box.width - at.width) / 2)); // clear of the fade and scroll arrow
     if (at.left < box.left + pad) nav.scrollLeft += at.left - box.left - pad;
     else if (at.right > box.right - pad) nav.scrollLeft += at.right - box.right + pad;
   }
-  updateGroupsFade();
+  groupsStrip.sync();
 }
-$('#groups')?.addEventListener('scroll', updateGroupsFade, { passive: true });
-new ResizeObserver(() => revealGroup(true)).observe($('#groups'));
 
 // Narrow header More popover: mirrors #view-switch (when it is there), #sort-group and #select straight from the live
 // controls. With nothing to put in it, the button goes too (syncMoreBtn).
@@ -3176,7 +3256,8 @@ $('#zen-exit').addEventListener('click', () => {
   $('#toggle-zen').focus();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.defaultPrevented) {
+  if (e.isComposing || e.key === 'Process') return;
+  if (isSearchFocusKey(e) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.defaultPrevented) {
     if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
     if (document.querySelector('dialog[open]')) return;
     const box = $('#search-box');
@@ -3207,27 +3288,29 @@ document.addEventListener('keydown', (e) => {
     setZen(false);
     return;
   }
-  if (!zen && e.key === '?') {
+  if (!zen && isShortcutsHelpKey(e)) {
     e.preventDefault();
     $('#shortcuts-dialog').showModal();
     return;
   }
-  if (zen) return;
+  if (zen || document.body.dataset.homeView === 'workspace') return;
   const switchGroup = (group) => {
     if (!group || group.id === activeGroup().id) return;
     state.activeGroup = group.id;
     saveAndRender();
   };
   const switchable = visibleNow();
-  if (/^[1-9]$/.test(e.key)) {
-    const group = switchable[Number(e.key) - 1];
+  const groupIdx = groupShortcutIndex(e);
+  if (groupIdx >= 0) {
+    const group = switchable[groupIdx];
     if (!group) return;
     e.preventDefault();
     switchGroup(group);
-  } else if (e.key === '[' || e.key === ']') {
-    if (switchable.length < 2) return;
+  } else {
+    const step = groupShortcutStep(e);
+    if (!step || switchable.length < 2) return;
     const i = switchable.indexOf(activeGroup());
-    const next = switchable[(i + (e.key === ']' ? 1 : -1) + switchable.length) % switchable.length];
+    const next = switchable[(i + step + switchable.length) % switchable.length];
     e.preventDefault();
     switchGroup(next);
   }
@@ -3267,13 +3350,15 @@ const scrollableBox = (el) => {
   return /(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 1;
 };
 addEventListener('wheel', (e) => {
+  if (e.defaultPrevented) return;
+  if (document.body.dataset.homeView === 'workspace') return;
   if (state.settings.wheelGroups !== true || visibleNow().length < 2) return;
   if (!e.deltaY || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return; // never intercept pinch/Ctrl-wheel zoom or browser shortcuts
   if (query.trim() || document.body.classList.contains('zen')) return;
   if (document.querySelector('dialog[open], .menu:popover-open')) return;
   if (e.target instanceof Element) {
-    if (e.target.closest('input, textarea, select, [contenteditable], .menu, dialog, #search-drop, #todo, #sticky')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable], .menu, dialog, #search-drop, #todo, #sticky, #groups, .group-bar, .site-catalog-tabs, .brief-table-wrap')) return;
     for (let el = e.target; el && el !== document.body; el = el.parentElement) if (scrollableBox(el)) return;
   }
   const root = document.scrollingElement;
@@ -3786,6 +3871,7 @@ function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   refreshPreview();
   dialDialog.returnValue = '';
   dialDialog.showModal();
+  if (catalogBox.open) catalogTabsStrip.sync();
   if (!isNew || options.addTab !== 'widget') dialForm.url.focus();
 }
 
@@ -3803,6 +3889,10 @@ function listFolders(selected) {
 // built once per page, while the added checks follow the group currently chosen in the dialog.
 const catalogDetails = $('#site-catalog');
 const catalogTabs = $('#site-catalog-tabs');
+const catalogTabsStrip = wireHorizontalStrip(catalogTabs, {
+  prevBtn: $('#catalog-tabs-prev'),
+  nextBtn: $('#catalog-tabs-next'),
+});
 const catalogPanel = $('#site-catalog-panel');
 const catalogGrid = $('#site-catalog-grid');
 let catalogReady = false;
@@ -3833,6 +3923,7 @@ function buildSiteCatalog() {
     selectCatalogCategory(categories[next], true);
   });
   selectCatalogCategory(catalogGroups[0]?.category || '');
+  catalogTabsStrip.sync();
 }
 
 function selectCatalogCategory(category, focus = false) {
@@ -3847,8 +3938,10 @@ function selectCatalogCategory(category, focus = false) {
   }
   if (activeTab) {
     catalogPanel.setAttribute('aria-labelledby', activeTab.id);
+    activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (focus) activeTab.focus();
   }
+  catalogTabsStrip.sync();
   drawCatalogSites();
 }
 
@@ -3899,6 +3992,7 @@ catalogDetails.addEventListener('toggle', () => {
     if (catalogDetails.open) {
       buildSiteCatalog();
       refreshCatalogAdded();
+      catalogTabsStrip.sync();
     }
     return;
   }
@@ -3907,6 +4001,7 @@ catalogDetails.addEventListener('toggle', () => {
   if (catalogDetails.open) {
     buildSiteCatalog();
     refreshCatalogAdded();
+    catalogTabsStrip.sync();
   }
 });
 
@@ -5067,9 +5162,8 @@ function shortcut() {
   else format('formatBlock', does);
 }
 // Bold, italic, underline from the keyboard: Chrome does these itself, Firefox doesn't (on a Mac its ⌘B opens the bookmarks sidebar)
-const KEYS = { b: 'bold', i: 'italic', u: 'underline' };
 editor.addEventListener('keydown', (e) => {
-  const command = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && KEYS[e.key.toLowerCase()];
+  const command = editorFormatCommand(e);
   if (!command) return;
   e.preventDefault();
   format(command);
@@ -9095,7 +9189,7 @@ await widgetsApi.preload().catch(() => {});
 render();
 tick();
 if (!photoAsked) freshPhoto(); // the kept photo of the day for its swatch (render asks when it is the background)
-document.fonts.ready.then(() => { updateGroupsFade(); clearClock(); placeInlineSettings(); }); // the clock's width in the font picked in Settings
+document.fonts.ready.then(() => { groupsStrip.sync(); clearClock(); placeInlineSettings(); }); // the clock's width in the font picked in Settings
 // A page closed in the middle of a batch capture or icon fetch can't hand the host access back: a mark untouched
 // for three minutes means nobody is holding it any more (a hidden tab's timers only run once a minute).
 chrome.storage.local.get(['hostsHeld', 'sharpIcons']).then((got) => {
