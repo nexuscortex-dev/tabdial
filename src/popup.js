@@ -1,5 +1,5 @@
-import { load, shortTitle, targetGroup } from './store.js';
-import { readOnly } from './team.js';
+import { readOnly, shortTitle, targetGroup } from './store.js';
+import { initRepo, getState } from './repo.js';
 import { dialsOf, sameUrl } from './merge.js';
 import { t, uiLanguage, direction, plural } from './i18n.js';
 import { loadStacks, detectFileSchemeAccess, normalTabs } from './stacks.js';
@@ -15,7 +15,7 @@ import { AI_GROUP_SENT_KEY, AUTO_TAB_GROUPS_KEY, MAX_AI_GROUP_WINDOWS, TAB_GROUP
 // Workspace card, which has more to ask the browser, comes in under it (initWorkspaceCard).
 const [[tab], state, { popupCapture }] = await Promise.all([
   chrome.tabs.query({ active: true, currentWindow: true }),
-  load(),
+  initRepo().then(() => getState()),
   chrome.storage.local.get('popupCapture').catch(() => ({})),
 ]);
 const canAdd = /^https?:/.test(tab?.url);
@@ -38,24 +38,26 @@ const saveButton = $('#save');
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) window.close(); });
 
-const isFolder = (item) => Array.isArray(item.dials);
+const kidsOf = (item) => item?.dials || item?.children || [];
+const isFolder = (item) => Array.isArray(item?.dials) || Array.isArray(item?.children) || item?.kind === 'folder';
+const allDialsIn = (items) => kidsOf({ dials: items }).flatMap((d) => (isFolder(d) ? allDialsIn(kidsOf(d)) : [d]));
 const teamName = (group) => state.teams[group.team]?.name || '';
 const groupName = (group) => (group.team ? `${group.name} · ${teamName(group)}` : group.name);
 const selectedGroup = () => groups.find((g) => g.id === groupSelect.value);
-const duplicateIn = (group) => group && dialsOf(group).find((d) => sameUrl(d.url, tab.url));
+const duplicateIn = (group) => group && (group.dials ? dialsOf(group) : allDialsIn(kidsOf(group))).find((d) => sameUrl(d.url, tab.url));
 
 function parentFolderOf(group, dial) {
   const walk = (items, parent) => {
     for (const item of items) {
       if (item.id === dial.id) return { folder: parent };
       if (isFolder(item)) {
-        const found = walk(item.dials, item);
+        const found = walk(kidsOf(item), item);
         if (found) return found;
       }
     }
     return null;
   };
-  return walk(group.dials, null)?.folder || null;
+  return walk(kidsOf(group), null)?.folder || null;
 }
 
 function refreshDuplicate() {
@@ -67,9 +69,9 @@ function refreshDuplicate() {
 }
 
 function folderOptions(items, path) {
-  return items.filter(isFolder).flatMap((folder) => [
+  return (items || []).filter(isFolder).flatMap((folder) => [
     new Option(path + folder.name, folder.id),
-    ...folderOptions(folder.dials, `${path + folder.name} / `),
+    ...folderOptions(kidsOf(folder), `${path + folder.name} / `),
   ]);
 }
 
@@ -83,7 +85,7 @@ function listFolders() {
   const group = selectedGroup();
   folderSelect.replaceChildren(
     new Option(t('noFolder'), ''),
-    ...folderOptions(group?.dials || [], ''),
+    ...folderOptions(kidsOf(group), ''),
     new Option(t('newFolder'), NEW_FOLDER),
   );
   const known = duplicateIn(group);

@@ -36,10 +36,9 @@ body[data-home-view="workspace"]:has(#stack-undo:not([hidden]), .tip:popover-ope
 }
 html:has(body[data-home-view="workspace"]) { scroll-padding-bottom: 140px; }
 .stack-panel, .stack-note textarea, .stack-todo-add input, .brief-follow input { scroll-margin-bottom: 132px; }
-body[data-home-view="workspace"] .hero { margin-bottom: clamp(8px, 1.4vh, 14px); }
+body[data-home-view="workspace"] .hero { gap: 6px; margin-bottom: clamp(8px, 1.4vh, 14px); }
 body[data-home-view="workspace"] .clock { font-size: calc(clamp(44px, 6vw, 72px) * var(--fit, 1)); }
-body[data-home-view="workspace"] .date { margin-top: 6px; }
-body[data-home-view="workspace"] .search { margin-top: 14px; }
+body[data-home-view="workspace"] .hero :is(.clock, .date, .weather):not([hidden]) ~ .search { margin-top: 8px; }
 body[data-home-view="workspace"] .live-tabs-bar { margin: 0 auto 10px; }
 body[data-home-view="workspace"] .live-tabs-card {
   padding-block: 9px;

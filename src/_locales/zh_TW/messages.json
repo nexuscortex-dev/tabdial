@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "時鐘設定"
   },
+  "showDate": {
+    "message": "顯示日期"
+  },
+  "dateSettings": {
+    "message": "日期設定"
+  },
+  "lookGroupTop": {
+    "message": "頁面頂部"
+  },
+  "lookGroupDials": {
+    "message": "網站"
+  },
+  "lookGroupBar": {
+    "message": "頂列與互動"
+  },
   "clockFormat": {
     "message": "時鐘格式"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "同步"
-  },
-  "syncLabel": {
-    "message": "在我的其他電腦上保持相同的網站"
   },
   "syncHint": {
     "message": "使用瀏覽器自帶的同步，所以在登入了同一種瀏覽器並開啟同步的地方都能用。網址、標題、分組和頁面外觀會同步；縮圖和你上傳的背景保留在各自的電腦上。"
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "未連接 WebDAV。"
-  },
-  "noWebDavBackup": {
-    "message": "這個 WebDAV 網址還沒有 Tabdial 備份。"
   },
   "webdavAnswered": {
     "message": "WebDAV 伺服器回傳了 $1，請稍後再試。"
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "刪除截止時間"
   },
-  "todosTooLong": {
-    "message": "待辦太多，瀏覽器同步裝不下。用同步碼可以全部同步。"
-  },
   "importedTodos": {
     "message": "待辦也一起匯入了：$1（右上角的待辦按鈕）。"
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "已儲存"
   },
-  "notesTooLong": {
-    "message": "筆記太長，瀏覽器同步裝不下。用同步碼可以全部同步。"
-  },
   "importedNotes": {
     "message": "筆記也一起匯入了：$1（在右上角）。"
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "瀏覽器同步：已用 $1，共 $2（筆記裡的圖片不經過它）。"
-  },
-  "syncUsageCode": {
-    "message": "同步碼空間：網站清單已用 $1，筆記和圖片 $2 / $3。"
   },
   "select": {
     "message": "選擇"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "未命名分頁群組"
+  },
+  "syncChannelLabel": {
+    "message": "同步方式"
+  },
+  "syncChannelOff": {
+    "message": "關閉（僅儲存在此瀏覽器）"
+  },
+  "syncChannelBrowser": {
+    "message": "瀏覽器同步"
+  },
+  "syncChannelCode": {
+    "message": "同步碼（跨瀏覽器）"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "瀏覽器同步空間已滿（100 KB 上限），本機資料安全無虞。請改用同步碼或 WebDAV 以繼續同步。"
+  },
+  "syncCodeRemovedHint": {
+    "message": "其他瀏覽器已從瀏覽器同步中移除此同步碼；此瀏覽器會繼續使用它，直到你在此處手動停止。"
+  },
+  "syncSwitchToCode": {
+    "message": "改用同步碼"
+  },
+  "syncSwitchToWebdav": {
+    "message": "改用 WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "測試連線"
+  },
+  "webdavTestOk": {
+    "message": "連線成功。"
+  },
+  "webdavSingleFileNote": {
+    "message": "目錄網址（以 / 結尾）支援 v2 增量同步與每日備份；單一檔案網址將使用覆蓋寫入模式，並在弱 ETag 時提示。"
+  },
+  "noteConflictBadge": {
+    "message": "衝突副本"
   }
 }

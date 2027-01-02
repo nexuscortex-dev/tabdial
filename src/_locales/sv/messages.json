@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Klockinställningar"
   },
+  "showDate": {
+    "message": "Visa datumet"
+  },
+  "dateSettings": {
+    "message": "Datuminställningar"
+  },
+  "lookGroupTop": {
+    "message": "Överst på sidan"
+  },
+  "lookGroupDials": {
+    "message": "Webbplatser"
+  },
+  "lookGroupBar": {
+    "message": "Verktygsfält och navigering"
+  },
   "clockFormat": {
     "message": "Klockformat"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Synkronisering"
-  },
-  "syncLabel": {
-    "message": "Samma webbplatser på mina andra datorer"
   },
   "syncHint": {
     "message": "Använder webbläsarens egen synkronisering, så det fungerar där du är inloggad i samma webbläsare med synkronisering på. Adresser, titlar, grupper och sidans utseende synkroniseras; miniatyrer och en uppladdad bakgrund stannar på varje dator."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV är inte ansluten."
-  },
-  "noWebDavBackup": {
-    "message": "Det finns ingen Tabdial-säkerhetskopia på den här WebDAV-adressen ännu."
   },
   "webdavAnswered": {
     "message": "WebDAV-servern svarade $1. Försök igen senare."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Ta bort förfallodatum"
   },
-  "todosTooLong": {
-    "message": "Dina uppgifter är för långa för webbläsarens synkronisering. En synkkod tar med alla."
-  },
   "importedTodos": {
     "message": "Dina uppgifter följde också med: $1 (att göra-knappen uppe till höger)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Sparat"
   },
-  "notesTooLong": {
-    "message": "Dina anteckningar är för långa för webbläsarens synkronisering. En synkkod tar med alla."
-  },
   "importedNotes": {
     "message": "Dina anteckningar följde också med: $1 (uppe till höger)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Webbläsarsynkronisering: $1 av $2 används (bilder i anteckningar går inte via den)."
-  },
-  "syncUsageCode": {
-    "message": "Synkkodens utrymme: listan $1 använt, anteckningar och bilder $2 av $3."
   },
   "select": {
     "message": "Markera"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Flikgrupp utan titel"
+  },
+  "syncChannelLabel": {
+    "message": "Synkroniseringsmetod"
+  },
+  "syncChannelOff": {
+    "message": "Av (endast denna webbläsare)"
+  },
+  "syncChannelBrowser": {
+    "message": "Webbläsarsynkronisering"
+  },
+  "syncChannelCode": {
+    "message": "Synkkod (mellan webbläsare)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Webbläsarsynkroniseringen är full (gräns 100 KB). Dina lokala data är säkra. Byt till synkkod eller WebDAV för att fortsätta."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Din synkkod togs bort från en annan webbläsares synkronisering. Den här webbläsaren fortsätter använda den tills du stoppar den här."
+  },
+  "syncSwitchToCode": {
+    "message": "Använd synkkod"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Använd WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Testa anslutning"
+  },
+  "webdavTestOk": {
+    "message": "Anslutningen lyckades."
+  },
+  "webdavSingleFileNote": {
+    "message": "En mapp-URL (som slutar med /) stöder inkrementell v2-synk och daterade säkerhetskopior. En enstaka fil skrivs över och varnar vid svagt ETag."
+  },
+  "noteConflictBadge": {
+    "message": "Konfliktkopia"
   }
 }

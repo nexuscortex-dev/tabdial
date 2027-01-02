@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Klokinstellingen"
   },
+  "showDate": {
+    "message": "Datum tonen"
+  },
+  "dateSettings": {
+    "message": "Datuminstellingen"
+  },
+  "lookGroupTop": {
+    "message": "Bovenkant van pagina"
+  },
+  "lookGroupDials": {
+    "message": "Sites"
+  },
+  "lookGroupBar": {
+    "message": "Werkbalk en navigatie"
+  },
   "clockFormat": {
     "message": "Tijdnotatie"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Synchronisatie"
-  },
-  "syncLabel": {
-    "message": "Dezelfde sites op mijn andere computers"
   },
   "syncHint": {
     "message": "Gebruikt de eigen synchronisatie van je browser, dus het werkt waar je in dezelfde browser bent ingelogd met synchronisatie aan. Adressen, titels, groepen en de weergave van de pagina worden gesynchroniseerd; miniaturen en een geüploade achtergrond blijven op elke computer."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV is niet verbonden."
-  },
-  "noWebDavBackup": {
-    "message": "Er staat nog geen Tabdial-back-up op dit WebDAV-adres."
   },
   "webdavAnswered": {
     "message": "WebDAV-server antwoordde $1. Probeer het later opnieuw."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Deadline verwijderen"
   },
-  "todosTooLong": {
-    "message": "Je taken zijn te lang voor de synchronisatie van de browser. Een synchronisatiecode neemt ze allemaal mee."
-  },
   "importedTodos": {
     "message": "Je taken zijn ook meegekomen: $1 (de takenknop rechtsboven)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Opgeslagen"
   },
-  "notesTooLong": {
-    "message": "Je notities zijn te lang voor de synchronisatie van de browser. Een synchronisatiecode neemt ze allemaal mee."
-  },
   "importedNotes": {
     "message": "Je notities zijn ook meegekomen: $1 (rechtsboven)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Browsersynchronisatie: $1 van $2 gebruikt (afbeeldingen in notities gaan er niet doorheen)."
-  },
-  "syncUsageCode": {
-    "message": "Ruimte van de synchronisatiecode: lijst $1 gebruikt, notities en afbeeldingen $2 van $3."
   },
   "select": {
     "message": "Selecteren"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Tabgroep zonder titel"
+  },
+  "syncChannelLabel": {
+    "message": "Synchronisatiemethode"
+  },
+  "syncChannelOff": {
+    "message": "Uit (alleen deze browser)"
+  },
+  "syncChannelBrowser": {
+    "message": "Browsersynchronisatie"
+  },
+  "syncChannelCode": {
+    "message": "Synccode (tussen browsers)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "De browsersynchronisatie is vol (limiet 100 KB). Je gegevens staan veilig op deze computer. Schakel over naar een synccode of WebDAV om door te gaan."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Je synccode is verwijderd uit de browsersynchronisatie van een andere browser. Deze browser blijft de code gebruiken tot je hier stopt."
+  },
+  "syncSwitchToCode": {
+    "message": "Synccode gebruiken"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV gebruiken"
+  },
+  "webdavTestConnection": {
+    "message": "Verbinding testen"
+  },
+  "webdavTestOk": {
+    "message": "Verbinding geslaagd."
+  },
+  "webdavSingleFileNote": {
+    "message": "Een map-URL (eindigend op /) ondersteunt incrementele v2-sync en gedateerde back-ups. Een enkel bestand overschrijft en waarschuwt bij zwakke ETag."
+  },
+  "noteConflictBadge": {
+    "message": "Conflictkopie"
   }
 }

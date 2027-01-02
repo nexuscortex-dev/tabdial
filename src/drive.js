@@ -3,10 +3,10 @@
 // days. The drive.file scope only reaches files Tabdial itself created.
 // Sign-in is launchWebAuthFlow on Chrome and Edge alike (Edge has no getAuthToken). The daily run renews the token
 // without a window (prompt=none); if Google wants the user again, Settings asks them to reconnect.
-import { exportState, historyOn } from './import.js';
+import { exportFullState, historyOn } from './import.js';
 import { hasAnyPurchase, hasPurchase, linkGoogleAccount } from './pay.js';
+import { getBlobDataUrl, getState, initRepo } from './repo.js';
 import { t } from './i18n.js';
-import { loadStacks } from './stacks.js';
 
 // OAuth client ("Web application") from Google Cloud, with https://<extension id>.chromiumapp.org/ as redirect URIs.
 // `npm run zip` refuses to package while CLIENT_ID is still the placeholder from package.json's check.
@@ -22,9 +22,7 @@ export const signInNeeded = () => t('driveSignInAgain');
 // Firefox can't make identity optional, so its build asks for it at install (package.json `zip:firefox`).
 export const identity = () => (chrome.runtime.getManifest().optional_permissions?.includes('identity') ? ['identity'] : []);
 
-async function backupRevision(tabdial, stacksRecord) {
-  return stacksRecord.stacks.length ? `${tabdial.rev}:${stacksRecord.rev}` : tabdial.rev;
-}
+const backupRevision = (state) => String(state?.rev ?? 0);
 
 export const getDrive = async () => (await chrome.storage.local.get('drive')).drive || null;
 const updateDrive = async (changes) => chrome.storage.local.set({ drive: { ...await getDrive(), ...changes } });
@@ -134,9 +132,11 @@ export async function connectDrive(unlock = false) {
 // Replace the backup file with everything stored now. A resumable upload, because thumbnails and a background image
 // can pass the 5 MB limit of a simple one.
 export async function backUpToDrive(interactive = false) {
-  const { drive, tabdial } = await chrome.storage.local.get(['drive', 'tabdial']);
+  const drive = await getDrive();
   if (!drive) throw new Error(t('driveNotConnected'));
-  if (!tabdial) return; // nothing saved yet
+  await initRepo();
+  const state = getState();
+  if (!state.rev && !state.groups?.some((g) => g.dials?.length || g.children?.length) && !state.stacks?.length && !state.notes?.length && !state.todos?.length) return;
   try {
     let res = drive.fileId && await driveFetch(`${API}/upload/drive/v3/files/${drive.fileId}?uploadType=resumable`,
       { method: 'PATCH', headers: JSON_TYPE, body: '{}' }, interactive);
@@ -145,9 +145,9 @@ export async function backUpToDrive(interactive = false) {
         { method: 'POST', headers: JSON_TYPE, body: JSON.stringify({ name: FILE_NAME, mimeType: 'application/json' }) }, interactive);
     }
     const upload = ok(res).headers.get('Location');
-    const stacksRecord = await loadStacks();
-    const file = await ok(await driveFetch(upload, { method: 'PUT', body: exportState(tabdial, await historyOn(), stacksRecord.stacks) }, interactive)).json();
-    await updateDrive({ fileId: file.id, lastAt: Date.now(), rev: await backupRevision(tabdial, stacksRecord), found: '', error: '' });
+    const body = await exportFullState(state, await historyOn(), state.stacks || [], { getBlobDataUrl });
+    const file = await ok(await driveFetch(upload, { method: 'PUT', body }, interactive)).json();
+    await updateDrive({ fileId: file.id, lastAt: Date.now(), rev: backupRevision(state), found: '', error: '' });
   } catch (err) {
     await updateDrive({ error: err.message });
     throw err;
@@ -157,10 +157,11 @@ export async function backUpToDrive(interactive = false) {
 // The hourly alarm: back up once a day, and only if something changed. It waits while the user has a backup from
 // elsewhere to decide on, or Google said they must sign in again (so a hidden sign-in isn't retried every hour).
 export async function backUpIfDue() {
-  const [drive, { tabdial }] = [await getDrive(), await chrome.storage.local.get('tabdial')];
+  const drive = await getDrive();
   if (!drive || drive.found || drive.error === signInNeeded()) return;
-  const stacksRecord = await loadStacks();
-  if (Date.now() - drive.lastAt < DAY || drive.rev === (tabdial ? await backupRevision(tabdial, stacksRecord) : undefined)) return;
+  await initRepo();
+  const state = getState();
+  if (Date.now() - drive.lastAt < DAY || drive.rev === backupRevision(state)) return;
   await backUpToDrive();
 }
 

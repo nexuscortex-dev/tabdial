@@ -579,6 +579,21 @@
   "clockSettings": {
     "message": "Ustawienia zegara"
   },
+  "showDate": {
+    "message": "Pokaż datę"
+  },
+  "dateSettings": {
+    "message": "Ustawienia daty"
+  },
+  "lookGroupTop": {
+    "message": "Góra strony"
+  },
+  "lookGroupDials": {
+    "message": "Strony"
+  },
+  "lookGroupBar": {
+    "message": "Pasek narzędzi i nawigacja"
+  },
   "clockFormat": {
     "message": "Format zegara"
   },
@@ -674,9 +689,6 @@
   },
   "sync": {
     "message": "Synchronizacja"
-  },
-  "syncLabel": {
-    "message": "Te same strony na moich innych komputerach"
   },
   "syncHint": {
     "message": "Korzysta z synchronizacji samej przeglądarki, więc działa tam, gdzie jesteś zalogowany w tej samej przeglądarce z włączoną synchronizacją. Synchronizowane są adresy, tytuły, grupy i wygląd strony; miniatury i przesłane tło zostają na każdym komputerze."
@@ -1016,9 +1028,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV nie jest połączony."
-  },
-  "noWebDavBackup": {
-    "message": "Pod tym adresem WebDAV nie ma jeszcze kopii Tabdial."
   },
   "webdavAnswered": {
     "message": "Serwer WebDAV odpowiedział $1. Spróbuj ponownie później."
@@ -1575,9 +1584,6 @@
   "removeDue": {
     "message": "Usuń termin"
   },
-  "todosTooLong": {
-    "message": "Twoje zadania są za duże dla synchronizacji przeglądarki. Kod synchronizacji zmieści je wszystkie."
-  },
   "importedTodos": {
     "message": "Twoje zadania też zostały przeniesione: $1 (przycisk zadań, w prawym górnym rogu)."
   },
@@ -1599,9 +1605,6 @@
   "noteSaved": {
     "message": "Zapisano"
   },
-  "notesTooLong": {
-    "message": "Twoje notatki są za duże dla synchronizacji przeglądarki. Kod synchronizacji zmieści je wszystkie."
-  },
   "importedNotes": {
     "message": "Twoje notatki też zostały przeniesione: $1 (w prawym górnym rogu)."
   },
@@ -1619,9 +1622,6 @@
   },
   "syncUsageBrowser": {
     "message": "Synchronizacja przeglądarki: użyto $1 z $2 (obrazy w notatkach przez nią nie przechodzą)."
-  },
-  "syncUsageCode": {
-    "message": "Miejsce kodu synchronizacji: lista $1, notatki i obrazy $2 z $3."
   },
   "select": {
     "message": "Zaznacz"
@@ -3351,5 +3351,44 @@
   },
   "tabGroupUntitled": {
     "message": "Grupa kart bez tytułu"
+  },
+  "syncChannelLabel": {
+    "message": "Metoda synchronizacji"
+  },
+  "syncChannelOff": {
+    "message": "Wyłączona (tylko ta przeglądarka)"
+  },
+  "syncChannelBrowser": {
+    "message": "Synchronizacja przeglądarki"
+  },
+  "syncChannelCode": {
+    "message": "Kod synchronizacji (między przeglądarkami)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Limit synchronizacji przeglądarki (100 KB) został osiągnięty. Dane lokalne są bezpieczne. Przełącz się na kod synchronizacji lub WebDAV."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Kod synchronizacji został usunięty z synchronizacji innej przeglądarki. Ta przeglądarka nadal go używa, dopóki tu nie zatrzymasz."
+  },
+  "syncSwitchToCode": {
+    "message": "Użyj kodu"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Użyj WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Testuj połączenie"
+  },
+  "webdavTestOk": {
+    "message": "Połączenie powiodło się."
+  },
+  "webdavSingleFileNote": {
+    "message": "Adres katalogu (z / na końcu) obsługuje przyrostową synchronizację v2 i kopie dzienne. Pojedynczy plik używa nadpisywania i ostrzega przy słabym ETag."
+  },
+  "noteConflictBadge": {
+    "message": "Kopia konfliktu"
   }
 }

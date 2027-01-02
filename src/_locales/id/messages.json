@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Setelan jam"
   },
+  "showDate": {
+    "message": "Tampilkan tanggal"
+  },
+  "dateSettings": {
+    "message": "Setelan tanggal"
+  },
+  "lookGroupTop": {
+    "message": "Bagian atas halaman"
+  },
+  "lookGroupDials": {
+    "message": "Situs"
+  },
+  "lookGroupBar": {
+    "message": "Bilah alat & navigasi"
+  },
   "clockFormat": {
     "message": "Format jam"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Sinkronisasi"
-  },
-  "syncLabel": {
-    "message": "Situs yang sama di komputer saya yang lain"
   },
   "syncHint": {
     "message": "Menggunakan sinkronisasi browser Anda sendiri, jadi berfungsi di mana pun Anda login ke browser yang sama dengan sinkronisasi aktif. Alamat, judul, grup, dan tampilan halaman disinkronkan; gambar mini dan latar belakang yang Anda unggah tetap di masing-masing komputer."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV belum terhubung."
-  },
-  "noWebDavBackup": {
-    "message": "Belum ada cadangan Tabdial di alamat WebDAV ini."
   },
   "webdavAnswered": {
     "message": "Server WebDAV merespons $1. Coba lagi nanti."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Hapus tenggat"
   },
-  "todosTooLong": {
-    "message": "Tugas Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya."
-  },
   "importedTodos": {
     "message": "Tugas Anda juga ikut terbawa: $1 (tombol tugas, kanan atas)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Tersimpan"
   },
-  "notesTooLong": {
-    "message": "Catatan Anda terlalu panjang untuk sinkronisasi browser. Kode sinkronisasi dapat memuat semuanya."
-  },
   "importedNotes": {
     "message": "Catatan Anda juga ikut terbawa: $1 (kanan atas)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Sinkronisasi browser: $1 terpakai dari $2 (gambar dalam catatan tidak melewatinya)."
-  },
-  "syncUsageCode": {
-    "message": "Ruang kode sinkronisasi: daftar $1 terpakai, catatan dan gambar $2 dari $3."
   },
   "select": {
     "message": "Pilih"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Grup tab tanpa judul"
+  },
+  "syncChannelLabel": {
+    "message": "Metode sinkronisasi"
+  },
+  "syncChannelOff": {
+    "message": "Mati (browser ini saja)"
+  },
+  "syncChannelBrowser": {
+    "message": "Sinkronisasi browser"
+  },
+  "syncChannelCode": {
+    "message": "Kode sinkronisasi (lintas browser)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Sinkronisasi browser penuh (batas 100 KB). Data lokal Anda tetap aman. Beralihlah ke kode sinkronisasi atau WebDAV untuk melanjutkan."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Kode sinkronisasi dihapus dari sinkronisasi browser lain. Browser ini tetap menggunakannya sampai Anda menghentikannya di sini."
+  },
+  "syncSwitchToCode": {
+    "message": "Pakai kode"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Pakai WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Uji koneksi"
+  },
+  "webdavTestOk": {
+    "message": "Koneksi berhasil."
+  },
+  "webdavSingleFileNote": {
+    "message": "URL direktori (diakhiri /) mendukung sinkronisasi inkremental v2 dan cadangan bertanggal. URL satu file memakai mode timpa dan memperingatkan ETag lemah."
+  },
+  "noteConflictBadge": {
+    "message": "Salinan konflik"
   }
 }

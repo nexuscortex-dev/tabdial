@@ -9,10 +9,11 @@
 // credential); each computer fetches the team groups itself. They sit in state.groups like the user's own groups,
 // marked with `team`, and state.teams[id] holds what this computer knows of the team: { name, version, admin, frozen,
 // list }, `list` being the team groups as the site last had them, so an admin's save can tell what changed.
-import { uid, normalizeUrl } from './store.js';
+import { uid, normalizeUrl, readOnly } from './store.js';
 import { dialsOf, LOCAL_CHANGED, mergeGroupLists, ownGroups, pick } from './merge.js';
-import { fetchInto, invertPictures, isPicture, keepOversized, localMediaRef, picturesOf, refs, sendBatches, syncCode, withPictures } from './sync.js';
+import { blobToTeamDataUrl, fetchInto, invertPictures, isPicture, keepOversized, localMediaRef, MAX_DATA, picturesOf, refs, sendBatches, teamDataUrlToBlob } from './team-media.js';
 import { forgetMisses, pictureMisses, teamMisses } from './picmiss.js';
+import { deleteTeamDoc, getBlob, getEntities, getMeta, isRepoInitialized, setTeamDoc } from './repo.js';
 import { storedPurchaseId } from './pay.js';
 import { t } from './i18n.js';
 
@@ -22,7 +23,7 @@ const CHECK_EVERY = 5 * 60e3;
 const B64 = { alphabet: 'base64url', omitPadding: true };
 
 // A group only a team's admins can change, while the team isn't frozen. Every way of changing groups or dials asks this.
-export const readOnly = (state, group) => Boolean(group?.team) && (!state.teams?.[group.team]?.admin || Boolean(state.teams[group.team].frozen));
+export { readOnly };
 
 // ---------- encryption ----------
 const random = () => crypto.getRandomValues(new Uint8Array(32)).toBase64(B64);
@@ -95,17 +96,118 @@ async function credentials(id) {
 }
 
 // ---------- the team in the state ----------
-const groupsOf = (state, id) => state.groups.filter((g) => g.team === id);
+// Local media helpers bridged through repo.js (IDB `team:<id>`) without importing legacy sync.js.
+export const roundTripTeamDataUrl = async (dataUrl, mime) => blobToTeamDataUrl(teamDataUrlToBlob(dataUrl), mime);
 
-// The team's groups as the site keeps them: a dial's thumbnail and icon are named (`pic`, `ico`: sync.js refs), the
+async function readSyncCode() {
+  const meta = await getMeta().catch(() => ({}));
+  if (meta?.siteCode) return meta.siteCode;
+  return (await chrome.storage?.sync?.get?.('syncCode').catch(() => ({})))?.syncCode || '';
+}
+
+function withResolvedPictures(d, have) {
+  for (const [name, field] of [['pic', 'image'], ['ico', 'icon']]) {
+    const ref = d[name];
+    if (!ref) continue;
+    if (have.has(ref)) d[field] = have.get(ref);
+    else if (isPicture(ref)) continue;
+    else if (name === 'pic') d[field] = ref;
+    delete d[name];
+  }
+}
+
+async function hydrateTeamDial(d) {
+  if (Array.isArray(d.dials)) return { ...d, dials: await Promise.all(d.dials.map(hydrateTeamDial)) };
+  let out = d;
+  if (!out.image && out.thumb?.cid) {
+    const blob = await getBlob(out.thumb.cid).catch(() => null);
+    if (blob) out = { ...out, image: await blobToTeamDataUrl(blob, out.thumb.mime) };
+  }
+  if (!out.icon && out.siteIcon?.cid) {
+    const blob = await getBlob(out.siteIcon.cid).catch(() => null);
+    if (blob) out = { ...out, icon: await blobToTeamDataUrl(blob, out.siteIcon.mime) };
+  }
+  return out;
+}
+
+const isFrozenState = (state) => !state || Object.isFrozen(state) || Object.isFrozen(state.groups) || Object.isFrozen(state.teams);
+const teamDocsOverlay = new WeakMap();
+const overlayFor = (state) => {
+  if (!teamDocsOverlay.has(state)) teamDocsOverlay.set(state, { teams: new Map(), groups: new Map(), dropped: new Set() });
+  return teamDocsOverlay.get(state);
+};
+
+const groupsOf = (state, id) => {
+  if (isFrozenState(state)) {
+    const ov = teamDocsOverlay.get(state);
+    if (ov?.dropped.has(id)) return [];
+    if (ov?.groups.has(id)) return ov.groups.get(id);
+  }
+  return (state?.groups || []).filter((g) => g.team === id);
+};
+
+const teamInfoOf = (state, id) => {
+  if (isFrozenState(state)) {
+    const ov = teamDocsOverlay.get(state);
+    if (ov?.dropped.has(id)) return undefined;
+    if (ov?.teams.has(id)) return ov.teams.get(id);
+  }
+  return state?.teams?.[id];
+};
+
+const teamIdsOf = (state) => {
+  const ids = new Set(Object.keys(state?.teams || {}));
+  if (isFrozenState(state)) {
+    const ov = teamDocsOverlay.get(state);
+    if (ov) {
+      for (const id of ov.teams.keys()) ids.add(id);
+      for (const id of ov.dropped) ids.delete(id);
+    }
+  }
+  return [...ids];
+};
+
+async function readLatestTeam(state, id) {
+  if (isRepoInitialized()) {
+    const doc = (await getEntities().catch(() => null))?.[`team:${id}`];
+    if (!doc) return { exists: false, info: null, groups: [] };
+    const { kind: _k, id: _id, groups = [], ...info } = doc;
+    return { exists: true, info, groups: groups.map((g) => ({ ...g, team: id })) };
+  }
+  const info = teamInfoOf(state, id);
+  return { exists: Boolean(info), info: info ? { ...info } : null, groups: groupsOf(state, id) };
+}
+
+async function persistTeam(state, id, info, groups) {
+  const { id: _id, kind: _k, ...cleanInfo } = info || {};
+  const cleanGroups = (groups || []).map((g) => ({ ...g, team: id }));
+  if (isFrozenState(state)) {
+    const ov = overlayFor(state);
+    ov.dropped.delete(id);
+    ov.teams.set(id, { ...cleanInfo });
+    ov.groups.set(id, cleanGroups);
+  } else {
+    state.teams[id] = { ...cleanInfo };
+    const byId = new Map(cleanGroups.map((g) => [g.id, g]));
+    state.groups = state.groups.filter((g) => g.team !== id || byId.has(g.id)).map((g) => (g.team === id ? byId.get(g.id) : g));
+    for (const g of byId.values()) if (!state.groups.includes(g)) state.groups.push(g);
+    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
+  }
+  if (isRepoInitialized()) {
+    await setTeamDoc(id, { ...cleanInfo, groups: cleanGroups });
+  }
+}
+
+// The team's groups as the site keeps them: a dial's thumbnail and icon are named (`pic`, `ico`: team-media.js refs), the
 // pictures themselves go apart.
 export async function teamGroups(state, id, key) {
+  const hydrated = await Promise.all(groupsOf(state, id).map(hydrateTeamDial));
   const item = async (d) => {
     if (d.dials) return { id: d.id, name: d.name, dials: await Promise.all(d.dials.map(item)) };
     const [pic, ico] = await refs(d, key);
     return { id: d.id, url: d.url, title: d.title, ...(pic && { pic }), ...(ico && { ico }) };
   };
-  return Promise.all(groupsOf(state, id).map(item));
+  return Promise.all(hydrated.map(item));
 }
 
 const named = (v) => typeof v === 'string' && v;
@@ -119,8 +221,8 @@ function listFrom(groups, orderIds) {
   return JSON.stringify(ordered);
 }
 
-function setTeamGroups(state, id, name, groups, version, listGroups, have, preserveLocal = false) {
-  const prev = groupsOf(state, id);
+async function setTeamGroups(state, id, name, groups, version, listGroups, have, preserveLocal = false, prevGroupsOverride = null) {
+  const prev = await Promise.all((prevGroupsOverride || groupsOf(state, id)).map(hydrateTeamDial));
   const dial = (d) => {
     const localPic = preserveLocal && d.image ? d.image : '';
     const localIcon = preserveLocal && d.icon ? d.icon : '';
@@ -133,32 +235,34 @@ function setTeamGroups(state, id, name, groups, version, listGroups, have, prese
       ...(!localPic && named(d.pic) && { pic: d.pic }),
       ...(!localIcon && named(d.ico) && { ico: d.ico }),
     };
-    withPictures(out, have);
+    withResolvedPictures(out, have);
     return out;
   };
   const item = (d) => (Array.isArray(d.dials) ? { id: String(d.id), name: String(d.name || ''), dials: d.dials.map(item) } : dial(d));
   const fresh = (g) => ({ id: String(g.id), name: String(g.name), team: id, dials: pick(g.dials.map(item), (d) => d.url) });
   const byId = new Map(groups.map((g) => [String(g.id), fresh(g)]));
-  state.groups = state.groups.filter((g) => g.team !== id || byId.has(g.id)).map((g) => (g.team === id ? byId.get(g.id) : g));
-  for (const g of byId.values()) if (!state.groups.includes(g)) state.groups.push(g);
-  const next = groupsOf(state, id);
+  const next = [
+    ...prev.filter((g) => byId.has(g.id)).map((g) => byId.get(g.id)),
+    ...[...byId.values()].filter((g) => !prev.some((p) => p.id === g.id)),
+  ];
   keepOversized(next, prev);
   // Keep team.list in this computer's group order so keeping local placement never looks like an unsent change.
   const list = listFrom(listGroups, next.map((g) => g.id));
-  state.teams[id] = { ...state.teams[id], name: String(name), version, list };
-  if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
+  const nextInfo = { ...teamInfoOf(state, id), name: String(name), version, list };
+  await persistTeam(state, id, nextInfo, next);
 }
 
 // Put the team as the site has it into the state. Team groups the member already has stay where they placed them,
 // new ones go after all the other groups, and ones the admins deleted go. A dial shows the pictures the team names
 // for it: those this computer already has are put in, the rest stay named until they are fetched (fetchTeamPictures).
 export async function applyTeam(state, id, key, { name, groups }, version) {
-  const have = await picturesOf(groupsOf(state, id), key);
-  setTeamGroups(state, id, name, groups, version, groups, have);
+  const hydrated = await Promise.all(groupsOf(state, id).map(hydrateTeamDial));
+  const have = await picturesOf(hydrated, key);
+  await setTeamGroups(state, id, name, groups, version, groups, have);
 }
 
 function sameTeamListNow(groups, list, idsByData) {
-  const ref = (d, name, field) => localMediaRef(d, name, field, idsByData);
+  const ref = (d, name, field) => localMediaRef(d, name, field, idsByData, MAX_DATA, LOCAL_CHANGED);
   const walk = (items) => {
     const out = [];
     for (const d of items) {
@@ -186,42 +290,53 @@ function sameTeamListNow(groups, list, idsByData) {
 
 // Compute picture hashes before merging, then read this computer's latest team groups synchronously so edits
 // (pictures, titles, additions, deletions) made while a save or check was in flight are never overwritten.
-async function mergeTeam(state, id, key, latest, version, prevList = state.teams[id].list) {
-  const have = await picturesOf(groupsOf(state, id), key);
+async function mergeTeam(state, id, key, latest, version, prevList = teamInfoOf(state, id)?.list) {
+  const mineLatest = await readLatestTeam(state, id);
+  if (!mineLatest.exists) return;
+  const mineNow = await Promise.all(mineLatest.groups.map(hydrateTeamDial));
+  const have = await picturesOf(mineNow, key);
   const idsByData = invertPictures(have);
-  const mineNow = groupsOf(state, id);
   if (prevList && sameTeamListNow(mineNow, prevList, idsByData)) {
-    setTeamGroups(state, id, latest.name, latest.groups, version, latest.groups, have, false);
+    await setTeamGroups(state, id, latest.name, latest.groups, version, latest.groups, have, false, mineNow);
     return;
   }
   const before = prevList ? JSON.parse(prevList) : [];
   const merged = mergeGroupLists(before, mineNow, latest.groups, {
     named: true,
-    refOf: (d, name, field) => localMediaRef(d, name, field, idsByData),
+    refOf: (d, name, field) => localMediaRef(d, name, field, idsByData, MAX_DATA, LOCAL_CHANGED),
   });
-  setTeamGroups(state, id, latest.name, merged, version, latest.groups, have, true);
+  await setTeamGroups(state, id, latest.name, merged, version, latest.groups, have, true, mineNow);
 }
 
 // Takes the team off this computer: its groups go, dials copied from it stay (without picture ids that belonged to the team).
 export async function dropTeam(state, id) {
   const refsFrom = (groups) => groups.flatMap(dialsOf).flatMap((d) => [d.pic, d.ico]).filter(Boolean);
+  const info = teamInfoOf(state, id);
   let teamRefs;
-  try { teamRefs = new Set([...refsFrom(groupsOf(state, id)), ...refsFrom(JSON.parse(state.teams[id]?.list || '[]'))]); }
+  try { teamRefs = new Set([...refsFrom(groupsOf(state, id)), ...refsFrom(JSON.parse(info?.list || '[]'))]); }
   catch { teamRefs = new Set(refsFrom(groupsOf(state, id))); }
-  const noCode = !(await syncCode());
-  for (const d of ownGroups(state.groups).flatMap(dialsOf)) {
-    if (d.pic && (noCode || teamRefs.has(d.pic))) delete d.pic;
-    if (d.ico && (noCode || teamRefs.has(d.ico))) delete d.ico;
+  if (!isFrozenState(state)) {
+    const noCode = !(await readSyncCode());
+    for (const d of ownGroups(state.groups).flatMap(dialsOf)) {
+      if (d.pic && (noCode || teamRefs.has(d.pic))) delete d.pic;
+      if (d.ico && (noCode || teamRefs.has(d.ico))) delete d.ico;
+    }
+    state.groups = state.groups.filter((g) => g.team !== id);
+    delete state.teams[id];
+    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
+  } else {
+    const ov = overlayFor(state);
+    ov.dropped.add(id);
+    ov.teams.delete(id);
+    ov.groups.delete(id);
   }
-  state.groups = state.groups.filter((g) => g.team !== id);
-  delete state.teams[id];
-  if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0].id;
+  if (isRepoInitialized()) await deleteTeamDoc(id);
   await setMembership(id, null);
   await want(id, []);
   await forgetMisses(teamMisses(id));
 }
 
-const differs = async (state, id, key) => JSON.stringify(await teamGroups(state, id, key)) !== state.teams[id].list;
+const differs = async (state, id, key) => JSON.stringify(await teamGroups(state, id, key)) !== teamInfoOf(state, id)?.list;
 const pending = (state, id, key) => !readOnly(state, { team: id }) && differs(state, id, key);
 
 // ---------- keeping up to date ----------
@@ -231,16 +346,20 @@ const pending = (state, id, key) => !readOnly(state, { team: id }) && differs(st
 // state changed; the caller saves.
 export async function refreshTeams(state) {
   const mine = await memberships();
-  if (!Object.keys(mine).length && !Object.keys(state.teams).length) return false;
-  const known = async () => JSON.stringify([state.teams, await Promise.all(Object.keys(state.teams).map((id) => mine[id] && teamGroups(state, id, mine[id].key)))]);
+  const ids = teamIdsOf(state);
+  if (!Object.keys(mine).length && !ids.length) return false;
+  const known = async () => {
+    const curIds = teamIdsOf(state);
+    return JSON.stringify([Object.fromEntries(curIds.map((id) => [id, teamInfoOf(state, id)])), await Promise.all(curIds.map((id) => mine[id] && teamGroups(state, id, mine[id].key)))]);
+  };
   const before = await known();
-  for (const id of Object.keys(state.teams)) if (!mine[id]) await dropTeam(state, id);
+  for (const id of ids) if (!mine[id]) await dropTeam(state, id);
   const { teamsCheckedAt = 0 } = await chrome.storage.local.get('teamsCheckedAt');
   const due = Date.now() - teamsCheckedAt >= CHECK_EVERY;
   if (due) await chrome.storage.local.set({ teamsCheckedAt: Date.now() });
-  for (const id of Object.keys(mine).filter((id) => due || !state.teams[id])) {
+  for (const id of Object.keys(mine).filter((id) => due || !teamInfoOf(state, id))) {
     try {
-      if (state.teams[id] && await pending(state, id, mine[id].key)) await publish(state, id);
+      if (teamInfoOf(state, id) && await pending(state, id, mine[id].key)) await publish(state, id);
       else await check(state, id, mine[id]);
     } catch {} // offline, the site is down, or it said why (and the state shows it): as it last was
   }
@@ -248,28 +367,35 @@ export async function refreshTeams(state) {
 }
 
 async function check(state, id, { credential, key }) {
-  const prevList = state.teams[id]?.list;
-  const answer = await ask('check', { team: id, credential, version: state.teams[id]?.version || 0 }).catch(async (err) => {
+  const cur = teamInfoOf(state, id);
+  const prevList = cur?.list;
+  const answer = await ask('check', { team: id, credential, version: cur?.version || 0 }).catch(async (err) => {
     if (err.code === 'not-member') await dropTeam(state, id); // removed, or the team was deleted
     throw err;
   });
-  const team = answer.payload && await opened(key, answer, state.teams[id]?.version);
-  state.teams[id] = { ...state.teams[id], admin: answer.admin, frozen: answer.frozen };
+  const latest = await readLatestTeam(state, id);
+  if (!latest.exists && cur) return;
+  const baseInfo = latest.exists ? latest.info : cur;
+  const baseGroups = latest.exists ? latest.groups : groupsOf(state, id);
+  const team = answer.payload && answer.version > (baseInfo?.version || 0) && await opened(key, answer, baseInfo?.version || 0);
+  const nextInfo = { ...baseInfo, admin: answer.admin, frozen: answer.frozen };
+  await persistTeam(state, id, nextInfo, baseGroups);
+  const checkState = isFrozenState(state) ? { ...state, teams: { [id]: nextInfo } } : state;
   if (team) {
-    if (!readOnly(state, { team: id }) && prevList) await mergeTeam(state, id, key, team, answer.version, prevList);
+    if (!readOnly(checkState, { team: id }) && (baseInfo?.list ?? prevList)) await mergeTeam(state, id, key, team, answer.version, baseInfo?.list ?? prevList);
     else await applyTeam(state, id, key, team, answer.version);
   }
   // Someone who can't change the team (any more) sees it as the site has it, whatever a page did meanwhile.
-  else if (readOnly(state, { team: id }) && await differs(state, id, key)) {
-    await applyTeam(state, id, key, { name: state.teams[id].name, groups: JSON.parse(state.teams[id].list) }, state.teams[id].version);
+  else if (readOnly(checkState, { team: id }) && nextInfo.list && JSON.stringify(await teamGroups(checkState, id, key)) !== nextInfo.list) {
+    await applyTeam(checkState, id, key, { name: nextInfo.name, groups: JSON.parse(nextInfo.list) }, nextInfo.version);
   }
 }
 
-// store.js save(): sends what an admin changed in each team, based on the version it was changed from, and returns the
+// Sends what an admin changed in each team, based on the version it was changed from, and returns the
 // problems to show. Another admin's save in between, a refund or a lost admin role puts the site's version back.
 export async function publishTeams(state, onMerged) {
   const problems = [];
-  const ids = Object.keys(state.teams || {});
+  const ids = teamIdsOf(state);
   const mine = ids.length ? await memberships() : {};
   for (const id of ids) {
     if (mine[id] && await pending(state, id, mine[id].key)) await publish(state, id, onMerged).catch((err) => problems.push(err));
@@ -278,15 +404,18 @@ export async function publishTeams(state, onMerged) {
 }
 
 async function publish(state, id, onMerged) {
-  let team = state.teams[id];
+  let team = { ...teamInfoOf(state, id) };
   const { credential, key } = await credentials(id);
   let conflicts = 0;
   for (;;) {
     const groups = await teamGroups(state, id, key);
     const pictures = [...new Set(groups.flatMap(dialsOf).flatMap((d) => [d.pic, d.ico]).filter(isPicture))];
     try {
+      const sentList = JSON.stringify(groups);
       const { version, missing = [] } = await ask('save', { team: id, credential, version: team.version, payload: await seal(key, { v: team.version + 1, name: team.name, groups }), pictures });
-      Object.assign(team, { version, list: JSON.stringify(groups) });
+      const latest = await readLatestTeam(state, id);
+      if (!latest.exists) return;
+      await persistTeam(state, id, { ...latest.info, version, list: sentList }, latest.groups);
       if (missing.length) await want(id, [...(await wanted())[id] || [], ...missing]);
       return;
     } catch (err) {
@@ -299,14 +428,19 @@ async function publish(state, id, onMerged) {
         }
         conflicts++;
         await mergeTeam(state, id, key, latest, err.answer.version);
-        team = state.teams[id];
+        const curLatest = await readLatestTeam(state, id);
+        if (!curLatest.exists) return;
+        team = { ...curLatest.info };
         onMerged?.();
         if (!(await differs(state, id, key))) return;
         continue;
       }
       if (err.code === 'not-member') await dropTeam(state, id);
       if (err.code === 'frozen' || err.code === 'not-admin') {
-        Object.assign(team, err.code === 'frozen' ? { frozen: true } : { admin: false });
+        const curLatest = await readLatestTeam(state, id);
+        if (!curLatest.exists) throw err;
+        team = { ...curLatest.info, ...(err.code === 'frozen' ? { frozen: true } : { admin: false }) };
+        await persistTeam(state, id, team, curLatest.groups);
         await applyTeam(state, id, key, { name: team.name, groups: JSON.parse(team.list) }, team.version);
       }
       throw err; // offline: the change is sent with the next save
@@ -323,10 +457,10 @@ export async function createTeam(state, name, memberName) {
     purchase: await storedPurchaseId(), payload: await seal(key, { v: 1, name, groups }), joinSecret, credential,
     name: await seal(key, memberName), link: await seal(key, joinSecret),
   });
-  state.teams[team] = { admin: true, frozen: false };
+  await persistTeam(state, team, { admin: true, frozen: false }, []);
   await applyTeam(state, team, key, { name, groups }, version);
   await setMembership(team, { key, credential });
-  return state.groups.find((g) => g.team === team);
+  return groupsOf(state, team)[0];
 }
 
 // The team behind an invite link, named, before joining it.
@@ -341,7 +475,7 @@ export async function peekTeam(link) {
 export async function joinTeam(state, { team, secret, key }, memberName) {
   const credential = (await memberships())[team]?.credential || random();
   const answer = await ask('join', { team, joinSecret: secret, credential, name: await seal(key, memberName) });
-  state.teams[team] = { ...state.teams[team], admin: answer.admin, frozen: false };
+  await persistTeam(state, team, { ...teamInfoOf(state, team), admin: answer.admin, frozen: false }, groupsOf(state, team));
   await applyTeam(state, team, key, await opened(key, answer), answer.version);
   await setMembership(team, { key, credential });
 }
@@ -403,11 +537,12 @@ export const listCopies = async (state, id) => (await act(state, id, 'copies')).
 // which version it was, so the site can't make it the current one by itself. Every member then gets it on their next
 // check.
 export async function restoreCopy(state, id, day) {
-  if (state.teams[id]?.frozen) throw new TeamError(t('teamFrozen'), 'frozen');
+  const cur = teamInfoOf(state, id);
+  if (cur?.frozen) throw new TeamError(t('teamFrozen'), 'frozen');
   const { key, answer } = await act(state, id, 'copy', { day });
-  const { version, list } = state.teams[id];
+  const { version, list } = cur;
   await applyTeam(state, id, key, await unseal(key, answer.payload), version);
-  state.teams[id].list = list; // what the site has: the copy differs from it, so it is published
+  await persistTeam(state, id, { ...teamInfoOf(state, id), list }, groupsOf(state, id)); // keep server list so publishTeams sends the restored copy
 }
 
 // ---------- pictures ----------
@@ -431,7 +566,10 @@ export function sendTeamPictures(state) {
     for (const [id, ids] of Object.entries(await wanted())) {
       const { credential, key } = (await memberships())[id] || {};
       if (!key || readOnly(state, { team: id })) await want(id, []);
-      else await sendBatches(key, await picturesOf(groupsOf(state, id), key), ids, (pictures) => ask('put', { team: id, credential, pictures }), (left) => want(id, left));
+      else {
+        const hydrated = await Promise.all(groupsOf(state, id).map(hydrateTeamDial));
+        await sendBatches(key, await picturesOf(hydrated, key), ids, (pictures) => ask('put', { team: id, credential, pictures }), (left) => want(id, left));
+      }
     }
   })().finally(() => { sending = null; });
 }
@@ -442,17 +580,33 @@ export function sendTeamPictures(state) {
 // When `fetchedMaps` (Map of teamId → Map) is given, verified entries are recorded per team for safe patching.
 export async function fetchTeamPictures(state, fetchedMaps = null) {
   let got = false;
-  for (const id of Object.keys(state.teams)) {
-    const waiting = groupsOf(state, id).flatMap(dialsOf).filter((d) => d.pic || d.ico);
-    const { credential, key } = waiting.length && (await memberships())[id] || {};
-    const fetched = fetchedMaps ? new Map() : null;
+  for (const id of teamIdsOf(state)) {
+    const rawGroups = groupsOf(state, id);
+    const waitingSrc = rawGroups.flatMap(dialsOf).filter((d) => d.pic || d.ico);
+    const { credential, key } = waitingSrc.length && (await memberships())[id] || {};
     if (!key) continue;
-    const misses = await pictureMisses(teamMisses(id), { version: state.teams[id]?.version, current: async () => Boolean((await memberships())[id]) });
+    const frozen = isFrozenState(state);
+    const waiting = frozen ? waitingSrc.map((d) => ({ ...d })) : waitingSrc;
+    const fetched = fetchedMaps || frozen ? new Map() : null;
+    const misses = await pictureMisses(teamMisses(id), { version: teamInfoOf(state, id)?.version, current: async () => Boolean((await memberships())[id]) });
     const came = await fetchInto(waiting, key, (ids) => ask('get', { team: id, credential, ids }), [], undefined, fetched, misses).catch(() => false);
     await misses.keep().catch(() => {});
     if (came) {
       got = true;
-      if (fetched?.size) fetchedMaps.set(id, fetched);
+      if (fetched?.size && fetchedMaps) fetchedMaps.set(id, fetched);
+      if (frozen && fetched?.size) {
+        const latest = await readLatestTeam(state, id);
+        if (!latest.exists) continue;
+        const images = new Map([...fetched].filter(([, data]) => typeof data === 'string' && data.startsWith('data:image/')));
+        const patchItems = (items) => items.map((it) => {
+          if (Array.isArray(it.dials)) return { ...it, dials: patchItems(it.dials) };
+          const next = { ...it };
+          withResolvedPictures(next, images);
+          return next;
+        });
+        const patched = latest.groups.map((g) => ({ ...g, dials: patchItems(g.dials || []) }));
+        await persistTeam(state, id, latest.info, patched);
+      }
     }
   }
   return got;

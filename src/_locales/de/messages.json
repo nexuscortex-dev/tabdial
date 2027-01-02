@@ -598,6 +598,21 @@
   "clockSettings": {
     "message": "Uhr-Einstellungen"
   },
+  "showDate": {
+    "message": "Datum anzeigen"
+  },
+  "dateSettings": {
+    "message": "Datumseinstellungen"
+  },
+  "lookGroupTop": {
+    "message": "Seitenkopf"
+  },
+  "lookGroupDials": {
+    "message": "Kacheln"
+  },
+  "lookGroupBar": {
+    "message": "Symbolleiste & Navigation"
+  },
   "clockFormat": {
     "message": "Zeitformat"
   },
@@ -693,10 +708,6 @@
   },
   "sync": {
     "message": "Synchronisierung"
-  },
-  "syncLabel": {
-    "message": "Dieselben Kacheln auf meinen anderen Computern nutzen",
-    "description": "Checkbox."
   },
   "syncHint": {
     "message": "Nutzt die Synchronisierung Ihres Browsers und funktioniert daher überall, wo Sie im selben Browser angemeldet sind und die Synchronisierung aktiviert ist. Adressen, Titel, Gruppen und das Aussehen der Seite werden synchronisiert; Vorschaubilder und ein hochgeladener Hintergrund bleiben auf dem jeweiligen Computer."
@@ -1054,9 +1065,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV ist nicht verbunden."
-  },
-  "noWebDavBackup": {
-    "message": "Unter dieser WebDAV-Adresse gibt es noch kein Tabdial-Backup."
   },
   "webdavAnswered": {
     "message": "Der WebDAV-Server antwortete mit $1. Bitte versuchen Sie es später erneut."
@@ -1619,9 +1627,6 @@
   "removeDue": {
     "message": "Fälligkeit entfernen"
   },
-  "todosTooLong": {
-    "message": "Ihre Aufgaben sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit."
-  },
   "importedTodos": {
     "message": "Ihre Aufgaben sind auch dabei: $1 (Aufgaben-Knopf oben rechts)."
   },
@@ -1640,9 +1645,6 @@
   "noteSaved": {
     "message": "Gespeichert"
   },
-  "notesTooLong": {
-    "message": "Ihre Notizen sind zu lang für die Browser-Synchronisierung. Ein Sync-Code nimmt sie alle mit."
-  },
   "importedNotes": {
     "message": "Ihre Notizen sind auch dabei: $1 (oben rechts)."
   },
@@ -1657,9 +1659,6 @@
   },
   "syncUsageBrowser": {
     "message": "Browser-Synchronisierung: $1 von $2 belegt (Bilder in Notizen laufen nicht darüber)."
-  },
-  "syncUsageCode": {
-    "message": "Platz des Sync-Codes: Liste $1 belegt, Notizen und Bilder $2 von $3."
   },
   "select": {
     "message": "Auswählen"
@@ -3356,5 +3355,44 @@
   },
   "tabGroupUntitled": {
     "message": "Tabgruppe ohne Titel"
+  },
+  "syncChannelLabel": {
+    "message": "Synchronisierungsmethode"
+  },
+  "syncChannelOff": {
+    "message": "Aus (nur dieser Browser)"
+  },
+  "syncChannelBrowser": {
+    "message": "Browser-Synchronisierung"
+  },
+  "syncChannelCode": {
+    "message": "Sync-Code (browserübergreifend)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Die Browser-Synchronisierung ist voll (100 KB Limit). Ihre Daten sind auf diesem Computer sicher. Wechseln Sie zu einem Sync-Code oder WebDAV, um weiter zu synchronisieren."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Ihr Sync-Code wurde in der Browser-Synchronisierung eines anderen Browsers entfernt. Dieser Browser nutzt ihn weiter, bis Sie ihn hier beenden."
+  },
+  "syncSwitchToCode": {
+    "message": "Sync-Code nutzen"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV nutzen"
+  },
+  "webdavTestConnection": {
+    "message": "Verbindung testen"
+  },
+  "webdavTestOk": {
+    "message": "Verbindung erfolgreich."
+  },
+  "webdavSingleFileNote": {
+    "message": "Eine Ordner-URL (endet mit /) unterstützt inkrementelle v2-Synchronisierung und datierte Sicherungen. Eine einzelne Datei-URL überschreibt die Datei und warnt bei schwachen ETags."
+  },
+  "noteConflictBadge": {
+    "message": "Konfliktkopie"
   }
 }

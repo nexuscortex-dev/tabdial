@@ -140,6 +140,21 @@ export function undoTitleRenames(state, record) {
   return changed;
 }
 
+export function planTitleRenames(state, edits) {
+  const items = [];
+  const ops = [];
+  const planned = new Set();
+  for (const edit of edits || []) {
+    if (!edit || planned.has(edit.dialId) || typeof edit.title !== 'string') continue;
+    planned.add(edit.dialId);
+    const dial = ownDial(state, edit.dialId);
+    if (!dial || dial.title === edit.title) continue;
+    items.push({ id: dial.id, before: dial.title, after: edit.title });
+    ops.push({ kind: 'dial', id: dial.id, title: edit.title });
+  }
+  return { ops, items, changedCount: items.length };
+}
+
 const classify = (status) => {
   if (status >= 200 && status < 400) return { ok: true, status };
   if (status === 401 || status === 403 || status === 429) return { ok: true, status, restricted: true };

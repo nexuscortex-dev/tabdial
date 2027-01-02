@@ -615,6 +615,21 @@
   "clockSettings": {
     "message": "إعدادات الساعة"
   },
+  "showDate": {
+    "message": "إظهار التاريخ"
+  },
+  "dateSettings": {
+    "message": "إعدادات التاريخ"
+  },
+  "lookGroupTop": {
+    "message": "أعلى الصفحة"
+  },
+  "lookGroupDials": {
+    "message": "المواقع"
+  },
+  "lookGroupBar": {
+    "message": "شريط الأدوات والتنقل"
+  },
   "clockFormat": {
     "message": "تنسيق الساعة"
   },
@@ -710,9 +725,6 @@
   },
   "sync": {
     "message": "المزامنة"
-  },
-  "syncLabel": {
-    "message": "نفس المواقع على أجهزة الكمبيوتر الأخرى"
   },
   "syncHint": {
     "message": "تستخدم مزامنة المتصفح نفسه، فتعمل حيثما سجّلت الدخول إلى المتصفح نفسه مع تشغيل المزامنة. تتم مزامنة العناوين والعناوين الظاهرة والمجموعات ومظهر الصفحة، أما الصور المصغّرة والخلفية التي حمّلتها فتبقى على كل كمبيوتر."
@@ -1052,9 +1064,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV غير متصل."
-  },
-  "noWebDavBackup": {
-    "message": "لا توجد نسخة احتياطية لـ Tabdial في عنوان WebDAV هذا بعد."
   },
   "webdavAnswered": {
     "message": "أجاب خادم WebDAV بالرمز $1. يرجى المحاولة لاحقاً."
@@ -1623,9 +1632,6 @@
   "removeDue": {
     "message": "إزالة تاريخ الاستحقاق"
   },
-  "todosTooLong": {
-    "message": "مهامك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها."
-  },
   "importedTodos": {
     "message": "جاءت مهامك أيضًا: $1 (زر المهام أعلى اليسار)."
   },
@@ -1653,9 +1659,6 @@
   "noteSaved": {
     "message": "تم الحفظ"
   },
-  "notesTooLong": {
-    "message": "ملاحظاتك أطول من أن تتسع لها مزامنة المتصفح. رمز المزامنة يتسع لها كلها."
-  },
   "importedNotes": {
     "message": "جاءت ملاحظاتك أيضًا: $1 (أعلى اليسار)."
   },
@@ -1679,9 +1682,6 @@
   },
   "syncUsageBrowser": {
     "message": "مزامنة المتصفح: مستخدَم $1 من $2 (لا تمر صور الملاحظات عبرها)."
-  },
-  "syncUsageCode": {
-    "message": "مساحة رمز المزامنة: القائمة $1 مستخدَمة، والملاحظات والصور $2 من $3."
   },
   "select": {
     "message": "تحديد"
@@ -3477,5 +3477,44 @@
   },
   "tabGroupUntitled": {
     "message": "مجموعة تبويبات بلا عنوان"
+  },
+  "syncChannelLabel": {
+    "message": "طريقة المزامنة"
+  },
+  "syncChannelOff": {
+    "message": "إيقاف (هذا المتصفح فقط)"
+  },
+  "syncChannelBrowser": {
+    "message": "مزامنة المتصفح"
+  },
+  "syncChannelCode": {
+    "message": "رمز المزامنة (بين المتصفحات)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "امتلأت مساحة مزامنة المتصفح (الحد 100 كيلوبايت). بياناتك المحلية بأمان. بدّل إلى رمز المزامنة أو WebDAV لمواصلة المزامنة."
+  },
+  "syncCodeRemovedHint": {
+    "message": "أُزيل رمز المزامنة من مزامنة متصفح آخر. سيستمر هذا المتصفح في استخدامه حتى توقفه هنا."
+  },
+  "syncSwitchToCode": {
+    "message": "استخدام رمز المزامنة"
+  },
+  "syncSwitchToWebdav": {
+    "message": "استخدام WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "اختبار الاتصال"
+  },
+  "webdavTestOk": {
+    "message": "نجح الاتصال."
+  },
+  "webdavSingleFileNote": {
+    "message": "يدعم رابط المجلد (المنتهي بـ /) المزامنة التزايدية v2 والنسخ الاحتياطي المؤرخ. يستخدم رابط الملف الواحد وضع الاستبدال مع تحذير عند ضعف ETag."
+  },
+  "noteConflictBadge": {
+    "message": "نسخة متعارضة"
   }
 }

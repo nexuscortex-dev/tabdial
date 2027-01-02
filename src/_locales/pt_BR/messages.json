@@ -598,6 +598,21 @@
   "clockSettings": {
     "message": "Configurações do relógio"
   },
+  "showDate": {
+    "message": "Mostrar data"
+  },
+  "dateSettings": {
+    "message": "Configurações da data"
+  },
+  "lookGroupTop": {
+    "message": "Topo da página"
+  },
+  "lookGroupDials": {
+    "message": "Atalhos"
+  },
+  "lookGroupBar": {
+    "message": "Barra de ferramentas e navegação"
+  },
   "clockFormat": {
     "message": "Formato do relógio"
   },
@@ -693,10 +708,6 @@
   },
   "sync": {
     "message": "Sincronização"
-  },
-  "syncLabel": {
-    "message": "Manter os mesmos atalhos nos meus outros computadores",
-    "description": "Checkbox."
   },
   "syncHint": {
     "message": "Usa a sincronização do seu navegador, então funciona onde você estiver conectado ao mesmo navegador com a sincronização ativada. Endereços, títulos, grupos e a aparência da página são sincronizados; miniaturas e um plano de fundo que você enviou ficam em cada computador."
@@ -1054,9 +1065,6 @@
   },
   "webdavNotConnected": {
     "message": "O WebDAV não está conectado."
-  },
-  "noWebDavBackup": {
-    "message": "Ainda não há backup do Tabdial neste endereço WebDAV."
   },
   "webdavAnswered": {
     "message": "O servidor WebDAV respondeu $1. Tente novamente mais tarde."
@@ -1619,9 +1627,6 @@
   "removeDue": {
     "message": "Remover prazo"
   },
-  "todosTooLong": {
-    "message": "Suas tarefas são longas demais para a sincronização do navegador. Um código de sincronização leva todas."
-  },
   "importedTodos": {
     "message": "Suas tarefas vieram junto: $1 (botão de tarefas, canto superior direito)."
   },
@@ -1640,9 +1645,6 @@
   "noteSaved": {
     "message": "Salvo"
   },
-  "notesTooLong": {
-    "message": "Suas notas são longas demais para a sincronização do navegador. Um código de sincronização leva todas."
-  },
   "importedNotes": {
     "message": "Suas notas vieram junto: $1 (canto superior direito)."
   },
@@ -1657,9 +1659,6 @@
   },
   "syncUsageBrowser": {
     "message": "Sincronização do navegador: $1 usados de $2 (as imagens das notas não passam por ela)."
-  },
-  "syncUsageCode": {
-    "message": "Espaço do código: lista $1 usada, notas e imagens $2 de $3."
   },
   "select": {
     "message": "Selecionar"
@@ -3356,5 +3355,44 @@
   },
   "tabGroupUntitled": {
     "message": "Grupo de abas sem título"
+  },
+  "syncChannelLabel": {
+    "message": "Método de sincronização"
+  },
+  "syncChannelOff": {
+    "message": "Desativada (apenas este navegador)"
+  },
+  "syncChannelBrowser": {
+    "message": "Sincronização do navegador"
+  },
+  "syncChannelCode": {
+    "message": "Código de sync (entre navegadores)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "A sincronização do navegador está cheia (limite de 100 KB). Seus dados continuam seguros neste computador. Mude para um código de sync ou WebDAV para continuar sincronizando."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Seu código de sync foi removido da sincronização de outro navegador. Este navegador continuará usando-o até você parar aqui."
+  },
+  "syncSwitchToCode": {
+    "message": "Usar código"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Usar WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Testar conexão"
+  },
+  "webdavTestOk": {
+    "message": "Conexão bem-sucedida."
+  },
+  "webdavSingleFileNote": {
+    "message": "Uma URL de pasta (terminada em /) suporta sync incremental v2 e backups datados. Um arquivo único usa sobrescrita e avisa sobre ETags fracos."
+  },
+  "noteConflictBadge": {
+    "message": "Cópia em conflito"
   }
 }

@@ -1,4 +1,10 @@
 // Curated low-noise mesh wallpapers and one-click Appearance presets. Pure data & helpers so Node tests can verify them.
+import { liveId } from './live.js';
+import { validCustomEngine } from './search.js';
+import { validPlace } from './weather.js';
+import { validWorkspaces } from './workspaces.js';
+import { validWidgets } from './widgets.js';
+import { validWideDials } from './widedials.js';
 
 export const DEFAULT_CARD_OPACITY = 85;
 
@@ -315,3 +321,51 @@ export function effectiveLook(settings, { workspace, groupId } = {}) {
   }
   return look;
 }
+
+export const NEW_LOOK = { ...presetById('frosted').settings };
+const validBackground = (v) => typeof v === 'string' && (/^($|daily$|#[0-9a-f]{6}$|photos\/[\w-]+\.webp$|linear-gradient\([\w\s#,]+\)$)/i.test(v) || isMeshBackground(v) || !!liveId(v));
+const LOOK = {
+  background: validBackground,
+  columns: (v) => Number.isInteger(v) && v >= 3 && v <= 12,
+  size: (v) => Number.isInteger(v) && v >= 60 && v <= 160,
+  radius: (v) => Number.isInteger(v) && v >= 0 && v <= 32,
+  gap: (v) => Number.isInteger(v) && v >= 0 && v <= 48,
+  text: (v) => Number.isInteger(v) && v >= 11 && v <= 20,
+  font: (v) => typeof v === 'string' && /^[^"\\\n]{0,100}$/.test(v),
+  titles: (v) => typeof v === 'boolean',
+  titlePlace: (v) => ['inside', 'below'].includes(v),
+  addTile: (v) => typeof v === 'boolean',
+  searchBox: (v) => typeof v === 'boolean',
+  openNewTab: (v) => typeof v === 'boolean',
+  clock: (v) => typeof v === 'boolean',
+  date: (v) => typeof v === 'boolean',
+  clock24: (v) => ['', '12', '24'].includes(v),
+  searchEngine: (v) => typeof v === 'string' && v.length <= 40,
+  searchEngines: (v) => Array.isArray(v) && v.length <= 12 && v.every(validCustomEngine),
+  theme: (v) => ['', 'light', 'dark'].includes(v),
+  workspaces: (v) => validWorkspaces(v, validBackground),
+  activeWorkspace: (v) => typeof v === 'string' && v.length <= 64,
+  groupLooks: (v) => validGroupLooks(v, validBackground),
+  customCss: (v) => typeof v === 'string' && v.length <= MAX_CUSTOM_CSS,
+  todoOn: (v) => typeof v === 'boolean',
+  todoAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1),
+  layout: (v) => ['grid', 'board'].includes(v),
+  homeView: (v) => ['workspace', 'classic'].includes(v),
+  dialStyle: (v) => ['card', 'icon'].includes(v),
+  bgDim: (v) => Number.isInteger(v) && v >= 0 && v <= 70,
+  bgBlur: (v) => Number.isInteger(v) && v >= 0 && v <= 24,
+  cardOpacity: (v) => Number.isInteger(v) && v >= 40 && v <= 100,
+  lists: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64),
+  pinnedNotes: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64),
+  collapsedCards: (v) => Array.isArray(v) && v.length <= 1000 && v.every((id) => typeof id === 'string' && id.length <= 64),
+  wheelGroups: (v) => typeof v === 'boolean',
+  stickyNote: (v) => typeof v === 'string' && v.length <= 64,
+  stickyAt: (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 1),
+  weatherOn: (v) => typeof v === 'boolean',
+  weatherAt: validPlace,
+  tempUnit: (v) => ['c', 'f'].includes(v),
+  googleApps: (v) => typeof v === 'boolean',
+  widgets: validWidgets,
+  wideDials: validWideDials,
+};
+export const lookOf = (settings) => Object.fromEntries(Object.keys(LOOK).filter((name) => LOOK[name](settings?.[name])).map((name) => [name, settings[name]]));

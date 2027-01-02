@@ -97,6 +97,7 @@
     <p id="clock" class="clock"></p>
     <button type="button" class="inline-settings" data-inline-settings="clock" data-i18n-title="clockSettings" data-i18n-aria="clockSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <p id="date" class="date"></p>
+    <button type="button" class="inline-settings" data-inline-settings="date" data-i18n-title="dateSettings" data-i18n-aria="dateSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <a id="weather" class="weather" target="_blank" hidden><img alt="" width="28" height="28"><span class="w-temp"></span><span class="w-range"></span><span class="w-place"></span></a>
     <button type="button" class="inline-settings" data-inline-settings="weather" data-i18n-title="weatherSettings" data-i18n-aria="weatherSettings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
     <form id="search-box" class="search" role="search">
@@ -853,49 +854,85 @@
           <div class="row"><button type="button" id="space-new" class="btn secondary" data-i18n="spaceNew"></button></div>
         </div>
       </details>
-      <label class="check"><input id="titles-on" type="checkbox"><span data-i18n="showTitles"></span></label>
-      <label id="title-place-field" class="field" hidden><span data-i18n="titlePlace"></span>
-        <select id="title-place">
-          <option value="inside" data-i18n="titlePlaceInside"></option>
-          <option value="below" data-i18n="titlePlaceBelow"></option>
-        </select>
-      </label>
-      <label class="check"><input id="add-tile-on" type="checkbox"><span data-i18n="showAddTile"></span></label>
-      <label class="check"><input id="search-on" type="checkbox"><span data-i18n="showSearchBox"></span></label>
-      <label class="check"><input id="wheel-groups-on" type="checkbox"><span data-i18n="wheelGroups"></span></label>
-      <label class="check"><input id="newtab-on" type="checkbox"><span data-i18n="openDialsInNewTab"></span></label>
-      <label class="check"><input id="google-apps-on" type="checkbox"><span data-i18n="showGoogleApps"></span></label>
-      <label class="check"><input id="cards-switch-on" type="checkbox" aria-describedby="cards-switch-note"><span data-i18n="showTaskCardsSwitch"></span></label>
-      <p id="cards-switch-note" class="hint" data-i18n="showTaskCardsSwitchNote" hidden></p>
-      <label class="check"><input id="clock-on" type="checkbox"><span data-i18n="showClock"></span></label>
-      <label id="clock-format-field" class="field" hidden><span data-i18n="clockFormat"></span>
-        <select id="clock-format">
-          <option value="" data-i18n="tempUnitAuto"></option>
-          <option value="24" data-i18n="clock24"></option>
-          <option value="12" data-i18n="clock12"></option>
-        </select>
-      </label>
-      <label class="check"><input id="weather-on" type="checkbox"><span data-i18n="showWeather"></span></label>
-      <div id="weather-set" class="weather-set" hidden>
-        <div id="weather-ask" class="weather-ask" hidden>
-          <p id="weather-ask-text" class="hint" data-i18n="weatherHint"></p>
-          <button type="button" id="weather-allow" class="btn" data-i18n="allow" aria-describedby="weather-ask-text"></button>
+      <div class="look-group">
+        <h3 data-i18n="lookGroupTop"></h3>
+        <div class="look-card">
+          <div class="look-item">
+            <label class="check"><input id="clock-on" type="checkbox"><span data-i18n="showClock"></span></label>
+            <label id="clock-format-field" class="field look-sub" hidden><span data-i18n="clockFormat"></span>
+              <select id="clock-format">
+                <option value="" data-i18n="tempUnitAuto"></option>
+                <option value="24" data-i18n="clock24"></option>
+                <option value="12" data-i18n="clock12"></option>
+              </select>
+            </label>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="date-on" type="checkbox"><span data-i18n="showDate"></span></label>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="weather-on" type="checkbox"><span data-i18n="showWeather"></span></label>
+            <div id="weather-set" class="weather-set look-sub" hidden>
+              <div id="weather-ask" class="weather-ask" hidden>
+                <p id="weather-ask-text" class="hint" data-i18n="weatherHint"></p>
+                <button type="button" id="weather-allow" class="btn" data-i18n="allow" aria-describedby="weather-ask-text"></button>
+              </div>
+              <p id="place-now" class="hint"></p>
+              <div class="row">
+                <input id="place" type="search" maxlength="100" data-i18n-placeholder="placePlaceholder" data-i18n-aria="placePlaceholder" autocomplete="off" spellcheck="false">
+                <button type="button" id="place-find" class="btn secondary" data-i18n="placeFind"></button>
+              </div>
+              <div id="places" class="places"></div>
+              <p id="place-status" class="status" role="status"></p>
+              <label class="field"><span data-i18n="tempUnit"></span>
+                <select id="temp-unit">
+                  <option value="" data-i18n="tempUnitAuto"></option>
+                  <option value="c">°C</option>
+                  <option value="f">°F</option>
+                </select>
+              </label>
+              <p id="weather-hint" class="hint" data-i18n="weatherHint"></p>
+            </div>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="search-on" type="checkbox"><span data-i18n="showSearchBox"></span></label>
+          </div>
         </div>
-        <p id="place-now" class="hint"></p>
-        <div class="row">
-          <input id="place" type="search" maxlength="100" data-i18n-placeholder="placePlaceholder" data-i18n-aria="placePlaceholder" autocomplete="off" spellcheck="false">
-          <button type="button" id="place-find" class="btn secondary" data-i18n="placeFind"></button>
+      </div>
+      <div class="look-group">
+        <h3 data-i18n="lookGroupDials"></h3>
+        <div class="look-card">
+          <div class="look-item">
+            <label class="check"><input id="titles-on" type="checkbox"><span data-i18n="showTitles"></span></label>
+            <label id="title-place-field" class="field look-sub" hidden><span data-i18n="titlePlace"></span>
+              <select id="title-place">
+                <option value="inside" data-i18n="titlePlaceInside"></option>
+                <option value="below" data-i18n="titlePlaceBelow"></option>
+              </select>
+            </label>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="add-tile-on" type="checkbox"><span data-i18n="showAddTile"></span></label>
+          </div>
         </div>
-        <div id="places" class="places"></div>
-        <p id="place-status" class="status" role="status"></p>
-        <label class="field"><span data-i18n="tempUnit"></span>
-          <select id="temp-unit">
-            <option value="" data-i18n="tempUnitAuto"></option>
-            <option value="c">°C</option>
-            <option value="f">°F</option>
-          </select>
-        </label>
-        <p id="weather-hint" class="hint" data-i18n="weatherHint"></p>
+      </div>
+      <div class="look-group">
+        <h3 data-i18n="lookGroupBar"></h3>
+        <div class="look-card">
+          <div class="look-item">
+            <label class="check"><input id="google-apps-on" type="checkbox"><span data-i18n="showGoogleApps"></span></label>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="cards-switch-on" type="checkbox" aria-describedby="cards-switch-note"><span data-i18n="showTaskCardsSwitch"></span></label>
+            <p id="cards-switch-note" class="hint look-sub" data-i18n="showTaskCardsSwitchNote" hidden></p>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="wheel-groups-on" type="checkbox"><span data-i18n="wheelGroups"></span></label>
+          </div>
+          <div class="look-item">
+            <label class="check"><input id="newtab-on" type="checkbox"><span data-i18n="openDialsInNewTab"></span></label>
+          </div>
+        </div>
       </div>
       <label class="field"><span data-i18n="font"></span>
         <input id="font" type="text" list="fonts" maxlength="100" autocomplete="off" spellcheck="false">
@@ -916,9 +953,25 @@
       </details>
     </section>
     <section class="section" data-tab="sync">
-      <label class="check"><input id="sync-on" type="checkbox"><span data-i18n="syncLabel"></span></label>
-      <div id="code-off" class="codes">
-        <p class="hint" data-i18n="syncHint"></p>
+      <fieldset id="sync-channels" class="sync-channels" aria-labelledby="sync-channels-legend">
+        <legend id="sync-channels-legend" data-i18n="syncChannelLabel"></legend>
+        <label class="check"><input type="radio" name="sync-channel" value="off"><span data-i18n="syncChannelOff"></span></label>
+        <label class="check"><input type="radio" name="sync-channel" value="browser"><span data-i18n="syncChannelBrowser"></span></label>
+        <label class="check"><input type="radio" name="sync-channel" value="sync_code"><span data-i18n="syncChannelCode"></span></label>
+        <label class="check"><input type="radio" name="sync-channel" value="webdav"><span data-i18n="syncChannelWebdav"></span></label>
+      </fieldset>
+      <p id="sync-browser-hint" class="hint" data-i18n="syncHint"></p>
+      <div id="sync-quota-warning" class="sync-alert" role="alert" hidden>
+        <p data-i18n="syncQuotaExceeded"></p>
+        <div class="row">
+          <button type="button" id="sync-switch-code" class="btn secondary" data-i18n="syncSwitchToCode"></button>
+          <button type="button" id="sync-switch-webdav" class="btn secondary" data-i18n="syncSwitchToWebdav"></button>
+        </div>
+      </div>
+      <div id="sync-code-removed-hint" class="sync-alert" role="status" hidden>
+        <p data-i18n="syncCodeRemovedHint"></p>
+      </div>
+      <div id="code-off" class="codes" hidden>
         <p class="hint" data-i18n="syncCodeHint"></p>
         <div class="row"><button type="button" id="code-new" class="btn secondary" data-i18n="syncCodeNew"></button></div>
         <p class="hint" data-i18n="syncCodeHave"></p>
@@ -937,6 +990,16 @@
         <div class="row">
           <button type="button" id="code-stop" class="btn secondary" data-i18n="syncStopHere"></button>
           <button type="button" id="code-stop-all" class="btn danger" data-i18n="syncStopAll"></button>
+        </div>
+      </div>
+      <div id="sync-webdav-panel" class="codes" hidden>
+        <p id="sync-webdav-status" class="hint"></p>
+        <p class="hint" data-i18n="webdavSingleFileNote"></p>
+        <div class="row">
+          <button type="button" id="sync-webdav-open" class="btn secondary" data-i18n="webdavConnect"></button>
+          <button type="button" id="sync-webdav-now" class="btn secondary" data-i18n="webdavSyncNow" hidden></button>
+          <button type="button" id="sync-webdav-backup-mode" class="btn secondary" data-i18n="webdavModeBackup" hidden></button>
+          <button type="button" id="sync-webdav-disconnect" class="btn danger" data-i18n="driveDisconnect" hidden></button>
         </div>
       </div>
       <p id="sync-usage" class="hint"></p>
@@ -1026,8 +1089,10 @@
             </label>
           </div>
           <div class="row">
+            <button type="button" id="webdav-test" class="btn secondary" data-i18n="webdavTestConnection"></button>
             <button type="button" id="webdav-connect" class="btn" data-i18n="webdavConnect"></button>
           </div>
+          <p class="hint" data-i18n="webdavSingleFileNote"></p>
         </div>
         <div id="webdav-actions" hidden>
           <label class="field webdav-mode"><span data-i18n="webdavModeLabel"></span>

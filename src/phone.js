@@ -14,7 +14,8 @@ import { ownGroups } from './merge.js';
 import { packEntry } from './dialicon.js';
 import { isMeshBackground } from './look.js';
 import { photoId } from './photos.js';
-import { SYNC_DATA, siteAllowed } from './sync.js';
+import { SYNC_DATA, siteAllowed } from './sync/site.js';
+import { getBlobDataUrl } from './repo.js';
 import { t } from './i18n.js';
 
 export { SYNC_DATA as PHONE_DATA, siteAllowed };
@@ -138,17 +139,36 @@ async function shrinkToDataUrl(blob) {
   }
 }
 
+const iconCidOf = (dial) => dial?.siteIcon?.cid || (dial?.thumb?.source === 'custom' ? dial.thumb.cid : '') || '';
+
 async function defaultLoadIcon(dial) {
   const pack = packEntry(dial.url);
-  const src = pack ? pack.icon : (typeof dial.icon === 'string' && dial.icon.startsWith('data:image/') ? dial.icon : '');
-  if (!src) return '';
-  if (iconCache.has(src)) return iconCache.get(src);
+  if (pack) {
+    if (iconCache.has(pack.icon)) return iconCache.get(pack.icon);
+    let data = '';
+    try {
+      const res = await fetch(chrome.runtime.getURL(pack.icon));
+      if (res.ok) data = await shrinkToDataUrl(await res.blob());
+    } catch {}
+    if (data) iconCache.set(pack.icon, data);
+    return data;
+  }
+  const inline = typeof dial.icon === 'string' && dial.icon.startsWith('data:image/') ? dial.icon : '';
+  const cid = !inline ? iconCidOf(dial) : '';
+  const cacheKey = cid ? `cid:${cid}` : inline;
+  if (!cacheKey) return '';
+  if (iconCache.has(cacheKey)) return iconCache.get(cacheKey);
+  const src = inline || await getBlobDataUrl(cid).catch(() => '');
+  if (!src || !src.startsWith('data:image/')) return '';
   let data = '';
   try {
-    const res = await fetch(pack ? chrome.runtime.getURL(src) : src);
+    const res = await fetch(src);
     if (res.ok) data = await shrinkToDataUrl(await res.blob());
   } catch {}
-  if (data) iconCache.set(src, data);
+  if (!data && (typeof createImageBitmap !== 'function' || typeof OffscreenCanvas !== 'function') && SAFE_ICON_RE.test(src) && src.length <= 32_768) {
+    data = src;
+  }
+  if (data) iconCache.set(cacheKey, data);
   return data;
 }
 
@@ -172,6 +192,8 @@ function defaultIconSource(dial) {
   if (typeof dial.icon === 'string' && dial.icon.startsWith('data:image/')) {
     return `d:${dial.icon.length}:${fnv1a(dial.icon)}`;
   }
+  const cid = iconCidOf(dial);
+  if (cid) return `c:${cid}`;
   return '';
 }
 
@@ -180,11 +202,13 @@ function defaultIconSource(dial) {
  * and icon source descriptors) without fetching, decoding, or re-encoding any icon.
  */
 export async function phoneFingerprint(state, { iconSource = defaultIconSource } = {}) {
+  const isFolder = (d) => Array.isArray(d?.dials) || Array.isArray(d?.children) || d?.kind === 'folder';
+  const kidsOf = (d) => d?.dials || d?.children || [];
   const walk = (items) => {
     const out = [];
     for (const d of items || []) {
-      if (Array.isArray(d.dials)) {
-        const children = walk(d.dials);
+      if (isFolder(d)) {
+        const children = walk(kidsOf(d));
         if (children.length) out.push(['f', String(d.name || '').slice(0, MAX_NAME), children]);
       } else {
         const url = safeHttpUrl(d.url);
@@ -194,7 +218,7 @@ export async function phoneFingerprint(state, { iconSource = defaultIconSource }
     }
     return out;
   };
-  const groups = ownGroups(state?.groups || []).map((g) => [String(g.name || '').slice(0, MAX_NAME), walk(g.dials)]);
+  const groups = ownGroups(state?.groups || []).map((g) => [String(g.name || '').slice(0, MAX_NAME), walk(kidsOf(g))]);
   return sha256Hex(JSON.stringify([1, safeLook(state?.settings), groups])); // 1: the snapshot's format, raise it with `v`
 }
 
@@ -220,11 +244,13 @@ export async function buildPhoneSnapshot(state, { loadIcon = defaultLoadIcon, ma
     return key;
   };
 
+  const isFolder = (d) => Array.isArray(d?.dials) || Array.isArray(d?.children) || d?.kind === 'folder';
+  const kidsOf = (d) => d?.dials || d?.children || [];
   const walk = async (items) => {
     const out = [];
     for (const d of items || []) {
-      if (Array.isArray(d.dials)) {
-        const children = await walk(d.dials);
+      if (isFolder(d)) {
+        const children = await walk(kidsOf(d));
         if (children.length) out.push({ t: 'f', name: String(d.name || '').slice(0, MAX_NAME), items: children });
       } else {
         const url = safeHttpUrl(d.url);
@@ -240,7 +266,7 @@ export async function buildPhoneSnapshot(state, { loadIcon = defaultLoadIcon, ma
 
   const groups = [];
   for (const g of ownGroups(state?.groups || [])) {
-    groups.push({ name: String(g.name || '').slice(0, MAX_NAME), items: await walk(g.dials) });
+    groups.push({ name: String(g.name || '').slice(0, MAX_NAME), items: await walk(kidsOf(g)) });
   }
 
   const look = safeLook(state?.settings);

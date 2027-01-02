@@ -431,7 +431,13 @@ export function clean(html) {
       } else if (tag === 'IMG') {
         const src = node.getAttribute('src') || '';
         const pic = node.getAttribute('data-pic') || '';
-        if (/^data:image\/(png|jpeg|gif|webp);base64,[\w+/=]+$/.test(src)) el.setAttribute('src', src);
+        const cid = node.getAttribute('data-cid') || '';
+        const hasCid = /^[A-Za-z0-9_-]{32}$/.test(cid);
+        const hasSrc = /^data:image\/(png|jpeg|gif|webp);base64,[\w+/=]+$/.test(src) || /^blob:[^\s"'<>]+$/i.test(src);
+        if (hasCid) {
+          el.setAttribute('data-cid', cid);
+          if (hasSrc) el.setAttribute('src', src);
+        } else if (hasSrc) el.setAttribute('src', src);
         else if (/^[\w-]{22}$/.test(pic)) el.setAttribute('data-pic', pic);
         else continue; // a picture on a server: it would be asked for on every new tab
       } else if (tag === 'UL' && node.hasAttribute('data-checklist')) el.setAttribute('data-checklist', '');

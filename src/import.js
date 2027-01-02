@@ -1,6 +1,7 @@
 // Import/export helpers; the only chrome.* call is for message text, so they can be tested in Node.
 import { uid, normalizeUrl, shortTitle } from './store.js';
 import { addMissing, dialsOf, ownGroups } from './merge.js';
+import { getBlob as repoGetBlob, getBlobDataUrl as repoGetBlobDataUrl } from './repo.js';
 import { t } from './i18n.js';
 import { sanitizeStacks } from './stacks.js';
 
@@ -29,8 +30,37 @@ export function parseImport(text) {
 function parseTabdial(data) {
   if (data?.app !== 'tabdial' || !Array.isArray(data.groups)) return null;
   const item = (d) => (Array.isArray(d.dials) ? { name: String(d.name || t('folder')), dials: d.dials.map(item) }
-    : { url: d.url, title: d.title || '', image: d.image || '', ...(d.icon && { icon: d.icon }) });
+    : {
+      url: d.url,
+      title: d.title || '',
+      image: d.image || '',
+      ...(d.icon && { icon: d.icon }),
+      ...(d.thumbSource && { thumbSource: d.thumbSource }),
+      ...(d.fit && { fit: d.fit }),
+      ...(d.shape && { shape: d.shape }),
+      ...(d.color && { color: d.color }),
+      ...(d.bg && { bg: d.bg }),
+    });
   return data.groups.map((g) => ({ name: String(g.name || t('importedGroup')), dials: (g.dials || []).map(item) }));
+}
+
+// Full bundle parser preserving settings (including customCss, dialStyle, etc.), notes, todos, stacks, and thumbSource/fit.
+export function importText(text) {
+  const raw = String(text).trim();
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch {}
+  const groups = parseImport(raw);
+  if (parsed?.app === 'tabdial' && Array.isArray(parsed.groups)) {
+    return {
+      groups,
+      settings: parsed.settings && typeof parsed.settings === 'object' ? structuredClone(parsed.settings) : {},
+      notes: Array.isArray(parsed.notes) ? structuredClone(parsed.notes) : [],
+      todos: Array.isArray(parsed.todos) ? structuredClone(parsed.todos) : [],
+      stacks: sanitizeStacks(parsed.stacks || []),
+      jumpHistory: parsed.jumpHistory === true,
+    };
+  }
+  return { groups, settings: {}, notes: [], todos: [], stacks: [], jumpHistory: false };
 }
 
 // Only images that work on another computer: inline data or web URLs.
@@ -285,18 +315,96 @@ function parseOneTab(text) {
   return groups.map((dials, i) => ({ name: groups.length > 1 ? `OneTab ${i + 1}` : 'OneTab', dials }));
 }
 
+const dialMetaOf = (d) => {
+  const thumbSource = d.thumbSource || d.thumb?.source || '';
+  const fit = d.fit || d.thumb?.fit || '';
+  return {
+    ...(thumbSource && { thumbSource }),
+    ...(fit && { fit }),
+    ...(d.shape && { shape: d.shape }),
+    ...(d.color && { color: d.color }),
+    ...(d.bg && { bg: d.bg }),
+  };
+};
+
+const isFolderNode = (d) => Array.isArray(d?.dials) || Array.isArray(d?.children) || d?.kind === 'folder';
+const folderKids = (d) => d?.dials || d?.children || [];
+
 // The user's own groups: team groups are the team's (also for the Drive backup, which is this file).
 // `jumpHistory`: whether Jump looked in the browsing history on the computer that made the file (permissionNote).
 export function exportState(state, jumpHistory = false, stacks = []) {
-  const item = ({ name, dials, url, title, image, icon }) => (dials ? { name, dials: dials.map(item) } : { url, title, image, icon });
+  const item = (d) => (isFolderNode(d) ? { name: d.name, dials: folderKids(d).map(item) } : { url: d.url, title: d.title, image: d.image, icon: d.icon, ...dialMetaOf(d) });
   const cleanStacks = sanitizeStacks(stacks);
   return JSON.stringify({
     app: 'tabdial',
     exportedAt: new Date().toISOString(),
     groups: ownGroups(state.groups).map(item),
-    settings: state.settings,
-    notes: state.notes,
-    todos: state.todos,
+    settings: state.settings ? structuredClone(state.settings) : {},
+    notes: state.notes ? structuredClone(state.notes) : [],
+    todos: state.todos ? structuredClone(state.todos) : [],
+    jumpHistory,
+    ...(cleanStacks.length && { stacks: cleanStacks }),
+  }, null, 2);
+}
+
+// Async full export resolving Blob CIDs (thumb/siteIcon/background/note bodies & inline images) back to portable inline data URLs.
+export async function exportFullState(state, jumpHistory = false, stacks = state?.stacks || [], { getBlobDataUrl = repoGetBlobDataUrl, getBlob = repoGetBlob } = {}) {
+  const resolveUrl = async (inline, cid) => (inline || (cid ? await getBlobDataUrl(cid).catch(() => '') : ''));
+  const noteImgRe = /<img\b([^>]*?)\bdata-cid\s*=\s*(["'])([A-Za-z0-9_-]{32})\2([^>]*)>/gi;
+  const resolveNoteHtml = async (note) => {
+    let html = typeof note?.html === 'string' && note.html ? note.html : '';
+    if (!html && note?.bodyCid) {
+      const blob = await getBlob(note.bodyCid).catch(() => null);
+      if (blob && typeof blob.text === 'function') html = await blob.text().catch(() => '');
+    }
+    if (!html || !html.includes('data-cid')) return html;
+    const matches = [...html.matchAll(noteImgRe)];
+    if (!matches.length) return html;
+    const urls = new Map();
+    for (const m of matches) {
+      const cid = m[3];
+      if (!urls.has(cid)) urls.set(cid, await getBlobDataUrl(cid).catch(() => ''));
+    }
+    return html.replace(noteImgRe, (full, pre, _q, cid, post) => {
+      const dataUrl = urls.get(cid);
+      if (!dataUrl) return full;
+      const attrs = `${pre} ${post}`.replace(/\s*\bsrc\s*=\s*(["'])[^"']*\1/gi, '').trim();
+      return `<img src="${dataUrl}"${attrs ? ` ${attrs}` : ''}>`;
+    });
+  };
+  const item = async (d) => {
+    if (isFolderNode(d)) return { name: d.name, dials: await Promise.all(folderKids(d).map(item)) };
+    const image = await resolveUrl(d.image || d.thumb?.url || '', d.thumb?.cid);
+    const icon = await resolveUrl(d.icon || d.siteIcon?.url || '', d.siteIcon?.cid);
+    return {
+      url: d.url,
+      title: d.title,
+      image,
+      ...(icon && { icon }),
+      ...dialMetaOf(d),
+    };
+  };
+  const settings = state?.settings ? structuredClone(state.settings) : {};
+  if (settings.background && typeof settings.background === 'object' && settings.background.cid) {
+    const resolvedBg = await getBlobDataUrl(settings.background.cid).catch(() => '');
+    if (resolvedBg) settings.background = resolvedBg;
+  }
+  const notes = Array.isArray(state?.notes)
+    ? await Promise.all(state.notes.map(async (n) => {
+      const copy = structuredClone(n);
+      const html = await resolveNoteHtml(n);
+      if (html) copy.html = html;
+      return copy;
+    }))
+    : [];
+  const cleanStacks = sanitizeStacks(stacks);
+  return JSON.stringify({
+    app: 'tabdial',
+    exportedAt: new Date().toISOString(),
+    groups: await Promise.all(ownGroups(state?.groups || []).map(item)),
+    settings,
+    notes,
+    todos: state?.todos ? structuredClone(state.todos) : [],
     jumpHistory,
     ...(cleanStacks.length && { stacks: cleanStacks }),
   }, null, 2);
@@ -331,25 +439,42 @@ export async function shrinkImportedImages(groups, shrink, maxLen) {
 // Team groups are never merged into. Returns how many dials were added, how many got their
 // thumbnail back, and the ids of the groups that received new dials, in import order.
 export function mergeImport(state, groups) {
+  const frozen = Object.isFrozen(state) || Object.isFrozen(state?.groups);
+  const targetState = frozen ? { ...state, groups: structuredClone(state.groups || []) } : state;
   let added = 0;
   let thumbnails = 0;
   const groupIds = [];
   // An icon is kept only as a picture: shown from a link, it would ask that server on every new tab.
-  const dial = (d) => ({ id: uid(), url: normalizeUrl(d.url), title: d.title || '', image: d.image || '',
-    ...(typeof d.icon === 'string' && d.icon.startsWith('data:image/') && { icon: d.icon }) });
+  const dial = (d) => ({
+    id: uid(),
+    url: normalizeUrl(d.url),
+    title: d.title || '',
+    image: d.image || '',
+    ...(typeof d.icon === 'string' && d.icon.startsWith('data:image/') && { icon: d.icon }),
+    ...dialMetaOf(d),
+  });
   const item = (d) => (d.dials ? { id: uid(), name: d.name, dials: d.dials.map(item) } : dial(d));
   for (const g of groups) {
-    let target = ownGroups(state.groups).find((x) => x.name.toLowerCase() === g.name.toLowerCase());
-    if (!target) state.groups.push(target = { id: uid(), name: g.name, dials: [] });
+    let target = ownGroups(targetState.groups).find((x) => x.name.toLowerCase() === g.name.toLowerCase());
+    if (!target) targetState.groups.push(target = { id: uid(), name: g.name, dials: [] });
     const items = g.dials.map(item);
     for (const d of dialsOf({ dials: items })) {
       const have = dialsOf(target).find((x) => x.url === d.url);
-      if (have && !have.image && d.image) { have.image = d.image; delete have.pic; thumbnails++; }
-      if (have && !have.icon && d.icon) { have.icon = d.icon; delete have.ico; }
+      if (!have) continue;
+      const haveCustom = have.thumbSource === 'custom' || have.thumb?.source === 'custom';
+      const fillImage = (!have.image && d.image) || (d.thumbSource === 'custom' && !haveCustom && d.image);
+      if (fillImage) {
+        have.image = d.image;
+        delete have.pic;
+        if (d.thumbSource) have.thumbSource = d.thumbSource;
+        if (d.fit) have.fit = d.fit;
+        thumbnails++;
+      }
+      if (!have.icon && d.icon) { have.icon = d.icon; delete have.ico; }
     }
     const before = added;
     added += addMissing(target, items);
     if (added > before && !groupIds.includes(target.id)) groupIds.push(target.id);
   }
-  return { added, thumbnails, groupIds };
+  return frozen ? { added, thumbnails, groupIds, nextState: targetState } : { added, thumbnails, groupIds };
 }

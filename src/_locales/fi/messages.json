@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Kellon asetukset"
   },
+  "showDate": {
+    "message": "Näytä päivämäärä"
+  },
+  "dateSettings": {
+    "message": "Päivämäärän asetukset"
+  },
+  "lookGroupTop": {
+    "message": "Sivun yläosa"
+  },
+  "lookGroupDials": {
+    "message": "Sivustot"
+  },
+  "lookGroupBar": {
+    "message": "Työkalupalkki ja navigointi"
+  },
   "clockFormat": {
     "message": "Kellonaikamuoto"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Synkronointi"
-  },
-  "syncLabel": {
-    "message": "Samat sivustot muillakin tietokoneillani"
   },
   "syncHint": {
     "message": "Käyttää selaimen omaa synkronointia, joten se toimii siellä, missä olet kirjautunut samaan selaimeen synkronointi päällä. Osoitteet, otsikot, ryhmät ja sivun ulkoasu synkronoidaan; pikkukuvat ja lataamasi tausta jäävät kullekin tietokoneelle."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV ei ole yhdistetty."
-  },
-  "noWebDavBackup": {
-    "message": "Tässä WebDAV-osoitteessa ei ole vielä Tabdial-varmuuskopiota."
   },
   "webdavAnswered": {
     "message": "WebDAV-palvelin vastasi $1. Yritä myöhemmin uudelleen."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Poista määräpäivä"
   },
-  "todosTooLong": {
-    "message": "Tehtäväsi ovat liian pitkiä selaimen synkronointiin. Synkronointikoodi vie ne kaikki."
-  },
   "importedTodos": {
     "message": "Myös tehtäväsi tulivat mukana: $1 (tehtäväpainike oikeassa yläkulmassa)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Tallennettu"
   },
-  "notesTooLong": {
-    "message": "Muistiinpanosi ovat liian pitkiä selaimen synkronointiin. Synkronointikoodi vie ne kaikki."
-  },
   "importedNotes": {
     "message": "Myös muistiinpanosi tulivat mukana: $1 (oikeassa yläkulmassa)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Selaimen synkronointi: $1 käytetty, enintään $2 (muistiinpanojen kuvat eivät kulje sen kautta)."
-  },
-  "syncUsageCode": {
-    "message": "Synkronointikoodin tila: luettelo $1 käytetty, muistiinpanot ja kuvat $2 / $3."
   },
   "select": {
     "message": "Valitse"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Nimetön välilehtiryhmä"
+  },
+  "syncChannelLabel": {
+    "message": "Synkronointitapa"
+  },
+  "syncChannelOff": {
+    "message": "Pois (vain tämä selain)"
+  },
+  "syncChannelBrowser": {
+    "message": "Selaimen synkronointi"
+  },
+  "syncChannelCode": {
+    "message": "Synkronointikoodi (selainten välillä)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Selaimen synkronointitila on täynnä (100 kt raja). Paikalliset tietosi ovat turvassa. Vaihda synkronointikoodiin tai WebDAViin."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Synkronointikoodi poistettiin toisen selaimen synkronoinnista. Tämä selain jatkaa sen käyttöä, kunnes pysäytät sen täällä."
+  },
+  "syncSwitchToCode": {
+    "message": "Käytä koodia"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Käytä WebDAVia"
+  },
+  "webdavTestConnection": {
+    "message": "Testaa yhteys"
+  },
+  "webdavTestOk": {
+    "message": "Yhteys onnistui."
+  },
+  "webdavSingleFileNote": {
+    "message": "Kansion URL (/ lopussa) tukee v2-lisäsynkronointia ja päivättyjä varmuuskopioita. Yksittäinen tiedosto ylikirjoitetaan ja varoittaa heikosta ETagista."
+  },
+  "noteConflictBadge": {
+    "message": "Ristiriitakopio"
   }
 }

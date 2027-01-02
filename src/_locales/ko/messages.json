@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "시계 설정"
   },
+  "showDate": {
+    "message": "날짜 표시"
+  },
+  "dateSettings": {
+    "message": "날짜 설정"
+  },
+  "lookGroupTop": {
+    "message": "페이지 상단"
+  },
+  "lookGroupDials": {
+    "message": "사이트"
+  },
+  "lookGroupBar": {
+    "message": "도구 모음 및 탐색"
+  },
   "clockFormat": {
     "message": "시계 형식"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "동기화"
-  },
-  "syncLabel": {
-    "message": "다른 컴퓨터에서도 같은 사이트 유지"
   },
   "syncHint": {
     "message": "브라우저 자체 동기화를 사용하므로, 같은 브라우저에 로그인하고 동기화를 켠 곳에서 작동합니다. 주소, 제목, 그룹, 페이지 모양이 동기화되며, 썸네일과 업로드한 배경은 각 컴퓨터에 남습니다."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV가 연결되어 있지 않습니다."
-  },
-  "noWebDavBackup": {
-    "message": "이 WebDAV 주소에는 아직 Tabdial 백업이 없습니다."
   },
   "webdavAnswered": {
     "message": "WebDAV 서버가 $1 응답을 보냈습니다. 나중에 다시 시도하세요."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "마감일 삭제"
   },
-  "todosTooLong": {
-    "message": "할 일이 너무 길어 브라우저 동기화에 담을 수 없습니다. 동기화 코드를 쓰면 모두 담깁니다."
-  },
   "importedTodos": {
     "message": "할 일도 함께 가져왔습니다: $1(오른쪽 위의 할 일 버튼)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "저장됨"
   },
-  "notesTooLong": {
-    "message": "메모가 너무 길어 브라우저 동기화에 담을 수 없습니다. 동기화 코드를 쓰면 모두 담깁니다."
-  },
   "importedNotes": {
     "message": "메모도 함께 가져왔습니다: $1(오른쪽 위)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "브라우저 동기화: $2 중 $1 사용(메모 속 그림은 포함되지 않음)."
-  },
-  "syncUsageCode": {
-    "message": "동기화 코드 공간: 목록 $1 사용, 메모와 그림 $3 중 $2."
   },
   "select": {
     "message": "선택"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "제목 없는 탭 그룹"
+  },
+  "syncChannelLabel": {
+    "message": "동기화 방식"
+  },
+  "syncChannelOff": {
+    "message": "끄기(이 브라우저에만 저장)"
+  },
+  "syncChannelBrowser": {
+    "message": "브라우저 동기화"
+  },
+  "syncChannelCode": {
+    "message": "동기화 코드(브라우저 간)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "브라우저 동기화 용량(100 KB)이 가득 찼습니다. 이 컴퓨터의 데이터는 안전합니다. 계속 동기화하려면 동기화 코드 또는 WebDAV로 전환하세요."
+  },
+  "syncCodeRemovedHint": {
+    "message": "다른 브라우저에서 브라우저 동기화의 동기화 코드가 제거되었습니다. 여기서 중지하기 전까지 이 브라우저는 계속 사용합니다."
+  },
+  "syncSwitchToCode": {
+    "message": "동기화 코드 사용"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV 사용"
+  },
+  "webdavTestConnection": {
+    "message": "연결 테스트"
+  },
+  "webdavTestOk": {
+    "message": "연결되었습니다."
+  },
+  "webdavSingleFileNote": {
+    "message": "디렉터리 URL(/로 끝남)은 v2 증분 동기화와 날짜별 백업을 지원합니다. 단일 파일 URL은 덮어쓰기 모드로 동작하며 약한 ETag를 감지하면 경고합니다."
+  },
+  "noteConflictBadge": {
+    "message": "충돌 사본"
   }
 }

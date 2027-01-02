@@ -1,7 +1,8 @@
 // Tabdial 1.0's living workspace: tab stacks, lossless capture/undo, in-place AI briefs and the bottom dock.
 // Everything model- or page-shaped is built with createElement/textContent here; never innerHTML.
 import { t, uiLanguage, plural } from './i18n.js';
-import { ensureDailyBackup, uid } from './store.js';
+import { uid } from './store.js';
+import { ensureDailyBackup, patchSettings, PULSE_KEY } from './repo.js';
 import { hostOf, urlKey, dialsOf } from './merge.js';
 import { iconSourceFor } from './dialicon.js';
 import { hostHue } from './siteicons.js';
@@ -320,8 +321,7 @@ function pruneRemovedStacks(list) {
 function setView(next) {
   manualWorkspaceEmpty = next === 'workspace';
   if (state().settings.homeView !== next) {
-    state().settings.homeView = next;
-    hooks.saveAndRender();
+    patchSettings({ homeView: next }).then(() => hooks.renderOnly(), () => hooks.renderOnly());
   } else {
     hooks.renderOnly();
   }
@@ -847,8 +847,8 @@ async function organizeOpenTabs({ reclaim = false, allWindows = false, windowId 
     if (made.length) {
       await mutateStacks((stored) => mergeIncomingClusters(stored, made), { redraw: false });
       manualWorkspaceEmpty = false;
-      state().settings.homeView = 'workspace';
-      await hooks.saveAndRender(hooks.renderOnly); // the grouping may have taken a while
+      await patchSettings({ homeView: 'workspace' });
+      hooks.renderOnly();
       organized = true;
     }
   }
@@ -3618,7 +3618,8 @@ function renderDock() {
   const dock = $('#workspace-dock');
   if (!dock) return;
   const personal = state().groups.find((group) => group.id === state().activeGroup && !group.team) || state().groups.find((group) => !group.team);
-  const entries = personal ? dialsOf(personal).slice(0, 10) : [];
+  const flatItems = (items) => (items || []).flatMap((it) => (Array.isArray(it?.dials) || Array.isArray(it?.children) ? flatItems(it.dials || it.children) : [it]));
+  const entries = personal ? (personal.dials ? dialsOf(personal) : flatItems(personal.children)).slice(0, 10) : [];
   const openMatch = matches();
   const children = entries.map((entry) => dockButton(entry, openMatch));
   if (children.length) children.push(el('span', 'dock-sep'));
@@ -3870,7 +3871,7 @@ function handleStorageChanges(changes, area) {
     packAvailableCached = changes.entitlement.newValue?.packAvailable === true;
     restoreLimitedBriefRuns(changes.entitlement.newValue);
   }
-  const change = changes[STACKS_KEY];
+  const change = changes[PULSE_KEY] || changes[STACKS_KEY];
   if (!change || ownStacksRev(change.newValue?.rev)) return;
   reloadStacksAndRender().catch(() => {});
 }

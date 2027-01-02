@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Saat ayarları"
   },
+  "showDate": {
+    "message": "Tarihi göster"
+  },
+  "dateSettings": {
+    "message": "Tarih ayarları"
+  },
+  "lookGroupTop": {
+    "message": "Sayfa üstü"
+  },
+  "lookGroupDials": {
+    "message": "Siteler"
+  },
+  "lookGroupBar": {
+    "message": "Araç çubuğu ve gezinme"
+  },
   "clockFormat": {
     "message": "Saat biçimi"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Eşitleme"
-  },
-  "syncLabel": {
-    "message": "Diğer bilgisayarlarımda da aynı siteler olsun"
   },
   "syncHint": {
     "message": "Tarayıcınızın kendi eşitlemesini kullanır; yani aynı tarayıcıda eşitleme açıkken oturum açtığınız her yerde çalışır. Adresler, başlıklar, gruplar ve sayfanın görünümü eşitlenir; küçük resimler ve yüklediğiniz arka plan her bilgisayarda kalır."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV bağlı değil."
-  },
-  "noWebDavBackup": {
-    "message": "Bu WebDAV adresinde henüz Tabdial yedeği yok."
   },
   "webdavAnswered": {
     "message": "WebDAV sunucusu $1 yanıtını verdi. Lütfen daha sonra tekrar deneyin."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Son tarihi kaldır"
   },
-  "todosTooLong": {
-    "message": "Yapılacaklarınız tarayıcı eşitlemesi için fazla uzun. Eşitleme kodu hepsini alır."
-  },
   "importedTodos": {
     "message": "Yapılacaklarınız da geldi: $1 (sağ üstteki yapılacaklar düğmesi)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Kaydedildi"
   },
-  "notesTooLong": {
-    "message": "Notlarınız tarayıcı eşitlemesi için fazla uzun. Eşitleme kodu hepsini alır."
-  },
   "importedNotes": {
     "message": "Notlarınız da geldi: $1 (sağ üstte)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Tarayıcı eşitlemesi: $2 alanın $1 kadarı kullanılıyor (notlardaki resimler onunla gitmez)."
-  },
-  "syncUsageCode": {
-    "message": "Eşitleme kodu alanı: liste $1 kullanılıyor, notlar ve resimler $3 alanın $2 kadarı."
   },
   "select": {
     "message": "Seç"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Başlıksız sekme grubu"
+  },
+  "syncChannelLabel": {
+    "message": "Eşitleme yöntemi"
+  },
+  "syncChannelOff": {
+    "message": "Kapalı (yalnızca bu tarayıcı)"
+  },
+  "syncChannelBrowser": {
+    "message": "Tarayıcı eşitlemesi"
+  },
+  "syncChannelCode": {
+    "message": "Eşitleme kodu (tarayıcılar arası)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Tarayıcı eşitlemesi doldu (100 KB sınırı). Yerel verileriniz güvende. Eşitlemeye devam etmek için eşitleme koduna veya WebDAV’a geçin."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Eşitleme kodunuz başka bir tarayıcının eşitlemesinden kaldırıldı. Burada durdurana kadar bu tarayıcı kullanmaya devam eder."
+  },
+  "syncSwitchToCode": {
+    "message": "Eşitleme kodu kullan"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV kullan"
+  },
+  "webdavTestConnection": {
+    "message": "Bağlantıyı test et"
+  },
+  "webdavTestOk": {
+    "message": "Bağlantı başarılı."
+  },
+  "webdavSingleFileNote": {
+    "message": "Klasör URL’si (/ ile biten) artımlı v2 eşitlemesini ve tarihli yedekleri destekler. Tek dosya URL’si üzerine yazma modunu kullanır ve zayıf ETag durumunda uyarır."
+  },
+  "noteConflictBadge": {
+    "message": "Çakışma kopyası"
   }
 }

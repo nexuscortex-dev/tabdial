@@ -44,7 +44,7 @@ body {
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-svg[hidden] { display: none; } /* the icon sprite; [hidden] alone doesn't hide SVG elements */
+[hidden] { display: none !important; } /* [hidden] must win over display: flex/grid and SVG defaults */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- page ---------- */
@@ -202,12 +202,12 @@ body.zen #header-more-menu { display: none !important; }
 }
 
 main { padding-top: calc(clamp(8px, 4vh, 40px) + var(--lift, 0px)); padding-bottom: 64px; } /* --lift: a short page sits a little lower (newtab.js balance) */
-.hero { position: relative; margin-bottom: clamp(28px, 6vh, 56px); text-align: center; color: var(--ink); }
+.hero { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: clamp(28px, 6vh, 56px); text-align: center; color: var(--ink); }
 .hero[hidden] { display: none; }
 .clock { margin: 0; font-size: calc(clamp(56px, 8vw, 104px) * var(--fit, 1)); font-weight: 300; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } /* --fit: bigger on a bigger screen (layout.js screenFit) */
-.date { margin: 10px 0 0; font-size: 15px; font-weight: 500; letter-spacing: .01em; opacity: .85; }
+.date { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.45; letter-spacing: .01em; opacity: .85; }
 /* The weather under the date (weather.js): a link to the place's forecast on yr.no, MET Norway's own site. */
-.weather { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; opacity: .85; }
+.weather { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.45; opacity: .85; }
 .weather[hidden] { display: none; }
 .weather:hover { opacity: 1; }
 .weather img { width: 28px; height: 28px; }
@@ -227,11 +227,14 @@ body[data-tone="dark"] .weather img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 
 body[data-tone="light"] .hero { color: #111827; }
 body[data-tone="dark"] .hero { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .35), 0 2px 12px rgb(0 0 0 / .3), 0 4px 40px rgb(0 0 0 / .45); }
 body[data-tone="dark"] .date { opacity: 1; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 10px rgb(0 0 0 / .45); } /* small text: a tighter shadow than the clock's */
+body[data-tone="dark"] .hero .search { color: var(--ink); text-shadow: none; }
 .search {
-  width: min(100%, var(--search-w, 560px)); margin: 24px auto 0; display: flex; align-items: center; padding: 4px;
+  width: min(100%, var(--search-w, 560px)); margin: 0 auto; display: flex; align-items: center; padding: 4px;
   background: light-dark(rgb(255 255 255 / .86), rgb(22 26 34 / .8)); backdrop-filter: blur(12px); border-radius: 999px;
   box-shadow: var(--shadow);
 }
+.hero :is(.clock, .date, .weather):not([hidden]) ~ .search { margin-top: 16px; }
+.hero .clock[hidden] ~ .date { font-size: clamp(22px, 1.8vw + 12px, 26px); font-weight: 400; line-height: 1.3; letter-spacing: .04em; opacity: 1; }
 .search:focus-within { background: var(--surface); box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .search input {
   flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); text-shadow: none;
@@ -278,7 +281,7 @@ body.cards-translucent:not([data-dial-style="icon"]) .tile { backdrop-filter: bl
   background: var(--surface-2); container-type: inline-size;
 }
 .thumb img.cover { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s var(--ease); }
-.thumb img.cover[src^="data:image/svg+xml"] { object-position: center; }
+.thumb img.cover:is([src^="data:image/svg+xml"], .is-svg) { object-position: center; }
 /* In a dark theme a page screenshot is dimmed by a color wash, not a filter: light-dark() follows both the browser's
    theme and the one chosen in Settings, which filter can't. Pointing at the card lifts the wash again. */
 .thumb:has(> img.cover)::after {
@@ -635,10 +638,9 @@ body:has(#grid .empty-first) main { padding-top: calc(clamp(4px, 2vh, 18px) + va
 /* the card's width is its own, whatever the dials' size and columns are set to */
 body:has(#grid .empty-first) main.wrap { max-width: 924px; }
 body:has(#grid .empty-first) #grid { width: 100%; max-width: none; grid-template-columns: minmax(0, 1fr); }
-body:has(#grid .empty-first) .hero { margin-bottom: 14px; }
+body:has(#grid .empty-first) .hero { gap: 6px; margin-bottom: 14px; }
 body:has(#grid .empty-first) .hero .clock { font-size: clamp(48px, 6vw, 68px); }
-body:has(#grid .empty-first) .hero .date { margin-top: 6px; }
-body:has(#grid .empty-first) .hero .search { margin-top: 14px; }
+body:has(#grid .empty-first) .hero :is(.clock, .date, .weather):not([hidden]) ~ .search { margin-top: 8px; }
 .empty.empty-first {
   width: min(100%, 860px); padding: 20px 24px 18px;
   display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px 28px;
@@ -744,6 +746,7 @@ body:has(#grid .empty-first) .hero .search { margin-top: 14px; }
 }
 .inline-settings .i { width: 15px; height: 15px; }
 .inline-settings.near { opacity: .92; pointer-events: auto; }
+.inline-settings.near::before { content: ""; position: absolute; inset: -10px; } /* invisible hit bridge over the 8px gap beside hero items */
 .inline-settings:hover, .inline-settings:focus-visible { opacity: 1; }
 body[data-tone="dark"] .inline-settings { color: #fff; text-shadow: none; background: rgb(0 0 0 / .48); }
 body[data-tone="light"] .inline-settings { color: #111827; background: rgb(255 255 255 / .72); }
@@ -754,7 +757,12 @@ body.zen .inline-settings { display: none; }
   0%, 55% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
+@keyframes settings-flash-inset {
+  0%, 55% { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  100% { box-shadow: inset 0 0 0 2px transparent; background: transparent; }
+}
 .settings-flash { animation: settings-flash 1.5s ease-out; border-radius: 10px; }
+.look-card .settings-flash { animation-name: settings-flash-inset; }
 #pick-dialog .pick-sites { margin: 0; padding: 0; border: 0; background: transparent; }
 #pick-dialog .pick-sites-list { max-height: min(50vh, 390px); }
 
@@ -784,7 +792,7 @@ dialog[open]::backdrop {
 @media (prefers-reduced-motion: reduce) {
   dialog, dialog[open] { transform: none; transition-duration: .01s; }
   .tile, .edit, .thumb img.cover, .site > :is(img, .mask), .icon-btn, .preset, .look-fine summary::after,
-  .section .check input, .section .check input::before,
+  .section .check input, .section .check input::before, .look-item > .check,
   body[data-dial-style="icon"] .grid .tile > .thumb, body[data-dial-style="icon"] .grid .tile.folder > .four,
   body[data-dial-style="icon"] .grid .add-tile .add-plus { transition: none; }
   body[data-dial-style="icon"] .grid .tile:hover > .thumb, body[data-dial-style="icon"] .grid .tile.folder:hover > .four,
@@ -1030,9 +1038,17 @@ body[data-dial-style="icon"][data-tone="light"][data-bg-kind="photo"] #grid .add
 @keyframes bg-working { from { translate: 0; } to { translate: var(--run); } }
 :root[dir=rtl] .bg-progress.working::after, :root[dir=rtl] .swatch.working::after { animation-name: bg-working-rtl; }
 @keyframes bg-working-rtl { from { translate: 0; } to { translate: calc(-1 * var(--run)); } }
-#clock-format-field, #title-place-field { margin-inline-start: 28px; }
-#clock-format-field[hidden], #title-place-field[hidden] { display: none; }
-.weather-set { display: grid; gap: 8px; margin-inline-start: 28px; }
+.look-group { display: grid; gap: 6px; margin-top: 4px; }
+.look-group > h3 { margin: 0; padding-inline-start: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.look-card { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.look-item + .look-item { border-top: 1px solid var(--rule); }
+.look-item > .check { min-height: 42px; padding: 9px 14px; transition: background-color var(--dur-fast); }
+@media (hover: hover) { .look-item > .check:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); } }
+.look-item > .check:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+.look-item > .check input:focus-visible { outline: none; }
+.look-sub { margin: 0; padding: 2px 14px 12px; }
+.look-card :is(input[type=text], input[type=search], select) { background-color: var(--surface); }
+.weather-set { display: grid; gap: 8px; }
 .weather-ask { display: grid; gap: 8px; justify-items: start; }
 .weather-ask[hidden] { display: none; }
 .weather-set .row { flex-wrap: nowrap; align-items: stretch; gap: 8px; }
@@ -1169,6 +1185,12 @@ details textarea { resize: vertical; font: 12px/1.4 ui-monospace, monospace; mar
 .codes { display: grid; gap: 10px; }
 .codes[hidden] { display: none; }
 .codes input[type=text] { flex: 1; min-width: 16em; width: auto; font-family: ui-monospace, monospace; }
+.sync-channels { display: grid; gap: 6px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.sync-channels legend { padding: 0 4px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.sync-alert { display: grid; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--danger, #dc2626) 40%, var(--line)); background: color-mix(in srgb, var(--danger, #dc2626) 8%, transparent); font-size: 13px; }
+.sync-alert[hidden] { display: none; }
+.sync-alert p { margin: 0; color: var(--ink); line-height: 1.45; }
+.note-conflict-badge { display: inline-block; margin-inline-start: 6px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--danger, #dc2626); background: color-mix(in srgb, var(--danger, #dc2626) 12%, transparent); }
 
 .teams { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .teams:empty { display: none; }

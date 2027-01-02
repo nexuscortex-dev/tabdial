@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "घड़ी की सेटिंग"
   },
+  "showDate": {
+    "message": "तारीख दिखाएं"
+  },
+  "dateSettings": {
+    "message": "तारीख की सेटिंग"
+  },
+  "lookGroupTop": {
+    "message": "पृष्ठ का शीर्ष"
+  },
+  "lookGroupDials": {
+    "message": "साइटें"
+  },
+  "lookGroupBar": {
+    "message": "टूलबार और नेविगेशन"
+  },
   "clockFormat": {
     "message": "घड़ी का प्रारूप"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "सिंक"
-  },
-  "syncLabel": {
-    "message": "मेरे दूसरे कंप्यूटरों पर भी यही साइटें रखें"
   },
   "syncHint": {
     "message": "आपके ब्राउज़र का अपना सिंक इस्तेमाल होता है, इसलिए यह वहां काम करता है जहां आपने उसी ब्राउज़र में सिंक चालू करके साइन इन किया है। पते, शीर्षक, ग्रुप और पेज का रूप-रंग सिंक होते हैं; थंबनेल और आपका अपलोड किया बैकग्राउंड हर कंप्यूटर पर अलग रहता है।"
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV जुड़ा नहीं है।"
-  },
-  "noWebDavBackup": {
-    "message": "इस WebDAV पते पर अभी कोई Tabdial बैकअप नहीं है।"
   },
   "webdavAnswered": {
     "message": "WebDAV सर्वर ने $1 जवाब दिया। कृपया बाद में प्रयास करें।"
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "आख़िरी तारीख हटाएं"
   },
-  "todosTooLong": {
-    "message": "आपके काम ब्राउज़र सिंक के लिए बहुत लंबे हैं। सिंक कोड इन सभी को ले जाता है।"
-  },
   "importedTodos": {
     "message": "आपके काम भी साथ आ गए: $1 (ऊपर दाईं ओर काम वाला बटन)।"
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "सेव हो गया"
   },
-  "notesTooLong": {
-    "message": "आपके नोट ब्राउज़र सिंक के लिए बहुत लंबे हैं। सिंक कोड इन सभी को ले जाता है।"
-  },
   "importedNotes": {
     "message": "आपके नोट भी साथ आ गए: $1 (ऊपर दाईं ओर)।"
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "ब्राउज़र सिंक: $2 में से $1 इस्तेमाल (नोट की तस्वीरें इससे नहीं जातीं)।"
-  },
-  "syncUsageCode": {
-    "message": "सिंक कोड की जगह: सूची $1 इस्तेमाल, नोट और तस्वीरें $3 में से $2।"
   },
   "select": {
     "message": "चुनें"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "बिना शीर्षक टैब समूह"
+  },
+  "syncChannelLabel": {
+    "message": "सिंक तरीका"
+  },
+  "syncChannelOff": {
+    "message": "बंद (केवल यह ब्राउज़र)"
+  },
+  "syncChannelBrowser": {
+    "message": "ब्राउज़र सिंक"
+  },
+  "syncChannelCode": {
+    "message": "सिंक कोड (ब्राउज़र के बीच)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "ब्राउज़र सिंक भर गया है (100 KB सीमा)। आपका स्थानीय डेटा सुरक्षित है। जारी रखने के लिए सिंक कोड या WebDAV चुनें।"
+  },
+  "syncCodeRemovedHint": {
+    "message": "आपका सिंक कोड किसी अन्य ब्राउज़र के सिंक से हटा दिया गया था। जब तक आप यहाँ बंद नहीं करते, यह ब्राउज़र इसका उपयोग जारी रखेगा।"
+  },
+  "syncSwitchToCode": {
+    "message": "सिंक कोड उपयोग करें"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV उपयोग करें"
+  },
+  "webdavTestConnection": {
+    "message": "कनेक्शन जाँचें"
+  },
+  "webdavTestOk": {
+    "message": "कनेक्शन सफल रहा।"
+  },
+  "webdavSingleFileNote": {
+    "message": "फ़ोल्डर URL (/ पर समाप्त) इंक्रीमेंटल v2 सिंक और दिनांकित बैकअप का समर्थन करता है। एकल फ़ाइल URL ओवरराइट मोड का उपयोग करता है और कमजोर ETag पर चेतावनी देता है।"
+  },
+  "noteConflictBadge": {
+    "message": "टकराव कॉपी"
   }
 }

@@ -579,6 +579,21 @@
   "clockSettings": {
     "message": "Setările ceasului"
   },
+  "showDate": {
+    "message": "Afișează data"
+  },
+  "dateSettings": {
+    "message": "Setările datei"
+  },
+  "lookGroupTop": {
+    "message": "Partea de sus a paginii"
+  },
+  "lookGroupDials": {
+    "message": "Site-uri"
+  },
+  "lookGroupBar": {
+    "message": "Bară de instrumente și navigare"
+  },
   "clockFormat": {
     "message": "Format ceas"
   },
@@ -674,9 +689,6 @@
   },
   "sync": {
     "message": "Sincronizare"
-  },
-  "syncLabel": {
-    "message": "Aceleași site-uri pe celelalte computere ale mele"
   },
   "syncHint": {
     "message": "Folosește sincronizarea browserului, deci funcționează oriunde ești conectat în același browser cu sincronizarea activată. Se sincronizează adresele, titlurile, grupurile și aspectul paginii; miniaturile și un fundal încărcat rămân pe fiecare computer."
@@ -1016,9 +1028,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV nu este conectat."
-  },
-  "noWebDavBackup": {
-    "message": "Nu există încă o copie Tabdial la această adresă WebDAV."
   },
   "webdavAnswered": {
     "message": "Serverul WebDAV a răspuns $1. Încearcă din nou mai târziu."
@@ -1575,9 +1584,6 @@
   "removeDue": {
     "message": "Elimină termenul"
   },
-  "todosTooLong": {
-    "message": "Sarcinile tale sunt prea lungi pentru sincronizarea browserului. Un cod de sincronizare le preia pe toate."
-  },
   "importedTodos": {
     "message": "Au venit și sarcinile tale: $1 (butonul de sarcini, dreapta sus)."
   },
@@ -1599,9 +1605,6 @@
   "noteSaved": {
     "message": "Salvat"
   },
-  "notesTooLong": {
-    "message": "Notițele tale sunt prea lungi pentru sincronizarea browserului. Un cod de sincronizare le preia pe toate."
-  },
   "importedNotes": {
     "message": "Au venit și notițele tale: $1 (dreapta sus)."
   },
@@ -1619,9 +1622,6 @@
   },
   "syncUsageBrowser": {
     "message": "Sincronizarea browserului: folosit $1 din $2 (imaginile din notițe nu trec prin ea)."
-  },
-  "syncUsageCode": {
-    "message": "Spațiul codului de sincronizare: listă $1 folosit, notițe și imagini $2 din $3."
   },
   "select": {
     "message": "Selectează"
@@ -3351,5 +3351,44 @@
   },
   "tabGroupUntitled": {
     "message": "Grup de file fără titlu"
+  },
+  "syncChannelLabel": {
+    "message": "Metodă de sincronizare"
+  },
+  "syncChannelOff": {
+    "message": "Oprită (doar acest browser)"
+  },
+  "syncChannelBrowser": {
+    "message": "Sincronizare browser"
+  },
+  "syncChannelCode": {
+    "message": "Cod de sincronizare (între browsere)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Sincronizarea browserului este plină (limita 100 KB). Datele locale sunt în siguranță. Comută la cod de sincronizare sau WebDAV."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Codul de sincronizare a fost eliminat din sincronizarea altui browser. Acest browser îl folosește în continuare până îl oprești aici."
+  },
+  "syncSwitchToCode": {
+    "message": "Folosește codul"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Folosește WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Testează conexiunea"
+  },
+  "webdavTestOk": {
+    "message": "Conexiune reușită."
+  },
+  "webdavSingleFileNote": {
+    "message": "Un URL de folder (terminat în /) acceptă sincronizare incrementală v2 și copii datate. Un singur fișier folosește suprascrierea și avertizează la ETag slab."
+  },
+  "noteConflictBadge": {
+    "message": "Copie de conflict"
   }
 }

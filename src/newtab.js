@@ -1,13 +1,21 @@
-import { load, reload, save, loadSaved, sendLook, hasUnsentLook, syncNow, syncSite, fetchTeamMedia, setOnFetched, uid, normalizeUrl, addDial, targetGroup, listBackups, restoreBackup, readMostVisited, addSites, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
-import { parseImport, exportState, mergeImport, shrinkImportedImages, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
-import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups, withTeamGroups } from './merge.js';
-import { syncCode, siteAllowed, parseCode, codeLink, startSync, useCode, stopSync, sendPictures, clearMediaRefs, clearSiteSeen, syncCodeChanged, lookOf, usage, MAX_DATA, SYNC_DATA } from './sync.js';
-import { newNote, edit, clean, mergeNotes, shown as readyNotes, orderedNotes, togglePin, noteToMarkdown } from './notes.js';
-import { newTodo, change, pending, finished, posBefore, posBeforeIn, synced as syncedTodos, readSynced as readTodos, mergeTodos, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, completeTodo } from './todos.js';
-import { readOnly, refreshTeams, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
+import { uid, normalizeUrl, targetGroup, listBackups, restoreBackup, readMostVisited, shortTitle, tidyTitle, BEFORE_RESTORE, COPIES, FULL_COPIES } from './store.js';
+import { initRepo, getState, getMeta, reloadFromDb, getBlob, getBlobDataUrl, onRepoChange, addGroup, renameGroup, deleteGroup as repoDeleteGroup, reorderGroups, addFolder, renameFolder, deleteNodes, addDial as repoAddDial, patchDial, batchPatchDialMedia, moveNodes, patchSettings, setSettingItem, removeSettingItem, upsertNote, deleteNote, upsertTodo, deleteTodo, setTeamDoc, deleteTeamDoc, applyBatch, setActiveGroup, undo as repoUndo, patchMeta, PULSE_KEY } from './repo.js';
+import { createBlobUrlPool } from './db/blob-pool.js';
+import { classifyLegacyThumb, resolveDialVisual } from './model/dial-visual.js';
+import { parseCode, codeLink } from './model/crypto.js';
+import { rankBetween, rebalanceRanks } from './model/crdt.js';
+import { getSyncChannel, setSyncChannel, stopSyncCodeChannel, syncNow, SYNC_DATA, siteAllowed } from './sync/mailbox.js';
+import { checkSyncCodeHint, joinSyncCode, startSyncCode, stopSyncCode } from './sync/site.js';
+import { MAX_TOTAL_BYTES } from './sync/browser.js';
+import { MAX_DATA } from './team-media.js';
+import { parseImport, exportFullState, shrinkImportedImages, historyOn, permissionNote, infinityNotes, infinityTodos } from './import.js';
+import { countDials, dialsOf, itemsIn, sameUrl, hostOf, ownGroups, urlKey } from './merge.js';
+import { newNote, edit, clean, shown as readyNotes, orderedNotes, togglePin, noteToMarkdown } from './notes.js';
+import { newTodo, pending, finished, posBefore, posBeforeIn, sectionOf, byDue, dayOf, SECTIONS, MAX_TEXT, REPEATS, nextDue } from './todos.js';
+import { readOnly, refreshTeams, publishTeams, fetchTeamPictures, sendTeamPictures, createTeam, peekTeam, joinTeam, leaveTeam, deleteTeam, listMembers, removeMember, replaceLink, setAdmin, listCopies, restoreCopy } from './team.js';
 import { isPaid, recheckPaid, hasAskedToPay, openPaymentPage, getEntitlementCached, unlockWithKey, refreshEntitlement, hasAnyPurchase } from './pay.js';
 import { suggestMoves, loose, sortableDials, allSortableDials, topFolders, folderOf as folderPathOf } from './sort.js';
-import { remove, moveTo, putInFolder, takeOutOfFolder, applySort, undo, prune, hasAddress, placeBefore, putInto } from './select.js';
+import { planRemove, planMoveTo, planPutInFolder, planTakeOutOfFolder, planApplySort, planPlaceBefore, planPutInto, hasAddress } from './select.js';
 import { jumpList, jump, matching, bestDialMatch, searchBoxList, unifiedSearch, open as openUrl, searchWeb } from './jump.js';
 import { DEFAULT_ENGINE, MAX_CUSTOM_ENGINES, buildSearchUrl, engineBadge, enginesFor, matchEnginePrefix, nextEngine, normalizeCustomEngine, resolveEngine } from './search.js';
 import {
@@ -17,7 +25,7 @@ import {
   offerEngines, shouldFetchSuggestions, createSuggestCache, fetchSuggestions, highlightMatchParts,
 } from './suggest.js';
 import { getDrive, connectDrive, backUpToDrive, readDriveBackup, disconnectDrive, signInNeeded, identity } from './drive.js';
-import { parseWebDavUrl, getWebDav, connectWebDav, backUpToWebDav, readWebDavBackup, disconnectWebDav, getWebDavMode, setWebDavMode, listWebDavBackups, syncWebDav, webDavAccessBack, webDavAccessMissing } from './webdav.js';
+import { parseWebDavUrl, getWebDav, testWebDav, connectWebDav, backupWebDavNow, readWebDavBackup, disconnectWebDav, getWebDavMode, setWebDavMode, listWebDavBackups, webDavAccessBack, webDavAccessMissing } from './sync/webdav.js';
 import { t, plural, uiLanguage, direction } from './i18n.js';
 import { findPlaces, WEATHER_DATA, weatherAllowed, keptForecast, refreshForecast, nowAndNext, unitOf, degrees, iconOf as weatherIcon } from './weather.js';
 import { keptPhoto, refreshPhoto } from './daily.js';
@@ -41,8 +49,8 @@ import {
   editorFormatCommand,
 } from './layout.js';
 import { brandFor, saturated } from './brandicons.js';
-import { DEFAULT_CARD_OPACITY, activePreset, applyPreset, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook } from './look.js';
-import { findDuplicates, findMessyTitles, applyTitleRenames, undoTitleRenames, checkLinks } from './cleanup.js';
+import { DEFAULT_CARD_OPACITY, activePreset, presetById, isMeshBackground, meshBackground, sanitizeCustomCss, effectiveLook, lookOf } from './look.js';
+import { findDuplicates, findMessyTitles, planTitleRenames, checkLinks } from './cleanup.js';
 import { MAX_WORKSPACES, visibleGroups, scheduledWorkspace, pruneWorkspaces } from './workspaces.js';
 import { captureSession, addSession, removeSession as removeSavedSession } from './sessions.js';
 import { CUSTOM_ICON_COLORS, sanitizeIconText, buildCustomIconDataUrl } from './custom-icon.js';
@@ -104,23 +112,112 @@ for (const copy of document.querySelectorAll('.pro-feature-copy')) {
 }
 
 const [loadedState, catalogOpen] = await Promise.all([
-  load(),
+  initRepo(),
   chrome.storage.local.get(['siteCatalogOpen', 'suggest']),
   preloadWorkspace().catch(() => {}),
 ]);
 let state = loadedState;
 let siteCatalogOpen = catalogOpen.siteCatalogOpen === true;
 let suggestState = normalizeSuggestState(catalogOpen.suggest);
+let lastQuotaExceeded = false;
+let syncLastError = '';
+let mediaRedrawTimer = 0;
+const blobPool = createBlobUrlPool();
+const cidUrlMap = new Map();
+const cidMimeMap = new Map();
+const cidPending = new Set();
+let activeMediaCids = new Set();
+const noteBodyCache = new Map();
+const noteBodyPending = new Set();
+
+const noteRevOf = (n) => (n?.rev || (n?.hlc ? `${n.hlc.e}:${n.hlc.p}:${n.hlc.l}:${n.hlc.a}` : String(n?.at || 0)));
+const todoSigOf = (x) => `${x.id}:${x.text}:${x.done ? 1 : 0}:${x.due || ''}:${x.repeat || ''}:${x.pos || 0}`;
+const dialThumbUrl = (d) => d?.image || d?.thumb?.url || (d?.thumb?.cid ? (cidUrlMap.get(d.thumb.cid) || '') : '');
+const dialSiteIconUrl = (d) => d?.icon || d?.siteIcon?.url || (d?.siteIcon?.cid ? (cidUrlMap.get(d.siteIcon.cid) || '') : '');
+const resolvedBgValue = (bg) => (bg && typeof bg === 'object' && bg.cid ? (cidUrlMap.get(bg.cid) || '') : (typeof bg === 'string' ? bg : ''));
+const dialPatchThumb = (image, fitOverride = undefined) => {
+  if (!image) return null;
+  const fit = fitOverride !== undefined ? fitOverride : imageFit(image);
+  const clean = withImageFit(image, '');
+  if (/^data:/i.test(clean)) return { dataUrl: clean, source: 'custom', fit };
+  return { url: clean, source: 'custom', fit };
+};
+const importedThumbOf = (image, meta = null) => {
+  if (!image) return null;
+  const fit = meta?.fit || imageFit(image);
+  const clean = withImageFit(image, '');
+  const source = meta?.thumbSource || (/^data:/i.test(clean) ? (classifyLegacyThumb(image, meta?.shape || null) || 'custom') : 'custom');
+  return /^data:/i.test(clean) ? { dataUrl: clean, source, fit } : { url: clean, source, fit };
+};
+const scheduleMediaRedraw = () => {
+  if (mediaRedrawTimer) return;
+  mediaRedrawTimer = setTimeout(() => {
+    mediaRedrawTimer = 0;
+    redraw();
+    if (notesDialog.open) hydrateNoteImages(editor);
+    hydrateNoteImages($('#sticky-content'));
+  }, 16);
+};
+function ensureCidLoaded(cid) {
+  if (!cid || cidUrlMap.has(cid) || cidPending.has(cid)) return;
+  cidPending.add(cid);
+  getBlob(cid).then((blob) => {
+    cidPending.delete(cid);
+    if (!blob || !activeMediaCids.has(cid)) return;
+    const url = blobPool.acquire(cid, blob);
+    if (url) { cidUrlMap.set(cid, url); if (blob.type) cidMimeMap.set(cid, blob.type); scheduleMediaRedraw(); }
+  }).catch(() => { cidPending.delete(cid); });
+}
+let retainPoolTimer = 0;
+function syncMediaPool(activeGrp, extraDials = []) {
+  const needed = collectMediaCids(activeGrp, extraDials);
+  activeMediaCids = needed;
+  for (const cid of [...cidUrlMap.keys()]) if (!needed.has(cid)) { cidUrlMap.delete(cid); cidMimeMap.delete(cid); }
+  for (const cid of needed) ensureCidLoaded(cid);
+  clearTimeout(retainPoolTimer);
+  retainPoolTimer = setTimeout(() => { retainPoolTimer = 0; if (activeMediaCids === needed) blobPool.retainOnly(needed); }, 5000);
+}
+function collectMediaCids(activeGrp, extraDials = []) {
+  const needed = new Set();
+  for (const d of [...(activeGrp ? dialsOf(activeGrp) : []), ...extraDials]) {
+    if (d?.thumb?.cid) needed.add(d.thumb.cid);
+    if (d?.siteIcon?.cid) needed.add(d.siteIcon.cid);
+  }
+  for (const n of state.notes || []) {
+    for (const c of n?.mediaCids || []) if (c) needed.add(c);
+    for (const src of [n?.html, n?.bodyCid ? noteBodyCache.get(n.bodyCid) : '']) {
+      if (typeof src === 'string' && src.includes('data-cid')) for (const m of src.matchAll(/\bdata-cid\s*=\s*(["'])([A-Za-z0-9_-]{32})\1/gi)) needed.add(m[2]);
+    }
+  }
+  const bgObj = state.settings?.background;
+  if (bgObj && typeof bgObj === 'object' && bgObj.cid) needed.add(bgObj.cid);
+  return needed;
+}
+async function preloadActiveMedia() {
+  const needed = collectMediaCids(activeGroup());
+  activeMediaCids = needed;
+  await Promise.all([...needed].map(async (cid) => {
+    if (cidUrlMap.has(cid)) return;
+    const blob = await getBlob(cid).catch(() => null);
+    if (!blob || !activeMediaCids.has(cid)) return;
+    const url = blobPool.acquire(cid, blob);
+    if (url) { cidUrlMap.set(cid, url); if (blob.type) cidMimeMap.set(cid, blob.type); }
+  }));
+}
+// On page unload the browser reclaims all object URLs automatically; revoking eagerly in pagehide causes ERR_FILE_NOT_FOUND for decoding images.
 
 const activeWorkspaceObj = () => (Array.isArray(state.settings.workspaces) ? state.settings.workspaces : []).find((ws) => ws.id === state.settings.activeWorkspace) || null;
 // A personal group made inside the active Space joins it at once; team groups never do (Spaces list personal groups only).
-function includeInActiveWorkspace(...groupIds) {
+function includeWorkspaceSettingOp(...groupIds) {
   const workspace = activeWorkspaceObj();
-  if (!workspace || !Array.isArray(workspace.groups)) return;
+  if (!workspace || !Array.isArray(workspace.groups)) return null;
   const own = new Set(ownGroups(state.groups).map((g) => g.id));
-  for (const id of new Set(groupIds.filter((id) => own.has(id)))) {
-    if (!workspace.groups.includes(id)) workspace.groups.push(id);
-  }
+  const add = [...new Set(groupIds.filter((id) => own.has(id) || id))];
+  if (!add.length) return null;
+  const nextGroups = [...workspace.groups];
+  for (const id of add) if (!nextGroups.includes(id)) nextGroups.push(id);
+  const workspaces = (state.settings.workspaces || []).map((ws) => (ws.id === workspace.id ? { ...ws, groups: nextGroups } : ws));
+  return { kind: 'setting', id: 'workspaces', value: workspaces };
 }
 const visibleNow = () => visibleGroups(state, state.settings.activeWorkspace);
 const activeGroup = () => {
@@ -128,43 +225,207 @@ const activeGroup = () => {
   return visible.find((g) => g.id === state.activeGroup) || visible[0] || state.groups[0];
 };
 const findDial = (id) => state.groups.flatMap(dialsOf).find((d) => d.id === id);
-// A group's dials are its dials and its folders, folders in folders too (merge.js); these find things by the id of a
-// dial or a folder.
 const findFolder = (id) => state.groups.flatMap(itemsIn).find((d) => d.dials && d.id === id);
-const folderOf = (id) => state.groups.flatMap(itemsIn).find((d) => d.dials?.some((c) => c.id === id)); // the one it is in
+const folderOf = (id) => state.groups.flatMap(itemsIn).find((d) => d.dials?.some((c) => c.id === id));
 const groupOf = (id) => state.groups.find((g) => itemsIn(g).some((d) => d.id === id));
-const listOf = (id) => folderOf(id)?.dials || groupOf(id)?.dials; // the list it sits in: its folder's, or its group's
-// Team groups (team.js): only a team's admins change them, while the team isn't frozen.
+const listOf = (id) => folderOf(id)?.dials || groupOf(id)?.dials;
 const locked = (group) => readOnly(state, group);
 const teamName = (group) => state.teams[group.team]?.name || '';
 const adminTeams = () => Object.entries(state.teams).filter(([, team]) => team.admin && !team.frozen);
-
-// Draw the change right away, then store it; a failed save is shown rather than lost silently. A team's problem
-// (another admin saved first, a refund) may have put the site's version back, so the page is drawn again; so it is
-// when the save brought dials another browser had synced meanwhile (sync.js). What the user isn't doing this moment
-// (a timer, the end of slow work) passes `redraw`, so that it isn't drawn under a drag.
-const saveAndRender = (draw = render) => {
-  state.groups.forEach((g) => prune(g.dials)); // a folder exists only while it holds a dial (select.js)
-  draw();
-  shareLook();
-  return save(state).then((merged) => { if (merged) drawPulled(); return true; },
-    (err) => { redraw(); showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message)); return false; });
+const refreshState = () => { state = getState(); return state; };
+const patchTeamGroups = async (teamId, mutateFn) => {
+  const cur = state.teams[teamId];
+  if (!cur || !cur.admin || cur.frozen) return false;
+  const groups = structuredClone(state.groups.filter((g) => g.team === teamId));
+  await mutateFn(groups);
+  const { id: _id, kind: _k, ...info } = structuredClone(cur);
+  await setTeamDoc(teamId, { ...info, groups });
+  refreshState();
+  publishTeams(state).catch((err) => showError(err?.message || String(err)));
+  return true;
+};
+const switchActiveGroup = (groupId, draw = render) => {
+  if (!groupId || groupId === state.activeGroup) return Promise.resolve(false);
+  return setActiveGroup(groupId).then(() => { refreshState(); draw(); return true; }, () => false);
+};
+let renderedState = null;
+let lastGridSig = '';
+const gridNodeSig = (d) => (d.dials
+  ? `f:${d.id}:${d.name}:${d.dials.map(gridNodeSig).join(',')}`
+  : `d:${d.id}:${d.url}:${d.title}:${d.rank || ''}:${d.thumb?.cid || ''}:${d.thumb?.fit || ''}:${d.thumb?.source || ''}:${d.siteIcon?.cid || ''}:${dialThumbUrl(d)}:${dialSiteIconUrl(d)}`);
+const commitOps = async (ops, { op = 'edit', draw = render, sync = true, forbidOverwriteCustom = false } = {}) => {
+  if (!ops?.length) return { count: 0, rev: state.rev };
+  try {
+    const res = await applyBatch(ops, { op, forbidOverwriteCustom });
+    refreshState();
+    if (draw !== render || renderedState !== state) draw();
+    if (sync) shareLook();
+    return res;
+  } catch (err) {
+    refreshState();
+    redraw();
+    showError(err.name === 'TeamError' ? err.message : t('saveFailed', err.message));
+    throw err;
+  }
+};
+const commitSettings = (changes, draw = render, sync = true) => {
+  const ops = [];
+  for (const [id, value] of Object.entries(changes || {})) {
+    if (value === undefined) ops.push({ kind: 'setting', id, deleted: true });
+    else ops.push({ kind: 'setting', id, value });
+  }
+  return commitOps(ops, { op: 'settings', draw, sync });
+};
+const addDialAtomic = async (groupId, fields, { folderId = '', beforeId = '', newFolderName = t('folder'), draw = render } = {}) => {
+  const group = targetGroup(state, groupId) || state.groups.find((g) => g.id === groupId && !locked(g));
+  if (!group) return null;
+  const id = uid();
+  const url = normalizeUrl(fields.url);
+  if (group.team) {
+    const dial = { id, url, title: fields.title || '', image: fields.image || '', ...(fields.icon && { icon: fields.icon }) };
+    await patchTeamGroups(group.team, (groups) => {
+      const g = groups.find((x) => x.id === group.id);
+      if (!g) return;
+      if (folderId === NEW_FOLDER) g.dials.push({ id: uid(), name: newFolderName, dials: [dial] });
+      else if (folderId) {
+        const findF = (list) => { for (const it of list || []) { if (it.dials && it.id === folderId) return it; const f = it.dials && findF(it.dials); if (f) return f; } return null; };
+        const f = findF(g.dials);
+        (f ? f.dials : g.dials).push(dial);
+      } else g.dials.push(dial);
+    });
+    draw();
+    return dial;
+  }
+  const ops = [];
+  let parent = group.id;
+  if (folderId === NEW_FOLDER) {
+    const fid = uid();
+    parent = fid;
+    ops.push({ kind: 'folder', id: fid, parent: group.id, name: newFolderName, rank: rankBetween(group.dials.at(-1)?.rank || '', ''), deleted: false });
+  } else if (folderId && findFolder(folderId)) parent = folderId;
+  const parentList = parent === group.id ? group.dials : (findFolder(parent)?.dials || []);
+  const beforeIdx = beforeId ? parentList.findIndex((it) => it.id === beforeId) : -1;
+  const rank = beforeIdx >= 0
+    ? rankBetween(beforeIdx > 0 ? (parentList[beforeIdx - 1]?.rank || '') : '', parentList[beforeIdx]?.rank || '')
+    : rankBetween(parentList.at(-1)?.rank || '', '');
+  ops.push({
+    kind: 'dial', id, parent, url, title: fields.title || '', rank,
+    ...(fields.image !== undefined && { thumb: dialPatchThumb(fields.image, fields.fit) }),
+    ...(fields.icon && { siteIcon: { dataUrl: fields.icon, urlKey: url } }),
+    deleted: false,
+  });
+  await commitOps(ops, { op: 'addDial', draw, forbidOverwriteCustom: false });
+  return findDial(id) || { id, url, title: fields.title || '' };
+};
+const addSitesAtomic = async (groupId, sites) => {
+  const group = targetGroup(state, groupId);
+  if (!group || !sites?.length) return 0;
+  const seen = new Set(dialsOf(group).map((d) => urlKey(d.url)));
+  const fresh = [];
+  for (const s of sites) {
+    const url = normalizeUrl(s.url);
+    const k = urlKey(url);
+    if (!url || seen.has(k)) continue;
+    seen.add(k);
+    fresh.push({ id: uid(), url, title: shortTitle(s.title) });
+  }
+  if (!fresh.length) return 0;
+  let lastRank = group.dials.at(-1)?.rank || '';
+  const ops = fresh.map((d) => {
+    lastRank = rankBetween(lastRank, '');
+    return { kind: 'dial', id: d.id, parent: group.id, url: d.url, title: d.title, rank: lastRank, deleted: false };
+  });
+  await commitOps(ops, { op: 'addSites' });
+  return fresh.length;
+};
+const importGroupsToOps = (groups, { dropEmptyHomeId = '', targetWorkspace = true } = {}) => {
+  const ops = [];
+  const added = { count: 0, thumbnails: 0, groupIds: [], dialIds: [], createdGroups: [] };
+  const ownByName = new Map(ownGroups(state.groups).map((g) => [g.name.toLowerCase(), g]));
+  let lastGroupRank = ownGroups(state.groups).at(-1)?.rank || '';
+  const pushItems = (items, parentId, existingUrls, existingList = []) => {
+    let lastRank = existingList.at(-1)?.rank || '';
+    for (const it of items || []) {
+      if (Array.isArray(it?.dials)) {
+        const fid = uid();
+        lastRank = rankBetween(lastRank, '');
+        ops.push({ kind: 'folder', id: fid, parent: parentId, name: it.name || t('folder'), rank: lastRank, deleted: false });
+        pushItems(it.dials, fid, existingUrls, []);
+        continue;
+      }
+      const url = normalizeUrl(it?.url);
+      if (!url) continue;
+      const k = urlKey(url);
+      if (existingUrls.has(k)) {
+        const prev = existingUrls.get(k);
+        if (prev && it.image && !prev.thumb?.cid && !prev.thumb?.url && !prev.image) {
+          ops.push({ kind: 'dial', id: prev.id, thumb: importedThumbOf(it.image, it) });
+          added.thumbnails++;
+        }
+        if (prev && it.icon && !prev.siteIcon?.cid && !prev.icon) {
+          ops.push({ kind: 'dial', id: prev.id, siteIcon: { dataUrl: it.icon, urlKey: url } });
+        }
+        continue;
+      }
+      const id = uid();
+      lastRank = rankBetween(lastRank, '');
+      const op = { kind: 'dial', id, parent: parentId, url, title: it.title || '', rank: lastRank, deleted: false };
+      if (it.image) { op.thumb = importedThumbOf(it.image, it); added.thumbnails++; }
+      if (it.icon) op.siteIcon = { dataUrl: it.icon, urlKey: url };
+      ops.push(op);
+      existingUrls.set(k, null);
+      added.dialIds.push(id);
+      added.count++;
+    }
+  };
+  for (const g of groups || []) {
+    if (!g?.dials?.length) continue;
+    const name = String(g.name || t('defaultGroup')).trim() || t('defaultGroup');
+    let target = ownByName.get(name.toLowerCase());
+    let existingList = target ? target.dials : [];
+    if (!target) {
+      const gid = uid();
+      lastGroupRank = rankBetween(lastGroupRank, '');
+      ops.push({ kind: 'group', id: gid, name, rank: lastGroupRank, deleted: false });
+      target = { id: gid, name, dials: [] };
+      ownByName.set(name.toLowerCase(), target);
+      added.createdGroups.push(gid);
+    }
+    added.groupIds.push(target.id);
+    const existingUrls = new Map(dialsOf(target).map((d) => [urlKey(d.url), d]));
+    pushItems(g.dials, target.id, existingUrls, existingList);
+  }
+  if (dropEmptyHomeId && added.groupIds.length && !added.groupIds.includes(dropEmptyHomeId)) {
+    ops.push({ kind: 'group', id: dropEmptyHomeId, deleted: true });
+  }
+  if (targetWorkspace && added.createdGroups.length) {
+    const wsOp = includeWorkspaceSettingOp(...added.createdGroups);
+    if (wsOp) ops.push(wsOp);
+  }
+  return { ops, ...added };
 };
 
-// The settings for how the page looks go to the user's other computers and browsers (sync.js). A slider or the color
-// picker saves many times a second; the browser allows an extension some 120 writes to its sync a minute, the dial
-// list's among them, and with a sync code each would be a request to the site. So the look goes once things have been
-// quiet for a moment. With a code, the site's answer may bring another browser's changes: the page is drawn again.
-// ponytail: a change made in the last two seconds before the tab closes goes with the next new tab.
+// Re-project and redraw after an atomic repo write (never writes full state).
+const saveAndRender = (draw = render, { sync = true } = {}) => {
+  refreshState();
+  draw();
+  if (sync) shareLook();
+  return Promise.resolve(true);
+};
+
 let lookTimer;
 let phoneTimer;
 let phoneRetryTimer;
-// What another browser changed has come in: the page is drawn again, and so is the live desk from the stored task cards.
 const drawPulled = () => {
+  refreshState();
   redraw();
   workspaceApi.refreshFromStorage().catch(() => {});
 };
-setOnFetched(drawPulled);
+onRepoChange((next) => {
+  if (next === state) return;
+  state = next;
+  redraw();
+});
 const MAX_PHONE_RETRY_TIMER_MS = 5 * 60_000;
 function schedulePhoneRetry(retryIn) {
   if (!(retryIn > 0 && retryIn <= MAX_PHONE_RETRY_TIMER_MS)) return;
@@ -189,11 +450,28 @@ function schedulePhoneSync() {
   phoneRetryTimer = 0;
   phoneTimer = setTimeout(() => runPhoneSync(), 2500);
 }
-function shareLook(pushWebDav = true) {
+async function runSyncNow(opts = {}) {
+  try {
+    const res = await syncNow(opts);
+    lastQuotaExceeded = Boolean(res?.quotaExceeded);
+    syncLastError = res?.ok === false ? (res.error || res.code || '') : '';
+    if (res?.changed) drawPulled();
+    if (settingsDialog?.open) {
+      showSyncStatus().catch(() => {});
+      showPlus().catch(() => {});
+    }
+    return res;
+  } catch (err) {
+    syncLastError = err?.message || String(err);
+    if (settingsDialog?.open) showSyncStatus().catch(() => {});
+    return { ok: false, error: syncLastError };
+  }
+}
+function shareLook(pushRemote = true) {
   clearTimeout(lookTimer);
   lookTimer = setTimeout(() => {
-    sendLook(state).then((changed) => changed && drawPulled(), () => {});
-    if (pushWebDav) syncWebDavQuietly(true); // personal data goes to a WebDAV server in sync mode at the same quiet point
+    if (pushRemote) runSyncNow();
+    publishTeams(state).catch(() => {});
   }, 2000);
   schedulePhoneSync();
 }
@@ -212,7 +490,7 @@ function showError(message, note = false) {
 // 'photos/….webp' = a built-in photo, 'data:…' = an uploaded image, 'daily' = the photo of the day (daily.js),
 // 'live/<id>' = a moving background and 'video' = the user's own video (live.js).
 const backgroundKind = (bg) => (!bg ? 'default' : bg === 'daily' ? 'daily' : bg === 'video' ? 'video' : bg.startsWith('live/') ? 'live'
-  : isMeshBackground(bg) ? 'mesh' : bg.startsWith('#') ? 'color' : bg.startsWith('data:') ? 'image' : bg.startsWith('photos/') ? 'photo' : 'gradient');
+  : isMeshBackground(bg) ? 'mesh' : bg.startsWith('#') ? 'color' : (bg.startsWith('data:') || bg.startsWith('blob:')) ? 'image' : bg.startsWith('photos/') ? 'photo' : 'gradient');
 let movingBg = ''; // the moving background on screen, and its video's address (drawMoving)
 let movingUrl = '';
 let movingAsk = 0; // which drawMoving call is the latest
@@ -241,7 +519,7 @@ function toneOf(bg) {
   if (isMeshBackground(bg)) return meshBackground(bg).tone;
   if (bg.startsWith('photos/')) return photoToneOf(bg);
   if (liveId(bg)) return LIVE[liveId(bg)].tone; // a clip as its LIVE entry says
-  if (bg.startsWith('data:') || bg === 'daily' || bg === 'video') return 'dark';
+  if (bg.startsWith('data:') || bg.startsWith('blob:') || bg === 'daily' || bg === 'video') return 'dark';
   const colors = (bg.match(/#[0-9a-f]{6}/gi) || []).map((hex) => parseInt(hex.slice(1), 16));
   const luma = colors.reduce((sum, n) => sum + .299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255), 0) / colors.length;
   return luma < 140 ? 'dark' : 'light';
@@ -332,9 +610,9 @@ function iconLookOf(url) {
 }
 
 // The dial's own picture filling the thumb, reusing an already-decoded element when available.
-function coverImg(image, reusedImg = null) {
+function coverImg(image, reusedImg = null, isSvg = false) {
   const img = reusedImg && !reusedImg.isConnected ? reusedImg : new Image();
-  img.className = 'cover';
+  img.className = isSvg ? 'cover is-svg' : 'cover';
   img.alt = '';
   if (!reusedImg || reusedImg !== img) img.src = image;
   return img;
@@ -440,19 +718,25 @@ function thumbContent(url, image, shape, title, iconStyle, fit = '', reusedImg =
 // `asIs`: the dial dialog's preview, where the picture just uploaded or pasted is always shown, using card rules.
 // The optional manual display mode (`contain` | `cover`) is carried inside `image` itself (siteicons.js imageFit /
 // withImageFit); shapes, pending loads and actual <img> src values all use the clean URL with that marker stripped.
-function thumbEl(url, image, title = '', asIs = false, forceIconStyle = false) {
+function thumbEl(url, image, title = '', asIs = false, forceIconStyle = false, dialMeta = null) {
   const box = document.createElement('div');
   box.className = 'thumb';
   const iconStyle = (document.body.dataset.dialStyle === 'icon' || forceIconStyle) && !asIs;
-  const override = imageFit(image);
-  const src = override ? withImageFit(image, '') : image;
-  const isSvg = Boolean(src && /^data:image\/svg\+xml/i.test(src));
+  const thumbSrc = dialMeta ? dialThumbUrl(dialMeta) : image;
+  const siteIconSrc = dialMeta ? dialSiteIconUrl(dialMeta) : '';
+  const visual = (!asIs && dialMeta)
+    ? resolveDialVisual(dialMeta, { dialStyle: iconStyle ? 'icon' : 'card', thumbUrl: thumbSrc, siteIconUrl: siteIconSrc, faviconUrl: url ? faviconUrl(url, 64) : '' })
+    : null;
+  const rawImage = visual ? (visual.kind === 'thumb' ? visual.src : '') : image;
+  const override = (visual?.kind === 'thumb' && visual.fit) || (asIs && dialMeta?.thumb?.fit) || imageFit(rawImage);
+  const src = override ? withImageFit(rawImage, '') : rawImage;
+  const thumbCid = visual?.kind === 'thumb' ? dialMeta?.thumb?.cid : '';
+  const isSvg = Boolean(src && (/^data:image\/svg\+xml/i.test(src) || /^image\/svg\+xml/i.test(cidMimeMap.get(thumbCid) || '')));
+  const isCustomThumb = Boolean(visual?.kind === 'thumb' && visual.source === 'custom');
   const drawSiteCover = () => {
     if (!url) return;
-    // The site's icon if the browser has one, else its first letter. A 16-pixel icon is crisper as that letter; a
-    // 32-pixel one is never enlarged past its own size. Known icons are drawn right away; every icon is checked again
-    // in the background, in case the browser got (or lost) it since, or its measured size or look changed.
-    const cover = (rgb, res, look) => (rgb && res !== 16 ? iconCover(url, rgb, res, look) : letterCover(url, title, rgb, look));
+    const srcOverride = visual?.kind === 'icon' ? visual.src : '';
+    const cover = (rgb, res, look) => (rgb && res !== 16 ? iconCover(url, rgb, res, look, srcOverride) : letterCover(url, title, rgb, look));
     const shown = icons[url] || (packEntry(url) ? [] : null);
     const shownSrc = faviconUrl(url, 64);
     const shownRes = resolutionOf(url);
@@ -472,7 +756,29 @@ function thumbEl(url, image, title = '', asIs = false, forceIconStyle = false) {
     drawSiteCover();
     return box;
   }
+  if (isCustomThumb) {
+    shot = true;
+    const drawCustom = (shape, reusedImg = null) => {
+      if (isSvg && override !== 'contain') return coverImg(src, reusedImg, true);
+      return thumbContent(url, src, shape, title, iconStyle, override, reusedImg) || coverImg(src, reusedImg);
+    };
+    if (isSvg) {
+      box.append(drawCustom({ kind: 'picture', aspect: 1, square: true, transparent: false, light: false, rgb: null, hasPixels: false, isSvg: true }));
+    } else if (thumbShapes.has(src)) {
+      box.append(drawCustom(thumbShapes.get(src)));
+    } else if (override === 'cover') {
+      box.append(coverImg(src));
+    } else {
+      loadThumbShape(src).then(({ shape, img }) => box.replaceChildren(drawCustom(shape, img)));
+    }
+    return box;
+  }
   if (override === 'cover' && !iconStyle) {
+    shot = true;
+    box.append(coverImg(src));
+    return box;
+  }
+  if (!iconStyle && !isCustomThumb && (visual?.source || dialMeta?.thumb?.source) === 'capture' && override !== 'contain') {
     shot = true;
     box.append(coverImg(src));
     return box;
@@ -480,7 +786,7 @@ function thumbEl(url, image, title = '', asIs = false, forceIconStyle = false) {
   if (isSvg) {
     shot = true;
     const svgShape = { kind: 'picture', aspect: 1, square: true, transparent: false, light: false, rgb: null, hasPixels: false, isSvg: true };
-    box.append(override === 'contain' ? ownLogoEl(url, src, svgShape, title, iconStyle) : coverImg(src));
+    box.append(override === 'contain' ? ownLogoEl(url, src, svgShape, title, iconStyle) : coverImg(src, null, true));
     return box;
   }
   if (!thumbShapes.has(src)) {
@@ -554,7 +860,8 @@ function letterCover(url, title, rgb = null, look = '') {
 // `look` (iconLookOf) restyles it: an icon that paints its own square gives the plate its color (`filled`), a
 // one-tone glyph is drawn in ink through a mask of the icon's alpha instead of the <img> (`mono`), a light colored
 // glyph is marked for the dark plate (`bright`).
-function iconCover(url, rgb, res = 64, look = '') {
+function iconCover(url, rgb, res = 64, look = '', srcOverride = '') {
+  const iconSrc = srcOverride || faviconUrl(url, 64);
   const cover = document.createElement('div');
   cover.className = 'site';
   if (res === 32) cover.classList.add('small-src');
@@ -568,7 +875,7 @@ function iconCover(url, rgb, res = 64, look = '') {
     const mask = document.createElement('span');
     mask.className = 'mask';
     const glyph = document.createElement('i');
-    glyph.style.maskImage = `url("${faviconUrl(url, 64).replaceAll('"', '%22')}")`;
+    glyph.style.maskImage = `url("${iconSrc.replaceAll('"', '%22')}")`;
     mask.append(glyph);
     cover.append(mask);
     return cover;
@@ -579,7 +886,7 @@ function iconCover(url, rgb, res = 64, look = '') {
   else if (res === 128) cover.classList.add('large');
   const img = new Image();
   img.alt = '';
-  img.src = faviconUrl(url, 64);
+  img.src = iconSrc;
   cover.append(img);
   return cover;
 }
@@ -593,7 +900,7 @@ const icons = siteIcons.icons;
 
 // ---------- render ----------
 // The settings for how the page looks, with what those the user never touched stand at.
-const baseLook = () => ({ size: 100, radius: 16, gap: 18, text: 13, font: '', theme: '', dialStyle: 'card', bgDim: 0, bgBlur: 0, cardOpacity: DEFAULT_CARD_OPACITY, addTile: true, ...state.settings });
+const baseLook = () => ({ columns: 6, size: 100, radius: 16, gap: 18, text: 13, font: '', theme: '', dialStyle: 'card', bgDim: 0, bgBlur: 0, cardOpacity: DEFAULT_CARD_OPACITY, addTile: true, ...state.settings });
 const look = () => {
   const base = baseLook();
   const workspace = activeWorkspaceObj();
@@ -612,15 +919,19 @@ const look = () => {
 // video uploaded on another computer (named by its backup or export, or this computer's was cleared) shows the default instead.
 const shownBackground = (bg) => ((bg?.startsWith('live/') && !liveId(bg)) || (bg?.startsWith('photos/') && !photoId(bg)) || (bg === 'video' && !videoPoster) ? '' : bg);
 
-// The clock and date can be hidden in Settings. With neither them, the weather nor the Search box, the hero is
-// empty and goes altogether, leaving the room to the dials.
+// Each hero item (clock, date, weather, Search box) can be hidden independently. When all are hidden, the hero leaves
+// the room to the dials. Legacy profiles without `date` inherit its visibility from `clock`.
+const dateShown = (settings = state.settings) => (typeof settings.date === 'boolean' ? settings.date : settings.clock !== false);
 function updateHero() {
   const showClock = state.settings.clock !== false;
-  $('#clock').hidden = $('#date').hidden = !showClock;
+  const showDate = dateShown();
+  $('#clock').hidden = !showClock;
+  $('#date').hidden = !showDate;
   if (showClock) $('#clock').textContent = formatClock(new Date(), uiLanguage(), state.settings.clock24 || '');
+  if (showDate) $('#date').textContent = dateFormat.format(new Date());
   const zenSearchHidden = document.body.classList.contains('zen');
-  document.querySelector('.hero').hidden = !showClock && $('#weather').hidden && ($('#search-box').hidden || zenSearchHidden);
-  clearClock(); // a card that stepped aside from the clock goes back once there is no clock to clear
+  document.querySelector('.hero').hidden = !showClock && !showDate && $('#weather').hidden && ($('#search-box').hidden || zenSearchHidden);
+  clearClock(); // a card that stepped aside from the clock or date goes back once there is nothing to clear
   placeInlineSettings();
 }
 
@@ -638,14 +949,14 @@ function render() {
   owed = false;
   if (countDials(state) > 0) starterSelectedKeys.clear();
   const before = drawn && !calm.matches && !document.hidden && !settingsDialog.open && $('#grid').children.length <= 150 ? places() : null;
-  iconOf = new Map(state.groups.flatMap(dialsOf).filter((d) => d.icon).map((d) => [d.url, d.icon]));
+  iconOf = new Map(state.groups.flatMap(dialsOf).map((d) => [d.url, dialSiteIconUrl(d)]).filter(([, u]) => Boolean(u)));
   const { columns, size, radius, gap, text, font, theme, layout } = look();
   const inRange = (v, min, max, fallback) => (Number.isInteger(v) && v >= min && v <= max ? v : fallback);
   const bgDim = inRange(look().bgDim, 0, 70, 0);
   const bgBlur = inRange(look().bgBlur, 0, 24, 0);
   const cardOpacity = inRange(look().cardOpacity, 40, 100, DEFAULT_CARD_OPACITY);
   const dialStyle = look().dialStyle === 'icon' ? 'icon' : 'card';
-  const background = shownBackground(look().background);
+  const background = shownBackground(resolvedBgValue(look().background));
   const kind = backgroundKind(background);
   const mesh = kind === 'mesh' ? meshBackground(background) : null;
   document.documentElement.dataset.theme = theme; // '' = as the browser is
@@ -716,7 +1027,7 @@ function render() {
   $('.swatch.daily').style.backgroundImage = dailyPhoto?.image ? `url("${dailyPhoto.image}")` : '';
 
   const shownGroups = visibleNow();
-  if (!shownGroups.some((g) => g.id === state.activeGroup) && shownGroups[0]) state.activeGroup = shownGroups[0].id;
+  const effectiveActiveId = shownGroups.some((g) => g.id === state.activeGroup) ? state.activeGroup : shownGroups[0]?.id;
   renderSpaceSelect();
   const nav = $('#groups');
   const navAt = nav.scrollLeft;
@@ -729,9 +1040,9 @@ function render() {
     b.append(g.name);
     b.dataset.group = g.id;
     b.title = g.team ? t('teamMark', teamName(g)) : t('renameHint');
-    b.setAttribute('aria-current', String(g.id === activeGroup().id));
+    b.setAttribute('aria-current', String(g.id === effectiveActiveId));
     b.draggable = true;
-    b.addEventListener('click', () => { state.activeGroup = g.id; saveAndRender(); });
+    b.addEventListener('click', () => { switchActiveGroup(g.id); });
     b.addEventListener('dblclick', () => { if (!locked(g)) openGroupDialog(g); });
     b.addEventListener('contextmenu', (e) => openGroupMenu(e, g));
     b.addEventListener('dragstart', (e) => {
@@ -763,19 +1074,24 @@ function render() {
         endDrag(); // render() may already have removed the source button, so Firefox can miss its dragend
         return;
       }
-      const to = state.groups.find((x) => x.id === g.id); // as it is now: the list may have been read again since
+      const to = state.groups.find((x) => x.id === g.id);
       if (!to) return endDrag();
-      const added = adopt(to.id);
-      // not into a group that has its address already (a folder: any of its dials')
-      const item = listOf(dragId)?.find((d) => d.id === dragId);
-      if (item && groupOf(dragId) !== to && hasAddress(to, item)) return showError(t('alreadyIn', to.name), true);
-      if (moveDial(dragId, to.id) || added) saveAndRender();
+      const dragged = dragNew || listOf(dragId)?.find((d) => d.id === dragId);
+      if (dragged && !dragNew && groupOf(dragId) !== to && hasAddress(to, dragged)) return showError(t('alreadyIn', to.name), true);
+      if (dragNew) {
+        const incoming = dragNew;
+        dragNew = null;
+        if (!hasAddress(to, incoming)) addDialAtomic(to.id, { url: incoming.url, title: incoming.title, image: '' });
+      } else if (dragId) {
+        moveDialAtomic(dragId, to.id);
+      }
     });
     return b;
   }));
 
   const group = activeGroup();
   drawnGroup = group.id;
+  syncMediaPool(group, effectiveQuery().trim() ? matching(searchBoxList(state.groups, group.id), effectiveQuery()).map((c) => c.dial) : []);
   const fixed = locked(group);
   const own = ownGroups(state.groups);
   const ownCount = own.length;
@@ -811,10 +1127,19 @@ function render() {
   gridCount = board ? 0 : dials.length ? dials.length + (found || fixed || !showAddTile ? 0 : 1) : 0;
   gridWideCount = board ? 0 : dials.filter((d) => !d.dials && wideIds.has(d.id)).length;
   fitGrid();
-  if (board) $('#grid').replaceChildren();
-  else if (found) $('#grid').replaceChildren(...items, ...(found.length ? [] : [noMatch()]));
-  else if (fixed) $('#grid').replaceChildren(...items, ...(group.dials.length ? [] : [noMatch(t('teamGroupEmpty'))]));
-  else $('#grid').replaceChildren(...items, ...(group.dials.length || group.team ? (showAddTile ? [addTile()] : []) : [welcome()]));
+  const nextGridSig = dials.length && !board ? JSON.stringify([
+    group.id, Boolean(found), searchText, fixed, still, Boolean(picking), showAddTile,
+    document.body.dataset.dialStyle || '', state.settings.openNewTab, state.settings.titles, state.settings.homeView,
+    [...wideIds].sort(), dials.map(gridNodeSig),
+  ]) : '';
+  if (board) { $('#grid').replaceChildren(); lastGridSig = ''; }
+  else if (!nextGridSig || nextGridSig !== lastGridSig) {
+    if (found) $('#grid').replaceChildren(...items, ...(found.length ? [] : [noMatch()]));
+    else if (fixed) $('#grid').replaceChildren(...items, ...(group.dials.length ? [] : [noMatch(t('teamGroupEmpty'))]));
+    else $('#grid').replaceChildren(...items, ...(group.dials.length || group.team ? (showAddTile ? [addTile()] : []) : [welcome()]));
+    lastGridSig = nextGridSig;
+  }
+  renderedState = state;
   markPicked($('#grid'), picking && !picking.folder);
   applyCustomCss();
   if (!$('#sessions-box').hidden) renderSavedSessions();
@@ -1190,7 +1515,7 @@ function dialTile(d, movable, copy, isWide = false) {
     host.textContent = hostOf(d.url);
     info.append(heading, host);
     // Keep user icons/logos via icon-style rules (SVG, square, transparent logo, contain override); screenshots fall back to site icon.
-    a.append(thumbEl(d.url, d.image, d.title, false, true), info);
+    a.append(thumbEl(d.url, dialThumbUrl(d), d.title, false, true, d), info);
   } else {
     const meta = document.createElement('div');
     meta.className = 'meta';
@@ -1202,9 +1527,10 @@ function dialTile(d, movable, copy, isWide = false) {
     label.className = 'label';
     label.textContent = titleText;
     // The site's icon beside the title only under a picture: over the site's own icon it would say the same twice.
-    meta.append(...(d.image ? [fav] : []), label);
+    const hasThumb = Boolean(dialThumbUrl(d));
+    meta.append(...(hasThumb ? [fav] : []), label);
     if (state.settings.titles === false) a.title = label.textContent; // with the titles hidden, a tile still has its name
-    a.append(thumbEl(d.url, d.image, d.title), meta);
+    a.append(thumbEl(d.url, dialThumbUrl(d), d.title, false, false, d), meta);
   }
   const edit = document.createElement('button');
   edit.className = 'edit';
@@ -1228,7 +1554,7 @@ function folderTile(folder, movable) {
   button.draggable = false;
   const four = document.createElement('div');
   four.className = 'four';
-  four.append(...dialsOf(folder).slice(0, 4).map((d) => thumbEl(d.url, d.image, d.title)));
+  four.append(...dialsOf(folder).slice(0, 4).map((d) => thumbEl(d.url, dialThumbUrl(d), d.title, false, false, d)));
   const meta = document.createElement('div');
   meta.className = 'meta';
   const label = document.createElement('span');
@@ -1261,8 +1587,8 @@ const boardCardIds = () => new Set(state.groups.flatMap((g) => [g.id, ...itemsIn
 function toggleCardCollapsed(id) {
   const known = boardCardIds();
   const cleanIds = collapsedCards().filter((x) => x !== id && known.has(x));
-  state.settings.collapsedCards = [...cleanIds, ...(collapsedCards().includes(id) ? [] : [id])];
-  saveAndRender();
+  const next = [...cleanIds, ...(collapsedCards().includes(id) ? [] : [id])];
+  commitSettings({ collapsedCards: next });
 }
 const boardWords = (d) => `${d.url.replace(/^https?:\/\/(www\.)?/i, '')}\n${d.title || ''}`.toLowerCase();
 const matchingIds = (text) => new Set(matching(state.groups.flatMap(dialsOf).map((dial) => ({ dial, words: boardWords(dial) })), text).map((c) => c.dial.id));
@@ -1364,11 +1690,34 @@ function boardCard(owner, items, fixed, ofGroup = false, partial = false) {
     // the card's group or folder as it is now: the list may have been read again since the card was drawn
     const into = state.groups.find((g) => g.id === owner.id) || findFolder(owner.id);
     if (!into || !shownGroup()) return endDrag();
-    adopt();
+    if (dragNew) {
+      const incoming = dragNew;
+      dragNew = null;
+      const targetGroupObj = state.groups.find((g) => g.id === owner.id) || groupOf(owner.id);
+      if (targetGroupObj && !hasAddress(targetGroupObj, incoming)) {
+        addDialAtomic(targetGroupObj.id, { url: incoming.url, title: incoming.title, image: '' }, { folderId: state.groups.some((g) => g.id === owner.id) ? '' : owner.id });
+      }
+      return;
+    }
     if (!listOf(dragId) || inDragged(owner.id)) return endDrag();
-    if (isCard(dragId)) placeBefore(state, dragId, owner.id);
-    else into.dials.push(take(dragId));
-    saveAndRender();
+    if (isCard(dragId)) {
+      const plan = planPlaceBefore(state, dragId, owner.id);
+      if (plan.moved) commitOps(plan.ops, { op: 'placeBefore' });
+    } else {
+      const targetGroupObj = state.groups.find((g) => g.id === owner.id) || groupOf(owner.id);
+      const from = groupOf(dragId);
+      if (from && targetGroupObj && !from.team && !targetGroupObj.team) {
+        const list = state.groups.some((g) => g.id === owner.id) ? targetGroupObj.dials : (findFolder(owner.id)?.dials || []);
+        const rank = rankBetween(list.at(-1)?.rank || '', '');
+        const item = listOf(dragId)?.find((d) => d.id === dragId);
+        if (item) {
+          const ops = [{ kind: item.dials ? 'folder' : 'dial', id: item.id, parent: owner.id, rank }];
+          commitOps(ops, { op: 'moveNode' });
+        }
+      } else {
+        moveDialAtomic(dragId, targetGroupObj?.id || owner.id, state.groups.some((g) => g.id === owner.id) ? '' : owner.id);
+      }
+    }
   });
   return card;
 }
@@ -1526,9 +1875,9 @@ function openCardMenu(e, id, ofGroup) {
 // Only ids still in some group are kept, so the setting doesn't grow with folders long gone.
 function showAsList(id, on) {
   const known = new Set(state.groups.flatMap((g) => [g.id, ...itemsIn(g).filter((d) => d.dials).map((d) => d.id)]));
-  state.settings.lists = [...lists().filter((x) => x !== id && known.has(x)), ...(on ? [id] : [])];
+  const next = [...lists().filter((x) => x !== id && known.has(x)), ...(on ? [id] : [])];
   cardMenu.hidePopover();
-  saveAndRender();
+  commitSettings({ lists: next });
 }
 $('#card-icons').addEventListener('click', () => showAsList(menuCardId, false));
 $('#card-list').addEventListener('click', () => showAsList(menuCardId, true));
@@ -1632,7 +1981,7 @@ function openDialMenu(e, dial, copy) {
       const to = state.groups.find((x) => x.id === g.id);
       if (!item || !to) return;
       if (hasAddress(to, item)) return showError(t('alreadyIn', to.name), true);
-      if (moveDial(item.id, to.id)) saveAndRender();
+      moveDialAtomic(item.id, to.id);
     });
     return b;
   }));
@@ -1671,16 +2020,15 @@ $('#dial-wide').addEventListener('click', () => {
     return;
   }
   if (!res.changed) return;
-  state.settings.wideDials = res.next;
-  saveAndRender();
+  const p = res.widened ? setSettingItem('wideDials', dial.id, true) : removeSettingItem('wideDials', dial.id);
+  p.then(() => saveAndRender()).catch((err) => showError(err.message));
 });
-$('#dial-delete').addEventListener('click', () => {
+$('#dial-delete').addEventListener('click', async () => {
   const dial = findDial(menuDialId);
-  const record = dial && remove(state, [dial.id]);
   dialMenu.hidePopover();
-  if (!record) return;
-  saveAndRender();
-  offerUndo(t('deletedNamed', tidyTitle(dial.title) || hostOf(dial.url)), record);
+  if (!dial) return;
+  const res = await removeNodesAtomic([dial.id]);
+  offerUndo(t('deletedNamed', tidyTitle(dial.title) || hostOf(dial.url)), res.undoId ? { undoId: res.undoId } : null);
 });
 
 // Every dial of a folder, those of the folders in it included, in background tabs. Over fifteen first asks, so a
@@ -1719,13 +2067,12 @@ $('#folder-menu-rename').addEventListener('click', () => {
   $('#folder-name').focus();
   $('#folder-name').select();
 });
-$('#folder-menu-delete').addEventListener('click', () => {
+$('#folder-menu-delete').addEventListener('click', async () => {
   const folder = findFolder(menuFolderId);
-  const record = folder && remove(state, [folder.id]);
   folderMenu.hidePopover();
-  if (!record) return;
-  saveAndRender();
-  offerUndo(t('deletedNamed', folder.name), record);
+  if (!folder) return;
+  const res = await removeNodesAtomic([folder.id]);
+  offerUndo(t('deletedNamed', folder.name), res.undoId ? { undoId: res.undoId } : null);
 });
 
 // ---------- folder ----------
@@ -1773,8 +2120,17 @@ $('#folder-dialog-open-all').addEventListener('click', () => {
 $('#folder-name').addEventListener('change', (e) => {
   const folder = findFolder(openFolderId);
   if (!folder) return;
-  folder.name = e.target.value.trim() || t('folder');
-  saveAndRender();
+  const name = e.target.value.trim() || t('folder');
+  const g = groupOf(folder.id);
+  if (g?.team) {
+    patchTeamGroups(g.team, (groups) => {
+      const findF = (list) => { for (const it of list || []) { if (it.dials && it.id === folder.id) return it; const f = it.dials && findF(it.dials); if (f) return f; } return null; };
+      const f = findF(groups.find((x) => x.id === g.id)?.dials);
+      if (f) f.name = name;
+    }).then(() => render());
+  } else {
+    renameFolder(folder.id, name).then(() => saveAndRender()).catch((err) => showError(err.message));
+  }
 });
 // Over the dimmed page around the folder, the dialog itself is what's under the pointer.
 folderDialog.addEventListener('dragover', (e) => {
@@ -1899,12 +2255,12 @@ $('#select-all').addEventListener('click', () => {
   markPicked(picking.folder ? $('#folder-grid') : $('#grid'), true);
   showSelectBar();
 });
-$('#select-delete').addEventListener('click', () => {
+$('#select-delete').addEventListener('click', async () => {
   if (!picking?.ids.size) return;
-  const record = remove(state, ticked());
+  const ids = ticked();
   picking = null;
-  saveAndRender();
-  offerUndo(t('deletedItems', plural(record.places.length, 'nItems')), record);
+  const res = await removeNodesAtomic(ids);
+  offerUndo(t('deletedItems', plural(res.count || ids.length, 'nItems')), res.undoId ? { undoId: res.undoId } : null);
 });
 $('#select-move').addEventListener('change', (e) => {
   const to = e.target.value;
@@ -1913,37 +2269,53 @@ $('#select-move').addEventListener('change', (e) => {
   if (to === NEW_ITEM) openGroupDialog(null, ticked());
   else moveTicked(ticked(), to);
 });
-function moveTicked(ids, groupId, newGroup = false) {
-  const { record, moved, kept } = moveTo(state, ids, groupId, newGroup);
-  const name = state.groups.find((g) => g.id === groupId)?.name;
+async function moveTicked(ids, groupId, newGroup = false, newGroupName = '') {
+  const target = state.groups.find((g) => g.id === groupId);
+  const name = target?.name || newGroupName;
   picking = null;
-  saveAndRender();
+  const fromGroup = ids.length ? groupOf(ids[0]) : null;
+  if (fromGroup && !fromGroup.team && (target && !target.team || newGroup)) {
+    const plan = planMoveTo(state, ids, groupId, { createGroup: newGroup, name: newGroupName });
+    const res = plan.ops.length ? await commitOps(plan.ops, { op: 'moveTo' }) : { undoId: '' };
+    offerUndo([plan.moved.length && t('movedItems', plural(plan.moved.length, 'nItems'), name),
+      plan.kept.length && t('keptItems', plural(plan.kept.length, 'nItems'), name)].filter(Boolean).join(' '), res.undoId ? { undoId: res.undoId } : null);
+    return;
+  }
+  const moved = [];
+  const kept = [];
+  for (const id of ids) {
+    const item = listOf(id)?.find((d) => d.id === id);
+    if (!item || !target) continue;
+    if (hasAddress(target, item)) kept.push(item);
+    else { await moveDialAtomic(id, groupId); moved.push(item); }
+  }
   offerUndo([moved.length && t('movedItems', plural(moved.length, 'nItems'), name),
-    kept.length && t('keptItems', plural(kept.length, 'nItems'), name)].filter(Boolean).join(' '), moved.length ? record : null);
+    kept.length && t('keptItems', plural(kept.length, 'nItems'), name)].filter(Boolean).join(' '), null);
 }
-$('#select-folder').addEventListener('change', (e) => {
+$('#select-folder').addEventListener('change', async (e) => {
   const to = e.target.value;
   e.target.value = '';
   if (!picking?.ids.size || !to) return;
-  const fresh = to === NEW_ITEM && { id: uid(), name: t('folder') };
-  const { record, folder } = putInFolder(state, ticked(), fresh ? null : to, fresh);
-  if (!folder) return;
+  const ids = ticked();
+  const fresh = to === NEW_ITEM ? { id: uid(), name: t('folder') } : null;
+  const plan = planPutInFolder(state, ids, fresh ? null : to, fresh);
+  if (!plan.folder || !plan.ops.length) return;
   picking = null;
-  saveAndRender();
-  if (fresh) { // open, its name ready to be typed over
-    openFolder(folder.id);
+  const res = await commitOps(plan.ops, { op: 'putInFolder' });
+  if (fresh) {
+    openFolder(plan.folder.id);
     $('#folder-name').focus();
     $('#folder-name').select();
   }
-  offerUndo(t('putIntoFolder', plural(record.places.length, 'nItems'), folder.name), record);
+  offerUndo(t('putIntoFolder', plural(plan.count, 'nItems'), plan.folder.name), res.undoId ? { undoId: res.undoId } : null);
 });
-$('#select-out').addEventListener('click', () => {
+$('#select-out').addEventListener('click', async () => {
   const folder = findFolder(picking?.folder);
   if (!picking?.ids.size || !folder) return;
-  const record = takeOutOfFolder(state, ticked());
+  const plan = planTakeOutOfFolder(state, ticked());
   picking = null;
-  saveAndRender();
-  offerUndo(t('tookOutOfFolder', plural(record.places.length, 'nItems'), folder.name), record);
+  const res = await commitOps(plan.ops, { op: 'takeOutOfFolder' });
+  offerUndo(t('tookOutOfFolder', plural(plan.count, 'nItems'), folder.name), res.undoId ? { undoId: res.undoId } : null);
 });
 
 // What was just done, with a way back for a few seconds (none when `record` is null). Over an open folder it is shown
@@ -1963,40 +2335,27 @@ function offerUndo(message, record, ms = 8000, onCommit = null) {
   clearTimeout(undoTimer);
   undoTimer = setTimeout(() => { bar.hidden = true; undoRecord = null; onCommit?.(); }, ms);
 }
-$('#undo-bar button').addEventListener('click', () => {
+$('#undo-bar button').addEventListener('click', async () => {
   const record = undoRecord;
   $('#undo-bar').hidden = true;
   undoRecord = null;
   clearTimeout(undoTimer);
-  if (record?.todoRepeat) {
+  if (!record) return;
+  if (record.kind === 'removeWidget' && (state.settings.widgets || []).length >= MAX_WIDGETS) {
+    showError(t('widgetLimit', MAX_WIDGETS), true);
+    return;
+  }
+  if (record.undoId) {
+    await repoUndo(record.undoId).catch((err) => showError(err.message));
+    if (record.timer && record.widget?.id) widgetsApi.restoreTimer(record.widget.id, record.timer);
+    refreshState();
+    render();
+    shareLook();
+    return;
+  }
+  if (record.todoRepeat) {
     const todo = todoById(record.todoRepeat);
-    if (todo) { change(todo, { due: record.prevDue }); saveAndRender(); }
-  } else if (record?.kind === 'removeWidget' && record.widget) {
-    const cur = Array.isArray(state.settings.widgets) ? [...state.settings.widgets] : [];
-    if (!cur.some((w) => w.id === record.widget.id)) {
-      if (drawableWidgets(cur).length >= MAX_WIDGETS || cur.length >= MAX_STORED_WIDGETS) {
-        showError(t('widgetLimit', MAX_WIDGETS), true);
-      } else {
-        cur.splice(Math.max(0, Math.min(record.index ?? cur.length, cur.length)), 0, record.widget);
-        state.settings.widgets = cur;
-        saveAndRender();
-        if (record.timer) widgetsApi.restoreTimer(record.widget.id, record.timer);
-      }
-    }
-  } else if (record?.kind === 'renameTitles') {
-    if (undoTitleRenames(state, record)) saveAndRender();
-  } else if (record?.importedIds) {
-    remove(state, record.importedIds);
-    state.groups.forEach((g) => prune(g.dials));
-    const made = new Set(record.createdGroups || []);
-    state.groups = state.groups.filter((g) => !made.has(g.id) || dialsOf(g).length > 0);
-    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
-    if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
-    saveAndRender();
-  } else if (record && undo(state, record)) {
-    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = state.groups[0]?.id;
-    if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
-    saveAndRender();
+    if (todo) upsertTodo({ id: todo.id, due: record.prevDue }).then(() => saveAndRender()).catch((err) => showError(err.message));
   }
 });
 
@@ -2050,9 +2409,10 @@ function welcomePresets() {
     text.textContent = t(key);
     pill.append(img, text);
     pill.addEventListener('click', () => {
-      applyPreset(state.settings, id);
-      syncLookControls();
-      saveAndRender();
+      const preset = presetById(id);
+      if (!preset) return;
+      const patch = { ...preset.settings, ...(state.settings.titlePlace && { titlePlace: 'inside' }) };
+      commitSettings(patch).then(syncLookControls);
     });
     wrap.append(pill);
   }
@@ -2118,8 +2478,8 @@ async function refreshStarterOrganize(button) {
     const tabs = await chrome.tabs.query({ currentWindow: true });
     const list = firstRunOrganizableTabs(tabs, current?.id);
     const show = list.length >= FIRST_RUN_ORGANIZE_MIN && cachedStacks().length === 0;
-    button.hidden = !show;
     if (show) button.textContent = t('whatsNewOrganizeNow', String(list.length));
+    button.hidden = !show;
   } catch {
     button.hidden = true;
   }
@@ -2131,10 +2491,10 @@ async function starterPrimaryClick() {
     return;
   }
   const picked = starterPicked();
-  const added = addSites(state, activeGroup().id, picked);
+  const added = await addSitesAtomic(activeGroup().id, picked);
   if (!added) return;
   starterSelectedKeys.clear();
-  await saveAndRender();
+  render();
 }
 
 function welcome() {
@@ -2235,8 +2595,10 @@ function welcome() {
 // ---------- in-place appearance settings ----------
 // A small gear beside the clock, the weather and the Search box. It takes no room: positioned over the hero only
 // while its control is pointed at or focused, and never on touch screens or in Zen mode (the CSS hides it there).
+const inlineSettingTargets = { clock: '#clock', date: '#date', weather: '#weather', search: '#search-box' };
 const inlineSettingControls = {
   clock: { controls: ['#clock-on', '#clock-format-field'], focus: '#clock-on' },
+  date: { controls: ['#date-on'], focus: '#date-on' },
   weather: { controls: ['#weather-on', '#weather-set'], focus: '#weather-on' },
   search: { controls: ['#search-on'], focus: '#search-on' },
 };
@@ -2246,7 +2608,7 @@ function placeInlineSettings() {
   const hero = document.querySelector('.hero');
   const heroBox = hero.getBoundingClientRect();
   for (const button of inlineSettingButtons) {
-    const target = document.querySelector({ clock: '#clock', weather: '#weather', search: '#search-box' }[button.dataset.inlineSettings]);
+    const target = document.querySelector(inlineSettingTargets[button.dataset.inlineSettings]);
     const show = target && !target.hidden && !hero.hidden && !document.body.classList.contains('zen');
     button.hidden = !show;
     if (!show) {
@@ -2254,7 +2616,7 @@ function placeInlineSettings() {
       continue;
     }
     let box = target.getBoundingClientRect();
-    if (target.id === 'clock') { // the <p> is as wide as the page; its digits are not
+    if (target.id === 'clock' || target.id === 'date') { // the <p> is as wide as the page; its text is not
       const range = document.createRange();
       range.selectNodeContents(target);
       box = range.getBoundingClientRect();
@@ -2278,7 +2640,7 @@ function placeInlineSettings() {
 }
 
 for (const button of inlineSettingButtons) {
-  const target = document.querySelector({ clock: '#clock', weather: '#weather', search: '#search-box' }[button.dataset.inlineSettings]);
+  const target = document.querySelector(inlineSettingTargets[button.dataset.inlineSettings]);
   let hideTimer = null;
   let flashTimer = null;
   const show = () => {
@@ -2533,8 +2895,7 @@ function chooseEngine(id) {
   const askOrigin = shouldAskOnEnginePick(suggestState, engine.id);
   const originPattern = askOrigin ? suggestOrigin(engine.id) : '';
   const asked = originPattern ? chrome.permissions.request({ origins: [originPattern], ...(askFirefox && SUGGEST_DATA) }) : null; // first: within the click
-  state.settings.searchEngine = engine.id;
-  saveAndRender();
+  commitSettings({ searchEngine: engine.id });
   engineMenu.hidePopover();
   searchInput.focus();
   if (asked) {
@@ -2562,9 +2923,10 @@ function chooseEngine(id) {
 
 function removeCustomEngine(engine) {
   const focusAt = engineFocusable().indexOf(document.activeElement);
-  state.settings.searchEngines = customEngines().filter((item) => item.id !== engine.id);
-  if (state.settings.searchEngine === engine.id) state.settings.searchEngine = DEFAULT_ENGINE;
-  saveAndRender();
+  const nextEngines = customEngines().filter((item) => item.id !== engine.id);
+  const patch = { searchEngines: nextEngines };
+  if (state.settings.searchEngine === engine.id) patch.searchEngine = DEFAULT_ENGINE;
+  commitSettings(patch);
   if (!engineMenu.matches(':popover-open')) return;
   drawEngineMenu();
   const items = engineFocusable();
@@ -2589,9 +2951,7 @@ engineForm.addEventListener('submit', (e) => {
     engineError.hidden = false;
     return;
   }
-  state.settings.searchEngines = [...customEngines(), engine];
-  state.settings.searchEngine = engine.id;
-  saveAndRender();
+  commitSettings({ searchEngines: [...customEngines(), engine], searchEngine: engine.id });
   engineDialog.close('save');
   searchInput.focus();
 });
@@ -2931,8 +3291,7 @@ function renderSuggestOffer(forced = suggestOfferForced) {
             : { ...withSuggestRefused(latest, engine.id), asked: true }
         ));
         if (ok) {
-          state.settings.searchEngine = engine.id;
-          saveAndRender();
+          commitSettings({ searchEngine: engine.id });
           if (settingsDialog.open) renderPermissionsCenter();
         } else if (!next.on) {
           await releaseUnusedSuggestOrigins();
@@ -3217,8 +3576,7 @@ searchInput.addEventListener('keydown', (e) => {
     const next = nextEngine(activeSearchEngine().id, currentEngines(), e.shiftKey ? -1 : 1);
     if (!next) return;
     e.preventDefault();
-    state.settings.searchEngine = next.id;
-    saveAndRender();
+    commitSettings({ searchEngine: next.id });
     scheduleSuggest(true);
   } else if (e.altKey && e.key === 'ArrowDown') {
     e.preventDefault();
@@ -3296,8 +3654,7 @@ document.addEventListener('keydown', (e) => {
   if (zen || document.body.dataset.homeView === 'workspace') return;
   const switchGroup = (group) => {
     if (!group || group.id === activeGroup().id) return;
-    state.activeGroup = group.id;
-    saveAndRender();
+    switchActiveGroup(group.id);
   };
   const switchable = visibleNow();
   const groupIdx = groupShortcutIndex(e);
@@ -3374,10 +3731,7 @@ addEventListener('wheel', (e) => {
   const switchable = visibleNow();
   const i = switchable.indexOf(activeGroup());
   const next = switchable[(i + (e.deltaY > 0 ? 1 : -1) + switchable.length) % switchable.length];
-  if (next) {
-    state.activeGroup = next.id;
-    saveAndRender();
-  }
+  if (next) switchActiveGroup(next.id);
 }, { passive: false });
 
 // ---------- clock ----------
@@ -3555,18 +3909,23 @@ async function drawBuiltinPhoto(bg) {
   if (remote && bg === photoBg) { galleryApi?.refreshStatus(); return; }
   const ask = ++photoAsk;
   photoStop?.abort();
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  const prevPhotoUrl = photoUrl;
   photoBg = remote ? bg : '';
   photoUrl = '';
   photoFailed = false;
-  if (!remote) { galleryApi?.refreshStatus(); return; }
+  if (!remote) {
+    if (prevPhotoUrl) setTimeout(() => URL.revokeObjectURL(prevPhotoUrl), 1000);
+    galleryApi?.refreshStatus();
+    return;
+  }
   galleryApi?.refreshStatus();
   photoStop = new AbortController();
   try {
     const blob = await builtinPhoto(bg, { signal: photoStop.signal });
-    if (ask !== photoAsk) return; // changed meanwhile
+    if (ask !== photoAsk) { if (prevPhotoUrl) URL.revokeObjectURL(prevPhotoUrl); return; } // changed meanwhile
     photoUrl = URL.createObjectURL(blob);
     $('#bg-layer').style.backgroundImage = `url("${photoUrl}")`;
+    if (prevPhotoUrl) setTimeout(() => URL.revokeObjectURL(prevPhotoUrl), 1000);
     galleryApi?.refreshStatus();
   } catch {
     if (ask === photoAsk) {
@@ -3610,16 +3969,125 @@ function groupDropBefore(button, e) {
 }
 function reorderGroup(id, targetId, before) {
   if (!id || !targetId || id === targetId) return;
-  const from = state.groups.findIndex((g) => g.id === id);
+  const ids = state.groups.map((g) => g.id);
+  const from = ids.indexOf(id);
   if (from < 0) return;
-  const [group] = state.groups.splice(from, 1);
-  const to = state.groups.findIndex((g) => g.id === targetId);
-  if (to < 0) {
-    state.groups.splice(from, 0, group);
-    return;
+  ids.splice(from, 1);
+  const to = ids.indexOf(targetId);
+  if (to < 0) return;
+  ids.splice(to + (before ? 0 : 1), 0, id);
+  const ownIds = ids.filter((gid) => !state.groups.find((g) => g.id === gid)?.team);
+  reorderGroups(ownIds).then(() => saveAndRender()).catch((err) => showError(err.message));
+}
+async function removeNodesAtomic(ids) {
+  const ownIds = [];
+  const byTeam = new Map();
+  for (const id of ids || []) {
+    const g = groupOf(id);
+    if (!g || locked(g)) continue;
+    if (g.team) {
+      if (!byTeam.has(g.team)) byTeam.set(g.team, new Set());
+      byTeam.get(g.team).add(id);
+    } else ownIds.push(id);
   }
-  state.groups.splice(to + (before ? 0 : 1), 0, group);
-  saveAndRender();
+  let undoId = '';
+  let count = 0;
+  if (ownIds.length) {
+    const plan = planRemove(state, ownIds);
+    const res = plan.ops.length ? await commitOps(plan.ops, { op: 'deleteNodes' }) : {};
+    undoId = res.undoId || '';
+    count += plan.count;
+  }
+  for (const [teamId, dropSet] of byTeam) {
+    const strip = (items) => (items || []).filter((it) => !dropSet.has(it.id)).map((it) => (it.dials ? { ...it, dials: strip(it.dials) } : it)).filter((it) => !it.dials || it.dials.length > 0);
+    await patchTeamGroups(teamId, (groups) => {
+      for (const g of groups) g.dials = strip(g.dials);
+    });
+    count += dropSet.size;
+  }
+  if (byTeam.size) render();
+  return { undoId, count };
+}
+async function moveDialAtomic(id, groupId, folderId = '', { toEnd = false } = {}) {
+  const from = groupOf(id);
+  const to = state.groups.find((g) => g.id === groupId);
+  if (!from || !to || locked(from) || locked(to)) return false;
+  const item = listOf(id)?.find((d) => d.id === id);
+  if (!item) return false;
+  const targetParent = folderId && findFolder(folderId) ? folderId : to.id;
+  if (!from.team && !to.team) {
+    const targetList = targetParent === to.id ? to.dials : (findFolder(targetParent)?.dials || []);
+    const oldFolder = folderOf(id);
+    if (targetParent === to.id && from.id === to.id && !oldFolder && (!toEnd || to.dials.at(-1)?.id === id)) return false;
+    const ops = targetParent === to.id && from.id !== to.id
+      ? planMoveTo(state, [id], to.id).ops
+      : [{ kind: item.dials ? 'folder' : 'dial', id, parent: targetParent, rank: rankBetween(targetList.at(-1)?.rank || '', '') }];
+    if (oldFolder && targetParent !== oldFolder.id && from.id === to.id) {
+      let cur = oldFolder;
+      let removedId = id;
+      while (cur && cur.id !== targetParent && cur.dials.every((d) => d.id === removedId)) {
+        ops.push({ kind: 'folder', id: cur.id, deleted: true });
+        removedId = cur.id;
+        cur = folderOf(cur.id);
+      }
+    }
+    if (!ops.length) return false;
+    if (toEnd && state.activeGroup !== to.id) setActiveGroup(to.id).catch(() => {});
+    await commitOps(ops, { op: 'moveDial' });
+    return true;
+  }
+  const cleanRefs = (n) => (n.dials ? { ...n, dials: n.dials.map(cleanRefs) } : (({ pic, ico, ...r }) => r)(n));
+  const rawCopy = structuredClone(item);
+  const movedItem = from.team !== to.team ? cleanRefs(rawCopy) : rawCopy;
+  if (from.team === to.team) {
+    await patchTeamGroups(from.team, (groups) => {
+      const strip = (arr) => {
+        const i = arr.findIndex((x) => x.id === id);
+        if (i >= 0) return arr.splice(i, 1)[0];
+        for (const x of arr) if (x.dials) { const got = strip(x.dials); if (got) return got; }
+        return null;
+      };
+      for (const g of groups) strip(g.dials);
+      const tgt = groups.find((g) => g.id === to.id);
+      if (tgt) tgt.dials.push(movedItem);
+    });
+    render();
+    return true;
+  }
+  if (!from.team && to.team) {
+    const thumbData = item.thumb?.cid ? await getBlobDataUrl(item.thumb.cid) : (item.thumb?.url || '');
+    const iconData = item.siteIcon?.cid ? await getBlobDataUrl(item.siteIcon.cid) : (item.siteIcon?.url || '');
+    const teamItem = item.dials ? movedItem : { id: item.id, url: item.url, title: item.title, image: thumbData, ...(iconData && { icon: iconData }) };
+    await patchTeamGroups(to.team, (groups) => {
+      const tgt = groups.find((g) => g.id === to.id);
+      if (tgt) tgt.dials.push(teamItem);
+    });
+    const delPlan = planRemove(state, [id]);
+    if (delPlan.ops.length) await commitOps(delPlan.ops, { op: 'moveToTeam' });
+    return true;
+  }
+  if (from.team && !to.team) {
+    const ops = [];
+    const pushTeamToPersonal = (n, parentId, rank) => {
+      if (n.dials) {
+        ops.push({ kind: 'folder', id: n.id, parent: parentId, name: n.name || t('folder'), rank, deleted: false });
+        let r = '';
+        for (const c of n.dials) { r = rankBetween(r, ''); pushTeamToPersonal(c, n.id, r); }
+      } else {
+        ops.push({ kind: 'dial', id: n.id, parent: parentId, url: n.url, title: n.title || '', rank, ...(n.image && { thumb: importedThumbOf(n.image) }), ...(n.icon && { siteIcon: { dataUrl: n.icon, urlKey: n.url } }), deleted: false });
+      }
+    };
+    const tgtList = targetParent === to.id ? to.dials : (findFolder(targetParent)?.dials || []);
+    pushTeamToPersonal(movedItem, targetParent, rankBetween(tgtList.at(-1)?.rank || '', ''));
+    await commitOps(ops, { op: 'moveFromTeam' });
+    await patchTeamGroups(from.team, (groups) => {
+      const strip = (arr) => arr.filter((x) => x.id !== id).map((x) => (x.dials ? { ...x, dials: strip(x.dials) } : x)).filter((x) => !x.dials || x.dials.length > 0);
+      for (const g of groups) g.dials = strip(g.dials);
+    });
+    render();
+    return true;
+  }
+  return false;
 }
 // A page dragged from the drawer (bookmarks and history) is a new dial that is in no list until it is dropped: adopt()
 // then puts it at the end of the group it lands in, or, if that group has the address already, drags that dial instead,
@@ -3677,11 +4145,23 @@ function wireDrag(li) {
   li.addEventListener('drop', (e) => {
     if (card()) return;
     e.preventDefault();
-    if (!shownGroup() || !listOf(li.dataset.id)) return endDrag(); // deleted meanwhile: a drawer page is not added either
-    adopt();
-    const moved = dropsInto(li, e) ? putInto(state, dragId, li.dataset.id, { id: uid(), name: t('folder') })
-      : placeBefore(state, dragId, li.dataset.id);
-    if (moved) saveAndRender();
+    if (!shownGroup() || !listOf(li.dataset.id)) return endDrag();
+    if (dragNew) {
+      const incoming = dragNew;
+      dragNew = null;
+      const tgtG = groupOf(li.dataset.id);
+      if (!tgtG || locked(tgtG)) return;
+      const same = dialsOf(tgtG).find((d) => sameUrl(d.url, incoming.url));
+      if (!same) {
+        addDialAtomic(tgtG.id, { url: incoming.url, title: incoming.title, image: '' }, { folderId: folderOf(li.dataset.id)?.id || '', beforeId: li.dataset.id });
+        return;
+      }
+      dragId = same.id;
+    }
+    const plan = dropsInto(li, e)
+      ? planPutInto(state, dragId, li.dataset.id, { id: uid(), name: t('folder') })
+      : planPlaceBefore(state, dragId, li.dataset.id);
+    if (plan.moved) commitOps(plan.ops, { op: 'reorderNode' });
   });
 }
 // Dropping on the "+" tile moves the dial or folder to the end; a dial from a folder leaves it.
@@ -3691,21 +4171,14 @@ $('#grid').addEventListener('drop', (e) => {
   e.preventDefault();
   const group = shownGroup();
   if (!group) return endDrag();
-  adopt();
-  if (listOf(dragId)) { group.dials.push(take(dragId)); saveAndRender(); }
+  if (dragNew) {
+    const incoming = dragNew;
+    dragNew = null;
+    if (!hasAddress(group, incoming)) addDialAtomic(group.id, { url: incoming.url, title: incoming.title, image: '' });
+    return;
+  }
+  if (listOf(dragId)) moveDialAtomic(dragId, group.id, '', { toEnd: true });
 });
-
-// Returns true if the dial or folder moved; the caller saves. It goes to the end of the group, a dial from a folder
-// leaving it, also when the group is its own. Never into or out of a group the user can't change.
-function moveDial(id, groupId) {
-  const from = groupOf(id);
-  const to = state.groups.find((g) => g.id === groupId);
-  if (!from || !to || locked(from) || locked(to) || to.dials.some((d) => d.id === id)) return false;
-  const item = take(id);
-  if (from.team !== to.team) clearMediaRefs([{ dials: [item] }]);
-  to.dials.push(item);
-  return true;
-}
 
 // Cancel is a plain button, not a submit one: Enter in a field submits with the form's first submit button, Save.
 for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => b.closest('dialog').close());
@@ -3788,7 +4261,11 @@ function refreshPreview() {
   const url = normalizeUrl(dialForm.url.value);
   const fetched = pendingIcon && pendingIconFor === url ? pendingIcon : '';
   const shown = pendingImage ? withImageFit(pendingImage, pendingFit) : fetched;
-  $('#dial-preview').replaceWith(Object.assign(thumbEl(url, shown, dialForm.title.value.trim(), true), { id: 'dial-preview' }));
+  const previewThumb = pendingImage ? (editingId && pendingImage === withImageFit(initialDialImage, '') ? findDial(editingId)?.thumb : null) : null;
+  const previewMeta = pendingImage && (previewThumb || pendingFit)
+    ? { thumb: { ...(previewThumb || {}), ...(pendingFit ? { fit: pendingFit } : null) } }
+    : null;
+  $('#dial-preview').replaceWith(Object.assign(thumbEl(url, shown, dialForm.title.value.trim(), true, false, previewMeta), { id: 'dial-preview' }));
   $('#dial-preview').classList.add('preview');
   $('#clear-image').hidden = !(pendingImage || (initialHasPic && !imageCleared));
   fitGroup.hidden = !pendingImage;
@@ -3823,13 +4300,13 @@ function refreshPreview() {
 // `copy`: a dial of a team group the user can't change, copied as a new dial into one of their own groups.
 function openDialDialog(dial, copy = false, folderId = '', options = {}) {
   editingId = copy ? null : dial?.id ?? null;
-  initialDialImage = copy ? '' : dial?.image || '';
+  initialDialImage = copy ? '' : (dial?.image || dialThumbUrl(dial) || '');
   initialHasPic = !copy && !initialDialImage && Boolean(dial?.pic);
   imageCleared = false;
   imageTouched = false;
-  pendingFit = imageFit(initialDialImage);
+  pendingFit = copy ? '' : (dial?.thumb?.fit || imageFit(initialDialImage));
   pendingImage = pendingFit ? withImageFit(initialDialImage, '') : initialDialImage;
-  pendingIcon = copy ? '' : dial?.icon || '';
+  pendingIcon = copy ? '' : (dial?.icon || dialSiteIconUrl(dial) || '');
   pendingIconFor = copy ? '' : dial?.url || '';
   dialOpenings++;
   titleHint = { url: '', title: '' };
@@ -4036,11 +4513,14 @@ async function addCatalogSite(site, cell) {
   }
   cell.disabled = true; // a second click while the first save is still open must not add it twice
   cell.classList.add('added');
-  const dial = addDial(state, groupId, { url: site.url, title: site.name, image: '' });
-  placeCatalogDial(dial, groupId);
-  const saved = await saveAndRender();
+  const folderId = dialForm.folder.value;
+  const dial = await addDialAtomic(groupId, { url: site.url, title: site.name, image: '' }, { folderId });
+  if (folderId === NEW_FOLDER && dial) {
+    const madeFolder = folderOf(dial.id);
+    if (madeFolder) listFolders(madeFolder.id);
+  }
   refreshCatalogAdded();
-  if (saved) afterNewDial(dial);
+  if (dial) afterNewDial(dial);
 }
 
 // An address that isn't one, or that the chosen group already has, stops Save; the browser shows why at the field.
@@ -4139,7 +4619,7 @@ $('#dial-fetch-meta').addEventListener('click', async (e) => {
   }
 });
 
-dialDialog.addEventListener('close', () => {
+dialDialog.addEventListener('close', async () => {
   if (dialDialog.returnValue !== 'save') {
     if (pendingSharp) { // the save never landed: give back whatever the request got
       pendingSharp.then(() => chrome.permissions.remove({ origins: HOSTS })).then(() => mendAccess()).catch(() => {});
@@ -4150,60 +4630,93 @@ dialDialog.addEventListener('close', () => {
   const url = normalizeUrl(dialForm.url.value);
   if (!url) return;
   const initialClean = withImageFit(initialDialImage, '');
-  const initialFit = imageFit(initialDialImage);
+  const initialFit = editingId ? (findDial(editingId)?.thumb?.fit || imageFit(initialDialImage)) : imageFit(initialDialImage);
   const nextImage = pendingImage
     ? (pendingImage === initialClean && pendingFit === initialFit ? initialDialImage : withImageFit(pendingImage, pendingFit))
     : '';
-  const fields = { url, title: dialForm.title.value.trim() || packEntry(url)?.name || (titleHint.url === url && titleHint.title) || '', image: nextImage };
+  const title = dialForm.title.value.trim() || packEntry(url)?.name || (titleHint.url === url && titleHint.title) || '';
   const groupId = dialForm.group.value;
+  const folderVal = dialForm.folder.value;
   const adding = !editingId;
-  let dial = editingId && findDial(editingId);
-  if (dial) {
-    // What a synced list still names for the dial (sync.js) goes with what it was for: a thumbnail the user has just
-    // changed or cleared (including while the picture was still being fetched), the icon of the site it no longer opens.
-    const imageUntouched = !imageTouched && !imageCleared;
-    if (imageCleared || (!imageUntouched && fields.image !== (dial.image || ''))) delete dial.pic;
-    if (url !== dial.url) ['icon', 'ico'].forEach((key) => delete dial[key]);
-    if (imageUntouched) delete fields.image;
-    Object.assign(dial, fields);
+  const existing = editingId && findDial(editingId);
+  const existingGroup = existing && groupOf(existing.id);
+  const targetGroupObj = state.groups.find((g) => g.id === groupId);
+  const fetchedIcon = pendingIcon && pendingIconFor === url ? pendingIcon : '';
+  let savedDial = null;
+
+  if (existing && existingGroup && !existingGroup.team && targetGroupObj && !targetGroupObj.team) {
+    const patch = { kind: 'dial', id: existing.id, url, title };
+    if (imageCleared) patch.thumb = null;
+    else if (imageTouched) {
+      patch.thumb = (pendingImage === initialClean && existing.thumb?.cid)
+        ? { ...existing.thumb, source: existing.thumb.source || 'custom', fit: pendingFit }
+        : dialPatchThumb(nextImage, pendingFit);
+    }
+    if (url !== existing.url) patch.siteIcon = fetchedIcon ? { dataUrl: fetchedIcon, urlKey: url } : null;
+    else if (fetchedIcon && fetchedIcon !== dialSiteIconUrl(existing)) patch.siteIcon = { dataUrl: fetchedIcon, urlKey: url };
+    const ops = [patch];
+    const oldFolder = folderOf(existing.id);
+    if (folderVal === NEW_FOLDER) {
+      const fid = uid();
+      const parent = existingGroup.id === targetGroupObj.id ? (oldFolder?.id || targetGroupObj.id) : targetGroupObj.id;
+      const parentList = parent === targetGroupObj.id ? targetGroupObj.dials : (findFolder(parent)?.dials || []);
+      ops.push({ kind: 'folder', id: fid, parent, name: t('folder'), rank: existing.rank || rankBetween(parentList.at(-1)?.rank || '', ''), deleted: false });
+      patch.parent = fid;
+    } else if (!folderVal && (oldFolder || existingGroup.id !== targetGroupObj.id)) {
+      patch.parent = targetGroupObj.id;
+      patch.rank = rankBetween(targetGroupObj.dials.at(-1)?.rank || '', '');
+    } else if (folderVal && oldFolder?.id !== folderVal) {
+      patch.parent = folderVal;
+      patch.rank = rankBetween((findFolder(folderVal)?.dials || []).at(-1)?.rank || '', '');
+    }
+    if (patch.parent && oldFolder && patch.parent !== oldFolder.id) {
+      let cur = oldFolder;
+      let removedId = existing.id;
+      while (cur && cur.id !== patch.parent && cur.dials.every((d) => d.id === removedId)) {
+        ops.push({ kind: 'folder', id: cur.id, deleted: true });
+        removedId = cur.id;
+        cur = folderOf(cur.id);
+      }
+    }
+    await commitOps(ops, { op: 'editDial', forbidOverwriteCustom: false });
+    savedDial = findDial(existing.id) || existing;
+  } else if (existing && existingGroup?.team && targetGroupObj?.team === existingGroup.team) {
+    await patchTeamGroups(existingGroup.team, (groups) => {
+      const findD = (list) => { for (const it of list || []) { if (!it.dials && it.id === existing.id) return it; const d = it.dials && findD(it.dials); if (d) return d; } return null; };
+      for (const g of groups) {
+        const d = findD(g.dials);
+        if (d) {
+          d.url = url;
+          d.title = title;
+          if (imageCleared) { d.image = ''; delete d.pic; }
+          else if (imageTouched) { d.image = nextImage; delete d.pic; }
+          if (url !== existing.url) { delete d.icon; delete d.ico; }
+          if (fetchedIcon && fetchedIcon !== d.icon) { d.icon = fetchedIcon; delete d.ico; }
+        }
+      }
+    });
+    render();
+    savedDial = findDial(existing.id) || existing;
+  } else if (existing) {
+    await removeNodesAtomic([existing.id]);
+    savedDial = await addDialAtomic(groupId, { url, title, image: imageCleared ? '' : nextImage, fit: pendingFit, icon: fetchedIcon }, { folderId: folderVal });
+  } else {
+    savedDial = await addDialAtomic(groupId, { url, title, image: imageCleared ? '' : nextImage, fit: pendingFit, icon: fetchedIcon }, { folderId: folderVal });
   }
-  else dial = addDial(state, groupId, fields); // a new dial, or one removed elsewhere while this dialog was open
-  if (pendingIcon && pendingIconFor === url && pendingIcon !== dial.icon) { // the icon "Fetch title & icon" found for this address
-    dial.icon = pendingIcon;
-    delete dial.ico;
-  }
-  // Where it goes: into the chosen folder, into a new one (where the dial was, if it was in that group), or loose
-  // into the group. A dial that is there already stays where it is.
-  const folder = findFolder(dialForm.folder.value);
-  if (dialForm.folder.value === NEW_FOLDER) {
-    const from = groupOf(dial.id);
-    const group = targetGroup(state, groupId);
-    const list = from === group ? listOf(dial.id) : group.dials;
-    const i = list.findIndex((d) => d.id === dial.id);
-    take(dial.id);
-    if (from && group && from.team !== group.team) clearMediaRefs([{ dials: [dial] }]);
-    list.splice(i < 0 ? list.length : i, 0, { id: uid(), name: t('folder'), dials: [dial] });
-  } else if (!folder) moveDial(dial.id, groupId);
-  else if (folderOf(dial.id) !== folder) {
-    const from = groupOf(dial.id);
-    const to = groupOf(folder.id);
-    if (from && to && from.team !== to.team) clearMediaRefs([{ dials: [dial] }]);
-    folder.dials.push(take(dial.id));
-  }
-  saveAndRender().then((saved) => { if (adding && saved) afterNewDial(dial); });
-  if (pendingSharp) { // "Get sharper icons" asked inside the save: fetch this one's icon too, silently
+  if (adding && savedDial) afterNewDial(savedDial);
+  if (pendingSharp && savedDial) {
     const granted = pendingSharp;
     pendingSharp = null;
-    startSharp([dial], granted, () => {});
+    startSharp([savedDial], granted, () => {});
   }
 });
 
-$('#delete-dial').addEventListener('click', () => {
+$('#delete-dial').addEventListener('click', async () => {
   const dial = findDial(editingId);
-  const record = dial && remove(state, [dial.id]);
   dialDialog.close('deleted');
-  saveAndRender();
-  if (dial) offerUndo(t('deletedNamed', tidyTitle(dial.title) || hostOf(dial.url)), record);
+  if (!dial) return;
+  const res = await removeNodesAtomic([dial.id]);
+  offerUndo(t('deletedNamed', tidyTitle(dial.title) || hostOf(dial.url)), res.undoId ? { undoId: res.undoId } : null);
 });
 
 // ---------- group dialog ----------
@@ -4228,7 +4741,7 @@ function openGroupDialog(group, moving = null, { expandLook = false } = {}) {
   groupDialog.showModal();
 }
 $('#add-group').addEventListener('click', () => openGroupDialog(null));
-groupDialog.addEventListener('close', () => {
+groupDialog.addEventListener('close', async () => {
   const moving = movingIds;
   movingIds = null;
   const hadPreview = Boolean(previewGroupLook);
@@ -4239,26 +4752,47 @@ groupDialog.addEventListener('close', () => {
   }
   const name = groupForm.name.value.trim();
   if (!name) return;
-  let lookGroup = null;
   if (editingGroupId) {
     const group = state.groups.find((g) => g.id === editingGroupId);
     if (group) {
-      group.name = name; // else it was deleted elsewhere meanwhile
-      lookGroup = group;
+      if (group.team) {
+        await patchTeamGroups(group.team, (groups) => {
+          const g = groups.find((x) => x.id === group.id);
+          if (g) g.name = name;
+        });
+        render();
+      } else {
+        await renameGroup(group.id, name);
+        await saveGroupLook(group);
+        await saveAndRender();
+      }
     }
-  } else {
-    const group = { id: uid(), name, dials: [], ...(groupForm.team.value && { team: groupForm.team.value }) };
-    state.groups.push(group);
-    if (group.team) {
-      if (activeWorkspaceObj()) state.settings.activeWorkspace = ''; // a team group is never part of a Space
-    } else {
-      includeInActiveWorkspace(group.id);
-    }
-    if (moving) return moveTicked(moving, group.id, true); // the group being viewed stays on screen
-    state.activeGroup = group.id;
+    return;
   }
-  saveGroupLook(lookGroup);
-  saveAndRender();
+  const gid = uid();
+  const teamId = groupForm.team.value;
+  if (teamId) {
+    await patchTeamGroups(teamId, (groups) => { groups.push({ id: gid, name, dials: [] }); });
+    if (activeWorkspaceObj()) await patchSettings({ activeWorkspace: '' });
+    await setActiveGroup(gid);
+    refreshState();
+    render();
+    if (moving) moveTicked(moving, gid, false, name);
+    return;
+  }
+  if (moving) {
+    await moveTicked(moving, gid, true, name);
+    const wsOp = includeWorkspaceSettingOp(gid);
+    if (wsOp) await commitOps([wsOp], { op: 'workspace' });
+    return;
+  }
+  await addGroup({ id: gid, name });
+  const wsOp = includeWorkspaceSettingOp(gid);
+  if (wsOp) await applyBatch([wsOp], { op: 'workspace' });
+  await setActiveGroup(gid);
+  refreshState();
+  render();
+  shareLook();
 });
 // Always asks first, and keeps the user's last own group. A team group goes for everyone in the team. False when the
 // user says no.
@@ -4270,10 +4804,24 @@ function deleteGroup(id) {
   const question = group.team ? t('confirmDeleteTeamGroup', group.name, teamName(group))
     : n ? t('confirmDeleteGroup', group.name, plural(n, 'nDials')) : t('confirmDeleteEmptyGroup', group.name);
   if (!confirm(question)) return false;
-  state.groups = state.groups.filter((g) => g !== group);
-  if (Array.isArray(state.settings.workspaces)) state.settings.workspaces = pruneWorkspaces(state.settings.workspaces, state.groups.map((g) => g.id));
-  if (state.settings.groupLooks) delete state.settings.groupLooks[group.id];
-  saveAndRender();
+  if (group.team) {
+    patchTeamGroups(group.team, (groups) => {
+      const i = groups.findIndex((g) => g.id === group.id);
+      if (i >= 0) groups.splice(i, 1);
+    }).then(() => render());
+    return true;
+  }
+  const settingOps = [];
+  if (Array.isArray(state.settings.workspaces)) {
+    const keepIds = state.groups.filter((g) => g.id !== group.id).map((g) => g.id);
+    settingOps.push({ kind: 'setting', id: 'workspaces', value: pruneWorkspaces(state.settings.workspaces, keepIds) });
+  }
+  if (state.settings.groupLooks?.[group.id]) {
+    const nextLooks = { ...state.settings.groupLooks };
+    delete nextLooks[group.id];
+    settingOps.push({ kind: 'setting', id: 'groupLooks', value: nextLooks });
+  }
+  repoDeleteGroup(group.id).then(() => (settingOps.length ? applyBatch(settingOps, { op: 'deleteGroupCleanup' }) : null)).then(() => saveAndRender()).catch((err) => showError(err.message));
   return true;
 }
 $('#delete-group').addEventListener('click', () => { if (deleteGroup(editingGroupId)) groupDialog.close('deleted'); });
@@ -4314,18 +4862,20 @@ function moveGroup(id, by) {
   const shown = visibleNow();
   const vi = shown.findIndex((g) => g.id === id);
   const neighbor = vi >= 0 ? shown[vi + by] : null;
-  const i = state.groups.findIndex((g) => g.id === id);
-  if (!neighbor || i < 0) return;
-  const [moving] = state.groups.splice(i, 1);
-  const at = state.groups.findIndex((g) => g.id === neighbor.id);
-  state.groups.splice(at + (by > 0 ? 1 : 0), 0, moving);
-  saveAndRender();
+  if (!neighbor) return;
+  const ownIds = ownGroups(state.groups).map((g) => g.id);
+  const i = ownIds.indexOf(id);
+  const ni = ownIds.indexOf(neighbor.id);
+  if (i < 0 || ni < 0) return;
+  const [moving] = ownIds.splice(i, 1);
+  ownIds.splice(ownIds.indexOf(neighbor.id) + (by > 0 ? 1 : 0), 0, moving);
+  reorderGroups(ownIds).then(() => saveAndRender()).catch((err) => showError(err.message));
 }
 $('#menu-add-dial').addEventListener('click', () => {
   const group = state.groups.find((g) => g.id === menuGroupId);
   groupMenu.hidePopover();
   if (!group || locked(group)) return;
-  if (state.activeGroup !== group.id) { state.activeGroup = group.id; saveAndRender(); }
+  if (state.activeGroup !== group.id) switchActiveGroup(group.id);
   openDialDialog(null);
 });
 $('#menu-open-all').addEventListener('click', () => {
@@ -4336,16 +4886,19 @@ $('#menu-open-all').addEventListener('click', () => {
 $('#menu-left').addEventListener('click', () => { groupMenu.hidePopover(); moveGroup(menuGroupId, -1); });
 $('#menu-right').addEventListener('click', () => { groupMenu.hidePopover(); moveGroup(menuGroupId, 1); });
 // A new team group with a copy of the group's dials, published to the team when saved.
-function copyToTeam(group, team) {
-  const again = (d) => {
-    const { pic, ico, ...rest } = d;
-    return { ...rest, id: uid(), ...(d.dials && { dials: d.dials.map(again) }) };
+async function copyToTeam(group, team) {
+  const copyNode = async (d) => {
+    if (d.dials) return { id: uid(), name: d.name, dials: await Promise.all(d.dials.map(copyNode)) };
+    const image = d.image || (d.thumb?.cid ? await getBlobDataUrl(d.thumb.cid) : (d.thumb?.url || ''));
+    const icon = d.icon || (d.siteIcon?.cid ? await getBlobDataUrl(d.siteIcon.cid) : (d.siteIcon?.url || ''));
+    return { id: uid(), url: d.url, title: d.title || '', image, ...(icon && { icon }) };
   };
-  const copy = { ...again(group), team };
-  state.groups.push(copy);
-  if (activeWorkspaceObj()) state.settings.activeWorkspace = ''; // team groups sit outside Spaces
-  state.activeGroup = copy.id;
-  saveAndRender();
+  const copy = { id: uid(), name: group.name, team, dials: await Promise.all((group.dials || []).map(copyNode)) };
+  await patchTeamGroups(team, (groups) => { groups.push(copy); });
+  if (activeWorkspaceObj()) await patchSettings({ activeWorkspace: '' });
+  await setActiveGroup(copy.id);
+  refreshState();
+  render();
 }
 $('#menu-rename').addEventListener('click', () => {
   groupMenu.hidePopover();
@@ -4593,9 +5146,7 @@ const addPageButton = (li, url, title) => {
   };
   mark(dialsOf(group).some((d) => sameUrl(d.url, url)));
   add.addEventListener('click', () => {
-    addDial(state, group.id, { url, title: shortTitle(title) });
-    mark(true);
-    saveAndRender();
+    addDialAtomic(group.id, { url, title: shortTitle(title) }).then(() => mark(true));
   });
   li.addEventListener('dragstart', (e) => startPageDrag(e, url, title));
   li.addEventListener('dragend', endDrag);
@@ -4758,11 +5309,18 @@ async function saveWindowTabs() {
   const names = new Set(state.groups.map((g) => g.name.toLowerCase()));
   let name = base;
   for (let n = 2; names.has(name.toLowerCase()); n++) name = `${base} ${n}`;
-  const group = { id: uid(), name, dials: sites };
-  state.groups.push(group);
-  includeInActiveWorkspace(group.id);
-  state.activeGroup = group.id;
-  await saveAndRender(redraw);
+  const gid = uid();
+  const ranks = rebalanceRanks(sites.length);
+  const ops = [
+    { kind: 'group', id: gid, name, rank: rankBetween(ownGroups(state.groups).at(-1)?.rank || '', ''), deleted: false },
+    ...sites.map((s, i) => ({ kind: 'dial', id: uid(), parent: gid, url: s.url, title: s.title, rank: ranks[i], deleted: false })),
+  ];
+  const wsOp = includeWorkspaceSettingOp(gid);
+  if (wsOp) ops.push(wsOp);
+  await commitOps(ops, { op: 'saveWindowTabs', draw: redraw });
+  await setActiveGroup(gid);
+  refreshState();
+  redraw();
   drawer.close();
   showError(t('tabsSessionSaved', plural(sites.length, 'nDials'), name), true);
 }
@@ -4874,9 +5432,7 @@ function pageItem(url, title) {
   };
   mark(dialsOf(group).some((d) => sameUrl(d.url, url)));
   add.addEventListener('click', () => {
-    addDial(state, group.id, { url, title: shortTitle(title) });
-    mark(true);
-    saveAndRender();
+    addDialAtomic(group.id, { url, title: shortTitle(title) }).then(() => mark(true));
   });
   li.addEventListener('dragstart', (e) => startPageDrag(e, url, title));
   li.addEventListener('dragend', endDrag);
@@ -4896,18 +5452,77 @@ editor.dataset.placeholder = t('notePlaceholder');
 document.execCommand('defaultParagraphSeparator', false, 'p');
 let noteId = null; // the note in the editor
 let shownRev = null; // and which version of it
+let shownBaseSeen = null; // branch/hlc snapshot the editor actually displayed
+let shownBodyReady = false;
 let noteTimer = null;
-const currentNote = () => readyNotes(state.notes).find((n) => n.id === noteId); // a note waiting for its body isn't shown (notes.js)
+let draftNote = null; // unsaved new blank note before user types
+const noteBaseSeenOf = (note) => (note && typeof note.actor === 'string' && note.hlc ? { [note.actor]: note.hlc } : null);
+const NOTE_CID_IMG_RE = /<img\b[^>]*>/gi;
+const NOTE_DATA_CID_RE = /\bdata-cid\s*=\s*(["'])([A-Za-z0-9_-]{32})\1/i;
+const renderNoteHtml = (raw) => {
+  const cleaned = clean(raw || '');
+  if (!cleaned.includes('data-cid')) return cleaned;
+  return cleaned.replace(NOTE_CID_IMG_RE, (tag) => {
+    const m = NOTE_DATA_CID_RE.exec(tag);
+    if (!m) return tag;
+    const cid = m[2];
+    activeMediaCids.add(cid);
+    const url = cidUrlMap.get(cid);
+    if (!url) { ensureCidLoaded(cid); return tag; }
+    return tag.replace(/\s*\bsrc\s*=\s*(["'])[^"']*\1/gi, '').replace(/^<img\b/i, `<img src="${url}"`);
+  });
+};
+const hydrateNoteImages = (root) => {
+  if (!root?.querySelectorAll) return;
+  for (const img of root.querySelectorAll('img[data-cid]')) {
+    const cid = img.getAttribute('data-cid') || '';
+    if (!/^[A-Za-z0-9_-]{32}$/.test(cid)) continue;
+    activeMediaCids.add(cid);
+    const url = cidUrlMap.get(cid);
+    if (url) { if (img.getAttribute('src') !== url) img.setAttribute('src', url); }
+    else ensureCidLoaded(cid);
+  }
+};
+const serializeNoteHtml = (raw) => {
+  const cleaned = clean(raw || '');
+  const cids = new Set();
+  const html = cleaned.replace(NOTE_CID_IMG_RE, (tag) => {
+    const m = NOTE_DATA_CID_RE.exec(tag);
+    if (!m) return tag;
+    cids.add(m[2]);
+    return tag.replace(/\s*\bsrc\s*=\s*(["'])blob:[^"']*\1/gi, '');
+  });
+  return { html, mediaCids: [...cids].sort() };
+};
+const noteHtmlOf = (n) => {
+  if (!n) return '';
+  if (n.html) return n.html;
+  if (n.bodyCid && noteBodyCache.has(n.bodyCid)) return noteBodyCache.get(n.bodyCid);
+  if (n.bodyCid && !noteBodyPending.has(n.bodyCid)) {
+    noteBodyPending.add(n.bodyCid);
+    getBlob(n.bodyCid).then(async (blob) => {
+      noteBodyPending.delete(n.bodyCid);
+      if (!blob) return;
+      const text = await blob.text();
+      noteBodyCache.set(n.bodyCid, text);
+      if (text.includes('data-cid')) for (const m of text.matchAll(/\bdata-cid\s*=\s*(["'])([A-Za-z0-9_-]{32})\1/gi)) { activeMediaCids.add(m[2]); ensureCidLoaded(m[2]); }
+      if (notesDialog.open) showNotes();
+      drawSticky();
+    }).catch(() => { noteBodyPending.delete(n.bodyCid); });
+  }
+  return '';
+};
+const currentNote = () => (draftNote && draftNote.id === noteId ? draftNote : readyNotes(state.notes).find((n) => n.id === noteId));
 const notesInOrder = () => orderedNotes(readyNotes(state.notes), state.settings.pinnedNotes);
 const textOf = (html) => new DOMParser().parseFromString(clean(html).replace(/<\/(p|h\d|li|blockquote|pre|td|th)>|<br>/g, '\n'), 'text/html').body.textContent;
 const noteBlank = (html) => !textOf(html).trim() && !/<(img|table|hr)\b/.test(html);
-const noteTitle = (note) => textOf(note.html).split('\n').map((line) => line.trim()).filter(Boolean)[0] || t('newNote');
+const noteTitle = (note) => textOf(noteHtmlOf(note)).split('\n').map((line) => line.trim()).filter(Boolean)[0] || t('newNote');
 const markEmpty = () => editor.toggleAttribute('data-empty', noteBlank(editor.innerHTML));
 
 // What the user should know about their notes not syncing: the room is full, or sync failed.
 async function warnNotes() {
-  const { syncError, syncFull } = await chrome.storage.local.get(['syncError', 'syncFull']);
-  const text = state.settings.sync === false ? '' : syncError || ((await syncCode()) && syncFull && t('picturesFull')) || '';
+  const ch = await getSyncChannel();
+  const text = ch === 'off' ? '' : syncLastError || (lastQuotaExceeded && ch === 'browser' ? t('syncQuotaExceeded') : '');
   $('#notes-warning').textContent = text;
   $('#notes-warning').hidden = !text;
 }
@@ -4917,15 +5532,18 @@ function showNotes() {
   if (!currentNote()) pickNote(notesInOrder()[0]?.id, false);
   const pinned = new Set(state.settings.pinnedNotes || []);
   const needle = $('#note-search').value.trim().toLowerCase();
-  const listed = notesInOrder().filter((note) => !needle || textOf(note.html).toLowerCase().includes(needle));
+  const listed = notesInOrder().filter((note) => !needle || textOf(noteHtmlOf(note)).toLowerCase().includes(needle));
   const rows = listed.map((note) => {
-    const [title, second = ''] = textOf(note.html).split('\n').map((line) => line.trim()).filter(Boolean);
+    const [title, second = ''] = textOf(noteHtmlOf(note)).split('\n').map((line) => line.trim()).filter(Boolean);
     const li = document.createElement('li');
     if (note.id === noteId) li.setAttribute('aria-current', 'true');
     const titleEl = document.createElement('span');
     titleEl.className = 'title';
     if (pinned.has(note.id)) titleEl.append(icon('i-pin'));
     titleEl.append(Object.assign(document.createElement('span'), { textContent: title || t('newNote') }));
+    if (note.conflict || note.id.startsWith('cf_')) {
+      titleEl.append(Object.assign(document.createElement('span'), { className: 'note-conflict-badge', textContent: t('noteConflictBadge') }));
+    }
     li.append(titleEl,
       Object.assign(document.createElement('span'), { className: 'more', textContent: [when(note.at), second].filter(Boolean).join(' · ') }));
     li.addEventListener('click', () => { pickNote(note.id); editor.focus(); });
@@ -4936,7 +5554,7 @@ function showNotes() {
   const note = currentNote();
   const isPinned = note && pinned.has(note.id);
   const pin = $('#note-pin');
-  pin.disabled = !note;
+  pin.disabled = !note || Boolean(draftNote && note.id === draftNote.id);
   pin.setAttribute('aria-pressed', String(Boolean(isPinned)));
   pin.title = t(isPinned ? 'unpinNote' : 'pinNote');
   pin.setAttribute('aria-label', pin.title);
@@ -4944,36 +5562,65 @@ function showNotes() {
   exportButton.disabled = !note;
   const stickyButton = $('#note-sticky');
   const isSticky = note && state.settings.stickyNote === note.id;
-  stickyButton.disabled = !note;
+  stickyButton.disabled = !note || Boolean(draftNote && note.id === draftNote.id);
   stickyButton.setAttribute('aria-pressed', String(Boolean(isSticky)));
   stickyButton.title = t(isSticky ? 'unpinSticky' : 'stickyNote');
   stickyButton.setAttribute('aria-label', stickyButton.title);
-  if (note && note.rev !== shownRev && document.activeElement !== editor) { // changed elsewhere meanwhile
-    editor.innerHTML = clean(note.html) || '<p><br></p>'; // a first line in a paragraph, as the rest
-    shownRev = note.rev;
+  const nRev = note ? noteRevOf(note) : null;
+  const raw = note ? noteHtmlOf(note) : '';
+  const bodyReady = Boolean(raw) || !note?.bodyCid;
+  if (note && (nRev !== shownRev || (bodyReady && !shownBodyReady)) && document.activeElement !== editor) { // changed elsewhere or body arrived
+    editor.innerHTML = renderNoteHtml(raw) || '<p><br></p>';
+    shownRev = nRev;
+    shownBaseSeen = noteBaseSeenOf(note);
+    shownBodyReady = bodyReady;
     markEmpty();
+  } else if (note && bodyReady && !shownBodyReady && noteBlank(editor.innerHTML)) {
+    editor.innerHTML = renderNoteHtml(raw) || '<p><br></p>';
+    shownBaseSeen = noteBaseSeenOf(note);
+    shownBodyReady = true;
+    markEmpty();
+  } else {
+    hydrateNoteImages(editor);
   }
 }
 
-// Put a note in the editor (none: a new one), storing the one that was there; an empty one other than it goes.
+// Put a note in the editor (none: a new draft note), storing the one that was there; empty persisted notes go on close.
 function pickNote(id, draw = true) {
   keepNote();
-  if (!id) state.notes.push(newNote());
-  const note = readyNotes(state.notes).find((n) => n.id === id) || state.notes.at(-1);
-  dropEmpty(note.id);
-  noteId = note.id;
-  shownRev = note.rev;
-  editor.innerHTML = clean(note.html) || '<p><br></p>'; // a first line in a paragraph, as the rest
+  if (!id) {
+    draftNote = newNote();
+    noteId = draftNote.id;
+    shownRev = noteRevOf(draftNote);
+    shownBaseSeen = null;
+  } else {
+    const found = readyNotes(state.notes).find((n) => n.id === id);
+    if (!found) {
+      draftNote = newNote();
+      noteId = draftNote.id;
+      shownRev = noteRevOf(draftNote);
+      shownBaseSeen = null;
+    } else {
+      draftNote = null;
+      noteId = found.id;
+      shownRev = noteRevOf(found);
+      shownBaseSeen = noteBaseSeenOf(found);
+    }
+  }
+  const active = currentNote();
+  const raw = noteHtmlOf(active);
+  shownBodyReady = Boolean(raw) || !active?.bodyCid;
+  editor.innerHTML = renderNoteHtml(raw) || '<p><br></p>';
   markEmpty();
   if (draw) showNotes();
 }
 
 function dropEmpty(keep) {
-  const kept = state.notes.filter((n) => n.id === keep || typeof n.html !== 'string' || !noteBlank(n.html));
-  if (kept.length === state.notes.length) return;
-  state.notes = kept;
-  if (state.settings.stickyNote && !kept.some((n) => n.id === state.settings.stickyNote)) state.settings.stickyNote = '';
-  saveAndRender();
+  const emptyIds = state.notes.filter((n) => n.id !== keep && !n.bodyCid && typeof n.html === 'string' && noteBlank(n.html)).map((n) => n.id);
+  if (!emptyIds.length) return;
+  const ops = emptyIds.map((id) => ({ kind: 'note', id, deleted: true }));
+  if (state.settings.stickyNote && emptyIds.includes(state.settings.stickyNote)) ops.push({ kind: 'setting', id: 'stickyNote', value: '' });
+  commitOps(ops, { op: 'dropEmptyNotes' });
 }
 
 // Store what the editor has, if it changed.
@@ -4982,11 +5629,35 @@ function keepNote() {
   clearTimeout(noteTimer);
   noteTimer = null;
   const note = currentNote();
-  const html = clean(editor.innerHTML);
-  if (!note || html === note.html) return;
-  edit(note, html);
-  shownRev = note.rev;
-  saveAndRender(redraw).then(() => { $('#note-status').textContent = t('noteSaved'); });
+  const { html, mediaCids } = serializeNoteHtml(editor.innerHTML);
+  if (!note) return;
+  if (draftNote && note.id === draftNote.id) {
+    if (noteBlank(html)) return;
+    const savedId = draftNote.id;
+    draftNote = null;
+    const bodyBlob = html.length > 4096 ? new Blob([html], { type: 'text/html;charset=utf-8' }) : null;
+    upsertNote({ id: savedId, html: bodyBlob ? '' : html, bodyBlob, mediaCids }).then(() => {
+      refreshState();
+      const created = state.notes.find((n) => n.id === savedId);
+      if (created) { noteId = created.id; shownRev = noteRevOf(created); shownBaseSeen = noteBaseSeenOf(created); }
+      $('#note-status').textContent = t('noteSaved');
+      if (notesDialog.open) showNotes();
+      shareLook();
+    }).catch((err) => showError(err.message));
+    return;
+  }
+  if (html === serializeNoteHtml(noteHtmlOf(note)).html) return;
+  const targetId = note.id;
+  const baseSeen = shownBaseSeen;
+  const bodyBlob = html.length > 4096 ? new Blob([html], { type: 'text/html;charset=utf-8' }) : null;
+  upsertNote({ id: targetId, html: bodyBlob ? '' : html, bodyBlob, mediaCids, baseSeen }).then(() => {
+    refreshState();
+    const updated = state.notes.find((n) => n.id === targetId);
+    if (updated) { noteId = updated.id; shownRev = noteRevOf(updated); shownBaseSeen = noteBaseSeenOf(updated); }
+    $('#note-status').textContent = t('noteSaved');
+    drawSticky();
+    shareLook();
+  }).catch((err) => showError(err.message));
 }
 const changed = () => {
   markEmpty();
@@ -5004,22 +5675,22 @@ $('#note-new').addEventListener('click', () => { pickNote(null); editor.focus();
 $('#note-search').addEventListener('input', showNotes);
 $('#note-pin').addEventListener('click', () => {
   const note = currentNote();
-  if (!note) return;
-  state.settings.pinnedNotes = togglePin(state.settings.pinnedNotes, note.id, state.notes.map((n) => n.id));
-  saveAndRender();
+  if (!note || (draftNote && note.id === draftNote.id)) return;
+  const pinned = new Set(state.settings.pinnedNotes || []);
+  const p = pinned.has(note.id) ? removeSettingItem('pinnedNotes', note.id) : setSettingItem('pinnedNotes', note.id, true);
+  p.then(() => saveAndRender()).catch((err) => showError(err.message));
 });
 $('#note-sticky').addEventListener('click', () => {
   keepNote();
   const note = currentNote();
-  if (!note) return;
-  state.settings.stickyNote = state.settings.stickyNote === note.id ? '' : note.id;
-  saveAndRender();
+  if (!note || (draftNote && note.id === draftNote.id)) return;
+  commitSettings({ stickyNote: state.settings.stickyNote === note.id ? '' : note.id });
 });
 $('#note-export').addEventListener('click', () => {
   keepNote();
   const note = currentNote();
   if (!note) return;
-  const markdown = noteToMarkdown(clean(note.html));
+  const markdown = noteToMarkdown(clean(noteHtmlOf(note)));
   const first = noteTitle(note).replace(/[\\/:*?"<>|\x00-\x1f]/g, '').trim().slice(0, 60);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
@@ -5031,20 +5702,39 @@ $('#note-export').addEventListener('click', () => {
 });
 $('#note-delete').addEventListener('click', () => {
   const note = currentNote();
-  if (!note || (!noteBlank(note.html) && !confirm(t('confirmDeleteNote')))) return;
+  if (!note) return;
+  const isDraft = Boolean(draftNote && note.id === draftNote.id);
+  if (!noteBlank(noteHtmlOf(note)) && !confirm(t('confirmDeleteNote'))) return;
   clearTimeout(noteTimer);
   noteTimer = null;
-  state.notes = state.notes.filter((n) => n !== note);
-  if (state.settings.stickyNote === note.id) state.settings.stickyNote = '';
-  saveAndRender();
-  pickNote(notesInOrder()[0]?.id);
+  if (isDraft) {
+    draftNote = null;
+    pickNote(notesInOrder()[0]?.id);
+    return;
+  }
+  const ops = [{ kind: 'note', id: note.id, deleted: true }];
+  if (state.settings.stickyNote === note.id) ops.push({ kind: 'setting', id: 'stickyNote', value: '' });
+  if ((state.settings.pinnedNotes || []).includes(note.id)) ops.push({ kind: 'setting_item', setKey: 'pinnedNotes', itemId: note.id, deleted: true });
+  commitOps(ops, { op: 'deleteNote' }).then(() => pickNote(notesInOrder()[0]?.id));
 });
 notesDialog.addEventListener('close', () => { keepNote(); dropEmpty(); firstDay.syncState(); });
 addEventListener('pagehide', () => { keepNote(); flushTodoEdit(); });
+let lastVisibleSyncAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'hidden') return;
-  keepNote();
-  flushTodoEdit();
+  if (document.visibilityState === 'hidden') {
+    keepNote();
+    flushTodoEdit();
+    return;
+  }
+  reloadFromDb().then(() => {
+    refreshState();
+    redraw();
+  }).catch(() => {});
+  const now = Date.now();
+  if (now - lastVisibleSyncAt >= 60_000) {
+    lastVisibleSyncAt = now;
+    runSyncNow();
+  }
 });
 
 
@@ -5191,10 +5881,13 @@ function drawSticky() {
   stickyCard.hidden = !note;
   if (!note) return;
   if (!stickyCard.classList.contains('moving')) placeSticky(...(state.settings.stickyAt || [0, 0.58]));
-  if (stickyCard.dataset.rev === note.rev) return;
-  stickyCard.dataset.rev = note.rev;
+  const nRev = noteRevOf(note);
+  const raw = noteHtmlOf(note);
+  const stickySig = `${nRev}:${raw ? 1 : 0}`;
+  if (stickyCard.dataset.rev === stickySig) { hydrateNoteImages($('#sticky-content')); return; }
+  stickyCard.dataset.rev = stickySig;
   $('#sticky-heading').textContent = noteTitle(note);
-  $('#sticky-content').innerHTML = clean(note.html);
+  $('#sticky-content').innerHTML = renderNoteHtml(raw);
 }
 $('#sticky-edit').addEventListener('click', () => {
   const note = stickyNote();
@@ -5204,8 +5897,7 @@ $('#sticky-edit').addEventListener('click', () => {
   editor.focus();
 });
 $('#sticky-close').addEventListener('click', () => {
-  state.settings.stickyNote = '';
-  saveAndRender();
+  commitSettings({ stickyNote: '' });
 });
 $('.sticky-bar').addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || e.target.closest('button')) return;
@@ -5225,8 +5917,7 @@ $('.sticky-bar').addEventListener('pointerdown', (e) => {
     bar.removeEventListener('pointermove', move);
     stickyCard.classList.remove('moving');
     if (!spot) return;
-    state.settings.stickyAt = spot;
-    saveAndRender();
+    commitSettings({ stickyAt: spot });
   }, { once: true });
 });
 
@@ -5245,7 +5936,7 @@ const todoById = (id) => state.todos.find((x) => x.id === id);
 const placeTodo = (x, y) => { todoCard.style.setProperty('--x', x); todoCard.style.setProperty('--y', y); };
 const editingTodo = () => document.activeElement?.matches('.todo-list .text');
 // What the list on screen shows; it is drawn again only when that changes, so a click on it isn't lost to a redraw.
-const todosNow = () => `${dayOf(new Date())} ${state.todos.map((x) => x.rev + sectionOf(x.due)).join()}`;
+const todosNow = () => `${dayOf(new Date())} ${state.todos.map((x) => todoSigOf(x) + sectionOf(x.due)).join()}`;
 let todosDrawn = '';
 
 function drawTodos() {
@@ -5279,9 +5970,19 @@ function drawTodos() {
 // In a narrow window the card can come over the clock and date: then it steps aside, if the window has the room.
 function clearClock() {
   todoCard.style.removeProperty('--dx');
-  if ($('#clock').hidden || todoCard.hidden || todoCard.classList.contains('moving')) return;
-  const words = ['#clock', '#date'].map((id) => { const r = document.createRange(); r.selectNodeContents($(id)); return r.getBoundingClientRect(); });
-  const text = { left: Math.min(...words.map((r) => r.left)), right: Math.max(...words.map((r) => r.right)), top: words[0].top, bottom: words[1].bottom };
+  if (todoCard.hidden || todoCard.classList.contains('moving')) return;
+  const words = ['#clock', '#date']
+    .map((id) => $(id))
+    .filter((el) => el && !el.hidden)
+    .map((el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); })
+    .filter((r) => r.width > 0 && r.height > 0);
+  if (!words.length) return;
+  const text = {
+    left: Math.min(...words.map((r) => r.left)),
+    right: Math.max(...words.map((r) => r.right)),
+    top: Math.min(...words.map((r) => r.top)),
+    bottom: Math.max(...words.map((r) => r.bottom)),
+  };
   const card = todoCard.getBoundingClientRect();
   if (card.bottom <= text.top || card.top >= text.bottom || card.right <= text.left || card.left >= text.right) return;
   const right = card.left + card.width / 2 > innerWidth / 2;
@@ -5332,11 +6033,11 @@ function commitTodoEdit(text, final = false) {
   if (now === todo.text) return;
   if (!now && !final) return; // empty in the middle of writing keeps the to-do; empty at the end removes it
   if (now) {
-    change(todo, { text: now });
     li.querySelector('input[type=checkbox]')?.setAttribute('aria-label', now);
-    if (todosDrawn) todosDrawn = todosNow(); // the list shows it already
-  } else state.todos = state.todos.filter((x) => x !== todo);
-  saveAndRender();
+    upsertTodo({ id: todo.id, text: now, at: Date.now() }).then(() => saveAndRender()).catch((err) => showError(err.message));
+  } else {
+    deleteTodo(todo.id).then(() => saveAndRender()).catch((err) => showError(err.message));
+  }
 }
 function flushTodoEdit() {
   if (editingText?.isConnected) commitTodoEdit(editingText);
@@ -5350,9 +6051,18 @@ function todoItem({ id, text: words, done, due: when, repeat }, part) {
   box.addEventListener('change', () => {
     const todo = todoById(id);
     if (!todo) return;
-    const res = completeTodo(todo); // a repeating one opens again at its next due time rather than being done
-    saveAndRender();
-    if (res.repeated) offerUndo(t('todoRepeated', dueLabel(res.nextDue)), { todoRepeat: id, prevDue: res.prevDue });
+    if (!todo.done && cleanRepeat(todo.repeat) && todo.due) {
+      const prevDue = todo.due;
+      const rolled = nextDue(todo.due, cleanRepeat(todo.repeat), new Date());
+      if (rolled) {
+        upsertTodo({ id, done: false, due: rolled, at: Date.now() }).then((res) => {
+          saveAndRender();
+          offerUndo(t('todoRepeated', dueLabel(rolled)), res?.undoId ? { undoId: res.undoId } : { todoRepeat: id, prevDue });
+        }).catch((err) => showError(err.message));
+        return;
+      }
+    }
+    upsertTodo({ id, done: !todo.done, at: Date.now() }).then(() => saveAndRender()).catch((err) => showError(err.message));
   });
   const text = Object.assign(document.createElement('span'), { className: 'text', textContent: words, spellcheck: false });
   text.contentEditable = 'plaintext-only';
@@ -5374,8 +6084,7 @@ function todoItem({ id, text: words, done, due: when, repeat }, part) {
   remove.setAttribute('aria-label', t('deleteTodo'));
   remove.append(icon('i-close'));
   remove.addEventListener('click', () => {
-    state.todos = state.todos.filter((x) => x.id !== id);
-    saveAndRender();
+    deleteTodo(id).then(() => saveAndRender()).catch((err) => showError(err.message));
   });
   if (done) { li.append(box, text, remove); return li; }
   const grip = icon('i-grip');
@@ -5431,8 +6140,7 @@ todoScroll.addEventListener('drop', (e) => {
   const before = after ? rest[rest.indexOf(target) + 1] : target;
   const pos = posBeforeIn(rest, before);
   if (pos === moving.pos) return;
-  change(moving, { pos });
-  saveAndRender();
+  upsertTodo({ id: moving.id, pos, ...(before?.id ? { posBefore: before.id } : { posBefore: '' }), at: Date.now() }).then(() => saveAndRender()).catch((err) => showError(err.message));
 });
 
 // A to-do's due date, in a menu by its calendar button: today, tomorrow, next Monday, a day picked, a time. The one in
@@ -5440,23 +6148,22 @@ todoScroll.addEventListener('drop', (e) => {
 // (background.js) in a notification: that permission is asked for by "Add time", and kept.
 const dueMenu = $('#due-menu');
 let dueFor = null; // the to-do's id, or null for the one written next
-let nextDue = '';
+let queuedDue = '';
 let nextRepeat = '';
-const dueNow = () => (dueFor ? todoById(dueFor)?.due || '' : nextDue);
+const dueNow = () => (dueFor ? todoById(dueFor)?.due || '' : queuedDue);
 const repeatNow = () => cleanRepeat(dueFor ? todoById(dueFor)?.repeat || '' : nextRepeat);
 function setDue(due, repeat = repeatNow()) {
   repeat = cleanRepeat(repeat);
   if (!due) repeat = ''; // repeating only ever goes with a due time
   if (!dueFor) {
-    nextDue = due;
+    queuedDue = due;
     nextRepeat = repeat;
     showDue($('#todo-new-due'), due, undefined, repeat);
     return;
   }
   const todo = todoById(dueFor);
   if (!todo || (due === (todo.due || '') && repeat === cleanRepeat(todo.repeat))) return;
-  change(todo, { due, repeat });
-  saveAndRender();
+  upsertTodo({ id: todo.id, due, repeat, at: Date.now() }).then(() => saveAndRender()).catch((err) => showError(err.message));
 }
 function openDue(button, id = null) {
   dueFor = id;
@@ -5516,13 +6223,12 @@ $('#todo-new-due').addEventListener('click', (e) => openDue(e.currentTarget));
 showDue($('#todo-new-due'), '');
 
 $('#open-todo').addEventListener('click', () => {
-  state.settings.todoOn = state.settings.todoOn !== true;
-  saveAndRender();
-  if (state.settings.todoOn) $('#todo-new').focus();
+  const nextOn = state.settings.todoOn !== true;
+  commitSettings({ todoOn: nextOn });
+  if (nextOn) $('#todo-new').focus();
 });
 $('#todo-close').addEventListener('click', () => {
-  state.settings.todoOn = false;
-  saveAndRender();
+  commitSettings({ todoOn: false });
 });
 // Escape in the card closes it like its close button; in a to-do being changed it only undoes the change (todoItem).
 todoCard.addEventListener('keydown', (e) => {
@@ -5535,16 +6241,17 @@ $('#todo-add').addEventListener('submit', (e) => {
   e.preventDefault();
   const words = $('#todo-new').value.replace(/\s+/g, ' ').trim();
   if (!words) return;
-  state.todos.push({ ...newTodo(words, posBefore(state.todos, pending(state.todos)[0])), due: nextDue, repeat: nextRepeat });
+  const firstPending = pending(state.todos)[0];
+  const todo = { ...newTodo(words, posBefore(state.todos, firstPending)), ...(firstPending?.id && { posBefore: firstPending.id }), due: queuedDue, repeat: nextRepeat };
   $('#todo-new').value = '';
   nextRepeat = '';
-  showDue($('#todo-new-due'), nextDue = '');
-  saveAndRender();
+  showDue($('#todo-new-due'), queuedDue = '');
+  commitOps([{ kind: 'todo', ...todo, deleted: false }], { op: 'upsertTodo' });
 });
 $('#todo-clear').addEventListener('click', () => {
   if (!confirm(t('confirmClearDone'))) return;
-  state.todos = state.todos.filter((x) => !x.done);
-  saveAndRender();
+  const ops = state.todos.filter((x) => x.done).map((x) => ({ kind: 'todo', id: x.id, deleted: true }));
+  commitOps(ops, { op: 'clearDoneTodos' });
 });
 
 // The card's bar moves it.
@@ -5567,8 +6274,7 @@ $('.todo-bar').addEventListener('pointerdown', (e) => {
     bar.removeEventListener('pointermove', move);
     todoCard.classList.remove('moving');
     if (!spot) return;
-    state.settings.todoAt = spot;
-    saveAndRender();
+    commitSettings({ todoAt: spot });
   }, { once: true });
 });
 
@@ -5949,7 +6655,7 @@ function showSortReview(moves, preview, targetKind) {
   updateSortReviewState();
 }
 
-function applySortMoves() {
+async function applySortMoves() {
   const entries = [];
   for (const row of $('#sort-moves').querySelectorAll('.sort-move-row')) {
     const box = row.querySelector('.sort-row-box');
@@ -5965,18 +6671,22 @@ function applySortMoves() {
     }
   }
   const removeEmptyGroups = sortingScope === 'all' && !$('#sort-remove-empty-row').hidden && $('#sort-remove-empty').checked;
-  const { record, movedCount, skippedCount, createdGroups } = applySort(state, sortingScope === 'all' ? null : sortingGroup, entries, uid, { removeEmptyGroups });
-  includeInActiveWorkspace(...createdGroups.map((group) => group.id));
-  if (createdGroups.length && activeWorkspaceObj()) state.activeGroup = createdGroups[0].id;
+  const plan = planApplySort(state, sortingScope === 'all' ? null : sortingGroup, entries, uid, { removeEmptyGroups });
+  const wsOp = plan.createdGroups.length ? includeWorkspaceSettingOp(...plan.createdGroups.map((g) => g.id)) : null;
+  if (wsOp) plan.ops.push(wsOp);
   sortDialog.close();
-  if (movedCount > 0) {
-    if (!state.groups.some((g) => g.id === state.activeGroup)) state.activeGroup = createdGroups[0]?.id || ownGroups(state.groups)[0]?.id;
-    saveAndRender();
-    offerUndo(skippedCount > 0
-      ? t('sortAppliedSkipped', plural(movedCount, 'nDials'), plural(skippedCount, 'nDials'))
-      : t('sortApplied', plural(movedCount, 'nDials')), record, sortingScope === 'all' ? 15000 : 8000, () => queueMomentRating());
-  } else if (skippedCount > 0) {
-    offerUndo(t('sortAllSkipped', plural(skippedCount, 'nDials')), null);
+  if (plan.movedCount > 0) {
+    const wasActiveId = state.activeGroup;
+    const res = await commitOps(plan.ops, { op: 'applySort' });
+    if (plan.createdGroups.length && activeWorkspaceObj()) await setActiveGroup(plan.createdGroups[0].id);
+    else if (!state.groups.some((g) => g.id === wasActiveId)) await setActiveGroup(plan.createdGroups[0]?.id || ownGroups(state.groups)[0]?.id || '');
+    refreshState();
+    render();
+    offerUndo(plan.skippedCount > 0
+      ? t('sortAppliedSkipped', plural(plan.movedCount, 'nDials'), plural(plan.skippedCount, 'nDials'))
+      : t('sortApplied', plural(plan.movedCount, 'nDials')), res.undoId ? { undoId: res.undoId } : null, sortingScope === 'all' ? 15000 : 8000, () => queueMomentRating());
+  } else if (plan.skippedCount > 0) {
+    offerUndo(t('sortAllSkipped', plural(plan.skippedCount, 'nDials')), null);
   }
 }
 
@@ -6078,13 +6788,13 @@ function syncLookControls() {
 $('#open-settings').addEventListener('click', () => {
   syncLookControls();
   $('#import-status').textContent = '';
-  $('#sync-on').checked = state.settings.sync !== false;
   $('#search-on').checked = state.settings.searchBox !== false;
   $('#wheel-groups-on').checked = state.settings.wheelGroups === true;
   $('#newtab-on').checked = state.settings.openNewTab === true;
   $('#google-apps-on').checked = showGoogleApps(state.settings.googleApps, uiLanguage());
   syncCardsSwitch();
   $('#clock-on').checked = state.settings.clock !== false;
+  $('#date-on').checked = dateShown();
   $('#clock-format').value = state.settings.clock24 || '';
   $('#clock-format-field').hidden = state.settings.clock === false;
   showWeatherSettings();
@@ -6225,100 +6935,213 @@ for (const event of ['onAdded', 'onRemoved']) {
   });
 }
 
-async function showSyncStatus() {
+async function syncUiState() {
+  const [meta, channel, codeAllowed, syncObj] = await Promise.all([
+    getMeta(),
+    getSyncChannel(),
+    siteAllowed(),
+    chrome.storage.sync.get('syncCode').catch(() => ({})),
+  ]);
+  const pending = meta.pendingSyncChannel || '';
+  const effective = pending || channel;
+  const code = meta.siteCode || '';
+  const syncCodeFromBrowser = syncObj?.syncCode || '';
+  return { meta, channel, pending, effective, code, syncCodeFromBrowser, codeAllowed };
+}
+async function showSyncStatus({ keepStatus = false } = {}) {
+  const { meta, channel, effective, code, codeAllowed } = await syncUiState();
+  for (const radio of document.querySelectorAll('input[name="sync-channel"]')) {
+    radio.checked = radio.value === effective;
+  }
+  $('#sync-browser-hint').hidden = effective !== 'browser';
+  $('#sync-quota-warning').hidden = !(effective === 'browser' && lastQuotaExceeded);
+  $('#sync-code-removed-hint').hidden = !(effective === 'sync_code' && Boolean(meta.syncCodeRemovedHint));
+  const webdavPanel = $('#sync-webdav-panel');
+  webdavPanel.hidden = effective !== 'webdav';
+  if (effective === 'webdav') {
+    const [dav, davMode] = await Promise.all([getWebDav(), getWebDavMode()]);
+    $('#sync-webdav-status').textContent = !dav ? t('webdavIntro')
+      : dav.error ? t('driveFailed', dav.displayUrl, dav.error)
+      : davMode === 'sync' ? t('webdavSyncReady', dav.displayUrl)
+      : t('driveDaily', dav.displayUrl);
+    $('#sync-webdav-now').hidden = !dav || davMode !== 'sync';
+    $('#sync-webdav-backup-mode').hidden = !dav;
+    $('#sync-webdav-disconnect').hidden = !dav;
+  }
   const { syncError, syncFull } = await chrome.storage.local.get(['syncError', 'syncFull']);
-  const on = state.settings.sync !== false;
-  $('#sync-status').textContent = on ? [syncError, (await syncCode()) && syncFull && t('picturesFull')].filter(Boolean).join('\n') : '';
+  const errLine = syncLastError || syncError || '';
+  if (!keepStatus) {
+    $('#sync-status').textContent = pendingSyncPrompt && !$('#code-off').hidden
+      ? pendingSyncPrompt
+      : effective !== 'off'
+        ? [errLine, effective === 'sync_code' && code && codeAllowed && syncFull && t('picturesFull')].filter(Boolean).join('\n')
+        : '';
+  }
   $('#sync-usage').textContent = '';
-  if (!on) return;
-  const used = await usage(state).catch(() => null);
-  const size = (bytes) => new Intl.NumberFormat(uiLanguage(), { style: 'unit', unit: bytes >= 1e6 ? 'megabyte' : 'kilobyte', maximumFractionDigits: 1 })
-    .format(bytes >= 1e6 ? bytes / 1e6 : Math.max(0.1, bytes / 1e3));
-  const percent = (part, all) => new Intl.NumberFormat(uiLanguage(), { style: 'percent' }).format(Math.min(1, part / all));
-  if (used?.browser !== undefined) $('#sync-usage').textContent = t('syncUsageBrowser', size(used.browser), size(used.most));
-  else if (used) $('#sync-usage').textContent = t('syncUsageCode', percent(used.text, used.textMost), size(used.pictures), size(used.picturesMost));
+  if (effective === 'browser' && channel === 'browser') {
+    const bytes = await chrome.storage.sync.getBytesInUse?.(null).catch(() => null);
+    if (Number.isFinite(bytes)) {
+      const size = (b) => new Intl.NumberFormat(uiLanguage(), { style: 'unit', unit: b >= 1e6 ? 'megabyte' : 'kilobyte', maximumFractionDigits: 1 })
+        .format(b >= 1e6 ? b / 1e6 : Math.max(0.1, b / 1e3));
+      $('#sync-usage').textContent = t('syncUsageBrowser', size(bytes), size(MAX_TOTAL_BYTES));
+    }
+  }
 }
-$('#sync-on').addEventListener('change', async (e) => {
-  state.settings.sync = e.target.checked;
-  showCode();
-  if (e.target.checked) await rejoin();
-  await saveAndRender(redraw);
-  showSyncStatus();
+async function selectSyncChannel(next, { keepStatus = false } = {}) {
+  if (!keepStatus) pendingSyncPrompt = '';
+  lastQuotaExceeded = false;
+  syncLastError = '';
+  if (next === 'webdav') {
+    const dav = await getWebDav();
+    if (dav) {
+      await setWebDavMode('sync');
+      await setSyncChannel('webdav');
+      await runSyncNow();
+    } else {
+      await setSyncChannel('webdav');
+    }
+  } else {
+    await setSyncChannel(next);
+    if (next === 'browser') await runSyncNow();
+  }
+  await showCode();
+  await showSyncStatus({ keepStatus });
+  if (settingsDialog.open) await showPlus();
+}
+for (const radio of document.querySelectorAll('input[name="sync-channel"]')) {
+  radio.addEventListener('change', async (e) => {
+    if (!e.target.checked) return;
+    try {
+      await selectSyncChannel(e.target.value);
+    } catch (err) {
+      syncLastError = err.message;
+      await showSyncStatus();
+    }
+  });
+}
+$('#sync-switch-code').addEventListener('click', () => selectSyncChannel('sync_code').catch((err) => { syncLastError = err.message; showSyncStatus(); }));
+$('#sync-switch-webdav').addEventListener('click', () => selectSyncChannel('webdav').catch((err) => { syncLastError = err.message; showSyncStatus(); }));
+$('#sync-webdav-open').addEventListener('click', () => {
+  showTab('backups');
+  requestAnimationFrame(() => $('#webdav-url')?.focus());
 });
-// Keep this computer's dials and add what the other computers or browsers have; the save that follows sends the result.
-async function rejoin() {
-  await clearSiteSeen();
-  await chrome.storage.local.remove(['syncSeen', 'syncShort']);
-  await syncNow(state);
-  await syncSite(state, true).catch(() => {});
-}
+$('#sync-webdav-now').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
+  const res = await runSyncNow({ forcePush: true });
+  if (res?.ok === false) throw new Error(res.error || res.code || '');
+  return t(res?.changed ? 'webdavSyncChanged' : 'webdavSyncDone');
+}, true));
+$('#sync-webdav-backup-mode').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
+  await setWebDavMode('backup');
+  await setSyncChannel('off');
+  await showSyncStatus();
+  await showPlus();
+  return t('webdavModeSaved');
+}));
+$('#sync-webdav-disconnect').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
+  if (!confirm(t('confirmWebDavDisconnect'))) return '';
+  await disconnectWebDav();
+  await setSyncChannel('off');
+  $('#webdav-pass').value = '';
+  resetWebDavCopies();
+  await showSyncStatus();
+  await showPlus();
+  return t('webdavDisconnected');
+}));
 
-// Sync between browsers (sync.js): a sync code made here, or entered from another browser, sends the dial list
-// through nexuscortex.dev, encrypted with the code. Shown while sync is on: without a code, how to get or enter one;
-// with one, the code, the link that holds it, and the two ways to stop. In Firefox a code that came through Firefox's
-// own sync counts as not there until the user enters it here, which is where Firefox asks them (SYNC_DATA).
+// Sync between browsers (sync/site.js): a sync code made here, or entered from another browser, sends the dial list
+// through nexuscortex.dev, encrypted with the code. Shown when sync_code is selected (or pending): without a code, how
+// to get or enter one; with one, the code, the link that holds it, and the two ways to stop.
 async function showCode() {
-  const code = await syncCode();
-  const on = Boolean(code) && await siteAllowed();
-  $('#code-off').hidden = state.settings.sync === false || on;
-  $('#code-on').hidden = state.settings.sync === false || !on;
+  const { effective, code, syncCodeFromBrowser, codeAllowed } = await syncUiState();
+  const inCode = effective === 'sync_code';
+  const on = inCode && Boolean(code) && codeAllowed;
+  $('#code-off').hidden = !inCode || on;
+  $('#code-on').hidden = !inCode || !on;
   $('#code-shown').value = on ? code : '';
-  if (code && !on) $('#code-input').value = code;
+  if (inCode && !on && (code || syncCodeFromBrowser) && !$('#code-input').value) $('#code-input').value = code || syncCodeFromBrowser;
 }
 async function codeRun(button, work, firefoxAsks = false) {
+  pendingSyncPrompt = '';
   const allowed = firefoxAsks && askFirefox ? chrome.permissions.request(SYNC_DATA) : true; // first: within the click
   button.disabled = true;
   $('#sync-status').textContent = '';
+  let msg = '';
   try {
-    if (await allowed) $('#sync-status').textContent = await work() || '';
+    if (await allowed) msg = await work() || '';
   } catch (err) {
-    $('#sync-status').textContent = err.message;
+    msg = err.message;
   } finally {
     button.disabled = false;
-    showCode();
+    await showCode();
+    await showSyncStatus();
+    if (msg) $('#sync-status').textContent = msg;
   }
 }
 $('#code-new').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
-  await startSync(state);
-  sendPictures(state).then(keepIcons, () => {}); // the thumbnails, then the icons: Settings doesn't wait for them
+  const res = await startSyncCode();
+  if (!res?.ok) throw new Error(res?.error || res?.code || '');
+  lastQuotaExceeded = false;
+  syncLastError = '';
+  keepIcons();
   queueMomentRating();
   return t('syncCodeOn');
 }, true));
 async function syncWith(code) {
-  await useCode(code);
-  if (await syncSite(state, true)) redraw();
+  const res = await joinSyncCode(code);
+  if (!res?.ok) throw new Error(res?.error || res?.code || '');
+  lastQuotaExceeded = false;
+  syncLastError = '';
+  refreshState();
+  redraw();
   keepIcons();
   queueMomentRating();
   return t('syncCodeOn');
 }
-// With a sync code, the icons this browser has for the user's dials go with them (sync.js), so a browser that has none
-// shows them: Firefox lends extensions no icons, and a new Chrome hasn't been to the sites yet. An admin's browser does
+// With a sync code, the icons this browser has for the user's dials go with them, so a browser that has none shows
+// them: Firefox lends extensions no icons, and a new Chrome hasn't been to the sites yet. An admin's browser does
 // the same for the team's dials (team.js), whose members may never have opened those sites.
-// ponytail: an icon is kept once; a site's new icon isn't picked up until the dial's address changes.
-// The browser hands an icon over as a PNG, whatever it calls it: Chrome says image/bmp and Edge says nothing, and a
-// picture that doesn't say it is one is refused by the browser it is sent to (sync.js fetchInto). So it is kept as
-// what it is, and an icon 0.4 kept in Edge without a type is kept again.
 const dataUrl = async (blob) => `data:${blob.type};base64,${new Uint8Array(await blob.arrayBuffer()).toBase64()}`;
 async function keepIcons() {
   if (!browserIcons) return;
-  const code = await syncCode();
-  let kept = false;
-  for (const d of state.groups.filter((g) => (g.team ? !locked(g) : code)).flatMap(dialsOf)) {
-    try {
-      if (packEntry(d.url) || d.icon?.startsWith('data:image/') || d.ico || !(await findIcon(d.url))) continue;
-      d.icon = await dataUrl(new Blob([await (await fetch(faviconUrl(d.url, 32))).blob()], { type: 'image/png' }));
-      kept = true;
-    } catch {} // that icon another time
+  const meta = await getMeta();
+  const hasCode = Boolean(meta.siteCode);
+  const personalBatch = [];
+  const teamIcons = new Map();
+  for (const g of state.groups) {
+    const allowed = g.team ? !locked(g) : hasCode;
+    if (!allowed) continue;
+    for (const d of dialsOf(g)) {
+      try {
+        if (packEntry(d.url) || d.siteIcon?.cid || d.icon?.startsWith('data:image/') || d.ico || !(await findIcon(d.url))) continue;
+        const iconUrl = await dataUrl(new Blob([await (await fetch(faviconUrl(d.url, 32))).blob()], { type: 'image/png' }));
+        if (g.team) {
+          if (!teamIcons.has(g.team)) teamIcons.set(g.team, new Map());
+          teamIcons.get(g.team).set(d.id, iconUrl);
+        } else {
+          personalBatch.push({ id: d.id, siteIcon: { dataUrl: iconUrl, urlKey: d.url } });
+        }
+      } catch {} // that icon another time
+    }
   }
-  // Nothing the user did: if another admin changed the team first, theirs is shown and nothing is said.
-  if (kept) await save(state).then(redraw, redraw);
+  if (personalBatch.length) await batchPatchDialMedia(personalBatch, { forbidOverwriteCustom: true }).then(() => { refreshState(); redraw(); }, redraw);
+  for (const [teamId, iconMap] of teamIcons) {
+    await patchTeamGroups(teamId, (groups) => {
+      const walk = (list) => {
+        for (const it of list || []) {
+          if (it.dials) walk(it.dials);
+          else if (iconMap.has(it.id)) it.icon = iconMap.get(it.id);
+        }
+      };
+      for (const g of groups) walk(g.dials);
+    }).then(redraw, redraw);
+  }
 }
 
 // The pictures the team dials name (team.js) come once the dials are drawn, and are stored when they have come. Those
 // an admin's earlier save couldn't send go now.
 async function teamPictures() {
   sendTeamPictures(state).catch(() => {});
-  if (await fetchTeamMedia(state).catch(() => false)) drawPulled();
+  if (await fetchTeamPictures(state).catch(() => false)) drawPulled();
 }
 $('#code-use').addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
   const done = await syncWith($('#code-input').value);
@@ -6334,9 +7157,8 @@ for (const [id, text] of [['#code-copy', (code) => code], ['#code-link', codeLin
 for (const [id, everywhere] of [['#code-stop', false], ['#code-stop-all', true]]) {
   $(id).addEventListener('click', (e) => codeRun(e.currentTarget, async () => {
     if (everywhere && !confirm(t('confirmSyncStopAll'))) return '';
-    await stopSync(everywhere, state);
-    await rejoin(); // back to the browser's own sync
-    await saveAndRender(redraw);
+    const res = await stopSyncCodeChannel({ everywhere, fallbackChannel: 'off' });
+    if (!res?.ok) throw new Error(res?.error || res?.code || '');
     return t('syncStopped');
   }));
 }
@@ -6412,14 +7234,18 @@ $('#phone-rotate').addEventListener('click', (e) => phoneRun(e.currentTarget, as
 // and using their code would give them this browser's dials and let them change them: so the link only fills the code
 // in, in Settings, next to what it means, and nothing is sent until the user presses "Use this code" there. A browser
 // that already syncs with a code is shown that one.
+let pendingSyncPrompt = '';
+settingsDialog.addEventListener('close', () => { pendingSyncPrompt = ''; });
 async function offerToSync(link) {
+  pendingSyncPrompt = t('confirmSyncCode');
   $('#open-settings').click();
   showTab('sync');
-  await showSyncStatus(); // the click's own, already under way, would write over the question below
-  await showCode();
-  if ($('#code-off').hidden && state.settings.sync !== false) return;
   $('#code-input').value = parseCode(link);
-  $('#sync-status').textContent = t('confirmSyncCode');
+  $('#sync-status').textContent = pendingSyncPrompt;
+  await selectSyncChannel('sync_code', { keepStatus: true });
+  if ($('#code-off').hidden) { pendingSyncPrompt = ''; return; }
+  $('#code-input').value = parseCode(link);
+  $('#sync-status').textContent = pendingSyncPrompt;
 }
 
 // Jump (jump.js) looks in the browsing history only once it's allowed here. The address bar's "Also look in browsing
@@ -6463,12 +7289,15 @@ async function showBackups() {
     button.addEventListener('click', async () => {
       if (!confirm(says('confirmRestoreCopy', 'confirmRestoreBefore'))) return;
       try {
-        await restoreBackup(state, day);
+        await restoreBackup(day);
       } catch (err) {
         backupStatus(err.message);
         return;
       }
-      if (await saveAndRender(redraw)) queueMomentRating();
+      refreshState();
+      redraw();
+      shareLook();
+      queueMomentRating();
       showBackups();
       backupStatus(says('restoredCopy', 'restoredBefore'));
     });
@@ -6592,8 +7421,7 @@ async function showWebDavCopies() {
           if (!confirm(t('confirmWebDavRestore'))) return;
           const backup = await readWebDavBackup(name);
           const { added, thumbnails } = await applyBackupText(backup);
-          await saveAndRender(redraw);
-          await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
+          await backupWebDavNow(); // the backup now holds this computer's dials too, and daily backups go on from here
           if ($('#webdav-history').open) showWebDavCopies();
           backupStatus([t('webdavRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(backup)].filter(Boolean).join('\n'));
         });
@@ -6715,16 +7543,59 @@ $('#drive-now').addEventListener('click', (e) => run(e.currentTarget, async () =
   backupStatus(t('driveBackedUp'));
 }));
 
+function notesAndTodosToOps(text) {
+  let notes, todos;
+  try { ({ notes, todos } = JSON.parse(text)); } catch { return { ops: [], notesAdded: 0, todosAdded: 0 }; }
+  const ops = [];
+  const existingNoteIds = new Set(state.notes.map((n) => n.id));
+  const existingTodoIds = new Set(state.todos.map((x) => x.id));
+  let notesAdded = 0;
+  let todosAdded = 0;
+  for (const n of Array.isArray(notes) ? notes : []) {
+    if (typeof n?.id !== 'string' || typeof n.html !== 'string' || !Number.isFinite(n.at)) continue;
+    const html = n.html;
+    const op = { kind: 'note', id: n.id, inlineHtml: html.length > 4096 ? '' : html, at: n.at, deleted: Boolean(n.deleted) };
+    if (html.length > 4096) op.bodyBlob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    ops.push(op);
+    if (!existingNoteIds.has(n.id) && !n.deleted && !noteBlank(html)) notesAdded++;
+  }
+  for (const x of Array.isArray(todos) ? todos : []) {
+    if (typeof x?.id !== 'string' || typeof x.text !== 'string') continue;
+    ops.push({
+      kind: 'todo', id: x.id, text: x.text, done: Boolean(x.done), due: x.due || '', repeat: x.repeat || '',
+      pos: Number.isFinite(x.pos) ? x.pos : posBefore(state.todos),
+      ...(x.posBefore !== undefined && { posBefore: x.posBefore }),
+      at: Number.isFinite(x.at) ? x.at : Date.now(), deleted: Boolean(x.deleted),
+    });
+    if (!existingTodoIds.has(x.id) && !x.deleted) todosAdded++;
+  }
+  return { ops, notesAdded, todosAdded };
+}
 // A backup file in Tabdial's export format, wherever it was read from: merge its dials and thumbnails, take its
 // background, layout, notes and to-dos, and say how much came in. Drive and WebDAV restores share this so they can't drift.
 async function applyBackupText(text) {
   const groups = parseImport(text);
   await shrinkImportedImages(groups, shrinkDataImage, MAX_DATA);
-  const { added, thumbnails } = mergeImport(state, groups);
-  const { settings, stacks: backupStacks } = JSON.parse(text);
-  if (typeof settings?.background === 'string') state.settings.background = settings.background; // an uploaded picture too
-  takeNotesAndTodos(text);
-  Object.assign(state.settings, lookOf(settings));
+  const { ops, count: added, thumbnails } = importGroupsToOps(groups, { targetWorkspace: false });
+  const parsed = JSON.parse(text);
+  const { settings, stacks: backupStacks } = parsed || {};
+  const lookPatch = lookOf(settings || {});
+  if (typeof settings?.background === 'string') {
+    const bg = settings.background;
+    if (bg.startsWith('data:')) {
+      const mime = bg.match(/^data:([^;,]+)/)?.[1] || 'image/jpeg';
+      ops.push({ kind: 'setting', id: 'background', value: { dataUrl: bg, mime } });
+    } else {
+      ops.push({ kind: 'setting', id: 'background', value: bg });
+    }
+  }
+  for (const [k, v] of Object.entries(lookPatch)) {
+    if (k === 'background' && typeof settings?.background === 'string') continue;
+    ops.push({ kind: 'setting', id: k, value: v });
+  }
+  const nt = notesAndTodosToOps(text);
+  ops.push(...nt.ops);
+  await commitOps(ops, { op: 'restoreBackupText', draw: redraw });
   if (Array.isArray(backupStacks)) await saveStacks((existing) => upsertStacks(existing, backupStacks));
   return { added, thumbnails };
 }
@@ -6733,7 +7604,6 @@ $('#drive-restore').addEventListener('click', (e) => run(e.currentTarget, async 
   if (!confirm(t('confirmDriveRestore'))) return;
   const text = await readDriveBackup();
   const { added, thumbnails } = await applyBackupText(text);
-  await saveAndRender(redraw);
   await backUpToDrive(true); // the backup now holds this computer's dials too, and daily backups go on from here
   backupStatus([t('driveRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(text)].filter(Boolean).join('\n'));
 }));
@@ -6745,6 +7615,23 @@ $('#drive-disconnect').addEventListener('click', (e) => run(e.currentTarget, asy
 
 // WebDAV: the browser permission is for the exact origin of the server address alone, and must be asked for within
 // this click, before any await. The address is checked first so a typo doesn't open a permission prompt.
+$('#webdav-test').addEventListener('click', (e) => {
+  const url = $('#webdav-url').value;
+  const parsed = parseWebDavUrl(url);
+  if (!parsed) {
+    backupStatus(t('webdavUrlInvalid'));
+    return;
+  }
+  const granted = chrome.permissions.request({ origins: [parsed.originPattern], ...(askFirefox && SYNC_DATA) }); // first: it needs this click
+  const username = $('#webdav-user').value;
+  const password = $('#webdav-pass').value;
+  run(e.currentTarget, async () => {
+    if (!(await granted)) return;
+    const res = await testWebDav({ url, username, password });
+    if (res?.ok === false) { backupStatus(res.error || res.code || ''); return; }
+    backupStatus(t('webdavTestOk'));
+  });
+});
 $('#webdav-connect').addEventListener('click', (e) => {
   const url = $('#webdav-url').value;
   const parsed = parseWebDavUrl(url);
@@ -6752,25 +7639,36 @@ $('#webdav-connect').addEventListener('click', (e) => {
     backupStatus(t('webdavUrlInvalid'));
     return;
   }
-  const granted = chrome.permissions.request({ origins: [parsed.originPattern] }); // first: it needs this click
+  const granted = chrome.permissions.request({ origins: [parsed.originPattern], ...(askFirefox && SYNC_DATA) }); // first: it needs this click
   const username = $('#webdav-user').value;
   const password = $('#webdav-pass').value;
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
-    await connectWebDav({ url, username, password });
+    const meta = await getMeta();
+    const wantsSync = meta.pendingSyncChannel === 'webdav';
+    const conn = await connectWebDav({ url, username, password, mode: wantsSync ? 'sync' : 'backup' });
+    if (conn?.ok === false) { backupStatus(conn.error || conn.code || ''); return; }
+    if (wantsSync) {
+      const ch = await setSyncChannel('webdav');
+      if (ch?.ok === false) { backupStatus(ch.error || ch.code || ''); return; }
+    }
     $('#webdav-pass').value = '';
     resetWebDavCopies();
     backupStatus(t('webdavConnected'));
+    if (settingsDialog.open) await showSyncStatus();
+    if (wantsSync) await runSyncNow();
     queueMomentRating();
   });
 });
 $('#webdav-now').addEventListener('click', (e) => {
   const originPattern = webdavState?.error === t('webdavPermissionMissing') ? webdavState.originPattern : '';
-  const granted = originPattern ? chrome.permissions.request({ origins: [originPattern] }) : true;
+  const access = { ...(originPattern && { origins: [originPattern] }), ...(askFirefox && SYNC_DATA) };
+  const granted = Object.keys(access).length ? chrome.permissions.request(access) : true; // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
     if (originPattern) await webDavAccessBack();
-    await backUpToWebDav();
+    const res = await backupWebDavNow();
+    if (res?.ok === false) { backupStatus(res.error || res.code || ''); return; }
     backupStatus(t('webdavBackedUp'));
     if ($('#webdav-history').open) showWebDavCopies();
   });
@@ -6781,77 +7679,13 @@ function resetWebDavCopies() {
   $('#webdav-copy-list').replaceChildren();
 }
 $('#webdav-mode').addEventListener('change', (e) => run(e.currentTarget, async () => {
-  await setWebDavMode(e.target.value);
+  const nextMode = await setWebDavMode(e.target.value);
+  if (nextMode === 'sync') await setSyncChannel('webdav');
+  else if ((await getSyncChannel()) === 'webdav') await setSyncChannel('off');
   resetWebDavCopies();
+  if (settingsDialog.open) await showSyncStatus();
   backupStatus(t('webdavModeSaved'));
 }));
-// All WebDAV syncs, manual and automatic, use one chain. syncWebDav works on a copy: a change made here while the
-// network answer was away is never overwritten. If one happened, the pre-sync baseline goes back and the sync retries
-// after the current edit has settled, so the remote change is neither lost nor mistaken for a local deletion.
-const canon = (v) => (Array.isArray(v) ? v.map(canon)
-  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
-const webDavPrint = (x) => JSON.stringify(canon({
-  groups: ownGroups(x.groups || []), notes: x.notes || [], todos: x.todos || [], look: lookOf(x.settings || {}),
-}));
-function applyWebDavResult(target, synced) {
-  target.groups = withTeamGroups(target.groups, ownGroups(synced.groups));
-  if (!target.groups.some((g) => g.id === target.activeGroup)) target.activeGroup = target.groups[0]?.id;
-  target.notes = structuredClone(synced.notes);
-  target.todos = structuredClone(synced.todos);
-  const look = lookOf(synced.settings || {});
-  for (const key of Object.keys(lookOf(target.settings))) if (!Object.hasOwn(look, key)) delete target.settings[key];
-  Object.assign(target.settings, structuredClone(look));
-}
-async function restoreWebDavSeen(seen) {
-  if (seen === undefined) await chrome.storage.local.remove('webdavSeen');
-  else await chrome.storage.local.set({ webdavSeen: seen });
-}
-let webdavRetryTimer;
-function retryWebDavSync() {
-  clearTimeout(webdavRetryTimer);
-  webdavRetryTimer = setTimeout(() => syncWebDavQuietly(true), 2500);
-}
-async function runWebDavSync(force) {
-  const before = structuredClone(state);
-  const copy = structuredClone(state);
-  const beforePrint = webDavPrint(state);
-  const { webdavSeen: beforeSeen } = await chrome.storage.local.get('webdavSeen');
-  const result = await syncWebDav(copy, { force });
-  if (!result.changed) return result;
-  if (webDavPrint(state) !== beforePrint) {
-    if (result.pushed) {
-      // The server now holds the pre-flight local changes plus the remote changes; set the baseline to the pre-flight
-      // local snapshot with no ETag so the retry fetches the server copy, keeps remote additions, and respects in-flight edits/deletions.
-      const { webdavSeen: afterSeen } = await chrome.storage.local.get('webdavSeen');
-      const look = lookOf(before.settings || {});
-      if ((before.settings?.background?.startsWith('data:') || before.settings?.background === 'video') && afterSeen?.look?.background) {
-        look.background = afterSeen.look.background;
-      }
-      await restoreWebDavSeen({
-        groups: ownGroups(before.groups || []),
-        notes: before.notes || [],
-        todos: before.todos || [],
-        look,
-        ...(afterSeen?.stacks && { stacks: afterSeen.stacks }),
-        etag: '',
-      });
-    } else {
-      await restoreWebDavSeen(beforeSeen);
-    }
-    retryWebDavSync();
-    return { ...result, changed: false, deferred: true };
-  }
-  applyWebDavResult(state, copy);
-  await save(state);
-  drawPulled();
-  return result;
-}
-let webdavSyncChain = Promise.resolve();
-function syncWebDavQuietly(force = false) {
-  webdavSyncChain = webdavSyncChain.catch(() => {}).then(() => runWebDavSync(force));
-  webdavSyncChain.catch(() => {}); // automatic syncs stay quiet; a manual caller still gets the error through the returned promise
-  return webdavSyncChain;
-}
 
 // Giving the host access back (HOSTS, after a batch capture or an icon fetch) also takes away single-site origins the
 // user allowed (their WebDAV server, or a search engine's suggestions): removing <all_urls> removes every origin it
@@ -6902,7 +7736,7 @@ async function mendWebDav() {
   webdavMend.on(window, (e) => { // a change of `webdav` or `webdavRefused` anywhere ends this wait (storage.onChanged)
     if (!shouldHandleWebDavGesture(e)) return false;
     chrome.permissions.request({ origins: [originPattern] }).then(async (ok) => { // first: inside the gesture
-      if (ok) { await webDavAccessBack(); syncWebDavQuietly(true); }
+      if (ok) { await webDavAccessBack(); runSyncNow(); }
       else await webDavAccessMissing(originPattern);
       if (settingsDialog.open) { showPlus(); renderPermissionsCenter(); }
     }).catch(() => {});
@@ -6915,27 +7749,31 @@ function mendAccess() {
 }
 $('#webdav-sync-now').addEventListener('click', (e) => {
   const originPattern = webdavState?.error === t('webdavPermissionMissing') ? webdavState.originPattern : '';
-  const granted = originPattern ? chrome.permissions.request({ origins: [originPattern] }) : true; // first: it needs this click
+  const access = { ...(originPattern && { origins: [originPattern] }), ...(askFirefox && SYNC_DATA) };
+  const granted = Object.keys(access).length ? chrome.permissions.request(access) : true; // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
     if (originPattern) await webDavAccessBack();
     backupStatus('');
-    const result = await syncWebDavQuietly(true);
-    if (result?.skipped) { await showPlus(); return; } // the status above now names the missing permission or mode
+    const result = await runSyncNow({ forcePush: true });
+    if (result?.ok === false) { backupStatus(result.error || result.code || ''); await showPlus(); return; }
+    if (result?.skipped) { await showPlus(); return; }
     backupStatus(t(result?.changed ? 'webdavSyncChanged' : 'webdavSyncDone'));
   });
 });
 
 $('#webdav-restore').addEventListener('click', (e) => {
   const originPattern = webdavState?.error === t('webdavPermissionMissing') ? webdavState.originPattern : '';
-  const granted = originPattern ? chrome.permissions.request({ origins: [originPattern] }) : true;
+  const access = { ...(originPattern && { origins: [originPattern] }), ...(askFirefox && SYNC_DATA) };
+  const granted = Object.keys(access).length ? chrome.permissions.request(access) : true; // first: it needs this click
   run(e.currentTarget, async () => {
     if (!(await granted)) return;
     if (!confirm(t('confirmWebDavRestore'))) return;
     const text = await readWebDavBackup();
+    if (typeof text !== 'string') { if (text?.ok === false) backupStatus(text.error || text.code || ''); return; }
     const { added, thumbnails } = await applyBackupText(text);
-    await saveAndRender(redraw);
-    await backUpToWebDav(); // the backup now holds this computer's dials too, and daily backups go on from here
+    const bk = await backupWebDavNow(); // the backup now holds this computer's dials too, and daily backups go on from here
+    if (bk?.ok === false) { backupStatus(bk.error || bk.code || ''); return; }
     if ($('#webdav-history').open) showWebDavCopies();
     backupStatus([t('webdavRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails')), await permissionNote(text)].filter(Boolean).join('\n'));
   });
@@ -6943,8 +7781,10 @@ $('#webdav-restore').addEventListener('click', (e) => {
 $('#webdav-disconnect').addEventListener('click', (e) => run(e.currentTarget, async () => {
   if (!confirm(t('confirmWebDavDisconnect'))) return;
   await disconnectWebDav();
+  if ((await getSyncChannel()) === 'webdav' || (await getMeta()).pendingSyncChannel === 'webdav') await setSyncChannel('off');
   $('#webdav-pass').value = '';
   resetWebDavCopies();
+  if (settingsDialog.open) await showSyncStatus();
   backupStatus(t('webdavDisconnected'));
 }));
 
@@ -6968,14 +7808,15 @@ async function teamRun(button, work) {
     await work();
   } catch (err) {
     teamStatus(err.message);
-    if (err.code === 'not-member') { await saveAndRender(redraw); showTeams(); }
+    if (err.code === 'not-member') { refreshState(); redraw(); showTeams(); }
   } finally {
     button.disabled = false;
   }
 }
 
 async function showTeams() {
-  $('#team-new-hint').textContent = t((await isPaid()) ? 'createTeamHint' : 'teamNeedsUnlock');
+  const paid = await isPaid();
+  $('#team-new-hint').textContent = t(paid ? 'createTeamHint' : 'teamNeedsUnlock');
   const list = $('#team-list');
   // Reuse each team's panel when its id and admin role are unchanged, so open content and in-flight requests stay live.
   const prev = new Map([...list.children].map((li) => [li.dataset.team, { admin: li.dataset.admin, panel: li.querySelector(':scope > .teams') }]));
@@ -6999,14 +7840,16 @@ async function showTeams() {
     row.append(smallButton('leaveTeam', async () => {
       if (!confirm(t('confirmLeaveTeam', team.name))) return;
       await leaveTeam(state, id);
-      await saveAndRender(redraw);
+      refreshState();
+      redraw();
       showTeams();
       teamStatus(t('leftTeam', team.name));
     }));
     if (team.admin) row.append(smallButton('deleteTeam', async () => {
       if (!confirm(t('confirmDeleteTeam', team.name))) return;
       await deleteTeam(state, id);
-      await saveAndRender(redraw);
+      refreshState();
+      redraw();
       showTeams();
       teamStatus(t('deletedTeam', team.name));
     }, 'danger'));
@@ -7043,8 +7886,10 @@ async function showMembers(id, panel) {
     li.append(text, smallButton(m.admin ? 'makeMember' : 'makeAdmin', async () => {
       await setAdmin(state, id, m.id, !m.admin);
       if (m.you) { // no longer an admin here
-        state.teams[id].admin = false;
-        await saveAndRender(redraw);
+        const { id: _id, kind: _k, ...info } = structuredClone(state.teams[id] || {});
+        await setTeamDoc(id, { ...info, admin: false, groups: structuredClone(state.groups.filter((g) => g.team === id)) });
+        refreshState();
+        redraw();
         return showTeams();
       }
       await showMembers(id, panel);
@@ -7070,7 +7915,9 @@ async function showCopies(id, panel) {
     li.append(Object.assign(document.createElement('span'), { textContent: dayLabel(day) }), smallButton('restore', async () => {
       if (!confirm(t('confirmRestoreTeamCopy', dayLabel(day), state.teams[id].name))) return;
       await restoreCopy(state, id, day);
-      await saveAndRender(redraw);
+      refreshState();
+      redraw();
+      publishTeams(state).catch(() => {});
       teamPictures();
       teamStatus(t('teamCopyRestored', dayLabel(day)));
     }));
@@ -7096,12 +7943,14 @@ $('#team-create').addEventListener('click', (e) => {
     const [name, me] = [$('#team-name').value.trim(), $('#team-me').value.trim()];
     if (!name || !me) return (name ? $('#team-me') : $('#team-name')).focus();
     const group = await createTeam(state, name, me);
-    state.activeGroup = group.id;
-    await saveAndRender(redraw);
+    refreshState();
+    await setActiveGroup(group.id);
+    refreshState();
+    redraw();
     $('#team-name').value = '';
     await showTeams();
     teamStatus(t('teamCreated', name));
-    $('#team-list').lastElementChild.querySelector('.btn').click(); // the invite link, to share
+    $(`#team-list > li[data-team="${CSS.escape(group.team)}"]`)?.querySelector('.btn')?.click(); // the invite link, to share
   });
 });
 
@@ -7129,7 +7978,8 @@ joinDialog.addEventListener('close', async () => {
   if (joinDialog.returnValue !== 'join' || !name) return;
   try {
     await joinTeam(state, invite, name);
-    await saveAndRender(redraw);
+    refreshState();
+    redraw();
     teamPictures();
     showError(t('joinedTeam', invite.name), true);
     if (settingsDialog.open) showTeams();
@@ -7180,14 +8030,14 @@ async function addTopSites(e) {
     if (dialog.open) dialog.close();
     dialog.replaceChildren();
     if (picked === null) return;
-    const added = addSites(state, activeGroup().id, picked);
+    const added = await addSitesAtomic(activeGroup().id, picked);
     const target = targetGroup(state, activeGroup().id);
     const message = added ? t('addedSites', plural(added, 'nSites'))
       : dialsOf(target).length ? t('mostVisitedAlreadyHere')
       : t('mostVisitedNone');
     if (added) {
       topSitesCardNote = '';
-      await saveAndRender(redraw);
+      redraw();
     }
     show(message);
     if (added) showSharpTip(); // sites that just arrived in bulk may still have small icons
@@ -7201,25 +8051,24 @@ async function addTopSites(e) {
 $('#settings-dialog .add-top-sites').addEventListener('click', addTopSites);
 for (const [name, [id, shown]] of Object.entries(sliders)) {
   $(`#${id}`).addEventListener('input', (e) => {
-    state.settings[name] = Number(e.target.value);
     $(`#${id}-out`).textContent = shown(e.target.value);
-    saveAndRender();
+    commitSettings({ [name]: Number(e.target.value) });
   });
 }
-$('#titles-on').addEventListener('change', (e) => { state.settings.titles = e.target.checked; saveAndRender(); });
-$('#title-place').addEventListener('change', (e) => { state.settings.titlePlace = e.target.value; saveAndRender(); });
-$('#add-tile-on').addEventListener('change', (e) => { state.settings.addTile = e.target.checked; saveAndRender(); });
-$('#theme').addEventListener('change', (e) => { state.settings.theme = e.target.value; saveAndRender(); });
-$('#layout').addEventListener('change', (e) => { state.settings.layout = e.target.value; saveAndRender(); });
-$('#dial-style').addEventListener('change', (e) => { state.settings.dialStyle = e.target.value; saveAndRender(); });
+$('#titles-on').addEventListener('change', (e) => { commitSettings({ titles: e.target.checked }); });
+$('#title-place').addEventListener('change', (e) => { commitSettings({ titlePlace: e.target.value }); });
+$('#add-tile-on').addEventListener('change', (e) => { commitSettings({ addTile: e.target.checked }); });
+$('#theme').addEventListener('change', (e) => { commitSettings({ theme: e.target.value }); });
+$('#layout').addEventListener('change', (e) => { commitSettings({ layout: e.target.value }); });
+$('#dial-style').addEventListener('change', (e) => { commitSettings({ dialStyle: e.target.value }); });
 for (const btn of document.querySelectorAll('#look-presets .preset')) {
   btn.addEventListener('click', () => {
-    applyPreset(state.settings, btn.dataset.preset);
-    syncLookControls();
-    saveAndRender();
+    const preset = presetById(btn.dataset.preset);
+    if (!preset) return;
+    commitSettings(preset.settings).then(syncLookControls);
   });
 }
-$('#font').addEventListener('input', (e) => { state.settings.font = e.target.value.trim().replace(/["\\]/g, ''); saveAndRender(); });
+$('#font').addEventListener('input', (e) => { commitSettings({ font: e.target.value.trim().replace(/["\\]/g, '') }); });
 // The fonts on this computer, to pick from, each under the name the browser shows for it: asked of the browser when the
 // field is first entered (chrome.fontSettings, which names families only and so answers at once; queryLocalFonts took
 // 9 s to describe 1,615 faces). Firefox has no such list: there a font's name is typed. The list stays in the page.
@@ -7229,26 +8078,25 @@ $('#font').addEventListener('focus', async () => {
   } catch {}
 }, { once: true });
 $('#search-on').addEventListener('change', (e) => {
-  state.settings.searchBox = e.target.checked;
   $('#search').value = query = '';
   hideSearchExtra();
   hideSuggest();
-  saveAndRender();
+  commitSettings({ searchBox: e.target.checked });
 });
-$('#wheel-groups-on').addEventListener('change', (e) => { state.settings.wheelGroups = e.target.checked; saveAndRender(); });
-$('#newtab-on').addEventListener('change', (e) => { state.settings.openNewTab = e.target.checked; saveAndRender(); });
+$('#wheel-groups-on').addEventListener('change', (e) => { commitSettings({ wheelGroups: e.target.checked }); });
+$('#newtab-on').addEventListener('change', (e) => { commitSettings({ openNewTab: e.target.checked }); });
 $('#cards-switch-on').addEventListener('change', (e) => { chrome.storage.local.set({ [TASK_CARDS_SWITCH_KEY]: e.target.checked }).catch(() => {}); });
-$('#google-apps-on').addEventListener('change', (e) => { state.settings.googleApps = e.target.checked; saveAndRender(); });
+$('#google-apps-on').addEventListener('change', (e) => { commitSettings({ googleApps: e.target.checked }); });
 $('#clock-on').addEventListener('change', (e) => {
-  state.settings.clock = e.target.checked;
   $('#clock-format-field').hidden = !e.target.checked;
-  tick();
-  saveAndRender();
+  const patch = { clock: e.target.checked, ...(typeof state.settings.date !== 'boolean' && { date: dateShown() }) };
+  commitSettings(patch).then(tick);
+});
+$('#date-on').addEventListener('change', (e) => {
+  commitSettings({ date: e.target.checked }).then(tick);
 });
 $('#clock-format').addEventListener('change', (e) => {
-  state.settings.clock24 = e.target.value;
-  tick();
-  saveAndRender();
+  commitSettings({ clock24: e.target.value }).then(tick);
 });
 function showWeatherSettings() {
   const at = state.settings.weatherAt;
@@ -7272,9 +8120,7 @@ $('#weather-allow').addEventListener('click', async () => {
   if (!state.settings.weatherAt) $('#place').focus();
 });
 function turnOffWeather() {
-  state.settings.weatherOn = false;
-  showWeatherSettings();
-  saveAndRender(redraw);
+  commitSettings({ weatherOn: false }, redraw).then(showWeatherSettings);
   if (askFirefox) chrome.permissions.remove(WEATHER_DATA).catch(() => {}); // nothing else sends the place
 }
 $('#weather-on').addEventListener('change', async (e) => {
@@ -7284,14 +8130,12 @@ $('#weather-on').addEventListener('change', async (e) => {
     e.target.checked = false;
     return;
   }
-  state.settings.weatherOn = true;
+  await commitSettings({ weatherOn: true }, redraw); // render asks for the forecast (drawWeather)
   showWeatherSettings();
-  saveAndRender(redraw); // render asks for the forecast (drawWeather)
   if (!state.settings.weatherAt) $('#place').focus();
 });
 $('#temp-unit').addEventListener('change', (e) => {
-  if (e.target.value) state.settings.tempUnit = e.target.value; else delete state.settings.tempUnit;
-  saveAndRender();
+  commitSettings({ tempUnit: e.target.value || '' });
 });
 async function lookUpPlace() {
   const query = $('#place').value.trim();
@@ -7311,11 +8155,9 @@ async function lookUpPlace() {
       small.textContent = p.where;
       b.append(p.name, ' ', small);
       b.addEventListener('click', () => {
-        state.settings.weatherAt = { name: p.name, where: p.where, lat: p.lat, lon: p.lon };
         $('#places').replaceChildren();
         $('#place').value = '';
-        showWeatherSettings();
-        saveAndRender();
+        commitSettings({ weatherAt: { name: p.name, where: p.where, lat: p.lat, lon: p.lon } }).then(showWeatherSettings);
       });
       return b;
     }));
@@ -7334,9 +8176,7 @@ function applyBackground(bg) {
     photoBg = '';
     photoFailed = false;
   }
-  state.settings.background = bg;
-  saveAndRender();
-  if (bg === 'daily') freshPhoto();
+  commitSettings({ background: bg }).then(() => { if (bg === 'daily') freshPhoto(); });
 }
 const photoSwatches = $('#bg-photo-swatches');
 if (photoSwatches) {
@@ -7366,8 +8206,8 @@ for (const sw of document.querySelectorAll('.swatch[data-bg]')) {
 async function uploadBackgroundImage(file) {
   // No larger than the screen can show, and kept as the file it is when it fits: compressing it again only costs sharpness.
   const url = await readAsDataUrl(file, Math.max(2560, Math.max(screen.width, screen.height) * devicePixelRatio), 3e6);
-  state.settings.background = url;
-  saveAndRender(redraw);
+  const mime = url.match(/^data:([^;,]+)/)?.[1] || file.type || 'image/jpeg';
+  await commitSettings({ background: { dataUrl: url, mime } }, redraw);
   return url;
 }
 async function uploadBackgroundVideo(file) {
@@ -7375,8 +8215,7 @@ async function uploadBackgroundVideo(file) {
   try {
     videoPoster = await keepUpload(file);
     movingBg = ''; // a new video under the same name
-    state.settings.background = 'video';
-    saveAndRender(redraw);
+    await commitSettings({ background: 'video' }, redraw);
   } catch (err) {
     showProgress('', null);
     throw err;
@@ -7392,7 +8231,7 @@ $('#bg-video-file').addEventListener('change', async (e) => {
     showError(t(err.message === 'size' ? 'videoTooBig' : 'videoUnreadable'));
   }
 });
-$('#bg-color').addEventListener('input', (e) => { state.settings.background = e.target.value; saveAndRender(); });
+$('#bg-color').addEventListener('input', (e) => { commitSettings({ background: e.target.value }); });
 $('#bg-file').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -7438,26 +8277,19 @@ $('#gallery-open').addEventListener('click', (e) => { galleryApi.open(e.currentT
 
 
 // ---------- browser bookmark import ----------
-// A whole bookmark folder becomes a group (bookmarks-import.js), merged into what is here already. The undo record
-// is the ids mergeImport added: taking those out again also makes a folder that came with them go once empty.
-const ownItemIds = () => new Set(ownGroups(state.groups).flatMap(itemsIn).map((d) => d.id));
+// A whole bookmark folder becomes a group (bookmarks-import.js), merged into what is here already.
 async function mergeBookmarkGroups(groups) {
-  const before = ownItemIds();
-  const beforeGroups = new Set(state.groups.map((g) => g.id));
-  const { added, groupIds } = mergeImport(state, groups);
-  const importedIds = [...ownItemIds()].filter((id) => !before.has(id));
-  const createdGroups = groupIds.filter((id) => !beforeGroups.has(id));
-  includeInActiveWorkspace(...createdGroups);
+  const { ops, count: added, groupIds } = importGroupsToOps(groups, { targetWorkspace: true });
   if (!added) {
     const none = t('nothingToImport');
     if (settingsDialog.open) $('#import-status').textContent = none;
     else showError(none, true);
     return 0;
   }
-  if (groupIds.length) state.activeGroup = groupIds[0];
-  await saveAndRender(redraw);
+  const res = await commitOps(ops, { op: 'importBookmarks', draw: redraw });
+  if (groupIds.length) await switchActiveGroup(groupIds[0], redraw);
   const message = t('bookmarksImportDone', plural(added, 'nDials'));
-  offerUndo(message, { importedIds, createdGroups });
+  offerUndo(message, { undoId: res?.undoId });
   if (settingsDialog.open) $('#import-status').textContent = message;
   updateImportSortCta(added);
   showSharpTip(); // sites that just arrived in bulk may still have small icons
@@ -7562,8 +8394,7 @@ async function runProAction(action) {
       const own = ownGroups(state.groups);
       const target = own.find((group) => groupCanSort(group, own.length));
       if (target) {
-        state.activeGroup = target.id;
-        render();
+        await switchActiveGroup(target.id, render);
       } else {
         if (!settingsDialog.open) $('#open-settings').click();
         showTab('data');
@@ -7655,21 +8486,20 @@ function renderSpaceSelect() {
   select.replaceChildren(new Option(t('spaceAll'), ''), ...list.map((ws) => new Option(ws.name, ws.id)));
   select.value = list.some((ws) => ws.id === state.settings.activeWorkspace) ? state.settings.activeWorkspace : '';
 }
-$('#space-select').addEventListener('change', (e) => {
-  state.settings.activeWorkspace = e.target.value;
+$('#space-select').addEventListener('change', async (e) => {
   rememberManualSpace(e.target.value);
+  await commitSettings({ activeWorkspace: e.target.value });
   const visible = visibleNow();
-  if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) state.activeGroup = visible[0].id;
-  saveAndRender();
+  if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) await switchActiveGroup(visible[0].id, render);
 });
 function applyScheduledSpace() {
   if (!unlocked || !workspaces().length || manualSpaceToday()) return;
   const hit = scheduledWorkspace(workspaces(), new Date());
   if (!hit || hit.id === state.settings.activeWorkspace) return;
-  state.settings.activeWorkspace = hit.id;
-  const visible = visibleNow();
-  if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) state.activeGroup = visible[0].id;
-  saveAndRender(redraw);
+  commitSettings({ activeWorkspace: hit.id }, redraw).then(() => {
+    const visible = visibleNow();
+    if (!visible.some((g) => g.id === state.activeGroup) && visible[0]) switchActiveGroup(visible[0].id, redraw);
+  }).catch(() => {});
 }
 const backgroundChoices = (select) => {
   const choices = [];
@@ -7715,11 +8545,13 @@ function showSpaces() {
   $('#space-new').disabled = list.length >= MAX_WORKSPACES;
 }
 function deleteWorkspace(id) {
-  state.settings.workspaces = workspaces().filter((ws) => ws.id !== id);
-  if (state.settings.activeWorkspace === id) state.settings.activeWorkspace = '';
-  showSpaces();
-  if (settingsDialog.open) $('#space-new').focus(); // the button pressed is gone
-  saveAndRender();
+  const nextWorkspaces = workspaces().filter((ws) => ws.id !== id);
+  const changes = { workspaces: nextWorkspaces };
+  if (state.settings.activeWorkspace === id) changes.activeWorkspace = '';
+  commitSettings(changes).then(() => {
+    showSpaces();
+    if (settingsDialog.open) $('#space-new').focus(); // the button pressed is gone
+  });
 }
 const spaceDialog = $('#space-dialog');
 let editingSpaceId = null;
@@ -7802,9 +8634,7 @@ spaceDialog.addEventListener('close', () => {
   }
   const rest = workspaces().filter((item) => item.id !== ws.id);
   rest.splice(existing ? workspaces().indexOf(existing) : rest.length, 0, ws);
-  state.settings.workspaces = rest;
-  showSpaces();
-  saveAndRender();
+  commitSettings({ workspaces: rest }).then(showSpaces);
 });
 $('#space-delete').addEventListener('click', () => {
   if (!editingSpaceId) return;
@@ -7926,14 +8756,12 @@ $('#cleanup-tabs').addEventListener('change', drawCleanup);
 async function finishCleanupRemoval(ids) {
   if (!ids.length) return;
   const removing = new Set(ids);
-  const record = remove(state, ids);
-  state.groups.forEach((g) => prune(g.dials));
+  const res = await removeNodesAtomic(ids);
   cleanupBroken = cleanupBroken.filter((entry) => !removing.has(entry.dial.id));
-  await saveAndRender();
   refreshProDiscovery();
   updateCleanupTabCounts();
   cleanupDialog.close();
-  offerUndo(t('cleanupRemoved', plural(ids.length, 'nDials')), record);
+  offerUndo(t('cleanupRemoved', plural(ids.length, 'nDials')), { undoId: res?.undoId });
 }
 async function applyCleanup() {
   const tab = cleanupTab();
@@ -7948,13 +8776,13 @@ async function applyCleanup() {
     const found = findMessyTitles(state, uiLanguage());
     const chosen = new Set([...document.querySelectorAll('#cleanup-titles input:checked')].map((box) => box.dataset.id));
     const edits = found.filter((entry) => chosen.has(entry.dial.id)).map((entry) => ({ dialId: entry.dial.id, title: entry.after }));
-    const { record } = applyTitleRenames(state, edits);
-    if (!record.items.length) return;
-    await saveAndRender();
+    const plan = planTitleRenames(state, edits);
+    if (!plan.changedCount) return;
+    const res = await commitOps(plan.ops, { op: 'renameTitles' });
     refreshProDiscovery();
     updateCleanupTabCounts();
     cleanupDialog.close();
-    offerUndo(t('cleanupUpdatedTitles', plural(record.items.length, 'nDials')), record);
+    offerUndo(t('cleanupUpdatedTitles', plural(plan.changedCount, 'nDials')), { undoId: res?.undoId });
   } else {
     await finishCleanupRemoval([...document.querySelectorAll('#cleanup-links-list input:checked')].map((box) => box.dataset.id));
   }
@@ -8045,8 +8873,7 @@ function renderSavedSessions() {
     del.setAttribute('aria-label', `${t('delete')}: ${session.name}`);
     del.append(icon('i-trash'));
     del.addEventListener('click', () => {
-      state.settings.savedSessions = removeSavedSession(state.settings.savedSessions, session.id);
-      saveAndRender().then(renderSavedSessions);
+      commitSettings({ savedSessions: removeSavedSession(state.settings.savedSessions, session.id) }).then(renderSavedSessions);
     });
     li.append(text, open, del);
     return li;
@@ -8061,9 +8888,8 @@ $('#session-form').addEventListener('submit', async (e) => {
   const name = (typed || new Date().toLocaleString(uiLanguage(), { dateStyle: 'medium', timeStyle: 'short' })).slice(0, 60);
   const session = captureSession(tabs, { id: uid(), name });
   if (!session) { showError(t('tabsSessionEmpty'), true); return; }
-  state.settings.savedSessions = addSession(state.settings.savedSessions, session);
   $('#session-name').value = '';
-  await saveAndRender(redraw);
+  await commitSettings({ savedSessions: addSession(state.settings.savedSessions, session) }, redraw);
   renderSavedSessions();
 });
 
@@ -8103,20 +8929,21 @@ $('#group-look-clear').addEventListener('click', () => {
 });
 $('#group-look-unlock').addEventListener('click', () => { groupDialog.close(); openUnlockFeature(t('proFeatureNeedsUnlock')); });
 function saveGroupLook(group) {
-  if (!group || group.team || $('#group-look-section').hidden) return;
+  if (!group || group.team || $('#group-look-section').hidden) return null;
   if (!unlocked) {
     if (Object.keys(groupLookTouched).length) {
       render(); // the dialog closing already dropped the live preview
       openUnlockFeature(t('previewOnlyHint'));
     }
-    return;
+    return null;
   }
   const entry = {};
   if ($('#group-look-theme').value) entry.theme = $('#group-look-theme').value;
   if ($('#group-look-bg').value) entry.background = $('#group-look-bg').value;
-  state.settings.groupLooks ||= {};
-  if (Object.keys(entry).length) state.settings.groupLooks[group.id] = entry;
-  else delete state.settings.groupLooks[group.id];
+  const nextLooks = { ...(state.settings.groupLooks || {}) };
+  if (Object.keys(entry).length) nextLooks[group.id] = entry;
+  else delete nextLooks[group.id];
+  return commitSettings({ groupLooks: nextLooks });
 }
 
 function applyCustomCss() {
@@ -8128,11 +8955,14 @@ function gateCustomCss() {
   return true;
 }
 let customCssSaveTimer = null;
+let pendingCustomCss = null;
 function flushCustomCssSave() {
   if (!customCssSaveTimer) return;
   clearTimeout(customCssSaveTimer);
   customCssSaveTimer = null;
-  saveAndRender(redraw);
+  const value = pendingCustomCss;
+  pendingCustomCss = null;
+  if (value !== null) commitSettings({ customCss: value }, redraw);
 }
 function cancelCustomCssSave() {
   clearTimeout(customCssSaveTimer);
@@ -8147,13 +8977,14 @@ $('#custom-css-input').addEventListener('input', (e) => {
     return;
   }
   const clean = sanitizeCustomCss(e.target.value);
-  if (clean) state.settings.customCss = clean;
-  else delete state.settings.customCss;
-  applyCustomCss();
+  $('#custom-css').textContent = clean;
+  pendingCustomCss = clean || '';
   cancelCustomCssSave();
   customCssSaveTimer = setTimeout(() => {
     customCssSaveTimer = null;
-    saveAndRender(redraw);
+    const value = pendingCustomCss;
+    pendingCustomCss = null;
+    if (value !== null) commitSettings({ customCss: value }, redraw);
   }, 400);
 });
 $('#custom-css-input').addEventListener('change', flushCustomCssSave);
@@ -8168,9 +8999,9 @@ $('#custom-css-clear').addEventListener('click', () => {
     return;
   }
   $('#custom-css-input').value = '';
-  delete state.settings.customCss;
+  pendingCustomCss = null;
   cancelCustomCssSave();
-  saveAndRender();
+  commitSettings({ customCss: '' });
 });
 function clearCustomCssPreview() {
   if (unlocked || previewCustomCss === null) return;
@@ -8221,10 +9052,10 @@ async function startThumbs(group, granted) {
       signal: controller.signal,
       onShot: (dial, image) => {
         const live = findDial(dial.id);
-        if (!live) return;
-        live.image = image;
-        delete live.pic; // the picture a synced list or a team still named for it (sync.js)
-        saveChain = saveChain.then(() => saveAndRender(redraw));
+        const owner = live && groupOf(live.id);
+        if (!live || !owner || owner.team || locked(owner)) return;
+        saveChain = saveChain.then(() => batchPatchDialMedia([{ id: dial.id, thumb: { dataUrl: image, source: 'capture', fit: '' } }], { forbidOverwriteCustom: true })
+          .then(() => { refreshState(); redraw(); shareLook(); }, () => {}));
       },
       onProgress: ({ done, total, error }) => {
         if (error && !firstError) firstError = error;
@@ -8304,16 +9135,18 @@ const sharpTriedRead = () => { try { return JSON.parse(localStorage.getItem('sha
 const sharpTriedWrite = (tried) => { try { localStorage.setItem('sharpTried', JSON.stringify(tried)); } catch {} };
 
 // The dials still worth asking: an http(s) address and no sharp picture yet — no `icon` at all, or one whose
-// smaller side is under 96 pixels. A dial waiting for a named icon (`ico` without `icon`, sync.js) is left alone:
+// smaller side is under 96 pixels. A dial waiting for a named icon (`ico` without `icon`) is left alone:
 // it is coming from another browser.
 async function sharpTargets(dials) {
   const out = [];
   for (const dial of dials) {
-    if (!/^https?:/i.test(dial.url || '') || packEntry(dial.url) || (!dial.icon && dial.ico)) continue;
-    if (!dial.icon) { out.push(dial); continue; }
+    const iconUrl = dialSiteIconUrl(dial);
+    if (!/^https?:/i.test(dial.url || '') || packEntry(dial.url) || (!iconUrl && !dial.siteIcon?.cid && dial.ico)) continue;
+    if (!iconUrl && !dial.siteIcon?.cid) { out.push(dial); continue; }
+    if (!iconUrl) continue;
     try {
       const img = new Image();
-      img.src = dial.icon;
+      img.src = iconUrl;
       await img.decode();
       if (Math.min(img.naturalWidth, img.naturalHeight) < 96) out.push(dial);
     } catch {} // a picture that won't decode is left as it is
@@ -8350,13 +9183,33 @@ async function startSharp(dials, granted, say) {
   bar.setAttribute('aria-valuenow', '0');
   say(t('sharpIconsProgress', 0, targets.length));
   const tried = sharpTriedRead();
-  let dirty = false;
+  const pendingPersonal = new Map();
+  const pendingTeam = new Map();
   let saveTimer = null, savedAt = 0;
+  const flushIcons = async () => {
+    const personalBatch = [...pendingPersonal.values()];
+    pendingPersonal.clear();
+    const teamBatches = [...pendingTeam.entries()];
+    pendingTeam.clear();
+    if (personalBatch.length) {
+      await batchPatchDialMedia(personalBatch, { forbidOverwriteCustom: true }).then(() => { refreshState(); redraw(); shareLook(); }, () => {});
+    }
+    for (const [teamId, iconMap] of teamBatches) {
+      await patchTeamGroups(teamId, (groups) => {
+        const walk = (list) => {
+          for (const it of list || []) {
+            if (it.dials) walk(it.dials);
+            else if (iconMap.has(it.id)) { it.icon = iconMap.get(it.id); delete it.ico; }
+          }
+        };
+        for (const g of groups) walk(g.dials);
+      }).then(redraw, redraw);
+    }
+  };
   // Icons can arrive in a burst; at most one save a second while they do, then one awaited at the end.
   const askSave = () => {
-    dirty = true;
     if (saveTimer) return;
-    saveTimer = setTimeout(() => { saveTimer = null; savedAt = Date.now(); saveAndRender(redraw); }, Math.max(0, 1000 - (Date.now() - savedAt)));
+    saveTimer = setTimeout(() => { saveTimer = null; savedAt = Date.now(); flushIcons(); }, Math.max(0, 1000 - (Date.now() - savedAt)));
   };
   try {
     const result = await sharpen(targets, {
@@ -8364,9 +9217,14 @@ async function startSharp(dials, granted, say) {
       icon: async (url) => rasterIcon((await chrome.runtime.sendMessage({ siteIcon: url }))?.icon || ''),
       onIcon: (dial, icon) => {
         const live = findDial(dial.id); // the state may have been reloaded under the run
-        if (!live || live.url !== dial.url || locked(groupOf(live.id))) return;
-        live.icon = icon;
-        delete live.ico; // the icon a synced list or a team still named for it (sync.js)
+        const owner = live && groupOf(live.id);
+        if (!live || !owner || live.url !== dial.url || locked(owner)) return;
+        if (owner.team) {
+          if (!pendingTeam.has(owner.team)) pendingTeam.set(owner.team, new Map());
+          pendingTeam.get(owner.team).set(live.id, icon);
+        } else {
+          pendingPersonal.set(live.id, { id: live.id, siteIcon: { dataUrl: icon, urlKey: live.url } });
+        }
         askSave();
       },
       onProgress: ({ done, total, dial, icon }) => {
@@ -8383,7 +9241,7 @@ async function startSharp(dials, granted, say) {
     say(err.message);
   } finally {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-    if (dirty) await saveAndRender(redraw);
+    if (pendingPersonal.size || pendingTeam.size) await flushIcons();
     sharpAbort = null;
     button.disabled = false;
     $('#sharp-cancel').hidden = true;
@@ -8448,7 +9306,7 @@ dialForm.addEventListener('submit', (e) => {
 
 $('#export').addEventListener('click', async () => {
   const stacksRecord = await loadStacks();
-  const blob = new Blob([exportState(state, await historyOn(), stacksRecord.stacks)], { type: 'application/json' });
+  const blob = new Blob([await exportFullState(state, await historyOn(), stacksRecord.stacks, { getBlobDataUrl })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `tabdial-${new Date().toISOString().slice(0, 10)}.json`;
@@ -8472,17 +9330,6 @@ async function fetchIcons(groups) {
   }));
 }
 
-// The notes and to-dos of a Tabdial export or Drive backup, merged in by id as sync does. Returns how many are new.
-function takeNotesAndTodos(text) {
-  let notes, todos;
-  try { ({ notes, todos } = JSON.parse(text)); } catch { return [0, 0]; }
-  const had = new Set([...state.notes, ...state.todos].map((x) => x.id));
-  const valid = Array.isArray(notes) ? notes.filter((n) => typeof n?.id === 'string' && typeof n.rev === 'string' && Number.isFinite(n.at) && typeof n.html === 'string') : [];
-  state.notes = mergeNotes(state.notes, valid, null);
-  state.todos = mergeTodos(state.todos, (Array.isArray(todos) && readTodos(syncedTodos(todos.filter(Boolean)))) || [], null);
-  return [state.notes.filter((n) => !had.has(n.id) && !noteBlank(n.html)).length, state.todos.filter((x) => !had.has(x.id)).length];
-}
-
 let importing = false;
 const setImportBusy = (busy) => {
   $('#import-file').disabled = busy;
@@ -8499,27 +9346,55 @@ async function importText(text) {
     await shrinkImportedImages(groups, shrinkDataImage, MAX_DATA);
     const only = state.groups.length === 1 ? state.groups[0] : null;
     const emptyHome = only && ownGroups(state.groups).length === 1 && !locked(only) && !dialsOf(only).length ? only : null;
-    const beforeGroups = new Set(state.groups.map((group) => group.id));
-    const { added, thumbnails, groupIds } = mergeImport(state, groups);
-    includeInActiveWorkspace(...groupIds.filter((id) => !beforeGroups.has(id)));
-    if (emptyHome && groupIds.length && !groupIds.includes(emptyHome.id)) state.groups = state.groups.filter((g) => g !== emptyHome);
-    if (groupIds.length) state.activeGroup = groupIds[0];
+    const { ops, count: added, thumbnails, groupIds } = importGroupsToOps(groups, { dropEmptyHomeId: emptyHome?.id || '', targetWorkspace: true });
     const notes = infinityNotes(text).map(clean).filter((html) => !noteBlank(html) && !state.notes.some((n) => n.html === html));
-    state.notes.push(...notes.map(newNote));
-    const todos = infinityTodos(text).filter((x) => !state.todos.some((y) => y.text === x.text));
-    for (const { text: words, done } of todos) state.todos.push({ ...newTodo(words, posBefore(state.todos)), done });
-    const [ownNotes, ownTodos] = takeNotesAndTodos(text); // a Tabdial export's own
+    for (const html of notes) {
+      const n = newNote(html);
+      const op = { kind: 'note', id: n.id, inlineHtml: html.length > 4096 ? '' : html, at: n.at, deleted: false };
+      if (html.length > 4096) op.bodyBlob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      ops.push(op);
+    }
+    const existingTodoTexts = new Set(state.todos.map((x) => x.text));
+    const todos = infinityTodos(text).filter((x) => !existingTodoTexts.has(x.text));
+    let nextPos = posBefore(state.todos);
+    for (const { text: words, done } of todos) {
+      const item = newTodo(words, nextPos);
+      nextPos = item.pos - 1;
+      ops.push({ kind: 'todo', id: item.id, text: item.text, done: Boolean(done), due: item.due || '', repeat: item.repeat || '', pos: item.pos, at: item.at, deleted: false });
+    }
+    const nt = notesAndTodosToOps(text); // a Tabdial export's own
+    ops.push(...nt.ops);
     try {
       const parsed = JSON.parse(text);
-      if (parsed?.app === 'tabdial' && Array.isArray(parsed.stacks)) await saveStacks((existing) => upsertStacks(existing, parsed.stacks));
+      if (parsed?.app === 'tabdial') {
+        if (parsed.settings && typeof parsed.settings === 'object' && !Array.isArray(parsed.settings)) {
+          const setKeys = new Set(['wideDials', 'widgets', 'pinnedNotes']);
+          for (const [k, v] of Object.entries(parsed.settings)) {
+            if (v === undefined) continue;
+            if (setKeys.has(k) && Array.isArray(v)) {
+              for (const x of v) {
+                const itemId = x && typeof x === 'object' ? String(x.id) : String(x);
+                const val = x && typeof x === 'object' ? x : true;
+                ops.push({ kind: 'setting_item', setKey: k, itemId, value: val, deleted: false });
+              }
+            } else if (k === 'background' && typeof v === 'string' && v.startsWith('data:')) {
+              ops.push({ kind: 'setting', id: k, value: { dataUrl: v } });
+            } else {
+              ops.push({ kind: 'setting', id: k, value: v });
+            }
+          }
+        }
+        if (Array.isArray(parsed.stacks)) await saveStacks((existing) => upsertStacks(existing, parsed.stacks));
+      }
     } catch {}
-    await saveAndRender(redraw);
+    await commitOps(ops, { op: 'import', draw: redraw });
+    if (groupIds.length) await switchActiveGroup(groupIds[0], redraw);
     status.textContent = added && thumbnails ? t('importedAndRestored', plural(added, 'nDials'), plural(thumbnails, 'nThumbnails'))
       : added ? t('imported', plural(added, 'nDials'))
       : thumbnails ? t('restoredThumbnails', plural(thumbnails, 'nThumbnails'))
       : t('nothingToImport');
-    if (notes.length + ownNotes) status.textContent += `\n${t('importedNotes', plural(notes.length + ownNotes, 'nNotes'))}`;
-    if (todos.length + ownTodos) status.textContent += `\n${t('importedTodos', plural(todos.length + ownTodos, 'nTodos'))}`;
+    if (notes.length + nt.notesAdded) status.textContent += `\n${t('importedNotes', plural(notes.length + nt.notesAdded, 'nNotes'))}`;
+    if (todos.length + nt.todosAdded) status.textContent += `\n${t('importedTodos', plural(todos.length + nt.todosAdded, 'nTodos'))}`;
     const permission = await permissionNote(text);
     if (permission) status.textContent += `\n${permission}`;
     updateImportSortCta(added);
@@ -8630,30 +9505,18 @@ async function readDialImage(file, maxSide = 640, maxLen = MAX_DATA - IMAGE_FIT_
   }
 }
 
-// The page's list is read again; whether what is stored is another one, by its revision.
-async function takeStored() {
-  const next = await reload();
-  if (next.rev === state.rev) return false;
-  if (dragging()) next.activeGroup = state.activeGroup; // the drop goes by the group on the screen
-  state = next;
-  hasUnsentLook(state).then((need) => need && shareLook(false), () => {});
-  return true;
-}
-// Keep open tabs in sync when another tab (or the toolbar button) changes the data.
+// Keep open tabs in sync when another tab (or the toolbar button) changes teams, sync code, or local UI flags.
+// Personal data changes across tabs arrive through repo.js's PULSE_KEY listener and onRepoChange above.
 chrome.storage.onChanged.addListener(async (changes, area) => {
-  if (area === 'sync') { // another computer changed the list, or the user joined or left a team (here or on another computer)
-    // The browser's sync tells of this page's own writes to it too: with nothing new to show, nothing is drawn.
-    const news = Object.keys(changes).some((key) => key !== 'teams' && key !== 'purchaseId' && key !== 'syncCode') && await takeStored();
-    const teamsChanged = changes.teams && await refreshTeams(state);
-    if (teamsChanged) await saveAndRender(redraw);
-    else if (news || changes.teams || changes.syncCode) redraw();
-    if (teamsChanged) teamPictures();
-    // Skip when this page's own joining or creating echoes back unchanged; showTeams() keeps open panels when it does redraw.
-    if (settingsDialog.open && (teamsChanged || !changes.teams)) showTeams();
-    if (changes.syncCode) { // a sync code came from, or was dropped on, another computer (this page's own is up to date)
-      if (await syncCodeChanged(state, changes.syncCode)) await saveAndRender(redraw);
-      syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(keepIcons);
-      if (settingsDialog.open) showCode();
+  if (area === 'sync') {
+    if (changes.teams) {
+      const teamsChanged = await refreshTeams(state);
+      if (teamsChanged) { refreshState(); redraw(); teamPictures(); }
+      if (settingsDialog.open && teamsChanged) showTeams();
+    }
+    if (changes.syncCode) {
+      await checkSyncCodeHint().catch(() => {});
+      if (settingsDialog.open) { await showCode(); await showSyncStatus({ keepStatus: true }); }
     }
     return;
   }
@@ -8691,10 +9554,6 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'local' && ('webdav' in changes || 'webdavRefused' in changes)) mendWebDav().catch(() => {});
   if (area === 'local' && 'hostsHeld' in changes) heldAt = changes.hostsHeld.newValue || 0;
   if (area === 'local' && (changes.paid || changes.entitlement || changes.drive || changes.webdav) && settingsDialog.open) showPlus(); // e.g. a daily backup or entitlement refresh ran
-  if (area !== 'local' || !changes.tabdial) return;
-  if (changes.tabdial.newValue?.rev === state.rev || loadSaved(changes.tabdial.newValue?.rev)) return; // our own save
-  await takeStored();
-  redraw(); // even if the page holds that list already: a save of its own may have taken the other's in without drawing
 });
 
 // ---------- one-time prompts ----------
@@ -9050,23 +9909,30 @@ const appsPanel = initAppsPanel({
   getTargetGroup: () => pickTargetGroup(state, activeGroup()?.id, locked),
   getExistingUrls: (group) => dialsOf(group).map((d) => d.url),
   openNewTab: () => state.settings.openNewTab === true,
-  onAddApps: (target, apps) => {
-    let createdGroup = null;
+  onAddApps: async (target, apps) => {
+    const ops = [];
+    let targetId = target?.id || '';
+    let targetName = target?.name || t('defaultGroup');
     if (!target) {
-      createdGroup = { id: uid(), name: t('defaultGroup'), dials: [] };
-      state.groups.push(createdGroup);
-      target = createdGroup;
+      targetId = uid();
+      const lastRank = ownGroups(state.groups).at(-1)?.rank || '';
+      ops.push({ kind: 'group', id: targetId, name: targetName, rank: rankBetween(lastRank, ''), deleted: false });
+      const wsOp = includeWorkspaceSettingOp(targetId);
+      if (wsOp) ops.push(wsOp);
     }
-    const viewingOther = target.id !== activeGroup()?.id;
-    const added = apps.map((app) => addDial(state, target.id, { url: app.url, title: app.title, image: '' }));
-    saveAndRender();
-    const countText = plural(added.length, 'nSites');
-    const msg = viewingOther ? t('addedSitesTo', countText, target.name) : t('addedSites', countText);
-    offerUndo(msg, { importedIds: added.map((d) => d.id), ...(createdGroup && { createdGroups: [createdGroup.id] }) });
+    const viewingOther = targetId !== activeGroup()?.id;
+    let lastDialRank = target ? (target.dials.at(-1)?.rank || '') : '';
+    for (const app of apps) {
+      lastDialRank = rankBetween(lastDialRank, '');
+      ops.push({ kind: 'dial', id: uid(), parent: targetId, url: normalizeUrl(app.url), title: app.title, rank: lastDialRank, deleted: false });
+    }
+    const res = await commitOps(ops, { op: 'addApps' });
+    const countText = plural(apps.length, 'nSites');
+    const msg = viewingOther ? t('addedSitesTo', countText, targetName) : t('addedSites', countText);
+    offerUndo(msg, { undoId: res?.undoId });
   },
   onHideButton: () => {
-    state.settings.googleApps = false;
-    saveAndRender();
+    commitSettings({ googleApps: false });
   },
   onAfterHideFocus: () => (innerWidth <= NARROW_BAR && !headerMoreBtn.hidden ? headerMoreBtn : $('#open-todo'))?.focus(),
   t,
@@ -9086,9 +9952,7 @@ const firstDay = initFirstDay({
   isGoogleAppsVisibleNow: () => showGoogleApps(state.settings.googleApps, uiLanguage()),
   onToggleWeatherOff: turnOffWeather,
   onChoosePlace: (place) => {
-    state.settings.weatherAt = place;
-    state.settings.weatherOn = true;
-    saveAndRender(redraw);
+    commitSettings({ weatherAt: place, weatherOn: true }, redraw);
   },
   findPlaces,
   askWeatherPermission: () => (askFirefox ? chrome.permissions.request(WEATHER_DATA) : true),
@@ -9105,8 +9969,7 @@ const firstDay = initFirstDay({
   onOpenNotes: () => $('#open-notes').click(),
   isNotesOpen: () => Boolean(notesDialog.open),
   onToggleGoogleApps: () => {
-    state.settings.googleApps = !showGoogleApps(state.settings.googleApps, uiLanguage());
-    saveAndRender();
+    commitSettings({ googleApps: !showGoogleApps(state.settings.googleApps, uiLanguage()) });
   },
   onVisibilityChange: () => {},
   t,
@@ -9168,10 +10031,9 @@ const widgetsApi = initWidgets({
   openWeatherFromWidget: async () => {
     const allowed = askFirefox ? chrome.permissions.request(WEATHER_DATA) : true; // first: within the click
     if (!(await allowed)) return;
-    state.settings.weatherOn = true;
-    showWeatherSettings();
     dialDialog.close();
-    saveAndRender(redraw);
+    await commitSettings({ weatherOn: true }, redraw);
+    showWeatherSettings();
     if (!state.settings.weatherAt) {
       if (!settingsDialog.open) $('#open-settings').click();
       showTab('look');
@@ -9179,13 +10041,11 @@ const widgetsApi = initWidgets({
     }
   },
   openTodosFromWidget: () => {
-    state.settings.todoOn = true;
     dialDialog.close();
-    saveAndRender();
-    requestAnimationFrame(() => $('#todo-new')?.focus());
+    commitSettings({ todoOn: true }).then(() => requestAnimationFrame(() => $('#todo-new')?.focus()));
   },
 });
-await widgetsApi.preload().catch(() => {});
+await Promise.all([widgetsApi.preload().catch(() => {}), preloadActiveMedia().catch(() => {})]);
 render();
 tick();
 if (!photoAsked) freshPhoto(); // the kept photo of the day for its swatch (render asks when it is the background)
@@ -9210,13 +10070,11 @@ initKeepTip()
   .then((shown) => shown || startRatingTracks())
   .finally(() => { tipChainDone = true; });
 recheckPaid();
-const teamsReady = refreshTeams(state).then((changed) => changed && saveAndRender(redraw), () => {}).then(teamPictures);
+const teamsReady = refreshTeams(state).then((changed) => { if (changed) { refreshState(); redraw(); } }, () => {}).then(teamPictures);
 // offline, or the site is down: as it last was. The icons once the team groups are the site's, not while they change.
-syncSite(state).then((changed) => changed && drawPulled(), () => {}).then(() => teamsReady).then(keepIcons);
+runSyncNow().then(() => teamsReady).then(keepIcons);
 if (typeof requestIdleCallback === 'function') requestIdleCallback(() => runPhoneSync(), { timeout: 4000 });
 else setTimeout(() => runPhoneSync(), 1500);
-syncWebDavQuietly(); // throttled inside syncWebDav; never awaited here, so the first paint never waits for WebDAV
-shareLook(false); // the startup look share is only the ponytail for an earlier change, not a forced WebDAV sync
 // The join page on nexuscortex.dev hands an invite link, or a link with a sync code, over through the service worker
 // (background.js).
 if (location.hash.startsWith('#join=')) {

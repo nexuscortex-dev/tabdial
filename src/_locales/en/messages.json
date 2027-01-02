@@ -680,6 +680,26 @@
     "message": "Clock settings",
     "description": "Label of the small gear beside the clock; opens the clock's settings."
   },
+  "showDate": {
+    "message": "Show the date",
+    "description": "Checkbox in Settings > Appearance to show or hide the date."
+  },
+  "dateSettings": {
+    "message": "Date settings",
+    "description": "Tooltip and aria-label for the inline settings button beside the date."
+  },
+  "lookGroupTop": {
+    "message": "Top of page",
+    "description": "Section heading in Settings > Appearance for clock, date, weather, and search box."
+  },
+  "lookGroupDials": {
+    "message": "Dials",
+    "description": "Section heading in Settings > Appearance for dial titles and the add tile."
+  },
+  "lookGroupBar": {
+    "message": "Toolbar & navigation",
+    "description": "Section heading in Settings > Appearance for top bar and interaction toggles."
+  },
   "clockFormat": {
     "message": "Clock format",
     "description": "Setting: automatic, 24-hour or 12-hour clock."
@@ -801,10 +821,6 @@
   },
   "sync": {
     "message": "Sync"
-  },
-  "syncLabel": {
-    "message": "Keep the same dials on my other computers",
-    "description": "Checkbox."
   },
   "syncHint": {
     "message": "Uses your browser's own sync, so it works where you're signed in to the same browser with sync on. Addresses, titles, groups and how the page looks sync; thumbnails and a background you uploaded stay on each computer."
@@ -1179,9 +1195,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV is not connected."
-  },
-  "noWebDavBackup": {
-    "message": "There is no Tabdial backup at this WebDAV address yet."
   },
   "webdavAnswered": {
     "message": "WebDAV server answered $1. Please try again later."
@@ -1834,10 +1847,6 @@
   "removeDue": {
     "message": "Remove due date"
   },
-  "todosTooLong": {
-    "message": "Your to-dos are too long for the browser's sync. A sync code takes them all.",
-    "description": "Settings, sync status: the to-dos don't fit the browser's own sync."
-  },
   "importedTodos": {
     "message": "Your to-dos came along too: $1 (the to-do button, top right).",
     "description": "After an import that had to-dos (Infinity's). $1 = nTodos."
@@ -1862,10 +1871,6 @@
     "message": "Saved",
     "description": "Under the note, once it is stored."
   },
-  "notesTooLong": {
-    "message": "Your notes are too long for the browser's sync. A sync code takes them all.",
-    "description": "Settings, sync status: the notes don't fit the browser's own sync."
-  },
   "importedNotes": {
     "message": "Your notes came along too: $1 (top right).",
     "description": "After an import that had notes (Infinity's). $1 = nNotes."
@@ -1885,10 +1890,6 @@
   "syncUsageBrowser": {
     "message": "Browser sync: $1 used of $2 (pictures in notes don't go through it).",
     "description": "Settings, Sync: $1 = used, $2 = what the browser allows (sizes)."
-  },
-  "syncUsageCode": {
-    "message": "Sync code room: list $1 used, notes and pictures $2 of $3.",
-    "description": "Settings, Sync with a code: $1 = text used (percent), $2 = pictures used, $3 = the most (sizes)."
   },
   "select": {
     "message": "Select",
@@ -3744,5 +3745,44 @@
   "tabGroupUntitled": {
     "message": "Untitled tab group",
     "description": "Heading of a browser tab group without a name, in the lists of open tabs."
+  },
+  "syncChannelLabel": {
+    "message": "Sync method"
+  },
+  "syncChannelOff": {
+    "message": "Off (this browser only)"
+  },
+  "syncChannelBrowser": {
+    "message": "Browser sync"
+  },
+  "syncChannelCode": {
+    "message": "Sync code (cross-browser)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Browser sync is full (100 KB limit). Your dials are safe on this computer. Switch to a sync code or WebDAV to keep syncing."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Your sync code was removed from another browser’s sync. This browser keeps using it until you stop here."
+  },
+  "syncSwitchToCode": {
+    "message": "Use sync code"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Use WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Test connection"
+  },
+  "webdavTestOk": {
+    "message": "Connection succeeded."
+  },
+  "webdavSingleFileNote": {
+    "message": "A directory URL (ending with /) supports incremental v2 sync and dated backups. A single file URL uses overwrite mode and warns on weak ETags."
+  },
+  "noteConflictBadge": {
+    "message": "Conflict copy"
   }
 }

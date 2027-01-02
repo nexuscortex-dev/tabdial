@@ -1,5 +1,6 @@
-import { hostOf, locked, normalizeUrl, readAgain, urlKey } from './merge.js';
+import { hostOf, normalizeUrl, urlKey } from './merge.js';
 import { packFor } from './sitepack.js';
+import { deleteStack, getState, initRepo, isRepoInitialized, patchStackTodo, upsertStack } from './repo.js';
 
 export const MAX_STACKS = 40;
 export const MAX_STACK_TABS = 60;
@@ -925,66 +926,39 @@ export function matchOpenTabs(stacks, openTabs) {
 }
 
 
-// ---------- tabdialStacks storage ----------
-// Task cards are large enough, and change often enough, that they live outside the main `tabdial` key. Every reader
-// and writer goes through these helpers so migration, validation and multi-page reconciliation stay in one place.
+// ---------- stacks storage (backed by repo.js / IDB `tabdial-v2`) ----------
+// All reads and writes go through repo.js entity mutations (`upsertStack`, `deleteStack`, `patchStackTodo`);
+// chrome.storage.local['tabdialStacks'] and ['tabdial'] are never written.
 export const STACKS_KEY = 'tabdialStacks';
 
 const cloneData = (value) => (value === undefined ? value : JSON.parse(JSON.stringify(value)));
-const stackRev = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-const memories = new WeakMap();
-const memory = () => {
-  const area = chrome.storage.local;
-  if (!memories.has(area)) memories.set(area, { knownIds: new Set(), knownStacks: [], initialized: false, ownRevs: [], queue: Promise.resolve() });
-  return memories.get(area);
-};
+const ownRevs = [];
+let stackQueue = Promise.resolve();
 const rememberOwnRev = (rev) => {
-  const mem = memory();
-  mem.ownRevs.push(rev);
-  if (mem.ownRevs.length > 40) mem.ownRevs.splice(0, mem.ownRevs.length - 40);
+  const key = String(rev ?? '');
+  if (!key) return;
+  ownRevs.push(key);
+  if (ownRevs.length > 40) ownRevs.splice(0, ownRevs.length - 40);
 };
-const rememberRecord = (record) => {
-  const mem = memory();
-  mem.knownIds = new Set(record.stacks.map((stack) => stack.id));
-  mem.knownStacks = cloneData(record.stacks);
-  mem.initialized = true;
-};
+const currentStacks = () => cloneData(sanitizeStacks(getState().stacks || []));
+const canonJson = (v) => JSON.stringify(v ?? null);
 
-// Whether a storage change is one this page has just written (the write event can arrive before the write promise resolves).
+// Whether a pulse/rev change is one this module just committed.
 export function ownStacksRev(rev) {
-  return typeof rev === 'string' && memory().ownRevs.includes(rev);
+  return (typeof rev === 'string' || typeof rev === 'number') && ownRevs.includes(String(rev));
 }
 
-// This page's current sanitized task cards, cloned so callers can never mutate the storage cache itself.
+// This page's current sanitized task cards, cloned so callers can never mutate frozen repo state.
 export function cachedStacks() {
-  return cloneData(memory().knownStacks);
+  return currentStacks();
 }
 
 export function stacksInitialized() {
-  return memory().initialized;
-}
-
-const recordOf = (value) => {
-  if (!isObject(value) || typeof value.rev !== 'string' || !Array.isArray(value.stacks)) return null;
-  return { rev: value.rev, stacks: sanitizeStacks(value.stacks) };
-};
-
-async function readStacksRecord() {
-  const got = await chrome.storage.local.get(STACKS_KEY);
-  return recordOf(got[STACKS_KEY]) || { rev: '', stacks: [] };
-}
-
-async function writeStacksRecord(list) {
-  const record = { rev: stackRev(), stacks: sanitizeStacks(list) };
-  rememberOwnRev(record.rev); // before the write: its change event may beat the promise back
-  await chrome.storage.local.set({ [STACKS_KEY]: record });
-  rememberRecord(record);
-  return cloneData(record);
+  return isRepoInitialized();
 }
 
 // Merge this page's desired list with the newest stored list. Ids this page never knew belong to stacks added by
-// another open new-tab page: they survive this save unless this page's own list also has that id. Ids it did know are
-// exactly what this page made of them, so its edits and deletions win.
+// another writer: they survive unless this page's own list also has that id.
 export function reconcileStacks(knownIds, storedStacks, nextStacks) {
   const known = knownIds instanceof Set ? knownIds : new Set(asArray(knownIds));
   const next = sanitizeStacks(nextStacks);
@@ -993,56 +967,90 @@ export function reconcileStacks(knownIds, storedStacks, nextStacks) {
   return capStacks([...next, ...additions]);
 }
 
-// Load the independent stacks record, migrating the legacy field that early 1.0 builds kept in settings. The migration is
-// the one deliberate exception to the main-key write rule: it removes only the obsolete field and keeps every other
-// byte of the newest main record as it is.
-export function loadStacks() {
-  return queueStacks(async () => {
-    const got = await chrome.storage.local.get([STACKS_KEY, 'tabdial']);
-    let record = recordOf(got[STACKS_KEY]);
-    if (!record) {
-      const legacy = sanitizeStacks(got.tabdial?.settings?.stacks || []);
-      record = legacy.length ? await writeStacksRecord(legacy) : { rev: '', stacks: [] };
-      if (got.tabdial?.settings && Object.hasOwn(got.tabdial.settings, 'stacks')) {
-        await locked('tabdial-write', async () => { // store.js writes the same record
-          const fresh = (await readAgain(() => chrome.storage.local.get('tabdial'))).tabdial;
-          if (fresh?.settings && Object.hasOwn(fresh.settings, 'stacks')) {
-            const copy = cloneData(fresh);
-            delete copy.settings.stacks;
-            await chrome.storage.local.set({ tabdial: copy });
-          }
-        });
-      }
-    }
-    rememberRecord(record);
-    return cloneData(record);
-  });
-}
-
 function queueStacks(work) {
-  const mem = memory();
-  const done = mem.queue.then(work);
-  mem.queue = done.catch(() => {});
+  const done = stackQueue.then(work);
+  stackQueue = done.catch(() => {});
   return done;
 }
 export async function whenStacksSaved() {
-  const mem = memory();
-  for (let p; p !== mem.queue;) { p = mem.queue; await p; }
+  for (let p; p !== stackQueue;) { p = stackQueue; await p; }
 }
 
-// Serialize one page's stack writes, then reconcile them with additions another page may have committed meanwhile.
-// `mutator` may mutate the array it receives or return a replacement array; either way the result is sanitized.
+export function loadStacks() {
+  return queueStacks(async () => {
+    await initRepo();
+    const st = getState();
+    return { rev: String(st.rev ?? ''), stacks: cloneData(sanitizeStacks(st.stacks || [])) };
+  });
+}
+
+async function commitStacksDiff(before, next) {
+  const prevById = new Map(before.map((s) => [s.id, s]));
+  const nextById = new Map(next.map((s) => [s.id, s]));
+  let lastRev = getState().rev ?? 0;
+
+  for (const old of before) {
+    if (!nextById.has(old.id)) {
+      const res = await deleteStack(old.id);
+      lastRev = res.rev;
+      rememberOwnRev(lastRev);
+    }
+  }
+  for (const stack of next) {
+    const prev = prevById.get(stack.id);
+    if (!prev) {
+      const res = await upsertStack(stack);
+      lastRev = res.rev;
+      rememberOwnRev(lastRev);
+      continue;
+    }
+    const coreChanged = prev.name !== stack.name
+      || prev.at !== stack.at
+      || Boolean(prev.pinned) !== Boolean(stack.pinned)
+      || (prev.note ?? '') !== (stack.note ?? '')
+      || canonJson(prev.tabs) !== canonJson(stack.tabs)
+      || prev.archivedAt !== stack.archivedAt
+      || prev.lastActiveAt !== stack.lastActiveAt
+      || canonJson(prev.brief) !== canonJson(stack.brief);
+    if (coreChanged) {
+      const { todos: _t, ...patch } = stack;
+      if (prev.archivedAt !== undefined && !Object.hasOwn(stack, 'archivedAt')) patch.archivedAt = undefined;
+      if (prev.lastActiveAt !== undefined && !Object.hasOwn(stack, 'lastActiveAt')) patch.lastActiveAt = undefined;
+      if (prev.brief !== undefined && !Object.hasOwn(stack, 'brief')) patch.brief = undefined;
+      const res = await upsertStack(patch);
+      lastRev = res.rev;
+      rememberOwnRev(lastRev);
+    }
+    const prevTodos = new Map(asArray(prev.todos).map((td) => [td.id, td]));
+    const nextTodos = new Map(asArray(stack.todos).map((td) => [td.id, td]));
+    for (const [tid] of prevTodos) {
+      if (!nextTodos.has(tid)) {
+        const res = await patchStackTodo(stack.id, tid, { deleted: true });
+        lastRev = res.rev;
+        rememberOwnRev(lastRev);
+      }
+    }
+    for (const [tid, td] of nextTodos) {
+      const oldTd = prevTodos.get(tid);
+      if (!oldTd || oldTd.text !== td.text || Boolean(oldTd.done) !== Boolean(td.done)) {
+        const res = await patchStackTodo(stack.id, tid, { text: td.text, done: Boolean(td.done), deleted: false });
+        lastRev = res.rev;
+        rememberOwnRev(lastRev);
+      }
+    }
+  }
+  return { rev: String(lastRev), stacks: currentStacks() };
+}
+
+// Serialize stack writes and persist entity-level deltas via repo.js (`upsertStack`/`deleteStack`/`patchStackTodo`).
 export function saveStacks(mutator) {
   return queueStacks(async () => {
-    const before = await readStacksRecord();
-    const mem = memory();
-    const knownIds = mem.initialized ? mem.knownIds : new Set(before.stacks.map((stack) => stack.id));
-    const draft = cloneData(before.stacks);
+    await initRepo();
+    const before = currentStacks();
+    const draft = cloneData(before);
     const returned = await mutator(draft);
-    let next = reconcileStacks(knownIds, before.stacks, Array.isArray(returned) ? returned : draft);
-    const freshest = await readStacksRecord();
-    if (freshest.rev !== before.rev) next = reconcileStacks(knownIds, freshest.stacks, next);
-    return writeStacksRecord(next);
+    const next = capStacks(sanitizeStacks(Array.isArray(returned) ? returned : draft));
+    return commitStacksDiff(before, next);
   });
 }
 

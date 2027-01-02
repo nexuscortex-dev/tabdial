@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Óra beállításai"
   },
+  "showDate": {
+    "message": "Dátum megjelenítése"
+  },
+  "dateSettings": {
+    "message": "Dátum beállításai"
+  },
+  "lookGroupTop": {
+    "message": "Oldal teteje"
+  },
+  "lookGroupDials": {
+    "message": "Oldalak"
+  },
+  "lookGroupBar": {
+    "message": "Eszköztár és navigáció"
+  },
   "clockFormat": {
     "message": "Óraformátum"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Szinkronizálás"
-  },
-  "syncLabel": {
-    "message": "Ugyanazok az oldalak a többi számítógépemen is"
   },
   "syncHint": {
     "message": "A böngésző saját szinkronizálását használja, így ott működik, ahol ugyanabba a böngészőbe bejelentkezett, bekapcsolt szinkronizálással. A címek, a címsorok, a csoportok és az oldal megjelenése szinkronizálódik; a bélyegképek és a feltöltött háttér minden számítógépen helyben marad."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "A WebDAV nincs csatlakoztatva."
-  },
-  "noWebDavBackup": {
-    "message": "Ezen a WebDAV-címen még nincs Tabdial-mentés."
   },
   "webdavAnswered": {
     "message": "A WebDAV-szerver válasza: $1. Próbálja újra később."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Határidő eltávolítása"
   },
-  "todosTooLong": {
-    "message": "Teendői túl hosszúak a böngésző szinkronizálásához. A szinkronizálókód mindet viszi."
-  },
   "importedTodos": {
     "message": "A teendői is átjöttek: $1 (a teendők gomb, jobbra fent)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Mentve"
   },
-  "notesTooLong": {
-    "message": "Jegyzetei túl hosszúak a böngésző szinkronizálásához. A szinkronizálókód mindet viszi."
-  },
   "importedNotes": {
     "message": "A jegyzetei is átjöttek: $1 (jobbra fent)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Böngészőszinkronizálás: $1 foglalt ennyiből: $2 (a jegyzetekben lévő képek nem ezen mennek át)."
-  },
-  "syncUsageCode": {
-    "message": "A szinkronizálókód helye: lista $1 foglalt, jegyzetek és képek $2 / $3."
   },
   "select": {
     "message": "Kijelölés"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Cím nélküli lapcsoport"
+  },
+  "syncChannelLabel": {
+    "message": "Szinkronizálási mód"
+  },
+  "syncChannelOff": {
+    "message": "Kikapcsolva (csak ebben a böngészőben)"
+  },
+  "syncChannelBrowser": {
+    "message": "Böngésző-szinkronizálás"
+  },
+  "syncChannelCode": {
+    "message": "Szinkronkód (böngészők között)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "A böngésző-szinkronizálás megtelt (100 KB limit). A helyi adatok biztonságban vannak. Válts szinkronkódra vagy WebDAV-ra a folytatáshoz."
+  },
+  "syncCodeRemovedHint": {
+    "message": "A szinkronkódot egy másik böngésző eltávolította a böngésző-szinkronizálásból. Ez a böngésző továbbra is használja, amíg itt le nem állítod."
+  },
+  "syncSwitchToCode": {
+    "message": "Szinkronkód használata"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV használata"
+  },
+  "webdavTestConnection": {
+    "message": "Kapcsolat tesztelése"
+  },
+  "webdavTestOk": {
+    "message": "Sikeres kapcsolódás."
+  },
+  "webdavSingleFileNote": {
+    "message": "A mappacímmel (/ végződéssel) működik a v2 növekményes szinkron és a napi mentés. Egyetlen fájl felülírásos módot használ, gyenge ETag esetén figyelmeztet."
+  },
+  "noteConflictBadge": {
+    "message": "Ütközési másolat"
   }
 }

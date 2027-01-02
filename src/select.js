@@ -2,6 +2,7 @@
 // put in a folder or taken out of one at once. Each of these returns what undo() needs to put things back where they
 // were. Nothing here saves; the caller does, after prune().
 import { dialsOf, sameUrl } from './merge.js';
+import { rankBetween, rebalanceRanks } from './model/crdt.js';
 
 // Where an item sits: its group, the folders down to the list holding it, that list and its place in it.
 export function locate(state, id) {
@@ -345,4 +346,227 @@ export function undo(state, record) {
     }
   }
   return back.length > 0 || gone || restoredGroups;
+}
+
+// ---------- Non-mutating CRDT plan builders (for deep-frozen repo state) ----------
+
+const parentIdOf = (at) => (at.chain.length ? at.chain.at(-1).id : at.group.id);
+const folderEmptyAfter = (folder, removedSet) => !(folder.dials || []).some((c) => (c.dials ? !folderEmptyAfter(c, removedSet) : !removedSet.has(c.id)));
+
+function addPrunedFolderOps(state, touchedFolders, removedIds, ops) {
+  const removed = new Set(removedIds);
+  const seen = new Set();
+  for (const folder of touchedFolders) {
+    let cur = folder;
+    while (cur && !seen.has(cur.id)) {
+      if (!folderEmptyAfter(cur, removed)) break;
+      seen.add(cur.id);
+      removed.add(cur.id);
+      ops.push({ kind: 'folder', id: cur.id, deleted: true });
+      const at = locate(state, cur.id);
+      cur = at?.chain?.at(-1) || null;
+    }
+  }
+}
+
+function rankListAt(list, excludeId, insertAt) {
+  const others = list.filter((it) => it.id !== excludeId);
+  const prev = insertAt > 0 ? others[insertAt - 1] : null;
+  const next = insertAt < others.length ? others[insertAt] : null;
+  return rankBetween(prev?.rank || '', next?.rank || '');
+}
+
+const tailRank = (list) => (list.length ? rankBetween(list.at(-1)?.rank || '', '') : rebalanceRanks(1)[0]);
+
+export function planRemove(state, ids) {
+  const places = inOrder(state, ids).filter((at) => !at.group.team);
+  const ops = [];
+  const removedIds = [];
+  const touchedFolders = [];
+  for (const at of places) {
+    const item = at.list[at.index];
+    removedIds.push(item.id);
+    ops.push({ kind: item.dials ? 'folder' : 'dial', id: item.id, deleted: true });
+    if (item.dials) {
+      const walk = (children) => {
+        for (const c of children || []) {
+          removedIds.push(c.id);
+          ops.push({ kind: c.dials ? 'folder' : 'dial', id: c.id, deleted: true });
+          if (c.dials) walk(c.dials);
+        }
+      };
+      walk(item.dials);
+    }
+    if (at.chain.length) touchedFolders.push(at.chain.at(-1));
+  }
+  addPrunedFolderOps(state, touchedFolders, removedIds, ops);
+  return { ops, count: places.length, removedIds };
+}
+
+export function planPlaceBefore(state, id, beforeId) {
+  const from = locate(state, id);
+  const to = locate(state, beforeId);
+  if (!from || !to || from.group.team || to.group.team || id === beforeId || to.chain.some((f) => f.id === id)) {
+    return { ops: [], moved: false };
+  }
+  const targetParent = parentIdOf(to);
+  const targetIdx = to.list.filter((it) => it.id !== id).findIndex((it) => it.id === beforeId);
+  const ops = [];
+  if (to.list.some((it) => !it.rank)) {
+    const nextList = to.list.filter((it) => it.id !== id);
+    nextList.splice(Math.max(0, targetIdx), 0, from.list[from.index]);
+    const ranks = rebalanceRanks(nextList.length);
+    nextList.forEach((it, idx) => ops.push({ kind: it.dials ? 'folder' : 'dial', id: it.id, parent: targetParent, rank: ranks[idx] }));
+  } else {
+    const rank = rankListAt(to.list, id, Math.max(0, targetIdx));
+    ops.push({ kind: from.list[from.index].dials ? 'folder' : 'dial', id, parent: targetParent, rank });
+  }
+  if (from.chain.length && parentIdOf(from) !== targetParent) addPrunedFolderOps(state, [from.chain.at(-1)], [id], ops);
+  return { ops, moved: true };
+}
+
+export function planPutInto(state, id, targetId, folder) {
+  const from = locate(state, id);
+  const to = locate(state, targetId);
+  if (!from || !to || from.group.team || to.group.team || id === targetId || to.chain.some((f) => f.id === id)) {
+    return { ops: [], moved: false, folderId: '' };
+  }
+  const movedItem = from.list[from.index];
+  const targetItem = to.list[to.index];
+  const ops = [];
+  let folderId = targetItem.id;
+  if (targetItem.dials) {
+    ops.push({ kind: movedItem.dials ? 'folder' : 'dial', id, parent: targetItem.id, rank: tailRank(targetItem.dials) });
+  } else {
+    folderId = folder.id;
+    const ranks = rebalanceRanks(2);
+    ops.push({ kind: 'folder', id: folder.id, parent: parentIdOf(to), name: folder.name, rank: targetItem.rank || tailRank(to.list), deleted: false });
+    ops.push({ kind: 'dial', id: targetItem.id, parent: folder.id, rank: ranks[0] });
+    ops.push({ kind: movedItem.dials ? 'folder' : 'dial', id: movedItem.id, parent: folder.id, rank: ranks[1] });
+  }
+  if (from.chain.length) addPrunedFolderOps(state, [from.chain.at(-1)], [id], ops);
+  return { ops, moved: true, folderId };
+}
+
+export function planMoveTo(state, ids, groupId, { createGroup = false, name = '' } = {}) {
+  const to = state.groups.find((g) => g.id === groupId) || (createGroup ? { id: groupId, name, dials: [] } : null);
+  if (!to || to.team) return { ops: [], moved: [], kept: [] };
+  const places = inOrder(state, ids).filter((at) => !at.group.team && at.group.id !== to.id);
+  const kept = places.filter((at) => hasAddress(to, at.list[at.index])).map((at) => at.list[at.index]);
+  const going = places.filter((at) => !kept.includes(at.list[at.index]));
+  const ops = [];
+  if (createGroup && going.length) ops.push({ kind: 'group', id: to.id, name, rank: tailRank(state.groups.filter((g) => !g.team)), deleted: false });
+  let lastRank = to.dials.length ? to.dials.at(-1)?.rank || '' : '';
+  const touchedFolders = [];
+  const movedIds = [];
+  for (const at of going) {
+    const item = at.list[at.index];
+    lastRank = rankBetween(lastRank, '');
+    movedIds.push(item.id);
+    ops.push({ kind: item.dials ? 'folder' : 'dial', id: item.id, parent: to.id, rank: lastRank });
+    if (at.chain.length) touchedFolders.push(at.chain.at(-1));
+  }
+  addPrunedFolderOps(state, touchedFolders, movedIds, ops);
+  return { ops, moved: going.map((at) => at.list[at.index]), kept };
+}
+
+export function planPutInFolder(state, ids, folderId, fresh) {
+  const places = inOrder(state, ids).filter((at) => !at.group.team);
+  if (!places.length) return { ops: [], folder: null, count: 0 };
+  const existing = folderId ? locate(state, folderId)?.list.find((d) => d.id === folderId && d.dials) : null;
+  if (folderId && !existing) return { ops: [], folder: null, count: 0 };
+  const folderChain = existing ? locate(state, existing.id).chain : [];
+  const going = places.filter((at) => !existing || (at.list[at.index].id !== existing.id && !folderChain.some((f) => f.id === at.list[at.index].id)));
+  if (!going.length) return { ops: [], folder: existing, count: 0 };
+  const ops = [];
+  const first = going[0];
+  const folder = existing || { ...fresh, dials: [] };
+  if (!existing) {
+    ops.push({ kind: 'folder', id: folder.id, parent: parentIdOf(first), name: folder.name, rank: first.list[first.index].rank || tailRank(first.list), deleted: false });
+  }
+  let lastRank = existing?.dials?.length ? existing.dials.at(-1)?.rank || '' : '';
+  const touchedFolders = [];
+  const movedIds = [];
+  for (const at of going) {
+    const item = at.list[at.index];
+    lastRank = rankBetween(lastRank, '');
+    movedIds.push(item.id);
+    ops.push({ kind: item.dials ? 'folder' : 'dial', id: item.id, parent: folder.id, rank: lastRank });
+    if (at.chain.length) touchedFolders.push(at.chain.at(-1));
+  }
+  addPrunedFolderOps(state, touchedFolders, movedIds, ops);
+  return { ops, folder, count: going.length };
+}
+
+export function planTakeOutOfFolder(state, ids) {
+  const places = inOrder(state, ids).filter((at) => !at.group.team && at.chain.length);
+  const folder = places[0]?.chain.at(-1);
+  if (!folder) return { ops: [], count: 0 };
+  const outer = locate(state, folder.id);
+  const parent = parentIdOf(outer);
+  const nextSibling = outer.list[outer.index + 1];
+  const ops = [];
+  let prevRank = outer.list[outer.index]?.rank || '';
+  const movedIds = [];
+  for (const at of places) {
+    const item = at.list[at.index];
+    prevRank = rankBetween(prevRank, nextSibling?.rank || '');
+    movedIds.push(item.id);
+    ops.push({ kind: item.dials ? 'folder' : 'dial', id: item.id, parent, rank: prevRank });
+  }
+  addPrunedFolderOps(state, [folder], movedIds, ops);
+  return { ops, count: places.length };
+}
+
+export function planApplySort(state, fromGroupId, entries, makeId, { removeEmptyGroups = false } = {}) {
+  const draft = {
+    groups: structuredClone(state.groups),
+    ...(state.settings && { settings: structuredClone(state.settings) }),
+  };
+  const beforeGroupIds = new Set(draft.groups.map((g) => g.id));
+  const res = applySort(draft, fromGroupId, entries, makeId, { removeEmptyGroups });
+  if (!res.movedCount) return { ops: [], movedCount: 0, skippedCount: res.skippedCount, createdGroups: [], createdFolders: [], removedGroups: [] };
+  const ops = [];
+  const rankMap = (list) => {
+    const ranks = rebalanceRanks(list.length);
+    return new Map(list.map((it, i) => [it.id, ranks[i]]));
+  };
+  const ownBefore = new Map(state.groups.filter((g) => !g.team).map((g) => [g.id, g]));
+  const ownAfter = draft.groups.filter((g) => !g.team);
+  const groupRanks = rankMap(ownAfter);
+  for (const g of res.createdGroups) {
+    ops.push({ kind: 'group', id: g.id, name: g.name, rank: groupRanks.get(g.id) || tailRank(state.groups), deleted: false });
+  }
+  for (const g of res.removedGroups) {
+    ops.push({ kind: 'group', id: g.id, deleted: true });
+  }
+  const origNode = new Map();
+  const idxOrig = (list, parent) => {
+    for (const it of list || []) {
+      origNode.set(it.id, { parent, rank: it.rank || '' });
+      if (it.dials) idxOrig(it.dials, it.id);
+    }
+  };
+  for (const g of state.groups.filter((x) => !x.team)) idxOrig(g.dials, g.id);
+  const createdFolderIds = new Set(res.createdFolders.map((f) => f.id));
+  const liveIds = new Set();
+  const walkAfter = (list, parent) => {
+    const ranks = rankMap(list);
+    for (const it of list || []) {
+      liveIds.add(it.id);
+      const prev = origNode.get(it.id);
+      const r = ranks.get(it.id);
+      if (createdFolderIds.has(it.id)) ops.push({ kind: 'folder', id: it.id, parent, name: it.name, rank: r, deleted: false });
+      else if (prev && (prev.parent !== parent || prev.rank !== r)) ops.push({ kind: it.dials ? 'folder' : 'dial', id: it.id, parent, rank: r });
+      if (it.dials) walkAfter(it.dials, it.id);
+    }
+  };
+  for (const g of ownAfter) if (beforeGroupIds.has(g.id) || res.createdGroups.some((c) => c.id === g.id)) walkAfter(g.dials, g.id);
+  for (const id of origNode.keys()) if (!liveIds.has(id)) ops.push({ kind: locate(state, id)?.list.find((x) => x.id === id)?.dials ? 'folder' : 'dial', id, deleted: true });
+  if (res.removedGroups.length && state.settings) {
+    if (draft.settings?.groupLooks) ops.push({ kind: 'setting', id: 'groupLooks', value: draft.settings.groupLooks });
+    if (draft.settings?.workspaces) ops.push({ kind: 'setting', id: 'workspaces', value: draft.settings.workspaces });
+  }
+  void ownBefore;
+  return { ops, movedCount: res.movedCount, skippedCount: res.skippedCount, createdGroups: res.createdGroups, createdFolders: res.createdFolders, removedGroups: res.removedGroups };
 }

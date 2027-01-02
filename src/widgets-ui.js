@@ -1,5 +1,6 @@
 // DOM & interaction layer for home page widgets, add-dialog Website/Widget switch, and widget config dialog.
 import { t, plural, uiLanguage } from './i18n.js';
+import { applyBatch, removeSettingItem, setSettingItem } from './repo.js';
 import {
   MAX_WIDGETS, MAX_STORED_WIDGETS, MAX_CLOCK_CITIES, MAX_WIDGET_TITLE, MAX_CITY_LABEL,
   TIMER_MIN_MINUTES, TIMER_MAX_MINUTES, TIMER_DEFAULT_MINUTES, WIDGET_TIMERS_KEY,
@@ -261,17 +262,21 @@ export function initWidgets({
     const id = menuWidgetId;
     closeMenu(false);
     const next = moveWidget(widgetsOf(), id, -1); // array order, same as group menu's moveLeft
-    getState().settings.widgets = next;
-    saveAndRender();
-    rowEl?.querySelector(`[data-widget-id="${CSS.escape(id)}"] .w-more`)?.focus();
+    const ops = next.map((w, pos) => ({ kind: 'setting_item', setKey: 'widgets', itemId: w.id, value: { ...w, pos }, deleted: false }));
+    applyBatch(ops, { op: 'reorderWidgets' }).then(() => {
+      saveAndRender();
+      rowEl?.querySelector(`[data-widget-id="${CSS.escape(id)}"] .w-more`)?.focus();
+    }).catch((err) => showError(err.message));
   });
   menuEl?.querySelector('#widget-menu-right')?.addEventListener('click', () => {
     const id = menuWidgetId;
     closeMenu(false);
     const next = moveWidget(widgetsOf(), id, 1); // array order, same as group menu's moveRight
-    getState().settings.widgets = next;
-    saveAndRender();
-    rowEl?.querySelector(`[data-widget-id="${CSS.escape(id)}"] .w-more`)?.focus();
+    const ops = next.map((w, pos) => ({ kind: 'setting_item', setKey: 'widgets', itemId: w.id, value: { ...w, pos }, deleted: false }));
+    applyBatch(ops, { op: 'reorderWidgets' }).then(() => {
+      saveAndRender();
+      rowEl?.querySelector(`[data-widget-id="${CSS.escape(id)}"] .w-more`)?.focus();
+    }).catch((err) => showError(err.message));
   });
   menuEl?.querySelector('#widget-menu-remove')?.addEventListener('click', async () => {
     const current = widgetsOf();
@@ -279,11 +284,11 @@ export function initWidgets({
     const target = current[index];
     closeMenu(false);
     if (!target) return;
-    getState().settings.widgets = removeWidget(current, target.id);
     const timer = timersMap[target.id]; // a running timer runs on after Undo
     if (timer) writeTimerRecord(target.id, null).catch(() => {});
+    const res = await removeSettingItem('widgets', target.id);
     saveAndRender();
-    offerUndo(t('widgetRemoved', labelOf(target)), { kind: 'removeWidget', widget: target, index, timer });
+    offerUndo(t('widgetRemoved', labelOf(target)), { kind: 'removeWidget', undoId: res.undoId, widget: target, index, timer });
   });
 
   // ---------- Card builders ----------
@@ -780,14 +785,9 @@ export function initWidgets({
       }
     }
     if (!nextWidget) return;
-    if (editingWidgetId) {
-      const i = list.findIndex((w) => w.id === editingWidgetId);
-      if (i >= 0) list[i] = nextWidget;
-    } else {
-      list.push(nextWidget);
-    }
-    getState().settings.widgets = list;
-    saveAndRender();
+    const prevIdx = editingWidgetId ? list.findIndex((w) => w.id === editingWidgetId) : -1;
+    const pos = prevIdx >= 0 ? prevIdx : list.length;
+    setSettingItem('widgets', nextWidget.id, { ...nextWidget, pos }).then(() => saveAndRender()).catch((err) => showError(err.message));
   });
 
   // ---------- Add-dialog Widget Picker ----------
@@ -858,9 +858,9 @@ export function initWidgets({
       return;
     }
     if (kind === 'calendar') {
-      getState().settings.widgets = [...list, { id: uid(), kind: 'calendar' }];
+      const widget = { id: uid(), kind: 'calendar', pos: list.length };
       closeDialDialog();
-      saveAndRender();
+      setSettingItem('widgets', widget.id, widget).then(() => saveAndRender()).catch((err) => showError(err.message));
       return;
     }
     closeDialDialog();

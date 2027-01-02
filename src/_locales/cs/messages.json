@@ -579,6 +579,21 @@
   "clockSettings": {
     "message": "Nastavení hodin"
   },
+  "showDate": {
+    "message": "Zobrazit datum"
+  },
+  "dateSettings": {
+    "message": "Nastavení data"
+  },
+  "lookGroupTop": {
+    "message": "Horní část stránky"
+  },
+  "lookGroupDials": {
+    "message": "Weby"
+  },
+  "lookGroupBar": {
+    "message": "Panel nástrojů a navigace"
+  },
   "clockFormat": {
     "message": "Formát hodin"
   },
@@ -674,9 +689,6 @@
   },
   "sync": {
     "message": "Synchronizace"
-  },
-  "syncLabel": {
-    "message": "Stejné weby i na mých dalších počítačích"
   },
   "syncHint": {
     "message": "Využívá synchronizaci samotného prohlížeče, takže funguje všude, kde jste přihlášeni do stejného prohlížeče se zapnutou synchronizací. Synchronizují se adresy, názvy, skupiny a vzhled stránky; náhledy a nahrané pozadí zůstávají na každém počítači."
@@ -1016,9 +1028,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV není připojen."
-  },
-  "noWebDavBackup": {
-    "message": "Na této adrese WebDAV zatím žádná záloha Tabdialu není."
   },
   "webdavAnswered": {
     "message": "Server WebDAV odpověděl $1. Zkuste to později."
@@ -1575,9 +1584,6 @@
   "removeDue": {
     "message": "Odebrat termín"
   },
-  "todosTooLong": {
-    "message": "Vaše úkoly jsou pro synchronizaci prohlížeče příliš dlouhé. Synchronizační kód pojme všechny."
-  },
   "importedTodos": {
     "message": "Přišly i vaše úkoly: $1 (tlačítko úkolů vpravo nahoře)."
   },
@@ -1599,9 +1605,6 @@
   "noteSaved": {
     "message": "Uloženo"
   },
-  "notesTooLong": {
-    "message": "Vaše poznámky jsou pro synchronizaci prohlížeče příliš dlouhé. Synchronizační kód pojme všechny."
-  },
   "importedNotes": {
     "message": "Přišly i vaše poznámky: $1 (vpravo nahoře)."
   },
@@ -1619,9 +1622,6 @@
   },
   "syncUsageBrowser": {
     "message": "Synchronizace prohlížeče: využito $1 z $2 (obrázky v poznámkách přes ni nejdou)."
-  },
-  "syncUsageCode": {
-    "message": "Místo synchronizačního kódu: seznam využito $1, poznámky a obrázky $2 z $3."
   },
   "select": {
     "message": "Vybrat"
@@ -3351,5 +3351,44 @@
   },
   "tabGroupUntitled": {
     "message": "Skupina karet bez názvu"
+  },
+  "syncChannelLabel": {
+    "message": "Způsob synchronizace"
+  },
+  "syncChannelOff": {
+    "message": "Vypnuto (pouze tento prohlížeč)"
+  },
+  "syncChannelBrowser": {
+    "message": "Synchronizace prohlížeče"
+  },
+  "syncChannelCode": {
+    "message": "Synchronizační kód (napříč prohlížeči)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Synchronizace prohlížeče je plná (limit 100 KB). Místní data jsou v bezpečí. Přepněte na synchronizační kód nebo WebDAV."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Synchronizační kód byl odstraněn ze synchronizace jiného prohlížeče. Tento prohlížeč jej používá dál, dokud ho zde nezastavíte."
+  },
+  "syncSwitchToCode": {
+    "message": "Použít kód"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Použít WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Otestovat připojení"
+  },
+  "webdavTestOk": {
+    "message": "Připojení bylo úspěšné."
+  },
+  "webdavSingleFileNote": {
+    "message": "URL složky (končící /) podporuje přírůstkovou synchronizaci v2 a zálohy podle data. Jediný soubor se přepisuje a upozorní na slabý ETag."
+  },
+  "noteConflictBadge": {
+    "message": "Konfliktní kopie"
   }
 }

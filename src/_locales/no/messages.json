@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Klokkeinnstillinger"
   },
+  "showDate": {
+    "message": "Vis datoen"
+  },
+  "dateSettings": {
+    "message": "Datoinnstillinger"
+  },
+  "lookGroupTop": {
+    "message": "Øverst på siden"
+  },
+  "lookGroupDials": {
+    "message": "Nettsteder"
+  },
+  "lookGroupBar": {
+    "message": "Verktøylinje og navigasjon"
+  },
   "clockFormat": {
     "message": "Klokkeformat"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Synkronisering"
-  },
-  "syncLabel": {
-    "message": "De samme nettstedene på de andre datamaskinene mine"
   },
   "syncHint": {
     "message": "Bruker nettleserens egen synkronisering, så det fungerer der du er logget på samme nettleser med synkronisering slått på. Adresser, titler, grupper og sidens utseende synkroniseres; miniatyrbilder og en opplastet bakgrunn blir på hver datamaskin."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV er ikke tilkoblet."
-  },
-  "noWebDavBackup": {
-    "message": "Det finnes ingen Tabdial-sikkerhetskopi på denne WebDAV-adressen ennå."
   },
   "webdavAnswered": {
     "message": "WebDAV-serveren svarte $1. Prøv igjen senere."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Fjern frist"
   },
-  "todosTooLong": {
-    "message": "Gjøremålene dine er for lange for nettleserens synkronisering. En synkroniseringskode tar med alle."
-  },
   "importedTodos": {
     "message": "Gjøremålene dine ble også med: $1 (gjøremålsknappen øverst til høyre)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Lagret"
   },
-  "notesTooLong": {
-    "message": "Notatene dine er for lange for nettleserens synkronisering. En synkroniseringskode tar med alle."
-  },
   "importedNotes": {
     "message": "Notatene dine ble også med: $1 (øverst til høyre)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Nettlesersynkronisering: $1 brukt av $2 (bilder i notater går ikke gjennom den)."
-  },
-  "syncUsageCode": {
-    "message": "Synkroniseringskodens plass: listen $1 brukt, notater og bilder $2 av $3."
   },
   "select": {
     "message": "Velg"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Fanegruppe uten tittel"
+  },
+  "syncChannelLabel": {
+    "message": "Synkroniseringsmetode"
+  },
+  "syncChannelOff": {
+    "message": "Av (bare denne nettleseren)"
+  },
+  "syncChannelBrowser": {
+    "message": "Nettlesersynkronisering"
+  },
+  "syncChannelCode": {
+    "message": "Synkkode (mellom nettlesere)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Nettlesersynkroniseringen er full (grense på 100 KB). De lokale dataene dine er trygge. Bytt til synkkode eller WebDAV for å fortsette."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Synkkoden ble fjernet fra synkroniseringen i en annen nettleser. Denne nettleseren bruker den videre til du stopper den her."
+  },
+  "syncSwitchToCode": {
+    "message": "Bruk synkkode"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Bruk WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Test tilkobling"
+  },
+  "webdavTestOk": {
+    "message": "Tilkoblingen lyktes."
+  },
+  "webdavSingleFileNote": {
+    "message": "En mappe-URL (som slutter med /) støtter trinnvis v2-synk og daterte sikkerhetskopier. En enkeltfil overskrives og advarer ved svak ETag."
+  },
+  "noteConflictBadge": {
+    "message": "Konfliktkopi"
   }
 }

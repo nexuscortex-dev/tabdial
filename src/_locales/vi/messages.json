@@ -561,6 +561,21 @@
   "clockSettings": {
     "message": "Cài đặt đồng hồ"
   },
+  "showDate": {
+    "message": "Hiển thị ngày"
+  },
+  "dateSettings": {
+    "message": "Cài đặt ngày"
+  },
+  "lookGroupTop": {
+    "message": "Đầu trang"
+  },
+  "lookGroupDials": {
+    "message": "Trang web"
+  },
+  "lookGroupBar": {
+    "message": "Thanh công cụ và điều hướng"
+  },
   "clockFormat": {
     "message": "Định dạng đồng hồ"
   },
@@ -656,9 +671,6 @@
   },
   "sync": {
     "message": "Đồng bộ"
-  },
-  "syncLabel": {
-    "message": "Giữ cùng các trang web trên những máy tính khác của tôi"
   },
   "syncHint": {
     "message": "Dùng tính năng đồng bộ của chính trình duyệt, nên hoạt động ở bất kỳ đâu bạn đăng nhập cùng trình duyệt và bật đồng bộ. Địa chỉ, tiêu đề, nhóm và giao diện trang được đồng bộ; hình thu nhỏ và hình nền bạn tải lên vẫn ở trên từng máy."
@@ -998,9 +1010,6 @@
   },
   "webdavNotConnected": {
     "message": "Chưa kết nối WebDAV."
-  },
-  "noWebDavBackup": {
-    "message": "Chưa có bản sao lưu Tabdial nào tại địa chỉ WebDAV này."
   },
   "webdavAnswered": {
     "message": "Máy chủ WebDAV phản hồi $1. Vui lòng thử lại sau."
@@ -1551,9 +1560,6 @@
   "removeDue": {
     "message": "Xóa hạn chót"
   },
-  "todosTooLong": {
-    "message": "Việc cần làm của bạn quá dài cho đồng bộ của trình duyệt. Mã đồng bộ chứa được tất cả."
-  },
   "importedTodos": {
     "message": "Việc cần làm của bạn cũng được mang sang: $1 (nút việc cần làm, góc trên bên phải)."
   },
@@ -1572,9 +1578,6 @@
   "noteSaved": {
     "message": "Đã lưu"
   },
-  "notesTooLong": {
-    "message": "Ghi chú của bạn quá dài cho đồng bộ của trình duyệt. Mã đồng bộ chứa được tất cả."
-  },
   "importedNotes": {
     "message": "Ghi chú của bạn cũng được mang sang: $1 (góc trên bên phải)."
   },
@@ -1589,9 +1592,6 @@
   },
   "syncUsageBrowser": {
     "message": "Đồng bộ trình duyệt: đã dùng $1 trên $2 (hình ảnh trong ghi chú không đi qua đó)."
-  },
-  "syncUsageCode": {
-    "message": "Chỗ của mã đồng bộ: danh sách đã dùng $1, ghi chú và hình ảnh $2 trên $3."
   },
   "select": {
     "message": "Chọn"
@@ -3288,5 +3288,44 @@
   },
   "tabGroupUntitled": {
     "message": "Nhóm thẻ không tiêu đề"
+  },
+  "syncChannelLabel": {
+    "message": "Phương thức đồng bộ"
+  },
+  "syncChannelOff": {
+    "message": "Tắt (chỉ trình duyệt này)"
+  },
+  "syncChannelBrowser": {
+    "message": "Đồng bộ trình duyệt"
+  },
+  "syncChannelCode": {
+    "message": "Mã đồng bộ (giữa các trình duyệt)"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "Đồng bộ trình duyệt đã đầy (giới hạn 100 KB). Dữ liệu cục bộ vẫn an toàn. Hãy chuyển sang mã đồng bộ hoặc WebDAV để tiếp tục."
+  },
+  "syncCodeRemovedHint": {
+    "message": "Mã đồng bộ đã bị xóa khỏi đồng bộ của trình duyệt khác. Trình duyệt này vẫn tiếp tục dùng cho đến khi bạn dừng tại đây."
+  },
+  "syncSwitchToCode": {
+    "message": "Dùng mã đồng bộ"
+  },
+  "syncSwitchToWebdav": {
+    "message": "Dùng WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "Kiểm tra kết nối"
+  },
+  "webdavTestOk": {
+    "message": "Kết nối thành công."
+  },
+  "webdavSingleFileNote": {
+    "message": "URL thư mục (kết thúc bằng /) hỗ trợ đồng bộ tăng dần v2 và sao lưu theo ngày. URL một tệp dùng chế độ ghi đè và cảnh báo khi gặp ETag yếu."
+  },
+  "noteConflictBadge": {
+    "message": "Bản sao xung đột"
   }
 }

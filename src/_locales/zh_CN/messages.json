@@ -598,6 +598,21 @@
   "clockSettings": {
     "message": "时钟设置"
   },
+  "showDate": {
+    "message": "显示日期"
+  },
+  "dateSettings": {
+    "message": "日期设置"
+  },
+  "lookGroupTop": {
+    "message": "页面顶部"
+  },
+  "lookGroupDials": {
+    "message": "网站"
+  },
+  "lookGroupBar": {
+    "message": "顶栏与交互"
+  },
   "clockFormat": {
     "message": "时钟格式"
   },
@@ -693,10 +708,6 @@
   },
   "sync": {
     "message": "同步"
-  },
-  "syncLabel": {
-    "message": "在其他电脑上同步我的网站",
-    "description": "Checkbox."
   },
   "syncHint": {
     "message": "使用浏览器自带的同步，所以在登录了同一种浏览器并开启同步的地方都能用。网址、标题、分组和页面外观会同步；缩略图和你上传的背景保留在各自的电脑上。"
@@ -1054,9 +1065,6 @@
   },
   "webdavNotConnected": {
     "message": "未连接 WebDAV。"
-  },
-  "noWebDavBackup": {
-    "message": "这个 WebDAV 地址还没有 Tabdial 备份。"
   },
   "webdavAnswered": {
     "message": "WebDAV 服务器返回了 $1，请稍后再试。"
@@ -1619,9 +1627,6 @@
   "removeDue": {
     "message": "删除截止时间"
   },
-  "todosTooLong": {
-    "message": "待办太多，浏览器同步装不下。用同步码可以全部同步。"
-  },
   "importedTodos": {
     "message": "待办也一起导入了：$1（右上角的待办按钮）。"
   },
@@ -1640,9 +1645,6 @@
   "noteSaved": {
     "message": "已保存"
   },
-  "notesTooLong": {
-    "message": "笔记太长，浏览器同步装不下。用同步码可以全部同步。"
-  },
   "importedNotes": {
     "message": "笔记也一起导入了：$1（在右上角）。"
   },
@@ -1657,9 +1659,6 @@
   },
   "syncUsageBrowser": {
     "message": "浏览器同步：已用 $1，共 $2（笔记里的图片不经过它）。"
-  },
-  "syncUsageCode": {
-    "message": "同步码空间：网站列表已用 $1，笔记和图片 $2 / $3。"
   },
   "select": {
     "message": "选择"
@@ -3356,5 +3355,44 @@
   },
   "tabGroupUntitled": {
     "message": "未命名标签组"
+  },
+  "syncChannelLabel": {
+    "message": "同步方式"
+  },
+  "syncChannelOff": {
+    "message": "关闭（仅保存在当前浏览器）"
+  },
+  "syncChannelBrowser": {
+    "message": "浏览器同步"
+  },
+  "syncChannelCode": {
+    "message": "同步码（跨浏览器）"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "浏览器同步空间已满（100 KB 上限），本地数据安全无损。请切换至同步码或 WebDAV 以继续同步。"
+  },
+  "syncCodeRemovedHint": {
+    "message": "其他浏览器已从浏览器同步中移除此同步码；当前浏览器会继续使用它，直到你在此处手动停止。"
+  },
+  "syncSwitchToCode": {
+    "message": "切换至同步码"
+  },
+  "syncSwitchToWebdav": {
+    "message": "切换至 WebDAV"
+  },
+  "webdavTestConnection": {
+    "message": "测试连接"
+  },
+  "webdavTestOk": {
+    "message": "连接成功。"
+  },
+  "webdavSingleFileNote": {
+    "message": "目录地址（以 / 结尾）支持 v2 增量同步与按日备份；单文件地址将使用覆盖写入模式，并在弱 ETag 时给出提示。"
+  },
+  "noteConflictBadge": {
+    "message": "冲突副本"
   }
 }

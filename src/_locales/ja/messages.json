@@ -598,6 +598,21 @@
   "clockSettings": {
     "message": "時計の設定"
   },
+  "showDate": {
+    "message": "日付を表示"
+  },
+  "dateSettings": {
+    "message": "日付の設定"
+  },
+  "lookGroupTop": {
+    "message": "ページ上部"
+  },
+  "lookGroupDials": {
+    "message": "サイト"
+  },
+  "lookGroupBar": {
+    "message": "ツールバーと操作"
+  },
   "clockFormat": {
     "message": "時計の形式"
   },
@@ -693,10 +708,6 @@
   },
   "sync": {
     "message": "同期"
-  },
-  "syncLabel": {
-    "message": "ほかのパソコンでも同じスピードダイヤルを使う",
-    "description": "Checkbox."
   },
   "syncHint": {
     "message": "ブラウザ自身の同期を使うため、同じブラウザにログインして同期をオンにしている環境で使えます。アドレス、タイトル、グループ、ページの外観は同期され、サムネイルとアップロードした背景は各パソコンに保存されたままになります。"
@@ -1054,9 +1065,6 @@
   },
   "webdavNotConnected": {
     "message": "WebDAV は接続されていません。"
-  },
-  "noWebDavBackup": {
-    "message": "この WebDAV アドレスにはまだ Tabdial のバックアップがありません。"
   },
   "webdavAnswered": {
     "message": "WebDAV サーバーが $1 を返しました。しばらくしてからもう一度お試しください。"
@@ -1619,9 +1627,6 @@
   "removeDue": {
     "message": "期限を削除"
   },
-  "todosTooLong": {
-    "message": "ToDo が多すぎてブラウザの同期に入りません。同期コードならすべて同期できます。"
-  },
   "importedTodos": {
     "message": "ToDo も一緒に取り込みました：$1（右上の ToDo ボタン）。"
   },
@@ -1640,9 +1645,6 @@
   "noteSaved": {
     "message": "保存しました"
   },
-  "notesTooLong": {
-    "message": "メモが長すぎてブラウザの同期に入りません。同期コードならすべて同期できます。"
-  },
   "importedNotes": {
     "message": "メモも一緒に取り込みました：$1（右上）。"
   },
@@ -1657,9 +1659,6 @@
   },
   "syncUsageBrowser": {
     "message": "ブラウザの同期：$1 / $2 使用中（メモの画像は含まれません）。"
-  },
-  "syncUsageCode": {
-    "message": "同期コードの容量：サイト一覧 $1 使用、メモと画像 $2 / $3。"
   },
   "select": {
     "message": "選択"
@@ -3356,5 +3355,44 @@
   },
   "tabGroupUntitled": {
     "message": "無題のタブグループ"
+  },
+  "syncChannelLabel": {
+    "message": "同期方法"
+  },
+  "syncChannelOff": {
+    "message": "オフ（このブラウザーのみ）"
+  },
+  "syncChannelBrowser": {
+    "message": "ブラウザー同期"
+  },
+  "syncChannelCode": {
+    "message": "同期コード（ブラウザー間）"
+  },
+  "syncChannelWebdav": {
+    "message": "WebDAV"
+  },
+  "syncQuotaExceeded": {
+    "message": "ブラウザー同期の容量（100 KB）が上限に達しました。ローカルのデータは安全です。同期を続けるには同期コードまたは WebDAV に切り替えてください。"
+  },
+  "syncCodeRemovedHint": {
+    "message": "別のブラウザーで同期コードがブラウザー同期から削除されました。このブラウザーでは停止するまで引き続き使用します。"
+  },
+  "syncSwitchToCode": {
+    "message": "同期コードを使う"
+  },
+  "syncSwitchToWebdav": {
+    "message": "WebDAV を使う"
+  },
+  "webdavTestConnection": {
+    "message": "接続テスト"
+  },
+  "webdavTestOk": {
+    "message": "接続に成功しました。"
+  },
+  "webdavSingleFileNote": {
+    "message": "フォルダー URL（末尾が /）は v2 差分同期と日付付きバックアップに対応します。単一ファイル URL は上書きモードとなり、弱い ETag の場合に警告します。"
+  },
+  "noteConflictBadge": {
+    "message": "競合コピー"
   }
 }
